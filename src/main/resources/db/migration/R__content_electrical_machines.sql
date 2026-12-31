@@ -49580,17 +49580,29 @@ Grid: **steam → P, field → Q**. Alone: steam → f, field → V. This pair i
 ', '**Answer: (B) higher than the terminal voltage $V_t$.**
 
 ### The idea
-An over-excited motor has more field than it needs and gives reactive power to the grid like a capacitor: **leading**.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Leading → over-excited → $E_f > V_t$: option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+### This question, step by step
+1. Motor, leading current: overexcited.
+2. Overexcited: **$E_f$ higher than $V_t$**, option **(B)**.
+
+With the equation: $E = V - jX_sI$. For a purely leading current $I = +jI$: $-jX_s\times jI = +X_sI$. It is added to V ✓.
 
 ### Why not the others
-- **(C)** lagging motor, or a leading **generator**. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** less than $V_t$ is the main trap: this holds for a **lagging** motor. For a generator it is just the other way round: leading means underexcited.
+- **(A)** equal: near unity power factor, but not exactly. At unity power factor E is already a bit larger than V.
+- **(D)** "dependent upon supply voltage" says nothing.
+
+A way to remember without signs: a motor with a strong field has "too much" of its own. It gives reactive power to the net. Seen from the net it is like a **capacitor**, and a capacitor takes leading current.
+
+This is used: large synchronous motors run overexcited and improve the power factor of a whole factory. Without a shaft load the machine is called a synchronous condenser. Today many old generators are used so, to hold the voltage where wind power has replaced coal.
 
 ```remember
-**Motor: over-excited = leading. Generator: over-excited = lagging.** Both give Q.
+Leading **motor**: overexcited, E > V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49598,17 +49610,29 @@ Leading → over-excited → $E_f > V_t$: option **(B)**.
 ', solution_md = '**Answer: (B) higher than the terminal voltage $V_t$.**
 
 ### The idea
-An over-excited motor has more field than it needs and gives reactive power to the grid like a capacitor: **leading**.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Leading → over-excited → $E_f > V_t$: option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+### This question, step by step
+1. Motor, leading current: overexcited.
+2. Overexcited: **$E_f$ higher than $V_t$**, option **(B)**.
+
+With the equation: $E = V - jX_sI$. For a purely leading current $I = +jI$: $-jX_s\times jI = +X_sI$. It is added to V ✓.
 
 ### Why not the others
-- **(C)** lagging motor, or a leading **generator**. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** less than $V_t$ is the main trap: this holds for a **lagging** motor. For a generator it is just the other way round: leading means underexcited.
+- **(A)** equal: near unity power factor, but not exactly. At unity power factor E is already a bit larger than V.
+- **(D)** "dependent upon supply voltage" says nothing.
+
+A way to remember without signs: a motor with a strong field has "too much" of its own. It gives reactive power to the net. Seen from the net it is like a **capacitor**, and a capacitor takes leading current.
+
+This is used: large synchronous motors run overexcited and improve the power factor of a whole factory. Without a shaft load the machine is called a synchronous condenser. Today many old generators are used so, to hold the voltage where wind power has replaced coal.
 
 ```remember
-**Motor: over-excited = leading. Generator: over-excited = lagging.** Both give Q.
+Leading **motor**: overexcited, E > V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49638,17 +49662,24 @@ Leading → over-excited → $E_f > V_t$: option **(B)**.
 ', '**Answer: (D) 400 A.**
 
 ### The idea
-Same load, same voltage: only the useful part of the current stays, 200 A. At pf 0.5 this is half of the whole.
+The load on the shaft is the same, so the real power is the same. With the same voltage the **active part** of the current stays: $I\cos\phi$ = constant.
 
-### This question
-$\dfrac{200}{0.5} = 400$ A. Option **(D)**.
+### This question, step by step
+1. $200\times1 = I\times0.5$.
+2. $I = $ **400 A**, option **(D)**.
 
 ### Why not the others
-- **(A) 100** multiplies. The great trap: unity is the **lowest** current.
-- **(B)**, **(C)** no.
+- **(A) 100** multiplies instead of dividing. This is the main trap. But at unity power factor the current is already the **smallest** possible. Each other power factor needs more. So (A) and (B) are impossible.
+- **(C) 300** has no base.
+
+The active part is 200 A, the reactive part $\sqrt{400^2 - 200^2} = 346$ A. This part does no work, but it heats the winding: the copper losses are four times as large.
+
+Can the motor bear it? The rated current is 200 A. So it would be overloaded. To run with 0.5 leading at rated load, one would need a machine twice as large.
+
+"Leading" or "lagging" does not matter for the size. Both would give 400 A. In the V-curve (current over field current) these are two points at the same height, on the right and on the left branch.
 
 ```remember
-**The bottom of the V-curve is unity.** Left and right the current grows.
+Same load: **I ∝ 1/cos φ**. Unity = lowest point.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49656,17 +49687,24 @@ $\dfrac{200}{0.5} = 400$ A. Option **(D)**.
 ', solution_md = '**Answer: (D) 400 A.**
 
 ### The idea
-Same load, same voltage: only the useful part of the current stays, 200 A. At pf 0.5 this is half of the whole.
+The load on the shaft is the same, so the real power is the same. With the same voltage the **active part** of the current stays: $I\cos\phi$ = constant.
 
-### This question
-$\dfrac{200}{0.5} = 400$ A. Option **(D)**.
+### This question, step by step
+1. $200\times1 = I\times0.5$.
+2. $I = $ **400 A**, option **(D)**.
 
 ### Why not the others
-- **(A) 100** multiplies. The great trap: unity is the **lowest** current.
-- **(B)**, **(C)** no.
+- **(A) 100** multiplies instead of dividing. This is the main trap. But at unity power factor the current is already the **smallest** possible. Each other power factor needs more. So (A) and (B) are impossible.
+- **(C) 300** has no base.
+
+The active part is 200 A, the reactive part $\sqrt{400^2 - 200^2} = 346$ A. This part does no work, but it heats the winding: the copper losses are four times as large.
+
+Can the motor bear it? The rated current is 200 A. So it would be overloaded. To run with 0.5 leading at rated load, one would need a machine twice as large.
+
+"Leading" or "lagging" does not matter for the size. Both would give 400 A. In the V-curve (current over field current) these are two points at the same height, on the right and on the left branch.
 
 ```remember
-**The bottom of the V-curve is unity.** Left and right the current grows.
+Same load: **I ∝ 1/cos φ**. Unity = lowest point.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49696,18 +49734,34 @@ $\dfrac{200}{0.5} = 400$ A. Option **(D)**.
 ', '**Answer: (C) 838.3.**
 
 ### The idea
-Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\tan\delta$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor the current lies along V, so the drop $IX_s$ is at a right angle to V. V, $IX_s$ and E make a right-angled triangle. The load angle lies between V and E.
 
 ### This question, step by step
-1. $3810\cdot\tan30° = 2200$ V; ÷ 30: 73.3 A
-2. $3\cdot3810\cdot73.3 = 838$ kW. Option **(C)**.
+1. $\tan30^\circ = \dfrac{IX_s}{V}$. $V = \dfrac{6600}{\sqrt3} = 3810.5$ V.
+2. $IX_s = 3810.5\times0.5774 = 2200$ V, $I = 73.3$ A.
+3. $P = 3\times3810.5\times73.3 = $ **838.3 kW**, option **(C)**.
 
 ### Why not the others
-- **(B) 726** takes $E = V$: $\dfrac{V^2}{X}\sin\delta$. The great trap.
-- **(A)** half. **(D)** no.
+- **(B) 726** uses $\dfrac{V^2}{X}\sin30^\circ$: one thinks that E = V. This is the main trap. At unity power factor E is longer than V: $\dfrac{V}{\cos30^\circ}$.
+- **(D) 1452** is $\dfrac{V^2}{X}$ without the sine.
+- **(A) 419.2** is half.
+
+A short formula: $P = \dfrac{V_L^2}{X_s}\tan\delta = \dfrac{43.56}{30}\times0.5774 = 0.838$ MW ✓. With the line voltage it already gives all three phases.
+
+Why does it hold? $\dfrac{EV}{X}\sin\delta$ with $E = \dfrac{V}{\cos\delta}$ gives $\dfrac{V^2}{X}\tan\delta$ ✓.
+
+$E_{line} = \dfrac{6600}{0.866} = 7621$ V.
 
 ```remember
-**At unity: P = V² tan δ ÷ X** (line voltage).
+Unity power factor: $P = \dfrac{V_L^2}{X}\tan\delta$.
 ```
 ', 'READY', 'NAT', 837, 839.5, 1, 'UNVERIFIED', 'gate-2017-1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49715,18 +49769,34 @@ Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\t
 ', solution_md = '**Answer: (C) 838.3.**
 
 ### The idea
-Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\tan\delta$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor the current lies along V, so the drop $IX_s$ is at a right angle to V. V, $IX_s$ and E make a right-angled triangle. The load angle lies between V and E.
 
 ### This question, step by step
-1. $3810\cdot\tan30° = 2200$ V; ÷ 30: 73.3 A
-2. $3\cdot3810\cdot73.3 = 838$ kW. Option **(C)**.
+1. $\tan30^\circ = \dfrac{IX_s}{V}$. $V = \dfrac{6600}{\sqrt3} = 3810.5$ V.
+2. $IX_s = 3810.5\times0.5774 = 2200$ V, $I = 73.3$ A.
+3. $P = 3\times3810.5\times73.3 = $ **838.3 kW**, option **(C)**.
 
 ### Why not the others
-- **(B) 726** takes $E = V$: $\dfrac{V^2}{X}\sin\delta$. The great trap.
-- **(A)** half. **(D)** no.
+- **(B) 726** uses $\dfrac{V^2}{X}\sin30^\circ$: one thinks that E = V. This is the main trap. At unity power factor E is longer than V: $\dfrac{V}{\cos30^\circ}$.
+- **(D) 1452** is $\dfrac{V^2}{X}$ without the sine.
+- **(A) 419.2** is half.
+
+A short formula: $P = \dfrac{V_L^2}{X_s}\tan\delta = \dfrac{43.56}{30}\times0.5774 = 0.838$ MW ✓. With the line voltage it already gives all three phases.
+
+Why does it hold? $\dfrac{EV}{X}\sin\delta$ with $E = \dfrac{V}{\cos\delta}$ gives $\dfrac{V^2}{X}\tan\delta$ ✓.
+
+$E_{line} = \dfrac{6600}{0.866} = 7621$ V.
 
 ```remember
-**At unity: P = V² tan δ ÷ X** (line voltage).
+Unity power factor: $P = \dfrac{V_L^2}{X}\tan\delta$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 837, nat_max = 839.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49756,18 +49826,41 @@ Unity power factor: $V$, $XI$ and $E$ form a right triangle. So the drop is $V\t
 ', '**Answer: (B) 66.48.**
 
 ### The idea
-Four poles: 2° on the shaft are **4°** electrically. Two equal arrows, 4° apart: the gap between their tips drives the current.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Two things to see: the angle is given in **mechanical** degrees. And E and V have equal size.
+
+```formula
+electrical angle $= \dfrac P2\times$ mechanical angle
+```
 
 ### This question, step by step
-1. $2\cdot1905\cdot\sin2° = 133$ V
-2. $\dfrac{133}{2} = 66.5$ A. Option **(B)**.
+1. 4 poles: $\delta = 2\times2^\circ = 4^\circ$.
+2. $V = E = \dfrac{3300}{\sqrt3} = 1905$ V.
+3. Two equal sides with 4° between them. The third side: $2\times1905\times\sin2^\circ = 133$ V.
+4. $I = \dfrac{133}{2} = $ **66.5 A**, option **(B)**.
 
 ### Why not the others
-- **(A) 33.2** with 2° electrical. The great trap.
-- **(D)** the volts. **(C)** no.
+- **(A) 33.24** takes 2° as the electrical angle. This is the main trap.
+- **(D) 132.9** is the voltage; the division by $X_s$ is missing.
+- **(C) 95.25** has no clear base.
+
+For small angles it is even simpler: angle in radians times V: $0.0698\times1905 = 133$ ✓.
+
+Why does the rotor fall back? A load pulls at the shaft. The rotor goes on turning with the same speed, but stays a little behind. Like a rubber band between field and rotor, which is stretched.
+
+Power: $\dfrac{3\times1905^2}{2}\sin4^\circ = 380$ kW. The power factor is $\cos2^\circ$, nearly 1.
+
+With 4 poles the electrical field makes two full periods in one turn of the shaft. So each mechanical degree counts twice.
 
 ```remember
-**Electrical angle = pole pairs × shaft angle.**
+First **mechanical → electrical** (× P/2).
 ```
 ', 'READY', 'NAT', 66.3, 66.7, 1, 'UNVERIFIED', 'gate-2025-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49775,18 +49868,41 @@ Four poles: 2° on the shaft are **4°** electrically. Two equal arrows, 4° apa
 ', solution_md = '**Answer: (B) 66.48.**
 
 ### The idea
-Four poles: 2° on the shaft are **4°** electrically. Two equal arrows, 4° apart: the gap between their tips drives the current.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Two things to see: the angle is given in **mechanical** degrees. And E and V have equal size.
+
+```formula
+electrical angle $= \dfrac P2\times$ mechanical angle
+```
 
 ### This question, step by step
-1. $2\cdot1905\cdot\sin2° = 133$ V
-2. $\dfrac{133}{2} = 66.5$ A. Option **(B)**.
+1. 4 poles: $\delta = 2\times2^\circ = 4^\circ$.
+2. $V = E = \dfrac{3300}{\sqrt3} = 1905$ V.
+3. Two equal sides with 4° between them. The third side: $2\times1905\times\sin2^\circ = 133$ V.
+4. $I = \dfrac{133}{2} = $ **66.5 A**, option **(B)**.
 
 ### Why not the others
-- **(A) 33.2** with 2° electrical. The great trap.
-- **(D)** the volts. **(C)** no.
+- **(A) 33.24** takes 2° as the electrical angle. This is the main trap.
+- **(D) 132.9** is the voltage; the division by $X_s$ is missing.
+- **(C) 95.25** has no clear base.
+
+For small angles it is even simpler: angle in radians times V: $0.0698\times1905 = 133$ ✓.
+
+Why does the rotor fall back? A load pulls at the shaft. The rotor goes on turning with the same speed, but stays a little behind. Like a rubber band between field and rotor, which is stretched.
+
+Power: $\dfrac{3\times1905^2}{2}\sin4^\circ = 380$ kW. The power factor is $\cos2^\circ$, nearly 1.
+
+With 4 poles the electrical field makes two full periods in one turn of the shaft. So each mechanical degree counts twice.
 
 ```remember
-**Electrical angle = pole pairs × shaft angle.**
+First **mechanical → electrical** (× P/2).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 66.3, nat_max = 66.7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49965,17 +50081,28 @@ Line values: $P_{max} = E_LV_L/X_s$, no 3. Phase values: $P_{max} = 3E_{ph}V_{ph
 ', '**Answer: (B) 45.**
 
 ### The idea
-Reluctance torque pulls the iron into line twice per turn: it goes with $\sin2\delta$.
+In a salient-pole machine two forces pull at the rotor:
 
-### This question
-$2\delta = 90°$: 45°. Option **(B)**.
+1. The magnet (field current): torque $\propto \sin\delta$. Greatest at 90°.
+2. The **iron** itself: the poles want to stand in the field, even without field current. This is the reluctance torque: $\propto \sin2\delta$.
+
+### This question, step by step
+1. $\sin2\delta$ is greatest at $2\delta = 90^\circ$.
+2. $\delta = $ **45°**, option **(B)**.
 
 ### Why not the others
-- **(D) 90** the part from the field winding. The great trap.
-- **(C)** both together lie somewhere here. **(A)** zero there.
+- **(D) 90°** is the main trap: this is for the torque of the field alone.
+- **(A) 0°**: here both are zero. The poles stand just in the field and are content.
+- **(C) 60°** lies near the maximum of the **total** torque: it is between 45° and 90°, depending on the field current. But only the reluctance part is asked.
+
+Why the double angle? An iron pole does not know north and south. After a half turn it looks the same. So the torque repeats twice in each turn. At 90° the pole stands across, and it does not know to which side to turn: torque zero.
+
+The formula: $\dfrac{V^2}{2}\left(\dfrac{1}{X_q} - \dfrac{1}{X_d}\right)\sin2\delta$. For a round rotor $X_d = X_q$, so there is no such torque.
+
+A motor that uses only this torque is the reluctance motor.
 
 ```remember
-**Field: sin δ. Reluctance: sin 2δ.**
+Iron: **2δ**, so 45°. Magnet: δ, so 90°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49983,17 +50110,28 @@ $2\delta = 90°$: 45°. Option **(B)**.
 ', solution_md = '**Answer: (B) 45.**
 
 ### The idea
-Reluctance torque pulls the iron into line twice per turn: it goes with $\sin2\delta$.
+In a salient-pole machine two forces pull at the rotor:
 
-### This question
-$2\delta = 90°$: 45°. Option **(B)**.
+1. The magnet (field current): torque $\propto \sin\delta$. Greatest at 90°.
+2. The **iron** itself: the poles want to stand in the field, even without field current. This is the reluctance torque: $\propto \sin2\delta$.
+
+### This question, step by step
+1. $\sin2\delta$ is greatest at $2\delta = 90^\circ$.
+2. $\delta = $ **45°**, option **(B)**.
 
 ### Why not the others
-- **(D) 90** the part from the field winding. The great trap.
-- **(C)** both together lie somewhere here. **(A)** zero there.
+- **(D) 90°** is the main trap: this is for the torque of the field alone.
+- **(A) 0°**: here both are zero. The poles stand just in the field and are content.
+- **(C) 60°** lies near the maximum of the **total** torque: it is between 45° and 90°, depending on the field current. But only the reluctance part is asked.
+
+Why the double angle? An iron pole does not know north and south. After a half turn it looks the same. So the torque repeats twice in each turn. At 90° the pole stands across, and it does not know to which side to turn: torque zero.
+
+The formula: $\dfrac{V^2}{2}\left(\dfrac{1}{X_q} - \dfrac{1}{X_d}\right)\sin2\delta$. For a round rotor $X_d = X_q$, so there is no such torque.
+
+A motor that uses only this torque is the reluctance motor.
 
 ```remember
-**Field: sin δ. Reluctance: sin 2δ.**
+Iron: **2δ**, so 45°. Magnet: δ, so 90°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -50246,21 +50384,38 @@ machine?
 ', '**Answer: (C) Stator current increases, power factor becomes lagging, load angle decreases.**
 
 ### The idea
-The turbine sets P, the field sets Q. More field: P stays, Q is added.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
+
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
 
 ### This question, step by step
-1. Current: useful part + reactive part: larger
-2. Generator gives Q: lagging
-3. $E\sin\delta$ constant, $E$ larger: δ smaller
-
-Option **(C)**.
+1. The turbine gives the power. It has not changed: P stays 50 MW. So the active part of the current stays.
+2. More field: the generator now also gives reactive power. **Lagging** (as seen from a generator).
+3. An additional reactive current: the total current **increases**. (At unity it was the smallest.)
+4. $P = \dfrac{EV}{X}\sin\delta$ stays, E grows, so $\sin\delta$ must fall: the angle **decreases**.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** angle unchanged. The great trap.
-- **(D)** leading: for a motor. **(B)** current was already at its lowest.
+- **(A)** has the first two right, but the angle "the same". This is the main trap.
+- **(D)** leading: that would be a motor.
+- **(B)** the current cannot get smaller than at unity.
+
+So check each of the three words by itself. One wrong word is enough to throw an option away.
+
+Three different handles on a generator:
+
+| Handle | changes |
+|---|---|
+| more steam | P, and the angle grows |
+| more field | Q, and the angle gets smaller |
+| net | sets voltage and frequency |
+
+A stronger field makes the machine more stable: the "rubber band" between rotor and net gets stiffer. That is why the regulator raises the field quickly after a fault.
 
 ```remember
-**More field = stiffer coupling = smaller angle = more stable.**
+More field: **Q up, I up, δ down**, P the same.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -50272,21 +50427,38 @@ machine?
 ', solution_md = '**Answer: (C) Stator current increases, power factor becomes lagging, load angle decreases.**
 
 ### The idea
-The turbine sets P, the field sets Q. More field: P stays, Q is added.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
+
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
 
 ### This question, step by step
-1. Current: useful part + reactive part: larger
-2. Generator gives Q: lagging
-3. $E\sin\delta$ constant, $E$ larger: δ smaller
-
-Option **(C)**.
+1. The turbine gives the power. It has not changed: P stays 50 MW. So the active part of the current stays.
+2. More field: the generator now also gives reactive power. **Lagging** (as seen from a generator).
+3. An additional reactive current: the total current **increases**. (At unity it was the smallest.)
+4. $P = \dfrac{EV}{X}\sin\delta$ stays, E grows, so $\sin\delta$ must fall: the angle **decreases**.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** angle unchanged. The great trap.
-- **(D)** leading: for a motor. **(B)** current was already at its lowest.
+- **(A)** has the first two right, but the angle "the same". This is the main trap.
+- **(D)** leading: that would be a motor.
+- **(B)** the current cannot get smaller than at unity.
+
+So check each of the three words by itself. One wrong word is enough to throw an option away.
+
+Three different handles on a generator:
+
+| Handle | changes |
+|---|---|
+| more steam | P, and the angle grows |
+| more field | Q, and the angle gets smaller |
+| net | sets voltage and frequency |
+
+A stronger field makes the machine more stable: the "rubber band" between rotor and net gets stiffer. That is why the regulator raises the field quickly after a fault.
 
 ```remember
-**More field = stiffer coupling = smaller angle = more stable.**
+More field: **Q up, I up, δ down**, P the same.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -50331,17 +50503,35 @@ answer.)
 ', '**Answer: (A) Voltmeter and synchroscope.**
 
 ### The idea
-Before closing the switch must match: voltage, frequency, phase. The voltmeter shows the first, the synchroscope the other two.
+Before the switch between a generator and the net is closed, four things must be equal. Otherwise there is a hard knock and a large current.
 
-### This question
-Option **(A)**.
+| Condition | How to see it |
+|---|---|
+| voltage | **voltmeter** |
+| frequency | synchroscope (the pointer stands still) |
+| phase angle | synchroscope (the pointer is at 12 o''clock) |
+| phase sequence | checked once at the installation, or with lamps |
+
+### This question, step by step
+1. Voltage: a voltmeter.
+2. Frequency and angle: a synchroscope.
+3. **Voltmeter and synchroscope**, option **(A)**.
 
 ### Why not the others
-- **(B)** does not show the voltage. The great trap.
-- **(C)** no power flows yet. **(D)** strobe: speed only.
+- **(B)** synchroscope only is the main trap. It does not show the size of the voltages.
+- **(C)** a wattmeter shows something only after closing.
+- **(D)** a stroboscope measures speed, but not exactly enough.
+
+```watchout
+In the paper several answers could be ticked. Here it is a single one.
+```
+
+In practice one closes when the pointer turns **slowly** in the direction "fast", just before 12 o''clock. Then the generator is a little too fast and takes on a small load at once. If it were too slow, it would run as a motor for a moment, and the protection might switch off.
+
+Small stations used three lamps: dark = in phase.
 
 ```remember
-**Pointer turns slowly in the *fast* direction, close just before 12 o''clock.** The phase sequence is checked once at installation.
+**Size** with the voltmeter, **angle and frequency** with the synchroscope.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -50350,17 +50540,35 @@ answer.)
 ', solution_md = '**Answer: (A) Voltmeter and synchroscope.**
 
 ### The idea
-Before closing the switch must match: voltage, frequency, phase. The voltmeter shows the first, the synchroscope the other two.
+Before the switch between a generator and the net is closed, four things must be equal. Otherwise there is a hard knock and a large current.
 
-### This question
-Option **(A)**.
+| Condition | How to see it |
+|---|---|
+| voltage | **voltmeter** |
+| frequency | synchroscope (the pointer stands still) |
+| phase angle | synchroscope (the pointer is at 12 o''clock) |
+| phase sequence | checked once at the installation, or with lamps |
+
+### This question, step by step
+1. Voltage: a voltmeter.
+2. Frequency and angle: a synchroscope.
+3. **Voltmeter and synchroscope**, option **(A)**.
 
 ### Why not the others
-- **(B)** does not show the voltage. The great trap.
-- **(C)** no power flows yet. **(D)** strobe: speed only.
+- **(B)** synchroscope only is the main trap. It does not show the size of the voltages.
+- **(C)** a wattmeter shows something only after closing.
+- **(D)** a stroboscope measures speed, but not exactly enough.
+
+```watchout
+In the paper several answers could be ticked. Here it is a single one.
+```
+
+In practice one closes when the pointer turns **slowly** in the direction "fast", just before 12 o''clock. Then the generator is a little too fast and takes on a small load at once. If it were too slow, it would run as a motor for a moment, and the protection might switch off.
+
+Small stations used three lamps: dark = in phase.
 
 ```remember
-**Pointer turns slowly in the *fast* direction, close just before 12 o''clock.** The phase sequence is checked once at installation.
+**Size** with the voltmeter, **angle and frequency** with the synchroscope.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

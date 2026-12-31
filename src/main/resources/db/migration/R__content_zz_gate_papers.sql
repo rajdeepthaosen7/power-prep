@@ -4519,17 +4519,25 @@ figure is
 ', '**Answer: (C) [−1].**
 
 ### The idea
-As many states as integrators. Here one: so $A$ is a single number.
+The size of the matrix A is the **number of integrators**: each integrator remembers one value. Here there is only one.
 
-### This question
-$\dot x = 3r-x$: $A = [-1]$. Option **(C)**.
+### This question, step by step
+1. Take the output of the integrator as the state: x = c.
+2. Its input is $\dot x = 3r - c = -x + 3r$.
+3. So $A = [-1]$, $B = [3]$. Option **(C)**.
 
 ### Why not the others
-- **(D) [3]** is $B$. The great trap.
-- **(A)**, **(B)** two states: too many.
+- **(D)** [3] is B. This is the main trap: the 3 stands so clearly in the picture. But it only multiplies the input.
+- **(A)** and **(B)** are 2 × 2: they need two integrators.
+
+"The matrix A of **any** state-space equations": one may choose the state in different ways, for example x = 5c. Then B and C change, but A stays [−1]. For larger systems A may look different, but its eigenvalues are always the same.
+
+Test with the transfer function: $\dfrac{C}{R} = 3\times\dfrac{1/s}{1 + 1/s} = \dfrac{3}{s + 1}$. The pole is −1 ✓. The eigenvalue of A must be the pole.
+
+So a very short way: find the pole of the closed loop. For a first-order system A **is** the pole.
 
 ```remember
-**What comes back to the integrator is A, what comes from outside is B.**
+Integrators = **size of A**. First order: A = pole.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4540,17 +4548,25 @@ figure is
 ', solution_md = '**Answer: (C) [−1].**
 
 ### The idea
-As many states as integrators. Here one: so $A$ is a single number.
+The size of the matrix A is the **number of integrators**: each integrator remembers one value. Here there is only one.
 
-### This question
-$\dot x = 3r-x$: $A = [-1]$. Option **(C)**.
+### This question, step by step
+1. Take the output of the integrator as the state: x = c.
+2. Its input is $\dot x = 3r - c = -x + 3r$.
+3. So $A = [-1]$, $B = [3]$. Option **(C)**.
 
 ### Why not the others
-- **(D) [3]** is $B$. The great trap.
-- **(A)**, **(B)** two states: too many.
+- **(D)** [3] is B. This is the main trap: the 3 stands so clearly in the picture. But it only multiplies the input.
+- **(A)** and **(B)** are 2 × 2: they need two integrators.
+
+"The matrix A of **any** state-space equations": one may choose the state in different ways, for example x = 5c. Then B and C change, but A stays [−1]. For larger systems A may look different, but its eigenvalues are always the same.
+
+Test with the transfer function: $\dfrac{C}{R} = 3\times\dfrac{1/s}{1 + 1/s} = \dfrac{3}{s + 1}$. The pole is −1 ✓. The eigenvalue of A must be the pole.
+
+So a very short way: find the pole of the closed loop. For a first-order system A **is** the pole.
 
 ```remember
-**What comes back to the integrator is A, what comes from outside is B.**
+Integrators = **size of A**. First order: A = pole.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6529,17 +6545,35 @@ Capacitors block DC. So an open capacitor leaves all DC voltages normal and only
 ', '**Answer: (A) 1.**
 
 ### The idea
-At the plus input three equal resistors meet: the mean of 2, −1 and 0. Then amplify.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac13\cdot(1+2) = 1$ V. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+First the voltage at the plus input. Then times the gain.
+
+### This question, step by step
+1. Three equal resistors meet there: to 2 V, to −1 V, and to 0 V. With equal resistors the voltage is the **mean**: $\dfrac{2 - 1 + 0}{3} = \dfrac13$ V.
+2. Gain: $1 + \dfrac{2R}{R} = 3$.
+3. $V_0 = 3\times\dfrac13 = $ **1 V**, option **(A)**.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-- **(B) 1.5** mean of only two. The great trap: the resistor to ground counts.
-- **(C)**, **(D)** no.
+- **(B) 1.5** forgets the resistor to ground: mean of two values, 0.5, times 3. This is the main trap. A connection to 0 V also counts!
+- **(D) −1** would be the inverting adder.
+- **(C) 3** is only the gain.
+
+So the circuit gives exactly $V_1 + V_2$. The three in the mean and the three in the gain cancel. It was designed so.
+
+Compare with the inverting adder: there the inputs do not disturb each other, because the node is at 0 V. Here they do: if one input is taken away, the other one gets another weight. For this reason the inverting adder is used more often.
 
 ```remember
-**Equal resistors: mean value.**
+Equal resistors at a node: **mean value**, ground included.
 ```
 ', 'READY', 'NAT', 1, 1, 2, 'REVIEWED', 'gate1994-q4.15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6549,17 +6583,35 @@ $\dfrac13\cdot(1+2) = 1$ V. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.**
 
 ### The idea
-At the plus input three equal resistors meet: the mean of 2, −1 and 0. Then amplify.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac13\cdot(1+2) = 1$ V. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+First the voltage at the plus input. Then times the gain.
+
+### This question, step by step
+1. Three equal resistors meet there: to 2 V, to −1 V, and to 0 V. With equal resistors the voltage is the **mean**: $\dfrac{2 - 1 + 0}{3} = \dfrac13$ V.
+2. Gain: $1 + \dfrac{2R}{R} = 3$.
+3. $V_0 = 3\times\dfrac13 = $ **1 V**, option **(A)**.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-- **(B) 1.5** mean of only two. The great trap: the resistor to ground counts.
-- **(C)**, **(D)** no.
+- **(B) 1.5** forgets the resistor to ground: mean of two values, 0.5, times 3. This is the main trap. A connection to 0 V also counts!
+- **(D) −1** would be the inverting adder.
+- **(C) 3** is only the gain.
+
+So the circuit gives exactly $V_1 + V_2$. The three in the mean and the three in the gain cancel. It was designed so.
+
+Compare with the inverting adder: there the inputs do not disturb each other, because the node is at 0 V. Here they do: if one input is taken away, the other one gets another weight. For this reason the inverting adder is used more often.
 
 ```remember
-**Equal resistors: mean value.**
+Equal resistors at a node: **mean value**, ground included.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q4.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7444,16 +7496,25 @@ A practical R-C sinusoidal oscillator is built using a positive feedback amplifi
 ', '**Answer: (B) False.**
 
 ### The idea
-Slightly less than 1: each round the wave gets smaller and dies. A practical oscillator takes slightly **more** than 1; the amplifier''s own limits then hold it.
+An oscillator feeds itself: the output comes back to the input, in the right phase, and is amplified again. Once round the loop the signal must come back at least as large as it was.
 
-### This question
-False. Option **(B)**.
+### This question, step by step
+1. Loop gain below 1: at each turn it gets smaller. It dies out.
+2. Exactly 1: it stays. But no part is so exact, and it cannot start by itself.
+3. **Slightly above 1**: it grows out of the noise, until the amplifier can no more. Then the gain falls by itself to 1.
+4. The sentence says "slightly **less**": **false**, option **(B)**.
 
 ### Why not the others
-**(A)** the great trap: "exactly 1" is the ideal, so "slightly less" sounds near enough.
+- **(A)** True is the main trap: the whole sentence sounds right, only one word is wrong.
+
+A swing helps: push it a little more than it loses by friction, and it swings higher and higher, until the push is just enough. Push less, and it comes to rest.
+
+With numbers: Wien bridge: the network brings back one third. So the amplifier needs a gain of 3. One takes 3.1.
+
+If the gain is far too large, the sine is cut off at the top and becomes a square wave. So a good oscillator has a part that lowers the gain when the signal grows: a lamp, a thermistor or two diodes.
 
 ```remember
-**Start above 1, settle at 1.**
+Loop gain **slightly above 1** to start, then 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7463,16 +7524,25 @@ A practical R-C sinusoidal oscillator is built using a positive feedback amplifi
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-Slightly less than 1: each round the wave gets smaller and dies. A practical oscillator takes slightly **more** than 1; the amplifier''s own limits then hold it.
+An oscillator feeds itself: the output comes back to the input, in the right phase, and is amplified again. Once round the loop the signal must come back at least as large as it was.
 
-### This question
-False. Option **(B)**.
+### This question, step by step
+1. Loop gain below 1: at each turn it gets smaller. It dies out.
+2. Exactly 1: it stays. But no part is so exact, and it cannot start by itself.
+3. **Slightly above 1**: it grows out of the noise, until the amplifier can no more. Then the gain falls by itself to 1.
+4. The sentence says "slightly **less**": **false**, option **(B)**.
 
 ### Why not the others
-**(A)** the great trap: "exactly 1" is the ideal, so "slightly less" sounds near enough.
+- **(A)** True is the main trap: the whole sentence sounds right, only one word is wrong.
+
+A swing helps: push it a little more than it loses by friction, and it swings higher and higher, until the push is just enough. Push less, and it comes to rest.
+
+With numbers: Wien bridge: the network brings back one third. So the amplifier needs a gain of 3. One takes 3.1.
+
+If the gain is far too large, the sine is cut off at the top and becomes a square wave. So a good oscillator has a part that lowers the gain when the signal grows: a lamp, a thermistor or two diodes.
 
 ```remember
-**Start above 1, settle at 1.**
+Loop gain **slightly above 1** to start, then 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7500,16 +7570,32 @@ An analog comparator is a high-gain amplifier whose output is always either in p
 ', '**Answer: (A) True.**
 
 ### The idea
-With a gain of 100 000, a tenth of a millivolt already drives the output to its end.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Without feedback nothing holds it in between: true. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A comparator has no feedback. It answers only one question: which input is higher? Yes or no, high or low.
+
+### This question, step by step
+1. Gain $10^5$, limits ±15 V: the output is already full at a difference of $\dfrac{15}{10^5} = 0.15$ mV.
+2. In practice the difference is always larger than this.
+3. So the output is always at the positive or the negative limit. **True**, option **(A)**.
 
 ### Why not the others
-**(B)** in theory at exact equality; the great trap: in practice it never stays there.
+- **(B)** False: one could say "for a moment, during switching, it lies in between". This is the main trap for a very careful reader. It is right, but the sentence describes the resting states.
+- Or one thinks of an amplifier with feedback, whose output follows the input.
+
+A balance with two pans is a good picture: the smallest difference makes it tip fully to one side.
+
+The weakness: if the input is just at the limit and trembles a little (noise), the output jumps to and fro. The remedy is a small **positive** feedback: then it is a Schmitt trigger, with two different limits.
+
+An A/D converter of the fast type (flash) consists of many comparators side by side: 255 for 8 bits.
 
 ```remember
-**Comparator: a 1-bit ADC.**
+Comparator: only **two** output values.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7519,16 +7605,32 @@ An analog comparator is a high-gain amplifier whose output is always either in p
 ', solution_md = '**Answer: (A) True.**
 
 ### The idea
-With a gain of 100 000, a tenth of a millivolt already drives the output to its end.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Without feedback nothing holds it in between: true. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A comparator has no feedback. It answers only one question: which input is higher? Yes or no, high or low.
+
+### This question, step by step
+1. Gain $10^5$, limits ±15 V: the output is already full at a difference of $\dfrac{15}{10^5} = 0.15$ mV.
+2. In practice the difference is always larger than this.
+3. So the output is always at the positive or the negative limit. **True**, option **(A)**.
 
 ### Why not the others
-**(B)** in theory at exact equality; the great trap: in practice it never stays there.
+- **(B)** False: one could say "for a moment, during switching, it lies in between". This is the main trap for a very careful reader. It is right, but the sentence describes the resting states.
+- Or one thinks of an amplifier with feedback, whose output follows the input.
+
+A balance with two pans is a good picture: the smallest difference makes it tip fully to one side.
+
+The weakness: if the input is just at the limit and trembles a little (noise), the output jumps to and fro. The remedy is a small **positive** feedback: then it is a Schmitt trigger, with two different limits.
+
+An A/D converter of the fast type (flash) consists of many comparators side by side: 255 for 8 bits.
 
 ```remember
-**Comparator: a 1-bit ADC.**
+Comparator: only **two** output values.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10458,17 +10560,31 @@ Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Genera
 ', '**Answer: (A) A-Q, B-P, C-U, D-T, E-S.**
 
 ### The idea
-**Buchholz:** gas in the oil: transformer. **Translay:** pilot wire: feeder. **Carrier:** signal over the line itself: long line. **Directional:** current from both sides: ring main. **Negative sequence:** heats the rotor: generator.
+For each relay ask: which **special** property does it have, and who needs it?
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. Buchholz: notices gas bubbles in oil. Only a **transformer** has oil. A-Q.
+2. Translay: compares both ends over a pair of wires. Good for a **feeder** of a few kilometres. B-P.
+3. Carrier: compares both ends over a high-frequency signal on the line itself. For **long** lines, where extra wires would be too dear. C-U.
+4. Directional overcurrent: knows from where the current comes. Needed in a **ring**. D-T.
+5. Negative sequence: notices uneven load, which heats the rotor of a **generator**. E-S.
+6. Option **(A)**.
+
+```watchout
+The paper asked for pairs. These four options are ours.
+```
 
 ### Why not the others
-- **(B)** directional on a radial line: current comes only from one side. The great trap.
-- **(C)**, **(D)** exchanged pairs.
+- **(B)** D-R is the main trap: in a radial distributor the current can come from one side only. A plain overcurrent relay with time steps is enough.
+- **(D)** exchanges B and C.
+- **(C)** exchanges transformer and generator.
+
+"Radial distributor" is left over: there are six places and five relays.
+
+Fast choice: Buchholz-transformer is known to all: (C) falls. Carrier-long line: (D) falls. Then only the question ring or radial.
 
 ```remember
-**Short: pilot wire. Long: carrier.** (The combined options are ours.)
+Direction needed = current can come from **two sides** = ring.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1995-q3.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10481,17 +10597,31 @@ Most suited for: (P) Feeder, (Q) Transformer, (R) Radial distributor, (S) Genera
 ', solution_md = '**Answer: (A) A-Q, B-P, C-U, D-T, E-S.**
 
 ### The idea
-**Buchholz:** gas in the oil: transformer. **Translay:** pilot wire: feeder. **Carrier:** signal over the line itself: long line. **Directional:** current from both sides: ring main. **Negative sequence:** heats the rotor: generator.
+For each relay ask: which **special** property does it have, and who needs it?
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. Buchholz: notices gas bubbles in oil. Only a **transformer** has oil. A-Q.
+2. Translay: compares both ends over a pair of wires. Good for a **feeder** of a few kilometres. B-P.
+3. Carrier: compares both ends over a high-frequency signal on the line itself. For **long** lines, where extra wires would be too dear. C-U.
+4. Directional overcurrent: knows from where the current comes. Needed in a **ring**. D-T.
+5. Negative sequence: notices uneven load, which heats the rotor of a **generator**. E-S.
+6. Option **(A)**.
+
+```watchout
+The paper asked for pairs. These four options are ours.
+```
 
 ### Why not the others
-- **(B)** directional on a radial line: current comes only from one side. The great trap.
-- **(C)**, **(D)** exchanged pairs.
+- **(B)** D-R is the main trap: in a radial distributor the current can come from one side only. A plain overcurrent relay with time steps is enough.
+- **(D)** exchanges B and C.
+- **(C)** exchanges transformer and generator.
+
+"Radial distributor" is left over: there are six places and five relays.
+
+Fast choice: Buchholz-transformer is known to all: (C) falls. Carrier-long line: (D) falls. Then only the question ring or radial.
 
 ```remember
-**Short: pilot wire. Long: carrier.** (The combined options are ours.)
+Direction needed = current can come from **two sides** = ring.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q3.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12614,17 +12744,24 @@ An oxide layer at the gate → voltage control → simple, cheap gate circuit. O
 ', '**Answer: (D) cycloconverter.**
 
 ### The idea
-A triac conducts both ways and turns off only when the current passes zero. So it needs AC at its input, and a load with current both ways.
+A **triac** is two thyristors in one body, one for each direction. It is a switch for **ac**. It has one weakness: one can switch it on, but not off. It goes off by itself when the current passes through zero.
 
-### This question
-Only the cycloconverter goes from AC to AC. Option **(D)**.
+So ask: is there an ac supply that brings the current to zero?
+
+### This question, step by step
+1. (D) Cycloconverter: ac in, ac of a lower frequency out. The mains brings the current to zero. Both directions are needed ✓.
 
 ### Why not the others
-- **(B)** rectifier: needs just one direction. The great trap.
-- **(A)**, **(C)** live on DC: it would never turn off.
+- **(A)** Inverter: dc at the input. Nobody brings the current to zero. One needs devices that can be switched off (or a forced circuit).
+- **(C)** Chopper: also dc. The same problem. This is the main trap: "multiquadrant" sounds like both directions.
+- **(B)** Rectifier: must conduct in only **one** direction. A triac would also let the wrong half through.
+
+Where is it really used? Light dimmers, fan regulators, heaters, small ac motors. For large power one takes two single thyristors, because a triac is slower: with a coil in the load the voltage comes back very quickly after zero, and the triac may start again by itself.
+
+"Can be used only in" is a bit too strong: the usual use, the ac voltage controller, is not in the list.
 
 ```remember
-**Triac: AC in, AC out.** Fans, dimmers.
+Triac: **ac to ac** only.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12632,17 +12769,24 @@ Only the cycloconverter goes from AC to AC. Option **(D)**.
 ', solution_md = '**Answer: (D) cycloconverter.**
 
 ### The idea
-A triac conducts both ways and turns off only when the current passes zero. So it needs AC at its input, and a load with current both ways.
+A **triac** is two thyristors in one body, one for each direction. It is a switch for **ac**. It has one weakness: one can switch it on, but not off. It goes off by itself when the current passes through zero.
 
-### This question
-Only the cycloconverter goes from AC to AC. Option **(D)**.
+So ask: is there an ac supply that brings the current to zero?
+
+### This question, step by step
+1. (D) Cycloconverter: ac in, ac of a lower frequency out. The mains brings the current to zero. Both directions are needed ✓.
 
 ### Why not the others
-- **(B)** rectifier: needs just one direction. The great trap.
-- **(A)**, **(C)** live on DC: it would never turn off.
+- **(A)** Inverter: dc at the input. Nobody brings the current to zero. One needs devices that can be switched off (or a forced circuit).
+- **(C)** Chopper: also dc. The same problem. This is the main trap: "multiquadrant" sounds like both directions.
+- **(B)** Rectifier: must conduct in only **one** direction. A triac would also let the wrong half through.
+
+Where is it really used? Light dimmers, fan regulators, heaters, small ac motors. For large power one takes two single thyristors, because a triac is slower: with a coil in the load the voltage comes back very quickly after zero, and the triac may start again by itself.
+
+"Can be used only in" is a bit too strong: the usual use, the ac voltage controller, is not in the list.
 
 ```remember
-**Triac: AC in, AC out.** Fans, dimmers.
+Triac: **ac to ac** only.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14267,17 +14411,31 @@ Two equal resistors into one point: take the **average**. Non-inverting gain: $1
 ', '**Answer: (A) $x/2$.**
 
 ### The idea
-Gain = feedback resistor ÷ input resistor. The switch takes away half of the feedback.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-From 2 to 1: half. Option **(A)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The feedback consists of two equal resistors in series. The switch lies across one of them. Closed, it makes this one disappear.
+
+### This question, step by step
+1. Open: $R_f = 2R$. Gain (size): $\dfrac{2R}{R} = 2 = x$.
+2. Closed: $R_f = R$. Gain: 1.
+3. $1 = $ **x/2**, option **(A)**.
 
 ### Why not the others
-- **(C)** the wrong way. The great trap.
-- **(B)**, **(D)** a size is never negative.
+- **(C)** 2x is the main trap: "one resistor less, more current, more gain". But the gain grows **with** the feedback resistor.
+- **(B)** and **(D)** are negative. A magnitude is never negative. They fall at once.
+
+Why does a larger feedback resistor give more gain? The input current is fixed: $\dfrac{V_{in}}{R}$. The same current has to flow through the feedback. A larger resistor needs a higher voltage for it. This voltage is the output.
+
+Such switches are used in measuring instruments to change the range. Notice that the switch lies in the feedback and not in the input. So the input resistance stays R, and the source notices nothing.
+
+With several switches and resistors, driven by a computer, one gets a programmable amplifier.
 
 ```remember
-**Less feedback resistance = more feedback = less gain.**
+Gain ∝ **R_f**. Half the feedback resistor, half the gain.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14287,17 +14445,31 @@ From 2 to 1: half. Option **(A)**.
 ', solution_md = '**Answer: (A) $x/2$.**
 
 ### The idea
-Gain = feedback resistor ÷ input resistor. The switch takes away half of the feedback.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-From 2 to 1: half. Option **(A)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The feedback consists of two equal resistors in series. The switch lies across one of them. Closed, it makes this one disappear.
+
+### This question, step by step
+1. Open: $R_f = 2R$. Gain (size): $\dfrac{2R}{R} = 2 = x$.
+2. Closed: $R_f = R$. Gain: 1.
+3. $1 = $ **x/2**, option **(A)**.
 
 ### Why not the others
-- **(C)** the wrong way. The great trap.
-- **(B)**, **(D)** a size is never negative.
+- **(C)** 2x is the main trap: "one resistor less, more current, more gain". But the gain grows **with** the feedback resistor.
+- **(B)** and **(D)** are negative. A magnitude is never negative. They fall at once.
+
+Why does a larger feedback resistor give more gain? The input current is fixed: $\dfrac{V_{in}}{R}$. The same current has to flow through the feedback. A larger resistor needs a higher voltage for it. This voltage is the output.
+
+Such switches are used in measuring instruments to change the range. Notice that the switch lies in the feedback and not in the input. So the input resistance stays R, and the source notices nothing.
+
+With several switches and resistors, driven by a computer, one gets a programmable amplifier.
 
 ```remember
-**Less feedback resistance = more feedback = less gain.**
+Gain ∝ **R_f**. Half the feedback resistor, half the gain.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15649,17 +15821,34 @@ paper gave no options; these four are ours.)
 ', '**Answer: (A) summing amplifier (adder); −3 V.**
 
 ### The idea
-Both currents meet at the 0 V point and go on together through the feedback resistor.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$1+2 = 3$ mA: −3 V. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The minus input is at 0 V. So each input pushes its own current into this point, without disturbing the other. Together they flow on through the feedback resistor.
+
+### This question, step by step
+1. Currents: $\dfrac{1\text{ V}}{1\text{k}} = 1$ mA and $\dfrac{2\text{ V}}{1\text{k}} = 2$ mA.
+2. Sum: 3 mA, through 1 kΩ: 3 V.
+3. The current flows from 0 V to the output, so the output is lower: **−3 V**.
+4. It is a **summing amplifier**: option **(A)**.
+
+```watchout
+The paper had two blanks and no options. These four are ours.
+```
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** +3 V has the sign wrong. This is the main trap.
+- **(C)** a subtractor needs one of the signals at the plus input.
+- **(D)** an integrator has a capacitor in the feedback.
+
+General form: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$. With different resistors each input gets its own weight. This is used in a mixing desk for music: each slider is such a resistor. And in a D/A converter: the resistors R, 2R, 4R, 8R give the weights of the bits.
 
 ```remember
-**The virtual ground keeps the inputs apart.** As in a sound mixer.
+Currents **add** at the virtual ground. Output negative.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1997-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15670,17 +15859,34 @@ paper gave no options; these four are ours.)
 ', solution_md = '**Answer: (A) summing amplifier (adder); −3 V.**
 
 ### The idea
-Both currents meet at the 0 V point and go on together through the feedback resistor.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$1+2 = 3$ mA: −3 V. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The minus input is at 0 V. So each input pushes its own current into this point, without disturbing the other. Together they flow on through the feedback resistor.
+
+### This question, step by step
+1. Currents: $\dfrac{1\text{ V}}{1\text{k}} = 1$ mA and $\dfrac{2\text{ V}}{1\text{k}} = 2$ mA.
+2. Sum: 3 mA, through 1 kΩ: 3 V.
+3. The current flows from 0 V to the output, so the output is lower: **−3 V**.
+4. It is a **summing amplifier**: option **(A)**.
+
+```watchout
+The paper had two blanks and no options. These four are ours.
+```
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** +3 V has the sign wrong. This is the main trap.
+- **(C)** a subtractor needs one of the signals at the plus input.
+- **(D)** an integrator has a capacitor in the feedback.
+
+General form: $V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2}\right)$. With different resistors each input gets its own weight. This is used in a mixing desk for music: each slider is such a resistor. And in a D/A converter: the resistors R, 2R, 4R, 8R give the weights of the bits.
 
 ```remember
-**The virtual ground keeps the inputs apart.** As in a sound mixer.
+Currents **add** at the virtual ground. Output negative.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17786,18 +17992,27 @@ operate at 0.75 A. The CTs have a ratio of 1000 : 5. What percentage of the alte
 ', '**Answer: (B) 88.2%.**
 
 ### The idea
-A fault near the neutral has little voltage behind it, so little current: the relay sleeps. That lower part stays unguarded.
+A fault near the outer end of the winding has the full phase voltage behind it and drives a large current. A fault near the **neutral** has hardly any voltage. It drives so little current that the relay does not notice it. So a piece near the neutral stays unprotected.
 
 ### This question, step by step
-1. $0.75\cdot200 = 150$ A; · 5 Ω = 750 V
-2. $\dfrac{750}{6351} = 11.8\%$ unguarded: 88.2% guarded. Option **(B)**.
+1. Current at which the relay starts, in the winding: $0.75\times\dfrac{1000}{5} = 150$ A.
+2. Phase voltage: $\dfrac{11\,000}{\sqrt3} = 6351$ V.
+3. Part x from the neutral: $\dfrac{x\times6351}{5} = 150$, so $x = 0.118$.
+4. Unprotected: 11.8%. Protected: **88.2%**, option **(B)**.
 
 ### Why not the others
-- **(D) 11.8** the unguarded part. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 11.8%** is the unprotected part. This is the main trap.
+- **(A) 85%** and **(C) 15%** are about the values with a slip in √3 or rounding.
+- With the line voltage: $x = 6.8\%$, protected 93.2%.
+
+How does one protect more? A smaller neutral resistance (more current), or a more sensitive relay. 100% can never be reached in this way. At the neutral itself the voltage is zero.
+
+Is a fault near the neutral then harmless? At first yes: little current. But if a second fault happens, it is a short circuit of a large part of the winding. So large generators have an additional protection, which looks at the third harmonic.
+
+The 10 MVA are not needed.
 
 ```remember
-**Faults near the neutral are rare and weak: one accepts it.**
+$x = \dfrac{I_{relay}\times CT\times R_n}{V_{ph}}$, then **1 − x**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17806,18 +18021,27 @@ operate at 0.75 A. The CTs have a ratio of 1000 : 5. What percentage of the alte
 ', solution_md = '**Answer: (B) 88.2%.**
 
 ### The idea
-A fault near the neutral has little voltage behind it, so little current: the relay sleeps. That lower part stays unguarded.
+A fault near the outer end of the winding has the full phase voltage behind it and drives a large current. A fault near the **neutral** has hardly any voltage. It drives so little current that the relay does not notice it. So a piece near the neutral stays unprotected.
 
 ### This question, step by step
-1. $0.75\cdot200 = 150$ A; · 5 Ω = 750 V
-2. $\dfrac{750}{6351} = 11.8\%$ unguarded: 88.2% guarded. Option **(B)**.
+1. Current at which the relay starts, in the winding: $0.75\times\dfrac{1000}{5} = 150$ A.
+2. Phase voltage: $\dfrac{11\,000}{\sqrt3} = 6351$ V.
+3. Part x from the neutral: $\dfrac{x\times6351}{5} = 150$, so $x = 0.118$.
+4. Unprotected: 11.8%. Protected: **88.2%**, option **(B)**.
 
 ### Why not the others
-- **(D) 11.8** the unguarded part. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 11.8%** is the unprotected part. This is the main trap.
+- **(A) 85%** and **(C) 15%** are about the values with a slip in √3 or rounding.
+- With the line voltage: $x = 6.8\%$, protected 93.2%.
+
+How does one protect more? A smaller neutral resistance (more current), or a more sensitive relay. 100% can never be reached in this way. At the neutral itself the voltage is zero.
+
+Is a fault near the neutral then harmless? At first yes: little current. But if a second fault happens, it is a short circuit of a large part of the winding. So large generators have an additional protection, which looks at the third harmonic.
+
+The 10 MVA are not needed.
 
 ```remember
-**Faults near the neutral are rare and weak: one accepts it.**
+$x = \dfrac{I_{relay}\times CT\times R_n}{V_{ph}}$, then **1 − x**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19086,17 +19310,30 @@ Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass fil
 ', '**Answer: (C) a-R, b-S, c-P.**
 
 ### The idea
-No feedback: comparator. Capacitor across the feedback: high tones are lost: low-pass. Capacitors in the way of the signal: low tones are blocked: high-pass.
+Three questions tell what an op-amp circuit does:
 
-### This question
-Option **(C)**.
+- Is there feedback at all? No: **comparator**.
+- Where is the capacitor? In the **feedback**: low-pass. In the **way of the signal**: high-pass.
+
+A capacitor is an open circuit for slow signals and a short for fast ones.
+
+### This question, step by step
+1. (a) No feedback, plus input at a fixed voltage: comparator, R.
+2. (b) Capacitor beside the feedback resistor. Fast signals: the feedback is shorted, the gain falls. Low-pass, S.
+3. (c) Two capacitors in series in the input. Slow signals cannot get through. High-pass, P.
+4. a-R, b-S, c-P: option **(C)**.
 
 ### Why not the others
-- **(B)** low and high swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** exchanges the two filters. This is the main trap.
+- **(A)** takes (a) as an amplifier. Without feedback it is none.
+- **(D)** takes (b) as an amplifier: true for slow signals, but the capacitor makes it a filter.
+
+Function Q (amplifier) is left over. Not each word has to be used.
+
+Circuit (c) has two capacitors: so a second-order filter (Sallen-Key). It cuts twice as steeply, 40 dB per decade. The op-amp is only a follower there.
 
 ```remember
-**Ask: what is C at 0 Hz (open) and at very high (wire)?**
+Capacitor in the **feedback**: low-pass. In **series**: high-pass.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19108,17 +19345,30 @@ Functions: (P) High-pass filter; (Q) Amplifier; (R) Comparator; (S) Low-pass fil
 ', solution_md = '**Answer: (C) a-R, b-S, c-P.**
 
 ### The idea
-No feedback: comparator. Capacitor across the feedback: high tones are lost: low-pass. Capacitors in the way of the signal: low tones are blocked: high-pass.
+Three questions tell what an op-amp circuit does:
 
-### This question
-Option **(C)**.
+- Is there feedback at all? No: **comparator**.
+- Where is the capacitor? In the **feedback**: low-pass. In the **way of the signal**: high-pass.
+
+A capacitor is an open circuit for slow signals and a short for fast ones.
+
+### This question, step by step
+1. (a) No feedback, plus input at a fixed voltage: comparator, R.
+2. (b) Capacitor beside the feedback resistor. Fast signals: the feedback is shorted, the gain falls. Low-pass, S.
+3. (c) Two capacitors in series in the input. Slow signals cannot get through. High-pass, P.
+4. a-R, b-S, c-P: option **(C)**.
 
 ### Why not the others
-- **(B)** low and high swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** exchanges the two filters. This is the main trap.
+- **(A)** takes (a) as an amplifier. Without feedback it is none.
+- **(D)** takes (b) as an amplifier: true for slow signals, but the capacitor makes it a filter.
+
+Function Q (amplifier) is left over. Not each word has to be used.
+
+Circuit (c) has two capacitors: so a second-order filter (Sallen-Key). It cuts twice as steeply, 40 dB per decade. The op-amp is only a follower there.
 
 ```remember
-**Ask: what is C at 0 Hz (open) and at very high (wire)?**
+Capacitor in the **feedback**: low-pass. In **series**: high-pass.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20797,19 +21047,28 @@ Stability = staying **in step**. Small slow change: steady-state stability. Sudd
 indicated in the figure,
 
 ![A radial feeder fed from the left has three sections with circuit breakers CB1-CB2, CB3-CB4 and CB5-CB6 in that order from the source; the fault F is between CB5 and CB6, in the last section](fig:q-gate1999-1-19)
-', '**Answer: (D) CB5 must trip before CB1, CB2, CB3 and CB4.**
+', '**Answer: (D) CB5 must be set to trip before CB1, CB2, CB3 and CB4 trip.**
 
 ### The idea
-The one nearest to the fault acts first, so that as few people as possible sit in the dark. The others wait as a reserve.
+**Selectivity**: only the breaker nearest to the fault should open, so that as few people as possible lose their supply. The others wait a little longer. They open only if the first one has failed (back-up).
 
-### This question
-CB5 just before the fault: first. Option **(D)**.
+### This question, step by step
+1. The fault is in the last section, between CB5 and CB6. The supply comes from the left.
+2. The fault current flows through CB1, CB2, CB3, CB4 and CB5. All of them feel it.
+3. Nearest to the fault on the side of the source: **CB5**. It must be the **first**.
+4. The others wait. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** let others go first: healthy sections lose supply. The trap: thinking from the source outward.
+- **(A)**, **(B)** and **(C)** all say "CB5 after …". This is wrong for each of them: then the healthy sections would be switched off first, and people near the source would sit in the dark. The main trap is only to read "before" and "after" too fast.
+
+The setting in practice: CB5 at once or 0.1 s, CB3 0.5 s, CB1 0.9 s. The step between two is about 0.3 to 0.5 s: time for the breaker to open, plus errors of the relay, plus a reserve.
+
+The disadvantage: the breaker nearest to the source waits longest. And just there the fault current is the largest! That is why one uses inverse relays (larger current, shorter time) or distance relays.
+
+CB6 at the far end does not feel anything in a radial line: no source behind it.
 
 ```remember
-**The nearer to the source, the longer the delay.** Its weakness: the largest faults wait longest.
+Nearest to the fault: **first**. Towards the source: later and later.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20817,19 +21076,28 @@ CB5 just before the fault: first. Option **(D)**.
 indicated in the figure,
 
 ![A radial feeder fed from the left has three sections with circuit breakers CB1-CB2, CB3-CB4 and CB5-CB6 in that order from the source; the fault F is between CB5 and CB6, in the last section](fig:q-gate1999-1-19)
-', solution_md = '**Answer: (D) CB5 must trip before CB1, CB2, CB3 and CB4.**
+', solution_md = '**Answer: (D) CB5 must be set to trip before CB1, CB2, CB3 and CB4 trip.**
 
 ### The idea
-The one nearest to the fault acts first, so that as few people as possible sit in the dark. The others wait as a reserve.
+**Selectivity**: only the breaker nearest to the fault should open, so that as few people as possible lose their supply. The others wait a little longer. They open only if the first one has failed (back-up).
 
-### This question
-CB5 just before the fault: first. Option **(D)**.
+### This question, step by step
+1. The fault is in the last section, between CB5 and CB6. The supply comes from the left.
+2. The fault current flows through CB1, CB2, CB3, CB4 and CB5. All of them feel it.
+3. Nearest to the fault on the side of the source: **CB5**. It must be the **first**.
+4. The others wait. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** let others go first: healthy sections lose supply. The trap: thinking from the source outward.
+- **(A)**, **(B)** and **(C)** all say "CB5 after …". This is wrong for each of them: then the healthy sections would be switched off first, and people near the source would sit in the dark. The main trap is only to read "before" and "after" too fast.
+
+The setting in practice: CB5 at once or 0.1 s, CB3 0.5 s, CB1 0.9 s. The step between two is about 0.3 to 0.5 s: time for the breaker to open, plus errors of the relay, plus a reserve.
+
+The disadvantage: the breaker nearest to the source waits longest. And just there the fault current is the largest! That is why one uses inverse relays (larger current, shorter time) or distance relays.
+
+CB6 at the far end does not feel anything in a radial line: no source behind it.
 
 ```remember
-**The nearer to the source, the longer the delay.** Its weakness: the largest faults wait longest.
+Nearest to the fault: **first**. Towards the source: later and later.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22813,17 +23081,32 @@ Flat then **up** = zero = $(1 + jf/f_1)$. Flat then **down** = pole = $1/(1 + jf
 ', '**Answer: (D) −1 V.**
 
 ### The idea
-The op-amp takes no current. So 1 mA must go on through the resistor, from 0 V down to the output.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$0-1 = -1$ V. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A source pushes 1 mA into the minus input. It cannot go into the op-amp. So it flows through the resistor to the output.
+
+### This question, step by step
+1. The minus input is at 0 V.
+2. 1 mA through 1 kΩ: 1 V is lost on the way.
+3. The current flows **from** the input **to** the output. So the output is lower: **−1 V**, option **(D)**.
 
 ### Why not the others
-- **(C) +1** the sign. The great trap.
-- **(A)**, **(B)** only when overloaded.
+- **(C) +1 V** has the direction wrong. This is the main trap. Current flows from high to low.
+- **(B) −5 V** and **(A) +5 V** would be saturation. This would happen if the resistor were larger than 5 kΩ.
+
+So also check the supply: −1 V lies between −5 and +5 ✓.
+
+This is a **current-to-voltage converter** (transimpedance amplifier): 1 V for each mA. A photodiode gives only a tiny current: with 1 MΩ in the place of the 1 kΩ, 1 µA becomes 1 V. Each light sensor and each optical receiver works like this.
+
+Why not simply send the current through a resistor to ground? Then the voltage at the source would rise, and a photodiode does not like that. Here it always sees 0 V.
 
 ```remember
-**Current to voltage: V = −I·R.** For photo diodes.
+$V_0 = -I\times R$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22833,17 +23116,32 @@ $0-1 = -1$ V. Option **(D)**.
 ', solution_md = '**Answer: (D) −1 V.**
 
 ### The idea
-The op-amp takes no current. So 1 mA must go on through the resistor, from 0 V down to the output.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$0-1 = -1$ V. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A source pushes 1 mA into the minus input. It cannot go into the op-amp. So it flows through the resistor to the output.
+
+### This question, step by step
+1. The minus input is at 0 V.
+2. 1 mA through 1 kΩ: 1 V is lost on the way.
+3. The current flows **from** the input **to** the output. So the output is lower: **−1 V**, option **(D)**.
 
 ### Why not the others
-- **(C) +1** the sign. The great trap.
-- **(A)**, **(B)** only when overloaded.
+- **(C) +1 V** has the direction wrong. This is the main trap. Current flows from high to low.
+- **(B) −5 V** and **(A) +5 V** would be saturation. This would happen if the resistor were larger than 5 kΩ.
+
+So also check the supply: −1 V lies between −5 and +5 ✓.
+
+This is a **current-to-voltage converter** (transimpedance amplifier): 1 V for each mA. A photodiode gives only a tiny current: with 1 MΩ in the place of the 1 kΩ, 1 µA becomes 1 V. Each light sensor and each optical receiver works like this.
+
+Why not simply send the current through a resistor to ground? Then the voltage at the source would rise, and a photodiode does not like that. Here it always sees 0 V.
 
 ```remember
-**Current to voltage: V = −I·R.** For photo diodes.
+$V_0 = -I\times R$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22971,17 +23269,24 @@ Conducts: A 360°, AB a bit over 180°, **B 180°**, C below 180°. Best efficie
 ', '**Answer: (D) $\dfrac{1}{10}$.**
 
 ### The idea
-Which part of the output comes back? The divider says it.
+The **feedback factor** β says which part of the output is brought back to the input. Here a voltage divider does it: 900 Ω above, 100 Ω below.
 
-### This question
-$\dfrac{100}{100+900} = \dfrac1{10}$. Option **(D)**.
+### This question, step by step
+1. $\beta = \dfrac{100}{100 + 900} = $ **1/10**, option **(D)**.
 
 ### Why not the others
-- **(C) 1/9** ratio of the two resistors. The great trap.
-- **(B)** the other part. **(A)** no.
+- **(C) 1/9** is $\dfrac{100}{900}$: the ratio of the two resistors instead of the part of the whole. This is the main trap.
+- **(B) 9/10** is the part at the upper resistor.
+- **(A) 9/100** has no clear base.
+
+The gain of the whole amplifier is then about $\dfrac1\beta = 10$. The same with the usual formula: $1 + \dfrac{900}{100} = 10$ ✓.
+
+What about the other resistors? The 100 Ω in front of the plus input carries no current, so it does nothing. The load of 1 kΩ only takes current from the output. Neither changes β.
+
+With a real op-amp of the open gain $A = 10^5$: gain $= \dfrac{A}{1 + A\beta} = \dfrac{10^5}{10\,001} = 9.999$. So the gain is made by two resistors, not by the op-amp. This is the great idea of feedback: a rough strong amplifier, made exact by two cheap parts.
 
 ```remember
-**Gain ≈ 1 ÷ β = 10.**
+β = **lower ÷ sum**. Gain = 1/β.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22991,17 +23296,24 @@ $\dfrac{100}{100+900} = \dfrac1{10}$. Option **(D)**.
 ', solution_md = '**Answer: (D) $\dfrac{1}{10}$.**
 
 ### The idea
-Which part of the output comes back? The divider says it.
+The **feedback factor** β says which part of the output is brought back to the input. Here a voltage divider does it: 900 Ω above, 100 Ω below.
 
-### This question
-$\dfrac{100}{100+900} = \dfrac1{10}$. Option **(D)**.
+### This question, step by step
+1. $\beta = \dfrac{100}{100 + 900} = $ **1/10**, option **(D)**.
 
 ### Why not the others
-- **(C) 1/9** ratio of the two resistors. The great trap.
-- **(B)** the other part. **(A)** no.
+- **(C) 1/9** is $\dfrac{100}{900}$: the ratio of the two resistors instead of the part of the whole. This is the main trap.
+- **(B) 9/10** is the part at the upper resistor.
+- **(A) 9/100** has no clear base.
+
+The gain of the whole amplifier is then about $\dfrac1\beta = 10$. The same with the usual formula: $1 + \dfrac{900}{100} = 10$ ✓.
+
+What about the other resistors? The 100 Ω in front of the plus input carries no current, so it does nothing. The load of 1 kΩ only takes current from the output. Neither changes β.
+
+With a real op-amp of the open gain $A = 10^5$: gain $= \dfrac{A}{1 + A\beta} = \dfrac{10^5}{10\,001} = 9.999$. So the gain is made by two resistors, not by the op-amp. This is the great idea of feedback: a rough strong amplifier, made exact by two cheap parts.
 
 ```remember
-**Gain ≈ 1 ÷ β = 10.**
+β = **lower ÷ sum**. Gain = 1/β.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23553,16 +23865,27 @@ transmission are
 ', '**Answer: (B) (i) and (iii).**
 
 ### The idea
-DC knows no angle, so no stability limit over distance (i). And it passes on no short-circuit current from one grid to the other (iii).
+Test each sentence. What is really better with direct current?
 
-### This question
-(ii) false: thyristor converters need much reactive power. (iv) false: DC lines have corona too. Option **(B)**.
+### This question, step by step
+1. (i) No limit of distance by stability: with ac the power depends on the angle between the ends. Dc has no angle. **True**.
+2. (ii) No reactive power needed at the ends: the thyristor converters take much, about half of the real power. **False**.
+3. (iii) No rise of the fault level: the converter limits the current. It does not pass on fault current from one net to the other. **True**.
+4. (iv) No corona: each high voltage makes corona, dc too, only a little less. **False**.
+5. **(i) and (iii)**, option **(B)**.
 
 ### Why not the others
-**(A)** all advantages at once. The great trap: *no reactive power* holds for the **line**, not for the stations.
+- **(A)** all of the above is the main trap: dc is praised everywhere.
+- **(D)** and **(C)** contain one of the false ones.
+
+About (ii): the **line** needs no reactive power. That is true, and it is why people fall into this trap. But the **stations** at the ends do.
+
+When is dc worth its price? The stations are expensive, the line is cheap (two wires instead of three). So for long distances: above about 600 to 800 km overhead, 50 km by sea cable. Or to connect nets with different frequencies.
+
+In Assam: the line from Biswanath Chariali to Agra, ±800 kV, 1700 km.
 
 ```remember
-**HVDC: long, sea cable, or linking 50 and 60 Hz.**
+HVDC: no stability limit, no fault level. But **reactive power and corona** stay.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23573,16 +23896,27 @@ transmission are
 ', solution_md = '**Answer: (B) (i) and (iii).**
 
 ### The idea
-DC knows no angle, so no stability limit over distance (i). And it passes on no short-circuit current from one grid to the other (iii).
+Test each sentence. What is really better with direct current?
 
-### This question
-(ii) false: thyristor converters need much reactive power. (iv) false: DC lines have corona too. Option **(B)**.
+### This question, step by step
+1. (i) No limit of distance by stability: with ac the power depends on the angle between the ends. Dc has no angle. **True**.
+2. (ii) No reactive power needed at the ends: the thyristor converters take much, about half of the real power. **False**.
+3. (iii) No rise of the fault level: the converter limits the current. It does not pass on fault current from one net to the other. **True**.
+4. (iv) No corona: each high voltage makes corona, dc too, only a little less. **False**.
+5. **(i) and (iii)**, option **(B)**.
 
 ### Why not the others
-**(A)** all advantages at once. The great trap: *no reactive power* holds for the **line**, not for the stations.
+- **(A)** all of the above is the main trap: dc is praised everywhere.
+- **(D)** and **(C)** contain one of the false ones.
+
+About (ii): the **line** needs no reactive power. That is true, and it is why people fall into this trap. But the **stations** at the ends do.
+
+When is dc worth its price? The stations are expensive, the line is cheap (two wires instead of three). So for long distances: above about 600 to 800 km overhead, 50 km by sea cable. Or to connect nets with different frequencies.
+
+In Assam: the line from Biswanath Chariali to Agra, ±800 kV, 1700 km.
 
 ```remember
-**HVDC: long, sea cable, or linking 50 and 60 Hz.**
+HVDC: no stability limit, no fault level. But **reactive power and corona** stay.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25168,17 +25502,25 @@ $t_0$, in every chopping cycle. Then the average dc voltage across the freewheel
 ', '**Answer: (C) $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.**
 
 ### The idea
-What does the diode see? Switch on: the supply. Diode conducting: 0. No current at all: the motor''s own EMF shows.
+The freewheeling diode lies across the motor. So the voltage at the diode is the voltage at the motor terminals. Look at the three pieces of time, one after the other.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $t_r$: the switch is on: the full $V_s$.
+2. $t_f$: the switch is off, the current flows through the diode: 0 V (ideal diode).
+3. $t_0$: no current anywhere. The motor still turns. At its terminals one sees its back emf: **$E_b$**.
+4. Mean: $\dfrac{V_st_r + 0\cdot t_f + E_bt_0}{t_r + t_f + t_0}$, option **(C)**.
 
 ### Why not the others
-- **(A)** as if the current never stopped. The great trap.
-- **(B)**, **(D)** E while the diode conducts: then it is 0.
+- **(A)** forgets the third piece. This is the main trap: with a resistor as load it would be right. But a motor is also a source.
+- **(B)** puts $E_b$ into the wrong time. While the diode conducts, its voltage is zero.
+- **(D)** counts it in both.
+
+Then what holds the balance? The mean over the coil is zero, so the mean at the terminals is $E_b + I_{mean}R$.
+
+This is called discontinuous conduction. It happens at light load. The voltage is then **higher** than $D\,V_s$, and the motor runs faster than one thinks. That is why the control has to know whether there are gaps.
 
 ```remember
-**Discontinuous: mean voltage goes UP, and so does the speed at light load.**
+No current: the motor shows its **E_b**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25188,17 +25530,25 @@ $t_0$, in every chopping cycle. Then the average dc voltage across the freewheel
 ', solution_md = '**Answer: (C) $\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$.**
 
 ### The idea
-What does the diode see? Switch on: the supply. Diode conducting: 0. No current at all: the motor''s own EMF shows.
+The freewheeling diode lies across the motor. So the voltage at the diode is the voltage at the motor terminals. Look at the three pieces of time, one after the other.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $t_r$: the switch is on: the full $V_s$.
+2. $t_f$: the switch is off, the current flows through the diode: 0 V (ideal diode).
+3. $t_0$: no current anywhere. The motor still turns. At its terminals one sees its back emf: **$E_b$**.
+4. Mean: $\dfrac{V_st_r + 0\cdot t_f + E_bt_0}{t_r + t_f + t_0}$, option **(C)**.
 
 ### Why not the others
-- **(A)** as if the current never stopped. The great trap.
-- **(B)**, **(D)** E while the diode conducts: then it is 0.
+- **(A)** forgets the third piece. This is the main trap: with a resistor as load it would be right. But a motor is also a source.
+- **(B)** puts $E_b$ into the wrong time. While the diode conducts, its voltage is zero.
+- **(D)** counts it in both.
+
+Then what holds the balance? The mean over the coil is zero, so the mean at the terminals is $E_b + I_{mean}R$.
+
+This is called discontinuous conduction. It happens at light load. The voltage is then **higher** than $D\,V_s$, and the motor runs faster than one thinks. That is why the control has to know whether there are gaps.
 
 ```remember
-**Discontinuous: mean voltage goes UP, and so does the speed at light load.**
+No current: the motor shows its **E_b**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27597,17 +27947,25 @@ If C hangs free, nothing flows in its arm. From A to B one then sees only the tw
 ', '**Answer: (D) rectangular hyperbola.**
 
 ### The idea
-Torque × speed is constant: twice as fast, half as strong. As with the gears of a bicycle.
+Power is torque times speed: $P = T\,\omega$. If P is constant, then the product of the two is constant. If one doubles, the other halves.
 
-### This question
-$T = \dfrac{P}{\omega}$. Option **(D)**.
+### This question, step by step
+1. $T = \dfrac P\omega$.
+2. The curve $y = \dfrac{\text{constant}}{x}$ is a **rectangular hyperbola**, option **(D)**.
 
 ### Why not the others
-- **(B)** constant torque. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** a line parallel to the speed axis is constant **torque**. This is the main trap.
+- **(A)** a line through the origin: the torque grows with the speed, like a generator with a resistor as brake.
+- **(C)** a circle: $T^2 + \omega^2$ constant, no meaning.
+
+The bicycle shows it: your legs give a certain power. Uphill in a low gear: much force, slow. On the flat in a high gear: little force, fast. The gears let you walk along the hyperbola.
+
+Which motors behave so? The dc series motor nearly. And each motor above its rated speed, where the field is weakened. That is why the torque curve of an electric car is flat at first (constant torque) and then falls like $\dfrac1\omega$ (constant power).
+
+Loads of this kind: a lathe that takes the same chip at each diameter, a winder for paper.
 
 ```remember
-**xy = constant: hyperbola.** Field weakening works on it.
+$T\omega$ = constant: **hyperbola**. T = constant: flat line.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27615,17 +27973,25 @@ $T = \dfrac{P}{\omega}$. Option **(D)**.
 ', solution_md = '**Answer: (D) rectangular hyperbola.**
 
 ### The idea
-Torque × speed is constant: twice as fast, half as strong. As with the gears of a bicycle.
+Power is torque times speed: $P = T\,\omega$. If P is constant, then the product of the two is constant. If one doubles, the other halves.
 
-### This question
-$T = \dfrac{P}{\omega}$. Option **(D)**.
+### This question, step by step
+1. $T = \dfrac P\omega$.
+2. The curve $y = \dfrac{\text{constant}}{x}$ is a **rectangular hyperbola**, option **(D)**.
 
 ### Why not the others
-- **(B)** constant torque. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** a line parallel to the speed axis is constant **torque**. This is the main trap.
+- **(A)** a line through the origin: the torque grows with the speed, like a generator with a resistor as brake.
+- **(C)** a circle: $T^2 + \omega^2$ constant, no meaning.
+
+The bicycle shows it: your legs give a certain power. Uphill in a low gear: much force, slow. On the flat in a high gear: little force, fast. The gears let you walk along the hyperbola.
+
+Which motors behave so? The dc series motor nearly. And each motor above its rated speed, where the field is weakened. That is why the torque curve of an electric car is flat at first (constant torque) and then falls like $\dfrac1\omega$ (constant power).
+
+Loads of this kind: a lathe that takes the same chip at each diameter, a winder for paper.
 
 ```remember
-**xy = constant: hyperbola.** Field weakening works on it.
+$T\omega$ = constant: **hyperbola**. T = constant: flat line.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28435,17 +28801,27 @@ output is
 ', '**Answer: (A) 1.0 MHz.**
 
 ### The idea
-A sine is steepest at zero: $2\pi fV$. The op-amp cannot follow faster than its slew rate.
+The **slew rate** is the highest speed at which the output can change, like the top speed of a car. A sine is steepest where it passes through zero. There its slope is $2\pi f V_m$. If this is more than the slew rate, the output cannot follow, and the sine becomes a triangle.
 
-### This question
-$\dfrac{62.8}{2\pi\cdot10} = 1$ MHz. Option **(A)**.
+### This question, step by step
+1. Limit: $2\pi f V_m = SR$.
+2. $f = \dfrac{62.8\times10^6}{6.28\times10} = 10^6$ Hz $= $ **1.0 MHz**, option **(A)**.
 
 ### Why not the others
-- **(B) 6.28** without 2π. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 6.28 MHz** forgets the 2π: $\dfrac{62.8}{10}$. This is the main trap.
+- **(C) 10 MHz** forgets the height of 10 V.
+- **(D) 62.8 MHz** is the slew rate itself.
+
+62.8 is chosen as $20\pi$, so that all goes well.
+
+Units: V/µs is $10^6$ V/s. So V/µs divided by V gives MHz at once.
+
+A larger amplitude lowers the limit: with 1 V it would be 10 MHz. So the slew rate matters for **large** signals. For small signals the bandwidth of the amplifier is the limit. One has to check both and take the smaller one.
+
+The old 741 has only 0.5 V/µs. With 10 V it already fails at 8 kHz, in the middle of the range of hearing.
 
 ```remember
-**f = SR ÷ (2πV). Small signals may be faster.**
+$f_{max} = \dfrac{SR}{2\pi V_m}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28455,17 +28831,27 @@ output is
 ', solution_md = '**Answer: (A) 1.0 MHz.**
 
 ### The idea
-A sine is steepest at zero: $2\pi fV$. The op-amp cannot follow faster than its slew rate.
+The **slew rate** is the highest speed at which the output can change, like the top speed of a car. A sine is steepest where it passes through zero. There its slope is $2\pi f V_m$. If this is more than the slew rate, the output cannot follow, and the sine becomes a triangle.
 
-### This question
-$\dfrac{62.8}{2\pi\cdot10} = 1$ MHz. Option **(A)**.
+### This question, step by step
+1. Limit: $2\pi f V_m = SR$.
+2. $f = \dfrac{62.8\times10^6}{6.28\times10} = 10^6$ Hz $= $ **1.0 MHz**, option **(A)**.
 
 ### Why not the others
-- **(B) 6.28** without 2π. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 6.28 MHz** forgets the 2π: $\dfrac{62.8}{10}$. This is the main trap.
+- **(C) 10 MHz** forgets the height of 10 V.
+- **(D) 62.8 MHz** is the slew rate itself.
+
+62.8 is chosen as $20\pi$, so that all goes well.
+
+Units: V/µs is $10^6$ V/s. So V/µs divided by V gives MHz at once.
+
+A larger amplitude lowers the limit: with 1 V it would be 10 MHz. So the slew rate matters for **large** signals. For small signals the bandwidth of the amplifier is the limit. One has to check both and take the smaller one.
+
+The old 741 has only 0.5 V/µs. With 10 V it already fails at 8 kHz, in the middle of the range of hearing.
 
 ```remember
-**f = SR ÷ (2πV). Small signals may be faster.**
+$f_{max} = \dfrac{SR}{2\pi V_m}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29842,17 +30228,26 @@ following indicates the correct time setting for the Zone 2 of relays R1 and R2.
 ', '**Answer: (A) $T_{Z2R1} = 0.6$ s, $T_{Z2R2} = 0.3$ s.**
 
 ### The idea
-In one stretch both zone 2''s overlap. There R2, being nearer, must act first; R1 waits one step longer.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-R1 longer than R2: only option **(A)**.
+The second zone reaches beyond the end of the own line into the next one. It waits. How long?
+
+### This question, step by step
+1. In the picture zone 2 of R1 reaches further than zone 1 of R2. So there is a piece of the second line that only zone 2 of **both** relays sees.
+2. For a fault there R2 is nearer. It should trip first.
+3. So R1 has to wait longer: $T_{Z2,R1} > T_{Z2,R2}$.
+4. Only **(A)**: 0.6 s and 0.3 s.
 
 ### Why not the others
-- **(C)** equal: both trip, too much is cut off. The great trap: usually zone 2 is equal, but only when they do **not** overlap.
-- **(B)**, **(D)** R1 first.
+- **(C)** equal times 0.3 and 0.3 is the main trap: it is the usual setting. But this holds only if zone 2 of R1 ends **inside** zone 1 of R2. Then R2 has already tripped at once. Here it reaches further, so both would start together.
+- **(B)** and **(D)** let the relay further away trip first.
+
+Two lines instead of one would be lost, if both open.
+
+What would be better? One could set zone 2 of R1 shorter. But if the second line is very short, this is not possible, because zone 2 must safely cover the rest of the own line. Then one has to use the longer time.
 
 ```remember
-**Overlap → one time step more for the farther one.**
+Zones overlap: the nearer relay gets the **shorter** time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29864,17 +30259,26 @@ following indicates the correct time setting for the Zone 2 of relays R1 and R2.
 ', solution_md = '**Answer: (A) $T_{Z2R1} = 0.6$ s, $T_{Z2R2} = 0.3$ s.**
 
 ### The idea
-In one stretch both zone 2''s overlap. There R2, being nearer, must act first; R1 waits one step longer.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-R1 longer than R2: only option **(A)**.
+The second zone reaches beyond the end of the own line into the next one. It waits. How long?
+
+### This question, step by step
+1. In the picture zone 2 of R1 reaches further than zone 1 of R2. So there is a piece of the second line that only zone 2 of **both** relays sees.
+2. For a fault there R2 is nearer. It should trip first.
+3. So R1 has to wait longer: $T_{Z2,R1} > T_{Z2,R2}$.
+4. Only **(A)**: 0.6 s and 0.3 s.
 
 ### Why not the others
-- **(C)** equal: both trip, too much is cut off. The great trap: usually zone 2 is equal, but only when they do **not** overlap.
-- **(B)**, **(D)** R1 first.
+- **(C)** equal times 0.3 and 0.3 is the main trap: it is the usual setting. But this holds only if zone 2 of R1 ends **inside** zone 1 of R2. Then R2 has already tripped at once. Here it reaches further, so both would start together.
+- **(B)** and **(D)** let the relay further away trip first.
+
+Two lines instead of one would be lost, if both open.
+
+What would be better? One could set zone 2 of R1 shorter. But if the second line is very short, this is not possible, because zone 2 must safely cover the rest of the own line. Then one has to use the longer time.
 
 ```remember
-**Overlap → one time step more for the farther one.**
+Zones overlap: the nearer relay gets the **shorter** time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30680,17 +31084,32 @@ the no load current drawn by the motor from the supply
 ', '**Answer: (B) leads the supply voltage.**
 
 ### The idea
-The supply dictates the flux: 20. The field alone would make 25: too much. So the motor draws a current that **weakens** the field.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Over-excited motor: leading: option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+The net sets the voltage, and the voltage sets the flux. So when the machine is connected, the flux **must** be 20 mWb, whatever the field wants. The field alone would make 25. So the armature has to take away 5.
+
+### This question, step by step
+1. The armature current has to **weaken** the field.
+2. In a motor the leading current does this.
+3. So the current **leads** the supply voltage, option **(B)**.
 
 ### Why not the others
-- **(A)** if the field were too weak. The great trap.
-- **(D)** only with equal fluxes. **(C)** no load, so no useful part.
+- **(A)** lags is the main trap. It would be right if the field were too weak (for example 15 mWb): then the armature would have to help.
+- **(D)** zero would be right if the field alone gave just 20 mWb.
+- **(C)** in phase would mean that power is taken. But without load and losses no power is needed.
+
+So the current is purely reactive, 90° ahead. The machine is a synchronous condenser.
+
+How large is it? In proportion to the missing 5 mWb: E is $\dfrac{25}{20} = 1.25$ times V. $I = \dfrac{0.25V}{X_s}$.
+
+A good rule: the net is stronger than each machine. It decides the flux. If the field gives too much, the armature takes it away. If too little, it adds.
 
 ```remember
-**This is the synchronous condenser:** an idling motor as a capacitor.
+Field too strong → armature must **weaken** → motor current leads.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30701,17 +31120,32 @@ the no load current drawn by the motor from the supply
 ', solution_md = '**Answer: (B) leads the supply voltage.**
 
 ### The idea
-The supply dictates the flux: 20. The field alone would make 25: too much. So the motor draws a current that **weakens** the field.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Over-excited motor: leading: option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+The net sets the voltage, and the voltage sets the flux. So when the machine is connected, the flux **must** be 20 mWb, whatever the field wants. The field alone would make 25. So the armature has to take away 5.
+
+### This question, step by step
+1. The armature current has to **weaken** the field.
+2. In a motor the leading current does this.
+3. So the current **leads** the supply voltage, option **(B)**.
 
 ### Why not the others
-- **(A)** if the field were too weak. The great trap.
-- **(D)** only with equal fluxes. **(C)** no load, so no useful part.
+- **(A)** lags is the main trap. It would be right if the field were too weak (for example 15 mWb): then the armature would have to help.
+- **(D)** zero would be right if the field alone gave just 20 mWb.
+- **(C)** in phase would mean that power is taken. But without load and losses no power is needed.
+
+So the current is purely reactive, 90° ahead. The machine is a synchronous condenser.
+
+How large is it? In proportion to the missing 5 mWb: E is $\dfrac{25}{20} = 1.25$ times V. $I = \dfrac{0.25V}{X_s}$.
+
+A good rule: the net is stronger than each machine. It decides the flux. If the field gives too much, the armature takes it away. If too little, it adds.
 
 ```remember
-**This is the synchronous condenser:** an idling motor as a capacitor.
+Field too strong → armature must **weaken** → motor current leads.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30834,17 +31268,24 @@ of the input sine wave is
 ', '**Answer: (A) 5 V in the positive slope only.**
 
 ### The idea
-The limit hangs on the present output. At +15 it is higher; there the input must come from below.
+A **Schmitt trigger** has two limits. Which one is valid depends on the present output, because the output is brought back to the plus input. So it does not tremble when the input hovers around a limit.
 
-### This question
-$\dfrac{15\cdot3+2\cdot10}{13} = 5$ V, on the way **up**. Option **(A)**.
+### This question, step by step
+1. Output +15 V. Plus input: between +15 V (over 10 kΩ) and 2 V (over 3 kΩ): $\dfrac{15\times3 + 2\times10}{13} = \dfrac{65}{13} = 5$ V.
+2. The input lies at the minus side. When it rises **above 5 V**, the output jumps to −15 V.
+3. "Rises above" = positive slope. Option **(A)**.
 
 ### Why not the others
-- **(C)** a comparator without memory. The great trap: on the way down the limit is −1.9 V.
-- **(B)**, **(D)** no.
+- **(B)** in the negative slope: when the sine comes down through 5 V, the output is already at −15 V. Nothing happens. This is the main trap.
+- **(C)** both slopes would be a simple comparator without feedback.
+- **(D)** 3 V has no base.
+
+When does it jump back? With −15 V: $\dfrac{-45 + 20}{13} = -1.9$ V. So the input must fall below −1.9 V. The gap from −1.9 to 5 is the **hysteresis**: 6.9 V.
+
+A thermostat works in the same way: on at 19 °C, off at 21 °C. With only one limit it would click on and off all the time.
 
 ```remember
-**Schmitt trigger: two limits, so noise cannot make it chatter.**
+First ask the **present output**, then calculate the limit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30856,17 +31297,24 @@ of the input sine wave is
 ', solution_md = '**Answer: (A) 5 V in the positive slope only.**
 
 ### The idea
-The limit hangs on the present output. At +15 it is higher; there the input must come from below.
+A **Schmitt trigger** has two limits. Which one is valid depends on the present output, because the output is brought back to the plus input. So it does not tremble when the input hovers around a limit.
 
-### This question
-$\dfrac{15\cdot3+2\cdot10}{13} = 5$ V, on the way **up**. Option **(A)**.
+### This question, step by step
+1. Output +15 V. Plus input: between +15 V (over 10 kΩ) and 2 V (over 3 kΩ): $\dfrac{15\times3 + 2\times10}{13} = \dfrac{65}{13} = 5$ V.
+2. The input lies at the minus side. When it rises **above 5 V**, the output jumps to −15 V.
+3. "Rises above" = positive slope. Option **(A)**.
 
 ### Why not the others
-- **(C)** a comparator without memory. The great trap: on the way down the limit is −1.9 V.
-- **(B)**, **(D)** no.
+- **(B)** in the negative slope: when the sine comes down through 5 V, the output is already at −15 V. Nothing happens. This is the main trap.
+- **(C)** both slopes would be a simple comparator without feedback.
+- **(D)** 3 V has no base.
+
+When does it jump back? With −15 V: $\dfrac{-45 + 20}{13} = -1.9$ V. So the input must fall below −1.9 V. The gap from −1.9 to 5 is the **hysteresis**: 6.9 V.
+
+A thermostat works in the same way: on at 19 °C, off at 21 °C. With only one limit it would click on and off all the time.
 
 ```remember
-**Schmitt trigger: two limits, so noise cannot make it chatter.**
+First ask the **present output**, then calculate the limit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30985,19 +31433,34 @@ A transient comes only to fill the gap between what **is** and what **should be*
 natural commutation) is constrained to lie between 5° and 30°. If the dc side current and ac side voltage magnitudes
 are constant, which of the following statements is true? (Neglect harmonics in the ac side currents and commutation
 overlap.)
-', '**Answer: (B) maximum when α = 30°.**
+', '**Answer: (B) Reactive power absorbed by the rectifier is maximum when α = 30°.**
 
 ### The idea
-Firing later pushes the current behind the voltage: the converter looks like a coil. The angle of the current is just α.
+A thyristor rectifier starts later by the angle α. So its current is behind the voltage by α. The power factor is cos α.
 
-### This question
-$Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
+```formula
+$P = S\cos\alpha,\qquad Q = S\sin\alpha$
+```
+
+### This question, step by step
+1. Current and voltage have constant size: S is constant.
+2. $Q \propto \sin\alpha$. It rises from 0 to 90°.
+3. Between 5° and 30° it is largest at the end: **30°**, option **(B)**.
 
 ### Why not the others
-**(A)** the smallest angle has the **least** Q. The great trap. **(C)**, **(D)** no.
+- **(A)** 5° is the main trap: there the **real** power is largest.
+- **(C)** and **(D)** would need a maximum in the middle. The sine has none there.
+
+With numbers: at 5°: Q = 0.087 S, P = 0.996 S. At 30°: Q = 0.5 S, P = 0.87 S. So nearly six times as much reactive power.
+
+Then why not always work with α = 0? The control needs some room: if the voltage of the net falls, one lowers α, to hold the current. In HVDC one runs at 10 to 20° as a compromise. And below about 5° not all thyristors start safely.
+
+At the other end, the inverter, it is the same with the angle γ.
+
+The reactive power is supplied by capacitors beside the station. They also serve as filters for the harmonics.
 
 ```remember
-**cos α ≈ power factor.** So rectifiers run at small α.
+α up: **P down, Q up**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31005,19 +31468,34 @@ $Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
 natural commutation) is constrained to lie between 5° and 30°. If the dc side current and ac side voltage magnitudes
 are constant, which of the following statements is true? (Neglect harmonics in the ac side currents and commutation
 overlap.)
-', solution_md = '**Answer: (B) maximum when α = 30°.**
+', solution_md = '**Answer: (B) Reactive power absorbed by the rectifier is maximum when α = 30°.**
 
 ### The idea
-Firing later pushes the current behind the voltage: the converter looks like a coil. The angle of the current is just α.
+A thyristor rectifier starts later by the angle α. So its current is behind the voltage by α. The power factor is cos α.
 
-### This question
-$Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
+```formula
+$P = S\cos\alpha,\qquad Q = S\sin\alpha$
+```
+
+### This question, step by step
+1. Current and voltage have constant size: S is constant.
+2. $Q \propto \sin\alpha$. It rises from 0 to 90°.
+3. Between 5° and 30° it is largest at the end: **30°**, option **(B)**.
 
 ### Why not the others
-**(A)** the smallest angle has the **least** Q. The great trap. **(C)**, **(D)** no.
+- **(A)** 5° is the main trap: there the **real** power is largest.
+- **(C)** and **(D)** would need a maximum in the middle. The sine has none there.
+
+With numbers: at 5°: Q = 0.087 S, P = 0.996 S. At 30°: Q = 0.5 S, P = 0.87 S. So nearly six times as much reactive power.
+
+Then why not always work with α = 0? The control needs some room: if the voltage of the net falls, one lowers α, to hold the current. In HVDC one runs at 10 to 20° as a compromise. And below about 5° not all thyristors start safely.
+
+At the other end, the inverter, it is the same with the angle γ.
+
+The reactive power is supplied by capacitors beside the station. They also serve as filters for the harmonics.
 
 ```remember
-**cos α ≈ power factor.** So rectifiers run at small α.
+α up: **P down, Q up**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35336,19 +35814,34 @@ Quadratic equation: throw away the root below $V_T$. Or **test the options**.
 ', '**Answer: (D) −120.**
 
 ### The idea
-A T in the feedback gives large gain with small resistors. Walk through with the current.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+In the feedback there is a **T** of three resistors. Its purpose: a large gain without very large resistors. Follow the current step by step.
 
 ### This question, step by step
-1. Input 1 V: 1 mA; middle node −10 V
-2. From ground 10 mA more: 11 mA in the last 10 kΩ
-3. $-10-110 = -120$. Option **(D)**.
+1. Take $V_{in} = 1$ V. Input current: 1 mA. It flows on through the first 10 kΩ. The node of the T: −10 V.
+2. From this node 1 kΩ goes to ground: 10 mA.
+3. Through the last 10 kΩ flow both: $1 + 10 = 11$ mA. Voltage: 110 V.
+4. Output: $-10 - 110 = -120$ V per volt. Gain **−120**, option **(D)**.
 
 ### Why not the others
-- **(B) −20** just the two in series. The great trap.
-- **(C)** product only. **(A)** no.
+- **(B) −20** adds the two 10 kΩ and forgets the 1 kΩ to ground. This is the main trap.
+- **(C) −100** is only the product part.
+- **(A) −1** has no base.
+
+(In reality one would take 10 mV at the input, since the output cannot reach 120 V.)
+
+Formula: $-\dfrac{R_a + R_b + \frac{R_aR_b}{R_c}}{R_1} = -\dfrac{10 + 10 + 100}{1}$ ✓.
+
+With a single resistor one would need 120 kΩ. The T does the same with small ones. The price: the errors and the noise of the op-amp are amplified more.
 
 ```remember
-$10+10+\dfrac{10\cdot10}{1} = 120$ kΩ: **the T as one resistor.**
+T network: walk with **1 V**, current by current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35358,19 +35851,34 @@ $10+10+\dfrac{10\cdot10}{1} = 120$ kΩ: **the T as one resistor.**
 ', solution_md = '**Answer: (D) −120.**
 
 ### The idea
-A T in the feedback gives large gain with small resistors. Walk through with the current.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+In the feedback there is a **T** of three resistors. Its purpose: a large gain without very large resistors. Follow the current step by step.
 
 ### This question, step by step
-1. Input 1 V: 1 mA; middle node −10 V
-2. From ground 10 mA more: 11 mA in the last 10 kΩ
-3. $-10-110 = -120$. Option **(D)**.
+1. Take $V_{in} = 1$ V. Input current: 1 mA. It flows on through the first 10 kΩ. The node of the T: −10 V.
+2. From this node 1 kΩ goes to ground: 10 mA.
+3. Through the last 10 kΩ flow both: $1 + 10 = 11$ mA. Voltage: 110 V.
+4. Output: $-10 - 110 = -120$ V per volt. Gain **−120**, option **(D)**.
 
 ### Why not the others
-- **(B) −20** just the two in series. The great trap.
-- **(C)** product only. **(A)** no.
+- **(B) −20** adds the two 10 kΩ and forgets the 1 kΩ to ground. This is the main trap.
+- **(C) −100** is only the product part.
+- **(A) −1** has no base.
+
+(In reality one would take 10 mV at the input, since the output cannot reach 120 V.)
+
+Formula: $-\dfrac{R_a + R_b + \frac{R_aR_b}{R_c}}{R_1} = -\dfrac{10 + 10 + 100}{1}$ ✓.
+
+With a single resistor one would need 120 kΩ. The T does the same with small ones. The price: the errors and the noise of the op-amp are amplified more.
 
 ```remember
-$10+10+\dfrac{10\cdot10}{1} = 120$ kΩ: **the T as one resistor.**
+T network: walk with **1 V**, current by current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35404,17 +35912,29 @@ output voltage waveform are
 ', '**Answer: (C) $R_A = 7.25$ kΩ, $R_B = 3.62$ kΩ.**
 
 ### The idea
-Charging goes through both, discharging only through $R_B$. Three to one in time: so three to one in resistance.
+The **555** as an oscillator: the capacitor is charged through $R_A + R_B$ and discharged through $R_B$ alone. It swings between one third and two thirds of the supply.
 
-### This question
-$R_A+R_B = 3R_B$: $R_A = 2R_B$. Only option **(C)**.
+```formula
+$$t_{high} = 0.693(R_A + R_B)C,\quad t_{low} = 0.693\,R_BC$$
+```
+
+### This question, step by step
+1. Duty cycle 0.75: high three times as long as low: $R_A + R_B = 3R_B$, so $R_A = 2R_B$.
+2. Only (C) has $R_A = 2R_B$. Finished.
+3. Test: $t_{low} = 25$ µs: $R_B = \dfrac{25\times10^{-6}}{0.693\times10^{-8}} = 3.6$ kΩ ✓. Option **(C)**.
 
 ### Why not the others
-- **(B)** swapped. The great trap.
-- **(A)**, **(D)** equal: duty 2/3.
+- **(B)** has the two exchanged. This is the main trap: the duty cycle would be 0.6.
+- **(A)** and **(D)** equal resistors: duty cycle $\dfrac23$.
+
+So one condition (the ratio) is enough. The frequency does not have to be calculated.
+
+Can the duty cycle be 50%? Then $R_A$ would have to be 0. Not allowed: the discharge pin would short the supply. The normal circuit always gives more than 50%. With a diode beside $R_B$ one gets round this (asked in 2007).
+
+The supply voltage does not matter: both limits move along with it. So the frequency stays, even with an empty battery.
 
 ```remember
-**555: duty always above ½ (without a diode).**
+Charge through **both**, discharge through **R_B**. First the ratio.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35426,17 +35946,29 @@ output voltage waveform are
 ', solution_md = '**Answer: (C) $R_A = 7.25$ kΩ, $R_B = 3.62$ kΩ.**
 
 ### The idea
-Charging goes through both, discharging only through $R_B$. Three to one in time: so three to one in resistance.
+The **555** as an oscillator: the capacitor is charged through $R_A + R_B$ and discharged through $R_B$ alone. It swings between one third and two thirds of the supply.
 
-### This question
-$R_A+R_B = 3R_B$: $R_A = 2R_B$. Only option **(C)**.
+```formula
+$$t_{high} = 0.693(R_A + R_B)C,\quad t_{low} = 0.693\,R_BC$$
+```
+
+### This question, step by step
+1. Duty cycle 0.75: high three times as long as low: $R_A + R_B = 3R_B$, so $R_A = 2R_B$.
+2. Only (C) has $R_A = 2R_B$. Finished.
+3. Test: $t_{low} = 25$ µs: $R_B = \dfrac{25\times10^{-6}}{0.693\times10^{-8}} = 3.6$ kΩ ✓. Option **(C)**.
 
 ### Why not the others
-- **(B)** swapped. The great trap.
-- **(A)**, **(D)** equal: duty 2/3.
+- **(B)** has the two exchanged. This is the main trap: the duty cycle would be 0.6.
+- **(A)** and **(D)** equal resistors: duty cycle $\dfrac23$.
+
+So one condition (the ratio) is enough. The frequency does not have to be calculated.
+
+Can the duty cycle be 50%? Then $R_A$ would have to be 0. Not allowed: the discharge pin would short the supply. The normal circuit always gives more than 50%. With a diode beside $R_B$ one gets round this (asked in 2007).
+
+The supply voltage does not matter: both limits move along with it. So the frequency stays, even with an empty battery.
 
 ```remember
-**555: duty always above ½ (without a diode).**
+Charge through **both**, discharge through **R_B**. First the ratio.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38673,17 +39205,28 @@ Layers one above the other: **add the air gaps** $d/\varepsilon_r$.
 ', '**Answer: (B) constant.**
 
 ### The idea
-One phase alone gives power in bursts, 100 times a second. Three phases take turns: when one is weak, the others are strong. The sum is perfectly **even**.
+In one phase the power goes up and down twice in each period, since voltage and current both pass through zero. But the three phases have their peaks at different times. When one is weak, the others are strong.
 
-### This question
-Option **(B)**: $3VI\cos\phi$ at every moment.
+### This question, step by step
+1. One phase: $VI\cos\phi$ (constant) + a wave with double frequency.
+2. The three waves are equal in size and 120° apart. Three such waves always add to zero.
+3. Only the constants are left: $3VI\cos\phi$. **Constant**, option **(B)**.
 
 ### Why not the others
-- **(D) pulsating, average not zero**: one single phase. The great trap.
-- **(C)** a pure coil in one phase. **(A)** no, the R eats.
+- **(D)** pulsating with a mean value is right for **one** phase. This is the main trap.
+- **(C)** pulsating around zero: this is one phase with a pure coil.
+- **(A)** zero would mean that nothing is supplied.
+
+"Instantaneous" is the important word: at each moment, not only on average.
+
+Why is it so useful? A three-phase motor gets the same power at each moment, so its torque is smooth. A single-phase motor hums with 100 Hz. A three-cylinder engine runs smoother than one with one cylinder: the same idea.
+
+It is true only for a **balanced** load and balanced voltages. With an uneven load the total power also swings with 100 Hz.
+
+The coils in the load do not disturb. Their to and fro of energy cancels between the phases.
 
 ```remember
-**That is why three-phase motors run so smoothly** and single-phase ones hum and tremble. With an *unbalanced* load it pulsates again.
+Balanced three-phase: power **constant** at each moment.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38691,17 +39234,28 @@ Option **(B)**: $3VI\cos\phi$ at every moment.
 ', solution_md = '**Answer: (B) constant.**
 
 ### The idea
-One phase alone gives power in bursts, 100 times a second. Three phases take turns: when one is weak, the others are strong. The sum is perfectly **even**.
+In one phase the power goes up and down twice in each period, since voltage and current both pass through zero. But the three phases have their peaks at different times. When one is weak, the others are strong.
 
-### This question
-Option **(B)**: $3VI\cos\phi$ at every moment.
+### This question, step by step
+1. One phase: $VI\cos\phi$ (constant) + a wave with double frequency.
+2. The three waves are equal in size and 120° apart. Three such waves always add to zero.
+3. Only the constants are left: $3VI\cos\phi$. **Constant**, option **(B)**.
 
 ### Why not the others
-- **(D) pulsating, average not zero**: one single phase. The great trap.
-- **(C)** a pure coil in one phase. **(A)** no, the R eats.
+- **(D)** pulsating with a mean value is right for **one** phase. This is the main trap.
+- **(C)** pulsating around zero: this is one phase with a pure coil.
+- **(A)** zero would mean that nothing is supplied.
+
+"Instantaneous" is the important word: at each moment, not only on average.
+
+Why is it so useful? A three-phase motor gets the same power at each moment, so its torque is smooth. A single-phase motor hums with 100 Hz. A three-cylinder engine runs smoother than one with one cylinder: the same idea.
+
+It is true only for a **balanced** load and balanced voltages. With an uneven load the total power also swings with 100 Hz.
+
+The coils in the load do not disturb. Their to and fro of energy cancels between the phases.
 
 ```remember
-**That is why three-phase motors run so smoothly** and single-phase ones hum and tremble. With an *unbalanced* load it pulsates again.
+Balanced three-phase: power **constant** at each moment.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40519,17 +41073,26 @@ are paralleled. Under this condition, the synchronizing current per phase will b
 ', '**Answer: (A) 16.98 A.**
 
 ### The idea
-The difference of the voltages drives a current round through **both** machines.
+Two voltage sources are joined. Both have a coil inside. The difference of the voltages drives a current round, through **both** coils.
 
-### This question
-$\dfrac{100}{\sqrt3} = 57.7$ V; ÷ 3.4 Ω: 17 A. Option **(A)**.
+### This question, step by step
+1. Difference, line: 100 V. Phase: $\dfrac{100}{\sqrt3} = 57.7$ V.
+2. Both reactances in series: 3.4 Ω.
+3. $\dfrac{57.7}{3.4} = $ **16.98 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 33.96** only one reactance. The great trap.
-- **(B)** without √3. **(D)** both errors.
+- **(C) 33.96** uses only one reactance. This is the main trap.
+- **(B) 29.41** uses the line voltage: $\dfrac{100}{3.4}$.
+- **(D) 58.82** makes both mistakes.
+
+So the options are a table of two decisions: phase or line, one or both.
+
+What kind of current is it? The voltages are in phase, and only coils lie in the way. So the current is 90° behind the difference: purely reactive. No power flows. It weakens the stronger machine and strengthens the weaker one, until both have the same terminal voltage, 3250 V.
+
+If instead the sizes were equal and the **angles** different, a real power would flow: from the one ahead to the one behind. It pulls both together. This is the synchronizing power, and it keeps the machines in step.
 
 ```remember
-**Voltage difference → reactive current. Angle difference → real power.**
+Loop: difference per phase ÷ **sum** of the reactances.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40540,17 +41103,26 @@ are paralleled. Under this condition, the synchronizing current per phase will b
 ', solution_md = '**Answer: (A) 16.98 A.**
 
 ### The idea
-The difference of the voltages drives a current round through **both** machines.
+Two voltage sources are joined. Both have a coil inside. The difference of the voltages drives a current round, through **both** coils.
 
-### This question
-$\dfrac{100}{\sqrt3} = 57.7$ V; ÷ 3.4 Ω: 17 A. Option **(A)**.
+### This question, step by step
+1. Difference, line: 100 V. Phase: $\dfrac{100}{\sqrt3} = 57.7$ V.
+2. Both reactances in series: 3.4 Ω.
+3. $\dfrac{57.7}{3.4} = $ **16.98 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 33.96** only one reactance. The great trap.
-- **(B)** without √3. **(D)** both errors.
+- **(C) 33.96** uses only one reactance. This is the main trap.
+- **(B) 29.41** uses the line voltage: $\dfrac{100}{3.4}$.
+- **(D) 58.82** makes both mistakes.
+
+So the options are a table of two decisions: phase or line, one or both.
+
+What kind of current is it? The voltages are in phase, and only coils lie in the way. So the current is 90° behind the difference: purely reactive. No power flows. It weakens the stronger machine and strengthens the weaker one, until both have the same terminal voltage, 3250 V.
+
+If instead the sizes were equal and the **angles** different, a real power would flow: from the one ahead to the one behind. It pulls both together. This is the synchronizing power, and it keeps the machines in step.
 
 ```remember
-**Voltage difference → reactive current. Angle difference → real power.**
+Loop: difference per phase ÷ **sum** of the reactances.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40825,17 +41397,27 @@ supplying a 9 kW load at a power factor of 0.8 leading. The line current drawn i
 ', '**Answer: (C) 21.29 A.**
 
 ### The idea
-The motor must draw the shaft power **and** its losses.
+The motor takes from the net what it gives at the shaft, plus all losses. The losses in the copper are zero here, since the resistance is neglected.
 
-### This question
-$9+2+0.8 = 11.8$ kW; $\dfrac{11\,800}{\sqrt3\cdot400\cdot0.8} = 21.3$ A. Option **(C)**.
+### This question, step by step
+1. Input: $9 + 2 + 0.8 = 11.8$ kW.
+2. $I_L = \dfrac{11\,800}{\sqrt3\times400\times0.8} = $ **21.29 A**, option **(C)**.
 
 ### Why not the others
-- **(B) 16.24** forgets the losses. The great trap.
-- **(D) 36.9** forgets √3. **(A)** the current in one winding.
+- **(B) 16.24** forgets the losses: 9 kW. This is the main trap.
+- **(A) 12.29** is the **phase** current in the delta: $\dfrac{21.29}{\sqrt3}$.
+- **(D) 36.88** multiplies by √3 instead.
+
+The formula $P = \sqrt3\,V_LI_L\cos\phi$ holds for star and delta alike. The delta matters only if the phase current is asked.
+
+Not needed: 50 kVA, 2 Ω and 50 Hz. The rated current would be 72 A, so the motor runs with only a third of its load.
+
+"Shaft is supplying a 9 kW load at a power factor of 0.8 leading" is badly said: a shaft has no power factor. The electrical input is meant.
+
+The next step in such questions is often E: with the phase current 12.29 A and 400 V: $E = 400 - j2\times12.29(0.8 + j0.6) = 414.7 - j19.7$: 415 V ✓ larger than V, since the current leads.
 
 ```remember
-**Line current with line voltage: √3, whether star or delta.** The 50 kVA and 2 Ω are not needed.
+Input = shaft **+ losses**. Then $\sqrt3\,V_LI_L\cos\phi$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40845,17 +41427,27 @@ supplying a 9 kW load at a power factor of 0.8 leading. The line current drawn i
 ', solution_md = '**Answer: (C) 21.29 A.**
 
 ### The idea
-The motor must draw the shaft power **and** its losses.
+The motor takes from the net what it gives at the shaft, plus all losses. The losses in the copper are zero here, since the resistance is neglected.
 
-### This question
-$9+2+0.8 = 11.8$ kW; $\dfrac{11\,800}{\sqrt3\cdot400\cdot0.8} = 21.3$ A. Option **(C)**.
+### This question, step by step
+1. Input: $9 + 2 + 0.8 = 11.8$ kW.
+2. $I_L = \dfrac{11\,800}{\sqrt3\times400\times0.8} = $ **21.29 A**, option **(C)**.
 
 ### Why not the others
-- **(B) 16.24** forgets the losses. The great trap.
-- **(D) 36.9** forgets √3. **(A)** the current in one winding.
+- **(B) 16.24** forgets the losses: 9 kW. This is the main trap.
+- **(A) 12.29** is the **phase** current in the delta: $\dfrac{21.29}{\sqrt3}$.
+- **(D) 36.88** multiplies by √3 instead.
+
+The formula $P = \sqrt3\,V_LI_L\cos\phi$ holds for star and delta alike. The delta matters only if the phase current is asked.
+
+Not needed: 50 kVA, 2 Ω and 50 Hz. The rated current would be 72 A, so the motor runs with only a third of its load.
+
+"Shaft is supplying a 9 kW load at a power factor of 0.8 leading" is badly said: a shaft has no power factor. The electrical input is meant.
+
+The next step in such questions is often E: with the phase current 12.29 A and 400 V: $E = 400 - j2\times12.29(0.8 + j0.6) = 414.7 - j19.7$: 415 V ✓ larger than V, since the current leads.
 
 ```remember
-**Line current with line voltage: √3, whether star or delta.** The 50 kVA and 2 Ω are not needed.
+Input = shaft **+ losses**. Then $\sqrt3\,V_LI_L\cos\phi$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41920,16 +42512,39 @@ Large load resistor: MOSFET **linear**, BJT saturated.
 ', '**Answer: (A) 10000 rad/s.**
 
 ### The idea
-Compare with $s^2+\dfrac{\omega_0}{Q}s+\omega_0^2$. The middle term here is $\dfrac{2}{CR_1}$.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Two capacitors in the feedback and two resistors: a band-pass of second order. One writes the current balance at two points and compares with the standard form:
+
+```formula
+$$s^2 + \frac{\omega_0}{Q}s + \omega_0^2$$
+```
+
+### This question, step by step
+1. At the minus input (0 V): the current through $R_1$ comes from the capacitor: $\dfrac{V_o}{R_1} = -sCV_m$.
+2. At the middle point: $sC(V_o - V_m) = sCV_m + \dfrac{V_m}{R_2}$.
+3. Together: $s^2 + \dfrac{2}{R_1C}s + \dfrac{1}{R_1R_2C^2} = 0$.
+4. $\dfrac{\omega_0}{Q} = \dfrac{2}{R_1C} = \dfrac{2}{2\times10^5\times10^{-9}} = 10^4$.
+5. Q = 1: $\omega_0 = $ **10 000 rad/s**, option **(A)**.
+
+```watchout
+Some printed copies show (A) as 1000 rad/s. The value of the paper is 10 000.
+```
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** powers of ten: the great trap is n = $10^{-9}$.
+- **(B)**, **(C)** and **(D)** are smaller by powers of ten: errors with nF and kΩ. This is the main trap.
+
+A rough check by size: $R_1C = 0.2$ ms. A frequency of 100 rad/s would mean 10 ms. Far away. So it must be some thousands ✓.
+
+$R_2$ follows: $\omega_0^2 = \dfrac{1}{R_1R_2C^2}$, $R_2 = 50$ kΩ. In general $Q = \dfrac12\sqrt{\dfrac{R_1}{R_2}} = \dfrac12\times2$ ✓.
 
 ```remember
-**R₂ need not be known: Q gives it.**
+Middle term: $\dfrac{\omega_0}{Q} = \dfrac{2}{R_1C}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2004-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41939,16 +42554,39 @@ Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
 ', solution_md = '**Answer: (A) 10000 rad/s.**
 
 ### The idea
-Compare with $s^2+\dfrac{\omega_0}{Q}s+\omega_0^2$. The middle term here is $\dfrac{2}{CR_1}$.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Two capacitors in the feedback and two resistors: a band-pass of second order. One writes the current balance at two points and compares with the standard form:
+
+```formula
+$$s^2 + \frac{\omega_0}{Q}s + \omega_0^2$$
+```
+
+### This question, step by step
+1. At the minus input (0 V): the current through $R_1$ comes from the capacitor: $\dfrac{V_o}{R_1} = -sCV_m$.
+2. At the middle point: $sC(V_o - V_m) = sCV_m + \dfrac{V_m}{R_2}$.
+3. Together: $s^2 + \dfrac{2}{R_1C}s + \dfrac{1}{R_1R_2C^2} = 0$.
+4. $\dfrac{\omega_0}{Q} = \dfrac{2}{R_1C} = \dfrac{2}{2\times10^5\times10^{-9}} = 10^4$.
+5. Q = 1: $\omega_0 = $ **10 000 rad/s**, option **(A)**.
+
+```watchout
+Some printed copies show (A) as 1000 rad/s. The value of the paper is 10 000.
+```
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** powers of ten: the great trap is n = $10^{-9}$.
+- **(B)**, **(C)** and **(D)** are smaller by powers of ten: errors with nF and kΩ. This is the main trap.
+
+A rough check by size: $R_1C = 0.2$ ms. A frequency of 100 rad/s would mean 10 ms. Far away. So it must be some thousands ✓.
+
+$R_2$ follows: $\omega_0^2 = \dfrac{1}{R_1R_2C^2}$, $R_2 = 50$ kΩ. In general $Q = \dfrac12\sqrt{\dfrac{R_1}{R_2}} = \dfrac12\times2$ ✓.
 
 ```remember
-**R₂ need not be known: Q gives it.**
+Middle term: $\dfrac{\omega_0}{Q} = \dfrac{2}{R_1C}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2004-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41980,17 +42618,29 @@ Q = 1: $\omega_0 = \dfrac{2}{10^{-9}\cdot2\cdot10^5} = 10^4$. Option **(A)**.
 ', '**Answer: (B) -100 kΩ.**
 
 ### The idea
-The output is 11 times the input. So through the 1 MΩ current flows **back** to the source.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac{1-11}{1\ \text{M}} = -10\ \mu$A per volt: −100 kΩ. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. Take $v_x = 1$ V. The usual amplifier: gain $1 + \dfrac{100}{10} = 11$. Output: 11 V.
+2. The 1 MΩ lies between the input (1 V) and the output (11 V). The current flows from 11 to 1, so **back** to the source: $\dfrac{10\text{ V}}{1\text{ M}\Omega} = 10$ µA.
+3. $i_x = -10$ µA.
+4. $R_{IN} = \dfrac{1}{-10\text{ µA}} = $ **−100 kΩ**, option **(B)**.
 
 ### Why not the others
-- **(A)** the sign. The great trap.
-- **(C)**, **(D)** without the factor 10.
+- **(A) +100 kΩ** has lost the sign. This is the main trap. It would be right with an **inverting** gain of −9.
+- **(C)** and **(D)** ±1 MΩ take the resistor as it is, without the influence of the output.
+
+General rule: a resistor R between the input and an output with the gain A looks like $\dfrac{R}{1 - A}$. Here $\dfrac{1\text{ M}\Omega}{1 - 11} = -100$ kΩ ✓. This is the **Miller** effect. With a large negative gain it makes a small positive value: this is why a tiny capacitance between collector and base disturbs so much.
+
+A negative resistance gives energy. Together with a resonant circuit it can make an oscillator.
 
 ```remember
-**R ÷ (1 − gain).**
+$\dfrac{R}{1 - A}$, with the **sign** of the gain.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42000,17 +42650,29 @@ $\dfrac{1-11}{1\ \text{M}} = -10\ \mu$A per volt: −100 kΩ. Option **(B)**.
 ', solution_md = '**Answer: (B) -100 kΩ.**
 
 ### The idea
-The output is 11 times the input. So through the 1 MΩ current flows **back** to the source.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac{1-11}{1\ \text{M}} = -10\ \mu$A per volt: −100 kΩ. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. Take $v_x = 1$ V. The usual amplifier: gain $1 + \dfrac{100}{10} = 11$. Output: 11 V.
+2. The 1 MΩ lies between the input (1 V) and the output (11 V). The current flows from 11 to 1, so **back** to the source: $\dfrac{10\text{ V}}{1\text{ M}\Omega} = 10$ µA.
+3. $i_x = -10$ µA.
+4. $R_{IN} = \dfrac{1}{-10\text{ µA}} = $ **−100 kΩ**, option **(B)**.
 
 ### Why not the others
-- **(A)** the sign. The great trap.
-- **(C)**, **(D)** without the factor 10.
+- **(A) +100 kΩ** has lost the sign. This is the main trap. It would be right with an **inverting** gain of −9.
+- **(C)** and **(D)** ±1 MΩ take the resistor as it is, without the influence of the output.
+
+General rule: a resistor R between the input and an output with the gain A looks like $\dfrac{R}{1 - A}$. Here $\dfrac{1\text{ M}\Omega}{1 - 11} = -100$ kΩ ✓. This is the **Miller** effect. With a large negative gain it makes a small positive value: this is why a tiny capacitance between collector and base disturbs so much.
+
+A negative resistance gives energy. Together with a resonant circuit it can make an oscillator.
 
 ```remember
-**R ÷ (1 − gain).**
+$\dfrac{R}{1 - A}$, with the **sign** of the gain.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42405,40 +43067,76 @@ Routh counts the **right** side. Read the question again before marking: left or
     VALUES (subj, tid, 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional state vector and $A$ is the system matrix...', 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional
 state vector and $A$ is the system matrix given by $A = \begin{bmatrix} 0 & 2 \\ 2 & 0 \end{bmatrix}$. The roots of
 the characteristic equation are
-', '**Answer: (A, D) −2 and +2.**
+', '**Answer: (A), (D).**
 
 ### The idea
-The roots are the eigenvalues. Trace 0: they are opposite. Determinant $0-4 = -4$: product −4.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$s^2-4 = 0$: $s = \pm2$. (A) and (D) say the same thing in another order: either is right.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Trace: 0. Determinant: $0\times0 - 2\times2 = -4$.
+2. $s^2 - 4 = 0$.
+3. $s = \pm2$. That is **−2 and +2**: options **(A)** and **(D)** say the same.
+
+```watchout
+In the paper (A) and (D) are the same pair in another order. So both are right.
+```
 
 ### Why not the others
-- **(B) ±j2** $s^2+4$: sign of the determinant. The great trap.
-- **(C)** the trace would be −4.
+- **(B)** ±j2 comes from $s^2 + 4$: a sign error in the determinant. This is the main trap. It would belong to $\begin{bmatrix}0 & 2\\-2 & 0\end{bmatrix}$, a system that swings.
+- **(C)** −2 twice would have the trace −4. But the trace is 0, so the two roots must add to zero.
+
+Test with the trace: sum of the roots = trace ✓ ($-2 + 2 = 0$). Product = determinant ✓ ($-4$).
+
+What does it mean? One root is positive: the system is **unstable**. A part grows as $e^{2t}$.
+
+"Autonomous" means: without input. It moves only from its start value.
+
+A symmetrical matrix (equal numbers on both sides of the diagonal) always has real eigenvalues. So (B) is impossible even without calculating.
 
 ```remember
-**Symmetric matrix: always real roots.** With 2 and −2 in the corners one would get ±j2.
+Sum = **trace**, product = **determinant**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional state vector and $A$ is the system matrix...'), stem_md = 'The state variable description of a linear autonomous system is $\dot X = AX$, where $X$ is the two dimensional
 state vector and $A$ is the system matrix given by $A = \begin{bmatrix} 0 & 2 \\ 2 & 0 \end{bmatrix}$. The roots of
 the characteristic equation are
-', solution_md = '**Answer: (A, D) −2 and +2.**
+', solution_md = '**Answer: (A), (D).**
 
 ### The idea
-The roots are the eigenvalues. Trace 0: they are opposite. Determinant $0-4 = -4$: product −4.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$s^2-4 = 0$: $s = \pm2$. (A) and (D) say the same thing in another order: either is right.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Trace: 0. Determinant: $0\times0 - 2\times2 = -4$.
+2. $s^2 - 4 = 0$.
+3. $s = \pm2$. That is **−2 and +2**: options **(A)** and **(D)** say the same.
+
+```watchout
+In the paper (A) and (D) are the same pair in another order. So both are right.
+```
 
 ### Why not the others
-- **(B) ±j2** $s^2+4$: sign of the determinant. The great trap.
-- **(C)** the trace would be −4.
+- **(B)** ±j2 comes from $s^2 + 4$: a sign error in the determinant. This is the main trap. It would belong to $\begin{bmatrix}0 & 2\\-2 & 0\end{bmatrix}$, a system that swings.
+- **(C)** −2 twice would have the trace −4. But the trace is 0, so the two roots must add to zero.
+
+Test with the trace: sum of the roots = trace ✓ ($-2 + 2 = 0$). Product = determinant ✓ ($-4$).
+
+What does it mean? One root is positive: the system is **unstable**. A part grows as $e^{2t}$.
+
+"Autonomous" means: without input. It moves only from its start value.
+
+A symmetrical matrix (equal numbers on both sides of the diagonal) always has real eigenvalues. So (B) is impossible even without calculating.
 
 ```remember
-**Symmetric matrix: always real roots.** With 2 and −2 in the corners one would get ±j2.
+Sum = **trace**, product = **determinant**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43320,17 +44018,26 @@ A CT works with a very small flux. The 200 ampere-turns were needed only for the
 ', '**Answer: (D) 10580 W.**
 
 ### The idea
-**Peak** power: at the top of the sine, at 90°. The triac has fired at 45° already.
+"Peak power": the highest value at one moment, not the average. At which moment is the voltage highest? At 90°. And is the triac already on then?
 
-### This question
-$\dfrac{(230\sqrt2)^2}{10} = 10580$ W. Option **(D)**.
+### This question, step by step
+1. Firing at 45°. At 90° it has long been on ✓.
+2. So the load sees the full peak: $230\sqrt2 = 325$ V.
+3. $\dfrac{325^2}{10} = \dfrac{2\times230^2}{10} = $ **10 580 W**, option **(D)**.
 
 ### Why not the others
-- **(B) 5290** the mean of a full sine. The great trap.
-- **(A)** no. **(C)** no.
+- **(B) 5290** is $\dfrac{230^2}{10}$: the average power without control. This is the main trap.
+- **(C) 7935** is 1.5 times this.
+- **(A) 3968** is ¾ of it. The real average at 45° is 4810 W: $5290\times\left(1 - \dfrac{45}{180} + \dfrac{\sin90^\circ}{2\pi}\right)$.
+
+For a resistor the peak power is always **twice** the average of the full sine, since $V_m^2 = 2V_{rms}^2$.
+
+And if the triac fired at 120°? Then the peak is already over. The highest value would be at the firing moment: $325\sin120^\circ = 282$ V, so 7935 W. That is just option (C).
+
+So the rule: α below 90°: the full peak. Above: the value at α.
 
 ```remember
-**Fired after 90°, the peak would be smaller.**
+Ask: is it on at **90°**? Then $\dfrac{V_m^2}{R}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q86', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43340,17 +44047,26 @@ $\dfrac{(230\sqrt2)^2}{10} = 10580$ W. Option **(D)**.
 ', solution_md = '**Answer: (D) 10580 W.**
 
 ### The idea
-**Peak** power: at the top of the sine, at 90°. The triac has fired at 45° already.
+"Peak power": the highest value at one moment, not the average. At which moment is the voltage highest? At 90°. And is the triac already on then?
 
-### This question
-$\dfrac{(230\sqrt2)^2}{10} = 10580$ W. Option **(D)**.
+### This question, step by step
+1. Firing at 45°. At 90° it has long been on ✓.
+2. So the load sees the full peak: $230\sqrt2 = 325$ V.
+3. $\dfrac{325^2}{10} = \dfrac{2\times230^2}{10} = $ **10 580 W**, option **(D)**.
 
 ### Why not the others
-- **(B) 5290** the mean of a full sine. The great trap.
-- **(A)** no. **(C)** no.
+- **(B) 5290** is $\dfrac{230^2}{10}$: the average power without control. This is the main trap.
+- **(C) 7935** is 1.5 times this.
+- **(A) 3968** is ¾ of it. The real average at 45° is 4810 W: $5290\times\left(1 - \dfrac{45}{180} + \dfrac{\sin90^\circ}{2\pi}\right)$.
+
+For a resistor the peak power is always **twice** the average of the full sine, since $V_m^2 = 2V_{rms}^2$.
+
+And if the triac fired at 120°? Then the peak is already over. The highest value would be at the firing moment: $325\sin120^\circ = 282$ V, so 7935 W. That is just option (C).
+
+So the rule: α below 90°: the full peak. Above: the value at α.
 
 ```remember
-**Fired after 90°, the peak would be smaller.**
+Ask: is it on at **90°**? Then $\dfrac{V_m^2}{R}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43600,17 +44316,42 @@ motor will be
 ', '**Answer: (C) 366 rpm.**
 
 ### The idea
-Half-controlled: $\dfrac{V_m}{\pi}(1+\cos\alpha)$. Take off the drop; the rest is speed.
+A dc motor in a drive needs two facts:
 
-### This question
-$103.5\cdot1.866 = 193.2$; $-10 = 183.2$; $\div0.5 = 366$. Option **(C)**.
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
+
+The rectifier here is **half-controlled** (two thyristors, two diodes). Its output never goes negative, so the mean is higher:
+
+```formula
+half-controlled: $\dfrac{V_m}{\pi}(1 + \cos\alpha)$. Fully controlled: $\dfrac{2V_m}{\pi}\cos\alpha$
+```
+
+### This question, step by step
+1. $V_m = 325.3$ V. $\dfrac{325.3}{\pi} = 103.5$ V.
+2. $V = 103.5\times1.866 = 193.2$ V.
+3. $E = 193.2 - 5\times2 = 183.2$ V.
+4. $\dfrac{183.2}{0.5} = $ **366 rpm**, option **(C)**.
 
 ### Why not the others
-- **(D) 386** without the drop. The great trap.
-- **(B)**, **(A)** full bridge or errors.
+- **(A) 339** uses the fully controlled formula: 179.3 V. This is the main trap. Read "half-controlled".
+- **(D) 386** forgets the 10 V drop.
+- **(B) 359** makes both mistakes.
+
+So the options are a table of two decisions.
+
+"0.5 V/rpm" is a large constant: at 1000 rpm the motor would need 500 V. But the number is given in V per rpm, so no conversion to rad/s is needed.
+
+Compare the two bridges at α = 30°: 193 against 179 V. The half-controlled one is better in the power factor, but it cannot brake into the mains.
 
 ```remember
-**V/rpm given: just divide.**
+Bridge type first. Then **V − IR**, then ÷ constant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43621,17 +44362,42 @@ motor will be
 ', solution_md = '**Answer: (C) 366 rpm.**
 
 ### The idea
-Half-controlled: $\dfrac{V_m}{\pi}(1+\cos\alpha)$. Take off the drop; the rest is speed.
+A dc motor in a drive needs two facts:
 
-### This question
-$103.5\cdot1.866 = 193.2$; $-10 = 183.2$; $\div0.5 = 366$. Option **(C)**.
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
+
+The rectifier here is **half-controlled** (two thyristors, two diodes). Its output never goes negative, so the mean is higher:
+
+```formula
+half-controlled: $\dfrac{V_m}{\pi}(1 + \cos\alpha)$. Fully controlled: $\dfrac{2V_m}{\pi}\cos\alpha$
+```
+
+### This question, step by step
+1. $V_m = 325.3$ V. $\dfrac{325.3}{\pi} = 103.5$ V.
+2. $V = 103.5\times1.866 = 193.2$ V.
+3. $E = 193.2 - 5\times2 = 183.2$ V.
+4. $\dfrac{183.2}{0.5} = $ **366 rpm**, option **(C)**.
 
 ### Why not the others
-- **(D) 386** without the drop. The great trap.
-- **(B)**, **(A)** full bridge or errors.
+- **(A) 339** uses the fully controlled formula: 179.3 V. This is the main trap. Read "half-controlled".
+- **(D) 386** forgets the 10 V drop.
+- **(B) 359** makes both mistakes.
+
+So the options are a table of two decisions.
+
+"0.5 V/rpm" is a large constant: at 1000 rpm the motor would need 500 V. But the number is given in V per rpm, so no conversion to rad/s is needed.
+
+Compare the two bridges at α = 30°: 193 against 179 V. The half-controlled one is better in the power factor, but it cannot brake into the mains.
 
 ```remember
-**V/rpm given: just divide.**
+Bridge type first. Then **V − IR**, then ÷ constant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43661,17 +44427,32 @@ inertia of the drive is
 ', '**Answer: (A) 0.048 kg m².**
 
 ### The idea
-Torque = inertia × change of speed per second. From −1500 to +500 is a change of **2000**.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
 
-### This question
-$J = \dfrac{20\cdot0.5}{209.4} = 0.048$. Option **(A)**.
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+No load: the whole torque goes into the acceleration.
+
+### This question, step by step
+1. Change of speed: from −1500 to +500: **2000** rpm $= 209.4$ rad/s.
+2. In 0.5 s: $\dfrac{209.4}{0.5} = 418.9$ rad/s².
+3. $J = \dfrac{20}{418.9} = $ **0.048 kg m²**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.096** with 1000 rpm or with 40 Nm. The great trap.
-- **(B)**, **(D)** no.
+- **(B) 0.064** takes 1500 rpm as the change. This is the main trap. The sign of −1500 counts: the way from −1500 to 500 is 2000, as from −15 °C to +5 °C are 20 degrees.
+- **(C) 0.096** is twice the right value: 1000 rpm as the change (500 − 1500), or the 40 Nm.
+- **(D) 0.128** makes two such mistakes.
+
+The torque of +20 Nm first brakes the machine (from −1500 to 0), then drives it the other way (0 to 500). For the acceleration this makes no difference: a straight line.
+
+At which moment does it stand still? After $\dfrac{1500}{2000}\times0.5 = 0.375$ s. Up to then the energy goes from the rotor back into the net (regenerative braking), after that from the net into the rotor.
+
+The rated 40 Nm are not needed.
 
 ```remember
-**2000 rpm = 209.4 rad/s.**
+Speeds with **sign**. Then rpm → rad/s.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q90', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43681,17 +44462,32 @@ inertia of the drive is
 ', solution_md = '**Answer: (A) 0.048 kg m².**
 
 ### The idea
-Torque = inertia × change of speed per second. From −1500 to +500 is a change of **2000**.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
 
-### This question
-$J = \dfrac{20\cdot0.5}{209.4} = 0.048$. Option **(A)**.
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+No load: the whole torque goes into the acceleration.
+
+### This question, step by step
+1. Change of speed: from −1500 to +500: **2000** rpm $= 209.4$ rad/s.
+2. In 0.5 s: $\dfrac{209.4}{0.5} = 418.9$ rad/s².
+3. $J = \dfrac{20}{418.9} = $ **0.048 kg m²**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.096** with 1000 rpm or with 40 Nm. The great trap.
-- **(B)**, **(D)** no.
+- **(B) 0.064** takes 1500 rpm as the change. This is the main trap. The sign of −1500 counts: the way from −1500 to 500 is 2000, as from −15 °C to +5 °C are 20 degrees.
+- **(C) 0.096** is twice the right value: 1000 rpm as the change (500 − 1500), or the 40 Nm.
+- **(D) 0.128** makes two such mistakes.
+
+The torque of +20 Nm first brakes the machine (from −1500 to 0), then drives it the other way (0 to 500). For the acceleration this makes no difference: a straight line.
+
+At which moment does it stand still? After $\dfrac{1500}{2000}\times0.5 = 0.375$ s. Up to then the energy goes from the rotor back into the net (regenerative braking), after that from the net into the rotor.
+
+The rated 40 Nm are not needed.
 
 ```remember
-**2000 rpm = 209.4 rad/s.**
+Speeds with **sign**. Then rpm → rad/s.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -46765,40 +47561,54 @@ Emf needs **motion**, torque needs **current**, power needs both. The flux is in
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In relation to synchronous machines, which one of the following statements is false?', 'In relation to synchronous machines, which one of the following statements is false?
-', '**Answer: (C) is false.**
+', '**Answer: (C).**
 
 ### The idea
-A *ratio* compares two things of the **same** kind. Short-circuit ratio = field current for rated voltage ÷ **field** current for rated short-circuit current.
+The **false** statement is wanted. Test each.
 
-### This question
-(C) divides a field current by an armature current: false. Option **(C)**.
+### This question, step by step
+1. (A) $X_d > X_q$: at the pole the air gap is small, between the poles large. A small gap means a strong field for each ampere, so a large reactance. True.
+2. (B) Damper bars lie in the poles like the cage of an induction motor. So the motor can start by itself. True.
+3. (C) The short-circuit ratio is a ratio of two **field currents**: for rated voltage (open) and for rated current (short-circuited). The statement says "to the rated **armature** current". **False** ✓.
+4. (D) V-curve: armature current over field current, for constant power. True.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** true: less air gap along the poles.
-- **(B)** true: damper bars act as a cage. The trap: their main task is to calm swinging.
-- **(D)** true.
+- (C) is well hidden: the sentence is nearly right. Only the last words are wrong. This is the main trap: one reads the beginning, knows it, and nods.
+- (B) may make one doubt, because "a synchronous motor is not self-starting" is learnt. Without damper bars this is true. With them it starts as an induction motor.
+
+A test by units: a ratio has to be ampere by ampere of the same kind to be useful. Field current by armature current would compare two different windings.
+
+And $SCR = \dfrac{1}{X_s}$ in per unit: a large SCR belongs to a stiff machine.
 
 ```remember
-**SCR = field ÷ field.** Large SCR: large air gap, stable, expensive.
+SCR: **field current ÷ field current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In relation to synchronous machines, which one of the following statements is false?'), stem_md = 'In relation to synchronous machines, which one of the following statements is false?
-', solution_md = '**Answer: (C) is false.**
+', solution_md = '**Answer: (C).**
 
 ### The idea
-A *ratio* compares two things of the **same** kind. Short-circuit ratio = field current for rated voltage ÷ **field** current for rated short-circuit current.
+The **false** statement is wanted. Test each.
 
-### This question
-(C) divides a field current by an armature current: false. Option **(C)**.
+### This question, step by step
+1. (A) $X_d > X_q$: at the pole the air gap is small, between the poles large. A small gap means a strong field for each ampere, so a large reactance. True.
+2. (B) Damper bars lie in the poles like the cage of an induction motor. So the motor can start by itself. True.
+3. (C) The short-circuit ratio is a ratio of two **field currents**: for rated voltage (open) and for rated current (short-circuited). The statement says "to the rated **armature** current". **False** ✓.
+4. (D) V-curve: armature current over field current, for constant power. True.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** true: less air gap along the poles.
-- **(B)** true: damper bars act as a cage. The trap: their main task is to calm swinging.
-- **(D)** true.
+- (C) is well hidden: the sentence is nearly right. Only the last words are wrong. This is the main trap: one reads the beginning, knows it, and nods.
+- (B) may make one doubt, because "a synchronous motor is not self-starting" is learnt. Without damper bars this is true. With them it starts as an induction motor.
+
+A test by units: a ratio has to be ampere by ampere of the same kind to be useful. Field current by armature current would compare two different windings.
+
+And $SCR = \dfrac{1}{X_s}$ in per unit: a large SCR belongs to a stiff machine.
 
 ```remember
-**SCR = field ÷ field.** Large SCR: large air gap, stable, expensive.
+SCR: **field current ÷ field current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48015,17 +48825,30 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
 ', '**Answer: (C) 100 kΩ.**
 
 ### The idea
-Input resistance = $R_1$. As large as possible: so the largest $R_F$ and the **smallest** allowed gain.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-$\dfrac{1\ \text{M}}{10} = 100$ kΩ. Option **(C)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The input resistance of an inverting amplifier is simply $R_1$, since its other end is at virtual ground. So $R_1$ shall be as large as possible.
+
+### This question, step by step
+1. $R_1 = \dfrac{R_F}{|gain|}$.
+2. Large $R_1$: take the largest $R_F$ (1 MΩ) and the **smallest** allowed gain (10).
+3. $R_1 = \dfrac{1\text{ M}\Omega}{10} = $ **100 kΩ**, option **(C)**.
 
 ### Why not the others
-- **(D) 40** with gain 25. The great trap.
-- **(B)** gain 1. **(A)** no.
+- **(D) 40 kΩ** takes the gain of 25. This is the main trap: one feels that a larger gain is better. But the question wants the largest resistance.
+- **(B) 1 MΩ** would give a gain of 1.
+- **(A)** infinite: then no signal comes in at all.
+
+Why is there an upper limit for $R_F$ at all? Real op-amps take a tiny current at the input. At 1 MΩ even 100 nA make an error of 0.1 V. And large resistors make noise.
+
+If one needs a really large input resistance, one takes the non-inverting amplifier. There the signal goes directly to the plus input, which takes no current.
 
 ```remember
-**The minus input is at 0 V: the source sees only R₁.**
+Inverting: $R_{in} = R_1$. Large $R_1$ = **small gain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q70', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48035,17 +48858,30 @@ The upper limit on $R_F$ is 1 MΩ. The value of $R_1$ should be
 ', solution_md = '**Answer: (C) 100 kΩ.**
 
 ### The idea
-Input resistance = $R_1$. As large as possible: so the largest $R_F$ and the **smallest** allowed gain.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-$\dfrac{1\ \text{M}}{10} = 100$ kΩ. Option **(C)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The input resistance of an inverting amplifier is simply $R_1$, since its other end is at virtual ground. So $R_1$ shall be as large as possible.
+
+### This question, step by step
+1. $R_1 = \dfrac{R_F}{|gain|}$.
+2. Large $R_1$: take the largest $R_F$ (1 MΩ) and the **smallest** allowed gain (10).
+3. $R_1 = \dfrac{1\text{ M}\Omega}{10} = $ **100 kΩ**, option **(C)**.
 
 ### Why not the others
-- **(D) 40** with gain 25. The great trap.
-- **(B)** gain 1. **(A)** no.
+- **(D) 40 kΩ** takes the gain of 25. This is the main trap: one feels that a larger gain is better. But the question wants the largest resistance.
+- **(B) 1 MΩ** would give a gain of 1.
+- **(A)** infinite: then no signal comes in at all.
+
+Why is there an upper limit for $R_F$ at all? Real op-amps take a tiny current at the input. At 1 MΩ even 100 nA make an error of 0.1 V. And large resistors make noise.
+
+If one needs a really large input resistance, one takes the non-inverting amplifier. There the signal goes directly to the plus input, which takes no current.
 
 ```remember
-**The minus input is at 0 V: the source sees only R₁.**
+Inverting: $R_{in} = R_1$. Large $R_1$ = **small gain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48151,17 +48987,32 @@ No coupling capacitor: gain down to **zero frequency**.
 ', '**Answer: (D) a square wave in antiphase with the input (negative while the input is positive).**
 
 ### The idea
-No feedback: a comparator. The smallest difference throws the output to one end.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-The input is at the minus side: plus in, minus out. Option **(D)**. The diodes only protect the input.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Here nothing goes from the output back to the input. So the op-amp only compares: which input is higher?
+
+### This question, step by step
+1. The plus input is at ground (through R).
+2. Input positive: the minus input is higher. The output goes to **−V**.
+3. Input negative: the output goes to **+V**.
+4. A square wave, opposite to the input: option **(D)**.
 
 ### Why not the others
-- **(C)** the sign. The great trap.
-- **(B)** needs feedback. **(A)** no.
+- **(C)** in phase is the main trap: one does not look at which input the signal enters. It is the minus input.
+- **(B)** an inverted sine would need a feedback resistor.
+- **(A)** a rectified sine: the two diodes make one think of a rectifier. But they only lie between the two inputs.
+
+What do the diodes do? Without feedback the voltage between the inputs can be large (the whole input signal). This may destroy the input transistors. The diodes limit it to ±0.7 V. The rest of the voltage lies at the resistor. For the decision "above or below zero" 0.7 V are more than enough.
+
+Use: a circuit that finds the zero crossings of the mains, for example to fire thyristors at the right moment.
 
 ```remember
-**No feedback → only two outputs.**
+No feedback: **comparator**. Input at minus: output turned over.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48171,17 +49022,32 @@ The input is at the minus side: plus in, minus out. Option **(D)**. The diodes o
 ', solution_md = '**Answer: (D) a square wave in antiphase with the input (negative while the input is positive).**
 
 ### The idea
-No feedback: a comparator. The smallest difference throws the output to one end.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-The input is at the minus side: plus in, minus out. Option **(D)**. The diodes only protect the input.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Here nothing goes from the output back to the input. So the op-amp only compares: which input is higher?
+
+### This question, step by step
+1. The plus input is at ground (through R).
+2. Input positive: the minus input is higher. The output goes to **−V**.
+3. Input negative: the output goes to **+V**.
+4. A square wave, opposite to the input: option **(D)**.
 
 ### Why not the others
-- **(C)** the sign. The great trap.
-- **(B)** needs feedback. **(A)** no.
+- **(C)** in phase is the main trap: one does not look at which input the signal enters. It is the minus input.
+- **(B)** an inverted sine would need a feedback resistor.
+- **(A)** a rectified sine: the two diodes make one think of a rectifier. But they only lie between the two inputs.
+
+What do the diodes do? Without feedback the voltage between the inputs can be large (the whole input signal). This may destroy the input transistors. The diodes limit it to ±0.7 V. The rest of the voltage lies at the resistor. For the decision "above or below zero" 0.7 V are more than enough.
+
+Use: a circuit that finds the zero crossings of the mains, for example to fire thyristors at the right moment.
 
 ```remember
-**No feedback → only two outputs.**
+No feedback: **comparator**. Input at minus: output turned over.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49162,18 +50028,26 @@ has the initial condition $X(0) = [-1 \;\; 3]^T$ and a unit step input $u(t)$. I
 ', '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
 ### The idea
-Read the matrix as two small equations and solve from the bottom.
+For small systems with a zero in the matrix it is easiest to solve line by line. Begin with the line that contains only one state.
 
 ### This question, step by step
-1. $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$
-2. $\dot x_1 = x_2+1$, start −1: $x_1 = -1+(1-e^{-3t})+t = t-e^{-3t}$. Option **(C)**.
+1. Second line: $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$.
+2. First line: $\dot x_1 = x_2 + u = 3e^{-3t} + 1$.
+3. Integrate: $x_1 = -e^{-3t} + t + C$. At t = 0: −1. So $-1 + C = -1$, C = 0.
+4. $x_1 = t - e^{-3t}$. Option **(C)**.
 
 ### Why not the others
-- **(B)** $e^{-t}$ in the first. The great trap: that mode does not exist here.
-- **(A)**, **(D)** $x_2$ starts at 1, not 3.
+- Test the start: $x_2(0) = 3$. (A) and (D) give 1: they fall.
+- **(B)** has $e^{-t}$ in the first line. This is the main trap. But the matrix has the eigenvalues 0 and −3. An $e^{-t}$ cannot appear anywhere.
+
+So with two looks (start value and eigenvalues) the answer is found, without the state transition matrix.
+
+What happens in time? $x_2$ dies out quickly. $x_1$ then rises in a straight line, because it only integrates the step. A pole at 0 with a step at the input gives a ramp: the output never comes to rest.
+
+A physical picture: $x_2$ is a speed that is braked by friction, $x_1$ the way. In addition a conveyor belt moves with the speed 1.
 
 ```remember
-**Check the start values: $t=0$ gives (−1, 3)** ✓. That strikes out (A), (D).
+Only $e^{\lambda t}$ with **eigenvalues** of A may appear. Then test t = 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q82b', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49182,18 +50056,26 @@ has the initial condition $X(0) = [-1 \;\; 3]^T$ and a unit step input $u(t)$. I
 ', solution_md = '**Answer: (C) $X(t) = \begin{bmatrix}t - e^{-3t}\\3e^{-3t}\end{bmatrix}$.**
 
 ### The idea
-Read the matrix as two small equations and solve from the bottom.
+For small systems with a zero in the matrix it is easiest to solve line by line. Begin with the line that contains only one state.
 
 ### This question, step by step
-1. $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$
-2. $\dot x_1 = x_2+1$, start −1: $x_1 = -1+(1-e^{-3t})+t = t-e^{-3t}$. Option **(C)**.
+1. Second line: $\dot x_2 = -3x_2$, start 3: $x_2 = 3e^{-3t}$.
+2. First line: $\dot x_1 = x_2 + u = 3e^{-3t} + 1$.
+3. Integrate: $x_1 = -e^{-3t} + t + C$. At t = 0: −1. So $-1 + C = -1$, C = 0.
+4. $x_1 = t - e^{-3t}$. Option **(C)**.
 
 ### Why not the others
-- **(B)** $e^{-t}$ in the first. The great trap: that mode does not exist here.
-- **(A)**, **(D)** $x_2$ starts at 1, not 3.
+- Test the start: $x_2(0) = 3$. (A) and (D) give 1: they fall.
+- **(B)** has $e^{-t}$ in the first line. This is the main trap. But the matrix has the eigenvalues 0 and −3. An $e^{-t}$ cannot appear anywhere.
+
+So with two looks (start value and eigenvalues) the answer is found, without the state transition matrix.
+
+What happens in time? $x_2$ dies out quickly. $x_1$ then rises in a straight line, because it only integrates the step. A pole at 0 with a step at the input gives a ramp: the output never comes to rest.
+
+A physical picture: $x_2$ is a speed that is braked by friction, $x_1$ the way. In addition a conveyor belt moves with the speed 1.
 
 ```remember
-**Check the start values: $t=0$ gives (−1, 3)** ✓. That strikes out (A), (D).
+Only $e^{\lambda t}$ with **eigenvalues** of A may appear. Then test t = 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2005-q82b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49323,16 +50205,37 @@ angle is close to
 ', '**Answer: (C) 24.6°.**
 
 ### The idea
-Right triangle at unity power factor: the drop opposite, the voltage beside.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
 
-### This question
-$\tan\delta = \dfrac{1750}{3810} = 0.46$: 24.6°. Option **(C)**.
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor: a right-angled triangle, with V and $IX_s$ as the short sides.
+
+### This question, step by step
+1. From the first part: $I = 87.5$ A, $IX_s = 1750$ V, $V = 3810$ V.
+2. $\tan\delta = \dfrac{1750}{3810} = 0.459$.
+3. $\delta = 24.7^\circ$, next to **24.6°**, option **(C)**.
 
 ### Why not the others
-27.3° (sine instead of tangent) would be the trap. **(A)**, **(B)**, **(D)** no.
+- With the sine instead of the tangent: 27.3°. This is the usual main trap. It is not offered. V is not the longest side here, E is.
+- With the line voltage: $\dfrac{1750}{6600}$: 14.9°. **(A) 13.9** lies near.
+- **(B) 18.3** and **(D) 33.0** have no clear base.
+
+In per unit: $X_s = 0.459$, I = 1, V = 1: $\tan\delta = 0.459$ at once.
+
+### Check
+Power: $\dfrac{EV}{X}\sin\delta = \dfrac{1.10\times1}{0.459}\times0.417 = 1.0$ pu ✓.
+
+How far is the machine from the limit? The largest power is $\dfrac{1.10}{0.459} = 2.4$ pu. So there is much in reserve. Normal load angles are 20 to 30°.
+
+Without a calculator: $\tan25^\circ = 0.466$. So a little less than 25° ✓.
 
 ```remember
-**tan δ = XI/V, sin δ = XI/E.** E = 4193: both give 24.6°.
+Unity power factor: $\tan\delta = \dfrac{IX_s}{V}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q83b', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49342,16 +50245,37 @@ angle is close to
 ', solution_md = '**Answer: (C) 24.6°.**
 
 ### The idea
-Right triangle at unity power factor: the drop opposite, the voltage beside.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
 
-### This question
-$\tan\delta = \dfrac{1750}{3810} = 0.46$: 24.6°. Option **(C)**.
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor: a right-angled triangle, with V and $IX_s$ as the short sides.
+
+### This question, step by step
+1. From the first part: $I = 87.5$ A, $IX_s = 1750$ V, $V = 3810$ V.
+2. $\tan\delta = \dfrac{1750}{3810} = 0.459$.
+3. $\delta = 24.7^\circ$, next to **24.6°**, option **(C)**.
 
 ### Why not the others
-27.3° (sine instead of tangent) would be the trap. **(A)**, **(B)**, **(D)** no.
+- With the sine instead of the tangent: 27.3°. This is the usual main trap. It is not offered. V is not the longest side here, E is.
+- With the line voltage: $\dfrac{1750}{6600}$: 14.9°. **(A) 13.9** lies near.
+- **(B) 18.3** and **(D) 33.0** have no clear base.
+
+In per unit: $X_s = 0.459$, I = 1, V = 1: $\tan\delta = 0.459$ at once.
+
+### Check
+Power: $\dfrac{EV}{X}\sin\delta = \dfrac{1.10\times1}{0.459}\times0.417 = 1.0$ pu ✓.
+
+How far is the machine from the limit? The largest power is $\dfrac{1.10}{0.459} = 2.4$ pu. So there is much in reserve. Normal load angles are 20 to 30°.
+
+Without a calculator: $\tan25^\circ = 0.466$. So a little less than 25° ✓.
 
 ```remember
-**tan δ = XI/V, sin δ = XI/E.** E = 4193: both give 24.6°.
+Unity power factor: $\tan\delta = \dfrac{IX_s}{V}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q83b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51393,17 +52317,32 @@ Line, then flat: option **(D)**.
 ', '**Answer: (D) −12 V, with short pulses up to +0.7 V.**
 
 ### The idea
-P is the output of the **op-amp**, not of the clamper. Most of the time X is above 0: the op-amp lies at −12 V. Only at each lowest point it briefly refills the capacitor through the diode.
+A clamper lifts a sine so that its lowest point lies at 0 V. This circuit does it exactly, without the 0.7 V error of a diode. But the question asks for point P, the **output of the op-amp**, not for the load.
 
-### This question
-Then P = 0.7 V. Option **(D)**.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The sine at the load (point X) is lifted: always above 0, except for the lowest moment.
+2. X lies at the minus input, plus is at ground. As long as X > 0, the op-amp output goes to its lower limit: **−12 V**. The diode is off, the loop is open.
+3. At the lowest point X wants to go below 0. The output rises until the diode conducts: +0.7 V. It charges the capacitor a little.
+4. So P: −12 V with short pulses to +0.7 V. Option **(D)**.
 
 ### Why not the others
-- **(A)** the voltage at the load. The great trap.
-- **(C)** other direction. **(B)** no.
+- **(A)** is the voltage at the load. This is the main trap. It is a right picture, but of another point.
+- **(C)** has the signs turned round.
+- **(B)** would be a clamper with the diode the other way.
+
+So the diode is off nearly all the time. It only refills what the load has taken from the capacitor.
+
+Underline the point that is asked. In diode circuits with op-amps the output of the op-amp always looks different from the output of the circuit.
 
 ```remember
-**Which point is asked? Look for the letter.**
+Diode off: the op-amp sits at its **limit**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51414,17 +52353,32 @@ Then P = 0.7 V. Option **(D)**.
 ', solution_md = '**Answer: (D) −12 V, with short pulses up to +0.7 V.**
 
 ### The idea
-P is the output of the **op-amp**, not of the clamper. Most of the time X is above 0: the op-amp lies at −12 V. Only at each lowest point it briefly refills the capacitor through the diode.
+A clamper lifts a sine so that its lowest point lies at 0 V. This circuit does it exactly, without the 0.7 V error of a diode. But the question asks for point P, the **output of the op-amp**, not for the load.
 
-### This question
-Then P = 0.7 V. Option **(D)**.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The sine at the load (point X) is lifted: always above 0, except for the lowest moment.
+2. X lies at the minus input, plus is at ground. As long as X > 0, the op-amp output goes to its lower limit: **−12 V**. The diode is off, the loop is open.
+3. At the lowest point X wants to go below 0. The output rises until the diode conducts: +0.7 V. It charges the capacitor a little.
+4. So P: −12 V with short pulses to +0.7 V. Option **(D)**.
 
 ### Why not the others
-- **(A)** the voltage at the load. The great trap.
-- **(C)** other direction. **(B)** no.
+- **(A)** is the voltage at the load. This is the main trap. It is a right picture, but of another point.
+- **(C)** has the signs turned round.
+- **(B)** would be a clamper with the diode the other way.
+
+So the diode is off nearly all the time. It only refills what the load has taken from the capacitor.
+
+Underline the point that is asked. In diode circuits with op-amps the output of the op-amp always looks different from the output of the circuit.
 
 ```remember
-**Which point is asked? Look for the letter.**
+Diode off: the op-amp sits at its **limit**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53145,19 +54099,34 @@ to be kept same? Neglect all losses and consider linear magnetic circuit.
 ', '**Answer: (A) 67.9%.**
 
 ### The idea
-At unity $E^2 = V^2+(XI)^2$. $XI$ is only the small side: a tiny change of $E$ changes it a lot.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor: $E^2 = V^2 + (IX_s)^2$. When E grows a little, and V stays, then $IX_s$ must grow. Because $IX_s$ is the small side, it grows **much** more, in percent.
 
 ### This question, step by step
-1. 3.61 A: $XI = 36.1$ V; $E = 233.7$
-2. New: 236.1: $XI = \sqrt{236.1^2-230.9^2} = 49$ V
-3. $50\cdot\dfrac{49}{36.1} = 67.9\%$. Option **(A)**.
+1. $V = 230.9$ V. At 2.5 kW: $I = \dfrac{2500}{3\times230.9} = 3.61$ A, $IX_s = 36.1$ V.
+2. $E = \sqrt{230.9^2 + 36.1^2} = 233.7$ V.
+3. +1%: 236.1 V.
+4. $IX_s = \sqrt{236.1^2 - 230.9^2} = 49$ V, $I = 4.9$ A.
+5. Load: $50\%\times\dfrac{4.9}{3.61} = $ **67.9%**, option **(A)**.
 
 ### Why not the others
-- **(C) 51** 1% more, so 1% more load. The great trap.
-- **(D)**, **(B)** no.
+- **(C) 51%** thinks: 1% more field, 1% more load. This is the main trap.
+- **(D) 50%** thinks that the field has nothing to do with the load. For constant power factor it has.
+- **(B) 56.9** has no clear base.
+
+So only 1% more field allows 36% more load at unity power factor! It shows how flat this part is.
+
+Careful with rounding: two nearly equal squares are subtracted. Work with four digits. Better: $(IX)^2_{new} = 36.1^2 + (1.01^2 - 1)E^2 = 1303 + 0.0201\times54\,620 = 2401$ ✓.
 
 ```remember
-**In a flat triangle, 1% on the long side is 36% on the short one.**
+$E^2 = V^2 + (IX)^2$: a small change of E is a **large** change of I.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53167,19 +54136,34 @@ to be kept same? Neglect all losses and consider linear magnetic circuit.
 ', solution_md = '**Answer: (A) 67.9%.**
 
 ### The idea
-At unity $E^2 = V^2+(XI)^2$. $XI$ is only the small side: a tiny change of $E$ changes it a lot.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+At unity power factor: $E^2 = V^2 + (IX_s)^2$. When E grows a little, and V stays, then $IX_s$ must grow. Because $IX_s$ is the small side, it grows **much** more, in percent.
 
 ### This question, step by step
-1. 3.61 A: $XI = 36.1$ V; $E = 233.7$
-2. New: 236.1: $XI = \sqrt{236.1^2-230.9^2} = 49$ V
-3. $50\cdot\dfrac{49}{36.1} = 67.9\%$. Option **(A)**.
+1. $V = 230.9$ V. At 2.5 kW: $I = \dfrac{2500}{3\times230.9} = 3.61$ A, $IX_s = 36.1$ V.
+2. $E = \sqrt{230.9^2 + 36.1^2} = 233.7$ V.
+3. +1%: 236.1 V.
+4. $IX_s = \sqrt{236.1^2 - 230.9^2} = 49$ V, $I = 4.9$ A.
+5. Load: $50\%\times\dfrac{4.9}{3.61} = $ **67.9%**, option **(A)**.
 
 ### Why not the others
-- **(C) 51** 1% more, so 1% more load. The great trap.
-- **(D)**, **(B)** no.
+- **(C) 51%** thinks: 1% more field, 1% more load. This is the main trap.
+- **(D) 50%** thinks that the field has nothing to do with the load. For constant power factor it has.
+- **(B) 56.9** has no clear base.
+
+So only 1% more field allows 36% more load at unity power factor! It shows how flat this part is.
+
+Careful with rounding: two nearly equal squares are subtracted. Work with four digits. Better: $(IX)^2_{new} = 36.1^2 + (1.01^2 - 1)E^2 = 1303 + 0.0201\times54\,620 = 2401$ ✓.
 
 ```remember
-**In a flat triangle, 1% on the long side is 36% on the short one.**
+$E^2 = V^2 + (IX)^2$: a small change of E is a **large** change of I.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -54965,17 +55949,37 @@ voltage waveform at point P will be (the options are drawn in the figure)
 ', '**Answer: (A) a square wave between +6 V and −10 V.**
 
 ### The idea
-P hangs on the output through resistors only: it jumps with it. Which diode conducts, decides the divider.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-+12: through 10 kΩ: +6. −12: through 2 kΩ: −10. Option **(A)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The question asks for point P, the **plus input**. It hangs on a divider at the output. So it jumps together with the output. The curved line belongs to the capacitor.
+
+### This question, step by step
+1. Output +12 V: the diode with 10 kΩ conducts. $12\times\dfrac{10}{10 + 10} = +6$ V.
+2. Output −12 V: the diode with 2 kΩ conducts. $-12\times\dfrac{10}{2 + 10} = -10$ V.
+3. The output is a square wave, so P too: **+6 V and −10 V**, option **(A)**.
+
+```watchout
+Some answer lists give (C). This is the voltage at the capacitor, not at P.
+```
 
 ### Why not the others
-- **(C)** the curve at the capacitor. The great trap.
-- **(B)**, **(D)** diodes swapped.
+- **(C)** right levels, but curved: the capacitor. This is the main trap.
+- **(B)** and **(D)** have the two diodes exchanged.
+
+How to find which diode conducts? Output positive: the current flows from the output to P. The diode whose arrow points to P conducts.
+
+The levels at P are at the same time the limits between which the capacitor moves. So the two pictures (A) and (C) belong to the same circuit, seen at two points.
+
+Because of $R_1$ and $R_2$ with their diodes the charging and the discharging take different times.
 
 ```remember
-**Capacitor pin: curves. Divider pin: jumps.**
+At a **divider**: jumps. At a **capacitor**: curves.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54986,17 +55990,37 @@ voltage waveform at point P will be (the options are drawn in the figure)
 ', solution_md = '**Answer: (A) a square wave between +6 V and −10 V.**
 
 ### The idea
-P hangs on the output through resistors only: it jumps with it. Which diode conducts, decides the divider.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-+12: through 10 kΩ: +6. −12: through 2 kΩ: −10. Option **(A)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The question asks for point P, the **plus input**. It hangs on a divider at the output. So it jumps together with the output. The curved line belongs to the capacitor.
+
+### This question, step by step
+1. Output +12 V: the diode with 10 kΩ conducts. $12\times\dfrac{10}{10 + 10} = +6$ V.
+2. Output −12 V: the diode with 2 kΩ conducts. $-12\times\dfrac{10}{2 + 10} = -10$ V.
+3. The output is a square wave, so P too: **+6 V and −10 V**, option **(A)**.
+
+```watchout
+Some answer lists give (C). This is the voltage at the capacitor, not at P.
+```
 
 ### Why not the others
-- **(C)** the curve at the capacitor. The great trap.
-- **(B)**, **(D)** diodes swapped.
+- **(C)** right levels, but curved: the capacitor. This is the main trap.
+- **(B)** and **(D)** have the two diodes exchanged.
+
+How to find which diode conducts? Output positive: the current flows from the output to P. The diode whose arrow points to P conducts.
+
+The levels at P are at the same time the limits between which the capacitor moves. So the two pictures (A) and (C) belong to the same circuit, seen at two points.
+
+Because of $R_1$ and $R_2$ with their diodes the charging and the discharging take different times.
 
 ```remember
-**Capacitor pin: curves. Divider pin: jumps.**
+At a **divider**: jumps. At a **capacitor**: curves.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57246,21 +58270,42 @@ Square wave: efficiency = **V_out ÷ V_supply**.
 forward voltage drops. What is the behaviour of $V_{OUT}$ for $t > 0$?
 
 ![Op-amp comparator on ±10 V. The inverting input goes to a node fed from +10 V through 1 kΩ, with 0.01 μF and switch S in parallel from that node to −10 V. The output, through a resistor, feeds 10 kΩ and 100 kΩ in series to ground; their junction goes to the + input. Two back-to-back 5.0 V Zeners clamp VOUT](fig:q-gate2007-q24)
-', '**Answer: (C) from +5 V to −5 V at $t = 12.98$ μs.**
+', '**Answer: (C) It makes a transition from +5 V to −5 V at $t = 12.98$ μs.**
 
 ### The idea
-The capacitor starts at −10 V and climbs towards +10. When it passes the other input, the output flips.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Here it only compares: is the plus input higher than the capacitor? The capacitor begins at −10 V (the switch had shorted it) and climbs.
+
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
+
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
 
 ### This question, step by step
-1. Start: minus input low: output +5; limit $5\cdot\dfrac{100}{110} = 4.55$ V
-2. $t = 10\ln\dfrac{20}{5.45} = 13\ \mu$s. Option **(C)**.
+1. Before: minus input −10 V, so plus is higher: output **+5 V** (held by the Zener diodes).
+2. Plus input: $5\times\dfrac{100}{110} = 4.545$ V.
+3. The capacitor starts at −10 and aims at +10: $t = RC\ln\dfrac{20}{10 - 4.545} = 10\text{ µs}\times\ln3.667$.
+4. $t = 12.99$ µs. Then the output goes from +5 to −5. Option **(C)**.
 
 ### Why not the others
-- **(A)** right time, wrong direction. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** and **(B)** start with −5 V. This is the main trap. At the beginning the minus input is very low, so the output must be high.
+- **(D)** 2.57 µs is too short: in one time constant (10 µs) the capacitor covers 63% of its way. It needs 73%.
+
+So two short thoughts: start high → (C) or (D). More than 63% → more than 10 µs → (C).
+
+Will it ever flip back? The plus input is then at −4.545 V, the capacitor stays at +10. No. It happens once: a **timer** (monostable), started by the switch.
 
 ```remember
-**t = RC · ln(way at the start ÷ way still left).**
+Way in percent: 63% = **one** time constant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57268,21 +58313,42 @@ The capacitor starts at −10 V and climbs towards +10. When it passes the other
 forward voltage drops. What is the behaviour of $V_{OUT}$ for $t > 0$?
 
 ![Op-amp comparator on ±10 V. The inverting input goes to a node fed from +10 V through 1 kΩ, with 0.01 μF and switch S in parallel from that node to −10 V. The output, through a resistor, feeds 10 kΩ and 100 kΩ in series to ground; their junction goes to the + input. Two back-to-back 5.0 V Zeners clamp VOUT](fig:q-gate2007-q24)
-', solution_md = '**Answer: (C) from +5 V to −5 V at $t = 12.98$ μs.**
+', solution_md = '**Answer: (C) It makes a transition from +5 V to −5 V at $t = 12.98$ μs.**
 
 ### The idea
-The capacitor starts at −10 V and climbs towards +10. When it passes the other input, the output flips.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Here it only compares: is the plus input higher than the capacitor? The capacitor begins at −10 V (the switch had shorted it) and climbs.
+
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
+
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
 
 ### This question, step by step
-1. Start: minus input low: output +5; limit $5\cdot\dfrac{100}{110} = 4.55$ V
-2. $t = 10\ln\dfrac{20}{5.45} = 13\ \mu$s. Option **(C)**.
+1. Before: minus input −10 V, so plus is higher: output **+5 V** (held by the Zener diodes).
+2. Plus input: $5\times\dfrac{100}{110} = 4.545$ V.
+3. The capacitor starts at −10 and aims at +10: $t = RC\ln\dfrac{20}{10 - 4.545} = 10\text{ µs}\times\ln3.667$.
+4. $t = 12.99$ µs. Then the output goes from +5 to −5. Option **(C)**.
 
 ### Why not the others
-- **(A)** right time, wrong direction. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** and **(B)** start with −5 V. This is the main trap. At the beginning the minus input is very low, so the output must be high.
+- **(D)** 2.57 µs is too short: in one time constant (10 µs) the capacitor covers 63% of its way. It needs 73%.
+
+So two short thoughts: start high → (C) or (D). More than 63% → more than 10 µs → (C).
+
+Will it ever flip back? The plus input is then at −4.545 V, the capacitor stays at +10. No. It happens once: a **timer** (monostable), started by the switch.
 
 ```remember
-**t = RC · ln(way at the start ÷ way still left).**
+Way in percent: 63% = **one** time constant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57380,20 +58446,31 @@ capacitor dc voltage is equal to $V_{dc0}$. You may neglect all losses and harmo
 capacitor dc voltage slowly to a new steady state value?
 
 ![Capacitor C on the dc side of a three phase voltage source converter; its ac side, E at angle δ, connects through an inductor to a source E at angle 0](fig:q-gate2007-q26)
-', '**Answer: (D) Make δ negative and return it to its original value.**
+', '**Answer: (D) Make $\delta$ negative and return it to its original value.**
 
 ### The idea
-The capacitor is a tank. To fill it, let power flow **in** for a while (converter behind the grid), then close the tap.
+The converter has only a capacitor on its dc side, no source. Real power that comes in from the net can only go into the capacitor. So its voltage is a store, like the level of a tank. The angle δ is the tap.
 
-### This question
-δ negative: power in, voltage rises. Then back to 0: it stays there. Option **(D)**.
+Power flows from the voltage that is **ahead** to the one behind.
+
+### This question, step by step
+1. δ positive: the converter is ahead: power flows out, the capacitor is emptied.
+2. δ **negative**: power comes in, the voltage rises.
+3. If δ stays negative, it rises further and further. So when the wanted value is reached, turn it **back to zero**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(C)** keep it so: the tank would run over. The great trap: *new steady value*.
-- **(A)**, **(B)** empty it.
+- **(C)** keep it negative is the main trap: one thinks "new value of voltage, new value of δ". But zero losses means: in the steady state no power may flow.
+- **(B)** and **(A)** empty the capacitor.
+
+It is like filling a tank: open the tap, wait, close it. The level is the **integral** of the flow. So the tap must be closed again to hold it.
+
+In a real converter there are small losses. So δ stays slightly negative all the time, just enough to cover them.
+
+This circuit is a STATCOM. By the **size** of its voltage it gives or takes reactive power. By the **angle** it holds its capacitor.
 
 ```remember
-**Behind = receives. Ahead = gives.**
+Stored energy = integral of power: tap open, then **closed**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57403,20 +58480,31 @@ capacitor dc voltage is equal to $V_{dc0}$. You may neglect all losses and harmo
 capacitor dc voltage slowly to a new steady state value?
 
 ![Capacitor C on the dc side of a three phase voltage source converter; its ac side, E at angle δ, connects through an inductor to a source E at angle 0](fig:q-gate2007-q26)
-', solution_md = '**Answer: (D) Make δ negative and return it to its original value.**
+', solution_md = '**Answer: (D) Make $\delta$ negative and return it to its original value.**
 
 ### The idea
-The capacitor is a tank. To fill it, let power flow **in** for a while (converter behind the grid), then close the tap.
+The converter has only a capacitor on its dc side, no source. Real power that comes in from the net can only go into the capacitor. So its voltage is a store, like the level of a tank. The angle δ is the tap.
 
-### This question
-δ negative: power in, voltage rises. Then back to 0: it stays there. Option **(D)**.
+Power flows from the voltage that is **ahead** to the one behind.
+
+### This question, step by step
+1. δ positive: the converter is ahead: power flows out, the capacitor is emptied.
+2. δ **negative**: power comes in, the voltage rises.
+3. If δ stays negative, it rises further and further. So when the wanted value is reached, turn it **back to zero**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(C)** keep it so: the tank would run over. The great trap: *new steady value*.
-- **(A)**, **(B)** empty it.
+- **(C)** keep it negative is the main trap: one thinks "new value of voltage, new value of δ". But zero losses means: in the steady state no power may flow.
+- **(B)** and **(A)** empty the capacitor.
+
+It is like filling a tank: open the tap, wait, close it. The level is the **integral** of the flow. So the tap must be closed again to hold it.
+
+In a real converter there are small losses. So δ stays slightly negative all the time, just enough to cover them.
+
+This circuit is a STATCOM. By the **size** of its voltage it gives or takes reactive power. By the **angle** it holds its capacitor.
 
 ```remember
-**Behind = receives. Ahead = gives.**
+Stored energy = integral of power: tap open, then **closed**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58192,20 +59280,33 @@ This system is stable for range of values of K
 ', '**Answer: (A) $[-1, 1/2]$.**
 
 ### The idea
-Feedback is **plus** (look at the drawing): $1-KG = 0$. And discrete means: poles inside the circle.
+For discrete systems the safe area is the inside of the **unit circle**. For $z^2 + a_1z + a_0$ there are three simple tests:
+
+```formula
+$|a_0| < 1,\qquad P(1) > 0,\qquad P(-1) > 0$
+```
 
 ### This question, step by step
-1. $z^2-Kz-K = 0$
-2. Last number: $|K|<1$
-3. $z = 1$: $1-2K>0$: $K<\tfrac12$
-4. $z = -1$: $1+K-K = 1$ ✓. Together $-1$ to $\tfrac12$. Option **(A)**.
+1. $G = z^{-1} + z^{-2}$. The feedback has a **plus** sign: $1 - KG = 0$.
+2. Times $z^2$: $P(z) = z^2 - Kz - K$.
+3. $|-K| < 1$: K between −1 and 1.
+4. $P(1) = 1 - 2K > 0$: $K < \dfrac12$.
+5. $P(-1) = 1 + K - K = 1$: always fine.
+6. Together: **−1 to ½**, option **(A)**.
 
 ### Why not the others
-- **(C)** the mirror: minus feedback. The great trap.
-- **(B)** only the first test. **(D)** no.
+- **(C)** −½ to 1 is right for the usual **minus** sign. This is the main trap. Look at the plus in the picture.
+- **(B)** forgets the second test.
+- **(D)** has no base.
+
+Test: K = 1: $z^2 - z - 1$: root 1.618, outside. So (B), (C) and (D) fall with one try.
+
+Exactly at the ends the poles lie on the circle: the system swings on without dying (K = −1) or stays (K = ½). Strictly these points do not belong to it. The paper writes closed brackets.
+
+Think of a savings account: each step gives back a part of the last two values. If the part is more than ½ each, the sum grows for ever.
 
 ```remember
-**Second degree in z: $|a_0|<1$, $P(1)>0$, $P(-1)>0$.** (The ends themselves are the edge of stability.)
+Three tests: **last coefficient, z = 1, z = −1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58218,20 +59319,33 @@ This system is stable for range of values of K
 ', solution_md = '**Answer: (A) $[-1, 1/2]$.**
 
 ### The idea
-Feedback is **plus** (look at the drawing): $1-KG = 0$. And discrete means: poles inside the circle.
+For discrete systems the safe area is the inside of the **unit circle**. For $z^2 + a_1z + a_0$ there are three simple tests:
+
+```formula
+$|a_0| < 1,\qquad P(1) > 0,\qquad P(-1) > 0$
+```
 
 ### This question, step by step
-1. $z^2-Kz-K = 0$
-2. Last number: $|K|<1$
-3. $z = 1$: $1-2K>0$: $K<\tfrac12$
-4. $z = -1$: $1+K-K = 1$ ✓. Together $-1$ to $\tfrac12$. Option **(A)**.
+1. $G = z^{-1} + z^{-2}$. The feedback has a **plus** sign: $1 - KG = 0$.
+2. Times $z^2$: $P(z) = z^2 - Kz - K$.
+3. $|-K| < 1$: K between −1 and 1.
+4. $P(1) = 1 - 2K > 0$: $K < \dfrac12$.
+5. $P(-1) = 1 + K - K = 1$: always fine.
+6. Together: **−1 to ½**, option **(A)**.
 
 ### Why not the others
-- **(C)** the mirror: minus feedback. The great trap.
-- **(B)** only the first test. **(D)** no.
+- **(C)** −½ to 1 is right for the usual **minus** sign. This is the main trap. Look at the plus in the picture.
+- **(B)** forgets the second test.
+- **(D)** has no base.
+
+Test: K = 1: $z^2 - z - 1$: root 1.618, outside. So (B), (C) and (D) fall with one try.
+
+Exactly at the ends the poles lie on the circle: the system swings on without dying (K = −1) or stays (K = ½). Strictly these points do not belong to it. The paper writes closed brackets.
+
+Think of a savings account: each step gives back a part of the last two values. If the part is more than ½ each, the sum grows for ever.
 
 ```remember
-**Second degree in z: $|a_0|<1$, $P(1)>0$, $P(-1)>0$.** (The ends themselves are the edge of stability.)
+Three tests: **last coefficient, z = 1, z = −1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58612,17 +59726,32 @@ half, with field current held constant, its new power factor will be
 ', '**Answer: (B) leading.**
 
 ### The idea
-A heavily loaded motor needs more field for unity than a lightly loaded one. The field stays, the load falls: now there is **too much** field.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Over-excited: leading. Option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+The field current stays, so E stays. Which field is needed for unity power factor? More load needs more field ($E^2 = V^2 + (IX)^2$). Now the load is smaller. So the field is now **too strong**.
+
+### This question, step by step
+1. Full load: just right for unity.
+2. Half load: less would be needed. The motor is overexcited.
+3. Overexcited motor: **leading**, option **(B)**.
+
+With the angle: at full load $E\cos\delta = V$. At half load δ is smaller, so $\cos\delta$ larger, $E\cos\delta > V$ ✓.
 
 ### Why not the others
-- **(C)** if the load were raised. The great trap.
-- **(A)** only with the field adjusted. **(D)** no.
+- **(A)** unity is the main trap: "the field was not changed, so the power factor stays".
+- **(C)** lagging happens with **more** load at the same field.
+- **(D)** The machine data decide only how much leading, not whether.
+
+An example: $X_s = 1$, I = 0.6 at full load. E = 1.17. At half load: $E\sin\delta = 0.3$, $E\cos\delta = 1.13$. The current: active 0.3, reactive 0.13 leading. Power factor 0.92 leading.
+
+In the V-curves: the lowest points of the curves move to the right with more load. If one goes straight down from the lowest point of the upper curve, one lands on the right branch of the lower one ✓.
 
 ```remember
-**V-curves lean to the right:** more load, more field for unity.
+Less load, same field: goes to **leading**. More load: lagging.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2007-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58631,17 +59760,32 @@ half, with field current held constant, its new power factor will be
 ', solution_md = '**Answer: (B) leading.**
 
 ### The idea
-A heavily loaded motor needs more field for unity than a lightly loaded one. The field stays, the load falls: now there is **too much** field.
+**Field current and reactive power.** The power P comes from the shaft and does not change with the field. The field only decides how much reactive power flows.
 
-### This question
-Over-excited: leading. Option **(B)**.
+- strong field (overexcited, $E\cos\delta > V$): the machine **gives** reactive power, like a capacitor. Motor: leading current. Generator: lagging current.
+- weak field: the other way round.
+- in between: unity power factor, the **smallest** current.
+
+The field current stays, so E stays. Which field is needed for unity power factor? More load needs more field ($E^2 = V^2 + (IX)^2$). Now the load is smaller. So the field is now **too strong**.
+
+### This question, step by step
+1. Full load: just right for unity.
+2. Half load: less would be needed. The motor is overexcited.
+3. Overexcited motor: **leading**, option **(B)**.
+
+With the angle: at full load $E\cos\delta = V$. At half load δ is smaller, so $\cos\delta$ larger, $E\cos\delta > V$ ✓.
 
 ### Why not the others
-- **(C)** if the load were raised. The great trap.
-- **(A)** only with the field adjusted. **(D)** no.
+- **(A)** unity is the main trap: "the field was not changed, so the power factor stays".
+- **(C)** lagging happens with **more** load at the same field.
+- **(D)** The machine data decide only how much leading, not whether.
+
+An example: $X_s = 1$, I = 0.6 at full load. E = 1.17. At half load: $E\sin\delta = 0.3$, $E\cos\delta = 1.13$. The current: active 0.3, reactive 0.13 leading. Power factor 0.92 leading.
+
+In the V-curves: the lowest points of the curves move to the right with more load. If one goes straight down from the lowest point of the upper curve, one lands on the right branch of the lower one ✓.
 
 ```remember
-**V-curves lean to the right:** more load, more field for unity.
+Less load, same field: goes to **leading**. More load: lagging.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2007-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59172,18 +60316,34 @@ where $*$ denotes discrete time convolution. Then the output of the system for t
 ', '**Answer: (B) equals $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.**
 
 ### The idea
-In $z$ all is multiplying. One delay sits in $h$ (from $x[n-1]$), another in the input $\delta[n-1]$. Together two.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
+
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+Convolution in time is multiplication in z. Each delay is one factor $z^{-1}$. Count the delays carefully: there are **two** here.
 
 ### This question, step by step
-1. $XY = (1-3z^{-1})(1+2z^{-2}) = 1-3z^{-1}+2z^{-2}-6z^{-3}$
-2. Times $z^{-2}$: option **(B)**.
+1. $h = x[n-1]*y[n]$: $H = z^{-1}XY$. First delay.
+2. Input $\delta[n-1]$: $z^{-1}$. Second delay.
+3. Output: $z^{-2}XY$.
+4. $XY = (1 - 3z^{-1})(1 + 2z^{-2}) = 1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$.
+5. Two steps later: $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$, option **(B)**.
 
 ### Why not the others
-- **(A)** only one delay. The great trap.
-- **(C)** none.
+- **(A)** $z^{-1}XY$ counts only one delay: this is H itself. This is the main trap.
+- **(C)** has no delay at all: XY.
+- **(D)** is only right if all others are wrong.
+
+Quick test of (B): the first value must come at n = 2, since the shortest way has two delays, and be 1 × 1 = 1 ✓. The last: $-3\times2 = -6$ at $n = 2 + 1 + 2 = 5$ ✓.
+
+One could also do it in time: x = (1, −3), y = (1, 0, 2). Multiply like numbers: (1, −3, 2, −6).
 
 ```remember
-$z^{-1}$ **= one step later.** Count the delays, then multiply out.
+Count the **z⁻¹**: one from h, one from the input.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59196,18 +60356,34 @@ where $*$ denotes discrete time convolution. Then the output of the system for t
 ', solution_md = '**Answer: (B) equals $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.**
 
 ### The idea
-In $z$ all is multiplying. One delay sits in $h$ (from $x[n-1]$), another in the input $\delta[n-1]$. Together two.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
+
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+Convolution in time is multiplication in z. Each delay is one factor $z^{-1}$. Count the delays carefully: there are **two** here.
 
 ### This question, step by step
-1. $XY = (1-3z^{-1})(1+2z^{-2}) = 1-3z^{-1}+2z^{-2}-6z^{-3}$
-2. Times $z^{-2}$: option **(B)**.
+1. $h = x[n-1]*y[n]$: $H = z^{-1}XY$. First delay.
+2. Input $\delta[n-1]$: $z^{-1}$. Second delay.
+3. Output: $z^{-2}XY$.
+4. $XY = (1 - 3z^{-1})(1 + 2z^{-2}) = 1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$.
+5. Two steps later: $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$, option **(B)**.
 
 ### Why not the others
-- **(A)** only one delay. The great trap.
-- **(C)** none.
+- **(A)** $z^{-1}XY$ counts only one delay: this is H itself. This is the main trap.
+- **(C)** has no delay at all: XY.
+- **(D)** is only right if all others are wrong.
+
+Quick test of (B): the first value must come at n = 2, since the shortest way has two delays, and be 1 × 1 = 1 ✓. The last: $-3\times2 = -6$ at $n = 2 + 1 + 2 = 5$ ✓.
+
+One could also do it in time: x = (1, −3), y = (1, 0, 2). Multiply like numbers: (1, −3, 2, −6).
 
 ```remember
-$z^{-1}$ **= one step later.** Count the delays, then multiply out.
+Count the **z⁻¹**: one from h, one from the input.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59363,17 +60539,26 @@ capacitor starting from $t = 0$, as observed on a storage CRO is
 ', '**Answer: (A) Screen (A).**
 
 ### The idea
-Before the start the reset empties the capacitor: it begins at **zero**. Later it swings between a third and two thirds.
+In the 555 the capacitor swings between $\frac13$ and $\frac23$ of the supply. A diode lies beside the lower resistor. So charging goes through the upper 10 K and the diode, discharging through the lower 10 K. Equal resistors: **equal times**.
 
-### This question
-The diode bypasses the lower 10 K while charging: both ways 10 K: equal times; the first rise is longer. Option **(A)**.
+### This question, step by step
+1. Before t = 0 the reset held the capacitor empty: start at **zero**. (B) and (D) fall.
+2. First rise: from 0 to $\frac23$: a longer way than later (from $\frac13$ to $\frac23$). So the first rise takes longer.
+3. After that: rise and fall equal.
+4. (A): first peak at 3, down at 5, up at 7, down at 9: later always 2 divisions ✓. Option **(A)**.
 
 ### Why not the others
-- **(C)** unequal times: without the diode. The great trap.
-- **(B)**, **(D)** do not start at zero.
+- **(C)** starts at zero, but rises in 2 and falls in 3. This is the main trap. The equal times are missing.
+- **(D)** rises in 3 and falls in 2: the usual circuit without a diode.
+
+The times: first rise $RC\ln3 = 1.1RC$. Later $RC\ln2 = 0.69RC$. Ratio 1.6. In the picture 3 : 2 ✓.
+
+Questions with screens are solved by the start value and by comparing lengths. One needs no exact numbers.
+
+With this diode one gets a duty cycle of 50%, which the normal circuit cannot do.
 
 ```remember
-**555 with a diode: 50% possible.**
+Start from **0**: first rise longer (ln 3 against ln 2).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2007-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59387,17 +60572,26 @@ capacitor starting from $t = 0$, as observed on a storage CRO is
 ', solution_md = '**Answer: (A) Screen (A).**
 
 ### The idea
-Before the start the reset empties the capacitor: it begins at **zero**. Later it swings between a third and two thirds.
+In the 555 the capacitor swings between $\frac13$ and $\frac23$ of the supply. A diode lies beside the lower resistor. So charging goes through the upper 10 K and the diode, discharging through the lower 10 K. Equal resistors: **equal times**.
 
-### This question
-The diode bypasses the lower 10 K while charging: both ways 10 K: equal times; the first rise is longer. Option **(A)**.
+### This question, step by step
+1. Before t = 0 the reset held the capacitor empty: start at **zero**. (B) and (D) fall.
+2. First rise: from 0 to $\frac23$: a longer way than later (from $\frac13$ to $\frac23$). So the first rise takes longer.
+3. After that: rise and fall equal.
+4. (A): first peak at 3, down at 5, up at 7, down at 9: later always 2 divisions ✓. Option **(A)**.
 
 ### Why not the others
-- **(C)** unequal times: without the diode. The great trap.
-- **(B)**, **(D)** do not start at zero.
+- **(C)** starts at zero, but rises in 2 and falls in 3. This is the main trap. The equal times are missing.
+- **(D)** rises in 3 and falls in 2: the usual circuit without a diode.
+
+The times: first rise $RC\ln3 = 1.1RC$. Later $RC\ln2 = 0.69RC$. Ratio 1.6. In the picture 3 : 2 ✓.
+
+Questions with screens are solved by the start value and by comparing lengths. One needs no exact numbers.
+
+With this diode one gets a duty cycle of 50%, which the normal circuit cannot do.
 
 ```remember
-**555 with a diode: 50% possible.**
+Start from **0**: first rise longer (ln 3 against ln 2).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2007-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -61155,17 +62349,26 @@ Then, the impedance measured by the ground distance relay located at the termina
 ', '**Answer: (D) $V_a/I_a\ \Omega$.**
 
 ### The idea
-A relay knows no line data. It gets a voltage and a current and divides. That is all it measures.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-Option **(D)**.
+The relay is a simple thing: it gets a voltage and a current, and divides them. It knows nothing of $Z_1$ and $Z_0$.
+
+### This question, step by step
+1. At X it gets $V_a$ and $I_a$.
+2. It measures **$V_a/I_a$**, option **(D)**.
 
 ### Why not the others
-- **(A) $Z_1/2$** what one would **like** it to show. The great trap: with an earth fault the zero-sequence drop disturbs, so it reads too much, unless the current is compensated.
-- **(B)**, **(C)** no.
+- **(A)** $\dfrac{Z_1}{2}$ is the main trap: the fault is in the middle, so half of the line. This would be right for a **three-phase** fault. For an earth fault the current also contains the zero sequence, and for this the line has another impedance ($Z_0$, about three times as large).
+- **(C)** and **(B)** are attempts to mix them.
+
+So the measured value is larger than $\dfrac{Z_1}{2}$. The relay believes that the fault is further away than it is, and may not trip.
+
+The remedy: one adds a part of the residual current to $I_a$: $I_a + kI_0$, with $k = \dfrac{Z_0 - Z_1}{Z_1}$. Then it reads exactly $\dfrac{Z_1}{2}$. The question does not mention this, so it is not allowed to assume it.
+
+"Zero fault impedance": the voltage at the fault is zero. With an arc there would be an additional error.
 
 ```remember
-**Right would be:** $\dfrac{V_a}{I_a+KI_0}$, with $K = \dfrac{Z_0-Z_1}{Z_1}$.
+The relay measures what it **gets**: V ÷ I.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -61180,17 +62383,26 @@ Then, the impedance measured by the ground distance relay located at the termina
 ', solution_md = '**Answer: (D) $V_a/I_a\ \Omega$.**
 
 ### The idea
-A relay knows no line data. It gets a voltage and a current and divides. That is all it measures.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-Option **(D)**.
+The relay is a simple thing: it gets a voltage and a current, and divides them. It knows nothing of $Z_1$ and $Z_0$.
+
+### This question, step by step
+1. At X it gets $V_a$ and $I_a$.
+2. It measures **$V_a/I_a$**, option **(D)**.
 
 ### Why not the others
-- **(A) $Z_1/2$** what one would **like** it to show. The great trap: with an earth fault the zero-sequence drop disturbs, so it reads too much, unless the current is compensated.
-- **(B)**, **(C)** no.
+- **(A)** $\dfrac{Z_1}{2}$ is the main trap: the fault is in the middle, so half of the line. This would be right for a **three-phase** fault. For an earth fault the current also contains the zero sequence, and for this the line has another impedance ($Z_0$, about three times as large).
+- **(C)** and **(B)** are attempts to mix them.
+
+So the measured value is larger than $\dfrac{Z_1}{2}$. The relay believes that the fault is further away than it is, and may not trip.
+
+The remedy: one adds a part of the residual current to $I_a$: $I_a + kI_0$, with $k = \dfrac{Z_0 - Z_1}{Z_1}$. Then it reads exactly $\dfrac{Z_1}{2}$. The question does not mention this, so it is not allowed to assume it.
+
+"Zero fault impedance": the voltage at the fault is zero. With an arc there would be an additional error.
 
 ```remember
-**Right would be:** $\dfrac{V_a}{I_a+KI_0}$, with $K = \dfrac{Z_0-Z_1}{Z_1}$.
+The relay measures what it **gets**: V ÷ I.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -61818,17 +63030,27 @@ Input $z_0^n$ gives $H(z_0)z_0^n$. Output zero: $z_0 = 1+j$ is a **zero**. The s
 ', '**Answer: (D) $na^{n-1}$.**
 
 ### The idea
-At a double pole: take the pole away, **differentiate** what is left, put in $z = a$.
+The inverse z-transform can be found with **residues**: x[n] is the sum of the residues of $X(z)z^{n-1}$. So the question asks nothing else than x[n].
 
-### This question
-Left: $z\cdot z^{n-1} = z^n$. Derivative: $nz^{n-1}$, at $a$: $na^{n-1}$. Option **(D)**.
+For a **double** pole at a: take the factor $(z - a)^2$ away, differentiate once, then put z = a.
+
+### This question, step by step
+1. $X(z)z^{n-1} = \dfrac{z\cdot z^{n-1}}{(z - a)^2} = \dfrac{z^n}{(z - a)^2}$.
+2. Without the factor: $z^n$.
+3. Derivative: $n\,z^{n-1}$.
+4. At a: **$n\,a^{n-1}$**, option **(D)**.
 
 ### Why not the others
-- **(B)** $a^n$: only puts in, as at a simple pole. The great trap.
-- **(C)** forgets that the power goes down. **(A)** forgets the $n$.
+- **(B)** $a^n$ forgets to differentiate: this is the way for a single pole. This is the main trap.
+- **(C)** $n\,a^n$ belongs to $\dfrac{az}{(z - a)^2}$.
+- **(A)** $a^{n-1}$ has lost the n.
+
+Test with the series, without any theory: $\dfrac{z}{(z - a)^2} = z^{-1} + 2az^{-2} + 3a^2z^{-3} + \ldots$ So x[0] = 0, x[1] = 1, x[2] = 2a. (D) gives 0, 1, 2a ✓. (C) gives 0, a, 2a² ✗.
+
+For a triple pole one differentiates twice and divides by 2.
 
 ```remember
-**The residue is just $x[n]$:** $\dfrac{z}{(z-a)^2}\leftrightarrow na^{n-1}u[n]$. Check: $x[0] = 0,\ x[1] = 1$ ✓.
+Double pole: **differentiate once**. Test with n = 0, 1, 2.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -61836,17 +63058,27 @@ Left: $z\cdot z^{n-1} = z^n$. Derivative: $nz^{n-1}$, at $a$: $na^{n-1}$. Option
 ', solution_md = '**Answer: (D) $na^{n-1}$.**
 
 ### The idea
-At a double pole: take the pole away, **differentiate** what is left, put in $z = a$.
+The inverse z-transform can be found with **residues**: x[n] is the sum of the residues of $X(z)z^{n-1}$. So the question asks nothing else than x[n].
 
-### This question
-Left: $z\cdot z^{n-1} = z^n$. Derivative: $nz^{n-1}$, at $a$: $na^{n-1}$. Option **(D)**.
+For a **double** pole at a: take the factor $(z - a)^2$ away, differentiate once, then put z = a.
+
+### This question, step by step
+1. $X(z)z^{n-1} = \dfrac{z\cdot z^{n-1}}{(z - a)^2} = \dfrac{z^n}{(z - a)^2}$.
+2. Without the factor: $z^n$.
+3. Derivative: $n\,z^{n-1}$.
+4. At a: **$n\,a^{n-1}$**, option **(D)**.
 
 ### Why not the others
-- **(B)** $a^n$: only puts in, as at a simple pole. The great trap.
-- **(C)** forgets that the power goes down. **(A)** forgets the $n$.
+- **(B)** $a^n$ forgets to differentiate: this is the way for a single pole. This is the main trap.
+- **(C)** $n\,a^n$ belongs to $\dfrac{az}{(z - a)^2}$.
+- **(A)** $a^{n-1}$ has lost the n.
+
+Test with the series, without any theory: $\dfrac{z}{(z - a)^2} = z^{-1} + 2az^{-2} + 3a^2z^{-3} + \ldots$ So x[0] = 0, x[1] = 1, x[2] = 2a. (D) gives 0, 1, 2a ✓. (C) gives 0, a, 2a² ✗.
+
+For a triple pole one differentiates twice and divides by 2.
 
 ```remember
-**The residue is just $x[n]$:** $\dfrac{z}{(z-a)^2}\leftrightarrow na^{n-1}u[n]$. Check: $x[0] = 0,\ x[1] = 1$ ✓.
+Double pole: **differentiate once**. Test with n = 0, 1, 2.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64843,18 +66075,32 @@ The transfer function $G(s)$ of this system will be
 ', '**Answer: (D) $\dfrac{1}{s(s + 2)}$.**
 
 ### The idea
-Write the matrix as two small sentences: $\dot x_1 = x_2$ and $\dot x_2 = -2x_2+u$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+For small systems it is easier to write the lines as normal equations than to invert a matrix.
 
 ### This question, step by step
-1. $X_2 = \dfrac{U}{s+2}$
-2. $X_1 = \dfrac{X_2}{s}$. Option **(D)**.
+1. First line: $\dot x_1 = x_2$, so $X_1 = \dfrac{X_2}{s}$.
+2. Second line: $\dot x_2 = -2x_2 + u$, so $X_2 = \dfrac{U}{s + 2}$.
+3. Output: $y = x_1$: $\dfrac YU = $ $\dfrac{1}{s(s + 2)}$, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(C)** $s-2$: sign slip.
-- **(A)** differentiated instead of integrated. The trap.
+- The matrix has a zero below the diagonal. So the eigenvalues stand on the diagonal: 0 and −2. The transfer function must have these poles. Only (D) has them. Finished in five seconds.
+- **(B)** has the pole +2: sign error. This is the main trap.
+- **(A)** and **(C)** have only one pole.
+
+What is this system? $\dfrac{1}{s + 2}$ is a motor: voltage in, speed out. $\dfrac1s$ makes the angle from the speed. So: a small position drive.
+
+The poles tell: 0 = the angle stays where it is when the motor stops. −2 = the speed dies out with 0.5 s.
+
+In which case would a pole be missing in the transfer function? If a state cannot be reached or not be seen. Here both are fine.
 
 ```remember
-**Position, speed, friction 2:** a motor. Poles = eigenvalues 0 and −2 (triangular: on the diagonal).
+Triangular A: poles = **diagonal**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64869,18 +66115,32 @@ The transfer function $G(s)$ of this system will be
 ', solution_md = '**Answer: (D) $\dfrac{1}{s(s + 2)}$.**
 
 ### The idea
-Write the matrix as two small sentences: $\dot x_1 = x_2$ and $\dot x_2 = -2x_2+u$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+For small systems it is easier to write the lines as normal equations than to invert a matrix.
 
 ### This question, step by step
-1. $X_2 = \dfrac{U}{s+2}$
-2. $X_1 = \dfrac{X_2}{s}$. Option **(D)**.
+1. First line: $\dot x_1 = x_2$, so $X_1 = \dfrac{X_2}{s}$.
+2. Second line: $\dot x_2 = -2x_2 + u$, so $X_2 = \dfrac{U}{s + 2}$.
+3. Output: $y = x_1$: $\dfrac YU = $ $\dfrac{1}{s(s + 2)}$, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(C)** $s-2$: sign slip.
-- **(A)** differentiated instead of integrated. The trap.
+- The matrix has a zero below the diagonal. So the eigenvalues stand on the diagonal: 0 and −2. The transfer function must have these poles. Only (D) has them. Finished in five seconds.
+- **(B)** has the pole +2: sign error. This is the main trap.
+- **(A)** and **(C)** have only one pole.
+
+What is this system? $\dfrac{1}{s + 2}$ is a motor: voltage in, speed out. $\dfrac1s$ makes the angle from the speed. So: a small position drive.
+
+The poles tell: 0 = the angle stays where it is when the motor stops. −2 = the speed dies out with 0.5 s.
+
+In which case would a pole be missing in the transfer function? If a state cannot be reached or not be seen. Here both are fine.
 
 ```remember
-**Position, speed, friction 2:** a motor. Poles = eigenvalues 0 and −2 (triangular: on the diagonal).
+Triangular A: poles = **diagonal**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65041,17 +66301,38 @@ If $R_1 = R_2 = R_A$ and $R_3 = R_4 = R_B$, the circuit acts as a
 ', '**Answer: (C) high pass filter.**
 
 ### The idea
-Test the two ends. C open: a difference amplifier with the **same** input twice: nothing. C a wire: a follower of the plus input.
+To name a filter, look only at the two ends:
 
-### This question
-Low: 0. High: $\dfrac{R_B}{R_A+R_B}$. Option **(C)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+### This question, step by step
+1. **Slow** (C open): a difference amplifier with equal ratios, and the same signal at both inputs. Difference zero: output **0**.
+2. **Fast** (C a wire): the output is joined to the minus input: a follower of the plus input. Output: $v_i\dfrac{R_B}{R_A + R_B}$: **passes**.
+3. **High-pass**, option **(C)**.
 
 ### Why not the others
-- **(D)** "C in the feedback = low-pass". The great trap: here there is a second way in.
-- **(A)**, **(B)** no.
+- **(D)** low-pass is the main trap: a capacitor in the feedback usually makes a low-pass. True if the signal goes only to the minus input. Here it also goes to the plus input.
+- **(A)** all-pass: it looks similar to that circuit. But the slow signal is blocked completely here.
+- **(B)** band-pass would need a second blocked end.
+
+So do not judge by the look. The two ends take twenty seconds and are always right.
+
+Transfer function as a test: $\dfrac{R_B}{R_A + R_B}\cdot\dfrac{sR_BC}{1 + sR_BC}$. Zero at s = 0 ✓. Corner at $\dfrac{1}{R_BC}$.
+
+The largest gain is below 1: such a filter does not amplify.
+
+The next question (81) puts a low-pass behind it.
 
 ```remember
-**Never by looks: 0 and ∞.**
+Capacitor **open**, then **wire**. Look at the output each time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65063,17 +66344,38 @@ If $R_1 = R_2 = R_A$ and $R_3 = R_4 = R_B$, the circuit acts as a
 ', solution_md = '**Answer: (C) high pass filter.**
 
 ### The idea
-Test the two ends. C open: a difference amplifier with the **same** input twice: nothing. C a wire: a follower of the plus input.
+To name a filter, look only at the two ends:
 
-### This question
-Low: 0. High: $\dfrac{R_B}{R_A+R_B}$. Option **(C)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+### This question, step by step
+1. **Slow** (C open): a difference amplifier with equal ratios, and the same signal at both inputs. Difference zero: output **0**.
+2. **Fast** (C a wire): the output is joined to the minus input: a follower of the plus input. Output: $v_i\dfrac{R_B}{R_A + R_B}$: **passes**.
+3. **High-pass**, option **(C)**.
 
 ### Why not the others
-- **(D)** "C in the feedback = low-pass". The great trap: here there is a second way in.
-- **(A)**, **(B)** no.
+- **(D)** low-pass is the main trap: a capacitor in the feedback usually makes a low-pass. True if the signal goes only to the minus input. Here it also goes to the plus input.
+- **(A)** all-pass: it looks similar to that circuit. But the slow signal is blocked completely here.
+- **(B)** band-pass would need a second blocked end.
+
+So do not judge by the look. The two ends take twenty seconds and are always right.
+
+Transfer function as a test: $\dfrac{R_B}{R_A + R_B}\cdot\dfrac{sR_BC}{1 + sR_BC}$. Zero at s = 0 ✓. Corner at $\dfrac{1}{R_BC}$.
+
+The largest gain is below 1: such a filter does not amplify.
+
+The next question (81) puts a low-pass behind it.
 
 ```remember
-**Never by looks: 0 and ∞.**
+Capacitor **open**, then **wire**. Look at the output each time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65162,17 +66464,38 @@ The gain vs frequency characteristic of the output ($v_o$) will be
 ', '**Answer: (D) Curve (D).**
 
 ### The idea
-In series a tone must get through both. First a high-pass, then a low-pass.
+To name a filter, look only at the two ends:
 
-### This question
-Low tones die in the first, high ones in the second: a hump. Option **(D)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+Two filters one behind the other: a signal must pass **both**.
+
+### This question, step by step
+1. First stage: high-pass (from question 80). Slow signals are blocked.
+2. Second stage: resistor in series, capacitor to ground. For fast signals the capacitor is a wire: blocked.
+3. Slow blocked, fast blocked, something in the middle gets through: **band-pass**.
+4. A hump: curve **(D)**.
 
 ### Why not the others
-- **(C)** the notch: side by side. The great trap.
-- **(A)**, **(B)** only one stage.
+- **(C)** the notch is the main trap: it would come if the two lay side by side.
+- **(A)** is the first stage alone, **(B)** the second stage alone.
+
+Corner frequencies: high-pass $\dfrac{1}{R_BC}$, low-pass $\dfrac{2}{R_AC}$. If the high-pass corner lies below the low-pass corner, there is a flat top between them. If not, the hump is only low. The shape stays the same: zero, hump, zero.
+
+Does the second stage load the first one? No: the op-amp output is stiff. So the two transfer functions may simply be multiplied. Without an op-amp between them this would be wrong.
+
+A telephone does the same: 300 Hz to 3400 Hz pass. It is enough to understand speech.
 
 ```remember
-**High-pass × low-pass = band-pass.**
+High-pass **then** low-pass: band-pass.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65191,17 +66514,38 @@ The gain vs frequency characteristic of the output ($v_o$) will be
 ', solution_md = '**Answer: (D) Curve (D).**
 
 ### The idea
-In series a tone must get through both. First a high-pass, then a low-pass.
+To name a filter, look only at the two ends:
 
-### This question
-Low tones die in the first, high ones in the second: a hump. Option **(D)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+Two filters one behind the other: a signal must pass **both**.
+
+### This question, step by step
+1. First stage: high-pass (from question 80). Slow signals are blocked.
+2. Second stage: resistor in series, capacitor to ground. For fast signals the capacitor is a wire: blocked.
+3. Slow blocked, fast blocked, something in the middle gets through: **band-pass**.
+4. A hump: curve **(D)**.
 
 ### Why not the others
-- **(C)** the notch: side by side. The great trap.
-- **(A)**, **(B)** only one stage.
+- **(C)** the notch is the main trap: it would come if the two lay side by side.
+- **(A)** is the first stage alone, **(B)** the second stage alone.
+
+Corner frequencies: high-pass $\dfrac{1}{R_BC}$, low-pass $\dfrac{2}{R_AC}$. If the high-pass corner lies below the low-pass corner, there is a flat top between them. If not, the hump is only low. The shape stays the same: zero, hump, zero.
+
+Does the second stage load the first one? No: the op-amp output is stiff. So the two transfer functions may simply be multiplied. Without an op-amp between them this would be wrong.
+
+A telephone does the same: 300 Hz to 3400 Hz pass. It is enough to understand speech.
 
 ```remember
-**High-pass × low-pass = band-pass.**
+High-pass **then** low-pass: band-pass.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65499,17 +66843,34 @@ The excitation voltage ($E$) and load angle ($\delta$) will respectively be
 ', '**Answer: (D) 1.17 pu and 30.96° lag.**
 
 ### The idea
-A motor''s EMF hangs **behind** the supply: it is being pulled. $E = V-jXI$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
 
-### This question
-$1-j0.6$: size 1.17, angle −31°. Option **(D)**.
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+### This question, step by step
+1. Unity power factor: $I = 0.6$, along V.
+2. Motor: $E = 1 - j0.6\times1 = 1 - j0.6$.
+3. Size: $\sqrt{1 + 0.36} = 1.17$.
+4. Angle: $-\tan^{-1}0.6 = -30.96^\circ$: **behind** V.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** lead: a generator. The great trap.
-- **(A)**, **(B) 0.8** takes E as the short side: $\sqrt{1-0.36}$.
+- **(C)** 30.96° lead belongs to a generator. This is the main trap.
+- **(A)** and **(B)** 0.8 comes from $\sqrt{1 - 0.36}$: V is taken as the longest side. At unity power factor E is always the longest side.
+
+How to choose without a sketch? The rotor of a motor is pulled along by the field, so it is behind: lag. The rotor of a generator pulls the field: ahead.
+
+### Check
+Power: $\dfrac{EV}{X}\sin\delta = 1.17\times0.514 = 0.6$ ✓, equal to $VI = 0.6$.
+
+The second part of this question asks then: if the load goes to zero with the same field, how large is the current? E = 1.17, V = 1, in phase: $\dfrac{0.17}{1} = 0.17$ pu, leading. So one uses E from here.
 
 ```remember
-**Generator pulls ahead, motor lags behind.**
+Motor: E **lags**. Unity power factor: E is the **longest** side.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65520,17 +66881,34 @@ The excitation voltage ($E$) and load angle ($\delta$) will respectively be
 ', solution_md = '**Answer: (D) 1.17 pu and 30.96° lag.**
 
 ### The idea
-A motor''s EMF hangs **behind** the supply: it is being pulled. $E = V-jXI$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
 
-### This question
-$1-j0.6$: size 1.17, angle −31°. Option **(D)**.
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+### This question, step by step
+1. Unity power factor: $I = 0.6$, along V.
+2. Motor: $E = 1 - j0.6\times1 = 1 - j0.6$.
+3. Size: $\sqrt{1 + 0.36} = 1.17$.
+4. Angle: $-\tan^{-1}0.6 = -30.96^\circ$: **behind** V.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** lead: a generator. The great trap.
-- **(A)**, **(B) 0.8** takes E as the short side: $\sqrt{1-0.36}$.
+- **(C)** 30.96° lead belongs to a generator. This is the main trap.
+- **(A)** and **(B)** 0.8 comes from $\sqrt{1 - 0.36}$: V is taken as the longest side. At unity power factor E is always the longest side.
+
+How to choose without a sketch? The rotor of a motor is pulled along by the field, so it is behind: lag. The rotor of a generator pulls the field: ahead.
+
+### Check
+Power: $\dfrac{EV}{X}\sin\delta = 1.17\times0.514 = 0.6$ ✓, equal to $VI = 0.6$.
+
+The second part of this question asks then: if the load goes to zero with the same field, how large is the current? E = 1.17, V = 1, in phase: $\dfrac{0.17}{1} = 0.17$ pu, leading. So one uses E from here.
 
 ```remember
-**Generator pulls ahead, motor lags behind.**
+Motor: E **lags**. Unity power factor: E is the **longest** side.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65562,19 +66940,36 @@ factor will become
 ', '**Answer: (A) 0.995 lagging.**
 
 ### The idea
-More load at the same field: now under-excited, so **lagging**. The amount follows from the triangle of three known sides.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+The field is the same, so E stays. The load is larger, so the current grows. The three sides of the triangle are known: V, E and $IX_s$. From them one finds the angle of the current.
 
 ### This question, step by step
-1. $E^2 = 1+0.36 = 1.36$; new $XI = 0.72$
-2. $1.36 = 1+0.518-2\cdot0.72\sin\phi$: $\sin\phi = 0.11$
-3. $\cos\phi = 0.995$. Option **(A)**.
+1. From the first part: $E^2 = 1 + 0.36 = 1.36$.
+2. New current: $1.2\times0.6 = 0.72$. $IX_s = 0.72$.
+3. $E^2 = V^2 + (IX_s)^2 - 2V(IX_s)\sin\phi$ (φ positive for lagging).
+4. $1.36 = 1 + 0.5184 - 1.44\sin\phi$. $\sin\phi = 0.11$, positive: **lagging**.
+5. $\cos\phi = 0.994$: option **(A)** 0.995 lagging.
 
 ### Why not the others
-- **(B)** leading. The great trap.
-- **(C)**, **(D)** far too large an angle.
+- **(B)** 0.995 leading is the main trap: right size, wrong side. A motor with more load at the same field always goes to lagging, because the field is now a little too weak.
+- **(C)** 0.791 is much too far. The current grew only by 20%, so the power factor cannot fall so much.
+- **(D)** is leading and too far.
+
+So without calculation: direction lagging → (A) or (C). Small change → (A).
+
+What is the new power? $0.72\times0.994 = 0.716$: 19% more than before. So nearly the whole additional current is active.
+
+GATE asked the same idea again in 2015 (then the load angle was wanted).
 
 ```remember
-**More load, same field → lagging. Less load → leading.**
+More load, same field: slightly **lagging**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q85', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65586,19 +66981,36 @@ factor will become
 ', solution_md = '**Answer: (A) 0.995 lagging.**
 
 ### The idea
-More load at the same field: now under-excited, so **lagging**. The amount follows from the triangle of three known sides.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+The field is the same, so E stays. The load is larger, so the current grows. The three sides of the triangle are known: V, E and $IX_s$. From them one finds the angle of the current.
 
 ### This question, step by step
-1. $E^2 = 1+0.36 = 1.36$; new $XI = 0.72$
-2. $1.36 = 1+0.518-2\cdot0.72\sin\phi$: $\sin\phi = 0.11$
-3. $\cos\phi = 0.995$. Option **(A)**.
+1. From the first part: $E^2 = 1 + 0.36 = 1.36$.
+2. New current: $1.2\times0.6 = 0.72$. $IX_s = 0.72$.
+3. $E^2 = V^2 + (IX_s)^2 - 2V(IX_s)\sin\phi$ (φ positive for lagging).
+4. $1.36 = 1 + 0.5184 - 1.44\sin\phi$. $\sin\phi = 0.11$, positive: **lagging**.
+5. $\cos\phi = 0.994$: option **(A)** 0.995 lagging.
 
 ### Why not the others
-- **(B)** leading. The great trap.
-- **(C)**, **(D)** far too large an angle.
+- **(B)** 0.995 leading is the main trap: right size, wrong side. A motor with more load at the same field always goes to lagging, because the field is now a little too weak.
+- **(C)** 0.791 is much too far. The current grew only by 20%, so the power factor cannot fall so much.
+- **(D)** is leading and too far.
+
+So without calculation: direction lagging → (A) or (C). Small change → (A).
+
+What is the new power? $0.72\times0.994 = 0.716$: 19% more than before. So nearly the whole additional current is active.
+
+GATE asked the same idea again in 2015 (then the load angle was wanted).
 
 ```remember
-**More load, same field → lagging. Less load → leading.**
+More load, same field: slightly **lagging**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65629,17 +67041,31 @@ conditions, the current $i_s$ from the source is
 ', '**Answer: (D) $10\pi$ mA lagging by 90°.**
 
 ### The idea
-The op-amp drives the capacitor''s current through one R and by that also pushes the same current **back** through the other. Capacitor turned over = coil.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\omega CV = 314\cdot10^{-5}\cdot10 = 31.4$ mA, the wrong way round: lagging. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The minus input is also at $V_s$. So the capacitor has $V_s$ across it. Its current: $j\omega CV_s$, to ground.
+2. This current comes from the output through the lower R. So the output is higher than $V_s$ by $R\times j\omega CV_s$.
+3. The upper R lies between the same two voltages. So the same current flows through it, from the output **into** the source.
+4. The current from the source: $-j\omega CV_s$: **lagging** by 90°.
+5. Size: $314.16\times10^{-5}\times10 = 0.0314$ A $= 10\pi$ mA. Option **(D)**.
 
 ### Why not the others
-- **(A)** a plain capacitor. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** leading is the main trap: "a capacitor takes leading current". The current of the capacitor does. But the source gets it with the opposite sign.
+- **(B)** 20π adds both.
+- **(C)** 10 mA forgets π.
+
+So the source sees a lagging current: the circuit looks like a **coil**! With two resistors, a capacitor and an op-amp one can imitate a coil. On a chip this is important, because real coils cannot be made there.
+
+(The imitation is a "negative capacitance": the current lags, but it grows with the frequency, not falls as in a real coil.)
 
 ```remember
-**An op-amp makes a coil from a capacitor (gyrator idea).**
+Negative impedance converter: sign of the current **turned**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65650,17 +67076,31 @@ conditions, the current $i_s$ from the source is
 ', solution_md = '**Answer: (D) $10\pi$ mA lagging by 90°.**
 
 ### The idea
-The op-amp drives the capacitor''s current through one R and by that also pushes the same current **back** through the other. Capacitor turned over = coil.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\omega CV = 314\cdot10^{-5}\cdot10 = 31.4$ mA, the wrong way round: lagging. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The minus input is also at $V_s$. So the capacitor has $V_s$ across it. Its current: $j\omega CV_s$, to ground.
+2. This current comes from the output through the lower R. So the output is higher than $V_s$ by $R\times j\omega CV_s$.
+3. The upper R lies between the same two voltages. So the same current flows through it, from the output **into** the source.
+4. The current from the source: $-j\omega CV_s$: **lagging** by 90°.
+5. Size: $314.16\times10^{-5}\times10 = 0.0314$ A $= 10\pi$ mA. Option **(D)**.
 
 ### Why not the others
-- **(A)** a plain capacitor. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** leading is the main trap: "a capacitor takes leading current". The current of the capacitor does. But the source gets it with the opposite sign.
+- **(B)** 20π adds both.
+- **(C)** 10 mA forgets π.
+
+So the source sees a lagging current: the circuit looks like a **coil**! With two resistors, a capacitor and an op-amp one can imitate a coil. On a chip this is important, because real coils cannot be made there.
+
+(The imitation is a "negative capacitance": the current lags, but it grows with the frequency, not falls as in a real coil.)
 
 ```remember
-**An op-amp makes a coil from a capacitor (gyrator idea).**
+Negative impedance converter: sign of the current **turned**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66300,17 +67740,29 @@ Shunt acts on the **voltage**. Series acts on the **current** and the reactance.
 ', '**Answer: (A) a→2, b→1, c→3.**
 
 ### The idea
-**Short line:** the arc''s resistance would disturb: take a relay that sees only reactance. **Long line:** power swings would disturb: take the one with the smallest area: mho. **Middle:** impedance relay.
+Two things can deceive a distance relay:
 
-### This question
-Option **(A)**.
+- the **arc** at the fault: an additional resistance. It disturbs on short lines, where the line itself has only a small impedance.
+- **power swings**: after a disturbance the machines swing, and the relay sees a changing impedance. It disturbs on long lines.
+
+### This question, step by step
+1. Short line: a **reactance** relay. It looks only at X and ignores the resistance of the arc. a→2.
+2. Long line: a **mho** relay. Its circle covers the smallest area, so a swing seldom enters it. It also knows the direction. c→3.
+3. Medium line: the **ohm** (impedance) relay is good enough. b→1.
+4. Option **(A)**.
 
 ### Why not the others
-- **(D)**, **(C)** put the ohm relay on the short line. The great trap.
-- **(B)** mho on the short: the arc pushes the point out of its circle.
+- **(B)** exchanges short and long. This is the main trap.
+- **(C)** and **(D)** give the ohm relay to the short line.
+
+How to keep it: **short** line: the arc is the problem, so "reactance only". **Long** line: the swing is the problem, so "smallest circle".
+
+On the R-X plane: reactance relay = a horizontal line, impedance relay = a circle around zero, mho relay = a circle that passes through zero.
+
+Modern digital relays draw a four-sided area and combine all advantages.
 
 ```remember
-**Short: reactance. Long: mho.**
+Short: **reactance**. Medium: impedance. Long: **mho**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66324,17 +67776,29 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) a→2, b→1, c→3.**
 
 ### The idea
-**Short line:** the arc''s resistance would disturb: take a relay that sees only reactance. **Long line:** power swings would disturb: take the one with the smallest area: mho. **Middle:** impedance relay.
+Two things can deceive a distance relay:
 
-### This question
-Option **(A)**.
+- the **arc** at the fault: an additional resistance. It disturbs on short lines, where the line itself has only a small impedance.
+- **power swings**: after a disturbance the machines swing, and the relay sees a changing impedance. It disturbs on long lines.
+
+### This question, step by step
+1. Short line: a **reactance** relay. It looks only at X and ignores the resistance of the arc. a→2.
+2. Long line: a **mho** relay. Its circle covers the smallest area, so a swing seldom enters it. It also knows the direction. c→3.
+3. Medium line: the **ohm** (impedance) relay is good enough. b→1.
+4. Option **(A)**.
 
 ### Why not the others
-- **(D)**, **(C)** put the ohm relay on the short line. The great trap.
-- **(B)** mho on the short: the arc pushes the point out of its circle.
+- **(B)** exchanges short and long. This is the main trap.
+- **(C)** and **(D)** give the ohm relay to the short line.
+
+How to keep it: **short** line: the arc is the problem, so "reactance only". **Long** line: the swing is the problem, so "smallest circle".
+
+On the R-X plane: reactance relay = a horizontal line, impedance relay = a circle around zero, mho relay = a circle that passes through zero.
+
+Modern digital relays draw a four-sided area and combine all advantages.
 
 ```remember
-**Short: reactance. Long: mho.**
+Short: **reactance**. Medium: impedance. Long: **mho**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66739,20 +68203,35 @@ Highest: $2z^3\cdot(-2)$: at $n=-3$. Lowest: $4z^{-3}\cdot3z^{-1}$: at $n = 4$. 
 ![Input sine wave of peak 3 V. It passes 1 V at t1, 2 V at t2, zero at t3, −1 V at t4, −2 V at t5 and zero again at t6. Op-amp on +6 V and −3 V: Vin through 1 kΩ to the inverting input, output to a 2 kΩ and 1 kΩ divider to ground, whose tap goes to the + input](fig:q-gate2009-q41)
 
 ![Four outputs. A: sine wave between 6 and −3 V. B: sine wave between 6 and −3 V with the negative part flat. C: −3 V until t2, 6 V from t2 to t4, then −3 V. D: 6 V until t2, −3 V from t2 to t4, then 6 V until t6](fig:q-gate2009-q41-2)
-', '**Answer: (D) Waveform (D): 6 V until $t_2$, −3 V from $t_2$ to $t_4$, then 6 V.**
+', '**Answer: (D) Waveform (D).**
 
 ### The idea
-Feedback to the plus input: Schmitt trigger. The limit is a third of the output: +2 V or −1 V.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Up past 2 V ($t_2$): falls. Down past −1 V ($t_4$): rises. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The feedback goes to the **plus** input. So it is a Schmitt trigger, with only two output values: +6 V or −3 V (the supplies).
+
+### This question, step by step
+1. (A) and (B) are sines: they fall at once.
+2. Divider 2 kΩ and 1 kΩ: the plus input gets one third of the output.
+3. Output +6: limit +2 V. When the input rises above +2 V (at $t_2$), the output falls to −3.
+4. Output −3: limit −1 V. When the input falls below −1 V (at $t_4$), it goes back to +6.
+5. +6 until $t_2$, −3 until $t_4$, then +6: option **(D)**.
 
 ### Why not the others
-- **(C)** not inverted. The great trap.
-- **(A)**, **(B)** sines: no.
+- **(C)** is upside down. This is the main trap. The input lies at the minus side: large input → low output.
+- The times $t_1$ (1 V) and $t_5$ (−2 V) are laid as traps: they would belong to symmetrical supplies or exchanged limits.
+
+At the start the input is 0 V. Both +6 and −3 would be possible there. But both pictures begin with a certain value, and only (D) fits to a signal that comes from below.
+
+The two limits are not equal in size (+2 and −1), because the supplies are not equal.
 
 ```remember
-**Unequal supplies: unequal limits.**
+Limits = **divider × present output**. Input at minus: turned over.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66761,20 +68240,35 @@ Up past 2 V ($t_2$): falls. Down past −1 V ($t_4$): rises. Option **(D)**.
 ![Input sine wave of peak 3 V. It passes 1 V at t1, 2 V at t2, zero at t3, −1 V at t4, −2 V at t5 and zero again at t6. Op-amp on +6 V and −3 V: Vin through 1 kΩ to the inverting input, output to a 2 kΩ and 1 kΩ divider to ground, whose tap goes to the + input](fig:q-gate2009-q41)
 
 ![Four outputs. A: sine wave between 6 and −3 V. B: sine wave between 6 and −3 V with the negative part flat. C: −3 V until t2, 6 V from t2 to t4, then −3 V. D: 6 V until t2, −3 V from t2 to t4, then 6 V until t6](fig:q-gate2009-q41-2)
-', solution_md = '**Answer: (D) Waveform (D): 6 V until $t_2$, −3 V from $t_2$ to $t_4$, then 6 V.**
+', solution_md = '**Answer: (D) Waveform (D).**
 
 ### The idea
-Feedback to the plus input: Schmitt trigger. The limit is a third of the output: +2 V or −1 V.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Up past 2 V ($t_2$): falls. Down past −1 V ($t_4$): rises. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The feedback goes to the **plus** input. So it is a Schmitt trigger, with only two output values: +6 V or −3 V (the supplies).
+
+### This question, step by step
+1. (A) and (B) are sines: they fall at once.
+2. Divider 2 kΩ and 1 kΩ: the plus input gets one third of the output.
+3. Output +6: limit +2 V. When the input rises above +2 V (at $t_2$), the output falls to −3.
+4. Output −3: limit −1 V. When the input falls below −1 V (at $t_4$), it goes back to +6.
+5. +6 until $t_2$, −3 until $t_4$, then +6: option **(D)**.
 
 ### Why not the others
-- **(C)** not inverted. The great trap.
-- **(A)**, **(B)** sines: no.
+- **(C)** is upside down. This is the main trap. The input lies at the minus side: large input → low output.
+- The times $t_1$ (1 V) and $t_5$ (−2 V) are laid as traps: they would belong to symmetrical supplies or exchanged limits.
+
+At the start the input is 0 V. Both +6 and −3 would be possible there. But both pictures begin with a certain value, and only (D) fits to a signal that comes from below.
+
+The two limits are not equal in size (+2 and −1), because the supplies are not equal.
 
 ```remember
-**Unequal supplies: unequal limits.**
+Limits = **divider × present output**. Input at minus: turned over.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -67819,18 +69313,30 @@ The system transfer function is
 ', '**Answer: (C) $\dfrac{2s + 5}{s^2 + 5s + 6}$.**
 
 ### The idea
-Solve from the bottom: first $x_2$, then put it into the first.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
 
 ### This question, step by step
-1. $X_2 = \dfrac{U}{s+2}$
-2. $(s+3)X_1 = \dfrac{U}{s+2}+2U = \dfrac{2s+5}{s+2}U$. Option **(C)**.
+1. The matrix is $\begin{bmatrix}-3 & 1\\0 & -2\end{bmatrix}$: triangular. Poles −3 and −2: $s^2 + 5s + 6$. This leaves (B) and (C).
+2. Second line: $X_2 = \dfrac{U}{s + 2}$.
+3. First line: $(s + 3)X_1 = X_2 + 2U = \dfrac{1 + 2(s + 2)}{s + 2}U$.
+4. $\dfrac YU = $ $\dfrac{2s + 5}{(s + 2)(s + 3)}$, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(D)** −6: product of −3 and −2 is +6. 
-- **(B)** forgets the direct $2u$. The great trap.
+- **(B)** $s + 3$ forgets the 2u in the first line. This is the main trap.
+- **(A)** and **(D)** have −6: a sign error in the determinant.
+
+How to decide between (B) and (C) without step 3? For very large s only the direct way counts: from u with the factor 2 into $x_1$, then one integrator: $\dfrac2s$. So the numerator must begin with 2s ✓ (C).
+
+A second test at s = 0 (steady state): $x_2 = \dfrac u2$, $3x_1 = x_2 + 2u = 2.5u$, $x_1 = \dfrac56u$. (C): $\dfrac56$ ✓. (B): $\dfrac12$ ✗.
+
+Such tests at 0 and ∞ are quicker than the inverse of a matrix, and they find mistakes.
 
 ```remember
-**The direct $2u$ into $x_1$ gives the $2s$ above.** Poles −3, −2 from the diagonal.
+Poles from A. Then test **s → ∞** and **s = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -67848,18 +69354,30 @@ The system transfer function is
 ', solution_md = '**Answer: (C) $\dfrac{2s + 5}{s^2 + 5s + 6}$.**
 
 ### The idea
-Solve from the bottom: first $x_2$, then put it into the first.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
 
 ### This question, step by step
-1. $X_2 = \dfrac{U}{s+2}$
-2. $(s+3)X_1 = \dfrac{U}{s+2}+2U = \dfrac{2s+5}{s+2}U$. Option **(C)**.
+1. The matrix is $\begin{bmatrix}-3 & 1\\0 & -2\end{bmatrix}$: triangular. Poles −3 and −2: $s^2 + 5s + 6$. This leaves (B) and (C).
+2. Second line: $X_2 = \dfrac{U}{s + 2}$.
+3. First line: $(s + 3)X_1 = X_2 + 2U = \dfrac{1 + 2(s + 2)}{s + 2}U$.
+4. $\dfrac YU = $ $\dfrac{2s + 5}{(s + 2)(s + 3)}$, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(D)** −6: product of −3 and −2 is +6. 
-- **(B)** forgets the direct $2u$. The great trap.
+- **(B)** $s + 3$ forgets the 2u in the first line. This is the main trap.
+- **(A)** and **(D)** have −6: a sign error in the determinant.
+
+How to decide between (B) and (C) without step 3? For very large s only the direct way counts: from u with the factor 2 into $x_1$, then one integrator: $\dfrac2s$. So the numerator must begin with 2s ✓ (C).
+
+A second test at s = 0 (steady state): $x_2 = \dfrac u2$, $3x_1 = x_2 + 2u = 2.5u$, $x_1 = \dfrac56u$. (C): $\dfrac56$ ✓. (B): $\dfrac12$ ✗.
+
+Such tests at 0 and ∞ are quicker than the inverse of a matrix, and they find mistakes.
 
 ```remember
-**The direct $2u$ into $x_1$ gives the $2s$ above.** Poles −3, −2 from the diagonal.
+Poles from A. Then test **s → ∞** and **s = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -73954,17 +75472,37 @@ Unknown sequence: go **step by step** from $n = 0$, each time with one new unkno
 ', '**Answer: (B) high pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s.**
 
 ### The idea
-C in the way: low tones blocked. The corner is made by C and what is in series with it: $R_1$. The other end is at 0 V.
+To name a filter, look only at the two ends:
 
-### This question
-Option **(B)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+### This question, step by step
+1. Slow: C open: no input current, output 0. Fast: C a wire: gain $-\dfrac{R_2}{R_1}$. So a **high-pass**: (B) or (D).
+2. Corner: which resistor does the capacitor see? One end goes over $R_1$ to the minus input, and this is at 0 V (virtual ground). So only $R_1$.
+3. $\omega = \dfrac{1}{R_1C}$, option **(B)**.
 
 ### Why not the others
-- **(D)** with $R_2$. The great trap: the virtual ground separates it.
-- **(A)**, **(C)** low-pass: no.
+- **(D)** $\dfrac{1}{(R_1 + R_2)C}$ is the main trap. $R_2$ lies behind the virtual ground. The capacitor does not feel it.
+- **(A)** and **(C)** are low-pass: the capacitor in the way of the signal can never be one.
+
+With the formula: $-\dfrac{R_2}{R_1 + \frac{1}{sC}} = -\dfrac{sR_2C}{1 + sR_1C}$ ✓: corner where $\omega R_1C = 1$.
+
+"$f_{3dB}$ … rad/s": the paper writes f, but means ω. In Hz one would have to divide by 2π.
+
+What does $R_2$ do then? It sets the gain. So gain and corner can be chosen one by one. That is the great advantage of filters with an op-amp.
+
+At the entrance of an audio amplifier such a circuit keeps away the dc voltage.
 
 ```remember
-**High-frequency gain: −R₂/R₁.**
+Virtual ground **separates** input and feedback.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -73974,17 +75512,37 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) high pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s.**
 
 ### The idea
-C in the way: low tones blocked. The corner is made by C and what is in series with it: $R_1$. The other end is at 0 V.
+To name a filter, look only at the two ends:
 
-### This question
-Option **(B)**.
+- **very slow** signal: each capacitor is an open circuit.
+- **very fast** signal: each capacitor is a wire.
+
+| slow | fast | name |
+|---|---|---|
+| passes | blocked | low-pass |
+| blocked | passes | high-pass |
+| blocked | blocked | band-pass |
+| passes | passes | band-stop or all-pass |
+
+### This question, step by step
+1. Slow: C open: no input current, output 0. Fast: C a wire: gain $-\dfrac{R_2}{R_1}$. So a **high-pass**: (B) or (D).
+2. Corner: which resistor does the capacitor see? One end goes over $R_1$ to the minus input, and this is at 0 V (virtual ground). So only $R_1$.
+3. $\omega = \dfrac{1}{R_1C}$, option **(B)**.
 
 ### Why not the others
-- **(D)** with $R_2$. The great trap: the virtual ground separates it.
-- **(A)**, **(C)** low-pass: no.
+- **(D)** $\dfrac{1}{(R_1 + R_2)C}$ is the main trap. $R_2$ lies behind the virtual ground. The capacitor does not feel it.
+- **(A)** and **(C)** are low-pass: the capacitor in the way of the signal can never be one.
+
+With the formula: $-\dfrac{R_2}{R_1 + \frac{1}{sC}} = -\dfrac{sR_2C}{1 + sR_1C}$ ✓: corner where $\omega R_1C = 1$.
+
+"$f_{3dB}$ … rad/s": the paper writes f, but means ω. In Hz one would have to divide by 2π.
+
+What does $R_2$ do then? It sets the gain. So gain and corner can be chosen one by one. That is the great advantage of filters with an op-amp.
+
+At the entrance of an audio amplifier such a circuit keeps away the dc voltage.
 
 ```remember
-**High-frequency gain: −R₂/R₁.**
+Virtual ground **separates** input and feedback.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -75052,17 +76610,34 @@ $G_c(s)$ is a lead compensator if
 ', '**Answer: (A) $a = 1,\ b = 2$.**
 
 ### The idea
-Lead: the zero comes **first** (nearer to the origin) and lifts the phase, before the pole pulls it down.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$a<b$: option **(A)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Here the zero is at −a, the pole at −b. Lead: zero nearer to the origin, so $a < b$.
+
+### This question, step by step
+1. (A) a = 1, b = 2: zero nearer ✓ **lead**.
+2. (B) 3, 2: pole nearer, lag.
+3. (D) 3, 1: pole nearer, lag.
+4. (C) −3, −1: $\dfrac{s - 3}{s - 1}$: the pole lies in the right half. An unstable compensator is useless.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** pole first: lag. The great trap.
-- **(C)** both on the right: a pole there is unstable.
+- **(C)** is a trap: −3 < −1, so by the plain rule "a smaller than b" it seems to fit. But the rule needs positive values.
+- **(B)** and **(D)** exchange lead and lag. This is the main trap.
+
+How to keep it in mind: go from the origin to the left. What comes first gives the name. Zero first: the phase rises first: lead. A second help: phase of $\dfrac{s + a}{s + b}$ is $\tan^{-1}\dfrac\omega a - \tan^{-1}\dfrac\omega b$. A smaller a gives the larger angle ✓.
+
+In hardware: a resistor with a capacitor across it, then a resistor to ground: lead. (Fast changes pass through the capacitor at once.)
 
 ```remember
-**Zero nearer: lead. Pole nearer: lag.** (zero first, so ahead.)
+Lead: **zero** first, seen from the origin.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -75072,17 +76647,34 @@ $G_c(s)$ is a lead compensator if
 ', solution_md = '**Answer: (A) $a = 1,\ b = 2$.**
 
 ### The idea
-Lead: the zero comes **first** (nearer to the origin) and lifts the phase, before the pole pulls it down.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$a<b$: option **(A)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Here the zero is at −a, the pole at −b. Lead: zero nearer to the origin, so $a < b$.
+
+### This question, step by step
+1. (A) a = 1, b = 2: zero nearer ✓ **lead**.
+2. (B) 3, 2: pole nearer, lag.
+3. (D) 3, 1: pole nearer, lag.
+4. (C) −3, −1: $\dfrac{s - 3}{s - 1}$: the pole lies in the right half. An unstable compensator is useless.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** pole first: lag. The great trap.
-- **(C)** both on the right: a pole there is unstable.
+- **(C)** is a trap: −3 < −1, so by the plain rule "a smaller than b" it seems to fit. But the rule needs positive values.
+- **(B)** and **(D)** exchange lead and lag. This is the main trap.
+
+How to keep it in mind: go from the origin to the left. What comes first gives the name. Zero first: the phase rises first: lead. A second help: phase of $\dfrac{s + a}{s + b}$ is $\tan^{-1}\dfrac\omega a - \tan^{-1}\dfrac\omega b$. A smaller a gives the larger angle ✓.
+
+In hardware: a resistor with a capacitor across it, then a resistor to ground: lead. (Fast changes pass through the capacitor at once.)
 
 ```remember
-**Zero nearer: lead. Pole nearer: lag.** (zero first, so ahead.)
+Lead: **zero** first, seen from the origin.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -75113,16 +76705,32 @@ compensator is maximum at
 ', '**Answer: (A) $\sqrt2$ rad/s.**
 
 ### The idea
-The best lead lies in the middle between zero and pole, on a logarithmic scale: the geometric mean.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$\sqrt{1\times2} = \sqrt2$. Option **(A)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+### This question, step by step
+1. The lead compensator is the pair (1, 2): corners at 1 and 2 rad/s.
+2. $\omega_m = \sqrt{1\times2} = $ **$\sqrt2$** rad/s, option **(A)**.
 
 ### Why not the others
-1.5 (the ordinary mean) would be the trap. **(B)** $\sqrt{3\cdot1}$ and **(C)** $\sqrt{3\cdot2}$ belong to the wrong values of the question before.
+- **(C)** $\sqrt6$ comes from the pair (3, 2), **(B)** $\sqrt3$ from the pair (3, 1). Both are lag pairs. So a mistake in the first question leads here to a wrong answer. This is the main trap of linked questions.
+- **(D)** $\dfrac{1}{\sqrt3}$ is turned round.
+- The plain mean 1.5 would be a mistake too. Not offered.
+
+Why the geometric mean and not the plain one? On the logarithmic scale of a Bode plot the point $\sqrt2$ lies exactly in the middle between 1 and 2. There the zero has already given much, and the pole has not yet taken much.
+
+How large is the phase? $\sin\phi_m = \dfrac{2 - 1}{2 + 1} = \dfrac13$: 19.5°. This is not much. For 30° one needs a ratio of 3, for 55° a ratio of 10.
+
+Designers put $\omega_m$ just at the new crossover frequency. There the extra angle is worth most.
 
 ```remember
-$\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac{2-1}{2+1}$: 19.5°.
+$\omega_m = \sqrt{a\,b}$, the **geometric** mean.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -75133,16 +76741,32 @@ compensator is maximum at
 ', solution_md = '**Answer: (A) $\sqrt2$ rad/s.**
 
 ### The idea
-The best lead lies in the middle between zero and pole, on a logarithmic scale: the geometric mean.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$\sqrt{1\times2} = \sqrt2$. Option **(A)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+### This question, step by step
+1. The lead compensator is the pair (1, 2): corners at 1 and 2 rad/s.
+2. $\omega_m = \sqrt{1\times2} = $ **$\sqrt2$** rad/s, option **(A)**.
 
 ### Why not the others
-1.5 (the ordinary mean) would be the trap. **(B)** $\sqrt{3\cdot1}$ and **(C)** $\sqrt{3\cdot2}$ belong to the wrong values of the question before.
+- **(C)** $\sqrt6$ comes from the pair (3, 2), **(B)** $\sqrt3$ from the pair (3, 1). Both are lag pairs. So a mistake in the first question leads here to a wrong answer. This is the main trap of linked questions.
+- **(D)** $\dfrac{1}{\sqrt3}$ is turned round.
+- The plain mean 1.5 would be a mistake too. Not offered.
+
+Why the geometric mean and not the plain one? On the logarithmic scale of a Bode plot the point $\sqrt2$ lies exactly in the middle between 1 and 2. There the zero has already given much, and the pole has not yet taken much.
+
+How large is the phase? $\sin\phi_m = \dfrac{2 - 1}{2 + 1} = \dfrac13$: 19.5°. This is not much. For 30° one needs a ratio of 3, for 55° a ratio of 10.
+
+Designers put $\omega_m$ just at the new crossover frequency. There the extra angle is worth most.
 
 ```remember
-$\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac{2-1}{2+1}$: 19.5°.
+$\omega_m = \sqrt{a\,b}$, the **geometric** mean.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76838,18 +78462,33 @@ Ask: what can pull Z **down**? Z is 1 only if none does.
 ', '**Answer: (C) 8.**
 
 ### The idea
-One stage after the other. First: two inputs, so two parts.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Two stages. Solve the first, then the second.
 
 ### This question, step by step
-1. $-1\cdot(-2)+2\cdot1 = 4$ V
-2. $\cdot(1+1) = 8$ V. Option **(C)**.
+1. First op-amp: plus input at +1 V (no current in its 1 kΩ, so no voltage lost). So the minus input is also at 1 V.
+2. Current through the input resistor: from 1 V to −2 V: 3 mA flow **out** of the node to the source.
+3. It comes from the output through the feedback resistor: output = $1 + 3 = 4$ V.
+4. Second op-amp: gain $1 + \dfrac11 = 2$. Output **8 V**, option **(C)**.
 
 ### Why not the others
-- **(B) 6** +1 not doubled. The great trap.
-- **(A)** only the first stage. **(D)** no.
+- **(A) 4** stops after the first stage. This is the main trap.
+- **(B) 6** and **(D) 10** come from sign errors, for example $2\times(2 + 1)$.
+
+With superposition: −2 V through the inverting gain −1: +2. And +1 V through the non-inverting gain 2: +2. Together 4 ✓.
+
+So the plus input does not have to be at ground. Then the "virtual ground" becomes a "virtual 1 V". The rule of equal voltages stays the same.
+
+Can the op-amps deliver this? With a supply of ±15 V yes.
 
 ```remember
-**Plus input: gain 1 + R_f/R₁. Minus input: −R_f/R₁.**
+Minus input follows the **plus input**, not always 0 V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76859,18 +78498,33 @@ One stage after the other. First: two inputs, so two parts.
 ', solution_md = '**Answer: (C) 8.**
 
 ### The idea
-One stage after the other. First: two inputs, so two parts.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Two stages. Solve the first, then the second.
 
 ### This question, step by step
-1. $-1\cdot(-2)+2\cdot1 = 4$ V
-2. $\cdot(1+1) = 8$ V. Option **(C)**.
+1. First op-amp: plus input at +1 V (no current in its 1 kΩ, so no voltage lost). So the minus input is also at 1 V.
+2. Current through the input resistor: from 1 V to −2 V: 3 mA flow **out** of the node to the source.
+3. It comes from the output through the feedback resistor: output = $1 + 3 = 4$ V.
+4. Second op-amp: gain $1 + \dfrac11 = 2$. Output **8 V**, option **(C)**.
 
 ### Why not the others
-- **(B) 6** +1 not doubled. The great trap.
-- **(A)** only the first stage. **(D)** no.
+- **(A) 4** stops after the first stage. This is the main trap.
+- **(B) 6** and **(D) 10** come from sign errors, for example $2\times(2 + 1)$.
+
+With superposition: −2 V through the inverting gain −1: +2. And +1 V through the non-inverting gain 2: +2. Together 4 ✓.
+
+So the plus input does not have to be at ground. Then the "virtual ground" becomes a "virtual 1 V". The rule of equal voltages stays the same.
+
+Can the op-amps deliver this? With a supply of ±15 V yes.
 
 ```remember
-**Plus input: gain 1 + R_f/R₁. Minus input: −R_f/R₁.**
+Minus input follows the **plus input**, not always 0 V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77115,17 +78769,38 @@ The system is
 ', '**Answer: (A) controllable but not observable.**
 
 ### The idea
-Diagonal $A$: the two states live side by side and know nothing of each other. So just look: does the input reach each? Does each reach the output?
+**Controllable**: can the input move each state? **Observable**: can one see each state at the output?
 
-### This question
-$B = (1,1)$: both reached ✓. $C = (1,0)$: $x_2$ is not seen ✗. Option **(A)**.
+```formula
+controllable: $\det[B\ \ AB] \ne 0$. Observable: $\det\begin{bmatrix}C\\CA\end{bmatrix} \ne 0$
+```
+
+If A is **diagonal** (with different numbers), one only has to look. The states do not talk to each other. So
+
+- each state needs its own way from the input: no zero in B.
+- each state needs its own way to the output: no zero in C.
+
+### This question, step by step
+1. B = (1, 1): no zero. **Controllable**.
+2. C = (1, 0): a zero for $x_2$. It never appears at the output. **Not observable**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** exchanged: the great trap. B goes with *control*, C with *observe*.
-- **(C)**, **(D)** no.
+- **(B)** exchanges the two words. This is the main trap. C belongs to the output, so to **o**bservable.
+- **(C)** would need C without a zero.
+- **(D)** is too strict.
+
+### Check
+$[B\ AB] = \begin{bmatrix}1 & -2\\1 & -1\end{bmatrix}$: determinant 1 ✓. $\begin{bmatrix}1 & 0\\-2 & 0\end{bmatrix}$: 0 ✗.
+
+What happens in the transfer function? The pole of $x_2$ (−1) disappears: only $\dfrac{1}{s + 2}$ is left. This is always the sign of a hidden state: fewer poles than states.
+
+If the hidden pole were unstable, one would not notice at the output that inside something is growing. That is dangerous.
+
+If the two numbers in A were **equal**, looking at the zeros would not be enough.
 
 ```remember
-**Diagonal with different values: a zero in B → not controllable, a zero in C → not observable.**
+Diagonal A: zero in **B** → not controllable. Zero in **C** → not observable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77137,17 +78812,38 @@ The system is
 ', solution_md = '**Answer: (A) controllable but not observable.**
 
 ### The idea
-Diagonal $A$: the two states live side by side and know nothing of each other. So just look: does the input reach each? Does each reach the output?
+**Controllable**: can the input move each state? **Observable**: can one see each state at the output?
 
-### This question
-$B = (1,1)$: both reached ✓. $C = (1,0)$: $x_2$ is not seen ✗. Option **(A)**.
+```formula
+controllable: $\det[B\ \ AB] \ne 0$. Observable: $\det\begin{bmatrix}C\\CA\end{bmatrix} \ne 0$
+```
+
+If A is **diagonal** (with different numbers), one only has to look. The states do not talk to each other. So
+
+- each state needs its own way from the input: no zero in B.
+- each state needs its own way to the output: no zero in C.
+
+### This question, step by step
+1. B = (1, 1): no zero. **Controllable**.
+2. C = (1, 0): a zero for $x_2$. It never appears at the output. **Not observable**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** exchanged: the great trap. B goes with *control*, C with *observe*.
-- **(C)**, **(D)** no.
+- **(B)** exchanges the two words. This is the main trap. C belongs to the output, so to **o**bservable.
+- **(C)** would need C without a zero.
+- **(D)** is too strict.
+
+### Check
+$[B\ AB] = \begin{bmatrix}1 & -2\\1 & -1\end{bmatrix}$: determinant 1 ✓. $\begin{bmatrix}1 & 0\\-2 & 0\end{bmatrix}$: 0 ✗.
+
+What happens in the transfer function? The pole of $x_2$ (−1) disappears: only $\dfrac{1}{s + 2}$ is left. This is always the sign of a hidden state: fewer poles than states.
+
+If the hidden pole were unstable, one would not notice at the output that inside something is growing. That is dangerous.
+
+If the two numbers in A were **equal**, looking at the zeros would not be enough.
 
 ```remember
-**Diagonal with different values: a zero in B → not controllable, a zero in C → not observable.**
+Diagonal A: zero in **B** → not controllable. Zero in **C** → not observable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77179,17 +78875,29 @@ The response $y(t)$ to a unit step input is
 ', '**Answer: (A) $\dfrac{1}{2} - \dfrac{1}{2}e^{-2t}$.**
 
 ### The idea
-Only $x_1$ is asked, and it lives alone: $\dot x_1 = -2x_1+1$. First order: start 0, end ½, speed 2.
+The output is $x_1$ alone, and the first line contains only $x_1$. So the second state may be forgotten.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. $\dot x_1 = -2x_1 + 1$, start 0.
+2. End value: $0 = -2x_1 + 1$, so $\dfrac12$.
+3. It moves with $e^{-2t}$ from 0 to ½: $y = \dfrac12 - \dfrac12e^{-2t}$. Option **(A)**.
 
 ### Why not the others
-- **(D)** that is $x_2$. The great trap.
-- **(B)** the sum of both. **(C)** no.
+- An $e^{-t}$ belongs to $x_2$. The output never sees it. So **(B)**, **(C)** and **(D)** fall at once. (A) is the only one without $e^{-t}$.
+- **(D)** $1 - e^{-t}$ is the answer of $x_2$. This is the main trap.
+- **(B)** adds half of both.
+
+So the first question (not observable) helps in the second: what is not observable does not appear in the output.
+
+The rule for all first-order systems: start value, end value, time constant. One needs no Laplace.
+
+### Check
+At t = 0: 0 ✓. Slope at the start: $\dfrac12\times2 = 1$. From the equation: $\dot x_1(0) = -0 + 1 = 1$ ✓.
+
+After 1 s: $\dfrac12(1 - 0.135) = 0.43$.
 
 ```remember
-**End value: 0 = −2x + 1.** What cannot be observed does not appear in the answer either.
+Look first: **which exponentials** may appear in the output?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77201,17 +78909,29 @@ The response $y(t)$ to a unit step input is
 ', solution_md = '**Answer: (A) $\dfrac{1}{2} - \dfrac{1}{2}e^{-2t}$.**
 
 ### The idea
-Only $x_1$ is asked, and it lives alone: $\dot x_1 = -2x_1+1$. First order: start 0, end ½, speed 2.
+The output is $x_1$ alone, and the first line contains only $x_1$. So the second state may be forgotten.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. $\dot x_1 = -2x_1 + 1$, start 0.
+2. End value: $0 = -2x_1 + 1$, so $\dfrac12$.
+3. It moves with $e^{-2t}$ from 0 to ½: $y = \dfrac12 - \dfrac12e^{-2t}$. Option **(A)**.
 
 ### Why not the others
-- **(D)** that is $x_2$. The great trap.
-- **(B)** the sum of both. **(C)** no.
+- An $e^{-t}$ belongs to $x_2$. The output never sees it. So **(B)**, **(C)** and **(D)** fall at once. (A) is the only one without $e^{-t}$.
+- **(D)** $1 - e^{-t}$ is the answer of $x_2$. This is the main trap.
+- **(B)** adds half of both.
+
+So the first question (not observable) helps in the second: what is not observable does not appear in the output.
+
+The rule for all first-order systems: start value, end value, time constant. One needs no Laplace.
+
+### Check
+At t = 0: 0 ✓. Slope at the start: $\dfrac12\times2 = 1$. From the equation: $\dot x_1(0) = -0 + 1 = 1$ ✓.
+
+After 1 s: $\dfrac12(1 - 0.135) = 0.43$.
 
 ```remember
-**End value: 0 = −2x + 1.** What cannot be observed does not appear in the answer either.
+Look first: **which exponentials** may appear in the output?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -78399,17 +80119,39 @@ Magnetic field: **div = 0**. Own letter missing in each part: surely fine.
 ', '**Answer: (B) 0 and 1.**
 
 ### The idea
-Open it as a series: $\dfrac{1}{1-r} = 1+r+r^2+\ldots$ with $r = z^{-3}$. The number before $z^{-n}$ is $x[n]$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
 
-### This question
-$1+z^{-3}+z^{-6}+\ldots$: a 1 at every third place. $x[2] = 0$, $x[3] = 1$. Option **(B)**.
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+So one only has to write X(z) as a series. The geometric series does it:
+
+```formula
+$$\frac{1}{1 - r} = 1 + r + r^2 + r^3 + \ldots$$
+```
+
+### This question, step by step
+1. $r = z^{-3}$: $X = 1 + z^{-3} + z^{-6} + z^{-9} + \ldots$
+2. There is no term with $z^{-2}$: x[2] = 0.
+3. The term $z^{-3}$ has the factor 1: x[3] = 1.
+4. **0 and 1**, option **(B)**.
 
 ### Why not the others
-- **(D)** the step ($z^{-1}$ instead of $z^{-3}$). The great trap.
-- **(A)**, **(C)** no.
+- **(D)** 1 and 1 is the main trap: one reads $\dfrac{1}{1 - z^{-1}}$, the unit step. Then all values would be 1.
+- **(C)** 1 and 0 shifts by one.
+- **(A)** 0 and 0 would be right for x[1] and x[2].
+
+What does the signal look like? 1 0 0 1 0 0 1 0 0 … A bell that rings at each third step.
+
+In general: putting $z^3$ in place of z stretches the signal in time. Between the old values come two zeros each.
+
+Where are the poles? $z^3 = 1$: three on the unit circle, at 0°, 120° and 240°. This is an oscillation with the period 3 ✓.
 
 ```remember
-$\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
+$z^{-3}$ instead of $z^{-1}$: a value only at **each third** step.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -78417,17 +80159,39 @@ $\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
 ', solution_md = '**Answer: (B) 0 and 1.**
 
 ### The idea
-Open it as a series: $\dfrac{1}{1-r} = 1+r+r^2+\ldots$ with $r = z^{-3}$. The number before $z^{-n}$ is $x[n]$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
 
-### This question
-$1+z^{-3}+z^{-6}+\ldots$: a 1 at every third place. $x[2] = 0$, $x[3] = 1$. Option **(B)**.
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+So one only has to write X(z) as a series. The geometric series does it:
+
+```formula
+$$\frac{1}{1 - r} = 1 + r + r^2 + r^3 + \ldots$$
+```
+
+### This question, step by step
+1. $r = z^{-3}$: $X = 1 + z^{-3} + z^{-6} + z^{-9} + \ldots$
+2. There is no term with $z^{-2}$: x[2] = 0.
+3. The term $z^{-3}$ has the factor 1: x[3] = 1.
+4. **0 and 1**, option **(B)**.
 
 ### Why not the others
-- **(D)** the step ($z^{-1}$ instead of $z^{-3}$). The great trap.
-- **(A)**, **(C)** no.
+- **(D)** 1 and 1 is the main trap: one reads $\dfrac{1}{1 - z^{-1}}$, the unit step. Then all values would be 1.
+- **(C)** 1 and 0 shifts by one.
+- **(A)** 0 and 0 would be right for x[1] and x[2].
+
+What does the signal look like? 1 0 0 1 0 0 1 0 0 … A bell that rings at each third step.
+
+In general: putting $z^3$ in place of z stretches the signal in time. Between the old values come two zeros each.
+
+Where are the poles? $z^3 = 1$: three on the unit circle, at 0°, 120° and 240°. This is an oscillation with the period 3 ✓.
 
 ```remember
-$\dfrac{1}{1-z^{-N}}$: **a beat every N samples.**
+$z^{-3}$ instead of $z^{-1}$: a value only at **each third** step.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79105,18 +80869,25 @@ The maximum and minimum fault currents at bus B are 2000 A and 500 A respectivel
 ', '**Answer: (B) 0.227.**
 
 ### The idea
-How many times over its starting value is the current? The formula turns that into a time: more current, shorter time.
+An **inverse-time** relay: the larger the current, the shorter the time. How large the current is, tells the plug setting multiplier (PSM): how many times the starting current.
 
 ### This question, step by step
-1. $R_B$ watches the 100 A line: starts at 100 A
-2. $\dfrac{2000}{100} = 20$
-3. $\dfrac{0.014}{20^{0.02}-1} = \dfrac{0.014}{0.0617} = 0.227$ s. Option **(B)**.
+1. $R_B$ stands at bus B and protects the line to C. There normally 100 A flow. With a plug setting of 5 A at a current transformer of 100/5 it starts at 100 A.
+2. Largest fault: $PSM = \dfrac{2000}{100} = 20$.
+3. $20^{0.02} = e^{0.02\times\ln20} = e^{0.0599} = 1.0617$.
+4. $t = \dfrac{0.14\times0.1}{0.0617} = $ **0.227 s**, option **(B)** (official range 0.21 to 0.23).
 
 ### Why not the others
-With 500 A it would be 0.43 s: the trap. **(A)**, **(C)**, **(D)** no.
+- For the smallest fault current of 500 A: PSM = 5, $t = 0.43$ s. **(C) 0.50** lies near it. This is the main trap: which current? For the coordination with the next relay one takes the largest.
+- **(D) 1.00** and **(A) 0.10** have no clear base.
+- With 300 A as the load (100 + 200): PSM = 6.7. The 200 A at bus B do not flow through $R_B$.
+
+A handy approximation: $x^{0.02} - 1 \approx 0.02\ln x$. So $t \approx \dfrac{7\,TMS}{\ln PSM} = \dfrac{0.7}{3.0} = 0.23$ ✓.
+
+The relay $R_A$ would then be set to about 0.23 + 0.3 s for the same fault.
 
 ```remember
-**20 times → about 2.27 s · TMS.**
+Only the current **through** the relay counts.
 ```
 ', 'READY', 'NAT', 0.21, 0.23, 2, 'OFFICIAL_KEY', 'gate2014-s1-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79130,18 +80901,25 @@ The maximum and minimum fault currents at bus B are 2000 A and 500 A respectivel
 ', solution_md = '**Answer: (B) 0.227.**
 
 ### The idea
-How many times over its starting value is the current? The formula turns that into a time: more current, shorter time.
+An **inverse-time** relay: the larger the current, the shorter the time. How large the current is, tells the plug setting multiplier (PSM): how many times the starting current.
 
 ### This question, step by step
-1. $R_B$ watches the 100 A line: starts at 100 A
-2. $\dfrac{2000}{100} = 20$
-3. $\dfrac{0.014}{20^{0.02}-1} = \dfrac{0.014}{0.0617} = 0.227$ s. Option **(B)**.
+1. $R_B$ stands at bus B and protects the line to C. There normally 100 A flow. With a plug setting of 5 A at a current transformer of 100/5 it starts at 100 A.
+2. Largest fault: $PSM = \dfrac{2000}{100} = 20$.
+3. $20^{0.02} = e^{0.02\times\ln20} = e^{0.0599} = 1.0617$.
+4. $t = \dfrac{0.14\times0.1}{0.0617} = $ **0.227 s**, option **(B)** (official range 0.21 to 0.23).
 
 ### Why not the others
-With 500 A it would be 0.43 s: the trap. **(A)**, **(C)**, **(D)** no.
+- For the smallest fault current of 500 A: PSM = 5, $t = 0.43$ s. **(C) 0.50** lies near it. This is the main trap: which current? For the coordination with the next relay one takes the largest.
+- **(D) 1.00** and **(A) 0.10** have no clear base.
+- With 300 A as the load (100 + 200): PSM = 6.7. The 200 A at bus B do not flow through $R_B$.
+
+A handy approximation: $x^{0.02} - 1 \approx 0.02\ln x$. So $t \approx \dfrac{7\,TMS}{\ln PSM} = \dfrac{0.7}{3.0} = 0.23$ ✓.
+
+The relay $R_A$ would then be set to about 0.23 + 0.3 s for the same fault.
 
 ```remember
-**20 times → about 2.27 s · TMS.**
+Only the current **through** the relay counts.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.21, nat_max = 0.23, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79518,17 +81296,32 @@ Each branch has a coil and a capacitor of 1 Ω: together zero, a wire. So a gian
 ', '**Answer: (B) $2(V_1 - V_2)$.**
 
 ### The idea
-The input voltages stand over 2R. The same current runs through R, 2R, R: so twice the difference.
+This is the **instrumentation amplifier**, the best circuit for measuring small differences. Two op-amps in front (they take no current from the source), one behind that subtracts.
 
-### This question
-The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The ends of the middle resistor 2R are at $V_2$ (top) and $V_1$ (bottom).
+2. Current through it: $\dfrac{V_2 - V_1}{2R}$. It flows also through both feedback resistors R.
+3. Between the two outputs lie R + 2R + R = 4R: difference $2(V_2 - V_1)$.
+4. The last stage: lower minus upper (all R equal): $V_0 = $ **$2(V_1 - V_2)$**, option **(B)**.
 
 ### Why not the others
-- **(A)** only the last stage. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** forgets the gain of the front stage. This is the main trap.
+- **(C)** has the ratio turned round.
+- **(D)** adds instead of subtracting.
+
+Formula: gain $= 1 + \dfrac{2R_f}{R_m} = 1 + \dfrac{2R}{2R} = 2$. With a single resistor, the middle one, the gain can be set. That is practical: one changes only one part.
+
+Why not simply a subtractor? Its input resistances are small and unequal. And if both inputs have the same voltage (hum from the mains on both wires), here nothing of it is amplified in the first stage. An ECG at the hospital uses exactly this circuit.
 
 ```remember
-**Instrumentation amplifier: 1 + 2R/R_G, here R_G = 2R.**
+Gain $1 + \dfrac{2R_f}{R_m}$. Sign from the **last** stage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79538,17 +81331,32 @@ The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
 ', solution_md = '**Answer: (B) $2(V_1 - V_2)$.**
 
 ### The idea
-The input voltages stand over 2R. The same current runs through R, 2R, R: so twice the difference.
+This is the **instrumentation amplifier**, the best circuit for measuring small differences. Two op-amps in front (they take no current from the source), one behind that subtracts.
 
-### This question
-The last stage takes lower minus upper: $2(V_1-V_2)$. Option **(B)**.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+### This question, step by step
+1. The ends of the middle resistor 2R are at $V_2$ (top) and $V_1$ (bottom).
+2. Current through it: $\dfrac{V_2 - V_1}{2R}$. It flows also through both feedback resistors R.
+3. Between the two outputs lie R + 2R + R = 4R: difference $2(V_2 - V_1)$.
+4. The last stage: lower minus upper (all R equal): $V_0 = $ **$2(V_1 - V_2)$**, option **(B)**.
 
 ### Why not the others
-- **(A)** only the last stage. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** forgets the gain of the front stage. This is the main trap.
+- **(C)** has the ratio turned round.
+- **(D)** adds instead of subtracting.
+
+Formula: gain $= 1 + \dfrac{2R_f}{R_m} = 1 + \dfrac{2R}{2R} = 2$. With a single resistor, the middle one, the gain can be set. That is practical: one changes only one part.
+
+Why not simply a subtractor? Its input resistances are small and unequal. And if both inputs have the same voltage (hum from the mains on both wires), here nothing of it is amplified in the first stage. An ECG at the hospital uses exactly this circuit.
 
 ```remember
-**Instrumentation amplifier: 1 + 2R/R_G, here R_G = 2R.**
+Gain $1 + \dfrac{2R_f}{R_m}$. Sign from the **last** stage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79865,20 +81673,38 @@ First the **expression** from the map, then compare. Or test one 0 and one 1.
 | (B) | 0 dB up to $\omega = 10^3$, then falling | from $+\pi/4$ to $-\pi/4$, zero at $10^3$ |
 | (C) | 0 dB up to $\omega = 10^2$, then falling | from 0 to $-\pi/2$ |
 | (D) | 0 dB up to $\omega = 10^2$, then rising | from $+\pi/2$ to 0 |
-', '**Answer: (A) 0 dB up to $\omega = 10^3$, then falling; phase from 0 to $-\pi/2$.**
+', '**Answer: (A) (A).**
 
 ### The idea
-The op-amp only follows. What works is the RC in front: a low-pass.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac{1}{10^3\cdot10^{-6}} = 10^3$. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+No current flows through $R_f$ (nothing goes into the minus input). So the output is directly at the minus input: a follower. $R_f$ does nothing.
+
+### This question, step by step
+1. What is left: an RC low-pass at the plus input: $\dfrac{1}{1 + j\omega RC}$.
+2. Corner: $\dfrac{1}{10^3\times10^{-6}} = 10^3$ rad/s.
+3. Magnitude: 0 dB, then falling from $10^3$ on.
+4. Phase: from 0 to −90°, −45° at the corner.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)** phase from +45°. The great trap: look at the second plot too.
-- **(C)**, **(D)** $10^2$.
+- **(C)** has the corner at $10^2$. This is the main trap for errors with µF.
+- **(B)** has the right magnitude, but a phase from +45° to −45°. A plain low-pass begins at 0.
+- **(D)** rises: a high-pass.
+
+So check two things: the corner (excludes C) and the phase at the very beginning (excludes B and D).
+
+Why is $R_f$ there at all? Real op-amps take a small current at each input. If both inputs see the same resistance (1 kΩ), the errors cancel. It is good practice, but has no influence on the plot.
+
+After one decade ($10^4$) the magnitude is −20 dB, the phase −84°.
 
 ```remember
-**R_f in a follower does nothing: no current.**
+Follower + RC: corner **1/RC**, phase 0 to −90°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79892,20 +81718,38 @@ $\dfrac{1}{10^3\cdot10^{-6}} = 10^3$. Option **(A)**.
 | (B) | 0 dB up to $\omega = 10^3$, then falling | from $+\pi/4$ to $-\pi/4$, zero at $10^3$ |
 | (C) | 0 dB up to $\omega = 10^2$, then falling | from 0 to $-\pi/2$ |
 | (D) | 0 dB up to $\omega = 10^2$, then rising | from $+\pi/2$ to 0 |
-', solution_md = '**Answer: (A) 0 dB up to $\omega = 10^3$, then falling; phase from 0 to $-\pi/2$.**
+', solution_md = '**Answer: (A) (A).**
 
 ### The idea
-The op-amp only follows. What works is the RC in front: a low-pass.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$\dfrac{1}{10^3\cdot10^{-6}} = 10^3$. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+No current flows through $R_f$ (nothing goes into the minus input). So the output is directly at the minus input: a follower. $R_f$ does nothing.
+
+### This question, step by step
+1. What is left: an RC low-pass at the plus input: $\dfrac{1}{1 + j\omega RC}$.
+2. Corner: $\dfrac{1}{10^3\times10^{-6}} = 10^3$ rad/s.
+3. Magnitude: 0 dB, then falling from $10^3$ on.
+4. Phase: from 0 to −90°, −45° at the corner.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)** phase from +45°. The great trap: look at the second plot too.
-- **(C)**, **(D)** $10^2$.
+- **(C)** has the corner at $10^2$. This is the main trap for errors with µF.
+- **(B)** has the right magnitude, but a phase from +45° to −45°. A plain low-pass begins at 0.
+- **(D)** rises: a high-pass.
+
+So check two things: the corner (excludes C) and the phase at the very beginning (excludes B and D).
+
+Why is $R_f$ there at all? Real op-amps take a small current at each input. If both inputs see the same resistance (1 kΩ), the errors cancel. It is good practice, but has no influence on the plot.
+
+After one decade ($10^4$) the magnitude is −20 dB, the phase −84°.
 
 ```remember
-**R_f in a follower does nothing: no current.**
+Follower + RC: corner **1/RC**, phase 0 to −90°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80979,17 +82823,24 @@ It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the 
 ', '**Answer: (A) $1 \pm j0$.**
 
 ### The idea
-Put in $a = 1$: the matrix becomes triangular. Then the poles are simply the diagonal.
+The poles are the eigenvalues of the matrix. This holds for $\dot x = Ax$ as well as for $x(k+1) = Ax(k)$. The start values never change the poles.
 
-### This question
-$\begin{bmatrix}1&0\\2&1\end{bmatrix}$: 1 and 1. Option **(A)**.
+### This question, step by step
+1. a = 1: $\begin{bmatrix}1 & 0\\2 & 1\end{bmatrix}$.
+2. A zero above the diagonal: triangular. The eigenvalues stand on the diagonal: 1 and 1.
+3. **1 ± j0**: option **(A)**.
 
 ### Why not the others
-- **(C)** ±1: product −1, but the determinant is +1. The trap.
-- **(B)**, **(D)** trace does not fit (2).
+- **(C)** ±1 + j0 means +1 and −1. This is the main trap: the way of writing is confusing. The sum of the poles must be the trace, 2. For (C) it would be 0.
+- **(B)** −1 twice: the trace would be −2.
+- **(D)** ±j: the trace would be 0.
+
+In general: trace $2a$, determinant $a^2 - (a^2 - 1) = 1$. So $z^2 - 2az + 1 = 0$, $z = a \pm \sqrt{a^2 - 1}$. For a between −1 and 1 the poles lie exactly **on** the unit circle: an endless oscillation. a = 0 gives ±j.
+
+And what happens at a = 1? $x_1(k + 1) = x_1(k)$: stays 1. $x_2$ grows by 2 at each step: 0, 2, 4, 6 … So with a double pole at 1 the system is unstable: it grows, though slowly.
 
 ```remember
-**Start values never change the poles.** Double pole on the circle: grows, unstable.
+Triangular: **diagonal**. Always test with the trace.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81001,17 +82852,24 @@ It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the 
 ', solution_md = '**Answer: (A) $1 \pm j0$.**
 
 ### The idea
-Put in $a = 1$: the matrix becomes triangular. Then the poles are simply the diagonal.
+The poles are the eigenvalues of the matrix. This holds for $\dot x = Ax$ as well as for $x(k+1) = Ax(k)$. The start values never change the poles.
 
-### This question
-$\begin{bmatrix}1&0\\2&1\end{bmatrix}$: 1 and 1. Option **(A)**.
+### This question, step by step
+1. a = 1: $\begin{bmatrix}1 & 0\\2 & 1\end{bmatrix}$.
+2. A zero above the diagonal: triangular. The eigenvalues stand on the diagonal: 1 and 1.
+3. **1 ± j0**: option **(A)**.
 
 ### Why not the others
-- **(C)** ±1: product −1, but the determinant is +1. The trap.
-- **(B)**, **(D)** trace does not fit (2).
+- **(C)** ±1 + j0 means +1 and −1. This is the main trap: the way of writing is confusing. The sum of the poles must be the trace, 2. For (C) it would be 0.
+- **(B)** −1 twice: the trace would be −2.
+- **(D)** ±j: the trace would be 0.
+
+In general: trace $2a$, determinant $a^2 - (a^2 - 1) = 1$. So $z^2 - 2az + 1 = 0$, $z = a \pm \sqrt{a^2 - 1}$. For a between −1 and 1 the poles lie exactly **on** the unit circle: an endless oscillation. a = 0 gives ±j.
+
+And what happens at a = 1? $x_1(k + 1) = x_1(k)$: stays 1. $x_2$ grows by 2 at each step: 0, 2, 4, 6 … So with a double pole at 1 the system is unstable: it grows, though slowly.
 
 ```remember
-**Start values never change the poles.** Double pole on the circle: grows, unstable.
+Triangular: **diagonal**. Always test with the trace.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81043,17 +82901,33 @@ where, N represents the number of samples per cycle. The output $y(n)$ of the sy
 ', '**Answer: (C) 2.**
 
 ### The idea
-The system adds the last $N$ samples and divides by $N$: a moving average. If $N$ is just one full round of the sine, hills and valleys cancel. DC stays.
+The fraction looks difficult. But it is a finite geometric series:
 
-### This question
-$N = \dfrac{400}{50} = 8$: one round. Sine → 0, DC → 2. Option **(C)**.
+```formula
+$$\frac{1 - z^{-N}}{1 - z^{-1}} = 1 + z^{-1} + z^{-2} + \ldots + z^{-(N-1)}$$
+```
+
+So the system takes the last N samples, adds them and divides by N. It forms the **average** (moving average).
+
+### This question, step by step
+1. The sine: $100\pi$ rad/s = 50 Hz. Samples in one period: $N = \dfrac{400}{50} = 8$.
+2. The average is taken over exactly one period of the sine: 0.
+3. The average of the constant 2 is 2.
+4. Output: **2**, option **(C)**.
 
 ### Why not the others
-- **(A) 0** forgets the DC. The great trap.
-- **(D)** the amplitude. **(B)** no.
+- **(D) 5** is the height of the sine.
+- **(A) 0** forgets the constant part. This is the main trap.
+- **(B) 1** has no base.
+
+"Steady state": after the first 8 samples. Before that, the memory is not yet full.
+
+Such a filter is used in each digital energy meter and relay: the average over one mains period removes the 50 Hz and all its multiples. Only the dc part is left. If the net has 51 Hz instead of 50, the sum is no longer exactly zero, and a small rest swings.
+
+In control: this is the digital form of an integrator over one period.
 
 ```remember
-**Averaging over whole periods kills the hum.** So work digital meters and relays.
+Average over a **full period**: the sine is gone, the dc stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81065,17 +82939,33 @@ where, N represents the number of samples per cycle. The output $y(n)$ of the sy
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-The system adds the last $N$ samples and divides by $N$: a moving average. If $N$ is just one full round of the sine, hills and valleys cancel. DC stays.
+The fraction looks difficult. But it is a finite geometric series:
 
-### This question
-$N = \dfrac{400}{50} = 8$: one round. Sine → 0, DC → 2. Option **(C)**.
+```formula
+$$\frac{1 - z^{-N}}{1 - z^{-1}} = 1 + z^{-1} + z^{-2} + \ldots + z^{-(N-1)}$$
+```
+
+So the system takes the last N samples, adds them and divides by N. It forms the **average** (moving average).
+
+### This question, step by step
+1. The sine: $100\pi$ rad/s = 50 Hz. Samples in one period: $N = \dfrac{400}{50} = 8$.
+2. The average is taken over exactly one period of the sine: 0.
+3. The average of the constant 2 is 2.
+4. Output: **2**, option **(C)**.
 
 ### Why not the others
-- **(A) 0** forgets the DC. The great trap.
-- **(D)** the amplitude. **(B)** no.
+- **(D) 5** is the height of the sine.
+- **(A) 0** forgets the constant part. This is the main trap.
+- **(B) 1** has no base.
+
+"Steady state": after the first 8 samples. Before that, the memory is not yet full.
+
+Such a filter is used in each digital energy meter and relay: the average over one mains period removes the 50 Hz and all its multiples. Only the dc part is left. If the net has 51 Hz instead of 50, the sum is no longer exactly zero, and a small rest swings.
+
+In control: this is the digital form of an integrator over one period.
 
 ```remember
-**Averaging over whole periods kills the hum.** So work digital meters and relays.
+Average over a **full period**: the sine is gone, the dc stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81394,19 +83284,38 @@ stator resistance. The reactive power (Q) in pu supplied by the generator to the
 ', '**Answer: (A) 0.109.**
 
 ### The idea
-Split the EMF into two parts: the crosswise one makes P, the one along V makes Q. For Q only what is **above** V counts.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Split E into two parts: one across to V ($E\sin\delta$, it makes P), and one along V ($E\cos\delta$, it makes Q).
+
+```formula
+$$P = \frac{V\,E\sin\delta}{X},\qquad Q = \frac{V\,(E\cos\delta - V)}{X}$$
+```
 
 ### This question, step by step
-1. $E\sin\delta = 0.6\cdot1.1 = 0.66$
-2. $E\cos\delta = \sqrt{1.69-0.436} = 1.12$
-3. $\dfrac{1.12-1}{1.1} = 0.109$. Option **(A)**.
+1. $E\sin\delta = 0.6\times1.1 = 0.66$.
+2. $E\cos\delta = \sqrt{1.3^2 - 0.66^2} = \sqrt{1.2544} = 1.12$.
+3. $Q = \dfrac{1.12 - 1}{1.1} = $ **0.109**, option **(A)** (official range 0.10 to 0.12).
 
 ### Why not the others
-- **(D) 1.018** forgets −1. The great trap.
-- **(B) 0.273** with δ = 0. **(C)** no.
+- **(B) 0.273** is $\dfrac{1.3 - 1}{1.1}$: the angle is forgotten. This is the main trap. It would be right only without load.
+- **(D) 1.018** is $\dfrac{1.12}{1.1}$: the −V is forgotten.
+- **(C) 0.508** has no clear base.
+
+The angle itself is never needed. (It is 30.5°.)
+
+Q is positive: the generator gives reactive power. It is overexcited, but only a little: 1.12 against 1.
+
+What if the turbine gives more power? Then $E\sin\delta$ grows, $E\cos\delta$ falls, and Q falls, though nobody touched the field. At P = 0.755 it would be zero. Beyond this the machine takes reactive power. So with more power one must also raise the field.
 
 ```remember
-$Q = \dfrac{V(E\cos\delta-V)}{X}$. **E cos δ above V: gives Q.**
+Pythagoras instead of the angle: $E\cos\delta = \sqrt{E^2 - (PX/V)^2}$.
 ```
 ', 'READY', 'NAT', 0.1, 0.12, 2, 'OFFICIAL_KEY', 'gate2014-s2-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81415,19 +83324,38 @@ stator resistance. The reactive power (Q) in pu supplied by the generator to the
 ', solution_md = '**Answer: (A) 0.109.**
 
 ### The idea
-Split the EMF into two parts: the crosswise one makes P, the one along V makes Q. For Q only what is **above** V counts.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Split E into two parts: one across to V ($E\sin\delta$, it makes P), and one along V ($E\cos\delta$, it makes Q).
+
+```formula
+$$P = \frac{V\,E\sin\delta}{X},\qquad Q = \frac{V\,(E\cos\delta - V)}{X}$$
+```
 
 ### This question, step by step
-1. $E\sin\delta = 0.6\cdot1.1 = 0.66$
-2. $E\cos\delta = \sqrt{1.69-0.436} = 1.12$
-3. $\dfrac{1.12-1}{1.1} = 0.109$. Option **(A)**.
+1. $E\sin\delta = 0.6\times1.1 = 0.66$.
+2. $E\cos\delta = \sqrt{1.3^2 - 0.66^2} = \sqrt{1.2544} = 1.12$.
+3. $Q = \dfrac{1.12 - 1}{1.1} = $ **0.109**, option **(A)** (official range 0.10 to 0.12).
 
 ### Why not the others
-- **(D) 1.018** forgets −1. The great trap.
-- **(B) 0.273** with δ = 0. **(C)** no.
+- **(B) 0.273** is $\dfrac{1.3 - 1}{1.1}$: the angle is forgotten. This is the main trap. It would be right only without load.
+- **(D) 1.018** is $\dfrac{1.12}{1.1}$: the −V is forgotten.
+- **(C) 0.508** has no clear base.
+
+The angle itself is never needed. (It is 30.5°.)
+
+Q is positive: the generator gives reactive power. It is overexcited, but only a little: 1.12 against 1.
+
+What if the turbine gives more power? Then $E\sin\delta$ grows, $E\cos\delta$ falls, and Q falls, though nobody touched the field. At P = 0.755 it would be zero. Beyond this the machine takes reactive power. So with more power one must also raise the field.
 
 ```remember
-$Q = \dfrac{V(E\cos\delta-V)}{X}$. **E cos δ above V: gives Q.**
+Pythagoras instead of the angle: $E\cos\delta = \sqrt{E^2 - (PX/V)^2}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.12, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81913,17 +83841,31 @@ The system has the following controllability and observability properties:
 ', '**Answer: (C) Controllable but not observable.**
 
 ### The idea
-Follow the roads. Input goes into $x_2$, from there (the 1 above) into $x_1$: both reached. Output sees $x_2$. Does $x_1$ get into $x_2$? The zero below says no. So $x_1$ stays unseen.
+**Controllable**: can the input move each state? **Observable**: can one see each state at the output?
 
-### This question
-Option **(C)**.
+```formula
+controllable: $\det[B\ \ AB] \ne 0$. Observable: $\det\begin{bmatrix}C\\CA\end{bmatrix} \ne 0$
+```
+
+Here the letters are P, Q, R instead of A, B, C.
+
+### This question, step by step
+1. $PQ = \begin{bmatrix}1\\-3\end{bmatrix}$. $\det\begin{bmatrix}0 & 1\\1 & -3\end{bmatrix} = -1$: **controllable**.
+2. $RP = \begin{bmatrix}0 & -3\end{bmatrix}$. $\det\begin{bmatrix}0 & 1\\0 & -3\end{bmatrix} = 0$: **not observable**.
+3. Option **(C)**.
 
 ### Why not the others
-- **(A)** thinks the 1 above helps the seeing. The great trap: it leads the wrong way.
-- **(B)**, **(D)** no.
+- **(D)** is the main trap: Q has a zero, so one thinks "the first state cannot be moved". That rule is only valid for a diagonal matrix. Here the input moves $x_2$, and $x_2$ moves $x_1$ (the 1 in the first line).
+- **(A)** and **(B)** think that $x_1$ can be seen.
+
+Draw it: u → $x_2$ → $x_1$, and $x_2$ → y. From the input one reaches both. But from $x_1$ no arrow leads to the output, not even over $x_2$. So nobody can know what $x_1$ does.
+
+Think of a chain of two tanks. Water flows from the second into the first. The measuring glass is only at the second. The level of the first stays unknown.
+
+If R were [1 0], one would see $x_1$, and in its movement also $x_2$: observable.
 
 ```remember
-**Reckoned:** $|Q\ PQ| = -1\ne0$ ✓; $R = (0,1),\ RP = (0,-3)$: in proportion ✗.
+Draw the **arrows**: input reaches all? All reach the output?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81935,17 +83877,31 @@ The system has the following controllability and observability properties:
 ', solution_md = '**Answer: (C) Controllable but not observable.**
 
 ### The idea
-Follow the roads. Input goes into $x_2$, from there (the 1 above) into $x_1$: both reached. Output sees $x_2$. Does $x_1$ get into $x_2$? The zero below says no. So $x_1$ stays unseen.
+**Controllable**: can the input move each state? **Observable**: can one see each state at the output?
 
-### This question
-Option **(C)**.
+```formula
+controllable: $\det[B\ \ AB] \ne 0$. Observable: $\det\begin{bmatrix}C\\CA\end{bmatrix} \ne 0$
+```
+
+Here the letters are P, Q, R instead of A, B, C.
+
+### This question, step by step
+1. $PQ = \begin{bmatrix}1\\-3\end{bmatrix}$. $\det\begin{bmatrix}0 & 1\\1 & -3\end{bmatrix} = -1$: **controllable**.
+2. $RP = \begin{bmatrix}0 & -3\end{bmatrix}$. $\det\begin{bmatrix}0 & 1\\0 & -3\end{bmatrix} = 0$: **not observable**.
+3. Option **(C)**.
 
 ### Why not the others
-- **(A)** thinks the 1 above helps the seeing. The great trap: it leads the wrong way.
-- **(B)**, **(D)** no.
+- **(D)** is the main trap: Q has a zero, so one thinks "the first state cannot be moved". That rule is only valid for a diagonal matrix. Here the input moves $x_2$, and $x_2$ moves $x_1$ (the 1 in the first line).
+- **(A)** and **(B)** think that $x_1$ can be seen.
+
+Draw it: u → $x_2$ → $x_1$, and $x_2$ → y. From the input one reaches both. But from $x_1$ no arrow leads to the output, not even over $x_2$. So nobody can know what $x_1$ does.
+
+Think of a chain of two tanks. Water flows from the second into the first. The measuring glass is only at the second. The level of the first stays unknown.
+
+If R were [1 0], one would see $x_1$, and in its movement also $x_2$: observable.
 
 ```remember
-**Reckoned:** $|Q\ PQ| = -1\ne0$ ✓; $R = (0,1),\ RP = (0,-3)$: in proportion ✗.
+Draw the **arrows**: input reaches all? All reach the output?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81977,19 +83933,37 @@ The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part i
 ', '**Answer: (A) 0.8.**
 
 ### The idea
-Two different limits, because two different diodes conduct: +1.25 V and −2.5 V.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
+
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The two diodes make different limits for the two states of the output.
 
 ### This question, step by step
-1. Up towards 5: $\ln\dfrac{7.5}{3.75} = \ln2$
-2. Down towards −5: $\ln\dfrac{6.25}{2.5} = \ln2.5$
-3. $\dfrac{2}{2.5} = 0.8$. Option **(A)**.
+1. Output +5: the 3 kΩ way conducts: limit $5\times\dfrac14 = 1.25$ V.
+2. Output −5: the 1 kΩ way conducts: limit $-5\times\dfrac12 = -2.5$ V.
+3. Positive part: from −2.5 to 1.25, aim +5: $e^{\Delta t_1/RC} = \dfrac{7.5}{3.75} = 2$.
+4. Negative part: from 1.25 to −2.5, aim −5: $e^{\Delta t_2/RC} = \dfrac{6.25}{2.5} = 2.5$.
+5. $e^{(\Delta t_1 - \Delta t_2)/RC} = \dfrac{2}{2.5} = $ **0.8**, option **(A)**.
+
+```watchout
+The official key gives 1.2 to 1.3. This is $\dfrac{2.5}{2} = 1.25$, so $\Delta t_2 - \Delta t_1$. The exponent as printed gives 0.8. In a real exam such an exponent should be worked out exactly as it is written.
+```
 
 ### Why not the others
-- **(B)** equal times. The great trap.
-- **(C)**, **(D)** single parts.
+- **(C) 2.0** and **(D) 2.5** are the two single parts. This is the main trap.
+- **(B) 1.0** would be right without the diodes: equal times.
+
+No logarithm is needed: the difference in the exponent is a **quotient** of the two values.
+
+The negative part is the longer one: $\ln2.5 = 0.92$ against $\ln2 = 0.69$ time constants.
 
 ```remember
-**e to a difference of logs = a quotient.**
+$e^{t/RC}$ = distance to the aim: **before ÷ after**.
 ```
 ', 'READY', 'NAT', 0.79, 0.81, 3, 'UNVERIFIED', 'gate2014-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82001,19 +83975,37 @@ The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part i
 ', solution_md = '**Answer: (A) 0.8.**
 
 ### The idea
-Two different limits, because two different diodes conduct: +1.25 V and −2.5 V.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
+
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The two diodes make different limits for the two states of the output.
 
 ### This question, step by step
-1. Up towards 5: $\ln\dfrac{7.5}{3.75} = \ln2$
-2. Down towards −5: $\ln\dfrac{6.25}{2.5} = \ln2.5$
-3. $\dfrac{2}{2.5} = 0.8$. Option **(A)**.
+1. Output +5: the 3 kΩ way conducts: limit $5\times\dfrac14 = 1.25$ V.
+2. Output −5: the 1 kΩ way conducts: limit $-5\times\dfrac12 = -2.5$ V.
+3. Positive part: from −2.5 to 1.25, aim +5: $e^{\Delta t_1/RC} = \dfrac{7.5}{3.75} = 2$.
+4. Negative part: from 1.25 to −2.5, aim −5: $e^{\Delta t_2/RC} = \dfrac{6.25}{2.5} = 2.5$.
+5. $e^{(\Delta t_1 - \Delta t_2)/RC} = \dfrac{2}{2.5} = $ **0.8**, option **(A)**.
+
+```watchout
+The official key gives 1.2 to 1.3. This is $\dfrac{2.5}{2} = 1.25$, so $\Delta t_2 - \Delta t_1$. The exponent as printed gives 0.8. In a real exam such an exponent should be worked out exactly as it is written.
+```
 
 ### Why not the others
-- **(B)** equal times. The great trap.
-- **(C)**, **(D)** single parts.
+- **(C) 2.0** and **(D) 2.5** are the two single parts. This is the main trap.
+- **(B) 1.0** would be right without the diodes: equal times.
+
+No logarithm is needed: the difference in the exponent is a **quotient** of the two values.
+
+The negative part is the longer one: $\ln2.5 = 0.92$ against $\ln2 = 0.69$ time constants.
 
 ```remember
-**e to a difference of logs = a quotient.**
+$e^{t/RC}$ = distance to the aim: **before ÷ after**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.79, nat_max = 0.81, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2014-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83272,18 +85264,28 @@ that $x(t)$ has a frequency of
 ', '**Answer: (C) 30 Hz.**
 
 ### The idea
-In films wheels seem to turn wrongly: too few pictures. A wave of $f$, sampled at 50 Hz, also shows up at $|50-f|$, $|100-f|$ … What gives 20?
+Sampling with $f_s$ makes **copies**: a tone f also appears at $|f_s - f|$, $f_s + f$, $|2f_s - f|$ and so on. A low-pass filter behind it keeps only what lies below its limit.
 
 ### This question, step by step
-1. $f_s = \dfrac{1}{0.02} = 50$ Hz
-2. $50-30 = 20$ ✓. Option **(C)**.
+1. $f_s = \dfrac{1}{0.02} = 50$ Hz.
+2. After the filter 20 Hz is left. So one of the copies of f is at 20 Hz.
+3. Test the options:
+   - 10 Hz: stays 10 ✗
+   - 60 Hz: $60 - 50 = 10$ ✗
+   - **30 Hz**: $50 - 30 = 20$ ✓
+   - 90 Hz: $100 - 90 = 10$ ✗
+4. Option **(C)**.
 
 ### Why not the others
-- **(B) 60**: gives 10. The great trap: near.
-- **(A)** gives 10. **(D)** $100-90 = 10$.
+- The main trap is to think: "the output is 20 Hz, so the input was 20 Hz". It would be possible, but it is not offered.
+- **(A)**, **(B)** and **(D)** all give 10 Hz.
+
+All frequencies that look like 20 Hz: 20, 30, 70, 80, 120, 130 … So $50k \pm 20$. From the samples alone nobody can tell which one it was. That is why one puts a filter **before** the sampling (anti-aliasing), so that nothing above 25 Hz comes in.
+
+The limit is $\dfrac{f_s}{2} = 25$ Hz. 30 Hz lies 5 above it and comes out 5 below it. It is folded back, like a sheet of paper folded at 25.
 
 ```remember
-**Try the options: distance to the nearest multiple of 50.** 70 Hz would also give 20.
+Fold at $f_s/2$: **f → f_s − f**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83292,18 +85294,28 @@ that $x(t)$ has a frequency of
 ', solution_md = '**Answer: (C) 30 Hz.**
 
 ### The idea
-In films wheels seem to turn wrongly: too few pictures. A wave of $f$, sampled at 50 Hz, also shows up at $|50-f|$, $|100-f|$ … What gives 20?
+Sampling with $f_s$ makes **copies**: a tone f also appears at $|f_s - f|$, $f_s + f$, $|2f_s - f|$ and so on. A low-pass filter behind it keeps only what lies below its limit.
 
 ### This question, step by step
-1. $f_s = \dfrac{1}{0.02} = 50$ Hz
-2. $50-30 = 20$ ✓. Option **(C)**.
+1. $f_s = \dfrac{1}{0.02} = 50$ Hz.
+2. After the filter 20 Hz is left. So one of the copies of f is at 20 Hz.
+3. Test the options:
+   - 10 Hz: stays 10 ✗
+   - 60 Hz: $60 - 50 = 10$ ✗
+   - **30 Hz**: $50 - 30 = 20$ ✓
+   - 90 Hz: $100 - 90 = 10$ ✗
+4. Option **(C)**.
 
 ### Why not the others
-- **(B) 60**: gives 10. The great trap: near.
-- **(A)** gives 10. **(D)** $100-90 = 10$.
+- The main trap is to think: "the output is 20 Hz, so the input was 20 Hz". It would be possible, but it is not offered.
+- **(A)**, **(B)** and **(D)** all give 10 Hz.
+
+All frequencies that look like 20 Hz: 20, 30, 70, 80, 120, 130 … So $50k \pm 20$. From the samples alone nobody can tell which one it was. That is why one puts a filter **before** the sampling (anti-aliasing), so that nothing above 25 Hz comes in.
+
+The limit is $\dfrac{f_s}{2} = 25$ Hz. 30 Hz lies 5 above it and comes out 5 below it. It is folded back, like a sheet of paper folded at 25.
 
 ```remember
-**Try the options: distance to the nearest multiple of 50.** 70 Hz would also give 20.
+Fold at $f_s/2$: **f → f_s − f**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83422,18 +85434,38 @@ reactance with respect to the angle of the terminal voltage in degrees is ______
 ', '**Answer: (C) 33.5.**
 
 ### The idea
-Unity: right triangle. But current is not 1: at 1.1 pu voltage less current is enough.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Unity power factor: $\tan\delta = \dfrac{IX_s}{V}$. But careful: V is 1.1, not 1. So the current is not 1.
 
 ### This question, step by step
-1. $I = \dfrac1{1.1} = 0.909$
-2. $\tan\delta = \dfrac{0.727}{1.1} = 0.66$: 33.5°. Option **(C)**.
+1. $I = \dfrac{P}{V} = \dfrac{1}{1.1} = 0.909$.
+2. $IX_s = 0.727$.
+3. $\tan\delta = \dfrac{0.727}{1.1} = 0.661$.
+4. $\delta = $ **33.5°**, option **(C)** (official range 32.4 to 34.0).
 
 ### Why not the others
-- **(D) 38.7** $\tan^{-1}0.8$: ignores 1.1. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 38.7** is $\tan^{-1}0.8$: V = 1 and I = 1. This is the main trap.
+- With I = 1 but V = 1.1: 36.0°. Also outside.
+- **(B) 26.6** is $\tan^{-1}0.5$, **(A) 21.0** has no clear base.
+
+As one formula: $\tan\delta = \dfrac{PX}{V^2} = \dfrac{0.8}{1.21} = 0.661$ ✓. So a higher voltage makes the angle smaller, with the **square**. This is one reason for running the net at a high voltage: more reserve of stability.
+
+$E = \sqrt{1.1^2 + 0.727^2} = 1.32$ pu.
+
+### Check
+$\dfrac{1.32\times1.1}{0.8}\sin33.5^\circ = 1.0$ ✓.
+
+"The angle of the voltage behind the synchronous reactance" is only a long name for the load angle.
 
 ```remember
-**tan δ = PX/V²** = 0.8/1.21.
+V not 1: $\tan\delta = \dfrac{PX}{V^2}$.
 ```
 ', 'READY', 'NAT', 32.4, 34.0, 2, 'OFFICIAL_KEY', 'gate2014-s3-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83442,18 +85474,38 @@ reactance with respect to the angle of the terminal voltage in degrees is ______
 ', solution_md = '**Answer: (C) 33.5.**
 
 ### The idea
-Unity: right triangle. But current is not 1: at 1.1 pu voltage less current is enough.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Unity power factor: $\tan\delta = \dfrac{IX_s}{V}$. But careful: V is 1.1, not 1. So the current is not 1.
 
 ### This question, step by step
-1. $I = \dfrac1{1.1} = 0.909$
-2. $\tan\delta = \dfrac{0.727}{1.1} = 0.66$: 33.5°. Option **(C)**.
+1. $I = \dfrac{P}{V} = \dfrac{1}{1.1} = 0.909$.
+2. $IX_s = 0.727$.
+3. $\tan\delta = \dfrac{0.727}{1.1} = 0.661$.
+4. $\delta = $ **33.5°**, option **(C)** (official range 32.4 to 34.0).
 
 ### Why not the others
-- **(D) 38.7** $\tan^{-1}0.8$: ignores 1.1. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 38.7** is $\tan^{-1}0.8$: V = 1 and I = 1. This is the main trap.
+- With I = 1 but V = 1.1: 36.0°. Also outside.
+- **(B) 26.6** is $\tan^{-1}0.5$, **(A) 21.0** has no clear base.
+
+As one formula: $\tan\delta = \dfrac{PX}{V^2} = \dfrac{0.8}{1.21} = 0.661$ ✓. So a higher voltage makes the angle smaller, with the **square**. This is one reason for running the net at a high voltage: more reserve of stability.
+
+$E = \sqrt{1.1^2 + 0.727^2} = 1.32$ pu.
+
+### Check
+$\dfrac{1.32\times1.1}{0.8}\sin33.5^\circ = 1.0$ ✓.
+
+"The angle of the voltage behind the synchronous reactance" is only a long name for the load angle.
 
 ```remember
-**tan δ = PX/V²** = 0.8/1.21.
+V not 1: $\tan\delta = \dfrac{PX}{V^2}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 32.4, nat_max = 34.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -84205,18 +86257,35 @@ The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, 
 ', '**Answer: (C) +30° and 4.77 dB.**
 
 ### The idea
-Slope up at 1/3 (zero), flat again at 1 (pole): zero first: **lead**, plus sign. The gain there is **half** of the whole rise (in dB).
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Read the plot: at $\dfrac13$ the line bends **up**: a zero. At 1 it becomes flat again: a pole. Zero first: lead, so the phase is positive.
 
 ### This question, step by step
-1. $\sin\phi = \dfrac{3-1}{3+1} = \dfrac12$: 30°
-2. Whole: $20\log3 = 9.54$; half 4.77 dB. Option **(C)**.
+1. $\sin\phi_m = \dfrac{1 - \frac13}{1 + \frac13} = \dfrac{2/3}{4/3} = \dfrac12$. $\phi_m = +30^\circ$.
+2. Whole rise: a factor of 3: $20\log3 = 9.54$ dB.
+3. In the middle it is half: **4.77 dB**.
+4. Option **(C)**.
 
 ### Why not the others
-- **(D) 1.73** is $\sqrt3$ as a number, not in dB. The great trap.
-- **(A)**, **(B)** minus: lag.
+- **(D)** 1.73 dB: this is $\sqrt3$, the plain factor, not decibels. This is the main trap. $20\log1.73 = 4.77$ ✓.
+- **(B)** and **(A)** have the minus sign: that would be a lag network, first down, then flat.
+
+So two decisions: sign and unit.
+
+Is the value exact or from the straight lines? Both the same here: exactly in the middle the errors at the two corners cancel. Exact: $\left|\dfrac{1 + j3\omega}{1 + j\omega}\right|$ at $\omega = \dfrac{1}{\sqrt3}$: $\dfrac{\sqrt{1 + 3}}{\sqrt{1 + 1/3}} = \sqrt3$ ✓.
+
+A ratio of 3 always gives 30°. This is worth knowing.
 
 ```remember
-**Ratio 3 → 30°.** Easy to keep. Gain there $\sqrt3$ = 4.77 dB.
+Gain at $\omega_m$ = **half of the rise** in dB.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -84228,18 +86297,35 @@ The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, 
 ', solution_md = '**Answer: (C) +30° and 4.77 dB.**
 
 ### The idea
-Slope up at 1/3 (zero), flat again at 1 (pole): zero first: **lead**, plus sign. The gain there is **half** of the whole rise (in dB).
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Read the plot: at $\dfrac13$ the line bends **up**: a zero. At 1 it becomes flat again: a pole. Zero first: lead, so the phase is positive.
 
 ### This question, step by step
-1. $\sin\phi = \dfrac{3-1}{3+1} = \dfrac12$: 30°
-2. Whole: $20\log3 = 9.54$; half 4.77 dB. Option **(C)**.
+1. $\sin\phi_m = \dfrac{1 - \frac13}{1 + \frac13} = \dfrac{2/3}{4/3} = \dfrac12$. $\phi_m = +30^\circ$.
+2. Whole rise: a factor of 3: $20\log3 = 9.54$ dB.
+3. In the middle it is half: **4.77 dB**.
+4. Option **(C)**.
 
 ### Why not the others
-- **(D) 1.73** is $\sqrt3$ as a number, not in dB. The great trap.
-- **(A)**, **(B)** minus: lag.
+- **(D)** 1.73 dB: this is $\sqrt3$, the plain factor, not decibels. This is the main trap. $20\log1.73 = 4.77$ ✓.
+- **(B)** and **(A)** have the minus sign: that would be a lag network, first down, then flat.
+
+So two decisions: sign and unit.
+
+Is the value exact or from the straight lines? Both the same here: exactly in the middle the errors at the two corners cancel. Exact: $\left|\dfrac{1 + j3\omega}{1 + j\omega}\right|$ at $\omega = \dfrac{1}{\sqrt3}$: $\dfrac{\sqrt{1 + 3}}{\sqrt{1 + 1/3}} = \sqrt3$ ✓.
+
+A ratio of 3 always gives 30°. This is worth knowing.
 
 ```remember
-**Ratio 3 → 30°.** Easy to keep. Gain there $\sqrt3$ = 4.77 dB.
+Gain at $\omega_m$ = **half of the rise** in dB.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -84533,20 +86619,34 @@ Output of M2: high for **its own** time, low for the time of the other.
 | (B) | $v_o = 0$ | line of slope +1 ($v_o$ positive) |
 | (C) | line of slope +1 ($v_o$ negative) | $v_o = 0$ |
 | (D) | $v_o = 0$ | line of slope −1 ($v_o$ negative) |
-', '**Answer: (C) for $v_i < 0$ a line of slope +1 ($v_o$ negative); for $v_i > 0$ zero.**
+', '**Answer: (C) (C).**
 
 ### The idea
-First stage: rectifier that also turns over. Second: turns over again.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0. Option **(C)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A rectifier made with an op-amp: the diodes lie inside the feedback, so their 0.7 V do not matter. Look at the two signs of the input separately.
+
+### This question, step by step
+1. $v_i > 0$: the output of the first op-amp goes negative. The diode directly at the input conducts and closes the loop. The other diode is off. So no current through R: point P is at 0. $v_o = 0$.
+2. $v_i < 0$: the output goes positive. The diode to P conducts. P $= -v_i$ (positive).
+3. The second stage turns the sign: $v_o = v_i$ (negative).
+4. So: slope +1 for negative inputs, zero for positive. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the second stage. The great trap.
-- **(B)**, **(D)** the other half.
+- **(A)** forgets the second stage. This is the main trap: it is the picture of point P.
+- **(B)** and **(D)** work for the positive half: the diodes would have to be turned round.
+
+What is the first diode for? Without it the op-amp would run to its negative limit in the positive half. When the sign changes, it would need time to come back. So it only keeps the op-amp awake.
+
+With one more resistor (the input also added in the second stage) one gets a full-wave rectifier, an exact "absolute value".
 
 ```remember
-**Follow −1 V through: +1, then −1.**
+Go **stage by stage**, for plus and minus separately.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -84560,20 +86660,34 @@ Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0.
 | (B) | $v_o = 0$ | line of slope +1 ($v_o$ positive) |
 | (C) | line of slope +1 ($v_o$ negative) | $v_o = 0$ |
 | (D) | $v_o = 0$ | line of slope −1 ($v_o$ negative) |
-', solution_md = '**Answer: (C) for $v_i < 0$ a line of slope +1 ($v_o$ negative); for $v_i > 0$ zero.**
+', solution_md = '**Answer: (C) (C).**
 
 ### The idea
-First stage: rectifier that also turns over. Second: turns over again.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0. Option **(C)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A rectifier made with an op-amp: the diodes lie inside the feedback, so their 0.7 V do not matter. Look at the two signs of the input separately.
+
+### This question, step by step
+1. $v_i > 0$: the output of the first op-amp goes negative. The diode directly at the input conducts and closes the loop. The other diode is off. So no current through R: point P is at 0. $v_o = 0$.
+2. $v_i < 0$: the output goes positive. The diode to P conducts. P $= -v_i$ (positive).
+3. The second stage turns the sign: $v_o = v_i$ (negative).
+4. So: slope +1 for negative inputs, zero for positive. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the second stage. The great trap.
-- **(B)**, **(D)** the other half.
+- **(A)** forgets the second stage. This is the main trap: it is the picture of point P.
+- **(B)** and **(D)** work for the positive half: the diodes would have to be turned round.
+
+What is the first diode for? Without it the op-amp would run to its negative limit in the positive half. When the sign changes, it would need time to come back. So it only keeps the op-amp awake.
+
+With one more resistor (the input also added in the second stage) one gets a full-wave rectifier, an exact "absolute value".
 
 ```remember
-**Follow −1 V through: +1, then −1.**
+Go **stage by stage**, for plus and minus separately.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -84816,17 +86930,36 @@ If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (i
 ', '**Answer: (B) 0.64.**
 
 ### The idea
-Output low: the capacitor empties from the upper to the lower limit, aiming at 0.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$1\ \text{ms}\cdot\ln\dfrac{1.7}{0.9} = 0.64$ ms. Option **(B)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The Schmitt inverter: input low → output high (5 V), the capacitor is charged. Input reaches 1.7 V → output low (0 V), it is discharged down to 0.9 V. And so on.
+
+### This question, step by step
+1. Output LOW: from 1.7 V to 0.9 V, aim 0 V.
+2. $RC = 10^4\times10^{-7} = 1$ ms.
+3. $t = 1\times\ln\dfrac{1.7}{0.9} = \ln1.889 = $ **0.64 ms**, option **(B)** (official range 0.62 to 0.66).
 
 ### Why not the others
-- **(A) 0.22** the rise. The great trap: high and low swapped.
-- **(C)**, **(D)** no.
+- **(A) 0.22** is the time for HIGH: $\ln\dfrac{5 - 0.9}{5 - 1.7} = 0.217$. This is the main trap: one takes the wrong half.
+- **(C) 1.00** is RC.
+- **(D) 1.27** is twice the right time.
+
+Why is it LOW for so much longer? The limits lie near zero. Going down the capacitor crawls near its aim. Going up it is still far from 5 V and moves quickly.
+
+Period: $0.64 + 0.22 = 0.86$ ms, about 1.2 kHz.
+
+Without a calculator: $\ln2 = 0.693$. 1.889 is 5.5% smaller, so about 0.055 less: 0.637 ✓.
+
+One gate, one resistor, one capacitor: the simplest clock for a small digital circuit.
 
 ```remember
-**Output LOW → discharging.**
+Output LOW: aim **0**, so $\ln\dfrac{V_{upper}}{V_{lower}}$.
 ```
 ', 'READY', 'NAT', 0.62, 0.66, 2, 'OFFICIAL_KEY', 'gate2014-s3-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -84838,17 +86971,36 @@ If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (i
 ', solution_md = '**Answer: (B) 0.64.**
 
 ### The idea
-Output low: the capacitor empties from the upper to the lower limit, aiming at 0.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$1\ \text{ms}\cdot\ln\dfrac{1.7}{0.9} = 0.64$ ms. Option **(B)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The Schmitt inverter: input low → output high (5 V), the capacitor is charged. Input reaches 1.7 V → output low (0 V), it is discharged down to 0.9 V. And so on.
+
+### This question, step by step
+1. Output LOW: from 1.7 V to 0.9 V, aim 0 V.
+2. $RC = 10^4\times10^{-7} = 1$ ms.
+3. $t = 1\times\ln\dfrac{1.7}{0.9} = \ln1.889 = $ **0.64 ms**, option **(B)** (official range 0.62 to 0.66).
 
 ### Why not the others
-- **(A) 0.22** the rise. The great trap: high and low swapped.
-- **(C)**, **(D)** no.
+- **(A) 0.22** is the time for HIGH: $\ln\dfrac{5 - 0.9}{5 - 1.7} = 0.217$. This is the main trap: one takes the wrong half.
+- **(C) 1.00** is RC.
+- **(D) 1.27** is twice the right time.
+
+Why is it LOW for so much longer? The limits lie near zero. Going down the capacitor crawls near its aim. Going up it is still far from 5 V and moves quickly.
+
+Period: $0.64 + 0.22 = 0.86$ ms, about 1.2 kHz.
+
+Without a calculator: $\ln2 = 0.693$. 1.889 is 5.5% smaller, so about 0.055 less: 0.637 ✓.
+
+One gate, one resistor, one capacitor: the simplest clock for a small digital circuit.
 
 ```remember
-**Output LOW → discharging.**
+Output LOW: aim **0**, so $\ln\dfrac{V_{upper}}{V_{lower}}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.62, nat_max = 0.66, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86510,17 +88662,32 @@ respect to 5th harmonic component of voltage is _________.
 ', '**Answer: (C) 1.192.**
 
 ### The idea
-The 5th harmonic turns **backwards**, five times as fast. The rotor runs against it: slip above 1.
+An inverter also gives harmonics. Each harmonic makes its own rotating field. The 5th turns 5 times as fast, and **backwards**.
 
-### This question
-$\dfrac{5+0.96}{5} = 1.192$. Option **(C)**.
+| Harmonic | Direction |
+|---|---|
+| 1, 7, 13 | forwards |
+| **5**, 11, 17 | **backwards** |
+| 3, 9 | no field |
+
+### This question, step by step
+1. Rotor: 0.96 of the synchronous speed.
+2. The 5th field: −5.
+3. Slip: $\dfrac{-5 - 0.96}{-5} = \dfrac{5.96}{5} = $ **1.192**, option **(C)** (official range 1.16 to 1.22).
 
 ### Why not the others
-- **(A) 0.808** forwards. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 0.808** lets the field turn forwards: $\dfrac{5 - 0.96}{5}$. This is the main trap.
+- **(B) 0.96** is the speed of the rotor.
+- **(D) 5.04** has no clear base.
+
+A slip above 1 always means: the rotor turns **against** the field. This brakes. So the 5th harmonic makes a small braking torque, and with the 7th together a trembling with the 6-fold frequency.
+
+Worse is the heat: for the harmonics the slip is near 1, so the rotor frequency is high ($1.192\times250 = 298$ Hz). There the bars have a large resistance.
+
+How to find the direction? $n = 6k + 1$: forwards. $6k - 1$: backwards.
 
 ```remember
-**5th back, 7th forward: slips near 1.** They only heat the rotor.
+Slip $= \dfrac{n \pm 0.96}{n}$: **plus** for 5, minus for 7.
 ```
 ', 'READY', 'NAT', 1.16, 1.22, 2, 'OFFICIAL_KEY', 'gate2015-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86529,17 +88696,32 @@ respect to 5th harmonic component of voltage is _________.
 ', solution_md = '**Answer: (C) 1.192.**
 
 ### The idea
-The 5th harmonic turns **backwards**, five times as fast. The rotor runs against it: slip above 1.
+An inverter also gives harmonics. Each harmonic makes its own rotating field. The 5th turns 5 times as fast, and **backwards**.
 
-### This question
-$\dfrac{5+0.96}{5} = 1.192$. Option **(C)**.
+| Harmonic | Direction |
+|---|---|
+| 1, 7, 13 | forwards |
+| **5**, 11, 17 | **backwards** |
+| 3, 9 | no field |
+
+### This question, step by step
+1. Rotor: 0.96 of the synchronous speed.
+2. The 5th field: −5.
+3. Slip: $\dfrac{-5 - 0.96}{-5} = \dfrac{5.96}{5} = $ **1.192**, option **(C)** (official range 1.16 to 1.22).
 
 ### Why not the others
-- **(A) 0.808** forwards. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 0.808** lets the field turn forwards: $\dfrac{5 - 0.96}{5}$. This is the main trap.
+- **(B) 0.96** is the speed of the rotor.
+- **(D) 5.04** has no clear base.
+
+A slip above 1 always means: the rotor turns **against** the field. This brakes. So the 5th harmonic makes a small braking torque, and with the 7th together a trembling with the 6-fold frequency.
+
+Worse is the heat: for the harmonics the slip is near 1, so the rotor frequency is high ($1.192\times250 = 298$ Hz). There the bars have a large resistance.
+
+How to find the direction? $n = 6k + 1$: forwards. $6k - 1$: backwards.
 
 ```remember
-**5th back, 7th forward: slips near 1.** They only heat the rotor.
+Slip $= \dfrac{n \pm 0.96}{n}$: **plus** for 5, minus for 7.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.16, nat_max = 1.22, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86568,20 +88750,36 @@ $\dfrac{5+0.96}{5} = 1.192$. Option **(C)**.
 $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$
 
 The region of convergence of its Z-transform would be
-', '**Answer: (C) the annular region between the two circles, with radii 0.25 and 0.5.**
+', '**Answer: (C) the annular region between the two circles, both centered at origin and having radii 0.25 and 0.5.**
 
 ### The idea
-Right-sided part: outside its circle. Left-sided part ($u[-n-1]$): inside its circle. Both must hold.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-$|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+### This question, step by step
+1. $(-0.25)^nu[n]$: to the right. Outside the circle 0.25 (the sign does not matter, only the size).
+2. $(0.5)^nu[-n - 1]$: this is 1 for n = −1, −2, … So to the **left**. Inside the circle 0.5.
+3. Common: a **ring** from 0.25 to 0.5, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** look at only one part. The great trap.
-- **(D)** only for finite signals.
+- **(B)** only the first part. This is the main trap: one overlooks that $u[-n - 1]$ turns the direction.
+- **(A)** only the second part.
+- **(D)** the entire plane belongs to signals with finite length.
+
+If both parts were to the right, the region would be $|z| > 0.5$: outside the larger one.
+
+Is the signal stable? The unit circle does not lie in the ring. So no. The left part is $0.5^n$ for negative n: 2, 4, 8, 16 … It grows without end, going back in time.
+
+Reading $u[-n - 1]$: ask when the bracket is at least 0: $-n - 1 \ge 0$, so $n \le -1$ ✓.
 
 ```remember
-**The minus in −0.25 does not matter: only the size.** The unit circle is not in the ring: no DTFT.
+$u[n]$ → outside. $u[-n-1]$ → **inside**. Then the common part.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86590,20 +88788,36 @@ $|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
 $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$
 
 The region of convergence of its Z-transform would be
-', solution_md = '**Answer: (C) the annular region between the two circles, with radii 0.25 and 0.5.**
+', solution_md = '**Answer: (C) the annular region between the two circles, both centered at origin and having radii 0.25 and 0.5.**
 
 ### The idea
-Right-sided part: outside its circle. Left-sided part ($u[-n-1]$): inside its circle. Both must hold.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-$|z|>0.25$ and $|z|<0.5$: a ring. Option **(C)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+### This question, step by step
+1. $(-0.25)^nu[n]$: to the right. Outside the circle 0.25 (the sign does not matter, only the size).
+2. $(0.5)^nu[-n - 1]$: this is 1 for n = −1, −2, … So to the **left**. Inside the circle 0.5.
+3. Common: a **ring** from 0.25 to 0.5, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** look at only one part. The great trap.
-- **(D)** only for finite signals.
+- **(B)** only the first part. This is the main trap: one overlooks that $u[-n - 1]$ turns the direction.
+- **(A)** only the second part.
+- **(D)** the entire plane belongs to signals with finite length.
+
+If both parts were to the right, the region would be $|z| > 0.5$: outside the larger one.
+
+Is the signal stable? The unit circle does not lie in the ring. So no. The left part is $0.5^n$ for negative n: 2, 4, 8, 16 … It grows without end, going back in time.
+
+Reading $u[-n - 1]$: ask when the bracket is at least 0: $-n - 1 \ge 0$, so $n \le -1$ ✓.
 
 ```remember
-**The minus in −0.25 does not matter: only the size.** The unit circle is not in the ring: no DTFT.
+$u[n]$ → outside. $u[-n-1]$ → **inside**. Then the common part.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86931,17 +89145,24 @@ millisecond) of the output voltage $V_o$ is
 ', '**Answer: (A) 1001.**
 
 ### The idea
-Miller: a capacitor across an inverting amplifier looks $(1+A)$ times larger from the input.
+An integrator with an op-amp that is not ideal: its gain is only 1000. The capacitor lies between input and output. The output moves 1000 times as much as the input, in the opposite direction. So the capacitor feels 1001 times the input voltage and takes 1001 times the current. It looks like a capacitor 1001 times as large (**Miller effect**).
 
-### This question
-$1\ \text{k}\cdot1\ \mu\cdot1001 = 1001$ ms. Option **(A)**.
+### This question, step by step
+1. Seen from the input: $C'' = C(1 + A) = 1001$ µF.
+2. $\tau = RC'' = 1\text{ k}\Omega\times1001\text{ µF} = 1.001$ s $= $ **1001 ms**, option **(A)**.
 
 ### Why not the others
-- **(D) 1** the plain RC. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 1** is the plain RC. This is the main trap.
+- **(B) 101** and **(C) 11** would belong to gains of 100 and 10.
+
+How does the output look? It aims at $-A\times1\text{ mV} = -1$ V and gets there with a time constant of 1 s. At the beginning this is a straight line with the slope −1 V/s. An ideal integrator gives $-\dfrac{1\text{ mV}}{RC} = -1$ V/s for ever ✓. So for short times both are equal.
+
+So a better op-amp ($A = 10^5$) integrates correctly for a longer time: 100 s.
+
+The Miller effect is usually an enemy: it makes a tiny capacitance in a transistor large. Here it is a friend.
 
 ```remember
-**The larger A, the longer it stays a straight ramp.**
+Capacitor between input and output: **C(1 + A)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86952,17 +89173,24 @@ millisecond) of the output voltage $V_o$ is
 ', solution_md = '**Answer: (A) 1001.**
 
 ### The idea
-Miller: a capacitor across an inverting amplifier looks $(1+A)$ times larger from the input.
+An integrator with an op-amp that is not ideal: its gain is only 1000. The capacitor lies between input and output. The output moves 1000 times as much as the input, in the opposite direction. So the capacitor feels 1001 times the input voltage and takes 1001 times the current. It looks like a capacitor 1001 times as large (**Miller effect**).
 
-### This question
-$1\ \text{k}\cdot1\ \mu\cdot1001 = 1001$ ms. Option **(A)**.
+### This question, step by step
+1. Seen from the input: $C'' = C(1 + A) = 1001$ µF.
+2. $\tau = RC'' = 1\text{ k}\Omega\times1001\text{ µF} = 1.001$ s $= $ **1001 ms**, option **(A)**.
 
 ### Why not the others
-- **(D) 1** the plain RC. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 1** is the plain RC. This is the main trap.
+- **(B) 101** and **(C) 11** would belong to gains of 100 and 10.
+
+How does the output look? It aims at $-A\times1\text{ mV} = -1$ V and gets there with a time constant of 1 s. At the beginning this is a straight line with the slope −1 V/s. An ideal integrator gives $-\dfrac{1\text{ mV}}{RC} = -1$ V/s for ever ✓. So for short times both are equal.
+
+So a better op-amp ($A = 10^5$) integrates correctly for a longer time: 100 s.
+
+The Miller effect is usually an enemy: it makes a tiny capacitance in a transistor large. Here it is a friend.
 
 ```remember
-**The larger A, the longer it stays a straight ramp.**
+Capacitor between input and output: **C(1 + A)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89580,18 +91808,35 @@ Stable: **|h| has a finite area**. The step response stays within limits, but do
 ', '**Answer: (A) $2z + 2 - 8/z + 7/z^2 - 3/z^3$.**
 
 ### The idea
-First difference = now minus one step before: $Y = X-z^{-1}X$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
+
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+First difference: each value minus the one before: $y[n] = x[n] - x[n-1]$. In z: $Y = X - z^{-1}X$.
 
 ### This question, step by step
-1. $z^{-1}X = 2+4/z-4/z^2+3/z^3$
-2. Constant: $4-2 = 2$. $1/z$: $-4-4 = -8$. $1/z^2$: $3+4 = 7$. $1/z^3$: $-3$. Option **(A)**.
+1. The sequence: 2, 4, −4, 3 (starting at n = −1).
+2. Differences: $2 - 0 = 2$, $4 - 2 = 2$, $-4 - 4 = -8$, $3 - (-4) = 7$, $0 - 3 = -3$.
+3. $Y = 2z + 2 - \dfrac8z + \dfrac{7}{z^2} - \dfrac{3}{z^3}$, option **(A)**.
 
 ### Why not the others
-- **(C)** the other way (before minus now): all signs turned. The great trap.
-- **(B)**, **(D)** single slips.
+- **(C)** is just the opposite sign: $x[n-1] - x[n]$. This is the main trap.
+- **(B)** and **(D)** have mixed signs.
+
+So no polynomials are needed. Write the numbers in a row and subtract the neighbour, as in school.
+
+Quick choice: the first number must stay 2z, since nothing comes before it. This leaves only (A). (B) and (C) have −2z, (D) has 4z. Three seconds.
+
+A second test: the sum of all differences must be zero, since the signal ends at zero: $2 + 2 - 8 + 7 - 3 = 0$ ✓. (Put z = 1.)
+
+The first difference is the digital form of the derivative. Its zero at z = 1 says: a constant signal gives nothing.
 
 ```remember
-**Check: $z = 1$ must give 0** (sum of differences): $2+2-8+7-3 = 0$ ✓. (B) gives −6.
+Write the row, subtract the **neighbour before**. First term stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89599,18 +91844,35 @@ First difference = now minus one step before: $Y = X-z^{-1}X$.
 ', solution_md = '**Answer: (A) $2z + 2 - 8/z + 7/z^2 - 3/z^3$.**
 
 ### The idea
-First difference = now minus one step before: $Y = X-z^{-1}X$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
+
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+First difference: each value minus the one before: $y[n] = x[n] - x[n-1]$. In z: $Y = X - z^{-1}X$.
 
 ### This question, step by step
-1. $z^{-1}X = 2+4/z-4/z^2+3/z^3$
-2. Constant: $4-2 = 2$. $1/z$: $-4-4 = -8$. $1/z^2$: $3+4 = 7$. $1/z^3$: $-3$. Option **(A)**.
+1. The sequence: 2, 4, −4, 3 (starting at n = −1).
+2. Differences: $2 - 0 = 2$, $4 - 2 = 2$, $-4 - 4 = -8$, $3 - (-4) = 7$, $0 - 3 = -3$.
+3. $Y = 2z + 2 - \dfrac8z + \dfrac{7}{z^2} - \dfrac{3}{z^3}$, option **(A)**.
 
 ### Why not the others
-- **(C)** the other way (before minus now): all signs turned. The great trap.
-- **(B)**, **(D)** single slips.
+- **(C)** is just the opposite sign: $x[n-1] - x[n]$. This is the main trap.
+- **(B)** and **(D)** have mixed signs.
+
+So no polynomials are needed. Write the numbers in a row and subtract the neighbour, as in school.
+
+Quick choice: the first number must stay 2z, since nothing comes before it. This leaves only (A). (B) and (C) have −2z, (D) has 4z. Three seconds.
+
+A second test: the sum of all differences must be zero, since the signal ends at zero: $2 + 2 - 8 + 7 - 3 = 0$ ✓. (Put z = 1.)
+
+The first difference is the digital form of the derivative. Its zero at z = 1 says: a constant signal gives nothing.
 
 ```remember
-**Check: $z = 1$ must give 0** (sum of differences): $2+2-8+7-3 = 0$ ✓. (B) gives −6.
+Write the row, subtract the **neighbour before**. First term stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89966,17 +92228,38 @@ Quick way: pin 1 must be 1, so (A) and (D) fall. Pin 0 is 1 at D = 0, so (C) fal
 ', '**Answer: (A) square wave of period 0.55 ms.**
 
 ### The idea
-The output of an op-amp in this circuit only knows two values: square. Only the capacitor shows a curve.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$2\cdot0.25\cdot\ln3 = 0.55$ ms. Option **(A)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The plus input gets half of the output (two equal resistors). So the limits are ±5 V, and the output is ±10 V.
+
+### This question, step by step
+1. RC $= 10^3\times0.25\times10^{-6} = 0.25$ ms.
+2. Half a period: from −5 to +5, aim +10: $0.25\ln\dfrac{15}{5} = 0.25\times1.1 = 0.275$ ms.
+3. Whole period: **0.55 ms**.
+4. The output jumps between +10 and −10: a **square wave**. Option **(A)**.
 
 ### Why not the others
-- **(B)** the capacitor (roughly). The great trap.
-- **(C)**, **(D)** plain RC.
+- **(B)** triangular is the main trap: the voltage at the capacitor looks nearly like a triangle. But asked is $v_0$.
+- **(C)** and **(D)** 0.25 ms is just RC.
+
+General formula: $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$. For β = ½: $2RC\ln3 = 2.2RC$. Worth knowing.
+
+The saturation voltage does not matter for the time: with ±15 V the limits are ±7.5 V, and all ratios stay.
+
+"In the steady-state": the very first half period is shorter, because the capacitor starts from zero. Then it repeats.
+
+Frequency: 1.82 kHz.
+
+Is the wave symmetrical? Yes, since the limits and the aims are equal on both sides.
 
 ```remember
-**Half fed back: T = 2.2 RC.**
+Equal divider: **T = 2.2 RC**. The output is always square.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89986,17 +92269,38 @@ $2\cdot0.25\cdot\ln3 = 0.55$ ms. Option **(A)**.
 ', solution_md = '**Answer: (A) square wave of period 0.55 ms.**
 
 ### The idea
-The output of an op-amp in this circuit only knows two values: square. Only the capacitor shows a curve.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$2\cdot0.25\cdot\ln3 = 0.55$ ms. Option **(A)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+The plus input gets half of the output (two equal resistors). So the limits are ±5 V, and the output is ±10 V.
+
+### This question, step by step
+1. RC $= 10^3\times0.25\times10^{-6} = 0.25$ ms.
+2. Half a period: from −5 to +5, aim +10: $0.25\ln\dfrac{15}{5} = 0.25\times1.1 = 0.275$ ms.
+3. Whole period: **0.55 ms**.
+4. The output jumps between +10 and −10: a **square wave**. Option **(A)**.
 
 ### Why not the others
-- **(B)** the capacitor (roughly). The great trap.
-- **(C)**, **(D)** plain RC.
+- **(B)** triangular is the main trap: the voltage at the capacitor looks nearly like a triangle. But asked is $v_0$.
+- **(C)** and **(D)** 0.25 ms is just RC.
+
+General formula: $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$. For β = ½: $2RC\ln3 = 2.2RC$. Worth knowing.
+
+The saturation voltage does not matter for the time: with ±15 V the limits are ±7.5 V, and all ratios stay.
+
+"In the steady-state": the very first half period is shorter, because the capacitor starts from zero. Then it repeats.
+
+Frequency: 1.82 kHz.
+
+Is the wave symmetrical? Yes, since the limits and the aims are equal on both sides.
 
 ```remember
-**Half fed back: T = 2.2 RC.**
+Equal divider: **T = 2.2 RC**. The output is always square.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91031,19 +93335,33 @@ a particular load torque, its stator current is 100 A at unity power factor. If 
 ', '**Answer: (C) −47.3.**
 
 ### The idea
-Constant field: $E$ stays. First load at unity gives $E$. At the second the power factor is **no longer** unity, so no right angle: use the law of cosines.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+"Constant field excitation": E stays. In the first load find E. In the second load three sides of the triangle are known: V, E and $IX_s$. The power factor is no longer 1!
 
 ### This question, step by step
-1. $V = 6351$; $E = \sqrt{6351^2+5000^2} = 8083$ V
-2. $XI = 6000$ V
-3. $\cos\delta = \dfrac{V^2+E^2-6000^2}{2VE} = 0.679$: 47.3°, motor: minus. Option **(C)**.
+1. $V = 6351$ V. First load: $IX_s = 5000$ V. $E = \sqrt{6351^2 + 5000^2} = 8083$ V.
+2. Second load: $IX_s = 6000$ V.
+3. Cosine rule: $\cos\delta = \dfrac{6351^2 + 8083^2 - 6000^2}{2\times6351\times8083} = 0.6786$.
+4. $\delta = 47.3^\circ$, motor: **−47.3°**, option **(C)** (official range −48 to −46).
 
 ### Why not the others
-- **(B) −43.4** takes unity again. The great trap.
-- **(A)** the first load. **(D)** no.
+- **(B) −43.4** is $\tan^{-1}\dfrac{6000}{6351}$: one keeps the unity power factor. This is the main trap.
+- **(A) −38.2** is the angle of the first load.
+- **(D) −52.0** has no clear base.
+
+What happened to the power factor? $E\cos\delta = 5485$ V, less than V = 6351 V. So the motor is now underexcited: it takes lagging current. With more load at the same field a synchronous motor always goes in the direction of lagging.
+
+The power rose by $\dfrac{\sin47.3^\circ}{\sin38.2^\circ} = 1.19$, nearly as the current.
 
 ```remember
-**Three sides known → law of cosines.**
+Constant field = **constant E**. Then the cosine rule, not the tangent.
 ```
 ', 'READY', 'NAT', -48, -46, 3, 'OFFICIAL_KEY', 'gate2015-s2-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91052,19 +93370,33 @@ a particular load torque, its stator current is 100 A at unity power factor. If 
 ', solution_md = '**Answer: (C) −47.3.**
 
 ### The idea
-Constant field: $E$ stays. First load at unity gives $E$. At the second the power factor is **no longer** unity, so no right angle: use the law of cosines.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+"Constant field excitation": E stays. In the first load find E. In the second load three sides of the triangle are known: V, E and $IX_s$. The power factor is no longer 1!
 
 ### This question, step by step
-1. $V = 6351$; $E = \sqrt{6351^2+5000^2} = 8083$ V
-2. $XI = 6000$ V
-3. $\cos\delta = \dfrac{V^2+E^2-6000^2}{2VE} = 0.679$: 47.3°, motor: minus. Option **(C)**.
+1. $V = 6351$ V. First load: $IX_s = 5000$ V. $E = \sqrt{6351^2 + 5000^2} = 8083$ V.
+2. Second load: $IX_s = 6000$ V.
+3. Cosine rule: $\cos\delta = \dfrac{6351^2 + 8083^2 - 6000^2}{2\times6351\times8083} = 0.6786$.
+4. $\delta = 47.3^\circ$, motor: **−47.3°**, option **(C)** (official range −48 to −46).
 
 ### Why not the others
-- **(B) −43.4** takes unity again. The great trap.
-- **(A)** the first load. **(D)** no.
+- **(B) −43.4** is $\tan^{-1}\dfrac{6000}{6351}$: one keeps the unity power factor. This is the main trap.
+- **(A) −38.2** is the angle of the first load.
+- **(D) −52.0** has no clear base.
+
+What happened to the power factor? $E\cos\delta = 5485$ V, less than V = 6351 V. So the motor is now underexcited: it takes lagging current. With more load at the same field a synchronous motor always goes in the direction of lagging.
+
+The power rose by $\dfrac{\sin47.3^\circ}{\sin38.2^\circ} = 1.19$, nearly as the current.
 
 ```remember
-**Three sides known → law of cosines.**
+Constant field = **constant E**. Then the cosine rule, not the tangent.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = -48, nat_max = -46, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91574,18 +93906,29 @@ the transfer function Y(s)/U(s) is given by
 ', '**Answer: (A) $3(s + 1)/(s^2 - 2s + 2)$.**
 
 ### The idea
-Bottom: $s^2-$ trace $\cdot s+$ determinant. Top: from the equations.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
 
 ### This question, step by step
-1. Trace 2, determinant $0+2 = 2$: $s^2-2s+2$: B, C out
-2. $sX_2 = -2X_1+U$; $s(s-2)X_1 = -2X_1+U+sU$
-3. $X_1 = \dfrac{s+1}{s^2-2s+2}U$, times 3. Option **(A)**.
+1. $A = \begin{bmatrix}2 & 1\\-2 & 0\end{bmatrix}$. Trace 2, determinant $0 + 2 = 2$: $s^2 - 2s + 2$. Left: (A) and (D).
+2. $sX_2 = -2X_1 + U$. $(s - 2)X_1 = X_2 + U$.
+3. Times s: $(s^2 - 2s)X_1 = -2X_1 + U + sU$. So $(s^2 - 2s + 2)X_1 = (s + 1)U$.
+4. $Y = 3X_1$: $\dfrac{3(s + 1)}{s^2 - 2s + 2}$, option **(A)**.
 
 ### Why not the others
-**(D)** $2s+1$ above: the near trap. For large $s$: $sX_1\approx U$, so the first number must be 1.
+- **(D)** $3(2s + 1)$ has a wrong numerator. Test for large s: from u with the factor 1 into $x_1$, times 3: $\dfrac3s$. (A) gives $\dfrac{3s}{s^2}$ ✓, (D) gives $\dfrac{6}{s}$ ✗.
+- **(B)** and **(C)** have +1 at the end: a wrong determinant. This is the main trap.
+- **(C)** also forgets the 3.
+
+Test at s = 0: $0 = -2x_1 + u$, so $x_1 = \dfrac u2$, $y = 1.5u$. (A): $\dfrac32$ ✓.
+
+Is it stable? $s^2 - 2s + 2$ has a minus: no. The poles are $1 \pm j$. It swings and grows.
 
 ```remember
-**Top''s first number = C·B:** $3\cdot1 = 3$, not 6.
+Denominator from **trace and determinant**, numerator with **s → ∞**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91601,18 +93944,29 @@ the transfer function Y(s)/U(s) is given by
 ', solution_md = '**Answer: (A) $3(s + 1)/(s^2 - 2s + 2)$.**
 
 ### The idea
-Bottom: $s^2-$ trace $\cdot s+$ determinant. Top: from the equations.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
 
 ### This question, step by step
-1. Trace 2, determinant $0+2 = 2$: $s^2-2s+2$: B, C out
-2. $sX_2 = -2X_1+U$; $s(s-2)X_1 = -2X_1+U+sU$
-3. $X_1 = \dfrac{s+1}{s^2-2s+2}U$, times 3. Option **(A)**.
+1. $A = \begin{bmatrix}2 & 1\\-2 & 0\end{bmatrix}$. Trace 2, determinant $0 + 2 = 2$: $s^2 - 2s + 2$. Left: (A) and (D).
+2. $sX_2 = -2X_1 + U$. $(s - 2)X_1 = X_2 + U$.
+3. Times s: $(s^2 - 2s)X_1 = -2X_1 + U + sU$. So $(s^2 - 2s + 2)X_1 = (s + 1)U$.
+4. $Y = 3X_1$: $\dfrac{3(s + 1)}{s^2 - 2s + 2}$, option **(A)**.
 
 ### Why not the others
-**(D)** $2s+1$ above: the near trap. For large $s$: $sX_1\approx U$, so the first number must be 1.
+- **(D)** $3(2s + 1)$ has a wrong numerator. Test for large s: from u with the factor 1 into $x_1$, times 3: $\dfrac3s$. (A) gives $\dfrac{3s}{s^2}$ ✓, (D) gives $\dfrac{6}{s}$ ✗.
+- **(B)** and **(C)** have +1 at the end: a wrong determinant. This is the main trap.
+- **(C)** also forgets the 3.
+
+Test at s = 0: $0 = -2x_1 + u$, so $x_1 = \dfrac u2$, $y = 1.5u$. (A): $\dfrac32$ ✓.
+
+Is it stable? $s^2 - 2s + 2$ has a minus: no. The poles are $1 \pm j$. It swings and grows.
 
 ```remember
-**Top''s first number = C·B:** $3\cdot1 = 3$, not 6.
+Denominator from **trace and determinant**, numerator with **s → ∞**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93114,17 +95468,29 @@ The value of $y(t)$ for $t = \log_e 2$ is __________.
 ', '**Answer: (C) 6.**
 
 ### The idea
-Diagonal: each state grows for itself: $e^t$ and $e^{2t}$.
+The matrix is diagonal. So each state lives for itself: $\dot x_1 = x_1$, $\dot x_2 = 2x_2$. No input. Both only grow from their start value.
 
-### This question
-At $t = \ln2$: $2+4 = 6$. Option **(C)**.
+### This question, step by step
+1. $x_1 = e^t$, $x_2 = e^{2t}$.
+2. $y = e^t + e^{2t}$.
+3. $t = \ln2$: $e^{\ln2} = 2$. $e^{2\ln2} = 2^2 = 4$.
+4. $y = 2 + 4 = $ **6**, option **(C)**.
 
 ### Why not the others
-- **(B) 4** only the second, or $2+2$. The great trap: $e^{2\ln2} = 2^2$.
-- **(A)**, **(D)** no.
+- **(B) 4** takes $e^{2\ln2}$ alone, or $2\times2$. This is the main trap.
+- **(A) 3** adds 2 + 1.
+- **(D) 8** would be $2\times4$ or $e^{3\ln2}$: multiplied instead of added.
+
+The rule behind it: $e^{k\ln2} = 2^k$. ln 2 = 0.693 is the time in which $e^t$ doubles. The second state doubles twice in the same time.
+
+For a diagonal matrix the state transition matrix is also diagonal: $e^{At} = \begin{bmatrix}e^t & 0\\0 & e^{2t}\end{bmatrix}$. So there is nothing to calculate.
+
+The system is unstable: both eigenvalues are positive. After 10 s y would be about $5\times10^8$.
+
+c is written as a column, and in the output its transpose is used. So $y = x_1 + x_2$.
 
 ```remember
-$e^{\ln2} = 2$. **ln 2 is chosen so that no calculator is needed.**
+Diagonal: **each state alone**. $e^{k\ln2} = 2^k$.
 ```
 ', 'READY', 'NAT', 5.9, 6.1, 1, 'OFFICIAL_KEY', 'gate2016-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93135,17 +95501,29 @@ The value of $y(t)$ for $t = \log_e 2$ is __________.
 ', solution_md = '**Answer: (C) 6.**
 
 ### The idea
-Diagonal: each state grows for itself: $e^t$ and $e^{2t}$.
+The matrix is diagonal. So each state lives for itself: $\dot x_1 = x_1$, $\dot x_2 = 2x_2$. No input. Both only grow from their start value.
 
-### This question
-At $t = \ln2$: $2+4 = 6$. Option **(C)**.
+### This question, step by step
+1. $x_1 = e^t$, $x_2 = e^{2t}$.
+2. $y = e^t + e^{2t}$.
+3. $t = \ln2$: $e^{\ln2} = 2$. $e^{2\ln2} = 2^2 = 4$.
+4. $y = 2 + 4 = $ **6**, option **(C)**.
 
 ### Why not the others
-- **(B) 4** only the second, or $2+2$. The great trap: $e^{2\ln2} = 2^2$.
-- **(A)**, **(D)** no.
+- **(B) 4** takes $e^{2\ln2}$ alone, or $2\times2$. This is the main trap.
+- **(A) 3** adds 2 + 1.
+- **(D) 8** would be $2\times4$ or $e^{3\ln2}$: multiplied instead of added.
+
+The rule behind it: $e^{k\ln2} = 2^k$. ln 2 = 0.693 is the time in which $e^t$ doubles. The second state doubles twice in the same time.
+
+For a diagonal matrix the state transition matrix is also diagonal: $e^{At} = \begin{bmatrix}e^t & 0\\0 & e^{2t}\end{bmatrix}$. So there is nothing to calculate.
+
+The system is unstable: both eigenvalues are positive. After 10 s y would be about $5\times10^8$.
+
+c is written as a column, and in the output its transpose is used. So $y = x_1 + x_2$.
 
 ```remember
-$e^{\ln2} = 2$. **ln 2 is chosen so that no calculator is needed.**
+Diagonal: **each state alone**. $e^{k\ln2} = 2^k$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95720,17 +98098,26 @@ backup relays for $R_4$ are
 ', '**Answer: (D) $R_1$, $R_6$.**
 
 ### The idea
-A remote reserve sits **one bus further back** and looks in the same direction. If $R_4$ fails, who feeds bus 2? Cut those feeds at their far ends.
+**Selectivity**: only the breaker nearest to the fault should open, so that as few people as possible lose their supply. The others wait a little longer. They open only if the first one has failed (back-up).
 
-### This question
-Upper line from bus 1: $R_1$. Line from bus 3: $R_6$. Option **(D)**.
+**Remote** back-up: a relay in the neighbouring station, one bus further back. If $R_4$ or its breaker fails, all lines that bring current to bus 2 must be opened at their **far** ends.
+
+### This question, step by step
+1. $R_4$ sits at bus 2, on the lower line, and looks into this line.
+2. For a fault there the current reaches bus 2 by two ways: over the upper line from bus 1, and over the line from bus 3.
+3. Far ends of these lines: $R_1$ (bus 1) and $R_6$ (bus 3).
+4. Option **(D)**.
 
 ### Why not the others
-- **(C)**, **(B)** $R_2$, $R_5$ sit on the same bus 2: local, not remote. The great trap.
-- **(A)** no.
+- **(C)** $R_2$, $R_5$ is the main trap: they are the nearest to $R_4$. But they sit at the same bus 2: that would be **local** back-up. And they look away from bus 2, into their own lines. With directional relays they do not see this fault.
+- **(A)** and **(B)** mix one right and one wrong.
+
+A picture: a door in room 2 does not close, and water comes in. Then one closes the doors at the other ends of the corridors that lead to room 2.
+
+What about $R_3$? It is the main relay at the other end of the same line. It must open anyway.
 
 ```remember
-**Remote = at the other end of the feeding lines.**
+Remote back-up: **far ends** of all other lines that feed this bus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95742,17 +98129,26 @@ backup relays for $R_4$ are
 ', solution_md = '**Answer: (D) $R_1$, $R_6$.**
 
 ### The idea
-A remote reserve sits **one bus further back** and looks in the same direction. If $R_4$ fails, who feeds bus 2? Cut those feeds at their far ends.
+**Selectivity**: only the breaker nearest to the fault should open, so that as few people as possible lose their supply. The others wait a little longer. They open only if the first one has failed (back-up).
 
-### This question
-Upper line from bus 1: $R_1$. Line from bus 3: $R_6$. Option **(D)**.
+**Remote** back-up: a relay in the neighbouring station, one bus further back. If $R_4$ or its breaker fails, all lines that bring current to bus 2 must be opened at their **far** ends.
+
+### This question, step by step
+1. $R_4$ sits at bus 2, on the lower line, and looks into this line.
+2. For a fault there the current reaches bus 2 by two ways: over the upper line from bus 1, and over the line from bus 3.
+3. Far ends of these lines: $R_1$ (bus 1) and $R_6$ (bus 3).
+4. Option **(D)**.
 
 ### Why not the others
-- **(C)**, **(B)** $R_2$, $R_5$ sit on the same bus 2: local, not remote. The great trap.
-- **(A)** no.
+- **(C)** $R_2$, $R_5$ is the main trap: they are the nearest to $R_4$. But they sit at the same bus 2: that would be **local** back-up. And they look away from bus 2, into their own lines. With directional relays they do not see this fault.
+- **(A)** and **(B)** mix one right and one wrong.
+
+A picture: a door in room 2 does not close, and water comes in. Then one closes the doors at the other ends of the corridors that lead to room 2.
+
+What about $R_3$? It is the main relay at the other end of the same line. It must open anyway.
 
 ```remember
-**Remote = at the other end of the feeding lines.**
+Remote back-up: **far ends** of all other lines that feed this bus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96382,18 +98778,32 @@ Upside-down output: voltages **add**.
 ', '**Answer: (A) 0.316.**
 
 ### The idea
-A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag lies at their geometric mean.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+First find the transfer function: a voltage divider with 9 Ω above, and 1 Ω in series with 1 F below.
 
 ### This question, step by step
-1. $\dfrac{1+s}{1+10s}$: corners 1 and 0.1
-2. $\sqrt{0.1} = 0.316$. Option **(A)**.
+1. $\dfrac{V_o}{V_i} = \dfrac{1 + \frac1s}{10 + \frac1s} = \dfrac{1 + s}{1 + 10s}$.
+2. Pole at 0.1, zero at 1. The pole comes first: lag.
+3. $\omega_m = \sqrt{0.1\times1} = $ **0.316** rad/s, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** the corners themselves. The great trap.
-- **(D) 3.16** upside down.
+- **(B) 1** and **(C) 0.1** are the corners themselves.
+- **(D) 3.16** is $\sqrt{10}$: turned round. This is the main trap. $\omega_m$ must lie **between** the corners, so between 0.1 and 1. Only (A) does.
+
+How large is the lag? $\sin\phi = \dfrac{0.1 - 1}{0.1 + 1} = -0.818$: −55°.
+
+What is a lag network good for, if the lag is bad for the stability? At high frequencies it weakens by a factor of 10 (only the 1 Ω and 9 Ω divide). So the loop gain at low frequencies can be made 10 times larger, without changing the crossover. The steady error becomes ten times smaller. One only has to put the corners far below the crossover frequency, so that the lag does not disturb there.
 
 ```remember
-**Below stand all resistors in the way (9 + 1), above only the lower one.**
+$\omega_m$ always lies **between** the corners.
 ```
 ', 'READY', 'NAT', 0.3, 0.33, 2, 'OFFICIAL_KEY', 'gate2016-s2-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96403,18 +98813,32 @@ A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag
 ', solution_md = '**Answer: (A) 0.316.**
 
 ### The idea
-A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag lies at their geometric mean.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+First find the transfer function: a voltage divider with 9 Ω above, and 1 Ω in series with 1 F below.
 
 ### This question, step by step
-1. $\dfrac{1+s}{1+10s}$: corners 1 and 0.1
-2. $\sqrt{0.1} = 0.316$. Option **(A)**.
+1. $\dfrac{V_o}{V_i} = \dfrac{1 + \frac1s}{10 + \frac1s} = \dfrac{1 + s}{1 + 10s}$.
+2. Pole at 0.1, zero at 1. The pole comes first: lag.
+3. $\omega_m = \sqrt{0.1\times1} = $ **0.316** rad/s, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** the corners themselves. The great trap.
-- **(D) 3.16** upside down.
+- **(B) 1** and **(C) 0.1** are the corners themselves.
+- **(D) 3.16** is $\sqrt{10}$: turned round. This is the main trap. $\omega_m$ must lie **between** the corners, so between 0.1 and 1. Only (A) does.
+
+How large is the lag? $\sin\phi = \dfrac{0.1 - 1}{0.1 + 1} = -0.818$: −55°.
+
+What is a lag network good for, if the lag is bad for the stability? At high frequencies it weakens by a factor of 10 (only the 1 Ω and 9 Ω divide). So the loop gain at low frequencies can be made 10 times larger, without changing the crossover. The steady error becomes ten times smaller. One only has to put the corners far below the crossover frequency, so that the lag does not disturb there.
 
 ```remember
-**Below stand all resistors in the way (9 + 1), above only the lower one.**
+$\omega_m$ always lies **between** the corners.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.33, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96554,18 +98978,29 @@ and $V_3$ is
 ', '**Answer: (D) $8V_1 + 2V_2 - 9V_3$.**
 
 ### The idea
-Each input alone. At the plus side 1 Ω and 4 Ω mix: the nearer one (1 Ω) counts more.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
+
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+Superposition: treat $V_3$ alone, then $V_1$ and $V_2$.
 
 ### This question, step by step
-1. $V_+ = 0.8V_1+0.2V_2$; · 10
-2. $V_3$: −9. Option **(D)**.
+1. $V_3$: inverting: $-\dfrac91 = -9$.
+2. Voltage at the plus input from $V_1$ (1 Ω) and $V_2$ (4 Ω): $\dfrac{V_1\times4 + V_2\times1}{5} = 0.8V_1 + 0.2V_2$.
+3. Non-inverting gain: $1 + 9 = 10$. So $8V_1 + 2V_2$.
+4. Together: **$8V_1 + 2V_2 - 9V_3$**, option **(D)**.
 
 ### Why not the others
-- **(B)** the weights swapped. The great trap.
-- **(A)**, **(C)** · 9.
+- **(B)** exchanges 8 and 2. This is the main trap. The source with the **smaller** resistor is nearer and has more influence. $V_1$ has only 1 Ω.
+- **(C)** $7.2$ and $1.8$ uses the gain 9 instead of 10.
+- **(A)** makes both mistakes.
+
+Quick test: set all three to 1 V. Then the plus input is at 1 V, no current flows in the 1 Ω of the minus side, and the output must be 1 V. (D): $8 + 2 - 9 = 1$ ✓. (B): $2 + 8 - 9 = 1$ ✓. (A): $1.8 + 7.2 - 1 = 8$ ✗, (C) also 8 ✗. So this test leaves two, and the nearness decides.
 
 ```remember
-**Test V₁ = V₂ = V₃ = 1: 8 + 2 − 9 = 1 ✓.**
+Non-inverting: **1 +** ratio. Smaller resistor = more weight.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96576,18 +99011,29 @@ and $V_3$ is
 ', solution_md = '**Answer: (D) $8V_1 + 2V_2 - 9V_3$.**
 
 ### The idea
-Each input alone. At the plus side 1 Ω and 4 Ω mix: the nearer one (1 Ω) counts more.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
+
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+Superposition: treat $V_3$ alone, then $V_1$ and $V_2$.
 
 ### This question, step by step
-1. $V_+ = 0.8V_1+0.2V_2$; · 10
-2. $V_3$: −9. Option **(D)**.
+1. $V_3$: inverting: $-\dfrac91 = -9$.
+2. Voltage at the plus input from $V_1$ (1 Ω) and $V_2$ (4 Ω): $\dfrac{V_1\times4 + V_2\times1}{5} = 0.8V_1 + 0.2V_2$.
+3. Non-inverting gain: $1 + 9 = 10$. So $8V_1 + 2V_2$.
+4. Together: **$8V_1 + 2V_2 - 9V_3$**, option **(D)**.
 
 ### Why not the others
-- **(B)** the weights swapped. The great trap.
-- **(A)**, **(C)** · 9.
+- **(B)** exchanges 8 and 2. This is the main trap. The source with the **smaller** resistor is nearer and has more influence. $V_1$ has only 1 Ω.
+- **(C)** $7.2$ and $1.8$ uses the gain 9 instead of 10.
+- **(A)** makes both mistakes.
+
+Quick test: set all three to 1 V. Then the plus input is at 1 V, no current flows in the 1 Ω of the minus side, and the output must be 1 V. (D): $8 + 2 - 9 = 1$ ✓. (B): $2 + 8 - 9 = 1$ ✓. (A): $1.8 + 7.2 - 1 = 8$ ✗, (C) also 8 ✗. So this test leaves two, and the nearness decides.
 
 ```remember
-**Test V₁ = V₂ = V₃ = 1: 8 + 2 − 9 = 1 ✓.**
+Non-inverting: **1 +** ratio. Smaller resistor = more weight.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96623,17 +99069,28 @@ its samples, is
 ', '**Answer: (B) $2(B_1 + B_2)$.**
 
 ### The idea
-Multiplying signals **adds** their bandwidths. A filter afterwards can only take away or weaken, never widen.
+Two rules of bandwidth:
 
-### This question
-$y$ reaches to $B_1+B_2$. Sample twice: option **(B)**.
+- **Multiplying** two signals in time: the bandwidths **add**. (A tone of 3 Hz times one of 5 Hz gives 8 Hz and 2 Hz.)
+- A **filter** multiplies the spectrum. It can only weaken what is there. It never makes anything new.
+
+### This question, step by step
+1. $x_1x_2$: reaches up to $B_1 + B_2$.
+2. The filter $h = e^{-2|t|}$: $H = \dfrac{4}{4 + \omega^2}$, nowhere zero. So it cuts nothing off, but also adds nothing.
+3. y reaches up to $B_1 + B_2$.
+4. Sampling rate: **$2(B_1 + B_2)$**, option **(B)**.
 
 ### Why not the others
-- **(D) ∞** the great trap: $e^{-2|t|}$ itself has an endless spectrum. But the filter **multiplies** the spectrum; zero stays zero.
-- **(A)** forgets $B_2$. **(C)** doubles twice.
+- **(D)** ∞ is the main trap: "h(t) is not band-limited, so y is not either". But $Y = H\times(\ldots)$. Where the second factor is zero, Y is zero.
+- **(A)** $2B_1$ forgets that multiplying widens the spectrum.
+- **(C)** doubles once too often.
+
+If the two signals were **convolved** instead, the spectra would be multiplied. Then the smaller of the two bandwidths would count.
+
+The shapes (stairs and triangle) do not matter. Only the ends count.
 
 ```remember
-**× in time: widths add. Filter: the narrower wins.**
+Multiply signals: bandwidths **add**. Filter: never wider.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96647,17 +99104,28 @@ its samples, is
 ', solution_md = '**Answer: (B) $2(B_1 + B_2)$.**
 
 ### The idea
-Multiplying signals **adds** their bandwidths. A filter afterwards can only take away or weaken, never widen.
+Two rules of bandwidth:
 
-### This question
-$y$ reaches to $B_1+B_2$. Sample twice: option **(B)**.
+- **Multiplying** two signals in time: the bandwidths **add**. (A tone of 3 Hz times one of 5 Hz gives 8 Hz and 2 Hz.)
+- A **filter** multiplies the spectrum. It can only weaken what is there. It never makes anything new.
+
+### This question, step by step
+1. $x_1x_2$: reaches up to $B_1 + B_2$.
+2. The filter $h = e^{-2|t|}$: $H = \dfrac{4}{4 + \omega^2}$, nowhere zero. So it cuts nothing off, but also adds nothing.
+3. y reaches up to $B_1 + B_2$.
+4. Sampling rate: **$2(B_1 + B_2)$**, option **(B)**.
 
 ### Why not the others
-- **(D) ∞** the great trap: $e^{-2|t|}$ itself has an endless spectrum. But the filter **multiplies** the spectrum; zero stays zero.
-- **(A)** forgets $B_2$. **(C)** doubles twice.
+- **(D)** ∞ is the main trap: "h(t) is not band-limited, so y is not either". But $Y = H\times(\ldots)$. Where the second factor is zero, Y is zero.
+- **(A)** $2B_1$ forgets that multiplying widens the spectrum.
+- **(C)** doubles once too often.
+
+If the two signals were **convolved** instead, the spectra would be multiplied. Then the smaller of the two bandwidths would count.
+
+The shapes (stairs and triangle) do not matter. Only the ends count.
 
 ```remember
-**× in time: widths add. Filter: the narrower wins.**
+Multiply signals: bandwidths **add**. Filter: never wider.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99543,17 +102011,33 @@ $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \en
 ', '**Answer: (D) $\dfrac{(s + 4)}{(s^2 - s - 4)}$.**
 
 ### The idea
-Only the bottom: $s^2-$ trace $\cdot s+$ determinant.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-Trace 1, determinant $0-4 = -4$: $s^2-s-4$. Only **(D)** has it.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Trace: $1 + 0 = 1$. Determinant: $1\times0 - 2\times2 = -4$.
+2. Denominator: $s^2 - s - 4$.
+3. Only **(D)** has it. Finished.
+
+Full way as a test: $sX_2 = 2X_1 + 2U$. $(s - 1)X_1 = 2X_2 + U$. Times s: $(s^2 - s)X_1 = 4X_1 + 4U + sU$. So $\dfrac{Y}{U} = \dfrac{s + 4}{s^2 - s - 4}$ ✓.
 
 ### Why not the others
-- **(B)**, **(C)** $+s$: sign of the trace. The great trap.
-- **(A)** no.
+- **(B)** and **(C)** have $+s$: the sign before the trace is forgotten. This is the main trap. It is **minus** trace.
+- **(A)** has $-2s - 2$: no base.
+
+So the examiner has given three wrong denominators. In such a case never calculate the numerator. First the denominator, then look at the options.
+
+Is the system stable? No: the constant −4 is negative. The poles are $\dfrac{1 \pm \sqrt{17}}{2}$: 2.56 and −1.56.
+
+The matrix A is symmetrical here (2 and 2), so both poles must be real ✓.
+
+Test for s = 0: $x_1 = -u$ from the second line. (D): $\dfrac{4}{-4} = -1$ ✓.
 
 ```remember
-**2×2: trace with minus, determinant with plus.** Often this alone answers the question.
+$s^2 \mathbf{-}\,\text{trace}\cdot s + \det$. Then look at the options.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99565,17 +102049,33 @@ $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \en
 ', solution_md = '**Answer: (D) $\dfrac{(s + 4)}{(s^2 - s - 4)}$.**
 
 ### The idea
-Only the bottom: $s^2-$ trace $\cdot s+$ determinant.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-Trace 1, determinant $0-4 = -4$: $s^2-s-4$. Only **(D)** has it.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Trace: $1 + 0 = 1$. Determinant: $1\times0 - 2\times2 = -4$.
+2. Denominator: $s^2 - s - 4$.
+3. Only **(D)** has it. Finished.
+
+Full way as a test: $sX_2 = 2X_1 + 2U$. $(s - 1)X_1 = 2X_2 + U$. Times s: $(s^2 - s)X_1 = 4X_1 + 4U + sU$. So $\dfrac{Y}{U} = \dfrac{s + 4}{s^2 - s - 4}$ ✓.
 
 ### Why not the others
-- **(B)**, **(C)** $+s$: sign of the trace. The great trap.
-- **(A)** no.
+- **(B)** and **(C)** have $+s$: the sign before the trace is forgotten. This is the main trap. It is **minus** trace.
+- **(A)** has $-2s - 2$: no base.
+
+So the examiner has given three wrong denominators. In such a case never calculate the numerator. First the denominator, then look at the options.
+
+Is the system stable? No: the constant −4 is negative. The poles are $\dfrac{1 \pm \sqrt{17}}{2}$: 2.56 and −1.56.
+
+The matrix A is symmetrical here (2 and 2), so both poles must be real ✓.
+
+Test for s = 0: $x_1 = -u$ from the second line. (D): $\dfrac{4}{-4} = -1$ ✓.
 
 ```remember
-**2×2: trace with minus, determinant with plus.** Often this alone answers the question.
+$s^2 \mathbf{-}\,\text{trace}\cdot s + \det$. Then look at the options.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99725,20 +102225,36 @@ With the switch at Y, all pressure coils end at line Y. $W_2$ starts and ends th
 | (B) | line of slope −1 ($V_o$ positive) | $V_o = 0$ |
 | (C) | line of slope −1 ($V_o$ positive) | line of slope +1 |
 | (D) | constant positive $V_o$ | constant positive $V_o$ |
-', '**Answer: (A) zero for $V_{in} < 0$, a line of slope +1 for $V_{in} > 0$.**
+', '**Answer: (A) (A).**
 
 ### The idea
-The diode sits inside the loop: the op-amp makes up for its 0.7 V. A perfect half-wave rectifier.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The diode lies between the output of the op-amp and $V_o$. The feedback is taken **behind** the diode. So the op-amp corrects the 0.7 V by itself.
+
+### This question, step by step
+1. $V_{in} > 0$: the op-amp goes positive, the diode conducts. The loop is closed: $V_o = V_{in}$. Slope +1.
+2. $V_{in} < 0$: the op-amp goes negative, the diode is off. The loop is open. No current in R: $V_o = 0$.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C)** a full wave. The great trap.
-- **(B)**, **(D)** no.
+- **(B)** and **(C)** have a positive output for negative inputs. This would need an inverting way.
+- **(D)** constant: no.
+- The main trap is not in the options: to subtract 0.7 V. With the diode alone it would be $V_{in} - 0.7$, and signals below 0.7 V would be lost. Here even 1 mV is rectified.
+
+How does the op-amp do this? For $V_{in} = 1$ V its output goes to 1.7 V. The 0.7 V fall at the diode, and 1 V is left.
+
+This circuit is the **precision half-wave rectifier**. It is used in meters for small ac voltages.
+
+A weakness: in the negative half the op-amp runs to its negative limit. For fast signals it comes back too late.
 
 ```remember
-**Precision rectifier: works even for millivolts.**
+Feedback **behind** the diode: the diode is ideal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99752,20 +102268,36 @@ Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
 | (B) | line of slope −1 ($V_o$ positive) | $V_o = 0$ |
 | (C) | line of slope −1 ($V_o$ positive) | line of slope +1 |
 | (D) | constant positive $V_o$ | constant positive $V_o$ |
-', solution_md = '**Answer: (A) zero for $V_{in} < 0$, a line of slope +1 for $V_{in} > 0$.**
+', solution_md = '**Answer: (A) (A).**
 
 ### The idea
-The diode sits inside the loop: the op-amp makes up for its 0.7 V. A perfect half-wave rectifier.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The diode lies between the output of the op-amp and $V_o$. The feedback is taken **behind** the diode. So the op-amp corrects the 0.7 V by itself.
+
+### This question, step by step
+1. $V_{in} > 0$: the op-amp goes positive, the diode conducts. The loop is closed: $V_o = V_{in}$. Slope +1.
+2. $V_{in} < 0$: the op-amp goes negative, the diode is off. The loop is open. No current in R: $V_o = 0$.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C)** a full wave. The great trap.
-- **(B)**, **(D)** no.
+- **(B)** and **(C)** have a positive output for negative inputs. This would need an inverting way.
+- **(D)** constant: no.
+- The main trap is not in the options: to subtract 0.7 V. With the diode alone it would be $V_{in} - 0.7$, and signals below 0.7 V would be lost. Here even 1 mV is rectified.
+
+How does the op-amp do this? For $V_{in} = 1$ V its output goes to 1.7 V. The 0.7 V fall at the diode, and 1 V is left.
+
+This circuit is the **precision half-wave rectifier**. It is used in meters for small ac voltages.
+
+A weakness: in the negative half the op-amp runs to its negative limit. For fast signals it comes back too late.
 
 ```remember
-**Precision rectifier: works even for millivolts.**
+Feedback **behind** the diode: the diode is ideal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100564,19 +103096,31 @@ machine A and machine B are 1 Ω and 3 Ω, respectively. Assuming the magnetic c
 ', '**Answer: (B) 0.74.**
 
 ### The idea
-A condenser gives only reactive power: then $V$, $XI$ and $E$ lie in **one line**. And the field goes with $E$.
+A **synchronous condenser** is a synchronous motor without load. It gives only reactive power. So all voltages lie in one line, and one may simply add:
+
+```formula
+$$E = V + IX_s$$
+```
+
+The exciting current is proportional to E (straight magnetic line).
 
 ### This question, step by step
-1. $V = 6351$ V; each 25 MVAR: 1312 A
-2. A: $6351+1312 = 7663$; B: $6351+3936 = 10\,287$
-3. Ratio 0.74. Option **(B)**.
+1. $V = \dfrac{11\,000}{\sqrt3} = 6351$ V.
+2. Each machine gives 25 MVAr: $I = \dfrac{25\times10^6}{\sqrt3\times11\,000} = 1312$ A.
+3. $E_A = 6351 + 1312 = 7663$ V. $E_B = 6351 + 3936 = 10\,287$ V.
+4. Ratio: $\dfrac{7663}{10\,287} = $ **0.74**, option **(B)** (official range 0.7 to 0.79).
 
 ### Why not the others
-- **(D) 1.34** upside down. **(A) 0.33** ratio of the reactances. The great traps.
-- **(C)** equal currents, so equal fields: no.
+- **(D) 1.34** is turned round. This is the main trap. A has the smaller reactance, so it needs **less** field. The ratio must be below 1.
+- **(A) 0.33** is the ratio of the reactances: the voltage V is forgotten.
+- **(C) 1.00** thinks: same current, same field.
+
+Think of it as two pumps that press the same amount through pipes. The one with the narrow pipe needs more pressure.
+
+In practice such machines stand near large cities or wind parks. They hold the voltage, and their heavy rotors also keep the frequency steady for a moment.
 
 ```remember
-**Pure Q: simply add the numbers.**
+Only reactive current: **E = V + IX**, plain addition.
 ```
 ', 'READY', 'NAT', 0.7, 0.79, 2, 'OFFICIAL_KEY', 'gate2017-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -100585,19 +103129,31 @@ machine A and machine B are 1 Ω and 3 Ω, respectively. Assuming the magnetic c
 ', solution_md = '**Answer: (B) 0.74.**
 
 ### The idea
-A condenser gives only reactive power: then $V$, $XI$ and $E$ lie in **one line**. And the field goes with $E$.
+A **synchronous condenser** is a synchronous motor without load. It gives only reactive power. So all voltages lie in one line, and one may simply add:
+
+```formula
+$$E = V + IX_s$$
+```
+
+The exciting current is proportional to E (straight magnetic line).
 
 ### This question, step by step
-1. $V = 6351$ V; each 25 MVAR: 1312 A
-2. A: $6351+1312 = 7663$; B: $6351+3936 = 10\,287$
-3. Ratio 0.74. Option **(B)**.
+1. $V = \dfrac{11\,000}{\sqrt3} = 6351$ V.
+2. Each machine gives 25 MVAr: $I = \dfrac{25\times10^6}{\sqrt3\times11\,000} = 1312$ A.
+3. $E_A = 6351 + 1312 = 7663$ V. $E_B = 6351 + 3936 = 10\,287$ V.
+4. Ratio: $\dfrac{7663}{10\,287} = $ **0.74**, option **(B)** (official range 0.7 to 0.79).
 
 ### Why not the others
-- **(D) 1.34** upside down. **(A) 0.33** ratio of the reactances. The great traps.
-- **(C)** equal currents, so equal fields: no.
+- **(D) 1.34** is turned round. This is the main trap. A has the smaller reactance, so it needs **less** field. The ratio must be below 1.
+- **(A) 0.33** is the ratio of the reactances: the voltage V is forgotten.
+- **(C) 1.00** thinks: same current, same field.
+
+Think of it as two pumps that press the same amount through pipes. The one with the narrow pipe needs more pressure.
+
+In practice such machines stand near large cities or wind parks. They hold the voltage, and their heavy rotors also keep the frequency steady for a moment.
 
 ```remember
-**Pure Q: simply add the numbers.**
+Only reactive current: **E = V + IX**, plain addition.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.7, nat_max = 0.79, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102241,20 +104797,28 @@ Only powers of ten differ. With **(C)** 1 mF: $b = 0.1$, hardly any effect.
 ', '**Answer: (B) 1500 samples/s.**
 
 ### The idea
-Follow the highest frequency on its way through the blocks.
+Follow the highest frequency through the system, station by station.
 
 ### This question, step by step
-1. $x$: up to 1000π
-2. Times cosine: up to 2000π
-3. Low pass: cuts at 1500π
-4. $1500\pi$ = 750 Hz, twice: 1500. Option **(B)**.
+1. x(t): up to $1000\pi$.
+2. Times $\cos1000\pi t$: the spectrum is shifted by $1000\pi$ to the right and to the left. Now it reaches up to $2000\pi$.
+3. The filter $\dfrac{\sin1500\pi t}{\pi t}$ is an ideal low-pass with the limit $1500\pi$. Everything above is cut off.
+4. y(t): up to $1500\pi$ rad/s = 750 Hz.
+5. Rate: $2\times750 = $ **1500** per second, option **(B)**.
 
 ### Why not the others
-- **(C) 2000** forgets the filter. The great trap.
-- **(D)** takes 1500 as hertz. **(A)** forgets the cosine.
+- **(C) 2000** forgets the filter: $2000\pi$ = 1000 Hz. This is the main trap.
+- **(A) 1000** forgets the shift by the cosine: 500 Hz.
+- **(D) 3000** takes 1500 as Hz.
+
+So each option stops at another station.
+
+Know this pair: $\dfrac{\sin at}{\pi t}$ ↔ a rectangle from −a to +a with the height 1. An endless "sinc" in time is a sharp cut in frequency. And the other way round.
+
+If the limit of the filter were $2500\pi$, it would do nothing, and the answer would be 2000.
 
 ```remember
-$\dfrac{\sin Wt}{\pi t}$ **= low pass up to W.** Sampled is only what comes out at the end.
+Last station counts: **min(shifted end, filter limit)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102264,20 +104828,28 @@ $\dfrac{\sin Wt}{\pi t}$ **= low pass up to W.** Sampled is only what comes out 
 ', solution_md = '**Answer: (B) 1500 samples/s.**
 
 ### The idea
-Follow the highest frequency on its way through the blocks.
+Follow the highest frequency through the system, station by station.
 
 ### This question, step by step
-1. $x$: up to 1000π
-2. Times cosine: up to 2000π
-3. Low pass: cuts at 1500π
-4. $1500\pi$ = 750 Hz, twice: 1500. Option **(B)**.
+1. x(t): up to $1000\pi$.
+2. Times $\cos1000\pi t$: the spectrum is shifted by $1000\pi$ to the right and to the left. Now it reaches up to $2000\pi$.
+3. The filter $\dfrac{\sin1500\pi t}{\pi t}$ is an ideal low-pass with the limit $1500\pi$. Everything above is cut off.
+4. y(t): up to $1500\pi$ rad/s = 750 Hz.
+5. Rate: $2\times750 = $ **1500** per second, option **(B)**.
 
 ### Why not the others
-- **(C) 2000** forgets the filter. The great trap.
-- **(D)** takes 1500 as hertz. **(A)** forgets the cosine.
+- **(C) 2000** forgets the filter: $2000\pi$ = 1000 Hz. This is the main trap.
+- **(A) 1000** forgets the shift by the cosine: 500 Hz.
+- **(D) 3000** takes 1500 as Hz.
+
+So each option stops at another station.
+
+Know this pair: $\dfrac{\sin at}{\pi t}$ ↔ a rectangle from −a to +a with the height 1. An endless "sinc" in time is a sharp cut in frequency. And the other way round.
+
+If the limit of the filter were $2500\pi$, it would do nothing, and the answer would be 2000.
 
 ```remember
-$\dfrac{\sin Wt}{\pi t}$ **= low pass up to W.** Sampled is only what comes out at the end.
+Last station counts: **min(shifted end, filter limit)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102748,19 +105320,32 @@ Which one of the following is TRUE?
 ', '**Answer: (C) $v_o = 2.5v_s$.**
 
 ### The idea
-Half of $v_s$ stands at both inputs. Then climb the ladder resistor by resistor.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Walk from the inputs to the output. It is easiest with a number: $v_s = 2$ V.
 
 ### This question, step by step
-1. Take $v_s = 2$: input 1 V, 1 mA through R
-2. T: 2 V; to ground 2 mA more: 3 mA
-3. Out: $2+3 = 5 = 2.5v_s$. Option **(C)**.
+1. Two equal resistors 2R at the plus input: half: 1 V. So the minus input is also at 1 V.
+2. R from there to ground: current 1 (in units of V/R). It comes from T through the next R: T is at 2 V.
+3. From T to ground through R: current 2.
+4. From the output to T flow both: $1 + 2 = 3$. So the output is at $2 + 3 = 5$ V.
+5. $\dfrac52 = 2.5$: **$v_o = 2.5v_s$**, option **(C)**.
 
 ### Why not the others
-- **(D) 5** forgets the half at the input. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $5v_s$ forgets the divider at the plus input. This is the main trap: 5 is the gain from the plus input to the output.
+- **(A)** and **(B)** stop too early: at T ($v_s$), or at the last step.
+
+A ladder of equal resistors is always solved from the end where the voltage is known. The values are then 1, 2, 5, 13 … (each current is the sum of the two before).
+
+Such a T gives more gain with equal resistors. With only two equal R the gain would be 2.
 
 ```remember
-**Choose easy numbers and walk.**
+Ladder: start at the **known end**, count currents.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102772,19 +105357,32 @@ Which one of the following is TRUE?
 ', solution_md = '**Answer: (C) $v_o = 2.5v_s$.**
 
 ### The idea
-Half of $v_s$ stands at both inputs. Then climb the ladder resistor by resistor.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+Walk from the inputs to the output. It is easiest with a number: $v_s = 2$ V.
 
 ### This question, step by step
-1. Take $v_s = 2$: input 1 V, 1 mA through R
-2. T: 2 V; to ground 2 mA more: 3 mA
-3. Out: $2+3 = 5 = 2.5v_s$. Option **(C)**.
+1. Two equal resistors 2R at the plus input: half: 1 V. So the minus input is also at 1 V.
+2. R from there to ground: current 1 (in units of V/R). It comes from T through the next R: T is at 2 V.
+3. From T to ground through R: current 2.
+4. From the output to T flow both: $1 + 2 = 3$. So the output is at $2 + 3 = 5$ V.
+5. $\dfrac52 = 2.5$: **$v_o = 2.5v_s$**, option **(C)**.
 
 ### Why not the others
-- **(D) 5** forgets the half at the input. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $5v_s$ forgets the divider at the plus input. This is the main trap: 5 is the gain from the plus input to the output.
+- **(A)** and **(B)** stop too early: at T ($v_s$), or at the last step.
+
+A ladder of equal resistors is always solved from the end where the voltage is known. The values are then 1, 2, 5, 13 … (each current is the sum of the two before).
+
+Such a T gives more gain with equal resistors. With only two equal R the gain would be 2.
 
 ```remember
-**Choose easy numbers and walk.**
+Ladder: start at the **known end**, count currents.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103313,19 +105911,25 @@ If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatri
 ', '**Answer: (C) 1.284.**
 
 ### The idea
-Again from the bottom: first the speed $x_2$, then its integral, the way $x_1$. And do not forget where it started.
+The second line contains only $x_2$. So solve it first. Then $x_1$ is the integral of $x_2$.
 
 ### This question, step by step
-1. $x_2 = \tfrac12(1-e^{-2t})$
-2. $x_1(1) = 1+\tfrac12\left(1-\dfrac{1-e^{-2}}{2}\right) = 1+\tfrac12(1-0.432)$
-3. 1.284. Option **(C)**.
+1. $\dot x_2 = -2x_2 + 1$, start 0: $x_2 = \dfrac12(1 - e^{-2t})$.
+2. $x_1(1) = 1 + \displaystyle\int_0^1\dfrac12(1 - e^{-2t})dt$.
+3. $= 1 + \dfrac12\left[1 - \dfrac{1 - e^{-2}}{2}\right] = 1 + \dfrac12(1 - 0.4323)$.
+4. $= 1 + 0.284 = $ **1.284**, option **(C)** (official range 1.280 to 1.287).
 
 ### Why not the others
-- **(A) 0.284** forgets the start value 1. The great trap.
-- **(D) 1.5** speed ½ at once. **(B)** slip.
+- **(A) 0.284** forgets the start value 1. This is the main trap.
+- **(D) 1.500** takes the final speed ½ from the beginning on: the run-up is neglected.
+- **(B) 1.216** has no clear base.
+
+A sensible look: $x_2$ is a speed that rises to ½. So in one second the way is less than 0.5. The start is at 1. So the answer lies between 1 and 1.5. (C) and (B) are left.
+
+It is a small motor: u is the voltage, $x_2$ the speed, $x_1$ the angle. Such a motor needs a time constant of 0.5 s to come up to speed. In the end the angle runs behind the ideal line by $\dfrac12\times0.5 = 0.25$.
 
 ```remember
-**A motor''s angle: first it must get up speed, so a bit less than ½ way.**
+Solve from **below upwards**, add the start values at the end.
 ```
 ', 'READY', 'NAT', 1.28, 1.287, 2, 'OFFICIAL_KEY', 'gate2017-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103339,19 +105943,25 @@ If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatri
 ', solution_md = '**Answer: (C) 1.284.**
 
 ### The idea
-Again from the bottom: first the speed $x_2$, then its integral, the way $x_1$. And do not forget where it started.
+The second line contains only $x_2$. So solve it first. Then $x_1$ is the integral of $x_2$.
 
 ### This question, step by step
-1. $x_2 = \tfrac12(1-e^{-2t})$
-2. $x_1(1) = 1+\tfrac12\left(1-\dfrac{1-e^{-2}}{2}\right) = 1+\tfrac12(1-0.432)$
-3. 1.284. Option **(C)**.
+1. $\dot x_2 = -2x_2 + 1$, start 0: $x_2 = \dfrac12(1 - e^{-2t})$.
+2. $x_1(1) = 1 + \displaystyle\int_0^1\dfrac12(1 - e^{-2t})dt$.
+3. $= 1 + \dfrac12\left[1 - \dfrac{1 - e^{-2}}{2}\right] = 1 + \dfrac12(1 - 0.4323)$.
+4. $= 1 + 0.284 = $ **1.284**, option **(C)** (official range 1.280 to 1.287).
 
 ### Why not the others
-- **(A) 0.284** forgets the start value 1. The great trap.
-- **(D) 1.5** speed ½ at once. **(B)** slip.
+- **(A) 0.284** forgets the start value 1. This is the main trap.
+- **(D) 1.500** takes the final speed ½ from the beginning on: the run-up is neglected.
+- **(B) 1.216** has no clear base.
+
+A sensible look: $x_2$ is a speed that rises to ½. So in one second the way is less than 0.5. The start is at 1. So the answer lies between 1 and 1.5. (C) and (B) are left.
+
+It is a small motor: u is the voltage, $x_2$ the speed, $x_1$ the angle. Such a motor needs a time constant of 0.5 s to come up to speed. In the end the angle runs behind the ideal line by $\dfrac12\times0.5 = 0.25$.
 
 ```remember
-**A motor''s angle: first it must get up speed, so a bit less than ½ way.**
+Solve from **below upwards**, add the start values at the end.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.28, nat_max = 1.287, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107124,17 +109734,33 @@ The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
 ', '**Answer: (B) $\sqrt{\dfrac{1}{3T^2}}$.**
 
 ### The idea
-Geometric mean of zero $\dfrac{1}{3T}$ and pole $\dfrac1T$.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$\sqrt{\dfrac{1}{3T}\cdot\dfrac1T}$. Option **(B)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+### This question, step by step
+1. Zero: $\dfrac{1}{3T}$. Pole: $\dfrac1T$. The zero is nearer: lead ✓.
+2. $\omega_m = \sqrt{\dfrac{1}{3T}\times\dfrac1T} = $ **$\sqrt{\dfrac{1}{3T^2}}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** $\dfrac{\sqrt3}{T}$: beyond the pole, not between. The great trap.
-- **(C)**, **(D)** grow with $T$: units of time, not of frequency.
+- **(A)** $\sqrt{\dfrac{3}{T^2}} = \dfrac{1.73}{T}$: larger than the pole. But the answer must lie between $\dfrac{0.33}{T}$ and $\dfrac1T$. This is the main trap (3 above instead of below).
+- **(C)** $\sqrt{3T}$ and **(D)** $\sqrt{3T^2}$ get larger with T. But a frequency must have the unit $\dfrac{1}{\text{time}}$. They fall at once.
+
+So with units and the "between" rule no calculation is needed.
+
+The factor 3 in front of the transfer function makes the gain at zero frequency 1: $3\times\dfrac{1/3T}{1/T} = 1$. It has no influence on the phase.
+
+A ratio of 3 gives $\phi_m = 30^\circ$. Gain at this point: $\sqrt3$, that is 4.77 dB.
+
+If you like to differentiate: phase $= \tan^{-1}3\omega T - \tan^{-1}\omega T$. Set the derivative to zero: $3(1 + \omega^2T^2) = 1 + 9\omega^2T^2$, so $\omega^2T^2 = \dfrac13$ ✓.
 
 ```remember
-**Units first: rad/s is 1/T.** (C), (D) fall at once. Then: it must lie between zero and pole.
+Test: **unit** right? **Between** zero and pole?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107146,17 +109772,33 @@ The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
 ', solution_md = '**Answer: (B) $\sqrt{\dfrac{1}{3T^2}}$.**
 
 ### The idea
-Geometric mean of zero $\dfrac{1}{3T}$ and pole $\dfrac1T$.
+A compensator has one zero and one pole. The one nearer to the origin acts first.
 
-### This question
-$\sqrt{\dfrac{1}{3T}\cdot\dfrac1T}$. Option **(B)**.
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+### This question, step by step
+1. Zero: $\dfrac{1}{3T}$. Pole: $\dfrac1T$. The zero is nearer: lead ✓.
+2. $\omega_m = \sqrt{\dfrac{1}{3T}\times\dfrac1T} = $ **$\sqrt{\dfrac{1}{3T^2}}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** $\dfrac{\sqrt3}{T}$: beyond the pole, not between. The great trap.
-- **(C)**, **(D)** grow with $T$: units of time, not of frequency.
+- **(A)** $\sqrt{\dfrac{3}{T^2}} = \dfrac{1.73}{T}$: larger than the pole. But the answer must lie between $\dfrac{0.33}{T}$ and $\dfrac1T$. This is the main trap (3 above instead of below).
+- **(C)** $\sqrt{3T}$ and **(D)** $\sqrt{3T^2}$ get larger with T. But a frequency must have the unit $\dfrac{1}{\text{time}}$. They fall at once.
+
+So with units and the "between" rule no calculation is needed.
+
+The factor 3 in front of the transfer function makes the gain at zero frequency 1: $3\times\dfrac{1/3T}{1/T} = 1$. It has no influence on the phase.
+
+A ratio of 3 gives $\phi_m = 30^\circ$. Gain at this point: $\sqrt3$, that is 4.77 dB.
+
+If you like to differentiate: phase $= \tan^{-1}3\omega T - \tan^{-1}\omega T$. Set the derivative to zero: $3(1 + \omega^2T^2) = 1 + 9\omega^2T^2$, so $\omega^2T^2 = \dfrac13$ ✓.
 
 ```remember
-**Units first: rad/s is 1/T.** (C), (D) fall at once. Then: it must lie between zero and pole.
+Test: **unit** right? **Between** zero and pole?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107190,17 +109832,37 @@ where $y$ is the output, and $r$ is the input. The damping ratio ξ and the unda
 ', '**Answer: (A) $\xi = \dfrac{\beta}{\sqrt\alpha};\ \omega_n = \sqrt\alpha$.**
 
 ### The idea
-The last row holds the equation: $s^2+2\beta s+\alpha$. Compare with $s^2+2\xi\omega_ns+\omega_n^2$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+Compare with the standard form of a second-order system:
+
+```formula
+$$s^2 + 2\xi\omega_ns + \omega_n^2$$
+```
+
+### This question, step by step
+1. Trace: $-2\beta$. Determinant: $0 - 1\times(-\alpha) = \alpha$.
+2. $s^2 + 2\beta s + \alpha$.
+3. $\omega_n^2 = \alpha$, so $\omega_n = \sqrt\alpha$.
+4. $2\xi\omega_n = 2\beta$, so $\xi = \dfrac{\beta}{\sqrt\alpha}$. Option **(A)**.
 
 ### Why not the others
-- **(B)** exchanged. **(C)** upside down. The traps.
-- **(D)** only half right.
+- **(B)** exchanges the two. This is the main trap for a hasty reader.
+- **(C)** is turned upside down and has $\sqrt\beta$ as a frequency.
+- **(D)** $\xi = \sqrt\beta$: α has to appear in the damping.
+
+Test with numbers: α = 100, β = 5: $s^2 + 10s + 100$: ω = 10, ξ = 0.5. (A): $\dfrac{5}{10} = 0.5$ ✓.
+
+A matrix with "0 1" in the first line is the **companion form**. There one can read the characteristic equation directly: the last line with turned signs gives the coefficients, from right to left: $2\beta$, $\alpha$. No determinant needed.
+
+The meaning: $x_1$ is a position, $x_2$ the speed, α the spring, 2β the friction.
 
 ```remember
-**Last row, signs turned, read backwards = coefficients.**
+Companion form: last line, **signs turned** = the coefficients.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107214,17 +109876,37 @@ where $y$ is the output, and $r$ is the input. The damping ratio ξ and the unda
 ', solution_md = '**Answer: (A) $\xi = \dfrac{\beta}{\sqrt\alpha};\ \omega_n = \sqrt\alpha$.**
 
 ### The idea
-The last row holds the equation: $s^2+2\beta s+\alpha$. Compare with $s^2+2\xi\omega_ns+\omega_n^2$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+Compare with the standard form of a second-order system:
+
+```formula
+$$s^2 + 2\xi\omega_ns + \omega_n^2$$
+```
+
+### This question, step by step
+1. Trace: $-2\beta$. Determinant: $0 - 1\times(-\alpha) = \alpha$.
+2. $s^2 + 2\beta s + \alpha$.
+3. $\omega_n^2 = \alpha$, so $\omega_n = \sqrt\alpha$.
+4. $2\xi\omega_n = 2\beta$, so $\xi = \dfrac{\beta}{\sqrt\alpha}$. Option **(A)**.
 
 ### Why not the others
-- **(B)** exchanged. **(C)** upside down. The traps.
-- **(D)** only half right.
+- **(B)** exchanges the two. This is the main trap for a hasty reader.
+- **(C)** is turned upside down and has $\sqrt\beta$ as a frequency.
+- **(D)** $\xi = \sqrt\beta$: α has to appear in the damping.
+
+Test with numbers: α = 100, β = 5: $s^2 + 10s + 100$: ω = 10, ξ = 0.5. (A): $\dfrac{5}{10} = 0.5$ ✓.
+
+A matrix with "0 1" in the first line is the **companion form**. There one can read the characteristic equation directly: the last line with turned signs gives the coefficients, from right to left: $2\beta$, $\alpha$. No determinant needed.
+
+The meaning: $x_1$ is a position, $x_2$ the speed, α the spring, 2β the friction.
 
 ```remember
-**Last row, signs turned, read backwards = coefficients.**
+Companion form: last line, **signs turned** = the coefficients.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107381,17 +110063,29 @@ Gate = drain: $V_{out} = V_T + \sqrt{I/k}$.
 ', '**Answer: (B) 400 mV.**
 
 ### The idea
-Same resistor pairs on both sides: it amplifies only the **difference**.
+A **difference amplifier**: one signal goes to the minus side, one to the plus side. If the resistor ratios on both sides are equal, it amplifies exactly the difference:
 
-### This question
-$10\cdot(50-10) = 400$ mV. Option **(B)**.
+```formula
+$$V_{out} = \frac{R_f}{R_1}(V_2 - V_1)$$
+```
+
+### This question, step by step
+1. Ratios: $\dfrac{100}{10} = 10$ on both sides ✓.
+2. $10\times(50 - 10) = $ **400 mV**, option **(B)**.
 
 ### Why not the others
-- **(D) 600** added. The great trap.
-- **(C)**, **(A)** one input alone.
+- **(D) 600** adds: $10\times60$. This is the main trap for a hasty reader.
+- **(C) 500** amplifies only $V_2$, **(A) 100** only $V_1$.
+
+### Check
+With superposition: $V_1$: $-10\times10 = -100$. $V_2$: first the divider $\dfrac{100}{110}\times50 = 45.45$, then $\times11 = 500$. Together 400 ✓. So the divider and the gain of 11 fit together just so that 10 comes out.
+
+Why is it built in this way? Both wires from a sensor pick up the same disturbance (hum). The difference amplifier cancels what is **equal** on both, and amplifies only the difference.
+
+If the ratios are not exactly equal, a little of the common part gets through. How much this is, was asked in 2024 (CMRR).
 
 ```remember
-**What is common to both (hum), drops out.**
+Equal ratios: **ratio × difference**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107401,17 +110095,29 @@ $10\cdot(50-10) = 400$ mV. Option **(B)**.
 ', solution_md = '**Answer: (B) 400 mV.**
 
 ### The idea
-Same resistor pairs on both sides: it amplifies only the **difference**.
+A **difference amplifier**: one signal goes to the minus side, one to the plus side. If the resistor ratios on both sides are equal, it amplifies exactly the difference:
 
-### This question
-$10\cdot(50-10) = 400$ mV. Option **(B)**.
+```formula
+$$V_{out} = \frac{R_f}{R_1}(V_2 - V_1)$$
+```
+
+### This question, step by step
+1. Ratios: $\dfrac{100}{10} = 10$ on both sides ✓.
+2. $10\times(50 - 10) = $ **400 mV**, option **(B)**.
 
 ### Why not the others
-- **(D) 600** added. The great trap.
-- **(C)**, **(A)** one input alone.
+- **(D) 600** adds: $10\times60$. This is the main trap for a hasty reader.
+- **(C) 500** amplifies only $V_2$, **(A) 100** only $V_1$.
+
+### Check
+With superposition: $V_1$: $-10\times10 = -100$. $V_2$: first the divider $\dfrac{100}{110}\times50 = 45.45$, then $\times11 = 500$. Together 400 ✓. So the divider and the gain of 11 fit together just so that 10 comes out.
+
+Why is it built in this way? Both wires from a sensor pick up the same disturbance (hum). The difference amplifier cancels what is **equal** on both, and amplifies only the difference.
+
+If the ratios are not exactly equal, a little of the common part gets through. How much this is, was asked in 2024 (CMRR).
 
 ```remember
-**What is common to both (hum), drops out.**
+Equal ratios: **ratio × difference**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107770,20 +110476,33 @@ is ___________.
 ', '**Answer: (C) 245.36.**
 
 ### The idea
-Motor: take the drop off. Leading: over-excited, so $E$ must come out above 220.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Here is also a resistance. So take the impedance as a complex number: $E = V - I\,Z_s$ (motor).
 
 ### This question, step by step
-1. $I = 8+j6$; $V = 127$
-2. $(8+j6)(0.25+j2.5) = -13+j21.5$
-3. $E = 140-j21.5$: 141.7 V per phase
-4. $\cdot\sqrt3 = 245.4$. Option **(C)**.
+1. $V = \dfrac{220}{\sqrt3} = 127.0$ V. $I = 10(0.8 + j0.6) = 8 + j6$ (leading: plus).
+2. $(8 + j6)(0.25 + j2.5) = (2 - 15) + j(20 + 1.5) = -13 + j21.5$.
+3. $E = 127 + 13 - j21.5 = 140 - j21.5$. Size: 141.7 V.
+4. Line: $141.7\times\sqrt3 = $ **245.4 V**, option **(C)** (official range 240 to 250).
 
 ### Why not the others
-- **(A) 141.67** the phase value. The great trap.
-- **(B)** lagging or below 220. **(D)** no.
+- **(A) 141.67** is the phase value. This is the main trap: "line-to-line" is asked.
+- **(B) 192.80** is about the value for **lagging** current.
+- **(D) 263.30** adds the sizes: $127 + 25 = 152$, times √3.
+
+A sensible test: motor with leading current → overexcited → E larger than V: more than 220 V. (A) and (B) fall.
+
+The resistance hardly matters: without it: $E = 127 + 15 - j20 = 143.4$ V, line 248 V. Also inside the range. So one could leave it out to save time, if $R$ is ten times smaller than X.
 
 ```remember
-**Read *line-to-line* before you tick.**
+Leading motor: **E > V**. And give the line value.
 ```
 ', 'READY', 'NAT', 240, 250, 3, 'OFFICIAL_KEY', 'gate2019-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107792,20 +110511,33 @@ is ___________.
 ', solution_md = '**Answer: (C) 245.36.**
 
 ### The idea
-Motor: take the drop off. Leading: over-excited, so $E$ must come out above 220.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Here is also a resistance. So take the impedance as a complex number: $E = V - I\,Z_s$ (motor).
 
 ### This question, step by step
-1. $I = 8+j6$; $V = 127$
-2. $(8+j6)(0.25+j2.5) = -13+j21.5$
-3. $E = 140-j21.5$: 141.7 V per phase
-4. $\cdot\sqrt3 = 245.4$. Option **(C)**.
+1. $V = \dfrac{220}{\sqrt3} = 127.0$ V. $I = 10(0.8 + j0.6) = 8 + j6$ (leading: plus).
+2. $(8 + j6)(0.25 + j2.5) = (2 - 15) + j(20 + 1.5) = -13 + j21.5$.
+3. $E = 127 + 13 - j21.5 = 140 - j21.5$. Size: 141.7 V.
+4. Line: $141.7\times\sqrt3 = $ **245.4 V**, option **(C)** (official range 240 to 250).
 
 ### Why not the others
-- **(A) 141.67** the phase value. The great trap.
-- **(B)** lagging or below 220. **(D)** no.
+- **(A) 141.67** is the phase value. This is the main trap: "line-to-line" is asked.
+- **(B) 192.80** is about the value for **lagging** current.
+- **(D) 263.30** adds the sizes: $127 + 25 = 152$, times √3.
+
+A sensible test: motor with leading current → overexcited → E larger than V: more than 220 V. (A) and (B) fall.
+
+The resistance hardly matters: without it: $E = 127 + 15 - j20 = 143.4$ V, line 248 V. Also inside the range. So one could leave it out to save time, if $R$ is ten times smaller than X.
 
 ```remember
-**Read *line-to-line* before you tick.**
+Leading motor: **E > V**. And give the line value.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 240, nat_max = 250, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108127,17 +110859,32 @@ which will give no transient oscillation is _______.
 ', '**Answer: (B) 500.**
 
 ### The idea
-A resistor across the contacts brakes the swinging of the voltage. It lies **beside** the capacitor: so a **small** R brakes well.
+When a breaker opens, the coil of the net (L) and the small capacitance at its terminals (C) begin to swing. The voltage between the contacts can become twice as high. A resistor **across** the contacts damps this. How large may it be, so that nothing swings at all?
 
-### This question
-$R = \tfrac12\sqrt{\dfrac LC} = \tfrac12\sqrt{10^6} = 500\ \Omega$. Option **(B)**.
+```formula
+parallel RLC, critical damping: $R = \dfrac12\sqrt{\dfrac LC}$
+```
+
+### This question, step by step
+1. $\dfrac LC = \dfrac{50\times10^{-3}}{0.05\times10^{-6}} = 10^6$.
+2. $\sqrt{10^6} = 1000$ Ω.
+3. $R = $ **500 Ω**, option **(B)**.
 
 ### Why not the others
-- **(D) 2000** $= 2\sqrt{L/C}$: the series rule. **(C)** without the half. The great traps.
-- **(A)** no.
+- **(D) 2000** is $2\sqrt{L/C}$: the formula for a **series** circuit. This is the main trap.
+- **(C) 1000** is without the factor.
+- **(A) 250** divides twice.
+
+How to keep them apart? In series a large R damps much, in parallel a **small** R damps much (it takes the energy away). So for parallel the value is the small one ✓.
+
+Must the resistor be exactly so large? 500 Ω or less: no swinging. More: it swings.
+
+After the arc is out, the current through the resistor still flows (132 kV!). So a second, small breaker cuts it off a moment later.
+
+The natural frequency without the resistor: $\dfrac{1}{2\pi\sqrt{LC}} = 3.2$ kHz.
 
 ```remember
-**Parallel: ½√(L/C). Series: 2√(L/C).**
+Parallel **½**, series **2**, times $\sqrt{L/C}$.
 ```
 ', 'READY', 'NAT', 500, 500, 2, 'OFFICIAL_KEY', 'gate2019-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108146,17 +110893,32 @@ which will give no transient oscillation is _______.
 ', solution_md = '**Answer: (B) 500.**
 
 ### The idea
-A resistor across the contacts brakes the swinging of the voltage. It lies **beside** the capacitor: so a **small** R brakes well.
+When a breaker opens, the coil of the net (L) and the small capacitance at its terminals (C) begin to swing. The voltage between the contacts can become twice as high. A resistor **across** the contacts damps this. How large may it be, so that nothing swings at all?
 
-### This question
-$R = \tfrac12\sqrt{\dfrac LC} = \tfrac12\sqrt{10^6} = 500\ \Omega$. Option **(B)**.
+```formula
+parallel RLC, critical damping: $R = \dfrac12\sqrt{\dfrac LC}$
+```
+
+### This question, step by step
+1. $\dfrac LC = \dfrac{50\times10^{-3}}{0.05\times10^{-6}} = 10^6$.
+2. $\sqrt{10^6} = 1000$ Ω.
+3. $R = $ **500 Ω**, option **(B)**.
 
 ### Why not the others
-- **(D) 2000** $= 2\sqrt{L/C}$: the series rule. **(C)** without the half. The great traps.
-- **(A)** no.
+- **(D) 2000** is $2\sqrt{L/C}$: the formula for a **series** circuit. This is the main trap.
+- **(C) 1000** is without the factor.
+- **(A) 250** divides twice.
+
+How to keep them apart? In series a large R damps much, in parallel a **small** R damps much (it takes the energy away). So for parallel the value is the small one ✓.
+
+Must the resistor be exactly so large? 500 Ω or less: no swinging. More: it swings.
+
+After the arc is out, the current through the resistor still flows (132 kV!). So a second, small breaker cuts it off a moment later.
+
+The natural frequency without the resistor: $\dfrac{1}{2\pi\sqrt{LC}} = 3.2$ kHz.
 
 ```remember
-**Parallel: ½√(L/C). Series: 2√(L/C).**
+Parallel **½**, series **2**, times $\sqrt{L/C}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 500, nat_max = 500, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109752,18 +112514,26 @@ reactive power requirement of the load is twice the previous value while the rea
 ', '**Answer: (B) 125.29.**
 
 ### The idea
-Split the current: useful part (goes with P) and reactive part (goes with Q). Only the second doubles.
+Split the current into two parts: the active part (makes P) and the reactive part (makes Q). They stand at a right angle. The reactor changes only the reactive part.
 
 ### This question, step by step
-1. 90 A and 43.6 A
-2. $\sqrt{90^2+87.2^2} = 125.3$ A. Option **(B)**.
+1. Active: $100\times0.9 = 90$ A. Stays.
+2. Reactive: $\sqrt{100^2 - 90^2} = 43.59$ A. Now double: 87.18 A.
+3. Together: $\sqrt{90^2 + 87.18^2} = \sqrt{15\,700} = $ **125.29 A**, option **(B)** (official range 123 to 127).
 
 ### Why not the others
-- **(C) 143.59** adds 43.59 to 100. The great trap.
-- **(D)** doubles all. **(A)** $\dfrac{100}{0.9}$.
+- **(C) 143.59** adds 43.59 to 100 as plain numbers. This is the main trap.
+- **(D) 200** doubles the whole current.
+- **(A) 111.11** is $\dfrac{100}{0.9}$.
+
+Without a calculator: $43.59^2 = 1900$. Doubled: 4 × 1900 = 7600. $8100 + 7600 = 15\,700$. $125^2 = 15\,625$. So a bit more than 125 ✓.
+
+The new power factor: $\dfrac{90}{125.3} = 0.72$ lagging. So the reactor has made it worse: 25% more current for the same work, and 57% more loss in the copper. Usually one does the opposite and adds a **capacitor**, which takes away the reactive part.
+
+"Constant real power and constant terminal voltage" is the key: only then the active part of the current stays.
 
 ```remember
-**Split, change one part, Pythagoras again.**
+Active stays, reactive changes, then **Pythagoras**.
 ```
 ', 'READY', 'NAT', 123, 127, 2, 'OFFICIAL_KEY', 'gate2020-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109772,18 +112542,26 @@ reactive power requirement of the load is twice the previous value while the rea
 ', solution_md = '**Answer: (B) 125.29.**
 
 ### The idea
-Split the current: useful part (goes with P) and reactive part (goes with Q). Only the second doubles.
+Split the current into two parts: the active part (makes P) and the reactive part (makes Q). They stand at a right angle. The reactor changes only the reactive part.
 
 ### This question, step by step
-1. 90 A and 43.6 A
-2. $\sqrt{90^2+87.2^2} = 125.3$ A. Option **(B)**.
+1. Active: $100\times0.9 = 90$ A. Stays.
+2. Reactive: $\sqrt{100^2 - 90^2} = 43.59$ A. Now double: 87.18 A.
+3. Together: $\sqrt{90^2 + 87.18^2} = \sqrt{15\,700} = $ **125.29 A**, option **(B)** (official range 123 to 127).
 
 ### Why not the others
-- **(C) 143.59** adds 43.59 to 100. The great trap.
-- **(D)** doubles all. **(A)** $\dfrac{100}{0.9}$.
+- **(C) 143.59** adds 43.59 to 100 as plain numbers. This is the main trap.
+- **(D) 200** doubles the whole current.
+- **(A) 111.11** is $\dfrac{100}{0.9}$.
+
+Without a calculator: $43.59^2 = 1900$. Doubled: 4 × 1900 = 7600. $8100 + 7600 = 15\,700$. $125^2 = 15\,625$. So a bit more than 125 ✓.
+
+The new power factor: $\dfrac{90}{125.3} = 0.72$ lagging. So the reactor has made it worse: 25% more current for the same work, and 57% more loss in the copper. Usually one does the opposite and adds a **capacitor**, which takes away the reactive part.
+
+"Constant real power and constant terminal voltage" is the key: only then the active part of the current stays.
 
 ```remember
-**Split, change one part, Pythagoras again.**
+Active stays, reactive changes, then **Pythagoras**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 123, nat_max = 127, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -110855,17 +113633,34 @@ $(\delta_1 - \delta_2)$ is _______ degrees. (Round off to 2 decimal places.)
 ', '**Answer: (C) 60.00.**
 
 ### The idea
-Three reactances in a row between two voltages: add them. Then the usual formula.
+The power between two voltages through a reactance:
 
-### This question
-$X = 0.85$: $0.866 = \dfrac{0.85}{0.85}\sin\delta$: $\delta = 60°$. Option **(C)**.
+```formula
+$$P = \frac{E_1E_2}{X}\sin(\delta_1 - \delta_2)$$
+```
+
+X is **everything** between the two inner voltages: generator, line, motor.
+
+### This question, step by step
+1. $X = 0.4 + 0.1 + 0.35 = 0.85$.
+2. $0.866 = \dfrac{1\times0.85}{0.85}\sin\delta = \sin\delta$.
+3. $\delta = $ **60°**, option **(C)**.
 
 ### Why not the others
-- **(A) 30** takes 0.866 for the cosine. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 30°** confuses $\sin30^\circ = 0.5$ with $\cos30^\circ = 0.866$. This is the main trap.
+- **(B) 45°**: 0.707. **(D) 90°**: 1, the limit.
+- With only the line, X = 0.1, the sine would be 0.1: 5.8°. It is not offered.
+
+0.85 above and 0.85 below cancel: the question was made pretty.
+
+How much reserve is left? The largest power is 1.0 pu (at 90°). So 0.866 is already 87% of the limit. This would be dangerous in practice. A small disturbance could throw the machines out of step. Usually one stays below 30 to 40°.
+
+What helps? A second line in parallel (smaller X), or a stronger field (larger E).
+
+"Non-salient": so no additional term with $\sin2\delta$.
 
 ```remember
-$P = \dfrac{E_1E_2}{X}\sin\delta$. **The 0.85 cancels: made to come out.**
+Add **all** reactances between the inner voltages.
 ```
 ', 'READY', 'NAT', 59, 61, 1, 'OFFICIAL_KEY', 'gate2021-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -110878,17 +113673,34 @@ $(\delta_1 - \delta_2)$ is _______ degrees. (Round off to 2 decimal places.)
 ', solution_md = '**Answer: (C) 60.00.**
 
 ### The idea
-Three reactances in a row between two voltages: add them. Then the usual formula.
+The power between two voltages through a reactance:
 
-### This question
-$X = 0.85$: $0.866 = \dfrac{0.85}{0.85}\sin\delta$: $\delta = 60°$. Option **(C)**.
+```formula
+$$P = \frac{E_1E_2}{X}\sin(\delta_1 - \delta_2)$$
+```
+
+X is **everything** between the two inner voltages: generator, line, motor.
+
+### This question, step by step
+1. $X = 0.4 + 0.1 + 0.35 = 0.85$.
+2. $0.866 = \dfrac{1\times0.85}{0.85}\sin\delta = \sin\delta$.
+3. $\delta = $ **60°**, option **(C)**.
 
 ### Why not the others
-- **(A) 30** takes 0.866 for the cosine. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 30°** confuses $\sin30^\circ = 0.5$ with $\cos30^\circ = 0.866$. This is the main trap.
+- **(B) 45°**: 0.707. **(D) 90°**: 1, the limit.
+- With only the line, X = 0.1, the sine would be 0.1: 5.8°. It is not offered.
+
+0.85 above and 0.85 below cancel: the question was made pretty.
+
+How much reserve is left? The largest power is 1.0 pu (at 90°). So 0.866 is already 87% of the limit. This would be dangerous in practice. A small disturbance could throw the machines out of step. Usually one stays below 30 to 40°.
+
+What helps? A second line in parallel (smaller X), or a stronger field (larger E).
+
+"Non-salient": so no additional term with $\sin2\delta$.
 
 ```remember
-$P = \dfrac{E_1E_2}{X}\sin\delta$. **The 0.85 cancels: made to come out.**
+Add **all** reactances between the inner voltages.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 59, nat_max = 61, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -111257,17 +114069,39 @@ With s: **minus** (sM)². With jω: plus (ωM)².
 ', '**Answer: (B) $(n + 1)a^nu[n]$.**
 
 ### The idea
-A square in $z$ = the signal convolved with itself. $a^n$ with itself: $n+1$ products, each $a^n$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
 
-### This question
-Option **(B)**.
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+If you know the table, the answer is there. If not, use the first values.
+
+### This question, step by step
+1. $\dfrac{z^2}{(z - a)^2} = \dfrac{1}{(1 - az^{-1})^2}$.
+2. Series: $(1 + az^{-1} + a^2z^{-2} + \ldots)^2 = 1 + 2az^{-1} + 3a^2z^{-2} + \ldots$
+3. Values: 1, 2a, 3a². This is **$(n + 1)a^n$**, option **(B)**.
 
 ### Why not the others
-- $na^n$ would be the great trap (with $z$ on top instead of $z^2$), and **(D)** plays on it.
-- **(A)** squares the signal. **(C)** infinite at $n=0$.
+- **(A)** $a^{2n}$: 1, a², … This is the main trap: "squared in z, so squared in time". But a product in z is a **convolution** in time.
+- **(D)** $n^2a^n$ is 0 at n = 0. But X(z) → 1 for very large z, so x[0] = 1.
+- **(C)** $\dfrac{a^n}{n}$ is not even defined at n = 0.
+
+The convolution shows where n + 1 comes from: $\sum_{k=0}^na^ka^{n-k}$. Each of the n + 1 terms is $a^n$.
+
+Compare the two near relatives:
+
+| X(z) | x[n] |
+|---|---|
+| $\dfrac{z^2}{(z - a)^2}$ | $(n + 1)a^n$: 1, 2a, 3a² |
+| $\dfrac{z}{(z - a)^2}$ | $n\,a^{n-1}$: 0, 1, 2a |
+
+The second one is the first one, one step later ✓.
 
 ```remember
-**Check $n = 0$:** $X(\infty) = 1$, so $x[0] = 1$ ✓. (D) gives 0. $n=1$: $2a$ ✓, (A) gives $a^2$.
+x[0] = X(z → ∞). Then test **n = 0, 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -111275,17 +114109,39 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $(n + 1)a^nu[n]$.**
 
 ### The idea
-A square in $z$ = the signal convolved with itself. $a^n$ with itself: $n+1$ products, each $a^n$.
+The z-transform writes a sequence as a power series: the number in front of $z^{-n}$ **is** x[n]. So $z^{-1}$ means "one step later".
 
-### This question
-Option **(B)**.
+| x[n] | X(z) |
+|---|---|
+| $a^nu[n]$ | $\dfrac{z}{z - a} = \dfrac{1}{1 - az^{-1}}$ |
+| $n\,a^{n-1}u[n]$ | $\dfrac{z}{(z - a)^2}$ |
+| $(n + 1)a^nu[n]$ | $\dfrac{z^2}{(z - a)^2}$ |
+
+If you know the table, the answer is there. If not, use the first values.
+
+### This question, step by step
+1. $\dfrac{z^2}{(z - a)^2} = \dfrac{1}{(1 - az^{-1})^2}$.
+2. Series: $(1 + az^{-1} + a^2z^{-2} + \ldots)^2 = 1 + 2az^{-1} + 3a^2z^{-2} + \ldots$
+3. Values: 1, 2a, 3a². This is **$(n + 1)a^n$**, option **(B)**.
 
 ### Why not the others
-- $na^n$ would be the great trap (with $z$ on top instead of $z^2$), and **(D)** plays on it.
-- **(A)** squares the signal. **(C)** infinite at $n=0$.
+- **(A)** $a^{2n}$: 1, a², … This is the main trap: "squared in z, so squared in time". But a product in z is a **convolution** in time.
+- **(D)** $n^2a^n$ is 0 at n = 0. But X(z) → 1 for very large z, so x[0] = 1.
+- **(C)** $\dfrac{a^n}{n}$ is not even defined at n = 0.
+
+The convolution shows where n + 1 comes from: $\sum_{k=0}^na^ka^{n-k}$. Each of the n + 1 terms is $a^n$.
+
+Compare the two near relatives:
+
+| X(z) | x[n] |
+|---|---|
+| $\dfrac{z^2}{(z - a)^2}$ | $(n + 1)a^n$: 1, 2a, 3a² |
+| $\dfrac{z}{(z - a)^2}$ | $n\,a^{n-1}$: 0, 1, 2a |
+
+The second one is the first one, one step later ✓.
 
 ```remember
-**Check $n = 0$:** $X(\infty) = 1$, so $x[0] = 1$ ✓. (D) gives 0. $n=1$: $2a$ ✓, (A) gives $a^2$.
+x[0] = X(z → ∞). Then test **n = 0, 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112582,17 +115438,24 @@ where, $x$ is the state variable, $u$ is the control input and $y$ is the contro
 ', '**Answer: (A) 1.**
 
 ### The idea
-Feedback $-Kx$ simply joins the $-x$ that is there already.
+The controller looks at the state x and pushes back with $-Kx$. This moves the pole. One chooses K so that the pole lies where one wants it.
 
-### This question
-$\dot x = -(1+K)x$. Pole −2: $K = 1$. Option **(A)**.
+### This question, step by step
+1. Put $u = -Kx$ in: $\dot x = -x - Kx = -(1 + K)x$.
+2. Pole: $-(1 + K)$.
+3. Wanted: −2. So $1 + K = 2$, $K = $ **1**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** forgets the pole the system has. The great trap.
-- **(C)**, **(D)** signs.
+- **(B) 2** forgets that the system already has −1 by itself. This is the main trap.
+- **(C) 3** has a sign error: $-1 + K = 2$.
+- **(D) −1** would put the pole at 0: then the state would stay for ever.
+
+What does one gain? Without the controller the state dies out with a time constant of 1 s. Now with 0.5 s: twice as fast. K = 9 would bring −10. So can one make it as fast as one likes? In mathematics yes. In reality u becomes large, and each motor has a limit.
+
+This is called **pole placement** or state feedback. For larger systems the same: $A - BK$, and then compare the characteristic equation with the wanted one. For n states one needs n values of K. It works if the system is controllable.
 
 ```remember
-**One pushes the pole from −1 to −2: distance 1.**
+New pole = **a − bK**. Compare with the wanted one.
 ```
 ', 'READY', 'NAT', 1, 1, 1, 'OFFICIAL_KEY', 'gate2021-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -112604,17 +115467,24 @@ where, $x$ is the state variable, $u$ is the control input and $y$ is the contro
 ', solution_md = '**Answer: (A) 1.**
 
 ### The idea
-Feedback $-Kx$ simply joins the $-x$ that is there already.
+The controller looks at the state x and pushes back with $-Kx$. This moves the pole. One chooses K so that the pole lies where one wants it.
 
-### This question
-$\dot x = -(1+K)x$. Pole −2: $K = 1$. Option **(A)**.
+### This question, step by step
+1. Put $u = -Kx$ in: $\dot x = -x - Kx = -(1 + K)x$.
+2. Pole: $-(1 + K)$.
+3. Wanted: −2. So $1 + K = 2$, $K = $ **1**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** forgets the pole the system has. The great trap.
-- **(C)**, **(D)** signs.
+- **(B) 2** forgets that the system already has −1 by itself. This is the main trap.
+- **(C) 3** has a sign error: $-1 + K = 2$.
+- **(D) −1** would put the pole at 0: then the state would stay for ever.
+
+What does one gain? Without the controller the state dies out with a time constant of 1 s. Now with 0.5 s: twice as fast. K = 9 would bring −10. So can one make it as fast as one likes? In mathematics yes. In reality u becomes large, and each motor has a limit.
+
+This is called **pole placement** or state feedback. For larger systems the same: $A - BK$, and then compare the characteristic equation with the wanted one. For n states one needs n values of K. It works if the system is controllable.
 
 ```remember
-**One pushes the pole from −1 to −2: distance 1.**
+New pole = **a − bK**. Compare with the wanted one.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112854,17 +115724,36 @@ ________ Hz. (Round off to 2 decimal places.)
 ', '**Answer: (C) 3158.**
 
 ### The idea
-Up towards 5 V, down towards 0: two logs. The limits are not in the middle, so the times differ.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$0.47\left(\ln\dfrac{3.4}{2.6}+\ln\dfrac{2.4}{1.6}\right) = 0.317$ ms: 3158 Hz. Option **(C)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+### This question, step by step
+1. $RC = 10^4\times47\times10^{-9} = 0.47$ ms.
+2. Up (aim 5 V): $\ln\dfrac{5 - 1.6}{5 - 2.4} = \ln\dfrac{3.4}{2.6} = 0.268$.
+3. Down (aim 0 V): $\ln\dfrac{2.4}{1.6} = 0.405$.
+4. Period: $0.47\times0.673 = 0.3165$ ms.
+5. $f = $ **3158 Hz**, option **(C)** (official range 3150 to 3170).
 
 ### Why not the others
-- **(D) 5247** only down, once. The great trap.
-- **(B)** 1/RC. **(A)** half.
+- **(D) 5247** counts only the way down. This is the main trap.
+- **(A) 1579** is half: the period is counted twice.
+- **(B) 2128** is $\dfrac{1}{RC}$.
+
+Here both parts are needed. In the question of 2014 only the LOW time was wanted. So read what is asked: a part, the period or the frequency.
+
+One can put both logarithms together: $\ln\left(\dfrac{3.4}{2.6}\times\dfrac{2.4}{1.6}\right) = \ln1.9615 = 0.6737$ ✓. This saves one key on the calculator.
+
+"Input capacitance and output resistance negligible": so only the drawn R and C count.
+
+Closer limits (a smaller hysteresis) would make it faster. With 0 V gap it would be endlessly fast, but then noise would rule.
 
 ```remember
-**Up: (5 − start)/(5 − end). Down: start/end.**
+Both ways: multiply the two ratios, then **one** logarithm.
 ```
 ', 'READY', 'NAT', 3150, 3170, 3, 'OFFICIAL_KEY', 'gate2021-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -112875,17 +115764,36 @@ ________ Hz. (Round off to 2 decimal places.)
 ', solution_md = '**Answer: (C) 3158.**
 
 ### The idea
-Up towards 5 V, down towards 0: two logs. The limits are not in the middle, so the times differ.
+A **relaxation oscillator**: a capacitor is charged through R until a limit is reached. Then the output flips, and it is discharged until the other limit. So it goes on for ever.
 
-### This question
-$0.47\left(\ln\dfrac{3.4}{2.6}+\ln\dfrac{2.4}{1.6}\right) = 0.317$ ms: 3158 Hz. Option **(C)**.
+```formula
+time from $V_1$ to $V_2$, moving towards $V_{aim}$: $t = RC\ln\dfrac{V_{aim} - V_1}{V_{aim} - V_2}$
+```
+
+In words: (distance to the aim at the beginning) ÷ (distance at the end).
+
+### This question, step by step
+1. $RC = 10^4\times47\times10^{-9} = 0.47$ ms.
+2. Up (aim 5 V): $\ln\dfrac{5 - 1.6}{5 - 2.4} = \ln\dfrac{3.4}{2.6} = 0.268$.
+3. Down (aim 0 V): $\ln\dfrac{2.4}{1.6} = 0.405$.
+4. Period: $0.47\times0.673 = 0.3165$ ms.
+5. $f = $ **3158 Hz**, option **(C)** (official range 3150 to 3170).
 
 ### Why not the others
-- **(D) 5247** only down, once. The great trap.
-- **(B)** 1/RC. **(A)** half.
+- **(D) 5247** counts only the way down. This is the main trap.
+- **(A) 1579** is half: the period is counted twice.
+- **(B) 2128** is $\dfrac{1}{RC}$.
+
+Here both parts are needed. In the question of 2014 only the LOW time was wanted. So read what is asked: a part, the period or the frequency.
+
+One can put both logarithms together: $\ln\left(\dfrac{3.4}{2.6}\times\dfrac{2.4}{1.6}\right) = \ln1.9615 = 0.6737$ ✓. This saves one key on the calculator.
+
+"Input capacitance and output resistance negligible": so only the drawn R and C count.
+
+Closer limits (a smaller hysteresis) would make it faster. With 0 V gap it would be endlessly fast, but then noise would rule.
 
 ```remember
-**Up: (5 − start)/(5 − end). Down: start/end.**
+Both ways: multiply the two ratios, then **one** logarithm.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3150, nat_max = 3170, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -113508,20 +116416,34 @@ Based on the above statements, the only INCORRECT option given below is:
 ![Voltage follower: Vin at the + input, output tied to the − input](fig:q-gate2022-q36)
 
 ![Four plots of log|Zout| against log f](fig:q-gate2022-q36-2)
-', '**Answer: (C) low and constant, then rising, then constant at a higher value.**
+', '**Answer: (C) (C) low and constant, then rising, then constant at a higher value.**
 
 ### The idea
-Feedback makes the output impedance small: $\dfrac{Z_o}{1+A}$. But the gain A fades with frequency, and with it the help.
+Feedback makes the output of an op-amp stiff: if a load pulls the voltage down, the op-amp corrects it. The stronger its gain A, the better:
 
-### This question
-A large: low. A falling: rises. A gone: $Z_o$ itself. Option **(C)**.
+```formula
+$$Z_{out} = \frac{Z_o}{1 + A\beta},\qquad\text{follower: }\beta = 1$$
+```
+
+And how does A behave? At low frequencies very large and constant. Above a corner it falls with 20 dB per decade.
+
+### This question, step by step
+1. Low frequency: A large. $Z_{out}$ very small, constant.
+2. In the middle: A falls, so $Z_{out}$ **rises**.
+3. Very high: A is gone. $Z_{out} = Z_o$, constant again.
+4. Low, rising, high: option **(C)**.
 
 ### Why not the others
-- **(B)** never ends. The great trap.
-- **(D)** upside down. **(A)** no.
+- **(D)** the opposite. This is the main trap: one draws A itself.
+- **(B)** rising all the time: like a pure coil. True only in the middle part.
+- **(A)** constant: without any feedback.
+
+In the middle part the output behaves like a **coil** ($Z \propto f$). If one puts a capacitor behind it (a long cable), coil and capacitor can swing together. That is why op-amps sometimes ring when they drive long cables. A small resistor in series helps.
+
+With numbers: $Z_o = 100$ Ω, $A = 10^5$: 1 mΩ at low frequency.
 
 ```remember
-**All that feedback gives, ends where the gain ends.**
+Feedback helps only as long as there is **gain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113530,20 +116452,34 @@ A large: low. A falling: rises. A gone: $Z_o$ itself. Option **(C)**.
 ![Voltage follower: Vin at the + input, output tied to the − input](fig:q-gate2022-q36)
 
 ![Four plots of log|Zout| against log f](fig:q-gate2022-q36-2)
-', solution_md = '**Answer: (C) low and constant, then rising, then constant at a higher value.**
+', solution_md = '**Answer: (C) (C) low and constant, then rising, then constant at a higher value.**
 
 ### The idea
-Feedback makes the output impedance small: $\dfrac{Z_o}{1+A}$. But the gain A fades with frequency, and with it the help.
+Feedback makes the output of an op-amp stiff: if a load pulls the voltage down, the op-amp corrects it. The stronger its gain A, the better:
 
-### This question
-A large: low. A falling: rises. A gone: $Z_o$ itself. Option **(C)**.
+```formula
+$$Z_{out} = \frac{Z_o}{1 + A\beta},\qquad\text{follower: }\beta = 1$$
+```
+
+And how does A behave? At low frequencies very large and constant. Above a corner it falls with 20 dB per decade.
+
+### This question, step by step
+1. Low frequency: A large. $Z_{out}$ very small, constant.
+2. In the middle: A falls, so $Z_{out}$ **rises**.
+3. Very high: A is gone. $Z_{out} = Z_o$, constant again.
+4. Low, rising, high: option **(C)**.
 
 ### Why not the others
-- **(B)** never ends. The great trap.
-- **(D)** upside down. **(A)** no.
+- **(D)** the opposite. This is the main trap: one draws A itself.
+- **(B)** rising all the time: like a pure coil. True only in the middle part.
+- **(A)** constant: without any feedback.
+
+In the middle part the output behaves like a **coil** ($Z \propto f$). If one puts a capacitor behind it (a long cable), coil and capacitor can swing together. That is why op-amps sometimes ring when they drive long cables. A small resistor in series helps.
+
+With numbers: $Z_o = 100$ Ω, $A = 10^5$: 1 mΩ at low frequency.
 
 ```remember
-**All that feedback gives, ends where the gain ends.**
+Feedback helps only as long as there is **gain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -114027,17 +116963,30 @@ Both plants are far below their 600 MW. So no limit disturbs.
 ', '**Answer: (C) $\dfrac{C_c}{C_f}$.**
 
 ### The idea
-The same voltage drives both: over $C_f$ it brings the input current, over $C_c$ the output current. The bigger capacitor draws more.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option **(C)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The source draws a current **out** of the minus input, down to ground. Where does this current come from? Only from the output, through $C_f$.
+
+### This question, step by step
+1. The minus input is at 0 V. $I_{in}$ flows from the output through $C_f$: $V_{out} = \dfrac{I_{in}}{sC_f}$, positive.
+2. $C_c$ lies between the output and ground: $I_{out} = sC_c\,V_{out}$.
+3. $I_{out} = \dfrac{C_c}{C_f}I_{in}$. Gain **$\dfrac{C_c}{C_f}$**, option **(C)**.
 
 ### Why not the others
-- **(D)** minus out of habit. The great trap: look at the arrow.
-- **(A)**, **(B)** upside down.
+- **(D)** with a minus is the main trap: "inverting circuit, so minus". But the arrow of $I_{in}$ points away from the input. Two turns of sign give plus.
+- **(A)** and **(B)** have the ratio turned round.
+
+Why does the frequency disappear? Two capacitors: the first makes $\dfrac1s$, the second s. So the gain is the same for all frequencies. On a chip two capacitors can be made with a very exact ratio, much better than two resistors.
+
+Quick test: a large $C_c$ takes more current at the same voltage. So it must stand above ✓.
 
 ```remember
-**Capacitor current ∝ C at the same voltage.**
+Same voltage at both capacitors: currents like the **capacitances**. Look at the arrow.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -114047,17 +116996,30 @@ $I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option 
 ', solution_md = '**Answer: (C) $\dfrac{C_c}{C_f}$.**
 
 ### The idea
-The same voltage drives both: over $C_f$ it brings the input current, over $C_c$ the output current. The bigger capacitor draws more.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option **(C)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The source draws a current **out** of the minus input, down to ground. Where does this current come from? Only from the output, through $C_f$.
+
+### This question, step by step
+1. The minus input is at 0 V. $I_{in}$ flows from the output through $C_f$: $V_{out} = \dfrac{I_{in}}{sC_f}$, positive.
+2. $C_c$ lies between the output and ground: $I_{out} = sC_c\,V_{out}$.
+3. $I_{out} = \dfrac{C_c}{C_f}I_{in}$. Gain **$\dfrac{C_c}{C_f}$**, option **(C)**.
 
 ### Why not the others
-- **(D)** minus out of habit. The great trap: look at the arrow.
-- **(A)**, **(B)** upside down.
+- **(D)** with a minus is the main trap: "inverting circuit, so minus". But the arrow of $I_{in}$ points away from the input. Two turns of sign give plus.
+- **(A)** and **(B)** have the ratio turned round.
+
+Why does the frequency disappear? Two capacitors: the first makes $\dfrac1s$, the second s. So the gain is the same for all frequencies. On a chip two capacitors can be made with a very exact ratio, much better than two resistors.
+
+Quick test: a large $C_c$ takes more current at the same voltage. So it must stand above ✓.
 
 ```remember
-**Capacitor current ∝ C at the same voltage.**
+Same voltage at both capacitors: currents like the **capacitances**. Look at the arrow.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -114858,18 +117820,38 @@ magnitude of the per phase excitation emf of the motor, in volts, is ___________
 ', '**Answer: (B) 244.**
 
 ### The idea
-Input = shaft + loss. Leading motor: $E$ must be above $V = 231$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Motor with leading current: E is larger than V. Use the components along the current and across to it:
+
+```formula
+$$E = \sqrt{(V\cos\phi)^2 + (V\sin\phi + IX_s)^2}\quad\text{(motor, leading)}$$
+```
 
 ### This question, step by step
-1. $\dfrac{12\,000}{\sqrt3\cdot400\cdot0.8} = 21.65$ A
-2. $E = 231+13-j17.3$: 244.5 V. Option **(B)**.
+1. Input: $10 + 2 = 12$ kW. $I = \dfrac{12\,000}{\sqrt3\times400\times0.8} = 21.65$ A.
+2. $V = 230.9$ V, $IX_s = 21.65$ V.
+3. $V\cos\phi = 184.8$. $V\sin\phi + IX_s = 138.6 + 21.65 = 160.2$.
+4. $E = \sqrt{184.8^2 + 160.2^2} = $ **244.5 V**, option **(B)** (official range 240 to 248).
 
 ### Why not the others
-- **(A) 219** lagging. The great trap.
-- **(C) 253** adds 21.65 straight. **(D)** the supply.
+- **(A) 219** is the value for lagging current. This is the main trap.
+- **(C) 253** adds the drop as a plain number: $231 + 21.65$.
+- **(D) 400** is the line voltage.
+- Without the losses: I = 18.0 A, E = 242 V. Also inside the range, but by luck.
+
+A quick estimate for a small drop: $E \approx V + IX_s\sin\phi = 231 + 13 = 244$ ✓. In the head!
+
+The rated 50 kVA are not needed. The motor works far below its rating: 15 kVA.
 
 ```remember
-**I = 17.3 + j13:** the 13 lifts, the 17.3 hardly counts.
+Leading motor: $E \approx V + IX\sin\phi$, for small drops.
 ```
 ', 'READY', 'NAT', 240, 248, 3, 'OFFICIAL_KEY', 'gate2022-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -114878,18 +117860,38 @@ magnitude of the per phase excitation emf of the motor, in volts, is ___________
 ', solution_md = '**Answer: (B) 244.**
 
 ### The idea
-Input = shaft + loss. Leading motor: $E$ must be above $V = 231$.
+One picture for all questions on synchronous machines: a voltage V (the net), a voltage E (made by the field current), and a coil $X_s$ between them. The current makes the drop $IX_s$, always at a right angle to the current.
+
+```formula
+generator: $E = V + jX_sI$. Motor: $E = V - jX_sI$. Power: $P = \dfrac{EV}{X_s}\sin\delta$ (per phase)
+```
+
+In a generator E is ahead of V, in a motor behind.
+
+Motor with leading current: E is larger than V. Use the components along the current and across to it:
+
+```formula
+$$E = \sqrt{(V\cos\phi)^2 + (V\sin\phi + IX_s)^2}\quad\text{(motor, leading)}$$
+```
 
 ### This question, step by step
-1. $\dfrac{12\,000}{\sqrt3\cdot400\cdot0.8} = 21.65$ A
-2. $E = 231+13-j17.3$: 244.5 V. Option **(B)**.
+1. Input: $10 + 2 = 12$ kW. $I = \dfrac{12\,000}{\sqrt3\times400\times0.8} = 21.65$ A.
+2. $V = 230.9$ V, $IX_s = 21.65$ V.
+3. $V\cos\phi = 184.8$. $V\sin\phi + IX_s = 138.6 + 21.65 = 160.2$.
+4. $E = \sqrt{184.8^2 + 160.2^2} = $ **244.5 V**, option **(B)** (official range 240 to 248).
 
 ### Why not the others
-- **(A) 219** lagging. The great trap.
-- **(C) 253** adds 21.65 straight. **(D)** the supply.
+- **(A) 219** is the value for lagging current. This is the main trap.
+- **(C) 253** adds the drop as a plain number: $231 + 21.65$.
+- **(D) 400** is the line voltage.
+- Without the losses: I = 18.0 A, E = 242 V. Also inside the range, but by luck.
+
+A quick estimate for a small drop: $E \approx V + IX_s\sin\phi = 231 + 13 = 244$ ✓. In the head!
+
+The rated 50 kVA are not needed. The motor works far below its rating: 15 kVA.
 
 ```remember
-**I = 17.3 + j13:** the 13 lifts, the 17.3 hardly counts.
+Leading motor: $E \approx V + IX\sin\phi$, for small drops.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 240, nat_max = 248, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -115997,40 +118999,68 @@ Flat magnitude + straight phase = **delay**.
     VALUES (subj, tid, 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown...', 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown voltage of the Zener is 5 V. Which of the following statements is true?
 
 ![Inverting amplifier with 1 kΩ at the input. Feedback path 1: 1 kΩ and D1 pointing to the output. Feedback path 2: D2 pointing from the output, in series with the Zener DZ](fig:q-gate2023-q37)
-', '**Answer: (D) +5 V and −10 V.**
+', '**Answer: (D) The maximum and minimum values of the output voltage $V_O$ are +5 V and −10 V, respectively.**
 
 ### The idea
-Two ways back, one for each direction. Plus in: resistor way, gain −1. Minus in: only through the Zener: it holds 5 V.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Lowest −10 V, highest +5 V. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+There are two ways in the feedback. Each is open for one direction of the current. So look at the two halves of the input (±10 V) separately.
+
+### This question, step by step
+1. Input positive: the current wants to flow from the minus input to the output. $D_1$ with 1 kΩ lets it pass. Gain −1. Lowest output: **−10 V**.
+2. Input negative: the current comes from the output. $D_1$ blocks. It goes through $D_2$ and the Zener in its breakdown: 5 V.
+3. The minus input is at 0, so the output is at **+5 V** and stays there.
+4. +5 and −10: option **(D)**.
 
 ### Why not the others
-- **(C)** signs swapped. The great trap: the amplifier inverts.
-- **(A)**, **(B)** 15 V: never at the end.
+- **(C)** +10 and −5 has the halves exchanged. This is the main trap: the inversion is forgotten.
+- **(A)** and **(B)** contain 15 V, the supply. The output would only go there if the loop were open. It is always closed here.
+
+Why does the input current not matter in the second half? A Zener holds its voltage for each current. So the output is a flat top, and in the other half a sine: a one-sided limiter.
+
+If the Zener way were missing, the output would run to +15 V in the negative half.
 
 ```remember
-**The Zener in the feedback limits the output.**
+For each direction of current: **which way is open?**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown...'), stem_md = 'Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown voltage of the Zener is 5 V. Which of the following statements is true?
 
 ![Inverting amplifier with 1 kΩ at the input. Feedback path 1: 1 kΩ and D1 pointing to the output. Feedback path 2: D2 pointing from the output, in series with the Zener DZ](fig:q-gate2023-q37)
-', solution_md = '**Answer: (D) +5 V and −10 V.**
+', solution_md = '**Answer: (D) The maximum and minimum values of the output voltage $V_O$ are +5 V and −10 V, respectively.**
 
 ### The idea
-Two ways back, one for each direction. Plus in: resistor way, gain −1. Minus in: only through the Zener: it holds 5 V.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Lowest −10 V, highest +5 V. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+There are two ways in the feedback. Each is open for one direction of the current. So look at the two halves of the input (±10 V) separately.
+
+### This question, step by step
+1. Input positive: the current wants to flow from the minus input to the output. $D_1$ with 1 kΩ lets it pass. Gain −1. Lowest output: **−10 V**.
+2. Input negative: the current comes from the output. $D_1$ blocks. It goes through $D_2$ and the Zener in its breakdown: 5 V.
+3. The minus input is at 0, so the output is at **+5 V** and stays there.
+4. +5 and −10: option **(D)**.
 
 ### Why not the others
-- **(C)** signs swapped. The great trap: the amplifier inverts.
-- **(A)**, **(B)** 15 V: never at the end.
+- **(C)** +10 and −5 has the halves exchanged. This is the main trap: the inversion is forgotten.
+- **(A)** and **(B)** contain 15 V, the supply. The output would only go there if the loop were open. It is always closed here.
+
+Why does the input current not matter in the second half? A Zener holds its voltage for each current. So the output is a flat top, and in the other half a sine: a one-sided limiter.
+
+If the Zener way were missing, the output would run to +15 V in the negative half.
 
 ```remember
-**The Zener in the feedback limits the output.**
+For each direction of current: **which way is open?**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116118,18 +119148,36 @@ The frequency at which this compensator produces maximum phase lead is 4 rad/s. 
 ', '**Answer: (B) 2, 4.**
 
 ### The idea
-Middle frequency $a\sqrt\beta$, and straight-line gain there $\sqrt\beta$ (half of the rise).
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Two conditions, two unknowns. The corners are a (zero) and $\beta a$ (pole).
 
 ### This question, step by step
-1. 6 dB = 2: $\sqrt\beta = 2$, $\beta = 4$
-2. $a\cdot2 = 4$: $a = 2$. Option **(B)**.
+1. Middle: $\sqrt{a\times\beta a} = a\sqrt\beta = 4$.
+2. The straight line rises from a on with 20 dB per decade. At $\omega_m$: $20\log\dfrac{\omega_m}{a} = 20\log\sqrt\beta = 6$ dB.
+3. 6 dB is a factor of 2: $\sqrt\beta = 2$, $\beta = 4$.
+4. $a = \dfrac42 = 2$. Option **(B)**.
 
 ### Why not the others
-- **(A) 1, 16** also fits 4 rad/s, but gives 12 dB. The great trap.
-- **(D)** too: 3.5 dB. **(C)** no.
+- **(A)** 1, 16: $a\sqrt\beta = 4$ ✓, but the gain is a factor of 4: 12 dB. This is the main trap: 6 dB is taken for $\sqrt{\sqrt\beta}$, or the whole rise and the half are mixed up.
+- **(D)** 2.66, 2.25: also 4 ✓, but only 3.5 dB.
+- **(C)** 3, 5: 6.7 ✗.
+
+So test the options: first condition leaves (A), (B), (D). The second one decides. No equations needed.
+
+Phase: $\sin\phi_m = \dfrac{4 - 1}{4 + 1} = 0.6$: 37°.
+
+The whole rise is 12 dB (factor 4), at the middle the half, 6 dB ✓.
 
 ```remember
-**Whole rise β, at the middle √β.**
+Gain at the middle: **$\sqrt\beta$**. 6 dB = factor 2.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -116139,18 +119187,36 @@ The frequency at which this compensator produces maximum phase lead is 4 rad/s. 
 ', solution_md = '**Answer: (B) 2, 4.**
 
 ### The idea
-Middle frequency $a\sqrt\beta$, and straight-line gain there $\sqrt\beta$ (half of the rise).
+A compensator has one zero and one pole. The one nearer to the origin acts first.
+
+- zero nearer: phase **lead** (it helps the stability, faster)
+- pole nearer: phase **lag** (it helps the accuracy)
+
+```formula
+largest phase at $\omega_m = \sqrt{\omega_z\,\omega_p}$ (the middle on the logarithmic scale), $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z}$
+```
+
+Two conditions, two unknowns. The corners are a (zero) and $\beta a$ (pole).
 
 ### This question, step by step
-1. 6 dB = 2: $\sqrt\beta = 2$, $\beta = 4$
-2. $a\cdot2 = 4$: $a = 2$. Option **(B)**.
+1. Middle: $\sqrt{a\times\beta a} = a\sqrt\beta = 4$.
+2. The straight line rises from a on with 20 dB per decade. At $\omega_m$: $20\log\dfrac{\omega_m}{a} = 20\log\sqrt\beta = 6$ dB.
+3. 6 dB is a factor of 2: $\sqrt\beta = 2$, $\beta = 4$.
+4. $a = \dfrac42 = 2$. Option **(B)**.
 
 ### Why not the others
-- **(A) 1, 16** also fits 4 rad/s, but gives 12 dB. The great trap.
-- **(D)** too: 3.5 dB. **(C)** no.
+- **(A)** 1, 16: $a\sqrt\beta = 4$ ✓, but the gain is a factor of 4: 12 dB. This is the main trap: 6 dB is taken for $\sqrt{\sqrt\beta}$, or the whole rise and the half are mixed up.
+- **(D)** 2.66, 2.25: also 4 ✓, but only 3.5 dB.
+- **(C)** 3, 5: 6.7 ✗.
+
+So test the options: first condition leaves (A), (B), (D). The second one decides. No equations needed.
+
+Phase: $\sin\phi_m = \dfrac{4 - 1}{4 + 1} = 0.6$: 37°.
+
+The whole rise is 12 dB (factor 4), at the middle the half, 6 dB ✓.
 
 ```remember
-**Whole rise β, at the middle √β.**
+Gain at the middle: **$\sqrt\beta$**. 6 dB = factor 2.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116611,18 +119677,34 @@ For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which t
 ', '**Answer: (B) 2.**
 
 ### The idea
-A sine vanishes at the output if the transfer function has a **zero** just at that frequency. So find the top. And do not forget $D$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+A sine at the input gives nothing at the output if the transfer function is zero at this frequency. So look for zeros on the imaginary axis.
 
 ### This question, step by step
-1. Bottom: $s^2+2s+1$. From C: $3-2s$
-2. Plus $D = 1$: $3-2s+s^2+2s+1 = s^2+4$
-3. Zero at $\pm j2$: ω = 2. Option **(B)**.
+1. A is a companion form: denominator $s^2 + 2s + 1$.
+2. C = [3 −2] gives the numerator $3 - 2s$ (first number: constant, second: times s).
+3. Add D = 1: $\dfrac{3 - 2s + (s^2 + 2s + 1)}{s^2 + 2s + 1} = \dfrac{s^2 + 4}{(s + 1)^2}$.
+4. Zero at $s = \pm j2$: ω = **2**, option **(B)**.
 
 ### Why not the others
-**(A) 1** the pole. Without $D$ there would be no such zero at all: the trap.
+- **(D) 4** is $\omega^2$. This is the main trap.
+- **(A) 1** comes from the denominator: the poles at −1.
+- **(C) 3** is simply the first number of C.
+- If D is forgotten: $3 - 2s = 0$ has no solution on the imaginary axis. Then you know that something is missing.
+
+What does this system do? It lets all frequencies pass except 2 rad/s: a **notch filter**. The direct way (D) and the way through the states are equal and opposite at this frequency. They cancel.
+
+"Steady-state" is needed, because at the beginning a dying part appears.
+
+Such filters take the 50 Hz hum out of measured signals.
 
 ```remember
-**G = C(…)B + D.** C in controllable form: number first, then $s$.
+Output zero for a sine: **numerator = 0 at s = jω**. Do not forget D.
 ```
 ', 'READY', 'NAT', 2, 2, 3, 'OFFICIAL_KEY', 'gate2023-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -116634,18 +119716,34 @@ For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which t
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-A sine vanishes at the output if the transfer function has a **zero** just at that frequency. So find the top. And do not forget $D$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+A sine at the input gives nothing at the output if the transfer function is zero at this frequency. So look for zeros on the imaginary axis.
 
 ### This question, step by step
-1. Bottom: $s^2+2s+1$. From C: $3-2s$
-2. Plus $D = 1$: $3-2s+s^2+2s+1 = s^2+4$
-3. Zero at $\pm j2$: ω = 2. Option **(B)**.
+1. A is a companion form: denominator $s^2 + 2s + 1$.
+2. C = [3 −2] gives the numerator $3 - 2s$ (first number: constant, second: times s).
+3. Add D = 1: $\dfrac{3 - 2s + (s^2 + 2s + 1)}{s^2 + 2s + 1} = \dfrac{s^2 + 4}{(s + 1)^2}$.
+4. Zero at $s = \pm j2$: ω = **2**, option **(B)**.
 
 ### Why not the others
-**(A) 1** the pole. Without $D$ there would be no such zero at all: the trap.
+- **(D) 4** is $\omega^2$. This is the main trap.
+- **(A) 1** comes from the denominator: the poles at −1.
+- **(C) 3** is simply the first number of C.
+- If D is forgotten: $3 - 2s = 0$ has no solution on the imaginary axis. Then you know that something is missing.
+
+What does this system do? It lets all frequencies pass except 2 rad/s: a **notch filter**. The direct way (D) and the way through the states are equal and opposite at this frequency. They cancel.
+
+"Steady-state" is needed, because at the beginning a dying part appears.
+
+Such filters take the 50 Hz hum out of measured signals.
 
 ```remember
-**G = C(…)B + D.** C in controllable form: number first, then $s$.
+Output zero for a sine: **numerator = 0 at s = jω**. Do not forget D.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116673,23 +119771,29 @@ A sine vanishes at the output if the transfer function has a **zero** just at th
 ', '**Answer: (C) 1.58.**
 
 ### The idea
-With resistance the motor cannot use all: a part of the peak power burns in it.
+The static limit is the largest power that a motor can develop before it falls out of step. Without resistance it is $\dfrac{EV}{X}$. **With** resistance a part is lost inside:
 
 ```formula
-$$P_{max} = \frac{EV}{Z}-\frac{E^2R}{Z^2}$$
+$$P_{max} = \frac{EV}{Z_s} - \frac{E^2R_a}{Z_s^2}$$
 ```
 
 ### This question, step by step
-1. $Z^2 = 0.1$, $Z = 0.316$
-2. $2.5 = 3.16E-E^2$
-3. $(E-1.58)^2 = 0$: 1.58. Option **(C)**.
+1. $Z_s^2 = 0.1^2 + 0.3^2 = 0.1$. $Z_s = 0.3162$.
+2. V = 1: $2.5 = \dfrac{E}{0.3162} - \dfrac{0.1E^2}{0.1} = 3.162E - E^2$.
+3. $E^2 - 3.162E + 2.5 = 0$. Under the root: $10 - 10 = 0$.
+4. $E = \dfrac{3.162}{2} = $ **1.58**, option **(C)** (official range 1.58 to 1.59).
 
 ### Why not the others
-- **(B) 0.79** forgets the resistance. The great trap.
-- **(A)** only the reactance. **(D)** no.
+- **(A) 0.75** uses $\dfrac{E}{0.3} = 2.5$: the resistance is forgotten. This is the main trap.
+- **(B) 0.79** uses $\dfrac{E}{0.3162} = 2.5$.
+- **(D) 2.50** is the power.
+
+Interesting: the root is exactly zero. So 2.5 is the highest power that this motor can reach at all, with whatever field. More field would bring **less**, because $E^2$ grows faster. This is a consequence of the large resistance (a third of the reactance). In real machines R is much smaller.
+
+The formula comes from $P = \dfrac{EV}{Z}\cos(\theta - \delta) - \dfrac{E^2}{Z}\cos\theta$, with $\cos\theta = \dfrac RZ$, at $\delta = \theta$.
 
 ```remember
-**A double root: 2.5 is the most that any excitation can give here.**
+Resistance given: take off $\dfrac{E^2R}{Z^2}$.
 ```
 ', 'READY', 'NAT', 1.58, 1.59, 3, 'OFFICIAL_KEY', 'gate2023-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -116697,23 +119801,29 @@ $$P_{max} = \frac{EV}{Z}-\frac{E^2R}{Z^2}$$
 ', solution_md = '**Answer: (C) 1.58.**
 
 ### The idea
-With resistance the motor cannot use all: a part of the peak power burns in it.
+The static limit is the largest power that a motor can develop before it falls out of step. Without resistance it is $\dfrac{EV}{X}$. **With** resistance a part is lost inside:
 
 ```formula
-$$P_{max} = \frac{EV}{Z}-\frac{E^2R}{Z^2}$$
+$$P_{max} = \frac{EV}{Z_s} - \frac{E^2R_a}{Z_s^2}$$
 ```
 
 ### This question, step by step
-1. $Z^2 = 0.1$, $Z = 0.316$
-2. $2.5 = 3.16E-E^2$
-3. $(E-1.58)^2 = 0$: 1.58. Option **(C)**.
+1. $Z_s^2 = 0.1^2 + 0.3^2 = 0.1$. $Z_s = 0.3162$.
+2. V = 1: $2.5 = \dfrac{E}{0.3162} - \dfrac{0.1E^2}{0.1} = 3.162E - E^2$.
+3. $E^2 - 3.162E + 2.5 = 0$. Under the root: $10 - 10 = 0$.
+4. $E = \dfrac{3.162}{2} = $ **1.58**, option **(C)** (official range 1.58 to 1.59).
 
 ### Why not the others
-- **(B) 0.79** forgets the resistance. The great trap.
-- **(A)** only the reactance. **(D)** no.
+- **(A) 0.75** uses $\dfrac{E}{0.3} = 2.5$: the resistance is forgotten. This is the main trap.
+- **(B) 0.79** uses $\dfrac{E}{0.3162} = 2.5$.
+- **(D) 2.50** is the power.
+
+Interesting: the root is exactly zero. So 2.5 is the highest power that this motor can reach at all, with whatever field. More field would bring **less**, because $E^2$ grows faster. This is a consequence of the large resistance (a third of the reactance). In real machines R is much smaller.
+
+The formula comes from $P = \dfrac{EV}{Z}\cos(\theta - \delta) - \dfrac{E^2}{Z}\cos\theta$, with $\cos\theta = \dfrac RZ$, at $\delta = \theta$.
 
 ```remember
-**A double root: 2.5 is the most that any excitation can give here.**
+Resistance given: take off $\dfrac{E^2R}{Z^2}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.58, nat_max = 1.59, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116831,19 +119941,30 @@ Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of 
 ', '**Answer: (A) 0.038.**
 
 ### The idea
-A periodic signal''s coefficients are **samples** of the transform of one period, divided by $N$.
+A periodic signal has a Fourier **series**. One single period of it has a Fourier **transform**. The two belong together:
+
+```formula
+$$a_k = \frac1N\,X\!\left(\Omega = \frac{2\pi k}{N}\right)$$
+```
+
+The coefficients are just samples of the transform, divided by the length.
 
 ### This question, step by step
-1. $\Omega = \dfrac{2\pi\cdot3}{5} = 216°$
-2. $|X| = 1+\cos216° = 1-0.809 = 0.191$
-3. $\dfrac{0.191}{5} = 0.038$. Option **(A)**.
+1. $k = 3$, $N = 5$: $\Omega = \dfrac{6\pi}{5} = 216^\circ$.
+2. $|X| = 1 + \cos216^\circ = 1 - 0.809 = 0.191$. (The factor $e^{-j\Omega}$ has the size 1.)
+3. $\dfrac{0.191}{5} = $ **0.038**, option **(A)** (official range 0.037 to 0.039).
 
 ### Why not the others
-- **(B) 0.191** forgets the ÷ N. The great trap.
-- **(D) 0.362** and **(C) 0.262** belong to other $k$ or a wrong cosine.
+- **(B) 0.191** forgets $\dfrac1N$. This is the main trap.
+- **(D) 0.362** uses $\cos36^\circ$: $\dfrac{1.809}{5}$, a slip with the angle.
+- **(C) 0.262** is $|a_1|$: $\dfrac{1 + \cos72^\circ}{5}$.
+
+Is the whole signal in one period? $(1 + \cos\Omega)e^{-j\Omega} = \dfrac12 + e^{-j\Omega} + \dfrac12e^{-2j\Omega}$: so x = ½, 1, ½ at n = 0, 1, 2 ✓. Three values, and the period is 5. Nothing is cut.
+
+A real signal has $|a_3| = |a_2|$. Test: $\cos144^\circ = -0.809$ ✓.
 
 ```remember
-$a_k = \dfrac1NX\!\left(\dfrac{2\pi k}N\right)$. The factor $e^{-j\Omega}$ has size 1: leave it out.
+Series coefficient = transform at **2πk/N**, divided by **N**.
 ```
 ', 'READY', 'NAT', 0.037, 0.039, 3, 'OFFICIAL_KEY', 'gate2023-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -116857,19 +119978,30 @@ Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of 
 ', solution_md = '**Answer: (A) 0.038.**
 
 ### The idea
-A periodic signal''s coefficients are **samples** of the transform of one period, divided by $N$.
+A periodic signal has a Fourier **series**. One single period of it has a Fourier **transform**. The two belong together:
+
+```formula
+$$a_k = \frac1N\,X\!\left(\Omega = \frac{2\pi k}{N}\right)$$
+```
+
+The coefficients are just samples of the transform, divided by the length.
 
 ### This question, step by step
-1. $\Omega = \dfrac{2\pi\cdot3}{5} = 216°$
-2. $|X| = 1+\cos216° = 1-0.809 = 0.191$
-3. $\dfrac{0.191}{5} = 0.038$. Option **(A)**.
+1. $k = 3$, $N = 5$: $\Omega = \dfrac{6\pi}{5} = 216^\circ$.
+2. $|X| = 1 + \cos216^\circ = 1 - 0.809 = 0.191$. (The factor $e^{-j\Omega}$ has the size 1.)
+3. $\dfrac{0.191}{5} = $ **0.038**, option **(A)** (official range 0.037 to 0.039).
 
 ### Why not the others
-- **(B) 0.191** forgets the ÷ N. The great trap.
-- **(D) 0.362** and **(C) 0.262** belong to other $k$ or a wrong cosine.
+- **(B) 0.191** forgets $\dfrac1N$. This is the main trap.
+- **(D) 0.362** uses $\cos36^\circ$: $\dfrac{1.809}{5}$, a slip with the angle.
+- **(C) 0.262** is $|a_1|$: $\dfrac{1 + \cos72^\circ}{5}$.
+
+Is the whole signal in one period? $(1 + \cos\Omega)e^{-j\Omega} = \dfrac12 + e^{-j\Omega} + \dfrac12e^{-2j\Omega}$: so x = ½, 1, ½ at n = 0, 1, 2 ✓. Three values, and the period is 5. Nothing is cut.
+
+A real signal has $|a_3| = |a_2|$. Test: $\cos144^\circ = -0.809$ ✓.
 
 ```remember
-$a_k = \dfrac1NX\!\left(\dfrac{2\pi k}N\right)$. The factor $e^{-j\Omega}$ has size 1: leave it out.
+Series coefficient = transform at **2πk/N**, divided by **N**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.037, nat_max = 0.039, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -117707,17 +120839,28 @@ The maximum frequency present in the filtered signal in Hz is ______________ (Ro
 ', '**Answer: (B) 80.**
 
 ### The idea
-Product → sum: 120 Hz and 60 Hz. Sampling at 200 Hz lets 120 appear also at $200-120 = 80$ (it is above 100, the half). The filter keeps what lies below 100.
+Sampling with $f_s$ makes **copies**: a tone f also appears at $|f_s - f|$, $f_s + f$, $|2f_s - f|$ and so on. A low-pass filter behind it keeps only what lies below its limit.
 
-### This question
-Left: 60 and 80. Highest 80. Option **(B)**.
+First turn the product into a sum. Only then one sees the real frequencies.
+
+### This question, step by step
+1. $2\cos A\cos B = \cos(A + B) + \cos(A - B)$: $\cos240\pi t + \cos120\pi t$.
+2. Frequencies: 120 Hz and 60 Hz.
+3. Sampling with 200 Hz: 120 is above 100. Its copy: $200 - 120 = 80$ Hz. The copy of 60 is 140.
+4. Behind the filter (100 Hz): 60 and 80 Hz.
+5. Largest: **80**, option **(B)**.
 
 ### Why not the others
-- **(A) 60** thinks 120 is simply cut off. The great trap: its **alias** is inside.
-- **(C) 90** the factor $180\pi$. **(D)** the limit.
+- **(A) 60** thinks that the 120 Hz part is simply cut off by the filter. This is the main trap. It is, but its copy at 80 gets through.
+- **(C) 90** takes 180π as a frequency of the signal. In a product this frequency does not exist.
+- **(D) 100** is the limit of the filter.
+
+So the tone of 80 Hz is false. It was never in the signal. This is **aliasing**. To avoid it one would have to sample with more than 240 Hz.
+
+A test of step 1: at t = 0 both sides give 2 ✓.
 
 ```remember
-**Aliasing happens before the filter.** Therefore an anti-aliasing filter belongs **before** the sampler.
+Product → **sum** → fold at 100 Hz.
 ```
 ', 'READY', 'NAT', 80, 80, 2, 'OFFICIAL_KEY', 'gate2023-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -117727,17 +120870,28 @@ The maximum frequency present in the filtered signal in Hz is ______________ (Ro
 ', solution_md = '**Answer: (B) 80.**
 
 ### The idea
-Product → sum: 120 Hz and 60 Hz. Sampling at 200 Hz lets 120 appear also at $200-120 = 80$ (it is above 100, the half). The filter keeps what lies below 100.
+Sampling with $f_s$ makes **copies**: a tone f also appears at $|f_s - f|$, $f_s + f$, $|2f_s - f|$ and so on. A low-pass filter behind it keeps only what lies below its limit.
 
-### This question
-Left: 60 and 80. Highest 80. Option **(B)**.
+First turn the product into a sum. Only then one sees the real frequencies.
+
+### This question, step by step
+1. $2\cos A\cos B = \cos(A + B) + \cos(A - B)$: $\cos240\pi t + \cos120\pi t$.
+2. Frequencies: 120 Hz and 60 Hz.
+3. Sampling with 200 Hz: 120 is above 100. Its copy: $200 - 120 = 80$ Hz. The copy of 60 is 140.
+4. Behind the filter (100 Hz): 60 and 80 Hz.
+5. Largest: **80**, option **(B)**.
 
 ### Why not the others
-- **(A) 60** thinks 120 is simply cut off. The great trap: its **alias** is inside.
-- **(C) 90** the factor $180\pi$. **(D)** the limit.
+- **(A) 60** thinks that the 120 Hz part is simply cut off by the filter. This is the main trap. It is, but its copy at 80 gets through.
+- **(C) 90** takes 180π as a frequency of the signal. In a product this frequency does not exist.
+- **(D) 100** is the limit of the filter.
+
+So the tone of 80 Hz is false. It was never in the signal. This is **aliasing**. To avoid it one would have to sample with more than 240 Hz.
+
+A test of step 1: at t = 0 both sides give 2 ✓.
 
 ```remember
-**Aliasing happens before the filter.** Therefore an anti-aliasing filter belongs **before** the sampler.
+Product → **sum** → fold at 100 Hz.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 80, nat_max = 80, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -120127,19 +123281,26 @@ Loaded divider: replace it by **half the voltage and half the resistor** (Theven
 ', '**Answer: (B) 40.51.**
 
 ### The idea
-The resistors do not match exactly. So a little of the common part comes through. CMRR says how little.
+A difference amplifier should not notice what is equal at both inputs. **CMRR** says how well it does this: gain for the difference ÷ gain for the common part. With unequal resistors it is not perfect.
 
 ### This question, step by step
-1. $a_1 = -9.619$; $a_2 = 9.710$
-2. Common: 0.0912. Difference: mean size 9.665
-3. $20\log106 = 40.5$ dB. Option **(B)**.
+1. Gain for input 1: $a_1 = -\dfrac{101}{10.5} = -9.619$.
+2. Gain for input 2: $a_2 = \dfrac{101.5}{111}\times\left(1 + \dfrac{101}{10.5}\right) = 0.9144\times10.619 = 9.710$.
+3. Common: $a_1 + a_2 = 0.0912$.
+4. Difference: $\dfrac{a_2 - a_1}{2} = 9.665$.
+5. $20\log\dfrac{9.665}{0.0912} = 20\log106 = $ **40.51 dB**, option **(B)** (official range 39.50 to 41.50).
 
 ### Why not the others
-- **(A) 20.26** 10 log. **(C) 46.5** without the half. The great traps.
-- **(D)** no.
+- **(C) 46.53** forgets the ½ in the difference gain: 6 dB too much. This is the main trap.
+- **(A) 20.26** uses $10\log$.
+- **(D) 60** has no base.
+
+Keep five digits: in step 3 two nearly equal numbers are subtracted.
+
+What does it teach? The op-amp is ideal. The poor value comes only from resistors with a few percent of error. 40 dB means: 1 V of hum on both wires looks like 10 mV of signal. So one uses resistors of 0.1% or the instrumentation amplifier.
 
 ```remember
-**1% error in the resistors: only about 40 to 50 dB.**
+$A_d = \dfrac{a_2 - a_1}{2}$ (**half**!), $A_c = a_1 + a_2$.
 ```
 ', 'READY', 'NAT', 39.5, 41.5, 3, 'OFFICIAL_KEY', 'gate2024-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -120149,19 +123310,26 @@ The resistors do not match exactly. So a little of the common part comes through
 ', solution_md = '**Answer: (B) 40.51.**
 
 ### The idea
-The resistors do not match exactly. So a little of the common part comes through. CMRR says how little.
+A difference amplifier should not notice what is equal at both inputs. **CMRR** says how well it does this: gain for the difference ÷ gain for the common part. With unequal resistors it is not perfect.
 
 ### This question, step by step
-1. $a_1 = -9.619$; $a_2 = 9.710$
-2. Common: 0.0912. Difference: mean size 9.665
-3. $20\log106 = 40.5$ dB. Option **(B)**.
+1. Gain for input 1: $a_1 = -\dfrac{101}{10.5} = -9.619$.
+2. Gain for input 2: $a_2 = \dfrac{101.5}{111}\times\left(1 + \dfrac{101}{10.5}\right) = 0.9144\times10.619 = 9.710$.
+3. Common: $a_1 + a_2 = 0.0912$.
+4. Difference: $\dfrac{a_2 - a_1}{2} = 9.665$.
+5. $20\log\dfrac{9.665}{0.0912} = 20\log106 = $ **40.51 dB**, option **(B)** (official range 39.50 to 41.50).
 
 ### Why not the others
-- **(A) 20.26** 10 log. **(C) 46.5** without the half. The great traps.
-- **(D)** no.
+- **(C) 46.53** forgets the ½ in the difference gain: 6 dB too much. This is the main trap.
+- **(A) 20.26** uses $10\log$.
+- **(D) 60** has no base.
+
+Keep five digits: in step 3 two nearly equal numbers are subtracted.
+
+What does it teach? The op-amp is ideal. The poor value comes only from resistors with a few percent of error. 40 dB means: 1 V of hum on both wires looks like 10 mV of signal. So one uses resistors of 0.1% or the instrumentation amplifier.
 
 ```remember
-**1% error in the resistors: only about 40 to 50 dB.**
+$A_d = \dfrac{a_2 - a_1}{2}$ (**half**!), $A_c = a_1 + a_2$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 39.5, nat_max = 41.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -122012,19 +125180,33 @@ Energy can never be below zero. With perfect coupling it can reach zero: when th
 ', '**Answer: (B) 2.**
 
 ### The idea
-Walk the chain from ground. Each op-amp makes its minus input equal to its plus input.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A difference amplifier made of only **two** op-amps. The input voltage lies between the two plus inputs. Let these be $V_1$ (op-amp 1) and $V_2$ (op-amp 2).
 
 ### This question, step by step
-1. Op-amp 1: out = $2V_1$
-2. Current in the last pair: $V_2-2V_1$ over 10 kΩ
-3. $V_{out} = 2V_2-2V_1 = 2V_{in}$. Option **(B)**.
+1. Op-amp 1: non-inverting, gain $1 + \dfrac{10}{10} = 2$. Output: $2V_1$.
+2. Op-amp 2: its minus input is at $V_2$. It lies in the middle between $2V_1$ and $V_{out}$ (equal resistors). So $V_2 = \dfrac{2V_1 + V_{out}}{2}$.
+3. $V_{out} = 2V_2 - 2V_1 = 2V_{in}$. Gain **2**, option **(B)**.
 
 ### Why not the others
-- **(A)** a follower. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1** treats op-amp 2 as a pure subtractor. This is the main trap.
+- **(D) 4** multiplies the two gains of 2.
+- **(C) 3** has no base.
+
+Test: both inputs at 1 V: op-amp 1 gives 2 V, and $V_{out} = 2 - 2 = 0$ ✓. A difference amplifier must give zero for equal inputs.
+
+Simplest calculation: put $V_1 = 0$. Then op-amp 1 gives 0, and op-amp 2 is a normal amplifier with the gain 2. Done.
+
+Advantage over the circuit with three op-amps: one part less. Both inputs have an endless resistance. Weakness: signal 1 passes through two op-amps, signal 2 through one. For fast signals they no longer arrive together.
 
 ```remember
-**V₁ cancels as it should: only the difference counts.**
+Set one input to **0**, and the circuit becomes simple.
 ```
 ', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate2025-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -122034,19 +125216,33 @@ Walk the chain from ground. Each op-amp makes its minus input equal to its plus 
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-Walk the chain from ground. Each op-amp makes its minus input equal to its plus input.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
+
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+A difference amplifier made of only **two** op-amps. The input voltage lies between the two plus inputs. Let these be $V_1$ (op-amp 1) and $V_2$ (op-amp 2).
 
 ### This question, step by step
-1. Op-amp 1: out = $2V_1$
-2. Current in the last pair: $V_2-2V_1$ over 10 kΩ
-3. $V_{out} = 2V_2-2V_1 = 2V_{in}$. Option **(B)**.
+1. Op-amp 1: non-inverting, gain $1 + \dfrac{10}{10} = 2$. Output: $2V_1$.
+2. Op-amp 2: its minus input is at $V_2$. It lies in the middle between $2V_1$ and $V_{out}$ (equal resistors). So $V_2 = \dfrac{2V_1 + V_{out}}{2}$.
+3. $V_{out} = 2V_2 - 2V_1 = 2V_{in}$. Gain **2**, option **(B)**.
 
 ### Why not the others
-- **(A)** a follower. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1** treats op-amp 2 as a pure subtractor. This is the main trap.
+- **(D) 4** multiplies the two gains of 2.
+- **(C) 3** has no base.
+
+Test: both inputs at 1 V: op-amp 1 gives 2 V, and $V_{out} = 2 - 2 = 0$ ✓. A difference amplifier must give zero for equal inputs.
+
+Simplest calculation: put $V_1 = 0$. Then op-amp 1 gives 0, and op-amp 2 is a normal amplifier with the gain 2. Done.
+
+Advantage over the circuit with three op-amps: one part less. Both inputs have an endless resistance. Weakness: signal 1 passes through two op-amps, signal 2 through one. For fast signals they no longer arrive together.
 
 ```remember
-**V₁ cancels as it should: only the difference counts.**
+Set one input to **0**, and the circuit becomes simple.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -122546,17 +125742,32 @@ The sum of the magnitudes of the poles is _______________ (round off to nearest 
 ', '**Answer: (A) 3.**
 
 ### The idea
-The last row gives the equation: $s^2+3s+2$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$(s+1)(s+2)$: poles −1 and −2. Sizes $1+2 = 3$. Option **(A)**.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Companion form: last line −2, −3 → $s^2 + 3s + 2$.
+2. $(s + 1)(s + 2) = 0$: poles −1 and −2.
+3. Sizes: 1 and 2. Sum: **3**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** the product. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2** is the product of the poles (determinant). This is the main trap for a hasty reader.
+- **(C) 5** is $1^2 + 2^2$ or 2 + 3.
+- **(D) 1** is the difference.
+
+Even faster: both poles are real and negative, so the sum of the sizes is minus the trace: $-(-3) = 3$. But careful: this only works for real poles with the same sign. For $-1 \pm j2$ the sum of the sizes would be $2\sqrt5$, while the trace is −2.
+
+So first check: is $3^2 - 4\times2 = 1 > 0$? Yes, real.
+
+Could one of the poles be cancelled by a zero? The transfer function is $\dfrac{1}{s^2 + 3s + 2}$. No zero, nothing cancels.
+
+The meaning: the system has two parts, one dies out in about 4 s, the other in 2 s.
 
 ```remember
-**If all poles are real and negative, the sum of sizes = −trace.** At once 3.
+Companion form: coefficients = last line with **turned signs**.
 ```
 ', 'READY', 'NAT', 3, 3, 1, 'OFFICIAL_KEY', 'gate2025-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -122572,17 +125783,32 @@ The sum of the magnitudes of the poles is _______________ (round off to nearest 
 ', solution_md = '**Answer: (A) 3.**
 
 ### The idea
-The last row gives the equation: $s^2+3s+2$.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
 
-### This question
-$(s+1)(s+2)$: poles −1 and −2. Sizes $1+2 = 3$. Option **(A)**.
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+### This question, step by step
+1. Companion form: last line −2, −3 → $s^2 + 3s + 2$.
+2. $(s + 1)(s + 2) = 0$: poles −1 and −2.
+3. Sizes: 1 and 2. Sum: **3**, option **(A)**.
 
 ### Why not the others
-- **(B) 2** the product. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2** is the product of the poles (determinant). This is the main trap for a hasty reader.
+- **(C) 5** is $1^2 + 2^2$ or 2 + 3.
+- **(D) 1** is the difference.
+
+Even faster: both poles are real and negative, so the sum of the sizes is minus the trace: $-(-3) = 3$. But careful: this only works for real poles with the same sign. For $-1 \pm j2$ the sum of the sizes would be $2\sqrt5$, while the trace is −2.
+
+So first check: is $3^2 - 4\times2 = 1 > 0$? Yes, real.
+
+Could one of the poles be cancelled by a zero? The transfer function is $\dfrac{1}{s^2 + 3s + 2}$. No zero, nothing cancels.
+
+The meaning: the system has two parts, one dies out in about 4 s, the other in 2 s.
 
 ```remember
-**If all poles are real and negative, the sum of sizes = −trace.** At once 3.
+Companion form: coefficients = last line with **turned signs**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -122764,18 +125990,28 @@ Straight line: work with **multiples** of the known step. Then look at the limit
 ', '**Answer: (B) 0.1.**
 
 ### The idea
-At 10 rad/s the plant has just −180°: margin 0. The controller must give the missing 45°.
+**Phase margin**: how many degrees are left up to −180° at the crossover frequency. The controller $(1 + K_Ds)$ adds a positive angle. How much is needed?
 
 ### This question, step by step
-1. $-90-45-45 = -180°$
-2. $\tan^{-1}(10K_D) = 45°$: $K_D = 0.1$. Option **(B)**.
+1. Plant at ω = 10: $\dfrac1s$: −90°. Each $(s + 10)$: −45°, two of them: −90°. Together −180°.
+2. So without a controller the margin is zero.
+3. Wanted: 45°. So the controller must give +45°.
+4. $\tan^{-1}(10K_D) = 45^\circ$, so $10K_D = 1$.
+5. $K_D = $ **0.1**, option **(B)**.
 
 ### Why not the others
-- **(D) 1.0** $\tan^{-1}(K_D) = 45°$: forgets the ω. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 1.0** forgets the ω = 10: $K_D = 1$. This is the main trap.
+- **(A) 0.01** divides twice.
+- **(C) 0.5** would give $\tan^{-1}5 = 79^\circ$.
+
+Is 10 rad/s really the crossover? $|G| = \dfrac{1000\sqrt2}{10\times200} = 0.707$. $|D| = \sqrt{1 + 1} = 1.414$. Product: 1 ✓. So the numbers were chosen to fit.
+
+What does the D part do? It looks at the speed of change, so it sees the future a little. Like a driver who brakes before the bend. The price: it also amplifies fast noise.
+
+Without the controller the loop would cross over at about 8.3 rad/s, with a small margin of 10°.
 
 ```remember
-**Gain check:** $\dfrac{1000\sqrt2}{10\cdot200}\cdot\sqrt2 = 1$ ✓: 10 rad/s really is the crossing.
+Needed angle = wanted margin − present margin. Then **tan**.
 ```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'OFFICIAL_KEY', 'gate2025-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -122785,18 +126021,28 @@ At 10 rad/s the plant has just −180°: margin 0. The controller must give the 
 ', solution_md = '**Answer: (B) 0.1.**
 
 ### The idea
-At 10 rad/s the plant has just −180°: margin 0. The controller must give the missing 45°.
+**Phase margin**: how many degrees are left up to −180° at the crossover frequency. The controller $(1 + K_Ds)$ adds a positive angle. How much is needed?
 
 ### This question, step by step
-1. $-90-45-45 = -180°$
-2. $\tan^{-1}(10K_D) = 45°$: $K_D = 0.1$. Option **(B)**.
+1. Plant at ω = 10: $\dfrac1s$: −90°. Each $(s + 10)$: −45°, two of them: −90°. Together −180°.
+2. So without a controller the margin is zero.
+3. Wanted: 45°. So the controller must give +45°.
+4. $\tan^{-1}(10K_D) = 45^\circ$, so $10K_D = 1$.
+5. $K_D = $ **0.1**, option **(B)**.
 
 ### Why not the others
-- **(D) 1.0** $\tan^{-1}(K_D) = 45°$: forgets the ω. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 1.0** forgets the ω = 10: $K_D = 1$. This is the main trap.
+- **(A) 0.01** divides twice.
+- **(C) 0.5** would give $\tan^{-1}5 = 79^\circ$.
+
+Is 10 rad/s really the crossover? $|G| = \dfrac{1000\sqrt2}{10\times200} = 0.707$. $|D| = \sqrt{1 + 1} = 1.414$. Product: 1 ✓. So the numbers were chosen to fit.
+
+What does the D part do? It looks at the speed of change, so it sees the future a little. Like a driver who brakes before the bend. The price: it also amplifies fast noise.
+
+Without the controller the loop would cross over at about 8.3 rad/s, with a small margin of 10°.
 
 ```remember
-**Gain check:** $\dfrac{1000\sqrt2}{10\cdot200}\cdot\sqrt2 = 1$ ✓: 10 rad/s really is the crossing.
+Needed angle = wanted margin − present margin. Then **tan**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -123626,17 +126872,31 @@ What is the voltage gain of the circuit?
 ', '**Answer: (A) −16.67.**
 
 ### The idea
-The op-amp is weak: gain only 105. So the minus input is not quite 0, and the ideal −20 is not reached.
+The op-amp here is **weak**: its gain is only 105. So the minus input is not exactly at 0 V, and the usual formula is not exact.
 
-### This question
-Ideal ÷ $\left(1+\dfrac{1+20}{105}\right) = \dfrac{-20}{1.2} = -16.67$. Option **(A)**.
+```formula
+$$\text{gain} = \frac{-\dfrac{R_f}{R_1}}{1 + \dfrac{1 + R_f/R_1}{A_0}}$$
+```
+
+### This question, step by step
+1. Ideal: $-\dfrac{100}{5} = -20$.
+2. Correction: $1 + \dfrac{21}{105} = 1.2$.
+3. $\dfrac{-20}{1.2} = $ **−16.67**, option **(A)**.
 
 ### Why not the others
-- **(B) −20** ideal. The great trap.
-- **(C)**, **(D)** no.
+- **(B) −20.00** is the ideal value. This is the main trap. When a question gives a small open gain, it wants it to be used.
+- **(C) −21.00** is $1 + \dfrac{R_f}{R_1}$ with a minus.
+- **(D) −12.67** has no clear base.
+
+### Check
+Output: $-16.67\times0.1 = -1.667$ V. Minus input: $\dfrac{1.667}{105} = 15.9$ mV. Input current: $\dfrac{100 - 15.9}{5\text{k}} = 16.8$ µA. Through 100 kΩ: 1.68 V. $15.9\text{ mV} - 1.68\text{ V} = -1.667$ ✓.
+
+With a usual op-amp ($10^5$) the correction would be $1.0002$: no difference. So the ideal formula is good when $A_0$ is much larger than the wanted gain.
+
+105 = 5 × 21 was chosen so that the correction is exactly one fifth.
 
 ```remember
-**The error is (1 + R_f/R₁) ÷ A.** With $10^5$ it would vanish.
+Small $A_0$: divide by **$1 + \dfrac{1 + R_f/R_1}{A_0}$**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -123650,17 +126910,31 @@ What is the voltage gain of the circuit?
 ', solution_md = '**Answer: (A) −16.67.**
 
 ### The idea
-The op-amp is weak: gain only 105. So the minus input is not quite 0, and the ideal −20 is not reached.
+The op-amp here is **weak**: its gain is only 105. So the minus input is not exactly at 0 V, and the usual formula is not exact.
 
-### This question
-Ideal ÷ $\left(1+\dfrac{1+20}{105}\right) = \dfrac{-20}{1.2} = -16.67$. Option **(A)**.
+```formula
+$$\text{gain} = \frac{-\dfrac{R_f}{R_1}}{1 + \dfrac{1 + R_f/R_1}{A_0}}$$
+```
+
+### This question, step by step
+1. Ideal: $-\dfrac{100}{5} = -20$.
+2. Correction: $1 + \dfrac{21}{105} = 1.2$.
+3. $\dfrac{-20}{1.2} = $ **−16.67**, option **(A)**.
 
 ### Why not the others
-- **(B) −20** ideal. The great trap.
-- **(C)**, **(D)** no.
+- **(B) −20.00** is the ideal value. This is the main trap. When a question gives a small open gain, it wants it to be used.
+- **(C) −21.00** is $1 + \dfrac{R_f}{R_1}$ with a minus.
+- **(D) −12.67** has no clear base.
+
+### Check
+Output: $-16.67\times0.1 = -1.667$ V. Minus input: $\dfrac{1.667}{105} = 15.9$ mV. Input current: $\dfrac{100 - 15.9}{5\text{k}} = 16.8$ µA. Through 100 kΩ: 1.68 V. $15.9\text{ mV} - 1.68\text{ V} = -1.667$ ✓.
+
+With a usual op-amp ($10^5$) the correction would be $1.0002$: no difference. So the ideal formula is good when $A_0$ is much larger than the wanted gain.
+
+105 = 5 × 21 was chosen so that the correction is exactly one fifth.
 
 ```remember
-**The error is (1 + R_f/R₁) ÷ A.** With $10^5$ it would vanish.
+Small $A_0$: divide by **$1 + \dfrac{1 + R_f/R_1}{A_0}$**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -124783,18 +128057,33 @@ What are the values of $a$ and $b$ for which the poles of the transfer function 
 ', '**Answer: (D) $a = -4$, $b = -3.25$.**
 
 ### The idea
-Sum of the poles = trace, product = determinant.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+One does not calculate the transfer function. Sum and product of the poles are enough.
 
 ### This question, step by step
-1. Sum −4 = $a$
-2. Product $4+9 = 13 = ab$: $b = -3.25$. Option **(D)**.
+1. Sum: $(-2 + j3) + (-2 - j3) = -4$ = trace = a. So $a = -4$.
+2. Product: $2^2 + 3^2 = 13$ = determinant = $a\times0 - b\times(-a) = ab$.
+3. $b = \dfrac{13}{-4} = -3.25$. Option **(D)**.
 
 ### Why not the others
-- **(B)** $b$ plus: sign of the determinant $0-b(-a) = +ab$. The great trap.
-- **(A)**, **(C)** $a = +4$: unstable.
+- **(B)** a = −4, b = +3.25: a sign error in the determinant. This is the main trap. Then $s^2 + 4s - 13$: one pole on the right.
+- **(A)** and **(C)** a = +4: the trace would be positive, the poles in the right half.
+
+Choosing without calculation: poles on the left → trace negative → a = −4. Product positive → a and b have the **same** sign → b negative. Only (D).
+
+B and C of the system do not matter for the poles (unless something cancels).
+
+$(-2 + j3)(-2 - j3)$: a number times its conjugate is always the square of the size: $4 + 9$.
+
+Data of this system: $\omega_n = \sqrt{13} = 3.6$, $\zeta = \dfrac{2}{3.6} = 0.55$. A well damped swing.
 
 ```remember
-$(p+jq)(p-jq) = p^2+q^2$.
+Conjugate pair: sum = **2 × real part**, product = **size²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -124806,18 +128095,33 @@ What are the values of $a$ and $b$ for which the poles of the transfer function 
 ', solution_md = '**Answer: (D) $a = -4$, $b = -3.25$.**
 
 ### The idea
-Sum of the poles = trace, product = determinant.
+State equations $\dot x = Ax + Bu$, $y = Cx$. The transfer function is $C(sI - A)^{-1}B$. Its denominator comes from A alone. For 2 × 2:
+
+```formula
+$$s^2 - (\text{trace of }A)\,s + \det A$$
+```
+
+One does not calculate the transfer function. Sum and product of the poles are enough.
 
 ### This question, step by step
-1. Sum −4 = $a$
-2. Product $4+9 = 13 = ab$: $b = -3.25$. Option **(D)**.
+1. Sum: $(-2 + j3) + (-2 - j3) = -4$ = trace = a. So $a = -4$.
+2. Product: $2^2 + 3^2 = 13$ = determinant = $a\times0 - b\times(-a) = ab$.
+3. $b = \dfrac{13}{-4} = -3.25$. Option **(D)**.
 
 ### Why not the others
-- **(B)** $b$ plus: sign of the determinant $0-b(-a) = +ab$. The great trap.
-- **(A)**, **(C)** $a = +4$: unstable.
+- **(B)** a = −4, b = +3.25: a sign error in the determinant. This is the main trap. Then $s^2 + 4s - 13$: one pole on the right.
+- **(A)** and **(C)** a = +4: the trace would be positive, the poles in the right half.
+
+Choosing without calculation: poles on the left → trace negative → a = −4. Product positive → a and b have the **same** sign → b negative. Only (D).
+
+B and C of the system do not matter for the poles (unless something cancels).
+
+$(-2 + j3)(-2 - j3)$: a number times its conjugate is always the square of the size: $4 + 9$.
+
+Data of this system: $\omega_n = \sqrt{13} = 3.6$, $\zeta = \dfrac{2}{3.6} = 0.55$. A well damped swing.
 
 ```remember
-$(p+jq)(p-jq) = p^2+q^2$.
+Conjugate pair: sum = **2 × real part**, product = **size²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

@@ -39708,16 +39708,31 @@ The inverter loses some (say 85% efficiency) and we do not empty the battery ful
 ', '**Answer: (A) $0° < \alpha < 45°$.**
 
 ### The idea
-With a coil the current runs on past the zero of the voltage, by the load angle. Fire earlier than that, and the other thyristor is still conducting: nothing changes.
+An **ac voltage controller** cuts away the beginning of each half wave: the thyristor starts only at the angle α. With a coil in the load the current stops later than the voltage, by the load angle:
 
-### This question
-$\tan^{-1}\dfrac{50}{50} = 45°$. Option **(A)**.
+```formula
+$$\tan\phi = \frac{\omega L}{R}$$
+```
+
+If one fires earlier than φ, the other thyristor is still conducting. Then nothing is cut, and the load gets the full sine. So control works only for α between φ and 180°.
+
+### This question, step by step
+1. $\tan\phi = \dfrac{50}{50} = 1$, $\phi = 45^\circ$.
+2. For α below 45° the voltage at the load is always the full sine. Turning α changes nothing.
+3. Not controllable: **0° to 45°**, option **(A)**.
 
 ### Why not the others
-**(B)** from 45° on control begins. **(C)**, **(D)** are within it.
+- **(B)** 45° to 135° is a part of the range where it **does** work. This is the main trap: one reads "controllable".
+- **(C)** and **(D)** also lie in the working range (45° to 180°). At 180° the output is zero.
+
+Why is control lost? The current is 45° behind the voltage. When the voltage has already changed its sign, the first thyristor still conducts for 45°. If the second one gets its pulse earlier, it has a negative voltage and cannot start. When the first one stops, at 45°, the second takes over at once. So there is no gap.
+
+One danger: if the pulse is short and is already over at 45°, the second one does not start at all. Then only one half wave flows, a dc current. This can burn a transformer. So one uses long pulses or pulse trains.
+
+With a pure resistor: φ = 0, control from 0° on. With a pure coil: from 90° on.
 
 ```remember
-**Control range: from the load angle to 180°.**
+Control works from **φ to 180°**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39727,16 +39742,31 @@ $\tan^{-1}\dfrac{50}{50} = 45°$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0° < \alpha < 45°$.**
 
 ### The idea
-With a coil the current runs on past the zero of the voltage, by the load angle. Fire earlier than that, and the other thyristor is still conducting: nothing changes.
+An **ac voltage controller** cuts away the beginning of each half wave: the thyristor starts only at the angle α. With a coil in the load the current stops later than the voltage, by the load angle:
 
-### This question
-$\tan^{-1}\dfrac{50}{50} = 45°$. Option **(A)**.
+```formula
+$$\tan\phi = \frac{\omega L}{R}$$
+```
+
+If one fires earlier than φ, the other thyristor is still conducting. Then nothing is cut, and the load gets the full sine. So control works only for α between φ and 180°.
+
+### This question, step by step
+1. $\tan\phi = \dfrac{50}{50} = 1$, $\phi = 45^\circ$.
+2. For α below 45° the voltage at the load is always the full sine. Turning α changes nothing.
+3. Not controllable: **0° to 45°**, option **(A)**.
 
 ### Why not the others
-**(B)** from 45° on control begins. **(C)**, **(D)** are within it.
+- **(B)** 45° to 135° is a part of the range where it **does** work. This is the main trap: one reads "controllable".
+- **(C)** and **(D)** also lie in the working range (45° to 180°). At 180° the output is zero.
+
+Why is control lost? The current is 45° behind the voltage. When the voltage has already changed its sign, the first thyristor still conducts for 45°. If the second one gets its pulse earlier, it has a negative voltage and cannot start. When the first one stops, at 45°, the second takes over at once. So there is no gap.
+
+One danger: if the pulse is short and is already over at 45°, the second one does not start at all. Then only one half wave flows, a dc current. This can burn a transformer. So one uses long pulses or pulse trains.
+
+With a pure resistor: φ = 0, control from 0° on. With a pure coil: from 90° on.
 
 ```remember
-**Control range: from the load angle to 180°.**
+Control works from **φ to 180°**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39916,18 +39946,34 @@ AC controller with R-L load: the control range is $\phi \le \alpha \le 180°$. B
 ', '**Answer: (C) 45° and 23 A.**
 
 ### The idea
-No voltage over the pair at any time = always one of them conducts: full sine. That holds up to α = load angle. Each thyristor then has half a sine.
+An **ac voltage controller** cuts away the beginning of each half wave: the thyristor starts only at the angle α. With a coil in the load the current stops later than the voltage, by the load angle:
+
+```formula
+$$\tan\phi = \frac{\omega L}{R}$$
+```
+
+If one fires earlier than φ, the other thyristor is still conducting. Then nothing is cut, and the load gets the full sine. So control works only for α between φ and 180°.
+
+"Voltage across the device zero all the time" means: one of the two always conducts. So no gap. The largest angle for this is just α = φ.
 
 ### This question, step by step
-1. $X = 5\ \Omega$: 45°
-2. $\dfrac{230}{7.07} = 32.5$ A; each $\div\sqrt2 = 23$ A. Option **(C)**.
+1. $X_L = 314.16\times0.016 = 5.03$ Ω. $\tan\phi = \dfrac{5.03}{5} \approx 1$: **45°**.
+2. The load current is a full sine: $\dfrac{230}{\sqrt{5^2 + 5.03^2}} = \dfrac{230}{7.09} = 32.4$ A.
+3. Each thyristor carries only one half wave: $\dfrac{32.4}{\sqrt2} = $ **23 A**.
+4. Option **(C)**.
 
 ### Why not the others
-- **(D) 32** the load''s current. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** 32 A is the load current. This is the main trap. Read: "through SCR".
+- **(A)** and **(B)** 30° has the wrong angle; 46 A is $\dfrac{230}{5}$, without the coil.
+
+Why √2 and not 2? The rms value looks at the heat. Half of the time, half of the heat. The root of ½ is 0.707. The **average** of one half wave is $\dfrac{I_{peak}}{\pi} = \dfrac{45.8}{3.14} = 14.6$ A.
+
+Check: both together: $\sqrt{22.9^2 + 22.9^2} = 32.4$ ✓.
+
+16 mH is chosen to give nearly the same ohms as the resistor.
 
 ```remember
-**One thyristor of the pair: rms ÷ √2.**
+One SCR of a pair: load rms **÷ √2**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39935,18 +39981,34 @@ No voltage over the pair at any time = always one of them conducts: full sine. T
 ', solution_md = '**Answer: (C) 45° and 23 A.**
 
 ### The idea
-No voltage over the pair at any time = always one of them conducts: full sine. That holds up to α = load angle. Each thyristor then has half a sine.
+An **ac voltage controller** cuts away the beginning of each half wave: the thyristor starts only at the angle α. With a coil in the load the current stops later than the voltage, by the load angle:
+
+```formula
+$$\tan\phi = \frac{\omega L}{R}$$
+```
+
+If one fires earlier than φ, the other thyristor is still conducting. Then nothing is cut, and the load gets the full sine. So control works only for α between φ and 180°.
+
+"Voltage across the device zero all the time" means: one of the two always conducts. So no gap. The largest angle for this is just α = φ.
 
 ### This question, step by step
-1. $X = 5\ \Omega$: 45°
-2. $\dfrac{230}{7.07} = 32.5$ A; each $\div\sqrt2 = 23$ A. Option **(C)**.
+1. $X_L = 314.16\times0.016 = 5.03$ Ω. $\tan\phi = \dfrac{5.03}{5} \approx 1$: **45°**.
+2. The load current is a full sine: $\dfrac{230}{\sqrt{5^2 + 5.03^2}} = \dfrac{230}{7.09} = 32.4$ A.
+3. Each thyristor carries only one half wave: $\dfrac{32.4}{\sqrt2} = $ **23 A**.
+4. Option **(C)**.
 
 ### Why not the others
-- **(D) 32** the load''s current. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** 32 A is the load current. This is the main trap. Read: "through SCR".
+- **(A)** and **(B)** 30° has the wrong angle; 46 A is $\dfrac{230}{5}$, without the coil.
+
+Why √2 and not 2? The rms value looks at the heat. Half of the time, half of the heat. The root of ½ is 0.707. The **average** of one half wave is $\dfrac{I_{peak}}{\pi} = \dfrac{45.8}{3.14} = 14.6$ A.
+
+Check: both together: $\sqrt{22.9^2 + 22.9^2} = 32.4$ ✓.
+
+16 mH is chosen to give nearly the same ohms as the resistor.
 
 ```remember
-**One thyristor of the pair: rms ÷ √2.**
+One SCR of a pair: load rms **÷ √2**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40688,20 +40750,34 @@ time?
 (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
 R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
 The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
-', '**Answer: (A) O-Q-R-S.**
+', '**Answer: (A).**
 
 ### The idea
-Fastest start = pedal to the floor all the way, and only at the final speed let go.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
 
-### This question
-Up to full torque (Q), at full torque to the final speed (R), then down to the load (S). Option **(A)**.
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+Shortest time means greatest acceleration at **each** speed. So the motor should always give as much torque as it is allowed to. Like a car on a race: full throttle until the wanted speed, then only as much as needed.
+
+### This question, step by step
+1. O to Q: bring the torque at once to its maximum (the speed is still zero).
+2. Q to R: speed up with the full torque.
+3. R to S: at the wanted speed reduce the torque to that of the load.
+4. **O, Q, R, S**, option **(A)**.
 
 ### Why not the others
-- **(B)** less torque. The great trap: the straight line is shorter to draw, not in time.
-- **(D)** just the load torque: no speeding up. **(C)** no torque.
+- **(D)** O, F, S follows the line of the load. There motor torque = load torque: nothing is left for the acceleration. It would take for ever. This is the main trap, since it is the "shortest way" in the picture.
+- **(B)** O, P, S uses less torque: slower.
+- **(C)** O, E, S: moves along the speed axis with zero torque. Impossible: without torque no speed.
+
+The picture shows torque and speed, not a road. A short line does not mean a short time.
+
+In reality one limits the current to about 1.5 to 2 times the rated value, for a short time. The rectangle is just this limit.
 
 ```remember
-**Time = J ∫ dω ÷ (motor − load).**
+Shortest time = always **largest gap** between motor and load.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40715,20 +40791,34 @@ time?
 (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
 R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
 The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
-', solution_md = '**Answer: (A) O-Q-R-S.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-Fastest start = pedal to the floor all the way, and only at the final speed let go.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
 
-### This question
-Up to full torque (Q), at full torque to the final speed (R), then down to the load (S). Option **(A)**.
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+Shortest time means greatest acceleration at **each** speed. So the motor should always give as much torque as it is allowed to. Like a car on a race: full throttle until the wanted speed, then only as much as needed.
+
+### This question, step by step
+1. O to Q: bring the torque at once to its maximum (the speed is still zero).
+2. Q to R: speed up with the full torque.
+3. R to S: at the wanted speed reduce the torque to that of the load.
+4. **O, Q, R, S**, option **(A)**.
 
 ### Why not the others
-- **(B)** less torque. The great trap: the straight line is shorter to draw, not in time.
-- **(D)** just the load torque: no speeding up. **(C)** no torque.
+- **(D)** O, F, S follows the line of the load. There motor torque = load torque: nothing is left for the acceleration. It would take for ever. This is the main trap, since it is the "shortest way" in the picture.
+- **(B)** O, P, S uses less torque: slower.
+- **(C)** O, E, S: moves along the speed axis with zero torque. Impossible: without torque no speed.
+
+The picture shows torque and speed, not a road. A short line does not mean a short time.
+
+In reality one limits the current to about 1.5 to 2 times the rated value, for a short time. The rectangle is just this limit.
 
 ```remember
-**Time = J ∫ dω ÷ (motor − load).**
+Shortest time = always **largest gap** between motor and load.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40762,18 +40852,32 @@ Up to full torque (Q), at full torque to the final speed (R), then down to the l
 ', '**Answer: (C) 1733.**
 
 ### The idea
-The motor does two jobs: it speeds up the mass, and it turns the load all the while.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
+
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+The energy goes into two things: speeding up the heavy rotor (kinetic energy), and turning the load all the while.
 
 ### This question, step by step
-1. Mass: $\tfrac12\cdot0.1(157.1^2-104.7^2) = 685$ J
-2. Load: $2\cdot130.9\cdot4 = 1047$ J
-3. 1733 J. Option **(C)**.
+1. $1000$ rpm = 104.72 rad/s, $1500$ rpm = 157.08 rad/s.
+2. Kinetic: $\dfrac12\times0.1\times(157.08^2 - 104.72^2) = 685$ J.
+3. Load: torque × angle. Mean speed: 130.9 rad/s, for 4 s: 523.6 rad. $2\times523.6 = 1047$ J.
+4. Sum: **1733 J**, option **(C)** (accepted 1730 to 1735).
 
 ### Why not the others
-**(A)** only the mass. **(B)** only the load. The great traps. **(D)** no.
+- **(A) 685** only the kinetic part. **(B) 1047** only the load. Both are the main trap: one forgets a half.
+- **(D) 2094** is twice the load part.
+
+A common slip in step 2: $(157.08 - 104.72)^2$. This gives only 137 J. One must take the difference of the **squares**.
+
+Another way over the torque: acceleration $\dfrac{52.36}{4} = 13.09$ rad/s². Torque: $0.1\times13.09 + 2 = 3.309$ Nm. Times 523.6 rad: 1733 J ✓. One line instead of two.
+
+The number of poles is not needed. In real life the rotor of the induction motor would also be heated while it speeds up. Here "neglect losses".
 
 ```remember
-**Straight ramp: use the mean speed.**
+Energy = **(Jα + T_L) × angle**.
 ```
 ', 'READY', 'NAT', 1730, 1735, 2, 'UNVERIFIED', 'gate-2022-63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40783,18 +40887,32 @@ The motor does two jobs: it speeds up the mass, and it turns the load all the wh
 ', solution_md = '**Answer: (C) 1733.**
 
 ### The idea
-The motor does two jobs: it speeds up the mass, and it turns the load all the while.
+**Torque balance**: what the motor gives more than the load needs speeds up the shaft.
+
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}\qquad\text{(ω in rad/s: rpm}\times\tfrac{2\pi}{60})$$
+```
+
+The energy goes into two things: speeding up the heavy rotor (kinetic energy), and turning the load all the while.
 
 ### This question, step by step
-1. Mass: $\tfrac12\cdot0.1(157.1^2-104.7^2) = 685$ J
-2. Load: $2\cdot130.9\cdot4 = 1047$ J
-3. 1733 J. Option **(C)**.
+1. $1000$ rpm = 104.72 rad/s, $1500$ rpm = 157.08 rad/s.
+2. Kinetic: $\dfrac12\times0.1\times(157.08^2 - 104.72^2) = 685$ J.
+3. Load: torque × angle. Mean speed: 130.9 rad/s, for 4 s: 523.6 rad. $2\times523.6 = 1047$ J.
+4. Sum: **1733 J**, option **(C)** (accepted 1730 to 1735).
 
 ### Why not the others
-**(A)** only the mass. **(B)** only the load. The great traps. **(D)** no.
+- **(A) 685** only the kinetic part. **(B) 1047** only the load. Both are the main trap: one forgets a half.
+- **(D) 2094** is twice the load part.
+
+A common slip in step 2: $(157.08 - 104.72)^2$. This gives only 137 J. One must take the difference of the **squares**.
+
+Another way over the torque: acceleration $\dfrac{52.36}{4} = 13.09$ rad/s². Torque: $0.1\times13.09 + 2 = 3.309$ Nm. Times 523.6 rad: 1733 J ✓. One line instead of two.
+
+The number of poles is not needed. In real life the rotor of the induction motor would also be heated while it speeds up. Here "neglect losses".
 
 ```remember
-**Straight ramp: use the mean speed.**
+Energy = **(Jα + T_L) × angle**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1730, nat_max = 1735, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40848,17 +40966,31 @@ D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
 ', '**Answer: (A) A, C, D.**
 
 ### The idea
-Push the speed up a little. If the load is then stronger than the motor, it falls back: stable.
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-A, C, D: the load line rises more (or falls less) than the motor. B: the motor wins: runs away. Option **(A)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+### This question, step by step
+1. A: motor falls, load rises. After a small push upward the load wins ✓ stable.
+2. B: both rise, the **motor** steeper. After a push the motor wins: runs away ✗.
+3. C: both rise, the **load** steeper ✓ stable.
+4. D: both fall, the motor falls faster. After a push the load is stronger ✓ stable.
+5. **A, C, D**: option **(A)**.
 
 ### Why not the others
-- **(C)** leaves out C. The great trap: a rising motor curve can be stable too.
-- **(B)**, **(D)** with B.
+- **(C)** A, D is the main trap: "both rising is unstable". Only the difference of the slopes counts.
+- **(B)** and **(D)** contain B.
+
+So only B is unstable. If you see that, the options are decided at once.
+
+Do it with a pencil: draw a short vertical line a little to the right of the crossing point. Which curve is higher there? Load higher: stable. Motor higher: unstable. No slopes, no signs. It works for each picture.
+
+A picture from daily life: a ball in a bowl and a ball on a hill. Both can lie still. But the smallest push shows the difference. A drive can never stay in point B, since there is always a small push.
 
 ```remember
-**Stable: slope of load > slope of motor (torque over speed).**
+A little to the **right**: load above motor = stable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40875,17 +41007,31 @@ D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
 ', solution_md = '**Answer: (A) A, C, D.**
 
 ### The idea
-Push the speed up a little. If the load is then stronger than the motor, it falls back: stable.
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-A, C, D: the load line rises more (or falls less) than the motor. B: the motor wins: runs away. Option **(A)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+### This question, step by step
+1. A: motor falls, load rises. After a small push upward the load wins ✓ stable.
+2. B: both rise, the **motor** steeper. After a push the motor wins: runs away ✗.
+3. C: both rise, the **load** steeper ✓ stable.
+4. D: both fall, the motor falls faster. After a push the load is stronger ✓ stable.
+5. **A, C, D**: option **(A)**.
 
 ### Why not the others
-- **(C)** leaves out C. The great trap: a rising motor curve can be stable too.
-- **(B)**, **(D)** with B.
+- **(C)** A, D is the main trap: "both rising is unstable". Only the difference of the slopes counts.
+- **(B)** and **(D)** contain B.
+
+So only B is unstable. If you see that, the options are decided at once.
+
+Do it with a pencil: draw a short vertical line a little to the right of the crossing point. Which curve is higher there? Load higher: stable. Motor higher: unstable. No slopes, no signs. It works for each picture.
+
+A picture from daily life: a ball in a bowl and a ball on a hill. Both can lie still. But the smallest push shows the difference. A drive can never stay in point B, since there is always a small push.
 
 ```remember
-**Stable: slope of load > slope of motor (torque over speed).**
+A little to the **right**: load above motor = stable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40925,17 +41071,29 @@ and comes down steeply to cross the motor curve again at B, on the falling part,
 ', '**Answer: (A) A is stable, B is unstable.**
 
 ### The idea
-Look just right of each point: who is on top? Load on top = falls back = stable.
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-Right of A: the load. Right of B: the motor. Option **(A)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+Do not use the learnt rule "the rising part of the motor curve is unstable". It holds only for a load with constant torque. Here the load has a strange curve. So test each point.
+
+### This question, step by step
+1. Point A, a little to the right: the load curve is **above** the motor (it rises more steeply). It brakes: comes back. **Stable**.
+2. Point B, a little to the right: the load has fallen steeply and lies **below** the motor. The motor wins: runs away. **Unstable**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** what one knows of a constant load (falling part stable). The great trap: this load is a strange one.
-- **(C)**, **(D)** neighbours alternate.
+- **(B)** is the main trap: exactly the usual picture, turned round. The paper was made for those who learn by heart.
+- **(C)** and **(D)**: two neighbouring crossing points can never both be stable, nor both unstable. Between them one curve is above. At one end this means "back", at the other "away".
+
+This last fact is useful: stable and unstable points always **alternate**. So test one, and you know the other.
+
+Where does the drive go if it leaves B upwards? To a third point near the synchronous speed? There the load is zero, and the motor falls to zero at 1. So it runs up close to synchronous speed.
 
 ```remember
-**Do not learn the side; compare the curves.**
+Test **each** point. Neighbours alternate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40951,17 +41109,29 @@ and comes down steeply to cross the motor curve again at B, on the falling part,
 ', solution_md = '**Answer: (A) A is stable, B is unstable.**
 
 ### The idea
-Look just right of each point: who is on top? Load on top = falls back = stable.
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-Right of A: the load. Right of B: the motor. Option **(A)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+Do not use the learnt rule "the rising part of the motor curve is unstable". It holds only for a load with constant torque. Here the load has a strange curve. So test each point.
+
+### This question, step by step
+1. Point A, a little to the right: the load curve is **above** the motor (it rises more steeply). It brakes: comes back. **Stable**.
+2. Point B, a little to the right: the load has fallen steeply and lies **below** the motor. The motor wins: runs away. **Unstable**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** what one knows of a constant load (falling part stable). The great trap: this load is a strange one.
-- **(C)**, **(D)** neighbours alternate.
+- **(B)** is the main trap: exactly the usual picture, turned round. The paper was made for those who learn by heart.
+- **(C)** and **(D)**: two neighbouring crossing points can never both be stable, nor both unstable. Between them one curve is above. At one end this means "back", at the other "away".
+
+This last fact is useful: stable and unstable points always **alternate**. So test one, and you know the other.
+
+Where does the drive go if it leaves B upwards? To a third point near the synchronous speed? There the load is zero, and the motor falls to zero at 1. So it runs up close to synchronous speed.
 
 ```remember
-**Do not learn the side; compare the curves.**
+Test **each** point. Neighbours alternate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41005,16 +41175,31 @@ The stable operating points are
 ', '**Answer: (B) P and S.**
 
 ### The idea
-Here speed is on the **upward** axis. Go a little up from each point and ask: whose torque lies further right?
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-Up from P: load further right: stable. Q: motor: unstable. R: motor. S: load: stable. Option **(B)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+Careful: here the speed is drawn **upwards** and the torque to the right. So "a little faster" means a little **higher**, and "stronger" means further to the **right**.
+
+### This question, step by step
+1. (a) P, upper part of the motor curve. A little higher: the motor torque gets smaller (to the left), the load stays. The load wins: **stable**.
+2. Q lies next to it: unstable (neighbours alternate).
+3. (b) S, the upper crossing. A little higher: the load lies further to the right. It wins: **stable**.
+4. R: unstable.
+5. **P and S**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(D)** mix the axes: the great trap. **(C)** both wrong.
+- **(A)** P and R is the main trap: in (b) the axes are read the usual way.
+- **(C)** and **(D)** contain Q: the motor below its breakdown point with a constant load. It cannot stay there.
+
+For induction motors (a) is the most important picture: with constant load only the part near the synchronous speed is usable. A crane or a lift needs constant torque. If the motor is ever slowed below the peak, it stops.
+
+In (b) the motor torque grows with the speed. This is unusual (a dc generator characteristic). The load curves even more.
 
 ```remember
-**First read what is on which axis.**
+First look: which **axis** is the speed?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41034,16 +41219,31 @@ The stable operating points are
 ', solution_md = '**Answer: (B) P and S.**
 
 ### The idea
-Here speed is on the **upward** axis. Go a little up from each point and ask: whose torque lies further right?
+**Stable or not?** Push the speed up a little in your mind. If then the load is stronger than the motor, the speed comes back: stable. If the motor is stronger, it runs away: unstable.
 
-### This question
-Up from P: load further right: stable. Q: motor: unstable. R: motor. S: load: stable. Option **(B)**.
+```formula
+stable: slope of $T_L$ > slope of $T_{motor}$ (torque over speed)
+```
+
+Careful: here the speed is drawn **upwards** and the torque to the right. So "a little faster" means a little **higher**, and "stronger" means further to the **right**.
+
+### This question, step by step
+1. (a) P, upper part of the motor curve. A little higher: the motor torque gets smaller (to the left), the load stays. The load wins: **stable**.
+2. Q lies next to it: unstable (neighbours alternate).
+3. (b) S, the upper crossing. A little higher: the load lies further to the right. It wins: **stable**.
+4. R: unstable.
+5. **P and S**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(D)** mix the axes: the great trap. **(C)** both wrong.
+- **(A)** P and R is the main trap: in (b) the axes are read the usual way.
+- **(C)** and **(D)** contain Q: the motor below its breakdown point with a constant load. It cannot stay there.
+
+For induction motors (a) is the most important picture: with constant load only the part near the synchronous speed is usable. A crane or a lift needs constant torque. If the motor is ever slowed below the peak, it stops.
+
+In (b) the motor torque grows with the speed. This is unusual (a dc generator characteristic). The load curves even more.
 
 ```remember
-**First read what is on which axis.**
+First look: which **axis** is the speed?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41265,18 +41465,30 @@ Assume that the load inductance is sufficient to ensure continuous and ripple fr
 ', '**Answer: (C) 129°.**
 
 ### The idea
-In braking the motor pushes the current and the bridge must swallow energy: its voltage is **negative**: past 90°.
+**Braking with the converter**: the motor works as a generator. Its emf drives the current, and the bridge takes the power and sends it back to the mains. For this the bridge voltage must be negative: α > 90° (inverter mode).
+
+```formula
+$$|V_{bridge}| = E - I_aR_a$$
+```
 
 ### This question, step by step
-1. $V = 10\cdot2-150 = -130$ V
-2. $\cos\alpha = \dfrac{-130}{207}$: 129°. Option **(C)**.
+1. The battery (150 V) pushes the current. 2 Ω take $10\times2 = 20$ V. For the bridge are left $150 - 20 = 130$ V.
+2. Bridge voltage: −130 V.
+3. $0.9\times230\cos\alpha = 207\cos\alpha = -130$.
+4. $\cos\alpha = -0.628$, $\alpha = $ **129°**, option **(C)**.
 
 ### Why not the others
-- **(D) 136°** forgets the 20 V. The great trap.
-- **(B)** the plus sign. **(A)** no.
+- **(D) 136°** forgets the 2 Ω: $\dfrac{-150}{207}$. This is the main trap.
+- **(B) 51°** and **(A) 44°** are $180^\circ - \alpha$: the sign is forgotten. Below 90° the bridge would give power to the motor, no braking.
+
+Look at the picture: the plus of the battery is at the bottom. So it drives the current in the same direction as the thyristors. If one sees this, the sign is clear.
+
+Where does the power go? The battery gives $150\times10 = 1500$ W. 200 W become heat in the resistor, 1300 W go back into the mains. In a train this helps the next train to start.
+
+One can also first set up the loop: $V_o = I R - E = 20 - 150$ ✓.
 
 ```remember
-**Braking: resistance helps, so the bridge takes less than E.**
+Braking: $|V| = E - IR$, angle **above 90°**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41288,18 +41500,30 @@ Assume that the load inductance is sufficient to ensure continuous and ripple fr
 ', solution_md = '**Answer: (C) 129°.**
 
 ### The idea
-In braking the motor pushes the current and the bridge must swallow energy: its voltage is **negative**: past 90°.
+**Braking with the converter**: the motor works as a generator. Its emf drives the current, and the bridge takes the power and sends it back to the mains. For this the bridge voltage must be negative: α > 90° (inverter mode).
+
+```formula
+$$|V_{bridge}| = E - I_aR_a$$
+```
 
 ### This question, step by step
-1. $V = 10\cdot2-150 = -130$ V
-2. $\cos\alpha = \dfrac{-130}{207}$: 129°. Option **(C)**.
+1. The battery (150 V) pushes the current. 2 Ω take $10\times2 = 20$ V. For the bridge are left $150 - 20 = 130$ V.
+2. Bridge voltage: −130 V.
+3. $0.9\times230\cos\alpha = 207\cos\alpha = -130$.
+4. $\cos\alpha = -0.628$, $\alpha = $ **129°**, option **(C)**.
 
 ### Why not the others
-- **(D) 136°** forgets the 20 V. The great trap.
-- **(B)** the plus sign. **(A)** no.
+- **(D) 136°** forgets the 2 Ω: $\dfrac{-150}{207}$. This is the main trap.
+- **(B) 51°** and **(A) 44°** are $180^\circ - \alpha$: the sign is forgotten. Below 90° the bridge would give power to the motor, no braking.
+
+Look at the picture: the plus of the battery is at the bottom. So it drives the current in the same direction as the thyristors. If one sees this, the sign is clear.
+
+Where does the power go? The battery gives $150\times10 = 1500$ W. 200 W become heat in the resistor, 1300 W go back into the mains. In a train this helps the next train to start.
+
+One can also first set up the loop: $V_o = I R - E = 20 - 150$ ✓.
 
 ```remember
-**Braking: resistance helps, so the bridge takes less than E.**
+Braking: $|V| = E - IR$, angle **above 90°**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41390,19 +41614,33 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
 ', '**Answer: (C) 114.62.**
 
 ### The idea
-Half speed, half back EMF. Reversed terminals: the bridge must take it.
+**Braking with the converter**: the motor works as a generator. Its emf drives the current, and the bridge takes the power and sends it back to the mains. For this the bridge voltage must be negative: α > 90° (inverter mode).
+
+```formula
+$$|V_{bridge}| = E - I_aR_a$$
+```
+
+First the emf at the new speed. Then the bridge voltage.
 
 ### This question, step by step
-1. Rated $E = 200$ V; now 100 V
-2. $-100+10 = -90$ V
-3. $\cos\alpha = \dfrac{-90}{216.1}$: 114.6°. Option **(C)**.
+1. At rated data (as a motor): $E = 210 - 10\times1 = 200$ V at 1200 rpm.
+2. At 600 rpm: half: 100 V.
+3. Braking: $100 - 10 = 90$ V. The bridge: −90 V.
+4. $0.9\times240 = 216$. $\cos\alpha = -\dfrac{90}{216} = -0.4167$.
+5. $\alpha = $ **114.62°**, option **(C)** (accepted 114.5 to 114.75).
 
 ### Why not the others
-- **(D) 119.95** −110 V. The great trap: the drop has the other sign in braking.
-- **(A)** plus. **(B)** no.
+- **(A) 65.38** is the angle without the minus sign. This is the main trap.
+- With $100 + 10 = 110$ V: 120.6°. **(D) 119.95** lies near it. In braking the emf is the source, so the drop in the armature is **taken off**.
+- Without the drop: 117.6°.
+- **(B) 109.47** has $\cos\alpha = -\dfrac13$: no clear base.
+
+A plain rule: who drives the current has the higher voltage. As a motor the converter drives: V larger than E. As a brake the motor drives: V smaller than E.
+
+"Terminals suitably reversed": a bridge lets the current flow in one direction only. To brake one has to exchange the two wires of the armature (or the field).
 
 ```remember
-**First back EMF at rated, then scale it by speed.**
+Motor: E = V − IR. Brake: V = **E − IR**.
 ```
 ', 'READY', 'NAT', 114.5, 114.75, 2, 'UNVERIFIED', 'gate-2024-65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41422,19 +41660,33 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
 ', solution_md = '**Answer: (C) 114.62.**
 
 ### The idea
-Half speed, half back EMF. Reversed terminals: the bridge must take it.
+**Braking with the converter**: the motor works as a generator. Its emf drives the current, and the bridge takes the power and sends it back to the mains. For this the bridge voltage must be negative: α > 90° (inverter mode).
+
+```formula
+$$|V_{bridge}| = E - I_aR_a$$
+```
+
+First the emf at the new speed. Then the bridge voltage.
 
 ### This question, step by step
-1. Rated $E = 200$ V; now 100 V
-2. $-100+10 = -90$ V
-3. $\cos\alpha = \dfrac{-90}{216.1}$: 114.6°. Option **(C)**.
+1. At rated data (as a motor): $E = 210 - 10\times1 = 200$ V at 1200 rpm.
+2. At 600 rpm: half: 100 V.
+3. Braking: $100 - 10 = 90$ V. The bridge: −90 V.
+4. $0.9\times240 = 216$. $\cos\alpha = -\dfrac{90}{216} = -0.4167$.
+5. $\alpha = $ **114.62°**, option **(C)** (accepted 114.5 to 114.75).
 
 ### Why not the others
-- **(D) 119.95** −110 V. The great trap: the drop has the other sign in braking.
-- **(A)** plus. **(B)** no.
+- **(A) 65.38** is the angle without the minus sign. This is the main trap.
+- With $100 + 10 = 110$ V: 120.6°. **(D) 119.95** lies near it. In braking the emf is the source, so the drop in the armature is **taken off**.
+- Without the drop: 117.6°.
+- **(B) 109.47** has $\cos\alpha = -\dfrac13$: no clear base.
+
+A plain rule: who drives the current has the higher voltage. As a motor the converter drives: V larger than E. As a brake the motor drives: V smaller than E.
+
+"Terminals suitably reversed": a bridge lets the current flow in one direction only. To brake one has to exchange the two wires of the armature (or the field).
 
 ```remember
-**First back EMF at rated, then scale it by speed.**
+Motor: E = V − IR. Brake: V = **E − IR**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 114.5, nat_max = 114.75, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41464,18 +41716,36 @@ Half speed, half back EMF. Reversed terminals: the bridge must take it.
 ', '**Answer: (B) 0.608.**
 
 ### The idea
-Back EMF goes with speed; the drop goes with torque and stays.
+A dc motor in a drive needs two facts:
+
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
 
 ### This question, step by step
-1. $E = 170$ V; at 600 rpm 102 V
-2. $+50 = 152$; $\div250 = 0.608$. Option **(B)**.
+1. Rated: $E = 220 - 20\times2.5 = 170$ V at 1000 rpm.
+2. At 600 rpm: $170\times0.6 = 102$ V.
+3. Rated torque: rated current 20 A. $V_a = 102 + 50 = 152$ V.
+4. Chopper: $D = \dfrac{152}{250} = $ **0.608**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.518** scales 220 V too. The great trap.
-- **(C)**, **(D)** no.
+- 0.408 is $\dfrac{102}{250}$: the drop is forgotten. This is the usual main trap. It is not offered.
+- 0.528 takes 60% of 220 V: $\dfrac{132}{250}$. **(A) 0.518** lies near it. The **terminal voltage** is not proportional to the speed, only the emf.
+- **(C) 0.852** and **(D) 0.902** have no clear base.
+
+The frequency of 1 kHz only decides how smooth the current is. For the mean value it is not needed.
+
+The armature resistance is large here: 50 V of 220 are lost. So one sees clearly that voltage and speed do not go together. For a large motor the drop would be only 2 to 5%.
+
+At what D would the motor just stand still with rated torque? $\dfrac{50}{250} = 0.2$.
 
 ```remember
-**Scale E only, never the terminal voltage.**
+Only **E** follows the speed. Add IR again.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41483,18 +41753,36 @@ Back EMF goes with speed; the drop goes with torque and stays.
 ', solution_md = '**Answer: (B) 0.608.**
 
 ### The idea
-Back EMF goes with speed; the drop goes with torque and stays.
+A dc motor in a drive needs two facts:
+
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
 
 ### This question, step by step
-1. $E = 170$ V; at 600 rpm 102 V
-2. $+50 = 152$; $\div250 = 0.608$. Option **(B)**.
+1. Rated: $E = 220 - 20\times2.5 = 170$ V at 1000 rpm.
+2. At 600 rpm: $170\times0.6 = 102$ V.
+3. Rated torque: rated current 20 A. $V_a = 102 + 50 = 152$ V.
+4. Chopper: $D = \dfrac{152}{250} = $ **0.608**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.518** scales 220 V too. The great trap.
-- **(C)**, **(D)** no.
+- 0.408 is $\dfrac{102}{250}$: the drop is forgotten. This is the usual main trap. It is not offered.
+- 0.528 takes 60% of 220 V: $\dfrac{132}{250}$. **(A) 0.518** lies near it. The **terminal voltage** is not proportional to the speed, only the emf.
+- **(C) 0.852** and **(D) 0.902** have no clear base.
+
+The frequency of 1 kHz only decides how smooth the current is. For the mean value it is not needed.
+
+The armature resistance is large here: 50 V of 220 are lost. So one sees clearly that voltage and speed do not go together. For a large motor the drop would be only 2 to 5%.
+
+At what D would the motor just stand still with rated torque? $\dfrac{50}{250} = 0.2$.
 
 ```remember
-**Scale E only, never the terminal voltage.**
+Only **E** follows the speed. Add IR again.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41526,17 +41814,36 @@ Back EMF goes with speed; the drop goes with torque and stays.
 ', '**Answer: (D) 0.7.**
 
 ### The idea
-Half torque = half **current**. The speed stays, so the back EMF stays.
+A dc motor in a drive needs two facts:
 
-### This question
-$E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
+
+Same speed, same field: E does not change. Half the torque: half the current. That is all.
+
+### This question, step by step
+1. Rated: $E = 150 - 20\times1 = 130$ V.
+2. Half torque: 10 A.
+3. $V_a = 130 + 10 = 140$ V.
+4. $D = \dfrac{140}{200} = $ **0.7**, option **(D)**.
 
 ### Why not the others
-- **(A) 0.4** halves everything. The great trap.
-- **(B)**, **(C)** no.
+- The main trap is "half the torque, half the voltage": $\dfrac{75}{200} = 0.375$, near **(A) 0.4**. The voltage belongs to the **speed**, not to the torque.
+- **(B) 0.5** takes 50% directly.
+- **(C) 0.6** has no clear base.
+
+A comparison: rated point: $\dfrac{150}{200} = 0.75$. Half the torque: 0.70. No load: 0.65. So from no load to full load D changes only from 0.65 to 0.75. This shows how stiff the speed of such a motor is.
+
+$L_a$ and 5 kHz: are they needed? They could decide whether the current has gaps. The time constant is $\dfrac{0.1\text{ mH}}{1} = 0.1$ ms, the period 0.2 ms. So the current swings strongly. The question says "ideal" and thinks of the mean value only.
 
 ```remember
-**Speed ↔ EMF. Torque ↔ current.**
+Speed → voltage. Torque → **current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41546,17 +41853,36 @@ $E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
 ', solution_md = '**Answer: (D) 0.7.**
 
 ### The idea
-Half torque = half **current**. The speed stays, so the back EMF stays.
+A dc motor in a drive needs two facts:
 
-### This question
-$E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
+- The **speed** sets the back emf: $E \propto$ speed (same field).
+- The **torque** sets the current: $T \propto I_a$ (same field).
+
+```formula
+$$V_a = E + I_aR_a$$
+```
+
+The converter then has to deliver this $V_a$.
+
+Same speed, same field: E does not change. Half the torque: half the current. That is all.
+
+### This question, step by step
+1. Rated: $E = 150 - 20\times1 = 130$ V.
+2. Half torque: 10 A.
+3. $V_a = 130 + 10 = 140$ V.
+4. $D = \dfrac{140}{200} = $ **0.7**, option **(D)**.
 
 ### Why not the others
-- **(A) 0.4** halves everything. The great trap.
-- **(B)**, **(C)** no.
+- The main trap is "half the torque, half the voltage": $\dfrac{75}{200} = 0.375$, near **(A) 0.4**. The voltage belongs to the **speed**, not to the torque.
+- **(B) 0.5** takes 50% directly.
+- **(C) 0.6** has no clear base.
+
+A comparison: rated point: $\dfrac{150}{200} = 0.75$. Half the torque: 0.70. No load: 0.65. So from no load to full load D changes only from 0.65 to 0.75. This shows how stiff the speed of such a motor is.
+
+$L_a$ and 5 kHz: are they needed? They could decide whether the current has gaps. The time constant is $\dfrac{0.1\text{ mH}}{1} = 0.1$ ms, the period 0.2 ms. So the current swings strongly. The question says "ideal" and thinks of the mean value only.
 
 ```remember
-**Speed ↔ EMF. Torque ↔ current.**
+Speed → voltage. Torque → **current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41613,17 +41939,26 @@ $E = 130$; $+10 = 140$; $\div200 = 0.7$. Option **(D)**.
 ', '**Answer: (C) 4 Hz.**
 
 ### The idea
-With constant flux the torque depends only on the **rotor''s** frequency. At standstill the rotor has the whole supply frequency.
+At constant flux the torque depends only on the **slip frequency** $f_r = s\,f$, that is on how fast the rotor falls behind the field. For small slip it is proportional to it.
 
-### This question
-Rated: 4% of 50 = 2 Hz. Twice the torque: 4 Hz. Option **(C)**.
+### This question, step by step
+1. Rated torque: $f_r = 0.04\times50 = 2$ Hz.
+2. Twice the torque: $f_r = 4$ Hz.
+3. At the start the rotor stands. So the slip is 1, and the slip frequency is the full supply frequency.
+4. So the supply must have **4 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 2 Hz** rated torque only. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 2 Hz** gives only the rated torque. This is the main trap.
+- **(B) 5** and **(A) 10** Hz have no clear base.
+
+Is this not wonderful? With 50 Hz directly a motor takes six times the current and gives perhaps 1.5 times the torque. With 4 Hz (and about $\dfrac{4}{50}$ of the voltage) it takes only about twice the current and gives twice the torque. The whole advantage of a converter is in this question.
+
+How does one start in practice? The converter begins with 2 to 4 Hz and then raises the frequency slowly. The rotor follows, always the same few hertz behind.
+
+At low frequency the voltage must be raised a little, because of the stator resistance. "Neglected" excuses us from this.
 
 ```remember
-**That is why an inverter starts softly with full force.**
+At the start: supply frequency = **slip frequency**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41631,17 +41966,26 @@ Rated: 4% of 50 = 2 Hz. Twice the torque: 4 Hz. Option **(C)**.
 ', solution_md = '**Answer: (C) 4 Hz.**
 
 ### The idea
-With constant flux the torque depends only on the **rotor''s** frequency. At standstill the rotor has the whole supply frequency.
+At constant flux the torque depends only on the **slip frequency** $f_r = s\,f$, that is on how fast the rotor falls behind the field. For small slip it is proportional to it.
 
-### This question
-Rated: 4% of 50 = 2 Hz. Twice the torque: 4 Hz. Option **(C)**.
+### This question, step by step
+1. Rated torque: $f_r = 0.04\times50 = 2$ Hz.
+2. Twice the torque: $f_r = 4$ Hz.
+3. At the start the rotor stands. So the slip is 1, and the slip frequency is the full supply frequency.
+4. So the supply must have **4 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 2 Hz** rated torque only. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 2 Hz** gives only the rated torque. This is the main trap.
+- **(B) 5** and **(A) 10** Hz have no clear base.
+
+Is this not wonderful? With 50 Hz directly a motor takes six times the current and gives perhaps 1.5 times the torque. With 4 Hz (and about $\dfrac{4}{50}$ of the voltage) it takes only about twice the current and gives twice the torque. The whole advantage of a converter is in this question.
+
+How does one start in practice? The converter begins with 2 to 4 Hz and then raises the frequency slowly. The rotor follows, always the same few hertz behind.
+
+At low frequency the voltage must be raised a little, because of the stator resistance. "Neglected" excuses us from this.
 
 ```remember
-**That is why an inverter starts softly with full force.**
+At the start: supply frequency = **slip frequency**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41675,17 +42019,26 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
 ', '**Answer: (B) 133.3 V, 16.7 Hz.**
 
 ### The idea
-Peak torque at standstill: total leakage reactance = rotor resistance. At 50 Hz it is 3 Ω; needed is 1: so a third of the frequency.
+The largest torque comes at the slip $s_m = \dfrac{R_2}{X}$ (X = both leakage reactances together). At the start the slip is 1. So we need $X = R_2$. The reactance becomes smaller with the frequency. So lower the frequency until it fits.
 
-### This question
-16.7 Hz, 133.3 V. Option **(B)**.
+### This question, step by step
+1. At 50 Hz: $X = 1.5 + 1.5 = 3$ Ω.
+2. Needed: 1 Ω, a **third**.
+3. Frequency: $\dfrac{50}{3} = 16.7$ Hz.
+4. V/f constant: $\dfrac{400}{3} = 133.3$ V. Option **(B)**.
 
 ### Why not the others
-- **(C)** one reactance only (1 ÷ 1.5). The great trap.
-- **(A)**, **(D)** no.
+- **(C)** 266.6 V, 33.3 Hz uses only one reactance: $\dfrac{1}{1.5}$. This is the main trap.
+- **(A)** and **(D)** come from the slip of the 1400 rpm: $\dfrac{100}{1500}$ of 50 Hz is about 3 Hz. The speed is not needed.
+
+Is the voltage for the options even necessary? In all four V and f have the same ratio of 8. So only one of them has to be calculated.
+
+And how large is this torque? The same as the maximum at 50 Hz, since the flux is the same. The whole curve has only slid to the left, until its peak stands at zero speed.
+
+Without a converter one would reach this with an additional rotor resistance: $1 + 2 = 3$ Ω. But only with slip rings.
 
 ```remember
-$f = 50\cdot\dfrac{R_r''}{X_s+X_r''}$, **V in step.**
+Start with the peak: $f = f_{rated}\times\dfrac{R_2}{X_1 + X_2}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41697,17 +42050,26 @@ Neglect stator resistance and core and rotational losses of the motor. The motor
 ', solution_md = '**Answer: (B) 133.3 V, 16.7 Hz.**
 
 ### The idea
-Peak torque at standstill: total leakage reactance = rotor resistance. At 50 Hz it is 3 Ω; needed is 1: so a third of the frequency.
+The largest torque comes at the slip $s_m = \dfrac{R_2}{X}$ (X = both leakage reactances together). At the start the slip is 1. So we need $X = R_2$. The reactance becomes smaller with the frequency. So lower the frequency until it fits.
 
-### This question
-16.7 Hz, 133.3 V. Option **(B)**.
+### This question, step by step
+1. At 50 Hz: $X = 1.5 + 1.5 = 3$ Ω.
+2. Needed: 1 Ω, a **third**.
+3. Frequency: $\dfrac{50}{3} = 16.7$ Hz.
+4. V/f constant: $\dfrac{400}{3} = 133.3$ V. Option **(B)**.
 
 ### Why not the others
-- **(C)** one reactance only (1 ÷ 1.5). The great trap.
-- **(A)**, **(D)** no.
+- **(C)** 266.6 V, 33.3 Hz uses only one reactance: $\dfrac{1}{1.5}$. This is the main trap.
+- **(A)** and **(D)** come from the slip of the 1400 rpm: $\dfrac{100}{1500}$ of 50 Hz is about 3 Hz. The speed is not needed.
+
+Is the voltage for the options even necessary? In all four V and f have the same ratio of 8. So only one of them has to be calculated.
+
+And how large is this torque? The same as the maximum at 50 Hz, since the flux is the same. The whole curve has only slid to the left, until its peak stands at zero speed.
+
+Without a converter one would reach this with an additional rotor resistance: $1 + 2 = 3$ Ω. But only with slip rings.
 
 ```remember
-$f = 50\cdot\dfrac{R_r''}{X_s+X_r''}$, **V in step.**
+Start with the peak: $f = f_{rated}\times\dfrac{R_2}{X_1 + X_2}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41737,17 +42099,31 @@ $f = 50\cdot\dfrac{R_r''}{X_s+X_r''}$, **V in step.**
 ', '**Answer: (B) 45.0 A.**
 
 ### The idea
-No losses: the locked motor is a pure coil. More volts: more. More hertz: less.
+A locked motor without losses is only a coil (leakage reactance). The current in a coil: $I = \dfrac{V}{2\pi fL}$. So it goes up with the voltage and **down** with the frequency.
 
-### This question
-$50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
+### This question, step by step
+1. $I = 50\times\dfrac{236}{230}\times\dfrac{50}{57}$.
+2. $= 50\times1.026\times0.877 = $ **45.0 A**, option **(B)**.
+
+```watchout
+The official key gives marks to all for this question, without a reason. With the data as printed the answer is 45.0 A.
+```
 
 ### Why not the others
-- **(A) 58.5** upside down. The great trap.
-- **(C)**, **(D)** one factor each wrong.
+- **(A) 58.5** multiplies by $\dfrac{57}{50}$: more frequency, more current. This is the main trap.
+- **(C) 42.7** divides by the voltage ratio.
+- **(D) 55.6** has both turned round.
+
+So the four options are all combinations: × or ÷ for each of the two. Two short thoughts decide: more voltage → more current. More frequency → less.
+
+Estimate: +2.6% and −12%: together about −10%: 45 ✓.
+
+If the resistance were not neglected, the change would be smaller: only the reactance grows.
+
+57 Hz is a strange number. It was perhaps meant for a supply of 60 Hz with some tolerance.
 
 ```remember
-**Coil current ∝ V/f.**
+Locked rotor: **I ∝ V/f**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41755,17 +42131,31 @@ $50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
 ', solution_md = '**Answer: (B) 45.0 A.**
 
 ### The idea
-No losses: the locked motor is a pure coil. More volts: more. More hertz: less.
+A locked motor without losses is only a coil (leakage reactance). The current in a coil: $I = \dfrac{V}{2\pi fL}$. So it goes up with the voltage and **down** with the frequency.
 
-### This question
-$50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
+### This question, step by step
+1. $I = 50\times\dfrac{236}{230}\times\dfrac{50}{57}$.
+2. $= 50\times1.026\times0.877 = $ **45.0 A**, option **(B)**.
+
+```watchout
+The official key gives marks to all for this question, without a reason. With the data as printed the answer is 45.0 A.
+```
 
 ### Why not the others
-- **(A) 58.5** upside down. The great trap.
-- **(C)**, **(D)** one factor each wrong.
+- **(A) 58.5** multiplies by $\dfrac{57}{50}$: more frequency, more current. This is the main trap.
+- **(C) 42.7** divides by the voltage ratio.
+- **(D) 55.6** has both turned round.
+
+So the four options are all combinations: × or ÷ for each of the two. Two short thoughts decide: more voltage → more current. More frequency → less.
+
+Estimate: +2.6% and −12%: together about −10%: 45 ✓.
+
+If the resistance were not neglected, the change would be smaller: only the reactance grows.
+
+57 Hz is a strange number. It was perhaps meant for a supply of 60 Hz with some tolerance.
 
 ```remember
-**Coil current ∝ V/f.**
+Locked rotor: **I ∝ V/f**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41795,18 +42185,27 @@ $50\cdot\dfrac{236}{230}\cdot\dfrac{50}{57} = 45$ A. Option **(B)**.
 ', '**Answer: (D) 14.95.**
 
 ### The idea
-At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the full 100 V, line has √3 times the phase current.
+At the start: slip 1, the motor is a fixed impedance. At another frequency only the **reactances** change. And the motor is connected in **delta**: careful with line and phase.
 
 ### This question, step by step
-1. $Z = |11.11+j3.29| = 11.59\ \Omega$
-2. $8.63\cdot\sqrt3 = 14.95$ A. Option **(D)**.
+1. Reactance at 10 Hz: $16.44\times\dfrac{10}{50} = 3.288$ Ω. Resistance: $5.39 + 5.72 = 11.11$ Ω.
+2. $Z = \sqrt{11.11^2 + 3.288^2} = 11.59$ Ω.
+3. Delta: each phase has the full 100 V: $\dfrac{100}{11.59} = 8.63$ A.
+4. Line: $8.63\times\sqrt3 = $ **14.95 A**, option **(D)**.
 
 ### Why not the others
-- **(B) 8.63** the phase. **(A)** star. The great traps.
-- **(C)** no.
+- **(B) 8.63** is the phase current. This is the main trap.
+- **(C) 8.73** keeps the reactance of 50 Hz (and is a line current).
+- **(A) 4.98** treats the motor as star connected.
+
+So each option stands for one slip. If your result is among the options, it is not yet a proof!
+
+The voltage of 100 V at 10 Hz is more than V/f constant (80 V would be). This is the boost for the resistance.
+
+Compare: directly at 400 V, 50 Hz: $Z = 19.8$ Ω, phase 20.2 A, line 35 A.
 
 ```remember
-**Delta: at the end · √3.**
+Delta: phase voltage = line voltage, line current = **√3 ×** phase current.
 ```
 ', 'READY', 'NAT', 14.8, 15.1, 2, 'UNVERIFIED', 'gate-2019-47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41814,18 +42213,27 @@ At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the 
 ', solution_md = '**Answer: (D) 14.95.**
 
 ### The idea
-At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the full 100 V, line has √3 times the phase current.
+At the start: slip 1, the motor is a fixed impedance. At another frequency only the **reactances** change. And the motor is connected in **delta**: careful with line and phase.
 
 ### This question, step by step
-1. $Z = |11.11+j3.29| = 11.59\ \Omega$
-2. $8.63\cdot\sqrt3 = 14.95$ A. Option **(D)**.
+1. Reactance at 10 Hz: $16.44\times\dfrac{10}{50} = 3.288$ Ω. Resistance: $5.39 + 5.72 = 11.11$ Ω.
+2. $Z = \sqrt{11.11^2 + 3.288^2} = 11.59$ Ω.
+3. Delta: each phase has the full 100 V: $\dfrac{100}{11.59} = 8.63$ A.
+4. Line: $8.63\times\sqrt3 = $ **14.95 A**, option **(D)**.
 
 ### Why not the others
-- **(B) 8.63** the phase. **(A)** star. The great traps.
-- **(C)** no.
+- **(B) 8.63** is the phase current. This is the main trap.
+- **(C) 8.73** keeps the reactance of 50 Hz (and is a line current).
+- **(A) 4.98** treats the motor as star connected.
+
+So each option stands for one slip. If your result is among the options, it is not yet a proof!
+
+The voltage of 100 V at 10 Hz is more than V/f constant (80 V would be). This is the boost for the resistance.
+
+Compare: directly at 400 V, 50 Hz: $Z = 19.8$ Ω, phase 20.2 A, line 35 A.
 
 ```remember
-**Delta: at the end · √3.**
+Delta: phase voltage = line voltage, line current = **√3 ×** phase current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.8, nat_max = 15.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41855,17 +42263,31 @@ At 10 Hz the reactances are a fifth; the resistances stay. Delta: phase has the 
 ', '**Answer: (B) 760.**
 
 ### The idea
-V/f the same: flux the same. Same torque: the same slip **in rpm**, not in percent.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-$1000-960 = 40$; $800-40 = 760$. Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+### This question, step by step
+1. 50 Hz, 6 poles: field 1000 rpm. Rotor 960: **40 rpm** behind.
+2. 20% less: 40 Hz and 80% voltage: V/f the same.
+3. Field: 800 rpm.
+4. Constant torque: again 40 rpm behind: **760 rpm**, option **(B)**.
 
 ### Why not the others
-- **(C) 768** 4% again. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 768** keeps the slip of 4%: $800\times0.96$. This is the main trap. It is also simply 80% of 960.
+- **(D) 800** is the field.
+- **(A) 720** takes 80 rpm behind.
+
+Which one is right, 40 rpm or 4%? Think of the rotor: for the same torque it needs the same current, and for this the same change of flux in its bars. This change depends on how many turns per minute it is behind. So rpm.
+
+In frequency: 2 Hz in the rotor, before and after. $\dfrac{120\times(40 - 2)}{6} = 760$ ✓. Always the fastest way.
+
+The 4 HP, 415 V are not needed. "Neglecting the stator leakage impedance" means: the flux is exactly constant.
+
+The output power falls to $\dfrac{760}{960} = 79\%$.
 
 ```remember
-**V/f control: the curve slides, parallel.**
+V/f and torque constant: **rpm behind** stays.
 ```
 ', 'READY', 'NAT', 760, 760, 2, 'UNVERIFIED', 'gate-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41873,17 +42295,31 @@ $1000-960 = 40$; $800-40 = 760$. Option **(B)**.
 ', solution_md = '**Answer: (B) 760.**
 
 ### The idea
-V/f the same: flux the same. Same torque: the same slip **in rpm**, not in percent.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-$1000-960 = 40$; $800-40 = 760$. Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+### This question, step by step
+1. 50 Hz, 6 poles: field 1000 rpm. Rotor 960: **40 rpm** behind.
+2. 20% less: 40 Hz and 80% voltage: V/f the same.
+3. Field: 800 rpm.
+4. Constant torque: again 40 rpm behind: **760 rpm**, option **(B)**.
 
 ### Why not the others
-- **(C) 768** 4% again. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 768** keeps the slip of 4%: $800\times0.96$. This is the main trap. It is also simply 80% of 960.
+- **(D) 800** is the field.
+- **(A) 720** takes 80 rpm behind.
+
+Which one is right, 40 rpm or 4%? Think of the rotor: for the same torque it needs the same current, and for this the same change of flux in its bars. This change depends on how many turns per minute it is behind. So rpm.
+
+In frequency: 2 Hz in the rotor, before and after. $\dfrac{120\times(40 - 2)}{6} = 760$ ✓. Always the fastest way.
+
+The 4 HP, 415 V are not needed. "Neglecting the stator leakage impedance" means: the flux is exactly constant.
+
+The output power falls to $\dfrac{760}{960} = 79\%$.
 
 ```remember
-**V/f control: the curve slides, parallel.**
+V/f and torque constant: **rpm behind** stays.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 760, nat_max = 760, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41917,17 +42353,28 @@ Stator resistance, magnetizing reactance and core loss of the motor are neglecte
 ', '**Answer: (C) 100 V and 12.5 Hz.**
 
 ### The idea
-Peak torque at standstill: total reactance = rotor resistance: from 4 Ω down to 1.
+The peak of the torque lies at the slip $\dfrac{R_2}{X}$. It shall lie at the start (slip 1). So X must become equal to $R_2$. This is done by lowering the frequency.
 
-### This question
-A quarter: 12.5 Hz, 100 V. Option **(C)**.
+### This question, step by step
+1. At 50 Hz: $X = 2 + 2 = 4$ Ω.
+2. Needed: 1 Ω, a **quarter**.
+3. $f = 12.5$ Hz, $V = 100$ V. Option **(C)**.
 
 ### Why not the others
-- **(B)** one reactance only. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** 200 V, 25 Hz uses only one of the two reactances. This is the main trap.
+- **(A)** 400 V, 50 Hz: at the full voltage the start torque is smaller. "More voltage, more torque" is wrong here, because the reactance is also larger.
+- **(D)** has no base.
+
+GATE asked the same in 2008 with other numbers (1.5 and 1 Ω: a third). The way does not change:
+
+```formula
+$$f_{start} = f_{rated}\times\frac{R_2''}{X_1 + X_2''}$$
+```
+
+How large is the gain? At 50 Hz the start torque is $\dfrac{2}{\frac{1}{0.25} + 0.25} = 0.47$ of the peak. With 12.5 Hz it is the full peak: more than twice. And the current: at 50 Hz $\dfrac{231}{\sqrt{17}} = 56$ A, at 12.5 Hz $\dfrac{57.7}{\sqrt2} = 41$ A. Less current and more torque.
 
 ```remember
-**Same question as GATE 2008 Q60, new numbers.**
+Add **both** reactances. Fraction = $R_2 \div X$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41939,17 +42386,28 @@ Stator resistance, magnetizing reactance and core loss of the motor are neglecte
 ', solution_md = '**Answer: (C) 100 V and 12.5 Hz.**
 
 ### The idea
-Peak torque at standstill: total reactance = rotor resistance: from 4 Ω down to 1.
+The peak of the torque lies at the slip $\dfrac{R_2}{X}$. It shall lie at the start (slip 1). So X must become equal to $R_2$. This is done by lowering the frequency.
 
-### This question
-A quarter: 12.5 Hz, 100 V. Option **(C)**.
+### This question, step by step
+1. At 50 Hz: $X = 2 + 2 = 4$ Ω.
+2. Needed: 1 Ω, a **quarter**.
+3. $f = 12.5$ Hz, $V = 100$ V. Option **(C)**.
 
 ### Why not the others
-- **(B)** one reactance only. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** 200 V, 25 Hz uses only one of the two reactances. This is the main trap.
+- **(A)** 400 V, 50 Hz: at the full voltage the start torque is smaller. "More voltage, more torque" is wrong here, because the reactance is also larger.
+- **(D)** has no base.
+
+GATE asked the same in 2008 with other numbers (1.5 and 1 Ω: a third). The way does not change:
+
+```formula
+$$f_{start} = f_{rated}\times\frac{R_2''}{X_1 + X_2''}$$
+```
+
+How large is the gain? At 50 Hz the start torque is $\dfrac{2}{\frac{1}{0.25} + 0.25} = 0.47$ of the peak. With 12.5 Hz it is the full peak: more than twice. And the current: at 50 Hz $\dfrac{231}{\sqrt{17}} = 56$ A, at 12.5 Hz $\dfrac{57.7}{\sqrt2} = 41$ A. Less current and more torque.
 
 ```remember
-**Same question as GATE 2008 Q60, new numbers.**
+Add **both** reactances. Fraction = $R_2 \div X$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
