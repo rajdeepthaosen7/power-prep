@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 240">
+<rect x="10.0" y="120.0" width="460.0" height="100.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.1" stroke-width="0"/>
+<line x1="10.0" y1="120.0" x2="470.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="20.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">material 1</text>
+<text x="20.0" y="208.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">material 2</text>
+<rect x="60.0" y="104.0" width="130.0" height="32.0" rx="0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<line x1="100.0" y1="104.0" x2="142.0" y2="104.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="150.0,104.0 142.0,107.6 142.0,100.4" fill="#1f9d55"/>
+<line x1="150.0" y1="136.0" x2="108.0" y2="136.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="100.0,136.0 108.0,132.4 108.0,139.6" fill="#1f9d55"/>
+<line x1="70.0" y1="74.0" x2="172.0" y2="74.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,74.0 172.0,77.6 172.0,70.4" fill="#e5484d"/>
+<line x1="70.0" y1="166.0" x2="172.0" y2="166.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,166.0 172.0,169.6 172.0,162.4" fill="#e5484d"/>
+<text x="125.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E<tspan dy="4" font-size="78%">1t</tspan></text>
+<text x="125.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E<tspan dy="4" font-size="78%">2t</tspan></text>
+<text x="125.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">loop: no net work</text>
+<ellipse cx="350.0" cy="106.0" rx="52.0" ry="11.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<ellipse cx="350.0" cy="134.0" rx="52.0" ry="11.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<line x1="298.0" y1="106.0" x2="298.0" y2="134.0" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="402.0" y1="106.0" x2="402.0" y2="134.0" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="350.0" y1="100.0" x2="350.0" y2="56.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="350.0,48.0 353.6,56.0 346.4,56.0" fill="#8e4ec6"/>
+<line x1="350.0" y1="192.0" x2="350.0" y2="150.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="350.0,142.0 353.6,150.0 346.4,150.0" fill="#8e4ec6"/>
+<text x="364.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">D<tspan dy="4" font-size="78%">1n</tspan></text>
+<text x="364.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">D<tspan dy="4" font-size="78%">2n</tspan></text>
+<text x="350.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">box: in = out</text>
+</svg>

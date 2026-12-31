@@ -1,0 +1,7 @@
+title: "Fields Chapter 2 rewritten from the basics, for GATE mock 2"
+lines:
+  - "Conductors, image charges, dielectrics, borders and capacitance now start from one idea: in a metal charges run, in an insulator they only lean. 14 pictures and 27 worked examples."
+  - "Each capacitance formula is built in four steps, and GATE questions of 2008 to 2019 are used as examples."
+links:
+  - chapter: electromagnetic-fields/conductors-dielectrics-capacitance
+prs: []
