@@ -2204,7 +2204,7 @@ The way it found is beautiful. The past is far from now. So to show that somethi
 
 Yesterday he missed a call and lost the job. He wants to imagine a different **yesterday**. But the past form is already used up for dreams about today. So he takes **one more step back**:
 
-- *If I **had answered**, I **would have got** the job.* (I did not, and I did not.)
+- *If I **had answered**, I **would have got** the job.* (I did not answer, and I did not get it.)
 
 ![Each step away from the truth is one step back for both verbs](fig:gs2-ladder)
 
@@ -3725,6 +3725,8 @@ The new officer checks every bill twice (1), scolds nobody but never leaves a fa
 Three small pictures of one person.
 :::find
 The word that suits each picture.
+:::idea
+Think of the store officer with his tea, the clean record, and the referee. Who does what?
 :::step Picture 1: hard to satisfy about small things
 fastidious
 :::step Picture 2: not one fault in the work
@@ -3733,6 +3735,7 @@ impeccable
 impartiality
 :::answer
 **1 fastidious, 2 impeccable, 3 impartiality.** The opposite of picture 3 would have been *nepotism*.
+:::remember **Fussy, faultless, fair: three different good officers.**
 ```
 
 ```example On the road
@@ -3741,6 +3744,8 @@ Water has covered the road (1). A tree lies across it (2). By evening the rain g
 Four moments in one evening.
 :::find
 The word for each.
+:::idea
+Go back to flood night. What came over the road, what stood in front, what grew weaker, who could not wait?
 :::step 1: waves have come over the road
 inundated
 :::step 2: something stands in front
@@ -3751,6 +3756,7 @@ abated
 restive
 :::answer
 **1 inundated, 2 obstacle, 3 abated, 4 restive.**
+:::remember **Restive is restless, never restful.**
 ```
 
 ```example Between two friends
@@ -3759,6 +3765,8 @@ Rina copied Jyoti''s poem (1). Jyoti was hurt, but took no revenge (2). Rina cam
 One quarrel, start to end.
 :::find
 The word for each step.
+:::idea
+It is Mridul''s first week once more: the copied work, no revenge, a small voice, and friends again.
 :::step 1: kidnapping an idea
 plagiarism
 :::step 2: seizing back
@@ -3769,6 +3777,7 @@ contrite
 amicable
 :::answer
 **1 plagiarism, 2 reprisal (there was none), 3 contrite, 4 amicable.**
+:::remember **Contrite is the voice, reprisal is the fist, amicable is the handshake.**
 ```
 
 ## In the exam hall: a word you have never seen
@@ -3890,6 +3899,8 @@ Do not look them up. See the picture and choose the meaning: (1) to throw in the
 Four pictures.
 :::find
 The situation each picture is like.
+:::idea
+Draw each one in your head for two seconds. Then ask when a person could be in such a picture.
 :::step 1: a boxer''s helper throws the towel into the ring: the fight is over
 to give up
 :::step 2: a storm, but only as big as a teacup
@@ -3900,6 +3911,7 @@ to share the same trouble
 to do things in the wrong order
 :::answer
 **1 give up, 2 fuss about nothing, 3 share the same trouble, 4 wrong order.** If you got even two from the picture alone, the method works for you.
+:::remember **Picture first, meaning second.**
 ```
 
 ## How the exam asks it
@@ -3910,495 +3922,436 @@ to do things in the wrong order
 
 Later, take the practice set **Tea-stall sayings: meet them again**. It puts every saying of this page into a new situation.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-words'), 1, 'Synonyms and antonyms', '## What these questions test
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-words'), 1, 'Synonyms and antonyms', 'You have met about seventy hard words in the story of the flood season. Good. But APSC almost never repeats a word. The next paper will bring new ones. So this lesson is not about more words. It is about **how to walk up to a stranger**.
+
+There are two things to know about a stranger: **what he is made of**, and **who is standing beside him pretending to be him**. The first is word parts. The second is the wrong options.
 
 ```definition
-- A **synonym** is a word with the **same** (or nearly the same) meaning: *big – large*.
-- An **antonym** is a word with the **opposite** meaning: *big – small*.
+**Synonym:** a word with nearly the same meaning: *big, large*. **Antonym:** a word with the opposite meaning: *big, small*.
 ```
 
-APSC asks 4 to 9 of these in every GS paper (APGCL 2023: 5, AEGCL 2023: 8, APDCL 2023: 8). The words are often hard (*monticule, consanguinity, menagerie*), so you cannot rely on having met every one. This lesson gives you three tools: **word parts** (so you can work out a word you have not seen), **the way the options are built** (so you can avoid the traps), and **the list of words APSC has already asked**, each with the reason it means what it means.
+## Part 1: You already own the parts
 
-## Part 1: How English words are built
+**First** people had short words for near things: *foot, blood, friend*. **Then** came things that had no short word: *something that catches your feet*, *being of the same blood*. **The new idea** was to build: take a few Latin blocks and put them together like bricks. A few hundred blocks made many thousands of words.
 
-Most long English words are made of parts borrowed from Latin and Greek:
+You do not have to learn the blocks. You use them every day without noticing. Look at the middle column. You know every word there.
 
-```definition
-**prefix** (in front) + **root** (the core meaning) + **suffix** (at the end, usually tells the part of speech)
-*in* (not) + *leg* (read) + *ible* (able to be) = **illegible**: not able to be read.
-```
-
-Why this helps: there are only a few hundred common parts, but they build tens of thousands of words. If you know *bene* = good, you can guess *benefit, benevolent, benefactor, beneficial* without having learnt each one.
-
-### Prefixes
-
-| Prefix | Meaning | Examples |
+| Block | You already know | So a stranger opens |
 |---|---|---|
-| **in-, il-, im-, ir-** | not | *invisible, illegible, impeccable, irregular* |
-| **un-, dis-, non-** | not, opposite of | *unviable, dislike, non-literate* |
-| **a-, an-** | without | *atheist, anarchy, amoral* |
-| **anti-, contra-** | against | *antidote, contradict* |
-| **mal-, mis-** | bad, wrongly | *malevolent, misuse* |
-| **bene-, eu-** | good, well | *benevolent, eulogy* (good words about someone) |
-| **pre-, ante-** | before | *predict, antedate* |
-| **post-** | after | *postpone, post-war* |
-| **re-** | back, again | *reprisal* (paying back), *rehearsal* |
-| **sub-** | under | *submit* (put under), *submarine* |
-| **inter-** | between | *international* |
-| **trans-** | across | *transport* |
-| **com-, con-, co-** | together, with | *consanguinity* (blood together), *cooperate* |
-| **ex-, e-** | out | *exodus* (way out), *emigrate* |
-| **omni-** | all | *omniscient, omnipresent* |
-| **mono-, uni-** | one | *monologue, unique* |
-| **poly-, multi-** | many | *polygon, multilingual* |
+| *ped*, foot | **ped**al, **ped**estrian | im**ped**iment: something at your feet, a hindrance |
+| *spect*, look | **spect**acles, in**spect** | **spect**ator: one who watches |
+| *dict*, say | **dict**ation, **dict**ionary | contra**dict**: say the opposite; pre**dict**: say before |
+| *ver*, true | **ver**ify, **ver**dict | **ver**acity: truth |
+| *mot / mob*, move | **mot**or, **mob**ile | im**mob**ile: not moving |
+| *viv / vit*, life | sur**viv**e, **vit**amin | **viv**id: full of life |
+| *mort*, death | post-**mort**em | im**mort**al: never dies |
+| *pos / pon*, put | post**pon**e, de**pos**it | im**pos**e: put on somebody |
+| *ject*, throw | in**ject**ion, pro**ject**or | con**ject**ure: throwing bits together, a guess |
+| *cide*, kill | insecti**cide** | regi**cide**: killing a king |
+| *amic*, friend | **ami**able | **amic**able: friendly |
+| *sangu*, blood | **sangu**ine (red cheeks, so hopeful) | con**sangu**inity: same blood |
 
-### Roots
+### The front block turns the direction
 
-| Root | Meaning | Examples |
-|---|---|---|
-| **sangui / sang** | blood | *consanguinity, sanguine* (once: ruddy-faced, hopeful) |
-| **cede / cess** | go, stop going | *cessation* (a stopping), *recede, procession* |
-| **ver** | true | *veracity, verify, verdict* |
-| **leg / lect** | read; choose | *legible, lecture, elect* |
-| **dict** | say | *predict, contradict, dictionary* |
-| **viv / vit** | life | *vivid, vital, survive* |
-| **mort** | death | *mortal, mortuary* |
-| **pathy** | feeling | *sympathy, apathy* |
-| **phil** | love | *philanthropist, philosophy* |
-| **mis / phob** | hate / fear | *misogynist, acrophobia* |
-| **cide** | killing | *regicide, pesticide* |
-| **pon / pos** | put, place | *postpone, impose* |
-| **ped / pod** | foot | *impediment* (something at your feet), *pedestrian* |
-| **mont** | mountain, hill | *monticule, mountain* |
-| **prim** | first | *primordial, primary* |
-| **amic / ami** | friend | *amicable, amiable* |
-| **pecc** | sin, fault | *impeccable* (no fault), *peccadillo* |
-| **pen / pun** | punish, regret | *penitent, penalty, punish* |
+The block in front works like a road sign. Think of five signs only.
 
-### Suffixes tell you the part of speech
+- **NOT:** *in-, il-, im-, ir-, un-, dis-, a-*. ***Il**legible*: not readable. ***Im**peccable*: not one sin, so perfect. ***A**theist*: without God. (Why four forms? Say *in-legible* quickly. The tongue makes it *il-legible* by itself.)
+- **BACK or AGAIN:** *re-*. ***Re**prisal*: seizing back, revenge. ***Re**hearsal*: hearing again.
+- **OUT and IN:** *ex-, e-* and *in-, im-*. ***Ex**odus*: the road out. ***E**migrant* goes out, ***im**migrant* comes in.
+- **TOGETHER:** *con-, com-, co-*. ***Co**operate*: work together.
+- **GOOD and BAD:** *bene-, eu-* and *mal-, mis-*. A ***bene**fit* is good for you, ***mal**aria* was once thought to be bad air.
 
-| Suffix | Makes a | Example |
-|---|---|---|
-| -tion, -sion, -ity, -ism, -ment, -ness, -ance | noun | *cessation, veracity, nepotism, impediment* |
-| -ous, -ful, -ive, -able, -ible, -al, -ic | adjective | *licentious, tentative, illegible, primordial* |
-| -ize / -ise, -ify, -ate | verb | *eulogize, verify, ameliorate* |
-| -ly | adverb | *quickly* |
-
-## Part 2: How the options are built, and the traps
-
-A synonym or antonym question has one right answer and three distractors. The distractors are made in a few fixed ways. Knowing them is worth marks.
-
-```remember
-**The four traps**
-1. **The look-alike:** a word that sounds or looks like the question word but means something else. *Illegible → Illegal*, *Menagerie → Managing committee*, *Veracity → Various*.
-2. **The synonym in an antonym question** (and the antonym in a synonym question). For the antonym of *Rancid*, the options include *Stale* and *Rotten*, which are synonyms.
-3. **The near-opposite of another meaning.** For the antonym of *Cessation* (stopping), *Continuing* is close, but the exact opposite of *stopping* is *starting*: **Commencement**.
-4. **The wrong part of speech.** The answer must be the same part of speech as the question word. *Stupor* is a noun; *Active* is an adjective, so it cannot be the answer.
-```
-
-### The method
-
-1. Say what the word means in your own words (or work it out from its parts).
-2. For an antonym, **first find the synonym in your head**, then its opposite.
-3. Cross out look-alikes and the wrong part of speech.
-4. If two options are left, choose the one that matches the **strength and kind** of the meaning (*dwindling* = growing smaller **gradually**, the exact opposite of *burgeoning* = growing **quickly**).
-
-```example Antonym with a synonym trap (APDCL 2023)
-Antonym of **Stupor**: (A) Energy (B) Lethargy (C) Vigour (D) Active
-:::given
-Stupor = a dazed, sleepy, half-conscious state (root *stup* = stunned, as in *stupid, stupefy*).
-:::find
-Its opposite.
-:::step Lethargy is a synonym (trap 2); Active is an adjective (trap 4)
-A or C
-:::step The official key takes the word for lively strength of body and mind
-Vigour
-:::answer
-**(C) Vigour.** *Energy* is close; in the exam follow the key''s choice, *vigour*, the fullest opposite of a dull, heavy state.
-```
-
-```example Antonym by exact strength (AEGCL 2023)
-Antonym of **Burgeoning**: (A) Minimising (B) Dwindling (C) Increasing (D) Disappearing
-:::given
-Burgeoning = growing or spreading quickly (a *burgeon* is a bud that opens).
-:::find
-The opposite: becoming smaller.
-:::step Increasing is a synonym; Disappearing is complete loss, not a process
-A or B
-:::step "Minimising" is something someone does to a thing; "dwindling" is something that happens by itself, like burgeoning
-Dwindling
-:::answer
-**(B) Dwindling.**
-```
-
-## Part 3: Every word APSC has asked (2023 papers), with the reason
-
-Learn each with its **story**: the reason sticks better than the bare meaning.
-
-| Word | Meaning | Why (parts or story) | Opposite |
-|---|---|---|---|
-| **Plagiarism** | stealing someone''s ideas or writing and passing them off as your own | Latin *plagiarius* = a kidnapper | originality |
-| **Licentious** | immoral, without moral control | *licence* taken too far: doing whatever you like | chaste, moral |
-| **Reprisal** | retaliation, revenge | *re* (back) + *prise* (take): taking back | forgiveness |
-| **Nepotism** | favouring your relatives in jobs | Latin *nepos* = nephew (popes gave posts to "nephews") | **impartiality** |
-| **Illegible** | cannot be read | *il* (not) + *leg* (read) + *ible* | **readable**, legible |
-| **Penitent** | sorry for having done wrong | root *pen* = regret, punish (*penance*) | **remorseful** (synonym); unrepentant (opposite) |
-| **Monticule** | a small hill | *mont* (hill) + *-cule* (small, as in *molecule*) | – |
-| **Primordial** | existing from the very beginning; basic, elementary | *prim* (first) + *ordiri* (begin) | modern |
-| **Veracity** | truthfulness | *ver* (true) | falsehood |
-| **Burgeoning** | growing fast | *burgeon* = bud | **dwindling** |
-| **Cessation** | a stopping, an end | *cess* (stop going) | **commencement** |
-| **Consanguinity** | blood relationship | *con* (together) + *sanguis* (blood) | **estrangement** (being cut off) |
-| **Rancid** | stale and bad-smelling (oil, butter) | Latin *rancere* = to stink | **fresh** |
-| **Stupor** | a dazed, half-conscious state | *stup* = stunned | **vigour** |
-| **Amicable** | friendly | *amic* = friend | **hostile** |
-| **Impeccable** | perfect, without fault | *im* (not) + *pecc* (sin, fault) | **imperfect** |
-| **Defy** | openly resist, refuse to obey | *de* (away) + *fy* (trust): withdraw your loyalty | **submit**, obey |
-| **Impediment** | an obstacle | *im* (in) + *ped* (foot): something that catches your feet | **hindrance** (synonym); aid |
-| **Menagerie** | a collection of wild animals kept for show | French *ménage* = household (animals kept by a household) | – |
-| **Conjecture** | a guess without proof | *con* (together) + *ject* (throw): throwing ideas together | **guess** (synonym); certainty |
-| **Glean** | collect bit by bit; obtain (information) slowly | first meant picking up grain left after the harvest | **obtain** (synonym); scatter |
-| **Feasible** | possible, practical | French *faisable* = can be done | **unviable** (APSC PWD JE 2023) |
-| **Obstacle** | something in the way | *ob* (against) + *stare* (stand) | **barrier** (synonym); help |
+A few more you will recognise: *pre-* before (**pre**paid), *post-* after (**post**-paid), *sub-* under (**sub**way), *trans-* across (**trans**former: the form is carried across), *inter-* between (**inter**national), *omni-* all (**omni**bus, a carriage for all, today''s *bus*), *mono-* one, *multi-, poly-* many, *anti-* against.
 
 ```watchout
-**Similar-looking words that are not related:** *illegible* (cannot be read) vs *illegal* (against the law) vs *ineligible* (not qualified). *Menagerie* (animals) vs *manager*. *Veracity* (truth) vs *voracity* (greed for food). *Penitent* (sorry) vs *pertinent* (relevant).
+Blocks are a **hint**, not a proof. I tried them on 47 new exam words, and they helped with about ten. *Impediment* begins with *im-*, but here it means *in*, not *not*. So always check with the sentence and with the colour of the word: does it smell good or bad?
 ```
 
-## Part 4: High-frequency words for practice
+### The last block shows the seat
 
-These are common in APSC, SSC and state papers. Each is grouped with its family so one word teaches you three.
+*-tion, -ity, -ism, -ment, -ness, -ance* name a **thing**. *-ous, -ful, -ive, -able, -al* **describe** a thing. *-ize, -ify, -ate* are **acts**. *-ly* tells **how**.
 
-| Word | Synonym | Antonym | Hint |
-|---|---|---|---|
-| Abundant | plentiful | scarce | *abound* = overflow |
-| Ameliorate | improve | worsen | *melior* = better |
-| Benevolent | kind | malevolent | *bene* / *male* + *vol* (wish) |
-| Candid | frank | evasive | *candidus* = white, clear |
-| Deplore | condemn | praise | *plore* = weep |
-| Diligent | hard-working | lazy | |
-| Ephemeral | short-lived | permanent | *hemera* = day: lasting a day |
-| Frugal | thrifty | extravagant | |
-| Gregarious | sociable | reserved | *greg* = flock (*congregation*) |
-| Lethargic | sluggish | energetic | |
-| Lucid | clear | obscure | *luc* = light |
-| Obstinate | stubborn | flexible | |
-| Opulent | rich | poor | *ops* = wealth |
-| Placid | calm | agitated | *plac* = please (*placate*) |
-| Prudent | wise, careful | rash | |
-| Reticent | quiet, reserved | talkative | *tacit* = silent |
-| Sanguine | hopeful | pessimistic | (see *sangui*) |
-| Tranquil | peaceful | turbulent | |
-| Vindictive | revengeful | forgiving | *vindicta* = revenge |
-| Zenith | peak | nadir | |
-| Abortive | unsuccessful | successful | |
-| Salutary | beneficial | harmful | *salus* = health |
-| Pertinent | relevant | irrelevant | |
-| Daunt | discourage | encourage | |
-| Rebuke / berate | scold | praise | |
-| Eulogize | praise | criticize | *eu* (good) + *logy* (words) |
+So *veracity* must be a thing (truth, not *true*), and *licentious* must describe somebody. This alone throws out an option now and then.
 
-## How the exam asks it
+## Part 2: The people who pretend
+
+Put yourself in the examiner''s chair. You have the word **ILLEGIBLE** and the right answer *readable* for its opposite. You need three wrong options that will tempt a tired candidate. What do you take?
+
+1. **Someone with a similar face.** *Illegal*, *ineligible*. They only look alike.
+2. **A brother in the wrong queue.** In a question about the **opposite**, you offer the **same** meaning. For the opposite of *rancid* (bad oil) you write *stale* and *rotten*. The candidate knows the word, is happy, and marks the brother.
+3. **A neighbour.** Nearly right, but not exactly.
+4. **Someone who cannot sit in that seat.** For the opposite of *stupor*, a thing, you offer *active*, a describing word.
+
+Now go back to your own chair. You know what he did. So:
+
+- Say the meaning **in your own simple word**. For an opposite, say the same meaning first, then turn it.
+- Strike out the similar face, the brother in the wrong queue, and the one who cannot sit there.
+- Between the last two, choose the one of the **same size and kind**.
+
+```example The brother in the wrong queue (APDCL 2023)
+Opposite of **STUPOR**: (A) Energy (B) Lethargy (C) Vigour (D) Active
+:::given *stupor*: Mridul after two nights without sleep, awake but switched off
+:::find the opposite
+:::idea First your own word: *dazed sleepiness*. Turn it: *being fully alive and strong*.
+:::step Which option is a brother in the wrong queue?
+*Lethargy* = heavy sleepiness: out
+:::step Who cannot sit here?
+*Stupor* is a thing; *active* describes: out
+:::step Same size: a heavy, dull state of the whole body.
+its opposite is lively strength of body and mind
+:::answer **(C) Vigour**
+*Energy* is a near neighbour, and the choice is a close one. The key took *vigour*.
+:::remember **Opposite question: hunt for the hidden synonym first, and strike it out.**
+```
+
+```example The same size and kind (AEGCL 2023)
+Opposite of **BURGEONING**: (A) Minimising (B) Dwindling (C) Increasing (D) Disappearing
+:::given *burgeoning*: buds opening everywhere, growing fast by itself
+:::find the opposite
+:::idea A bud grows by itself. So we need something that gets smaller **by itself**, little by little.
+:::step The brother.
+*Increasing*: out
+:::step Who does it?
+*Minimising* needs somebody who makes it small: out
+:::step How far?
+*Disappearing* is gone completely; too much
+:::answer **(B) Dwindling**: smaller and smaller, like a candle
+:::remember **Match the size and the manner, not only the direction.**
+```
+
+The best known neighbour trap: the opposite of **cessation** (stopping) is not *continuing*. A thing that stops was running before; the opposite of stopping is **starting**: **commencement** (AEGCL 2023).
+
+## Part 3: One more story, for the words that other papers love
+
+These words come often in papers of this level (SSC, state services). Do as before: read, guess the bold word from what happens, then look below.
+
+> Two brothers share an old tea garden near Jorhat. The elder, Dhiren, is **gregarious**. His veranda is never empty. The younger, Naren, is **reticent**: ask him three questions and you get one word.
+>
+> The garden was once at its **zenith**. There was **opulent** furniture, a car from England, and tea in **abundant** crops. Now it has reached its **nadir**. The bushes are old and the workers have become **lethargic**.
+>
+> Their aunt, a **benevolent** old lady, wants to **ameliorate** things. She calls both. "I will be **candid**," she says. "Dhiren, you talk. Naren, you are **obstinate**. I **deplore** this war over a cow shed."
+>
+> For Naren is also a little **vindictive**: since the cow shed he has not eaten at his brother''s table. But he is **diligent**, up at four every day, and he has made a plan so **lucid** that even the cook understands it. A **prudent** plan too: old bushes out in three parts, not all at once.
+>
+> Dhiren reads it twice. That night, for the first time, he **eulogizes** his brother before the guests. Outside, the garden lies **tranquil** under the moon, and the pond is **placid**.
+
+**What is inside the words**
+
+- **Gregarious** hides *grex*, a **flock**. He likes to live in the flock. (*Congregation* is the same flock, in a church.) Near: sociable.
+- **Reticent** has *tacere*, to be **silent**. Near: reserved. The two brothers are opposites.
+- **Zenith** and **nadir** came from Arab astronomers. *Zenith* is the point of the sky right **above your head**, *nadir* the point **opposite**, under your feet. So: the highest and the lowest time.
+- **Opulent** comes from *ops*, **wealth**. Rich in a way that everyone can see.
+- **Abundant** has *unda*, the **wave**, which you met in *inundate*. So much that it flows over. Near: plentiful. Opposite: scarce.
+- **Lethargic** comes from **Lethe**, a river in Greek stories. Whoever drank from it forgot everything. Near: sluggish. Opposite: energetic.
+- **Benevolent** = *bene* (good) + *volens* (wishing). She **wishes you well**. Turn one block and you get **malevolent**, wishing you harm.
+- **Ameliorate** has *melior*, **better**. To make a bad thing better. Near: improve. Opposite: worsen.
+- **Candid** comes from *candidus*, **white**. In Rome a man who asked for votes wore a white robe, so he was a *candidate*. Candid talk has no dark spots. Near: frank.
+- **Obstinate** = he **stands** firm **against** you and will not move. Near: stubborn. Opposite: flexible.
+- **Deplore** has *plorare*, to **weep**. A thing so bad that you could weep over it. Near: condemn.
+- **Vindictive** comes from *vindicta*, **revenge**. Opposite: forgiving.
+- **Diligent** comes from a word for **loving** and valuing. You work hard on what you care for. Opposite: lazy.
+- **Lucid** has *lux*, **light**. You can see through it. Near: clear. Opposite: obscure, dark.
+- **Prudent** is a short form of *provident*: he **sees ahead**. Near: wise, careful. Opposite: rash.
+- **Eulogize** = *eu* (good) + *logos* (word). To speak **good words** about someone. Near: praise.
+- **Tranquil** and **placid** both mean calm. *Tranquil* is mostly for a place or a mind, *placid* for water, or a person who is hard to anger. Opposites: turbulent, agitated.
+
+```example Meet them again
+Which word fits? (1) He gave the police a clear account, step by step. (2) She never forgets an insult, and pays it back. (3) He bought insurance before the flood season. (4) She knows everybody in the lane by name. Choose from: gregarious, prudent, lucid, vindictive.
+:::given four small pictures
+:::find the word for each
+:::idea Do not search for a dictionary meaning. Ask who in the tea garden story would do this.
+:::step 1: light falls through it
+lucid
+:::step 2: revenge
+vindictive
+:::step 3: he saw ahead
+prudent
+:::step 4: she lives in the flock
+gregarious
+:::answer **1 lucid, 2 vindictive, 3 prudent, 4 gregarious**
+:::remember **A word belongs to a person in a story. Meet the person, and the word comes.**
+```
+
+## Where the asked words live
+
+If one of these feels cold, do not learn the line. Go back to its scene in *Start here: the hard words, told as one story*.
+
+| Asked in 2023 | Home word | Scene |
+|---|---|---|
+| plagiarism, penitent, reprisal | stealing ideas, sorry, revenge | 1 |
+| nepotism ↔ impartiality, veracity, impeccable ↔ imperfect, licentious, consanguinity ↔ estrangement | favouring relatives, truth, faultless, immoral, blood tie | 2 |
+| stupor ↔ vigour, obstacle, impediment, monticule, menagerie, rancid ↔ fresh, glean | daze, barrier, hindrance, small hill, animals, bad oil, gather slowly | 3 |
+| cessation ↔ commencement | stopping | 4 |
+| feasible ↔ unviable, burgeoning ↔ dwindling, conjecture | can be done, growing, guess | 5 |
+| amicable ↔ hostile, defy ↔ submit | friendly, refuse to obey | 6 |
+| illegible ↔ readable, primordial | cannot be read, from the first beginning | 8 |
+
+## Short summary for the exam
 
 ```remember
-- Break an unknown word into prefix + root + suffix: *in-leg-ible*, *con-sangu-inity*, *im-ped-iment*.
-- For an antonym, find the synonym in your head first, then its opposite.
-- Cross out look-alikes, synonyms in an antonym question, and the wrong part of speech.
-- Choose the exact opposite: *stopping → starting*, *growing fast → dwindling*.
-- Every 2023 APSC word: plagiarism, licentious, reprisal, nepotism, illegible, penitent, monticule, primordial, veracity, burgeoning, cessation, consanguinity, rancid, stupor, amicable, impeccable, defy, impediment, menagerie, conjecture, glean.
+- Own word first. Opposite question: same meaning first, then turn it.
+- Four pretenders: similar face, brother in the wrong queue, near neighbour, wrong seat.
+- Match the size: *burgeoning* ↔ *dwindling*, *cessation* ↔ *commencement*, *stupor* ↔ *vigour*.
+- Front blocks: not (*il-, im-*), back (*re-*), out (*ex-*), together (*con-*), good (*bene-, eu-*), bad (*mal-*). Only a hint.
+- Unknown word: put it in a sentence, feel good or bad, look inside, strike out, mark one.
 ```
 
-**Typical APSC question:** The antonym of BURGEONING is (A) flourishing (B) dwindling (C) growing (D) spreading. Answer: (B).
-
-**Probable question:** The synonym of AMELIORATE is (A) worsen (B) improve (C) delay (D) imitate. Answer: (B); *melior* = better.
+**Typical APSC question:** The antonym of BURGEONING is (A) flourishing (B) dwindling (C) growing (D) spreading. Answer: (B). The other three are all brothers in the wrong queue.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-idioms'), 1, 'Idioms, one-word substitution, collective nouns, spellings', '## What this lesson covers
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-idioms'), 1, 'Idioms, one-word substitution, collective nouns, spellings', 'Four kinds of question live here: **sayings**, **one word for many**, **names of groups** and **spelling**. In the three APSC papers of 2023 they were 24 questions. They are often called "memory questions", and people learn long lists for them at night.
 
-Four kinds of "memory" questions: **idioms and phrases**, **one-word substitution**, **collective nouns** and **spellings**. In the 2023 APSC GS papers they were 16 questions together. Pure memory is tiring, so each section gives you a **reason or a pattern** to hang the words on: the story behind an idiom, the root behind a one-word answer, the rule behind a spelling.
+Let us not do that. Each of the four has a reason inside, and we will use the reason.
 
-## Part 1: Idioms and phrases
+## Part 1: More sayings, at the same tea stall
 
-```definition
-An **idiom** is a group of words whose meaning is **different from the meanings of its single words**. *To burn one''s fingers* has nothing to do with fire: it means to suffer because you meddled in something.
+The sayings that APSC has asked are in the lesson *Sayings (idioms) at the tea stall*. You know the habit from there: **see the picture, then ask what situation it is like.** Here are the other common ones, as the talk goes on.
+
+> "Ratan, the panchayat wants to buy a **white elephant**," says Mira. "A fountain! Water costs money, and it will stand dry."
+>
+> "The chairman **has an axe to grind**. His brother sells fountains. I **smelt a rat** when he smiled."
+>
+> "Somebody must speak in the meeting. But who will **bell the cat**?"
+>
+> "Bina will. She does not **beat about the bush**. Last year she **took the bull by the horns** and asked for the accounts. The clerk had to **face the music**, and he was in **hot water** for months."
+>
+> "And her husband? Will he not **throw cold water** on it?"
+>
+> "He **is all at sea** in such things. But his **Achilles'' heel** is his wife. He never says no to her."
+
+- **A white elephant.** The kings of Siam gave a white elephant to a man they wanted to ruin. He could not refuse it, could not make it work, and had to feed it. A **costly, useless thing**.
+- **To have an axe to grind.** A stranger praises a boy so sweetly that the boy turns the grindstone for his axe the whole morning. The praise had a purpose. A **selfish motive**.
+- **To smell a rat.** The cat''s nose moves; nothing can be seen yet. To **suspect** something.
+- **To bell the cat.** The mice have a fine plan: hang a bell on the cat. Only, who will do it? To **take the risk for all**.
+- **To beat about the bush.** Hunters'' men beat round the bush to drive out the birds; they never go in. To **avoid the main point**.
+- **To take the bull by the horns.** To **face the difficulty** straight.
+- **To face the music.** To **accept the punishment** or the bad result.
+- **In hot water.** In **trouble**. **To throw cold water** on a plan: to **discourage** it. The fire of the plan goes out.
+- **All at sea.** No land on any side. **Confused**.
+- **Achilles'' heel.** His mother dipped the baby Achilles in a magic river so that nothing could wound him. But she held him by the heel, and there he stayed soft. The **one weak point**.
+
+> "They say the engineer **left no stone unturned** to find a cheaper fountain," says Ratan.
+>
+> "A **wild goose chase**," says Mira. "And he came at the **eleventh hour**, just **in the nick of time** for the vote. If they fight now, it only **adds fuel to the fire**. I wish they would **bury the hatchet**."
+>
+> "Bina **hit the nail on the head** yesterday: *We cannot **make both ends meet**, and you want a fountain!*"
+>
+> "Ha! And who told the newspaper? You did not **spill the beans**?"
+>
+> "Don''t **pull my leg**. I open my mouth **once in a blue moon**. The boy next door has **cried wolf** so often that nobody believes him either. **Keep your fingers crossed**, Ratan. If she wins, it will be a **red-letter day**. And whoever **shows the white feather** today, I will not serve him tea."
+
+- **To leave no stone unturned.** To **try every way**. Even under the last stone he looked.
+- **A wild goose chase.** You run, it flies. A **useless search**.
+- **At the eleventh hour.** In the Bible, a farmer still hires men at the eleventh hour of a twelve-hour day. At the **last moment**.
+- **In the nick of time.** A *nick* is a small cut that marks the exact point on a stick. **Just in time**.
+- **To add fuel to the fire.** To **make it worse**.
+- **To bury the hatchet.** Native Americans buried their axe when they made peace. To **end a quarrel**.
+- **To hit the nail on the head.** To say **exactly the right thing**.
+- **To make both ends meet.** The two ends of the year, or of a short rope, must touch. To **live within one''s income**.
+- **To spill the beans.** To **let out a secret**.
+- **To pull someone''s leg.** To **tease** him.
+- **Once in a blue moon.** **Very rarely**.
+- **To cry wolf.** The shepherd boy who shouted "Wolf!" for fun. To give a **false alarm**.
+- **To keep one''s fingers crossed.** To **hope for luck**.
+- **A red-letter day.** Old calendars printed the feast days in red. A **happy, important day**.
+- **To show the white feather.** A fighting cock with a white feather was thought to be of bad blood. To **show fear**.
+
+## Part 2: One word for many
+
+**First** people said it in full: *a man who has gone out of his own country to live in another*. Clear, but nobody can say that ten times a day. **So** the blocks were put together again, and one word carried it all: *emigrant*.
+
+That is why the answer can often be **read** from its blocks. Go family by family.
+
+### The family of rule: who holds the stick?
+
+*-cracy* and *-archy* mean **rule**. Put in front the one who rules:
+
+*Demo*cracy: the people. *Auto*cracy: one man, by himself (**auto**, self, as in *automatic*). *Bureau*cracy: the office desk (*bureau* is a desk). *Theo*cracy: God''s men. *Mon*archy: one, a king. *Olig*archy: a few. *An*archy: **nobody**, *an-* is "without".
+
+### The family of killing: who died?
+
+*-cide*: *homi*cide (a human), *sui*cide (oneself), *regi*cide (a king), *patri*cide (father), *matri*cide (mother), *fratri*cide (brother), *infanti*cide (a baby), *geno*cide (a whole people), *pesti*cide (pests).
+
+### The family of fear, and the family of study
+
+*-phobia*: *acro*phobia (heights; an **acro**bat works there), *hydro*phobia (water; **hydro**power), *claustro*phobia (closed rooms), *xeno*phobia (strangers).
+
+*-logy*: *ornitho*logy (birds), *entomo*logy (insects), *anthropo*logy (humans), *seismo*logy (earthquakes).
+
+### The family of "all"
+
+*Omni*: *omniscient* knows all (**sci**ence), *omnipresent* is present everywhere, *omnipotent* can do all (**pot**ential), *omnivorous* eats all (de**vour**).
+
+### The family of places
+
+*-ary, -ery*: *avi*ary (birds; **avi**ation), *api*ary (bees), *gran*ary (grain), *armo*ury (arms), *nurs*ery (young plants or children), *mortu*ary (the dead; **mort**al).
+
+### People in one place: ask what they are doing
+
+This was APDCL 2023: *people attending a public meeting*.
+
+- They **listen**: **audience** (*audio*).
+- They **look**: **spectators** (*spectacles*). A cricket match has spectators.
+- They **pray**: **congregation**.
+- They **break windows**: **mob**.
+
+At a meeting you mainly listen. So: **audience**.
+
+### People on the road: ask who moves, and which way
+
+- A whole crowd goes **out**: **exodus**, the road out. (APDCL 2023: *going out by a large number of people*.)
+- One leaves **his** country: **emigrant**, *e-* is *out*. The country that receives him calls him an **immigrant**, *im-* is *in*. It is the same man, seen from two doors.
+- Anybody or any bird moves from place to place: **migration**. The word does not tell the number.
+- He ran away from war or danger: **refugee**.
+
+```example Why not migration? (APDCL 2023)
+One word for: "Going out or leaving by a large number of people." (Exodus / Migration / Immigration / Emigration)
+:::given two facts in the phrase: *going out*, *a large number*
+:::find the word that holds both
+:::idea Take the phrase as a checklist. A right answer must tick every item on it.
+:::step *Immigration* comes in.
+✗ direction
+:::step *Emigration* goes out, but one person can do it. *Migration* tells neither.
+✗ number
+:::step *Exodus*: out, and in a crowd.
+✓ ✓
+:::answer **Exodus**
+:::remember **Every word of the phrase must be found in the answer.**
 ```
 
-Why idioms exist: most began as a real picture or event. Once you know the picture, the meaning follows. That is why the "story" column below matters.
+### Tricks with words
+
+This time from the mouth of a poet:
+
+- *Peter Piper picked a peck of pickled peppers.* The same sound at the **start**: **alliteration** (APDCL 2023). You can hear *letter* in al**liter**ation.
+- *Cat, hat.* The same sound at the **end**: **rhyme**.
+- *The bicycle cannot stand, it is **two-tired***. A joke on two meanings: **pun**.
+- *Bitter sweet. Deafening silence.* Two enemies side by side: **oxymoron**.
+- *Brave **like** a lion.* A comparison that says *like*: **simile**. *He **is** a lion.* It does not say it: **metaphor**.
+- *The wind **howled**.* A thing behaves like a living being: **personification**.
+- *I told you a **million** times.* Big talk: **hyperbole**.
+- *Buzz, hiss, bang.* The word makes the noise itself: **onomatopoeia**.
+- A fire station burns down. The opposite of what should be: **irony**.
+
+### A few people you may meet
+
+> In our lane lives a **philanthropist** who loves mankind and gives; next door a **misanthrope** who hates it and shuts his gate. One man is an **atheist**, he says there is no God. His wife is an **agnostic**, she says, "I do not know." Their son is a **somnambulist**, he walks in his sleep. A **glutton** eats too much, and a **gullible** man buys his empty tins. The new clerk is a **novice**. He had to give an **extempore** speech, without preparation. He wrote his own life, an **autobiography**; when somebody else writes it, it is a **biography**. He is **incorrigible**, nobody can correct him, but he is not **invincible**, for his mother defeats him daily. He signs no letter, so they are **anonymous**. For snake poison there is an **antidote** in the health centre. A list of books is a **catalogue**; at the end of a book it is a **bibliography**. And on one old tomb you can read an **epitaph**.
+
+*Philo* is love and *mis-* is hate; both stand before *anthropos*, man. *Somnus* is sleep, *ambulare* to walk (as in *ambulance*).
+
+```watchout
+**Look at the seat.** *Excessive love for money* is a **thing**, so the answer must be a thing: **avarice** (APDCL 2023). *Greedy* has the right meaning, but it describes a person. Try: "*Avarice* is a sin" ✓, "*Greedy* is a sin" ✗.
+```
+
+## Part 3: Names of groups
+
+A lot of sheep, a lot of soldiers, a lot of stars. *A lot* is easy, but it shows nothing. So people gave each group a name that shows **how it looks or behaves**. Take a walk and look.
+
+- **On the water:** fish swim together, turn together, like children in line: a **school** of fish (APGCL 2023). Ships: a **fleet**.
+- **In the air:** birds, and sheep on the ground, stay close and soft: a **flock**. Bees come like a brown cloud: a **swarm**.
+- **In the forest:** wolves hunt as a team: a **pack**. Lions walk as if they own the place: a **pride**. Owls sit in a row with serious faces, like old members: a **parliament**. Squirrels build a round nest called a *dray* or *drey*: a **dray** of squirrels. Crows: a **murder**, an old and dark joke.
+- **At home:** cattle: a **herd**. Puppies born together: a **litter**. Keys, grapes, flowers: a **bunch**.
+- **In town:** thieves: a **gang**. Sailors: a **crew**. Judges sit on one: a **bench**.
+- **Far away:** mountains: a **range**. Stars: a **galaxy**.
+
+AEGCL 2023 asked which one is wrong: *a flock of wolves, a pride of lions, a parliament of owls, a dray of squirrels*. See the picture: do wolves walk softly like sheep? **A flock of wolves** is wrong; they are a *pack*.
+
+**Troop or troupe?** French has one word for a band of people. English took it twice. The soldiers got the short, hard one: **troop**. The artists kept the longer, French-looking one: **troupe** of actors (APGCL 2023).
+
+## Part 4: Spelling
+
+**First** English was written as it sounded, everyone in his own way. **Then** it took thousands of words from French, Latin and Greek, and kept their old clothes. That is why spelling looks mad. But a word from a family still shows its **family face**. So:
+
+**Do not look at the four options first.** They are made to confuse your eye. Cover them. **Build the word from its blocks.** Write it. Then look for your own spelling.
+
+```example Hear it again (AEGCL 2023)
+Choose the correct spelling: Rihearsel / Riharsel / Rehearsel / Rehearsal
+:::given a word for practising before a show
+:::find the right spelling
+:::idea What do you do in it? You let them **hear** it **again**.
+:::step Again + hear.
+re + hear
+:::step The ending of a thing that is done, as in *arriv**al**, propos**al**, refus**al***.
+-sal
+:::answer **Rehearsal**
+:::remember ***re-hear-sal*: hear it again.**
+```
+
+| Asked | Build it |
+|---|---|
+| **Danseuse** (AEGCL) | French *danser* + *euse*, woman: like *masseuse* |
+| **Sanctimonious** (AEGCL) | *sanctimony*, y to i, + *ous*: like *harmonious* |
+| **Massacre** (AEGCL) | *mass* + *acre*: a **mass** of dead on one **acre** of land (only a memory picture, not its history) |
+| **Fahrenheit** (APDCL) | a man''s name, German: *Fahr-en-heit*. *Fahren* is to travel, with its silent *h* |
+| **Tentative** (APDCL) | from *tent-*, to try, as in at**tempt**: *ten-ta-tive*, a first try |
+| **Benefitted** (APDCL) | see below |
+
+### Four rules, each with its reason
+
+**1. When to double.** Say *hoping* and *hopping*. The double letter keeps the vowel **short**. In a long word we double only if the **stress sits on that last part**, because only there the vowel needs protection: *re**FER** → refe**rr**ed, oc**CUR** → occu**rr**ed, be**GIN** → begi**nn**ing*. But ***VIS**it → visited, **TAR**get → targeted*.
+
+By this rule *BENefit* gives **benefited**. *Benefitted* is also used and accepted. APDCL 2023 offered *Benefeted, **Benefitted**, Benifited, Benifiited*: only one of them is a word at all. Take what is right **among the four**.
+
+**2. i before e, but not after c.** For the sound *ee*: *bel**ie**ve, f**ie**ld*; after c: *rec**ei**ve, c**ei**ling*. A few do as they like: *seize, weird, protein*.
+
+**3. The silent e goes** when a vowel comes, for its work is done: *hope → hoping, write → writing*. Before a consonant it stays: *hopeful*. (Naughty ones: *argument, truly*.)
+
+**4. y turns into i** after a consonant: *happy → happiness, carry → carried*. After a vowel it stays: *play → played*.
+
+### Words that trip everybody
+
+Do not learn them. Look at the one hard place and give it a picture.
+
+- **Accommodate** has room for two pairs: **cc** and **mm**. **Committee** has many members: **mm, tt, ee**.
+- **Embarrass**: two red cheeks **rr**, two **ss**. **Harass**: only one *r*.
+- **Necessary**: one **c**ollar, two **s**leeves. **Occurrence**: like *occurred*, two and two. **Millennium**: two *l*, two *n* (*mille*, thousand, + *annus*, year).
+- **Separate** has **a rat** in it. **Definitely** has **finite** in it. **Government** still **governs**. **Environment** has **iron**.
+- **Pronunciation** (not *pronoun-*). **Mischievous** (three parts, not four). **Maintenance** (not *maintain-*). **Privilege** (no *d*).
+- **Conscience** = *con* + **science**. **Rhythm** has no *a, e, i, o, u* at all. **Bureaucracy** begins with the French desk, *bureau*.
+- Also look once at: *questionnaire, recommend, surveillance, guarantee, foreign, liaison, entrepreneur, perseverance, independence, existence*.
+
+## Short summary for the exam
 
 ```remember
-**Method:** never translate word by word. Ask "what picture does this paint, and what situation is it like?" Then pick the option that describes the **situation**, not the literal action. In APSC papers, one option is usually the literal meaning (*To burn one''s fingers → to get burnt on the hands*): that is the trap.
+- **Saying:** see the picture, strike out the literal option.
+- **One word:** the phrase is a checklist; every item must be ticked, and the seat must fit (*avarice*, not *greedy*).
+- *Audience* listens, *spectators* look, *congregation* prays, *mob* breaks. *Exodus* = out, in a crowd. *Emigrant* out, *immigrant* in. *Alliteration* = same start.
+- **Groups:** *school* of fish, *pack* of wolves, *pride* of lions, *parliament* of owls, *dray* of squirrels, *troupe* of actors, *troop* of soldiers.
+- **Spelling:** cover the options, build from blocks: *re-hear-sal, dans-euse, sanctimon-ious, Fahr-en-heit, ten-ta-tive, mass-acre*. Double only under stress.
 ```
 
-### Idioms asked by APSC (2023)
-
-| Idiom | Meaning | The picture behind it |
-|---|---|---|
-| **A square peg in a round hole** | a person **unsuitable** for his job or place | a square piece will not fit a round hole |
-| **To turn over a new leaf** | to **change one''s behaviour for the better** | "leaf" = a page; start a clean page |
-| **To read between the lines** | to understand the **hidden meaning** | the real message is in the blank space, not the printed lines |
-| **Between the devil and the deep sea** | in a **dilemma**: both choices are bad | sailors'' slang: the "devil" was a hard-to-reach seam on the ship''s side near the water; caulking it left you between it and the sea |
-| **To burn one''s fingers** | to **suffer as a result of meddling** | touching something hot that was not yours to touch |
-| **Hobson''s choice** | **no real choice at all** | Thomas Hobson, a stable owner, let you take only the horse nearest the door, or none |
-| **To wear your heart on your sleeve** | to **show your feelings openly** | said to come from knights wearing their lady''s colours on the sleeve for all to see |
-| **To save one''s face** | to **avoid disgrace** or embarrassment | "face" = your reputation |
-| **To nail your colours to the mast** | to **refuse to give in**; to declare firmly what you stand for | a ship''s flag nailed up cannot be lowered to surrender |
-| **A lady''s man** (ladies'' man) | a man who **enjoys the company of women** and tries to attract them | |
-
-```watchout
-*To nail your colours to the mast* is sometimes explained as "to announce your policy firmly". APDCL 2023''s key took **to refuse to admit defeat**. Both come from the same picture (the flag cannot come down), so learn both, but in that question choose the "refuse to admit defeat" option.
-```
-
-### Other common idioms
-
-| Idiom | Meaning |
-|---|---|
-| A bolt from the blue | a sudden, unexpected shock |
-| To beat about the bush | to avoid the main point |
-| To bury the hatchet | to make peace |
-| To call a spade a spade | to speak plainly |
-| A white elephant | a costly but useless possession |
-| To cry wolf | to give a false alarm |
-| To leave no stone unturned | to try every possible way |
-| At the eleventh hour | at the last moment |
-| To pull someone''s leg | to tease, joke |
-| To smell a rat | to suspect something wrong |
-| Once in a blue moon | very rarely |
-| To spill the beans | to reveal a secret |
-| To hit the nail on the head | to say exactly the right thing |
-| Achilles'' heel | a weak point |
-| To bell the cat | to face a risk for the sake of others |
-| A red-letter day | a memorable, happy day |
-| To be in hot water | to be in trouble |
-| To keep one''s fingers crossed | to hope for the best |
-| To face the music | to accept the punishment |
-| To take the bull by the horns | to face a difficulty boldly |
-| To let the cat out of the bag | to reveal a secret by mistake |
-| A wild goose chase | a useless search |
-| To add fuel to the fire | to make a bad situation worse |
-| To have an axe to grind | to have a selfish motive |
-| To be all at sea | to be confused |
-| To show the white feather | to show cowardice |
-| To throw cold water on | to discourage a plan |
-| To blow one''s own trumpet | to praise oneself |
-| To make both ends meet | to live within one''s income |
-| In the nick of time | just in time |
-
-## Part 2: One-word substitution
-
-You are given a description and asked for the one word that means it. Most answers are built from roots, so group them by the root and you learn them in families.
-
-### Families by root
-
-| Root / ending | Meaning | Words |
-|---|---|---|
-| **-cide** | killing of | *regicide* (king), *homicide* (a person), *suicide* (oneself), *patricide* (father), *matricide* (mother), *fratricide* (brother), *infanticide* (infant), *genocide* (a race), *pesticide* (pests) |
-| **-cracy / -archy** | rule by | *democracy* (the people), *autocracy* (one person, absolute), *bureaucracy* (officials), *theocracy* (religious leaders), *oligarchy* (a few), *monarchy* (a king or queen), *anarchy* (no rule) |
-| **-phobia** | fear of | *acrophobia* (heights), *hydrophobia* (water), *claustrophobia* (closed spaces), *xenophobia* (foreigners) |
-| **-logy** | study of | *ornithology* (birds), *entomology* (insects), *anthropology* (mankind), *seismology* (earthquakes) |
-| **omni-** | all | *omniscient* (knows all), *omnipresent* (everywhere), *omnipotent* (all-powerful), *omnivorous* (eats everything) |
-| **-ary / -ery** | place for | *apiary* (bees), *aviary* (birds), *granary* (grain), *armoury* (weapons), *nursery* (plants or young children) |
-| **a-, an-, in-, il-** | not, without | *atheist* (no belief in God), *anonymous* (no name), *illegible* (cannot be read), *incorrigible* (cannot be corrected), *invincible* (cannot be defeated) |
-
-### Words of groups of people (APDCL 2023)
-
-The difference is **what the people are doing**:
-
-| Word | People who … |
-|---|---|
-| **audience** | **listen** to a speech, a meeting or a concert (*audio* = hear) |
-| **spectators** | **watch** a match or a show (*spect* = look) |
-| **congregation** | gather in a **church** or place of worship for prayer |
-| **mob** | form a **disorderly, violent** crowd |
-| **crowd** | are simply many people in one place |
-| **rabble** | a noisy, disorderly crowd of common people |
-
-So *people attending a public meeting* = **audience**: at a meeting you mainly listen.
-
-### Words of people moving (APDCL 2023)
-
-| Word | Meaning |
-|---|---|
-| **exodus** | the **going out of a large number** of people together (*ex* = out + *hodos* = way; the Bible''s book of the Israelites leaving Egypt) |
-| **migration** | moving from one place to another (people or birds), in general |
-| **emigration** | **leaving** your own country to live in another (*e* = out) |
-| **immigration** | **coming into** a new country to live there (*im* = in) |
-| **refugee** | a person forced to leave home by war or danger |
-
-### Figures of speech (APDCL 2023 asked alliteration)
-
-| Word | Meaning | Example |
-|---|---|---|
-| **alliteration** | **repetition of the same sound at the beginning** of words close together | *Peter Piper picked a peck of pickled peppers* |
-| **rhyme** | same sound at the **end** of words | *cat, hat* |
-| **pun** | a joke on two meanings of a word | *A bicycle can''t stand on its own because it is two-tired.* |
-| **oxymoron** | two opposite words placed together | *bitter sweet, deafening silence* |
-| **simile** | a comparison using *like* or *as* | *brave as a lion* |
-| **metaphor** | a comparison without *like* or *as* | *He is a lion in battle.* |
-| **personification** | giving human qualities to a thing | *The wind howled.* |
-| **hyperbole** | deliberate exaggeration | *I have told you a million times.* |
-| **onomatopoeia** | a word that copies a sound | *buzz, hiss, bang* |
-| **irony** | saying the opposite of what you mean, or a result opposite to what was expected | |
-
-### Other one-word substitutions
-
-| Phrase | Word |
-|---|---|
-| Excessive love for money | **avarice** (APDCL 2023; *greedy* is an adjective, the phrase needs a noun) |
-| One who knows everything | omniscient |
-| A person who does not believe in God | atheist |
-| One who doubts the existence of God | agnostic |
-| Medicine to counter a poison | antidote |
-| One who walks in sleep | somnambulist |
-| A speech made without preparation | extempore |
-| A collection of wild animals | menagerie |
-| A person who loves mankind | philanthropist |
-| One who hates mankind | misanthrope |
-| Life history written by oneself | autobiography |
-| Life history written by someone else | biography |
-| A person who eats too much | glutton |
-| A person who is easily deceived | gullible |
-| A place where dead bodies are kept | mortuary |
-| A list of books | catalogue / bibliography |
-| Something that cannot be seen | invisible |
-| Words written on a tomb | epitaph |
-| One who is new to a job | novice |
-
-```watchout
-**Part of speech again:** *Excessive love for money* is a noun phrase, so the answer is a noun: **avarice**. *Greedy* is an adjective (a greedy person). Check that the answer could replace the phrase in a sentence.
-```
-
-## Part 3: Collective nouns
-
-```definition
-A **collective noun** is the name of a **group** of people, animals or things taken as one unit: *a **flock** of sheep, a **team** of players*.
-```
-
-Many collective nouns come from how the group behaves: a **swarm** of bees moves together, a **pride** of lions looks proud, a **school** of fish moves together like a class.
-
-| Group | Collective noun |
-|---|---|
-| fish | a **school** (or shoal) |
-| actors, dancers, performers | a **troupe** |
-| soldiers | a **troop**, a regiment |
-| wolves, dogs | a **pack** (*a flock of wolves* is wrong) |
-| lions | a **pride** |
-| owls | a **parliament** |
-| squirrels | a **dray** (or scurry) |
-| sheep, birds | a **flock** |
-| cattle | a **herd** |
-| bees | a **swarm** |
-| ships | a **fleet** |
-| stars | a **galaxy**, constellation |
-| grapes, keys, flowers | a **bunch** |
-| puppies, kittens | a **litter** |
-| crows | a **murder** |
-| thieves, robbers | a **gang** |
-| sailors | a **crew** |
-| judges | a **bench** |
-| mountains | a **range** |
-| books | a **library** |
-
-```watchout
-**Troupe vs troop** (APGCL 2023): a **troupe** (with *-pe*) is a group of **performers**; a **troop** is a group of **soldiers** (or scouts). Both come from the same French word for "a band of people", but English keeps the two spellings for the two meanings.
-```
-
-## Part 4: Spellings
-
-APSC asked seven spelling questions in 2023 (AEGCL 4, APDCL 3). The options differ by one or two letters, so you need the rule or the history of the word.
-
-### Rules that cover most words
-
-```formula
-1. **Doubling the last consonant** before -ed, -ing, -er: double it when the word ends in **one vowel + one consonant** and the **stress is on the last syllable**: *refer → referred, begin → beginning, occur → occurred*. If the stress is not on the last syllable, do not double: *benefit → benefited, visit → visited, target → targeted*.
-2. **i before e, except after c** (when the sound is "ee"): *believe, field, receive, ceiling*. Exceptions: *seize, weird, either, protein*.
-3. **Silent -e** drops before a vowel suffix: *hope → hoping, write → writing*; stays before a consonant suffix: *hopeful*. But *argue → argument*, *true → truly*.
-4. **-y after a consonant** turns into **i**: *happy → happiness, carry → carried*; after a vowel it stays: *play → played*.
-5. **-ous after "i" sound** is usually **-ious**: *harmonious, ceremonious, sanctimonious*.
-```
-
-```watchout
-**Benefited or benefitted?** By rule 1, the stress in *BEN-e-fit* is on the first syllable, so the standard spelling is **benefited**. *Benefitted* is also accepted in British English. In APDCL 2023 the options were *Benefeted, Benefitted, Benifited, Benifiited*, so the only correct form among them was **Benefitted**. Choose the one that is correct among the four given.
-```
-
-### Words APSC asked, with the reason
-
-| Word | Why it is spelled this way |
-|---|---|
-| **Danseuse** | French: *danseur* (male dancer), *danseuse* (female dancer): *dans-* + *-euse* |
-| **Rehearsal** | *re-hear-sal*: you "hear again" what you practise |
-| **Massacre** | ends in *-cre* like *acre, mediocre* (French spelling) |
-| **Sanctimonious** | *sanctimony* + *-ious* (rule 5): *sanc-ti-mo-ni-ous* |
-| **Fahrenheit** | named after the scientist **Daniel Fahrenheit**: *Fahr* (with *h*) + *en* + *heit* (with *ei*) |
-| **Tentative** | from *tent* (try, as in *attempt*) + *-ative*: *ten-ta-tive* |
-| **Benefitted / benefited** | see the box above |
-
-### More commonly misspelt words
-
-Learn them in groups by the hard part:
-
-- **Double letters:** accommodate (cc, mm), embarrass (rr, ss), occurrence (cc, rr), millennium (ll, nn), questionnaire (nn), committee (mm, tt, ee), harass (one r, ss), necessary (one c, ss), recommend (one c, mm).
-- **Silent or hidden letters:** rhythm, conscience, guarantee, miniature, surveillance, foreign, Wednesday, government.
-- **-ance / -ence:** maintenance, surveillance, existence, independence, occurrence, perseverance.
-- **Other:** bureaucracy, entrepreneur, liaison, privilege, forfeit, foreseen, separate, definitely, mischievous (not *mischievious*), pronunciation (not *pronounciation*).
-
-```remember
-Spelling trick: say the word slowly in parts (*re-hear-sal*, *mas-sa-cre*, *Fahr-en-heit*), and connect it to a word you already know (*rehearse*, *acre*, *attempt → tentative*).
-```
-
-## How the exam asks it
-
-```remember
-- **Idioms:** think of the picture; reject the literal meaning. Learn the 2023 set: square peg, new leaf, between the lines, devil and the deep sea, burn one''s fingers, Hobson''s choice, heart on sleeve, save face, nail colours to the mast, a lady''s man.
-- **One word:** use roots (*-cide, -cracy, -phobia, omni-, -ary*); match the part of speech; audience (listen), spectators (watch), congregation (pray), mob (violent); exodus (mass going out), emigrate (leave a country), immigrate (enter one); alliteration (same first sound).
-- **Collective nouns:** school of fish, troupe of actors, troop of soldiers, pack of wolves, pride of lions, parliament of owls, dray of squirrels.
-- **Spellings:** doubling rule, i before e, -ious; Danseuse, Rehearsal, Massacre, Sanctimonious, Fahrenheit, Tentative.
-```
-
-**Typical APSC question:** "Hobson''s choice" means (A) excellent choice (B) no choice at all (C) first choice (D) the lost choice. Answer: (B).
-
-**Probable question:** One word for "a person who leaves his own country to settle in another": (A) immigrant (B) emigrant (C) refugee (D) exodus. Answer: (B); *e-* = out of his own country.
+**Typical APSC question:** One word for "a person who leaves his own country to settle in another": (A) immigrant (B) emigrant (C) refugee (D) exodus. Answer: (B). *E-* is out, and it is one person.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-vocab-chapter-summary'), 1, 'English vocabulary at a glance', '## English vocabulary at a glance
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-vocab-chapter-summary'), 1, 'English vocabulary at a glance', 'The last look before a test. Nothing here is new. If a word feels cold, go back to its scene, not to a list.
 
-Use this page for quick revision. Every line was explained in the two lessons before.
+## A word you have never seen
 
-### Word parts
+1. Put it in a sentence you may have heard.
+2. Does it smell good or bad? Strike out the wrong colour.
+3. Look inside: not (*il-, im-*), back (*re-*), out (*ex-*), together (*con-*), good (*bene-, eu-*), bad (*mal-*).
+4. Opposite question: strike out the hidden synonym. Strike out the similar face.
+5. Mark one. Do not leave it empty.
 
-- **Not:** in-, il-, im-, ir-, un-, dis-, non-, a-. **Good:** bene-, eu-. **Bad:** mal-, mis-. **All:** omni-. **Back, again:** re-. **Together:** con-, com-. **Out:** ex-, e-.
-- **Roots:** sangui (blood), cess (stop), ver (true), leg (read), viv / vit (life), mort (death), phil (love), phob (fear), cide (killing), ped (foot), mont (hill), prim (first), amic (friend), pecc (fault), pen (regret).
-- **Suffix shows the part of speech:** -tion / -ity / -ism / -ment (noun), -ous / -ive / -ible (adjective), -ize / -ify (verb).
+## The flood season in one breath
 
-### Traps in synonym and antonym questions
+Mridul''s **plagiarism**, his **remorse** and **contrite**, **penitent** voice, no **reprisal** · the uncle''s **nepotism**, no **impartiality**, doubtful **veracity**, **consanguinity** and still **estrangement** · flood night: **inundated**, **stupor** against **vigour**, **obstacle** and **impediment**, the **monticule** like a **menagerie**, **rancid** oil, **gleaned** potatoes · **cessation** and **commencement**, the **garrulous** contractor, the **exodus** at lunch · a **feasible** plan, **sanguine** engineers, nothing **daunts** them, one **abortive** try with a **salutary** effect, trust **dwindling** and **burgeoning**, much **conjecture** · **amicable** or **hostile**, he **defies**, the magistrate **rebukes** · the **illegible** diary, the **primordial** forest, the trader''s **avarice** · an **impeccable** record, not a **licentious** life.
 
-- Look-alikes: illegible / illegal, menagerie / manager, veracity / various, penitent / pertinent.
-- A synonym hidden in an antonym question (rancid: stale, rotten).
-- The near-opposite of another meaning (cessation → commencement, not continuing).
-- The wrong part of speech (stupor is a noun, so not *active*).
+## Sayings: the picture, then the meaning
 
-### 2023 APSC words
+- Square peg, round hole: unsuitable. New leaf: change for the better. White space between the lines: hidden meaning.
+- Devil here, sea there: dilemma. Hand in another''s fire: suffer for meddling. The horse nearest the door: no choice.
+- Heart on the sleeve: shows feelings. Face saved: no disgrace. Flag nailed: will not admit defeat. A lady''s man: enjoys women''s company.
 
-Plagiarism (theft of ideas), licentious (immoral), reprisal (retaliation), nepotism ↔ impartiality, illegible ↔ readable, penitent (remorseful), monticule (small hill), primordial (elementary), veracity (truth), burgeoning ↔ dwindling, cessation ↔ commencement, consanguinity ↔ estrangement, rancid ↔ fresh, stupor ↔ vigour, amicable ↔ hostile, impeccable ↔ imperfect, defy ↔ submit, impediment (hindrance), menagerie (collection of animals), conjecture (guess), glean (obtain bit by bit), feasible ↔ unviable, obstacle (barrier).
+## One word
 
-### Idioms
+- *Audience* listens, *spectators* look, *congregation* prays, *mob* breaks.
+- *Exodus*: out, in a crowd. *Emigrant* out, *immigrant* in.
+- *Alliteration*: same start. *Rhyme*: same end. *Oxymoron*: two enemies together. *Pun*: two meanings.
+- *Avarice* is a thing; *greedy* describes.
 
-Square peg in a round hole (unsuitable person), turn over a new leaf (change for the better), read between the lines (hidden meaning), between the devil and the deep sea (dilemma), burn one''s fingers (suffer for meddling), Hobson''s choice (no choice), wear your heart on your sleeve (show feelings), save one''s face (avoid disgrace), nail one''s colours to the mast (refuse to admit defeat), a lady''s man (enjoys women''s company).
+## Groups and spelling
 
-### One word
-
-- -cide (killing), -cracy / -archy (rule), -phobia (fear), -logy (study), -ary (place for).
-- Audience (listen), spectators (watch), congregation (pray), mob (violent).
-- Exodus (mass going out), emigrant (leaves his country), immigrant (comes into one).
-- Alliteration (same first sound), rhyme (same end sound), pun, oxymoron, simile, metaphor.
-- Avarice (excessive love of money; a noun, not *greedy*).
-
-### Collective nouns
-
-School of fish, troupe of actors, troop of soldiers, pack of wolves, pride of lions, parliament of owls, dray of squirrels, flock of sheep, swarm of bees, fleet of ships, bench of judges.
-
-### Spellings
-
-- Double the consonant only when the stress is on the last syllable: occurred, referred, but benefited (benefitted also accepted).
-- i before e except after c: receive, believe.
-- Danseuse, Rehearsal, Massacre, Sanctimonious, Fahrenheit, Tentative, Accommodate, Embarrass, Harass, Mischievous.
+- *School* of fish, *troupe* of actors, *troop* of soldiers, *pack* of wolves, *pride* of lions, *parliament* of owls, *dray* of squirrels.
+- Build it: *re-hear-sal, dans-euse, sanctimon-ious, Fahr-en-heit, ten-ta-tive, mass-acre*. *Benefited*, and also *benefitted*.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed'), 1, 'Speed, distance and time', 'Almost every speed question is the same story told in a new costume: two things moving, and you need when or where they meet. Fix one formula in your head, convert units before anything else, and draw a quick line diagram. Most of these can then be done in under a minute.
 
