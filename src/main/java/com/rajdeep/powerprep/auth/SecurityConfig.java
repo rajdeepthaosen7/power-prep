@@ -44,7 +44,7 @@ public class SecurityConfig {
                 a.requestMatchers("/api/tests/*/start", "/api/tests/*/attempts", "/api/test-attempts/**", "/api/pyq/start", "/api/pyq/tracker").hasAuthority("APPROVED");
                 a.requestMatchers("/api/today", "/api/mistakes/**", "/api/mistakes", "/api/chapters/*/progress",
                         "/api/updates", "/api/updates/**", "/api/board", "/api/board/**", "/api/office/**",
-                        "/api/background", "/api/background/**", "/api/mock-report",
+                        "/api/background", "/api/background/**", "/api/mock-report", "/api/activity", "/api/activity/**", "/api/mentor/**",
                         "/api/question-reports", "/api/question-reports/**").hasAuthority("APPROVED");
                 if (props.contentRequiresApproval()) {
                     a.requestMatchers("/api/**").hasAuthority("APPROVED");

@@ -1,0 +1,11 @@
+title: "Two new pages: an activity calendar and a Mentor page"
+lines:
+  - "Activity, under Progress: one square a day, greener for more questions. Press a day to see its mocks and every answer you gave."
+  - "Mentor, in the menu: what to do next, your mock scores with and without guesses, your weak and strong chapters, and the review of each mock."
+links:
+  - page: /activity
+    label: Activity
+  - page: /mentor
+    label: Mentor
+prs: [253]
+web_prs: [118]

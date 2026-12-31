@@ -24,7 +24,7 @@ class MockReportServiceTest {
 
     private static TryRow submitted(long id, int testId, int right, int wrong, int blank, String score, String max, String mode) {
         return new TryRow(id, testId, "SUBMITTED", NOW, NOW, new BigDecimal(score), new BigDecimal(max), right, wrong, blank, 600_000L,
-            mode, "APSC", right + wrong);
+            mode, "APSC", right + wrong, new BigDecimal(score).subtract(BigDecimal.ONE));
     }
 
     @Test
@@ -116,10 +116,11 @@ class MockReportServiceTest {
     @Test
     void runningTimedTestHasUnknownAnswers() {
         List<TestRow> tests = List.of(test(1, "crash-r1-m1", "MOCK", false, 44));
-        TryRow timed = new TryRow(1, 1, "IN_PROGRESS", NOW, null, null, null, null, null, null, null, "TEST", "APSC", 0);
-        TryRow prepare = new TryRow(2, 1, "IN_PROGRESS", NOW, null, null, null, null, null, null, null, "PREPARE", "APSC", 24);
+        TryRow timed = new TryRow(1, 1, "IN_PROGRESS", NOW, null, null, null, null, null, null, null, "TEST", "APSC", 0, new BigDecimal("0"));
+        TryRow prepare = new TryRow(2, 1, "IN_PROGRESS", NOW, null, null, null, null, null, null, null, "PREPARE", "APSC", 24, null);
         MockReport r = MockReportService.build(NOW, tests, List.of(timed, prepare), List.of());
         assertNull(r.tries().get(0).answered());
+        assertNull(r.tries().get(0).knownScore(), "a running try has no score, so no second one either");
         assertEquals(24, r.tries().get(1).answered());
         assertEquals(2, r.totals().runningTries());
         assertEquals(1, r.groups().get(MockGroup.ROUND.ordinal()).tried());

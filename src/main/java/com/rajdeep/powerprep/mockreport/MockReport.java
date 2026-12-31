@@ -48,12 +48,14 @@ public record MockReport(Instant asOf, Totals totals, List<Group> groups, List<M
     /**
      * One try. {@code timed}: taken with the clock. {@code answered} is null when it cannot be known: a running timed test
      * keeps its answers in the browser until it is submitted. {@code areas}: its subjects (or parts of Paper II);
-     * {@code chapters}: the same by chapter, read by the APGCL week plan to choose the next topic.
+     * {@code chapters}: the same by chapter, read by the APGCL week plan to choose the next topic. {@code knownScore}: the score with
+     * every guess taken as left blank (owner, 30 Dec 2026: "2 scores", with and without guesses); null until it is submitted.
      */
     public record Try(long id, int testId, Integer num, String title, MockGroup group, TryKind kind, boolean timed, String mode,
                       String style, Instant startedAt, Instant submittedAt, Integer minutesTaken, Integer minutesAllowed,
                       int questions, Integer answered, Integer right, Integer wrong, Integer blank, BigDecimal score,
-                      BigDecimal maxScore, BigDecimal scorePct, BigDecimal accuracyPct, List<Area> areas, List<Area> chapters) {}
+                      BigDecimal maxScore, BigDecimal scorePct, BigDecimal accuracyPct, List<Area> areas, List<Area> chapters,
+                      BigDecimal knownScore) {}
 
     /**
      * Answers given in mocks, added up for a subject (or a part of Paper II), a chapter or a topic. {@code blank} counts

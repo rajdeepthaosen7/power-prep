@@ -3,6 +3,8 @@ package com.rajdeep.powerprep.dashboard;
 import static com.rajdeep.powerprep.common.concurrent.ParallelReads.await;
 import static com.rajdeep.powerprep.common.concurrent.ParallelReads.start;
 
+import com.rajdeep.powerprep.question.QuestionBank;
+import com.rajdeep.powerprep.question.SourceView;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -19,12 +21,34 @@ public class DashboardService {
     /** The calendar shows the last 26 full weeks plus this week, starting on a Monday. */
     static final int CALENDAR_WEEKS = 26;
 
+    /** The activity page looks back a year, as GitLab's does. */
+    static final int ACTIVITY_WEEKS = 52;
+
     private final DashboardRepository repo;
+    private final QuestionBank bank;
     private final Clock clock;
 
-    public DashboardService(DashboardRepository repo, Clock clock) {
+    public DashboardService(DashboardRepository repo, QuestionBank bank, Clock clock) {
         this.repo = repo;
+        this.bank = bank;
         this.clock = clock;
+    }
+
+    /** The day squares of both papers together, a year back. */
+    public Dashboard.Calendar activity(long userId) {
+        LocalDate today = today(clock), from = today.minusWeeks(ACTIVITY_WEEKS).with(DayOfWeek.MONDAY);
+        return new Dashboard.Calendar(from, today, repo.days(userId, from, Scope.ALL));
+    }
+
+    public Activity activityOn(long userId, LocalDate day) {
+        List<Activity.Row> rows = repo.answers(userId, day);
+        Map<Integer, List<SourceView>> sources = bank.sources(rows.stream().map(Activity.Row::questionId).distinct().toList());
+        return new Activity(day, rows.stream().map(r -> new Activity.Answer(r, mainSource(sources.get(r.questionId())))).toList());
+    }
+
+    static SourceView mainSource(List<SourceView> all) {
+        if (all == null || all.isEmpty()) return null;
+        return all.stream().filter(SourceView::primary).findFirst().orElse(all.getFirst());
     }
 
     public Dashboard dashboard(long userId, Scope scope) {
