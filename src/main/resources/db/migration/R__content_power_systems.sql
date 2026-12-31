@@ -40868,17 +40868,33 @@ Option **(C)**.
 ', '**Answer: (C) 100.**
 
 ### The idea
-Short-circuit power of one machine = rating ÷ p.u. reactance. In parallel they add.
+**Fault level** in MVA: how much a short circuit would draw from the net.
 
-### This question
-$\dfrac5{0.25} = 20$; five: 100. Option **(C)**.
+```formula
+$$\text{fault MVA} = \frac{\text{base MVA}}{X\ (\text{pu, seen from the fault})}$$
+```
+
+Machines in parallel each send their own current into the fault. The currents add, so the fault MVA add.
+
+### This question, step by step
+1. One alternator: $\dfrac{5}{0.25} = 20$ MVA.
+2. Five: $5\times20 = $ **100 MVA**, option **(C)**.
 
 ### Why not the others
-- **(A) 20** only one. The great trap.
-- **(B)** rating alone. **(D)** no.
+- **(A) 20** is only one machine. This is the main trap.
+- **(B) 25** is the sum of the ratings, without the reactance.
+- **(D) 125** has no clear base (5 × 25).
+
+The other way: five reactances in parallel: $\dfrac{0.25}{5} = 0.05$ pu on a base of 5 MVA. $\dfrac{5}{0.05} = 100$ ✓.
+
+The current: $\dfrac{100}{\sqrt3\times13.2} = 4.37$ kA. A breaker at this bus must be able to cut it.
+
+If the station grows and one adds five more machines, the fault level doubles to 200 MVA. Then the old breakers may be too weak! That is why large stations split the bus into sections and put reactors between them.
+
+The voltage of 13.2 kV is not needed for the MVA.
 
 ```remember
-**25% → 4 times the rating.** The voltage is not needed.
+Fault MVA in parallel: **add**. In series: like resistors in parallel.
 ```
 ', 'READY', 'NAT', 100, 100, 1, 'UNVERIFIED', 'gate-2019-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40886,17 +40902,33 @@ $\dfrac5{0.25} = 20$; five: 100. Option **(C)**.
 ', solution_md = '**Answer: (C) 100.**
 
 ### The idea
-Short-circuit power of one machine = rating ÷ p.u. reactance. In parallel they add.
+**Fault level** in MVA: how much a short circuit would draw from the net.
 
-### This question
-$\dfrac5{0.25} = 20$; five: 100. Option **(C)**.
+```formula
+$$\text{fault MVA} = \frac{\text{base MVA}}{X\ (\text{pu, seen from the fault})}$$
+```
+
+Machines in parallel each send their own current into the fault. The currents add, so the fault MVA add.
+
+### This question, step by step
+1. One alternator: $\dfrac{5}{0.25} = 20$ MVA.
+2. Five: $5\times20 = $ **100 MVA**, option **(C)**.
 
 ### Why not the others
-- **(A) 20** only one. The great trap.
-- **(B)** rating alone. **(D)** no.
+- **(A) 20** is only one machine. This is the main trap.
+- **(B) 25** is the sum of the ratings, without the reactance.
+- **(D) 125** has no clear base (5 × 25).
+
+The other way: five reactances in parallel: $\dfrac{0.25}{5} = 0.05$ pu on a base of 5 MVA. $\dfrac{5}{0.05} = 100$ ✓.
+
+The current: $\dfrac{100}{\sqrt3\times13.2} = 4.37$ kA. A breaker at this bus must be able to cut it.
+
+If the station grows and one adds five more machines, the fault level doubles to 200 MVA. Then the old breakers may be too weak! That is why large stations split the bus into sections and put reactors between them.
+
+The voltage of 13.2 kV is not needed for the MVA.
 
 ```remember
-**25% → 4 times the rating.** The voltage is not needed.
+Fault MVA in parallel: **add**. In series: like resistors in parallel.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 100, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40928,18 +40960,35 @@ A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. 
 ', '**Answer: (B) 0.390.**
 
 ### The idea
-Fault at bus 2: current from the own impedance $Z_{22}$ (plus fault impedance). It pulls bus 1 down by $Z_{12}$.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
+
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
 
 ### This question, step by step
-1. $\dfrac{1}{0.093+0.007} = 10$
-2. $1-0.061\cdot10 = 0.39$. Option **(B)**.
+1. $Z_{22} + Z_f = j0.093 + j0.007 = j0.1$.
+2. Fault current: $\dfrac{1}{0.1} = 10$ pu.
+3. Bus 1 falls by $Z_{12}\times10 = 0.061\times10 = 0.61$.
+4. $V_1 = 1 - 0.61 = $ **0.390**, option **(B)**.
 
 ### Why not the others
-- **(C) 0.610** only the drop. The great trap.
-- **(A)** at a solid fault only bus 2 itself. **(D)** no.
+- **(C) 0.610** is the drop. This is the main trap.
+- **(A) 0.000** is the voltage at the fault itself, if it were solid. Here even bus 2 keeps a little: $0.007\times10 = 0.07$ pu.
+- **(D) 0.993** is $1 - 0.007$.
+
+Without the fault impedance: $\dfrac{0.061}{0.093} = 0.656$, so 0.344. It is not offered.
+
+Bus 3: $1 - 0.066\times10 = 0.34$.
+
+Only one number of the second row or column is needed: number 12. The rest of the matrix is there to look dangerous. (0.093 + 0.007 is a gift: it makes a round 0.1.)
+
+The matrix has another use: the diagonal shows at once where a fault is worst. $Z_{11} = 0.059$ is the smallest: at bus 1 the fault current is the largest, 17 pu.
 
 ```remember
-**Own impedance on the diagonal, neighbour''s effect beside it.**
+Column of the **faulted** bus: V_i = 1 − Z_ik · I_f.
 ```
 ', 'READY', 'NAT', 0.38, 0.4, 2, 'UNVERIFIED', 'gate-2025-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40949,18 +40998,35 @@ A symmetrical fault (through a fault impedance of $j0.007$ pu) occurs at bus 2. 
 ', solution_md = '**Answer: (B) 0.390.**
 
 ### The idea
-Fault at bus 2: current from the own impedance $Z_{22}$ (plus fault impedance). It pulls bus 1 down by $Z_{12}$.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
+
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
 
 ### This question, step by step
-1. $\dfrac{1}{0.093+0.007} = 10$
-2. $1-0.061\cdot10 = 0.39$. Option **(B)**.
+1. $Z_{22} + Z_f = j0.093 + j0.007 = j0.1$.
+2. Fault current: $\dfrac{1}{0.1} = 10$ pu.
+3. Bus 1 falls by $Z_{12}\times10 = 0.061\times10 = 0.61$.
+4. $V_1 = 1 - 0.61 = $ **0.390**, option **(B)**.
 
 ### Why not the others
-- **(C) 0.610** only the drop. The great trap.
-- **(A)** at a solid fault only bus 2 itself. **(D)** no.
+- **(C) 0.610** is the drop. This is the main trap.
+- **(A) 0.000** is the voltage at the fault itself, if it were solid. Here even bus 2 keeps a little: $0.007\times10 = 0.07$ pu.
+- **(D) 0.993** is $1 - 0.007$.
+
+Without the fault impedance: $\dfrac{0.061}{0.093} = 0.656$, so 0.344. It is not offered.
+
+Bus 3: $1 - 0.066\times10 = 0.34$.
+
+Only one number of the second row or column is needed: number 12. The rest of the matrix is there to look dangerous. (0.093 + 0.007 is a gift: it makes a round 0.1.)
+
+The matrix has another use: the diagonal shows at once where a fault is worst. $Z_{11} = 0.059$ is the smallest: at bus 1 the fault current is the largest, 17 pu.
 
 ```remember
-**Own impedance on the diagonal, neighbour''s effect beside it.**
+Column of the **faulted** bus: V_i = 1 − Z_ik · I_f.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.38, nat_max = 0.4, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41518,17 +41584,30 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 ', '**Answer: (B) $Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$.**
 
 ### The idea
-Positive: the neighbours'' currents sum to minus the own: $Z_s-Z_m$. Zero: all in step, they push along: $Z_s+2Z_m$.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$3Z_m = 48-15 = 33$: 11; $Z_s = 26$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+### This question, step by step
+1. $Z_s - Z_m = 15$. $Z_s + 2Z_m = 48$.
+2. Subtract: $3Z_m = 33$, $Z_m = 11$ Ω.
+3. $Z_s = 15 + 11 = 26$ Ω.
+4. Option **(B)**.
 
 ### Why not the others
-- **(D)** exchanged. **(A)** $\dfrac{48\pm15}{2}$: forgets the 2. The great traps.
-- **(C)** no.
+- **(A)** 31.5 and 16.5 uses $Z_0 = Z_s + Z_m$. This is the main trap: with **two** other phases the mutual part counts twice.
+- **(D)** and **(C)** are exchanged. $Z_s$ must be larger than $Z_m$: the own field is always stronger than the part that reaches the neighbour.
+
+Test the options, it is even faster: (B): $26 - 11 = 15$ ✓, $26 + 22 = 48$ ✓. (A): $31.5 - 16.5 = 15$ ✓, but $31.5 + 33 = 64.5$ ✗.
+
+As direct formulas: $Z_m = \dfrac{Z_0 - Z_1}{3}$, $Z_s = \dfrac{Z_0 + 2Z_1}{3}$.
+
+Here $\dfrac{Z_0}{Z_1} = 3.2$. This is a typical value for an overhead line. The reason: in normal running the currents of the three phases cancel each other''s field outside. With zero sequence all three flow in the same direction, and their fields add. The current comes back through the ground, far away.
 
 ```remember
-$Z_m = \dfrac{Z_0-Z_1}{3}$. **Own always larger than mutual.**
+Subtract the two equations: **3Z_m = Z_0 − Z_1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41538,17 +41617,30 @@ Shunt capacitance is neglected. If the line has positive sequence impedance 15 �
 ', solution_md = '**Answer: (B) $Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$.**
 
 ### The idea
-Positive: the neighbours'' currents sum to minus the own: $Z_s-Z_m$. Zero: all in step, they push along: $Z_s+2Z_m$.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$3Z_m = 48-15 = 33$: 11; $Z_s = 26$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+### This question, step by step
+1. $Z_s - Z_m = 15$. $Z_s + 2Z_m = 48$.
+2. Subtract: $3Z_m = 33$, $Z_m = 11$ Ω.
+3. $Z_s = 15 + 11 = 26$ Ω.
+4. Option **(B)**.
 
 ### Why not the others
-- **(D)** exchanged. **(A)** $\dfrac{48\pm15}{2}$: forgets the 2. The great traps.
-- **(C)** no.
+- **(A)** 31.5 and 16.5 uses $Z_0 = Z_s + Z_m$. This is the main trap: with **two** other phases the mutual part counts twice.
+- **(D)** and **(C)** are exchanged. $Z_s$ must be larger than $Z_m$: the own field is always stronger than the part that reaches the neighbour.
+
+Test the options, it is even faster: (B): $26 - 11 = 15$ ✓, $26 + 22 = 48$ ✓. (A): $31.5 - 16.5 = 15$ ✓, but $31.5 + 33 = 64.5$ ✗.
+
+As direct formulas: $Z_m = \dfrac{Z_0 - Z_1}{3}$, $Z_s = \dfrac{Z_0 + 2Z_1}{3}$.
+
+Here $\dfrac{Z_0}{Z_1} = 3.2$. This is a typical value for an overhead line. The reason: in normal running the currents of the three phases cancel each other''s field outside. With zero sequence all three flow in the same direction, and their fields add. The current comes back through the ground, far away.
 
 ```remember
-$Z_m = \dfrac{Z_0-Z_1}{3}$. **Own always larger than mutual.**
+Subtract the two equations: **3Z_m = Z_0 − Z_1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41578,17 +41670,32 @@ $Z_m = \dfrac{Z_0-Z_1}{3}$. **Own always larger than mutual.**
 ', '**Answer: (B) 7.00.**
 
 ### The idea
-$Z_0-Z_1 = 3Z_m$.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$\dfrac{31-10}{3} = 7$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+### This question, step by step
+1. Subtract: $Z_0 - Z_1 = 3Z_m$.
+2. $(4 + j31) - (1 + j10) = 3 + j21$.
+3. $Z_m = 1 + j7$. Imaginary part: **7.00 Ω**, option **(B)**.
 
 ### Why not the others
-- **(D) 21** forgets the 3. The great trap.
-- **(C)** $\dfrac{31}3$. **(A)** the real part''s difference.
+- **(D) 21** forgets to divide by 3. This is the main trap.
+- **(C) 10.33** is $\dfrac{31}{3}$: only the zero sequence is divided.
+- **(A) 3** is the real part before dividing.
+
+Only the imaginary part is asked. So one may forget the real parts from the beginning: $\dfrac{31 - 10}{3} = 7$. Five seconds.
+
+$Z_s = Z_1 + Z_m = 2 + j17$. Test: $2 + j17 + 2(1 + j7) = 4 + j31$ ✓.
+
+Why has $Z_m$ a real part at all? Two wires that do not touch cannot share a resistance. But all three share the **ground**, through which the zero-sequence current comes back. The resistance of the ground is the 1 Ω.
+
+GATE asked the same in 2008 with 15 and 48 Ω. The way is identical.
 
 ```remember
-**Own: Z₁ + Z_m = 1 + 1 + j(10 + 7).**
+$Z_m = \dfrac{Z_0 - Z_1}{3}$, real and imaginary parts separately.
 ```
 ', 'READY', 'NAT', 7, 7, 1, 'UNVERIFIED', 'gate-2018-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41596,17 +41703,32 @@ $\dfrac{31-10}{3} = 7$. Option **(B)**.
 ', solution_md = '**Answer: (B) 7.00.**
 
 ### The idea
-$Z_0-Z_1 = 3Z_m$.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$\dfrac{31-10}{3} = 7$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+### This question, step by step
+1. Subtract: $Z_0 - Z_1 = 3Z_m$.
+2. $(4 + j31) - (1 + j10) = 3 + j21$.
+3. $Z_m = 1 + j7$. Imaginary part: **7.00 Ω**, option **(B)**.
 
 ### Why not the others
-- **(D) 21** forgets the 3. The great trap.
-- **(C)** $\dfrac{31}3$. **(A)** the real part''s difference.
+- **(D) 21** forgets to divide by 3. This is the main trap.
+- **(C) 10.33** is $\dfrac{31}{3}$: only the zero sequence is divided.
+- **(A) 3** is the real part before dividing.
+
+Only the imaginary part is asked. So one may forget the real parts from the beginning: $\dfrac{31 - 10}{3} = 7$. Five seconds.
+
+$Z_s = Z_1 + Z_m = 2 + j17$. Test: $2 + j17 + 2(1 + j7) = 4 + j31$ ✓.
+
+Why has $Z_m$ a real part at all? Two wires that do not touch cannot share a resistance. But all three share the **ground**, through which the zero-sequence current comes back. The resistance of the ground is the 1 Ω.
+
+GATE asked the same in 2008 with 15 and 48 Ω. The way is identical.
 
 ```remember
-**Own: Z₁ + Z_m = 1 + 1 + j(10 + 7).**
+$Z_m = \dfrac{Z_0 - Z_1}{3}$, real and imaginary parts separately.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42029,18 +42151,31 @@ All equal: LG. Equal and opposite, no zero: LL. Sum zero, all present: LLG. Only
 ', '**Answer: (C) 73.5.**
 
 ### The idea
-Earth fault: all three networks in a row; the fault current is three times one of them. The neutral reactor counts three times.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
 
 ### This question, step by step
-1. $0.1+0.05+0.01+0.03 = 0.19$: $\dfrac{3}{0.19} = 15.8$ pu
-2. Rated $\dfrac{125}{\sqrt3\cdot15.5} = 4.66$ kA: 73.5. Option **(C)**.
+1. Sum: $0.1 + 0.05 + 0.01 + 3\times0.01 = 0.19$.
+2. $I_f = \dfrac{3}{0.19} = 15.79$ pu.
+3. Base current: $\dfrac{125\times10^6}{\sqrt3\times15.5\times10^3} = 4656$ A.
+4. $15.79\times4.656 = $ **73.5 kA**, option **(C)**.
 
 ### Why not the others
-- **(A) 24.5** forgets the 3 on top. The great trap.
-- 82 (neutral only once) also. **(B)**, **(D)** no.
+- **(A) 24.5** forgets the 3 above. This is the main trap. This is only the sequence current.
+- 82 kA counts the grounding impedance only once, 87 kA leaves it out. Neither is offered.
+- **(B) 52.1** and **(D) 93.4** have no clear base.
+
+"b-phase to ground": is this different from phase a? No. The generator is even, so the size is the same for each phase. Only the angle is another one. The question wants to make you unsure.
+
+Compare with a three-phase fault: $\dfrac{1}{0.1} = 10$ pu. So here the earth fault is worse, 15.8 pu! Generators have a very small zero-sequence reactance. That is why their neutral is hardly ever grounded without an impedance. In practice one uses a large resistor, so that only a few amperes flow.
 
 ```remember
-$I_f = \dfrac{3E}{Z_1+Z_2+Z_0+3Z_n}$. **Phase b or a: same size.**
+3 above **and** 3 before $Z_n$.
 ```
 ', 'READY', 'NAT', 73.0, 74.0, 2, 'UNVERIFIED', 'gate-2018-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42048,18 +42183,31 @@ $I_f = \dfrac{3E}{Z_1+Z_2+Z_0+3Z_n}$. **Phase b or a: same size.**
 ', solution_md = '**Answer: (C) 73.5.**
 
 ### The idea
-Earth fault: all three networks in a row; the fault current is three times one of them. The neutral reactor counts three times.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
 
 ### This question, step by step
-1. $0.1+0.05+0.01+0.03 = 0.19$: $\dfrac{3}{0.19} = 15.8$ pu
-2. Rated $\dfrac{125}{\sqrt3\cdot15.5} = 4.66$ kA: 73.5. Option **(C)**.
+1. Sum: $0.1 + 0.05 + 0.01 + 3\times0.01 = 0.19$.
+2. $I_f = \dfrac{3}{0.19} = 15.79$ pu.
+3. Base current: $\dfrac{125\times10^6}{\sqrt3\times15.5\times10^3} = 4656$ A.
+4. $15.79\times4.656 = $ **73.5 kA**, option **(C)**.
 
 ### Why not the others
-- **(A) 24.5** forgets the 3 on top. The great trap.
-- 82 (neutral only once) also. **(B)**, **(D)** no.
+- **(A) 24.5** forgets the 3 above. This is the main trap. This is only the sequence current.
+- 82 kA counts the grounding impedance only once, 87 kA leaves it out. Neither is offered.
+- **(B) 52.1** and **(D) 93.4** have no clear base.
+
+"b-phase to ground": is this different from phase a? No. The generator is even, so the size is the same for each phase. Only the angle is another one. The question wants to make you unsure.
+
+Compare with a three-phase fault: $\dfrac{1}{0.1} = 10$ pu. So here the earth fault is worse, 15.8 pu! Generators have a very small zero-sequence reactance. That is why their neutral is hardly ever grounded without an impedance. In practice one uses a large resistor, so that only a few amperes flow.
 
 ```remember
-$I_f = \dfrac{3E}{Z_1+Z_2+Z_0+3Z_n}$. **Phase b or a: same size.**
+3 above **and** 3 before $Z_n$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 73.0, nat_max = 74.0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42325,36 +42473,58 @@ F2 ahead: V leads I. F1 behind: V lags I. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The initial three-phase voltage phasors $VA\angle\thetaA$, $VB\angle\thetaB$, $VC\angle\thetaC$ at a bus are not necessarily balanced (Case 1). Due to a...', 'The initial three-phase voltage phasors $V_A\angle\theta_A$, $V_B\angle\theta_B$, $V_C\angle\theta_C$ at a bus are not necessarily balanced (Case 1). Due to a disturbance, all three phasors change in phase by the same small angle $\Delta\theta$, with magnitudes unchanged (Case 2). Which one of the following statements is correct about the zero sequence components?
-', '**Answer: (D) same magnitude but different phase angles.**
+', '**Answer: (D) The zero sequence components in Case-1 and Case-2 have the same magnitude but different phase angles.**
 
 ### The idea
-Zero sequence = a third of the sum of the three arrows. Turn all three by the same angle, and the sum turns along: same length, new direction.
+The zero-sequence voltage is the mean of the three phasors: $V_0 = \tfrac13(V_A + V_B + V_C)$.
 
-### This question
-Option **(D)**.
+Imagine the three arrows drawn on a sheet of paper, and also their sum. Now turn the whole sheet by a small angle. The sum turns with it. Its length does not change.
+
+### This question, step by step
+1. Each phasor is multiplied by $1\angle\Delta\theta$.
+2. So the sum too: $V_0'' = V_0\angle\Delta\theta$.
+3. Same size, **another angle**: option **(D)**.
 
 ### Why not the others
-**(A)** *all moved alike, so no change*. The great trap: the direction does change. **(B)**, **(C)** no.
+- **(A)** same size and same angle is the main trap: one thinks that nothing has changed.
+- **(B)** and **(C)** would need a change of the sizes, or different angles for the three phases.
+
+The same holds for the positive and the negative sequence: all turn by $\Delta\theta$.
+
+When does such a common turn happen? When a load is switched on or a generator falls out, the angle of the whole region moves a little. All three phases move alike. So a relay that looks at the **size** of the zero sequence is not disturbed. This is just the behaviour one wants: it should only wake up at earth faults.
+
+"Not necessarily balanced" is a hint that the zero sequence need not be zero. If it were balanced, $V_0 = 0$ in both cases.
 
 ```remember
-**Turning a drawing changes no length.**
+Turn all: the components **turn along**, sizes stay.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The initial three-phase voltage phasors $VA\angle\thetaA$, $VB\angle\thetaB$, $VC\angle\thetaC$ at a bus are not necessarily balanced (Case 1). Due to a...'), stem_md = 'The initial three-phase voltage phasors $V_A\angle\theta_A$, $V_B\angle\theta_B$, $V_C\angle\theta_C$ at a bus are not necessarily balanced (Case 1). Due to a disturbance, all three phasors change in phase by the same small angle $\Delta\theta$, with magnitudes unchanged (Case 2). Which one of the following statements is correct about the zero sequence components?
-', solution_md = '**Answer: (D) same magnitude but different phase angles.**
+', solution_md = '**Answer: (D) The zero sequence components in Case-1 and Case-2 have the same magnitude but different phase angles.**
 
 ### The idea
-Zero sequence = a third of the sum of the three arrows. Turn all three by the same angle, and the sum turns along: same length, new direction.
+The zero-sequence voltage is the mean of the three phasors: $V_0 = \tfrac13(V_A + V_B + V_C)$.
 
-### This question
-Option **(D)**.
+Imagine the three arrows drawn on a sheet of paper, and also their sum. Now turn the whole sheet by a small angle. The sum turns with it. Its length does not change.
+
+### This question, step by step
+1. Each phasor is multiplied by $1\angle\Delta\theta$.
+2. So the sum too: $V_0'' = V_0\angle\Delta\theta$.
+3. Same size, **another angle**: option **(D)**.
 
 ### Why not the others
-**(A)** *all moved alike, so no change*. The great trap: the direction does change. **(B)**, **(C)** no.
+- **(A)** same size and same angle is the main trap: one thinks that nothing has changed.
+- **(B)** and **(C)** would need a change of the sizes, or different angles for the three phases.
+
+The same holds for the positive and the negative sequence: all turn by $\Delta\theta$.
+
+When does such a common turn happen? When a load is switched on or a generator falls out, the angle of the whole region moves a little. All three phases move alike. So a relay that looks at the **size** of the zero sequence is not disturbed. This is just the behaviour one wants: it should only wake up at earth faults.
+
+"Not necessarily balanced" is a hint that the zero sequence need not be zero. If it were balanced, $V_0 = 0$ in both cases.
 
 ```remember
-**Turning a drawing changes no length.**
+Turn all: the components **turn along**, sizes stay.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

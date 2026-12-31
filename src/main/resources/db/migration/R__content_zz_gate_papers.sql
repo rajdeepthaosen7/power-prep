@@ -6958,16 +6958,38 @@ In a power system, the 3-phase fault MVA is always higher than the single-line-t
 ', '**Answer: (B) False.**
 
 ### The idea
-Three-phase: $\dfrac{1}{X_1}$. Earth fault: $\dfrac{3}{2X_1+X_0}$. If $X_0$ is **smaller** than $X_1$, the earth fault is larger.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-At a generator with solidly earthed neutral just that is so. *Always* is wrong: option **(B)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The word "always" makes one careful. One example against it is enough.
+
+### This question, step by step
+1. Three-phase: $\dfrac{E}{X_1}$. One line to ground: $\dfrac{3E}{2X_1 + X_0}$ (with $X_2 = X_1$).
+2. They are equal if $X_0 = X_1$.
+3. If $X_0$ is **smaller** than $X_1$, the earth fault is the larger one.
+4. This happens near a solidly grounded generator or a delta-star transformer. So the sentence is **false**: option **(B)**.
+
+Example: $X_1 = 0.2$, $X_0 = 0.05$: three-phase 5 pu, earth fault $\dfrac{3}{0.45} = 6.7$ pu.
 
 ### Why not the others
-**(A)** true far out on the lines, where $X_0$ is large. The great trap: *always*.
+- **(A)** True is the main trap. One learns "the three-phase fault is the most severe". This is right for most places in the net, because for long lines $X_0$ is about three times $X_1$. Then: three-phase 5 pu, earth fault $\dfrac{3}{5\times0.2} = 3$ pu.
+
+So the decision is made by the ratio:
+
+| Place | $X_0/X_1$ | worse |
+|---|---|---|
+| at a grounded generator or transformer | below 1 | **earth fault** |
+| far out on a line | about 3 | three-phase |
+
+A breaker near a power station must be checked for both.
 
 ```remember
-**That is why generator neutrals get a reactor or resistor.**
+Compare **$X_0$ with $X_1$**. Smaller: the earth fault wins.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6977,16 +6999,38 @@ In a power system, the 3-phase fault MVA is always higher than the single-line-t
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-Three-phase: $\dfrac{1}{X_1}$. Earth fault: $\dfrac{3}{2X_1+X_0}$. If $X_0$ is **smaller** than $X_1$, the earth fault is larger.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-At a generator with solidly earthed neutral just that is so. *Always* is wrong: option **(B)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The word "always" makes one careful. One example against it is enough.
+
+### This question, step by step
+1. Three-phase: $\dfrac{E}{X_1}$. One line to ground: $\dfrac{3E}{2X_1 + X_0}$ (with $X_2 = X_1$).
+2. They are equal if $X_0 = X_1$.
+3. If $X_0$ is **smaller** than $X_1$, the earth fault is the larger one.
+4. This happens near a solidly grounded generator or a delta-star transformer. So the sentence is **false**: option **(B)**.
+
+Example: $X_1 = 0.2$, $X_0 = 0.05$: three-phase 5 pu, earth fault $\dfrac{3}{0.45} = 6.7$ pu.
 
 ### Why not the others
-**(A)** true far out on the lines, where $X_0$ is large. The great trap: *always*.
+- **(A)** True is the main trap. One learns "the three-phase fault is the most severe". This is right for most places in the net, because for long lines $X_0$ is about three times $X_1$. Then: three-phase 5 pu, earth fault $\dfrac{3}{5\times0.2} = 3$ pu.
+
+So the decision is made by the ratio:
+
+| Place | $X_0/X_1$ | worse |
+|---|---|---|
+| at a grounded generator or transformer | below 1 | **earth fault** |
+| far out on a line | about 3 | three-phase |
+
+A breaker near a power station must be checked for both.
 
 ```remember
-**That is why generator neutrals get a reactor or resistor.**
+Compare **$X_0$ with $X_1$**. Smaller: the earth fault wins.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13449,17 +13493,24 @@ the transistor) is
 ', '**Answer: (D) $1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.**
 
 ### The idea
-Seen from the base, a free $R_e$ looks $(1+h_{fe})$ times larger, in series with $h_{ie}$.
+What does the resistor in the emitter do? The emitter current is $(1 + h_{fe})$ times the base current. So a small base current makes a large voltage at $R_e$, and this works against the input. Seen from the base, $R_e$ looks $(1 + h_{fe})$ times as large.
 
-### This question
-$\dfrac{h_{ie}+(1+h_{fe})R_e}{h_{ie}}$: option **(D)**.
+### This question, step by step
+1. With the capacitor ($R_e$ is shorted for the signal): $A_1 = \dfrac{h_{fe}R_C}{h_{ie}}$.
+2. Without: $A_2 = \dfrac{h_{fe}R_C}{h_{ie} + (1 + h_{fe})R_e}$.
+3. Ratio: $\dfrac{h_{ie} + (1 + h_{fe})R_e}{h_{ie}} = 1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$, option **(D)**.
 
 ### Why not the others
-- **(C)** without the 1. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** the same without the 1. This is the main trap. Test: with $R_e = 0$ both gains must be equal, so the ratio must be 1. (C) gives 0. It falls.
+- **(A)** 1 would mean that the capacitor does nothing.
+- **(B)** $h_{fe}$ does not contain $R_e$.
+
+With numbers: $h_{ie} = 1$ kΩ, $h_{fe} = 100$, $R_e = 1$ kΩ: ratio 102. So the capacitor makes the gain about a hundred times larger!
+
+Then why does one use $R_e$ at all? For the dc: it keeps the working point steady when the transistor gets hot. The capacitor lets the dc go through $R_e$, and leads the signal around it.
 
 ```remember
-**R_e free: less gain, but steadier and a higher input resistance.**
+Test with **$R_e = 0$**: the ratio must be 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13470,17 +13521,24 @@ the transistor) is
 ', solution_md = '**Answer: (D) $1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$.**
 
 ### The idea
-Seen from the base, a free $R_e$ looks $(1+h_{fe})$ times larger, in series with $h_{ie}$.
+What does the resistor in the emitter do? The emitter current is $(1 + h_{fe})$ times the base current. So a small base current makes a large voltage at $R_e$, and this works against the input. Seen from the base, $R_e$ looks $(1 + h_{fe})$ times as large.
 
-### This question
-$\dfrac{h_{ie}+(1+h_{fe})R_e}{h_{ie}}$: option **(D)**.
+### This question, step by step
+1. With the capacitor ($R_e$ is shorted for the signal): $A_1 = \dfrac{h_{fe}R_C}{h_{ie}}$.
+2. Without: $A_2 = \dfrac{h_{fe}R_C}{h_{ie} + (1 + h_{fe})R_e}$.
+3. Ratio: $\dfrac{h_{ie} + (1 + h_{fe})R_e}{h_{ie}} = 1 + \dfrac{(1 + h_{fe})R_e}{h_{ie}}$, option **(D)**.
 
 ### Why not the others
-- **(C)** without the 1. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** the same without the 1. This is the main trap. Test: with $R_e = 0$ both gains must be equal, so the ratio must be 1. (C) gives 0. It falls.
+- **(A)** 1 would mean that the capacitor does nothing.
+- **(B)** $h_{fe}$ does not contain $R_e$.
+
+With numbers: $h_{ie} = 1$ kΩ, $h_{fe} = 100$, $R_e = 1$ kΩ: ratio 102. So the capacitor makes the gain about a hundred times larger!
+
+Then why does one use $R_e$ at all? For the dc: it keeps the working point steady when the transistor gets hot. The capacitor lets the dc go through $R_e$, and leads the signal around it.
 
 ```remember
-**R_e free: less gain, but steadier and a higher input resistance.**
+Test with **$R_e = 0$**: the ratio must be 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13869,17 +13927,33 @@ Triangle with equal sides: **no transposition needed**. Flat line: transpose.
 ', '**Answer: (A) increase in band width, while the voltage gain becomes less sensitive to variations in components and device characteristics.**
 
 ### The idea
-Negative feedback: give away gain, get everything else better.
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-Voltage series: input resistance up, output resistance down, wider band, steadier. Option **(A)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+"Voltage series" means: takes the output **voltage**, adds in **series** at the input. This is the usual feedback of a voltage amplifier, such as the non-inverting op-amp.
+
+What does each negative feedback bring? One gives away gain, and gets for it: more bandwidth, less distortion, less dependence on the parts.
+
+### This question, step by step
+1. Bandwidth rises by $(1 + A\beta)$. The gain becomes about $\dfrac1\beta$, which depends only on two resistors. Option **(A)** ✓.
 
 ### Why not the others
-- **(B)** the gain falls, right, but input resistance rises. The great trap.
-- **(C)** distortion falls. **(D)** both wrong.
+- **(B)** "decrease in overall gain" is right, but "the input resistance decreases" is wrong. This is the main trap: half of the sentence is true. In series it rises.
+- **(C)** distortion **falls**. The second half (output resistance decreases) is right.
+- **(D)** both halves are wrong.
+
+So read each option to its end. In such questions one half is often true.
+
+With numbers: an amplifier has a gain of 1000, a bandwidth of 10 kHz. With feedback $1 + A\beta = 100$: gain 10, bandwidth 1 MHz. The product stays the same: 10 MHz. If the inner gain falls from 1000 to 800, the gain with feedback changes only from 10.0 to 9.98.
 
 ```remember
-**Series at the input: up. Shunt: down.**
+Voltage series: input **up**, output **down**. Both like the ideal voltage amplifier.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13887,17 +13961,33 @@ Voltage series: input resistance up, output resistance down, wider band, steadie
 ', solution_md = '**Answer: (A) increase in band width, while the voltage gain becomes less sensitive to variations in components and device characteristics.**
 
 ### The idea
-Negative feedback: give away gain, get everything else better.
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-Voltage series: input resistance up, output resistance down, wider band, steadier. Option **(A)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+"Voltage series" means: takes the output **voltage**, adds in **series** at the input. This is the usual feedback of a voltage amplifier, such as the non-inverting op-amp.
+
+What does each negative feedback bring? One gives away gain, and gets for it: more bandwidth, less distortion, less dependence on the parts.
+
+### This question, step by step
+1. Bandwidth rises by $(1 + A\beta)$. The gain becomes about $\dfrac1\beta$, which depends only on two resistors. Option **(A)** ✓.
 
 ### Why not the others
-- **(B)** the gain falls, right, but input resistance rises. The great trap.
-- **(C)** distortion falls. **(D)** both wrong.
+- **(B)** "decrease in overall gain" is right, but "the input resistance decreases" is wrong. This is the main trap: half of the sentence is true. In series it rises.
+- **(C)** distortion **falls**. The second half (output resistance decreases) is right.
+- **(D)** both halves are wrong.
+
+So read each option to its end. In such questions one half is often true.
+
+With numbers: an amplifier has a gain of 1000, a bandwidth of 10 kHz. With feedback $1 + A\beta = 100$: gain 10, bandwidth 1 MHz. The product stays the same: 10 MHz. If the inner gain falls from 1000 to 800, the gain with feedback changes only from 10.0 to 9.98.
 
 ```remember
-**Series at the input: up. Shunt: down.**
+Voltage series: input **up**, output **down**. Both like the ideal voltage amplifier.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18174,17 +18264,31 @@ point reactance of node 3 is
 ', '**Answer: (C) 0.10.**
 
 ### The idea
-Stand at node 3 and look for ways to earth. A transformer with earthed star and delta ends in earth: behind the delta nobody is seen.
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
 
-### This question
-Way 1: generator 2: 0.2. Way 2: $0.05+0.15 = 0.2$. Together 0.1. Option **(C)**.
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+"Driving point reactance of node 3": what one sees from node 3 to ground.
+
+### This question, step by step
+1. First way: generator 2, star, solidly grounded: 0.2.
+2. Second way: line 0.05 to bus 2, then the transformer. Its star side is grounded: through 0.15 to ground. Together 0.2.
+3. Generator 1 lies behind the delta. It is cut off.
+4. In parallel: $0.2 \parallel 0.2 = $ **0.10**, option **(C)**.
 
 ### Why not the others
-- **(A) 0.12** adds generator 1 (0.1) on the way: $0.3\parallel0.2$. The great trap.
-- **(D)** only one way. **(B)** no.
+- **(A) 0.12** takes generator 1 along: $0.05 + 0.15 + 0.1 = 0.3$, and $0.3 \parallel 0.2 = 0.12$. This is the main trap. For the positive sequence it would be the right way!
+- **(D) 0.20** is only one of the two ways.
+- **(B) 0.30** is the longer way alone.
+
+Why can the current go to ground through a transformer with a delta? In the delta winding the three zero-sequence voltages drive a current round in a circle. This current balances the one on the star side. So for the star side the transformer looks like a short circuit behind its leakage reactance.
+
+So make a small drawing for the zero sequence. It is never the same as the positive one.
 
 ```remember
-**The delta is a wall with its back to earth.**
+Delta: way to ground for the star side, **wall** for everything behind.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18195,17 +18299,31 @@ point reactance of node 3 is
 ', solution_md = '**Answer: (C) 0.10.**
 
 ### The idea
-Stand at node 3 and look for ways to earth. A transformer with earthed star and delta ends in earth: behind the delta nobody is seen.
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
 
-### This question
-Way 1: generator 2: 0.2. Way 2: $0.05+0.15 = 0.2$. Together 0.1. Option **(C)**.
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+"Driving point reactance of node 3": what one sees from node 3 to ground.
+
+### This question, step by step
+1. First way: generator 2, star, solidly grounded: 0.2.
+2. Second way: line 0.05 to bus 2, then the transformer. Its star side is grounded: through 0.15 to ground. Together 0.2.
+3. Generator 1 lies behind the delta. It is cut off.
+4. In parallel: $0.2 \parallel 0.2 = $ **0.10**, option **(C)**.
 
 ### Why not the others
-- **(A) 0.12** adds generator 1 (0.1) on the way: $0.3\parallel0.2$. The great trap.
-- **(D)** only one way. **(B)** no.
+- **(A) 0.12** takes generator 1 along: $0.05 + 0.15 + 0.1 = 0.3$, and $0.3 \parallel 0.2 = 0.12$. This is the main trap. For the positive sequence it would be the right way!
+- **(D) 0.20** is only one of the two ways.
+- **(B) 0.30** is the longer way alone.
+
+Why can the current go to ground through a transformer with a delta? In the delta winding the three zero-sequence voltages drive a current round in a circle. This current balances the one on the star side. So for the star side the transformer looks like a short circuit behind its leakage reactance.
+
+So make a small drawing for the zero sequence. It is never the same as the positive one.
 
 ```remember
-**The delta is a wall with its back to earth.**
+Delta: way to ground for the star side, **wall** for everything behind.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19237,17 +19355,28 @@ Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
 ', '**Answer: (C) A-R, B-S, C-Q.**
 
 ### The idea
-The emitter is strongly doped: its junction breaks down early, at about 6 V. The collector is lightly doped: it holds 50.
+Think of how a transistor is built.
 
-### This question
-Saturated: 0.2 V. Option **(C)**.
+- **Emitter**: heavily doped, so that it can send out many carriers. A junction with heavy doping has a very thin barrier. It breaks down at a small reverse voltage.
+- **Collector**: lightly doped. A wide barrier, that can hold a large voltage.
+
+### This question, step by step
+1. $V_{EB,max}$ (reverse, base-emitter): about **6 V**. A-R.
+2. $V_{CB,max}$: about **50 V**. B-S.
+3. $V_{CE,sat}$: about **0.2 V**. C-Q.
+4. Option **(C)**.
 
 ### Why not the others
-- **(A)** 0.7 V: forward, not the reverse limit. The great trap.
-- **(B)** swapped. **(D)** no.
+- **(B)** exchanges 6 V and 50 V. This is the main trap.
+- **(A)** takes 0.7 V for $V_{EB,max}$. But 0.7 V is the **forward** voltage when it conducts. "max" speaks of the reverse voltage that it can bear.
+- **(D)** takes 0.7 V for the saturation.
+
+In practice: if you connect a transistor the wrong way round, so that 12 V lie in reverse at base and emitter, it is destroyed. In circuits with coils one puts a diode there as a protection.
+
+Real data of a BC547: $V_{EB,max} = 6$ V, $V_{CB,max} = 50$ V, $V_{CE,sat} \approx 0.2$ V. So exactly this question.
 
 ```remember
-**That is why emitter and collector must not be exchanged.**
+Emitter side **weak** (6 V), collector side **strong** (50 V).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19259,17 +19388,28 @@ Values: (P) 0.7 V; (Q) 0.2 V; (R) 6 V; (S) 50 V.
 ', solution_md = '**Answer: (C) A-R, B-S, C-Q.**
 
 ### The idea
-The emitter is strongly doped: its junction breaks down early, at about 6 V. The collector is lightly doped: it holds 50.
+Think of how a transistor is built.
 
-### This question
-Saturated: 0.2 V. Option **(C)**.
+- **Emitter**: heavily doped, so that it can send out many carriers. A junction with heavy doping has a very thin barrier. It breaks down at a small reverse voltage.
+- **Collector**: lightly doped. A wide barrier, that can hold a large voltage.
+
+### This question, step by step
+1. $V_{EB,max}$ (reverse, base-emitter): about **6 V**. A-R.
+2. $V_{CB,max}$: about **50 V**. B-S.
+3. $V_{CE,sat}$: about **0.2 V**. C-Q.
+4. Option **(C)**.
 
 ### Why not the others
-- **(A)** 0.7 V: forward, not the reverse limit. The great trap.
-- **(B)** swapped. **(D)** no.
+- **(B)** exchanges 6 V and 50 V. This is the main trap.
+- **(A)** takes 0.7 V for $V_{EB,max}$. But 0.7 V is the **forward** voltage when it conducts. "max" speaks of the reverse voltage that it can bear.
+- **(D)** takes 0.7 V for the saturation.
+
+In practice: if you connect a transistor the wrong way round, so that 12 V lie in reverse at base and emitter, it is destroyed. In circuits with coils one puts a diode there as a protection.
+
+Real data of a BC547: $V_{EB,max} = 6$ V, $V_{CB,max} = 50$ V, $V_{CE,sat} \approx 0.2$ V. So exactly this question.
 
 ```remember
-**That is why emitter and collector must not be exchanged.**
+Emitter side **weak** (6 V), collector side **strong** (50 V).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20072,40 +20212,62 @@ Unit questions: write the definition, then put in the units. No learning by hear
     VALUES (subj, tid, 'An enhancement type n-channel MOSFET is represented by the symbol', 'An enhancement type n-channel MOSFET is represented by the symbol
 
 ![Four FET symbols. (a) gate plate, channel drawn as three broken pieces, arrow on the middle (substrate) lead pointing in towards the channel. (b) the same broken channel, arrow on the substrate lead pointing out, away from the channel. (c) gate plate, channel drawn as one solid line, arrow on the source lead pointing in towards the channel. (d) a JFET: gate lead with an arrow pointing into a solid channel](fig:q-gate1999-1-5)
-', '**Answer: (A) broken channel, substrate arrow pointing in.**
+', '**Answer: (A) Symbol (a): broken channel, substrate arrow pointing in.**
 
 ### The idea
-Broken line: no channel yet, the gate must make it: enhancement. Arrow from p to n: inwards = the channel is n.
+The symbol of a MOSFET tells two things:
 
-### This question
-Option **(A)**.
+1. The **line of the channel**. Broken: there is no channel yet, the gate has to make it (**enhancement**). Solid: the channel is there from the start (depletion).
+2. The **arrow** at the substrate. It points from p to n, as with each diode. In: the channel is n. Out: the channel is p.
+
+### This question, step by step
+1. Enhancement: broken line. (a) and (b) are left.
+2. n-channel: arrow **in**. Symbol (a), option **(A)**.
 
 ### Why not the others
-- **(B)** p-channel. The great trap.
-- **(C)** solid: depletion. **(D)** JFET.
+- **(B)** broken line, arrow out: enhancement, but **p**-channel. This is the main trap.
+- **(C)** solid line, arrow in: n-channel **depletion** type.
+- **(D)** the arrow lies at the gate, and the gate touches the channel: a JFET. A MOSFET always has a gap between gate and channel: this is the oxide.
+
+How to keep the arrow in mind: "**in** = **n**". The arrow goes in for the n-channel.
+
+There is also the short symbol with the arrow at the source. There the arrow shows the direction of the current: for the n-channel it points **out** of the transistor. So first see where the arrow is drawn, at the middle line or at the source!
+
+Most power MOSFETs are n-channel enhancement types: off without gate voltage, so they are safe.
 
 ```remember
-**Broken = enhancement. Arrow iN = N.**
+Broken = **enhancement**. Arrow in = **n**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An enhancement type n-channel MOSFET is represented by the symbol'), stem_md = 'An enhancement type n-channel MOSFET is represented by the symbol
 
 ![Four FET symbols. (a) gate plate, channel drawn as three broken pieces, arrow on the middle (substrate) lead pointing in towards the channel. (b) the same broken channel, arrow on the substrate lead pointing out, away from the channel. (c) gate plate, channel drawn as one solid line, arrow on the source lead pointing in towards the channel. (d) a JFET: gate lead with an arrow pointing into a solid channel](fig:q-gate1999-1-5)
-', solution_md = '**Answer: (A) broken channel, substrate arrow pointing in.**
+', solution_md = '**Answer: (A) Symbol (a): broken channel, substrate arrow pointing in.**
 
 ### The idea
-Broken line: no channel yet, the gate must make it: enhancement. Arrow from p to n: inwards = the channel is n.
+The symbol of a MOSFET tells two things:
 
-### This question
-Option **(A)**.
+1. The **line of the channel**. Broken: there is no channel yet, the gate has to make it (**enhancement**). Solid: the channel is there from the start (depletion).
+2. The **arrow** at the substrate. It points from p to n, as with each diode. In: the channel is n. Out: the channel is p.
+
+### This question, step by step
+1. Enhancement: broken line. (a) and (b) are left.
+2. n-channel: arrow **in**. Symbol (a), option **(A)**.
 
 ### Why not the others
-- **(B)** p-channel. The great trap.
-- **(C)** solid: depletion. **(D)** JFET.
+- **(B)** broken line, arrow out: enhancement, but **p**-channel. This is the main trap.
+- **(C)** solid line, arrow in: n-channel **depletion** type.
+- **(D)** the arrow lies at the gate, and the gate touches the channel: a JFET. A MOSFET always has a gap between gate and channel: this is the oxide.
+
+How to keep the arrow in mind: "**in** = **n**". The arrow goes in for the n-channel.
+
+There is also the short symbol with the arrow at the source. There the arrow shows the direction of the current: for the n-channel it points **out** of the transistor. So first see where the arrow is drawn, at the middle line or at the source!
+
+Most power MOSFETs are n-channel enhancement types: off without gate voltage, so they are safe.
 
 ```remember
-**Broken = enhancement. Arrow iN = N.**
+Broken = **enhancement**. Arrow in = **n**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24832,17 +24994,35 @@ the required inductive reactance for neutral grounding is
 ', '**Answer: (A) 0.0166 p.u.**
 
 ### The idea
-Make the earth fault as small as the three-phase one: $\dfrac{3}{sum} = 10$, so the sum must be 0.3.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$0.1+0.1+0.05 = 0.25$; missing 0.05 = $3X_n$: 0.0166. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Set both currents equal.
+
+### This question, step by step
+1. Three-phase: $\dfrac{1}{0.1} = 10$ pu.
+2. Earth fault: $\dfrac{3}{0.1 + 0.1 + 0.05 + 3X_n} = 10$.
+3. The sum must be 0.3. So $3X_n = 0.05$.
+4. $X_n = 0.0167$: option **(A)** (printed 0.0166).
 
 ### Why not the others
-- **(B) 0.05** forgets the 3. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.05** forgets to divide by 3. This is the main trap.
+- **(D) 0.15** multiplies by 3 instead.
+- **(C) 0.1** is just $z_1$.
+
+A short formula: $\dfrac{3}{2X_1 + X_0 + 3X_n} = \dfrac{1}{X_1}$ gives $3X_n = X_1 - X_0$. So $X_n = \dfrac{X_1 - X_0}{3}$. This is valid if $X_2 = X_1$.
+
+Why is this done? The windings of a generator are built to bear the forces of a three-phase fault. Without a neutral reactor the earth fault would be 12 pu, more than that. So one adds a small coil, so that the earth fault is not worse than the three-phase fault. This is a usual rule in standards.
+
+It needs only little: 1.7%. A larger one would weaken the fault further, but the healthy phases would rise more in voltage.
 
 ```remember
-$X_n = \dfrac{X_1-X_0}{3}$.
+Equal faults: $X_n = \dfrac{X_1 - X_0}{3}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24852,17 +25032,35 @@ the required inductive reactance for neutral grounding is
 ', solution_md = '**Answer: (A) 0.0166 p.u.**
 
 ### The idea
-Make the earth fault as small as the three-phase one: $\dfrac{3}{sum} = 10$, so the sum must be 0.3.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$0.1+0.1+0.05 = 0.25$; missing 0.05 = $3X_n$: 0.0166. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Set both currents equal.
+
+### This question, step by step
+1. Three-phase: $\dfrac{1}{0.1} = 10$ pu.
+2. Earth fault: $\dfrac{3}{0.1 + 0.1 + 0.05 + 3X_n} = 10$.
+3. The sum must be 0.3. So $3X_n = 0.05$.
+4. $X_n = 0.0167$: option **(A)** (printed 0.0166).
 
 ### Why not the others
-- **(B) 0.05** forgets the 3. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.05** forgets to divide by 3. This is the main trap.
+- **(D) 0.15** multiplies by 3 instead.
+- **(C) 0.1** is just $z_1$.
+
+A short formula: $\dfrac{3}{2X_1 + X_0 + 3X_n} = \dfrac{1}{X_1}$ gives $3X_n = X_1 - X_0$. So $X_n = \dfrac{X_1 - X_0}{3}$. This is valid if $X_2 = X_1$.
+
+Why is this done? The windings of a generator are built to bear the forces of a three-phase fault. Without a neutral reactor the earth fault would be 12 pu, more than that. So one adds a small coil, so that the earth fault is not worse than the three-phase fault. This is a usual rule in standards.
+
+It needs only little: 1.7%. A larger one would weaken the fault further, but the healthy phases would rise more in voltage.
 
 ```remember
-$X_n = \dfrac{X_1-X_0}{3}$.
+Equal faults: $X_n = \dfrac{X_1 - X_0}{3}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24892,17 +25090,26 @@ frequency component ($\alpha_h < 1$). The load current would then have an h-th o
 ', '**Answer: (D) $\alpha_h/h$ times the fundamental frequency component.**
 
 ### The idea
-A coil resists high frequencies more: h times.
+A coil resists fast changes. Its reactance grows with the frequency: $X = 2\pi fL$. For the h-th harmonic the frequency is h times as high, so the reactance too.
 
-### This question
-Voltage $\alpha_h$, reactance h times: option **(D)**.
+### This question, step by step
+1. Fundamental: $I_1 = \dfrac{V_1}{\omega L}$.
+2. Harmonic: $I_h = \dfrac{\alpha_hV_1}{h\omega L} = \dfrac{\alpha_h}{h}\,I_1$.
+3. So **$\alpha_h/h$** times the fundamental: option **(D)**.
 
 ### Why not the others
-- **(C)** a capacitor. The great trap.
-- **(B)** a resistor. **(A)** no.
+- **(B)** $\alpha_h$ is right for a **resistor**. This is the main trap.
+- **(C)** $h\alpha_h$ is right for a **capacitor**: there the reactance falls, and the harmonic becomes larger. That is why capacitor banks suffer in nets with many converters.
+- **(A)** zero would need an endless reactance.
+
+With numbers: a square wave has a fifth harmonic of 20%. In the current of a coil: $\dfrac{20}{5} = 4\%$. The seventh: $\dfrac{14.3}{7} = 2\%$.
+
+So in general for a square wave the voltage has $\dfrac1h$ and the current $\dfrac{1}{h^2}$. And this is just the series of a **triangle** ✓. We know that a square wave at a coil gives a triangular current.
+
+This is why motors work well even with inverters: their leakage inductance makes the current smooth.
 
 ```remember
-**The motor''s own leakage smooths the current.** 5th: 20% voltage, only 4% current.
+Coil: **÷ h**. Resistor: same. Capacitor: × h.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24912,17 +25119,26 @@ frequency component ($\alpha_h < 1$). The load current would then have an h-th o
 ', solution_md = '**Answer: (D) $\alpha_h/h$ times the fundamental frequency component.**
 
 ### The idea
-A coil resists high frequencies more: h times.
+A coil resists fast changes. Its reactance grows with the frequency: $X = 2\pi fL$. For the h-th harmonic the frequency is h times as high, so the reactance too.
 
-### This question
-Voltage $\alpha_h$, reactance h times: option **(D)**.
+### This question, step by step
+1. Fundamental: $I_1 = \dfrac{V_1}{\omega L}$.
+2. Harmonic: $I_h = \dfrac{\alpha_hV_1}{h\omega L} = \dfrac{\alpha_h}{h}\,I_1$.
+3. So **$\alpha_h/h$** times the fundamental: option **(D)**.
 
 ### Why not the others
-- **(C)** a capacitor. The great trap.
-- **(B)** a resistor. **(A)** no.
+- **(B)** $\alpha_h$ is right for a **resistor**. This is the main trap.
+- **(C)** $h\alpha_h$ is right for a **capacitor**: there the reactance falls, and the harmonic becomes larger. That is why capacitor banks suffer in nets with many converters.
+- **(A)** zero would need an endless reactance.
+
+With numbers: a square wave has a fifth harmonic of 20%. In the current of a coil: $\dfrac{20}{5} = 4\%$. The seventh: $\dfrac{14.3}{7} = 2\%$.
+
+So in general for a square wave the voltage has $\dfrac1h$ and the current $\dfrac{1}{h^2}$. And this is just the series of a **triangle** ✓. We know that a square wave at a coil gives a triangular current.
+
+This is why motors work well even with inverters: their leakage inductance makes the current smooth.
 
 ```remember
-**The motor''s own leakage smooths the current.** 5th: 20% voltage, only 4% current.
+Coil: **÷ h**. Resistor: same. Capacitor: × h.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26089,16 +26305,39 @@ sub-transient d-axis reactance of a synchronous machine respectively. Which of t
 ', '**Answer: (A) $X_d > X_d'' > X_d''''$.**
 
 ### The idea
-Right after a short circuit, damper and field windings hold the old flux and push the new one into narrow leakage paths: small reactance, huge current. Then they tire, first the damper, then the field: the reactance grows.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
 
-### This question
-Steady > transient > subtransient: option **(A)**.
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+### This question, step by step
+1. The more windings help to fight the change, the less flux passes through the rotor, and the smaller the reactance.
+2. Sub-transient: dampers and field help. Smallest.
+3. Transient: only the field helps. In the middle.
+4. Steady: nobody helps. Largest.
+5. **$X_d > X_d'' > X_d''''$**: option **(A)**.
 
 ### Why not the others
-**(D)** exchanges the last two. The trap: more dashes, earlier in time, smaller. **(B)**, **(C)** no.
+- **(B)** has the order turned round. This is the main trap, for those who think "more dashes, more reactance". It is the other way.
+- **(D)** and **(C)** exchange neighbours.
+
+From this comes the shape of a short-circuit current: very large at first, then falling. With the typical values: 5 pu, then 3.3 pu, then 1 pu or less. In addition there is a dc part at the beginning.
+
+Who needs which value?
+
+| Value | used for |
+|---|---|
+| $X_d''''$ | breakers and mechanical forces |
+| $X_d''$ | stability of the machine |
+| $X_d$ | regulation, normal running |
+
+Since a circuit breaker opens after 2 to 5 cycles, it meets nearly the transient current. But its contacts must bear the first peak.
 
 ```remember
-**About 1.5, then 0.3, then 0.2 pu.** Breakers are chosen by the smallest.
+More dashes: **earlier** and **smaller** reactance, larger current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26107,16 +26346,39 @@ sub-transient d-axis reactance of a synchronous machine respectively. Which of t
 ', solution_md = '**Answer: (A) $X_d > X_d'' > X_d''''$.**
 
 ### The idea
-Right after a short circuit, damper and field windings hold the old flux and push the new one into narrow leakage paths: small reactance, huge current. Then they tire, first the damper, then the field: the reactance grows.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
 
-### This question
-Steady > transient > subtransient: option **(A)**.
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+### This question, step by step
+1. The more windings help to fight the change, the less flux passes through the rotor, and the smaller the reactance.
+2. Sub-transient: dampers and field help. Smallest.
+3. Transient: only the field helps. In the middle.
+4. Steady: nobody helps. Largest.
+5. **$X_d > X_d'' > X_d''''$**: option **(A)**.
 
 ### Why not the others
-**(D)** exchanges the last two. The trap: more dashes, earlier in time, smaller. **(B)**, **(C)** no.
+- **(B)** has the order turned round. This is the main trap, for those who think "more dashes, more reactance". It is the other way.
+- **(D)** and **(C)** exchange neighbours.
+
+From this comes the shape of a short-circuit current: very large at first, then falling. With the typical values: 5 pu, then 3.3 pu, then 1 pu or less. In addition there is a dc part at the beginning.
+
+Who needs which value?
+
+| Value | used for |
+|---|---|
+| $X_d''''$ | breakers and mechanical forces |
+| $X_d''$ | stability of the machine |
+| $X_d$ | regulation, normal running |
+
+Since a circuit breaker opens after 2 to 5 cycles, it meets nearly the transient current. But its contacts must bear the first peak.
 
 ```remember
-**About 1.5, then 0.3, then 0.2 pu.** Breakers are chosen by the smallest.
+More dashes: **earlier** and **smaller** reactance, larger current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28232,17 +28494,29 @@ applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductanc
 ', '**Answer: (C) 2.5.**
 
 ### The idea
-The transconductance falls in a straight line from its largest value (at 0 V) to zero (at pinch-off).
+In a JFET the channel is open when no voltage lies at the gate. A negative gate voltage narrows it. At $V_P$ it is closed. The transconductance ("how strongly does the gate act?") falls along a straight line:
 
-### This question
-At −3 of −5: 40% left: $\dfrac{1}{0.4} = 2.5$. Option **(C)**.
+```formula
+$$g_m = g_{m0}\left(1 - \frac{V_{GS}}{V_P}\right)$$
+```
+
+### This question, step by step
+1. $\dfrac{V_{GS}}{V_P} = \dfrac{-3}{-5} = 0.6$. In the bracket: 0.4.
+2. $1 = g_{m0}\times0.4$.
+3. $g_{m0} = $ **2.5 mA/V**, option **(C)**.
 
 ### Why not the others
-- **(A)** or 1.67 (÷ 0.6): the great trap.
-- **(B)**, **(D)** no.
+- 1.67 would be $\dfrac{1}{0.6}$: the 1 minus is forgotten. This is the usual main trap. **(A) 1.5** lies near it.
+- **(B) 2.0** and **(D) 3.0** have no clear base.
+
+Why is it a straight line? The current is a parabola: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$. The transconductance is its slope, and the slope of a parabola is a line.
+
+From this also: $g_{m0} = \dfrac{2I_{DSS}}{|V_P|}$. So here $I_{DSS} = \dfrac{2.5\times5}{2} = 6.25$ mA. And at −3 V the current is $6.25\times0.16 = 1$ mA.
+
+The greatest value is at $V_{GS} = 0$. With a positive gate voltage the junction would conduct, which is not allowed.
 
 ```remember
-**g_m straight line, I_D its square.**
+$g_m$ straight line, $I_D$ **parabola**. Maximum at $V_{GS} = 0$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28251,17 +28525,29 @@ applied gate-to-source voltage ($V_{GS}$) is −3 V. Its maximum transconductanc
 ', solution_md = '**Answer: (C) 2.5.**
 
 ### The idea
-The transconductance falls in a straight line from its largest value (at 0 V) to zero (at pinch-off).
+In a JFET the channel is open when no voltage lies at the gate. A negative gate voltage narrows it. At $V_P$ it is closed. The transconductance ("how strongly does the gate act?") falls along a straight line:
 
-### This question
-At −3 of −5: 40% left: $\dfrac{1}{0.4} = 2.5$. Option **(C)**.
+```formula
+$$g_m = g_{m0}\left(1 - \frac{V_{GS}}{V_P}\right)$$
+```
+
+### This question, step by step
+1. $\dfrac{V_{GS}}{V_P} = \dfrac{-3}{-5} = 0.6$. In the bracket: 0.4.
+2. $1 = g_{m0}\times0.4$.
+3. $g_{m0} = $ **2.5 mA/V**, option **(C)**.
 
 ### Why not the others
-- **(A)** or 1.67 (÷ 0.6): the great trap.
-- **(B)**, **(D)** no.
+- 1.67 would be $\dfrac{1}{0.6}$: the 1 minus is forgotten. This is the usual main trap. **(A) 1.5** lies near it.
+- **(B) 2.0** and **(D) 3.0** have no clear base.
+
+Why is it a straight line? The current is a parabola: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$. The transconductance is its slope, and the slope of a parabola is a line.
+
+From this also: $g_{m0} = \dfrac{2I_{DSS}}{|V_P|}$. So here $I_{DSS} = \dfrac{2.5\times5}{2} = 6.25$ mA. And at −3 V the current is $6.25\times0.16 = 1$ mA.
+
+The greatest value is at $V_{GS} = 0$. With a positive gate voltage the junction would conduct, which is not allowed.
 
 ```remember
-**g_m straight line, I_D its square.**
+$g_m$ straight line, $I_D$ **parabola**. Maximum at $V_{GS} = 0$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31436,18 +31722,34 @@ Voltage and current in step: total reactance zero. Without the coupling $8+8-12 
 ', '**Answer: (B) $0.75 + j0.22$.**
 
 ### The idea
-Walk from B towards the generator, until earth. A resistor in the neutral carries all three currents: counts **three times**.
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
+
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+Stand at B and look back to the generator.
 
 ### This question, step by step
-1. Neutral at B: $3\cdot0.25 = 0.75$
-2. $T_2$ 0.07, feeder 0.05, $T_1$ 0.1: then the delta: earth. Sum 0.22. Option **(B)**.
+1. Transformer 2: star grounded on both sides: passes. $j0.07$. The neutral on B''s side has 0.25: it counts $3\times0.25 = 0.75$.
+2. Feeder: $j0.05$.
+3. Transformer 1: grounded star towards the feeder, delta behind. Way to ground: $j0.1$.
+4. The generator is behind the delta. It does not count.
+5. Sum: **$0.75 + j0.22$**, option **(B)**.
 
 ### Why not the others
-- **(C)** 0.25 goes on to the generator (+0.03). The great trap: the delta blocks.
-- **(D)** both neutrals. **(A)** no.
+- **(C)** adds the generator''s $j0.03$. This is the main trap.
+- **(D)** adds the generator and its neutral resistor too: $0.75 + 0.75$.
+- **(A)** has the numbers mixed.
+
+So the options (B), (C), (D) test one thing: where does the way end? At the delta.
+
+0.25 is a resistance (no j). So it stands in the real part. If the neutral were grounded over a coil, all would be imaginary.
+
+Why three times? Through the neutral wire flows $3I_0$. The voltage at it is $3I_0\times R_n$. But the diagram shows only one phase with $I_0$. So the resistance has to be drawn three times as large.
 
 ```remember
-**Neutral × 3.**
+Neutral impedance × **3**. Stop at the first **delta**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31457,18 +31759,34 @@ Walk from B towards the generator, until earth. A resistor in the neutral carrie
 ', solution_md = '**Answer: (B) $0.75 + j0.22$.**
 
 ### The idea
-Walk from B towards the generator, until earth. A resistor in the neutral carries all three currents: counts **three times**.
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
+
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+Stand at B and look back to the generator.
 
 ### This question, step by step
-1. Neutral at B: $3\cdot0.25 = 0.75$
-2. $T_2$ 0.07, feeder 0.05, $T_1$ 0.1: then the delta: earth. Sum 0.22. Option **(B)**.
+1. Transformer 2: star grounded on both sides: passes. $j0.07$. The neutral on B''s side has 0.25: it counts $3\times0.25 = 0.75$.
+2. Feeder: $j0.05$.
+3. Transformer 1: grounded star towards the feeder, delta behind. Way to ground: $j0.1$.
+4. The generator is behind the delta. It does not count.
+5. Sum: **$0.75 + j0.22$**, option **(B)**.
 
 ### Why not the others
-- **(C)** 0.25 goes on to the generator (+0.03). The great trap: the delta blocks.
-- **(D)** both neutrals. **(A)** no.
+- **(C)** adds the generator''s $j0.03$. This is the main trap.
+- **(D)** adds the generator and its neutral resistor too: $0.75 + 0.75$.
+- **(A)** has the numbers mixed.
+
+So the options (B), (C), (D) test one thing: where does the way end? At the delta.
+
+0.25 is a resistance (no j). So it stands in the real part. If the neutral were grounded over a coil, all would be imaginary.
+
+Why three times? Through the neutral wire flows $3I_0$. The voltage at it is $3I_0\times R_n$. But the diagram shows only one phase with $I_0$. So the resistance has to be drawn three times as large.
 
 ```remember
-**Neutral × 3.**
+Neutral impedance × **3**. Stop at the first **delta**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34345,17 +34663,29 @@ respectively
 ', '**Answer: (B) $j0.1260$ Ω and $j0.0956$ Ω.**
 
 ### The idea
-A new branch to earth makes everything **smaller**: more ways to earth.
+A new branch from bus k to the reference (ground) is added. The matrix shrinks, since there is one more way to ground:
 
-### This question
-Factor $\dfrac{0.2}{0.3408+0.2} = 0.37$ for the whole row 2: $0.3408\cdot0.37 = 0.126$; $0.2586\cdot0.37 = 0.0956$. Option **(B)**.
+```formula
+$$Z_{ij}^{new} = Z_{ij} - \frac{Z_{ik}\,Z_{kj}}{Z_{kk} + Z_b}$$
+```
+
+### This question, step by step
+1. $Z_{22} + Z_b = 0.3408 + 0.2 = 0.5408$.
+2. $Z_{22}^{new}$: this is simply 0.3408 parallel to 0.2: $\dfrac{0.3408\times0.2}{0.5408} = 0.1260$.
+3. $Z_{23}^{new} = 0.2586\times\left(1 - \dfrac{0.3408}{0.5408}\right) = 0.2586\times0.3698 = 0.0956$.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** adds 0.2. The great trap: as if in series.
-- **(C)**, **(D)** one right each.
+- **(A)** adds 0.2 to both. This is the main trap: it is the rule for a **new bus** at the end of a branch.
+- **(C)** adds in one place and is right in the other.
+- **(D)** gives for $Z_{23}$ the part that is taken off (0.1630), not the rest.
+
+One does not need the formula for step 2. $Z_{22}$ is the Thevenin impedance at bus 2. A branch from this bus to ground lies parallel to it. So the new value must be smaller than both 0.34 and 0.2. This leaves (B) and (D).
+
+And all values of row 2 shrink by the same factor $\dfrac{0.2}{0.5408} = 0.37$. So $Z_{23}$: $0.37\times0.2586 = 0.0956$ ✓.
 
 ```remember
-**Z₂₂: simply 0.3408 parallel 0.2.** Row 2 shrinks by the same factor.
+Branch to ground: **parallel**, everything gets smaller.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34365,17 +34695,29 @@ respectively
 ', solution_md = '**Answer: (B) $j0.1260$ Ω and $j0.0956$ Ω.**
 
 ### The idea
-A new branch to earth makes everything **smaller**: more ways to earth.
+A new branch from bus k to the reference (ground) is added. The matrix shrinks, since there is one more way to ground:
 
-### This question
-Factor $\dfrac{0.2}{0.3408+0.2} = 0.37$ for the whole row 2: $0.3408\cdot0.37 = 0.126$; $0.2586\cdot0.37 = 0.0956$. Option **(B)**.
+```formula
+$$Z_{ij}^{new} = Z_{ij} - \frac{Z_{ik}\,Z_{kj}}{Z_{kk} + Z_b}$$
+```
+
+### This question, step by step
+1. $Z_{22} + Z_b = 0.3408 + 0.2 = 0.5408$.
+2. $Z_{22}^{new}$: this is simply 0.3408 parallel to 0.2: $\dfrac{0.3408\times0.2}{0.5408} = 0.1260$.
+3. $Z_{23}^{new} = 0.2586\times\left(1 - \dfrac{0.3408}{0.5408}\right) = 0.2586\times0.3698 = 0.0956$.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** adds 0.2. The great trap: as if in series.
-- **(C)**, **(D)** one right each.
+- **(A)** adds 0.2 to both. This is the main trap: it is the rule for a **new bus** at the end of a branch.
+- **(C)** adds in one place and is right in the other.
+- **(D)** gives for $Z_{23}$ the part that is taken off (0.1630), not the rest.
+
+One does not need the formula for step 2. $Z_{22}$ is the Thevenin impedance at bus 2. A branch from this bus to ground lies parallel to it. So the new value must be smaller than both 0.34 and 0.2. This leaves (B) and (D).
+
+And all values of row 2 shrink by the same factor $\dfrac{0.2}{0.5408} = 0.37$. So $Z_{23}$: $0.37\times0.2586 = 0.0956$ ✓.
 
 ```remember
-**Z₂₂: simply 0.3408 parallel 0.2.** Row 2 shrinks by the same factor.
+Branch to ground: **parallel**, everything gets smaller.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34407,19 +34749,34 @@ the fault is
 ', '**Answer: (D) 642.2 V.**
 
 ### The idea
-All three zero currents flow home through the neutral: $3I_0$ over the reactor.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The neutral of the generator is lifted by the fault current that flows through its reactor. This current is $3I_0$.
 
 ### This question, step by step
-1. $Z_1 = Z_2 = 0.2$; $Z_0 = 0.04+3\cdot0.05+0.3 = 0.49$
-2. $I_0 = \dfrac{1}{0.89} = 1.124$
-3. $3\cdot1.124\cdot0.05 = 0.1685$; · 3810 V = 642. Option **(D)**.
+1. $Z_1 = Z_2 = 0.1 + 0.1 = 0.2$.
+2. $Z_0 = 0.04 + 0.3 + 3\times0.05 = 0.49$.
+3. $I_0 = \dfrac{1}{0.2 + 0.2 + 0.49} = 1.1236$ pu.
+4. Voltage of the neutral: $3\times1.1236\times0.05 = 0.1685$ pu.
+5. In volts, with the **phase** voltage as base: $0.1685\times\dfrac{6600}{\sqrt3} = $ **642.2 V**, option **(D)**.
 
 ### Why not the others
-- **(C) 1112** with the line voltage 6600. The great trap.
-- **(A)**, **(B)** no.
+- **(C) 1112** uses the line voltage 6600 as base. This is the main trap. A voltage against ground always has the phase base.
+- **(A) 513.8** and **(B) 889.9** are again such a pair (factor √3), from a wrong sum.
+- 214 V would forget the 3 in the current.
+
+The voltage of the neutral is dangerous for people who think "neutral = safe". During this fault it stands at 640 V for a short time.
+
+The two phases without a fault also rise against ground. The larger the impedance in the neutral, the more. With an isolated neutral they rise to the full line voltage, 1.73 times. Then the insulation has to bear it.
 
 ```remember
-**Neutral voltage: base is the phase voltage.**
+Neutral: **3·I₀·X_n**, base = phase voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34431,19 +34788,34 @@ the fault is
 ', solution_md = '**Answer: (D) 642.2 V.**
 
 ### The idea
-All three zero currents flow home through the neutral: $3I_0$ over the reactor.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The neutral of the generator is lifted by the fault current that flows through its reactor. This current is $3I_0$.
 
 ### This question, step by step
-1. $Z_1 = Z_2 = 0.2$; $Z_0 = 0.04+3\cdot0.05+0.3 = 0.49$
-2. $I_0 = \dfrac{1}{0.89} = 1.124$
-3. $3\cdot1.124\cdot0.05 = 0.1685$; · 3810 V = 642. Option **(D)**.
+1. $Z_1 = Z_2 = 0.1 + 0.1 = 0.2$.
+2. $Z_0 = 0.04 + 0.3 + 3\times0.05 = 0.49$.
+3. $I_0 = \dfrac{1}{0.2 + 0.2 + 0.49} = 1.1236$ pu.
+4. Voltage of the neutral: $3\times1.1236\times0.05 = 0.1685$ pu.
+5. In volts, with the **phase** voltage as base: $0.1685\times\dfrac{6600}{\sqrt3} = $ **642.2 V**, option **(D)**.
 
 ### Why not the others
-- **(C) 1112** with the line voltage 6600. The great trap.
-- **(A)**, **(B)** no.
+- **(C) 1112** uses the line voltage 6600 as base. This is the main trap. A voltage against ground always has the phase base.
+- **(A) 513.8** and **(B) 889.9** are again such a pair (factor √3), from a wrong sum.
+- 214 V would forget the 3 in the current.
+
+The voltage of the neutral is dangerous for people who think "neutral = safe". During this fault it stands at 640 V for a short time.
+
+The two phases without a fault also rise against ground. The larger the impedance in the neutral, the more. With an isolated neutral they rise to the full line voltage, 1.73 times. Then the insulation has to bear it.
 
 ```remember
-**Neutral voltage: base is the phase voltage.**
+Neutral: **3·I₀·X_n**, base = phase voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34718,18 +35090,33 @@ $E_c = 10\angle120°$ V. The positive-sequence component of the load current is
 ', '**Answer: (D) $3.510\angle-81°$ A.**
 
 ### The idea
-Both star points are earthed: each phase is a circuit of its own. First the three currents, then the positive part.
+Both star points are grounded. So the three phases do not disturb each other: three separate simple loops. First find the three currents, then their positive-sequence part.
+
+**Symmetrical components**: each uneven set of three phasors is the sum of three even sets. With $a = 1\angle120^\circ$ (a turn by a third):
+
+```formula
+$$I_0 = \tfrac13(I_a + I_b + I_c),\quad I_1 = \tfrac13(I_a + aI_b + a^2I_c),\quad I_2 = \tfrac13(I_a + a^2I_b + aI_c)$$
+```
+
+The idea of $I_1$: turn b forward by 120° and c by 240°. If the set was normal, all three now point in one direction and add up.
 
 ### This question, step by step
-1. $I_a = -j5$; $I_b = \dfrac{10\angle-90°}{j3} = -3.33$; $I_c = 2.5\angle30°$
-2. $aI_b = 1.67-j2.89$; $a^2I_c = -j2.5$
-3. Sum $1.67-j10.4$; ÷ 3: $3.51\angle-81°$. Option **(D)**.
+1. $I_a = \dfrac{10}{j2} = 5\angle-90^\circ$. $I_b = \dfrac{10\angle-90^\circ}{j3} = 3.33\angle180^\circ$. $I_c = \dfrac{10\angle120^\circ}{j4} = 2.5\angle30^\circ$.
+2. Turn: $aI_b = 3.33\angle300^\circ = 1.67 - j2.89$. $a^2I_c = 2.5\angle270^\circ = -j2.5$.
+3. Sum: $1.67 - j10.39 = 10.52\angle-81^\circ$.
+4. ÷ 3: **3.51∠−81°**, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** far too small: all currents lie between 2.5 and 5. That alone settles it.
+- **(A)** 1.310∠−107° is the **zero** sequence. This is the main trap.
+- **(B)** 0.332∠−120° is the **negative** sequence.
+- **(C)** 0.996∠−120° is the negative one without the ÷3.
+
+So the options are really the three components. A quick choice: the set is roughly normal (a, then b behind, then c). So the positive part must be the largest. The mean size of the currents is $\dfrac{5 + 3.3 + 2.5}{3} = 3.6$: only (D) fits.
+
+Do not forget the line: j1 is added to each load.
 
 ```remember
-$I_1 = \tfrac13(I_a+aI_b+a^2I_c)$. **Unequal loads: never use sequence networks, first the phases.**
+Grounded on both sides: **three single loops**. The positive part is the largest.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34742,18 +35129,33 @@ $E_c = 10\angle120°$ V. The positive-sequence component of the load current is
 ', solution_md = '**Answer: (D) $3.510\angle-81°$ A.**
 
 ### The idea
-Both star points are earthed: each phase is a circuit of its own. First the three currents, then the positive part.
+Both star points are grounded. So the three phases do not disturb each other: three separate simple loops. First find the three currents, then their positive-sequence part.
+
+**Symmetrical components**: each uneven set of three phasors is the sum of three even sets. With $a = 1\angle120^\circ$ (a turn by a third):
+
+```formula
+$$I_0 = \tfrac13(I_a + I_b + I_c),\quad I_1 = \tfrac13(I_a + aI_b + a^2I_c),\quad I_2 = \tfrac13(I_a + a^2I_b + aI_c)$$
+```
+
+The idea of $I_1$: turn b forward by 120° and c by 240°. If the set was normal, all three now point in one direction and add up.
 
 ### This question, step by step
-1. $I_a = -j5$; $I_b = \dfrac{10\angle-90°}{j3} = -3.33$; $I_c = 2.5\angle30°$
-2. $aI_b = 1.67-j2.89$; $a^2I_c = -j2.5$
-3. Sum $1.67-j10.4$; ÷ 3: $3.51\angle-81°$. Option **(D)**.
+1. $I_a = \dfrac{10}{j2} = 5\angle-90^\circ$. $I_b = \dfrac{10\angle-90^\circ}{j3} = 3.33\angle180^\circ$. $I_c = \dfrac{10\angle120^\circ}{j4} = 2.5\angle30^\circ$.
+2. Turn: $aI_b = 3.33\angle300^\circ = 1.67 - j2.89$. $a^2I_c = 2.5\angle270^\circ = -j2.5$.
+3. Sum: $1.67 - j10.39 = 10.52\angle-81^\circ$.
+4. ÷ 3: **3.51∠−81°**, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** far too small: all currents lie between 2.5 and 5. That alone settles it.
+- **(A)** 1.310∠−107° is the **zero** sequence. This is the main trap.
+- **(B)** 0.332∠−120° is the **negative** sequence.
+- **(C)** 0.996∠−120° is the negative one without the ÷3.
+
+So the options are really the three components. A quick choice: the set is roughly normal (a, then b behind, then c). So the positive part must be the largest. The mean size of the currents is $\dfrac{5 + 3.3 + 2.5}{3} = 3.6$: only (D) fits.
+
+Do not forget the line: j1 is added to each load.
 
 ```remember
-$I_1 = \tfrac13(I_a+aI_b+a^2I_c)$. **Unequal loads: never use sequence networks, first the phases.**
+Grounded on both sides: **three single loops**. The positive part is the largest.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34846,18 +35248,29 @@ the drain current $I_D$ will become
 ', '**Answer: (C) 1.4 mA.**
 
 ### The idea
-Gate tied to drain: always saturated. More resistance: less current, and less gate voltage too: so not simply a quarter.
+An n-channel MOSFET needs a gate voltage above the threshold $V_T$ to conduct. In saturation:
+
+```formula
+$$I_D = k\,(V_{GS} - V_T)^2,\qquad k = \frac12\mu C_{ox}\frac WL$$
+```
+
+If the **gate is joined to the drain**, it is always in saturation, and $V_{DS} = V_{GS}$. It works like a diode.
 
 ### This question, step by step
-1. $V = 6$: $4 = k\cdot16$: $k = 0.25$
-2. $I = 0.25(8-4I)^2$. Test 1.4: $0.25\cdot2.4^2 = 1.44$ ✓. Option **(C)**.
+1. First case, $R_D = 1$ kΩ: $V_{GS} = 10 - 4\times1 = 6$ V. $4 = k(6 - 2)^2$, so $k = 0.25$ mA/V².
+2. Second case, $R_D = 4$ kΩ: $V_{GS} = 10 - 4I$. $I = 0.25(8 - 4I)^2 = 4(2 - I)^2$.
+3. $4I^2 - 17I + 16 = 0$: $I = \dfrac{17 \pm \sqrt{33}}{8} = 2.84$ or 1.41.
+4. 2.84 mA would give $V_{GS} = -1.4$ V: impossible. So **1.4 mA**, option **(C)**.
 
 ### Why not the others
-- **(D) 1.0** a quarter. The great trap.
-- **(A)**, **(B)** (2 mA → 0) no.
+- **(D) 1.0** thinks: four times the resistance, a quarter of the current. This is the main trap. But the MOSFET is not a resistor.
+- **(A) 2.8** is the wrong root of the equation!
+- **(B) 2.0** has no clear base.
+
+Faster: test the options. For 1.4 mA: $V_{GS} = 10 - 5.6 = 4.4$ V. $0.25\times2.4^2 = 1.44$ ✓. For 2.0: $V_{GS} = 2$ V, current 0 ✗. For 1.0: 6 V, 4 mA ✗. For 2.8: negative ✗. So no quadratic equation is needed at all.
 
 ```remember
-**Put the options in instead of solving the square.**
+Quadratic equation: throw away the root below $V_T$. Or **test the options**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2003-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34869,18 +35282,29 @@ the drain current $I_D$ will become
 ', solution_md = '**Answer: (C) 1.4 mA.**
 
 ### The idea
-Gate tied to drain: always saturated. More resistance: less current, and less gate voltage too: so not simply a quarter.
+An n-channel MOSFET needs a gate voltage above the threshold $V_T$ to conduct. In saturation:
+
+```formula
+$$I_D = k\,(V_{GS} - V_T)^2,\qquad k = \frac12\mu C_{ox}\frac WL$$
+```
+
+If the **gate is joined to the drain**, it is always in saturation, and $V_{DS} = V_{GS}$. It works like a diode.
 
 ### This question, step by step
-1. $V = 6$: $4 = k\cdot16$: $k = 0.25$
-2. $I = 0.25(8-4I)^2$. Test 1.4: $0.25\cdot2.4^2 = 1.44$ ✓. Option **(C)**.
+1. First case, $R_D = 1$ kΩ: $V_{GS} = 10 - 4\times1 = 6$ V. $4 = k(6 - 2)^2$, so $k = 0.25$ mA/V².
+2. Second case, $R_D = 4$ kΩ: $V_{GS} = 10 - 4I$. $I = 0.25(8 - 4I)^2 = 4(2 - I)^2$.
+3. $4I^2 - 17I + 16 = 0$: $I = \dfrac{17 \pm \sqrt{33}}{8} = 2.84$ or 1.41.
+4. 2.84 mA would give $V_{GS} = -1.4$ V: impossible. So **1.4 mA**, option **(C)**.
 
 ### Why not the others
-- **(D) 1.0** a quarter. The great trap.
-- **(A)**, **(B)** (2 mA → 0) no.
+- **(D) 1.0** thinks: four times the resistance, a quarter of the current. This is the main trap. But the MOSFET is not a resistor.
+- **(A) 2.8** is the wrong root of the equation!
+- **(B) 2.0** has no clear base.
+
+Faster: test the options. For 1.4 mA: $V_{GS} = 10 - 5.6 = 4.4$ V. $0.25\times2.4^2 = 1.44$ ✓. For 2.0: $V_{GS} = 2$ V, current 0 ✗. For 1.0: 6 V, 4 mA ✗. For 2.8: negative ✗. So no quadratic equation is needed at all.
 
 ```remember
-**Put the options in instead of solving the square.**
+Quadratic equation: throw away the root below $V_T$. Or **test the options**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2003-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35911,17 +36335,38 @@ Always find the voltage **across the coil** first.
 ', '**Answer: (A) 0.78 V.**
 
 ### The idea
-Fundamental: $\dfrac4\pi\sin\dfrac\alpha2$ is the peak.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. V = 1, $d = 120^\circ$: $\sin60^\circ = 0.866$.
+2. rms: $0.9\times0.866 = $ **0.78 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.10** the peak. The great trap.
-- **(C) 0.90** a full square. **(D)** its peak.
+- **(B) 1.10** is the peak: $1.273\times0.866$. This is the main trap. "rms fundamental" stands in the question.
+- **(C) 0.90** is the rms value for the full width of 180°.
+- **(D) 1.27** is the peak for the full width.
+
+So the four options are the four corners of a small table:
+
+| | 120° | 180° |
+|---|---|---|
+| rms | **0.78** | 0.90 |
+| peak | 1.10 | 1.27 |
+
+Learn this table once and such questions take five seconds.
+
+And the rms value of the whole wave at 120°? $\sqrt{\dfrac{120}{180}} = 0.816$. It must be larger than 0.78, since it also contains the harmonics ✓. THD: $\sqrt{\dfrac{0.816^2}{0.78^2} - 1} = 31\%$.
+
+120° is a favourite width, because the third harmonic is zero there.
 
 ```remember
-**120° pulse: 0.78. The most used case.**
+120° pulse: fundamental **0.78 V** rms, 1.10 V peak.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q88', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35932,17 +36377,38 @@ $1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.78 V.**
 
 ### The idea
-Fundamental: $\dfrac4\pi\sin\dfrac\alpha2$ is the peak.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$1.273\cdot0.866 = 1.10$; $\div\sqrt2 = 0.78$ V. Option **(A)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+### This question, step by step
+1. V = 1, $d = 120^\circ$: $\sin60^\circ = 0.866$.
+2. rms: $0.9\times0.866 = $ **0.78 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.10** the peak. The great trap.
-- **(C) 0.90** a full square. **(D)** its peak.
+- **(B) 1.10** is the peak: $1.273\times0.866$. This is the main trap. "rms fundamental" stands in the question.
+- **(C) 0.90** is the rms value for the full width of 180°.
+- **(D) 1.27** is the peak for the full width.
+
+So the four options are the four corners of a small table:
+
+| | 120° | 180° |
+|---|---|---|
+| rms | **0.78** | 0.90 |
+| peak | 1.10 | 1.27 |
+
+Learn this table once and such questions take five seconds.
+
+And the rms value of the whole wave at 120°? $\sqrt{\dfrac{120}{180}} = 0.816$. It must be larger than 0.78, since it also contains the harmonics ✓. THD: $\sqrt{\dfrac{0.816^2}{0.78^2} - 1} = 31\%$.
+
+120° is a favourite width, because the third harmonic is zero there.
 
 ```remember
-**120° pulse: 0.78. The most used case.**
+120° pulse: fundamental **0.78 V** rms, 1.10 V peak.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35995,17 +36461,39 @@ output of the converter will be free from the 5th harmonic when
 ', '**Answer: (A) α = 72°.**
 
 ### The idea
-A pulse as wide as one full cycle of the harmonic holds as much plus as minus of it: nothing is left.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-One cycle of the 5th: $\dfrac{360}{5} = 72°$. Option **(A)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+A harmonic vanishes when its sine is zero. This happens when the pulse is just so wide that **whole** periods of the harmonic fit into it: its positive and negative parts cancel inside the pulse.
+
+### This question, step by step
+1. $\sin\dfrac{5\alpha}{2} = 0$.
+2. $\dfrac{5\alpha}{2} = 180^\circ$: $\alpha = $ **72°**, option **(A)**.
+
+The next solution: $\dfrac{5\alpha}{2} = 360^\circ$, $\alpha = 144^\circ$. It is better in practice, since the voltage is larger, but it is not offered.
 
 ### Why not the others
-- **(D) 120°** kills the third. The great trap.
-- **(B) 36°** half a cycle: the most. **(C)** no.
+- **(B) 36°** is half: $5\times36 = 180$. This is the main trap, the ÷2 in the formula is forgotten. At 36° the fifth harmonic is even at its greatest: $\sin90^\circ = 1$.
+- **(D) 120°** removes the **third**.
+- **(C) 150°**: $\sin375^\circ = 0.26$: small, but not zero.
+
+General rule: the n-th harmonic is gone at $\alpha = \dfrac{360^\circ}{n}$ and its multiples.
+
+| n | widths |
+|---|---|
+| 3 | 120° |
+| 5 | 72°, 144° |
+| 7 | 51.4°, 102.9°, 154.3° |
+
+One pulse can remove only one harmonic (with its multiples). For more one needs more pulses.
 
 ```remember
-**Kill the n-th: width 360°/n (or twice: 144°).**
+n-th harmonic gone: **α = 360°/n**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q89', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36016,17 +36504,39 @@ output of the converter will be free from the 5th harmonic when
 ', solution_md = '**Answer: (A) α = 72°.**
 
 ### The idea
-A pulse as wide as one full cycle of the harmonic holds as much plus as minus of it: nothing is left.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-One cycle of the 5th: $\dfrac{360}{5} = 72°$. Option **(A)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+A harmonic vanishes when its sine is zero. This happens when the pulse is just so wide that **whole** periods of the harmonic fit into it: its positive and negative parts cancel inside the pulse.
+
+### This question, step by step
+1. $\sin\dfrac{5\alpha}{2} = 0$.
+2. $\dfrac{5\alpha}{2} = 180^\circ$: $\alpha = $ **72°**, option **(A)**.
+
+The next solution: $\dfrac{5\alpha}{2} = 360^\circ$, $\alpha = 144^\circ$. It is better in practice, since the voltage is larger, but it is not offered.
 
 ### Why not the others
-- **(D) 120°** kills the third. The great trap.
-- **(B) 36°** half a cycle: the most. **(C)** no.
+- **(B) 36°** is half: $5\times36 = 180$. This is the main trap, the ÷2 in the formula is forgotten. At 36° the fifth harmonic is even at its greatest: $\sin90^\circ = 1$.
+- **(D) 120°** removes the **third**.
+- **(C) 150°**: $\sin375^\circ = 0.26$: small, but not zero.
+
+General rule: the n-th harmonic is gone at $\alpha = \dfrac{360^\circ}{n}$ and its multiples.
+
+| n | widths |
+|---|---|
+| 3 | 120° |
+| 5 | 72°, 144° |
+| 7 | 51.4°, 102.9°, 154.3° |
+
+One pulse can remove only one harmonic (with its multiples). For more one needs more pulses.
 
 ```remember
-**Kill the n-th: width 360°/n (or twice: 144°).**
+n-th harmonic gone: **α = 360°/n**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37882,17 +38392,30 @@ Two equal frequencies draw a line or an ellipse. The **tilt** tells the size of 
 ', '**Answer: (C) (0 V, 4 A).**
 
 ### The idea
-The transistor would like 5 A. But 10 Ω at 40 V lets through at most 4. So it is full on: saturated.
+How to find the state of a transistor:
 
-### This question
-Ideal: 0 V, 4 A. Option **(C)**.
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+### This question, step by step
+1. If active: $I_C = 10\times0.5 = 5$ A.
+2. The circuit can give at most $\dfrac{40}{10} = 4$ A.
+3. 4 is smaller than 5: saturated. $I_C = 4$ A.
+4. Ideal transistor: $V_{CE} = 0$. Point: **(0 V, 4 A)**, option **(C)**.
 
 ### Why not the others
-- **(B)** 5 A: the supply would need 50 V. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** (40 V, 5 A) uses $\beta I_B$ without the test. This is the main trap. With 5 A the resistor would need 50 V, but the battery has only 40 V.
+- **(A)** (40 V, 4 A): if 40 V were at the transistor, nothing would be left for the resistor, and no current would flow.
+- **(D)** (15 V, 4 A): 15 V belongs to the base side. With 15 V at the transistor the current would be 2.5 A.
+
+Each point must lie on the **load line**: $V_{CE} = 40 - 10I_C$. Test all options: (A) $40 - 40 = 0 \ne 40$. (B) $-10$. (C) $0$ ✓. (D) $0 \ne 15$. So only (C) is possible, even without β!
+
+This is a transistor as a **switch**: on, with no loss. In the off state it would be (40 V, 0 A).
 
 ```remember
-**β·I_B > I_max → saturated.**
+Test each option with the **load line** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q85', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37902,17 +38425,30 @@ Ideal: 0 V, 4 A. Option **(C)**.
 ', solution_md = '**Answer: (C) (0 V, 4 A).**
 
 ### The idea
-The transistor would like 5 A. But 10 Ω at 40 V lets through at most 4. So it is full on: saturated.
+How to find the state of a transistor:
 
-### This question
-Ideal: 0 V, 4 A. Option **(C)**.
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+### This question, step by step
+1. If active: $I_C = 10\times0.5 = 5$ A.
+2. The circuit can give at most $\dfrac{40}{10} = 4$ A.
+3. 4 is smaller than 5: saturated. $I_C = 4$ A.
+4. Ideal transistor: $V_{CE} = 0$. Point: **(0 V, 4 A)**, option **(C)**.
 
 ### Why not the others
-- **(B)** 5 A: the supply would need 50 V. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** (40 V, 5 A) uses $\beta I_B$ without the test. This is the main trap. With 5 A the resistor would need 50 V, but the battery has only 40 V.
+- **(A)** (40 V, 4 A): if 40 V were at the transistor, nothing would be left for the resistor, and no current would flow.
+- **(D)** (15 V, 4 A): 15 V belongs to the base side. With 15 V at the transistor the current would be 2.5 A.
+
+Each point must lie on the **load line**: $V_{CE} = 40 - 10I_C$. Test all options: (A) $40 - 40 = 0 \ne 40$. (B) $-10$. (C) $0$ ✓. (D) $0 \ne 15$. So only (C) is possible, even without β!
+
+This is a transistor as a **switch**: on, with no loss. In the off state it would be (40 V, 0 A).
 
 ```remember
-**β·I_B > I_max → saturated.**
+Test each option with the **load line** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38871,17 +39407,26 @@ two bases are joined. The first transistor''s collector is joined to its base an
 ', '**Answer: (C) 4.3 mA.**
 
 ### The idea
-A mirror: same transistors, same base voltage, same current.
+**Current mirror**: two equal transistors with joined bases and joined emitters. So both have the same $V_{BE}$. Equal transistors with equal $V_{BE}$ carry equal currents. The first one is a diode (collector tied to its base) and sets the current. The second one copies it, whatever its own collector voltage is.
 
-### This question
-Left: $\dfrac{0-(-5+0.7)}{1\text{k}} = 4.3$ mA. The right one copies it. Option **(C)**.
+### This question, step by step
+1. The emitters are at −5 V. The bases are 0.7 V higher: −4.3 V. The first collector is tied to it, so it is also at −4.3 V.
+2. The 1 kΩ lies between 0 V and −4.3 V: $\dfrac{4.3}{1\text{k}} = 4.3$ mA.
+3. The second transistor copies it: $I = $ **4.3 mA**, option **(C)**.
 
 ### Why not the others
-- **(D) 7.3** takes +3 V as well. The great trap: the output voltage does not matter.
-- **(B)**, **(A)** no.
+- **(D) 7.3 mA** is $3 + 5 - 0.7$: the +3 V are drawn into it. This is the main trap. The voltage at the second collector does not decide the current. The transistor is a source of current.
+- **(B) 2.3 mA** is $3 - 0.7$: the −5 V are forgotten.
+- **(A) 0** thinks that the base has no supply.
+
+β = 1000 only tells that the base currents may be neglected. Exactly: $I = \dfrac{4.3}{1 + 2/\beta} = 4.29$ mA.
+
+Is the second transistor active? Its collector is at +3 V, its emitter at −5 V: 8 V. Yes.
+
+In integrated circuits nearly all currents are made this way: one resistor, and many copies. There transistors lie side by side on the same chip, so they are really equal.
 
 ```remember
-**The reference side sets the current.**
+The **first** branch sets the current. The second only copies.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38891,17 +39436,26 @@ two bases are joined. The first transistor''s collector is joined to its base an
 ', solution_md = '**Answer: (C) 4.3 mA.**
 
 ### The idea
-A mirror: same transistors, same base voltage, same current.
+**Current mirror**: two equal transistors with joined bases and joined emitters. So both have the same $V_{BE}$. Equal transistors with equal $V_{BE}$ carry equal currents. The first one is a diode (collector tied to its base) and sets the current. The second one copies it, whatever its own collector voltage is.
 
-### This question
-Left: $\dfrac{0-(-5+0.7)}{1\text{k}} = 4.3$ mA. The right one copies it. Option **(C)**.
+### This question, step by step
+1. The emitters are at −5 V. The bases are 0.7 V higher: −4.3 V. The first collector is tied to it, so it is also at −4.3 V.
+2. The 1 kΩ lies between 0 V and −4.3 V: $\dfrac{4.3}{1\text{k}} = 4.3$ mA.
+3. The second transistor copies it: $I = $ **4.3 mA**, option **(C)**.
 
 ### Why not the others
-- **(D) 7.3** takes +3 V as well. The great trap: the output voltage does not matter.
-- **(B)**, **(A)** no.
+- **(D) 7.3 mA** is $3 + 5 - 0.7$: the +3 V are drawn into it. This is the main trap. The voltage at the second collector does not decide the current. The transistor is a source of current.
+- **(B) 2.3 mA** is $3 - 0.7$: the −5 V are forgotten.
+- **(A) 0** thinks that the base has no supply.
+
+β = 1000 only tells that the base currents may be neglected. Exactly: $I = \dfrac{4.3}{1 + 2/\beta} = 4.29$ mA.
+
+Is the second transistor active? Its collector is at +3 V, its emitter at −5 V: 8 V. Yes.
+
+In integrated circuits nearly all currents are made this way: one resistor, and many copies. There transistors lie side by side on the same chip, so they are really equal.
 
 ```remember
-**The reference side sets the current.**
+The **first** branch sets the current. The second only copies.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38931,17 +39485,34 @@ Left: $\dfrac{0-(-5+0.7)}{1\text{k}} = 4.3$ mA. The right one copies it. Option 
 ', '**Answer: (B) shunt-shunt feedback.**
 
 ### The idea
-$R_F$ sits directly at the output node (takes voltage) and directly at the base (gives current).
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-Both side by side: option **(B)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+Find the part that goes from the output back to the input: it is $R_F$. Then look at both ends.
+
+### This question, step by step
+1. At the output it touches the **collector itself**, the point where the output voltage is taken. So it feels the voltage: **shunt**.
+2. At the input it touches the **base itself**, where the input current comes in. It adds a current: **shunt**.
+3. Shunt-shunt: option **(B)**.
 
 ### Why not the others
-- **(D)** $R_E$ would do that, but it is bypassed. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** series-series would come from the emitter resistor $R_E$. This is the main trap. But a large capacitor lies beside it, so for the signal it is not there.
+- **(A)** and **(C)** mix the two.
+
+A simple rule: does the feedback touch the **same node** as the signal? Shunt. Does it touch another terminal (the emitter)? Series.
+
+Careful with the names: some books say first the input side, others first the output side. Here both are shunt, so it does not matter.
+
+What does it do? Input and output resistance both fall. The circuit turns a current into a voltage: $V_{out} \approx -R_F\times I_{in}$. This is just what one needs behind a photodiode.
 
 ```remember
-**Same node: shunt. In the way of the current: series.**
+Collector to base: **shunt-shunt**. Emitter resistor: series-series.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38951,17 +39522,34 @@ Both side by side: option **(B)**.
 ', solution_md = '**Answer: (B) shunt-shunt feedback.**
 
 ### The idea
-$R_F$ sits directly at the output node (takes voltage) and directly at the base (gives current).
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-Both side by side: option **(B)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+Find the part that goes from the output back to the input: it is $R_F$. Then look at both ends.
+
+### This question, step by step
+1. At the output it touches the **collector itself**, the point where the output voltage is taken. So it feels the voltage: **shunt**.
+2. At the input it touches the **base itself**, where the input current comes in. It adds a current: **shunt**.
+3. Shunt-shunt: option **(B)**.
 
 ### Why not the others
-- **(D)** $R_E$ would do that, but it is bypassed. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** series-series would come from the emitter resistor $R_E$. This is the main trap. But a large capacitor lies beside it, so for the signal it is not there.
+- **(A)** and **(C)** mix the two.
+
+A simple rule: does the feedback touch the **same node** as the signal? Shunt. Does it touch another terminal (the emitter)? Series.
+
+Careful with the names: some books say first the input side, others first the output side. Here both are shunt, so it does not matter.
+
+What does it do? Input and output resistance both fall. The circuit turns a current into a voltage: $V_{out} \approx -R_F\times I_{in}$. This is just what one needs behind a photodiode.
 
 ```remember
-**Same node: shunt. In the way of the current: series.**
+Collector to base: **shunt-shunt**. Emitter resistor: series-series.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40614,18 +41202,34 @@ breakers and the transformer. The magnitude of the initial symmetrical rms curre
 ', '**Answer: (C) 30.39 kA.**
 
 ### The idea
-*Initial* current: the subtransient reactance counts.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
+
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+"Initial symmetrical current": the very first moment, without the dc part. So the sub-transient reactance counts.
 
 ### This question, step by step
-1. Rated: $\dfrac{110}{\sqrt3\cdot11} = 5.77$ kA
-2. ÷ 0.19 = 30.4 kA. Option **(C)**.
+1. $I'''' = \dfrac{1}{0.19} = 5.263$ pu.
+2. Base current: $\dfrac{110\times10^6}{\sqrt3\times11\times10^3} = 5773.5$ A.
+3. $5.263\times5773.5 = $ **30.39 kA**, option **(C)**.
 
 ### Why not the others
-- **(B) 22.2** transient. **(A) 4.44** steady. The great traps.
-- **(D)** no.
+- **(B) 22.20** uses the transient 26%. This is the main trap.
+- **(A) 4.44** uses the synchronous 130%.
+- **(D) 38.45** has no clear base.
+
+So three options are the current at three times: first moment 30 kA, after some cycles 22 kA, in the end 4.4 kA. This last value is even **smaller** than the rated current of 5.8 kA! An unloaded generator with a small field cannot feed more. So a slow overcurrent relay would not even notice this fault. That is why generators have a differential protection.
+
+The transformer does not count, since the fault lies before it. Only the generator feeds through these breakers.
+
+Without a calculator: 5.77 × 5.26 = 30.4. And 110 MVA at 11 kV is $\dfrac{10\,000}{\sqrt3}$ A.
 
 ```remember
-**Initial: X″. After a few cycles: X′. Lasting: X.**
+"Initial" → **X''''**. Then pu × base current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40636,18 +41240,34 @@ breakers and the transformer. The magnitude of the initial symmetrical rms curre
 ', solution_md = '**Answer: (C) 30.39 kA.**
 
 ### The idea
-*Initial* current: the subtransient reactance counts.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
+
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+"Initial symmetrical current": the very first moment, without the dc part. So the sub-transient reactance counts.
 
 ### This question, step by step
-1. Rated: $\dfrac{110}{\sqrt3\cdot11} = 5.77$ kA
-2. ÷ 0.19 = 30.4 kA. Option **(C)**.
+1. $I'''' = \dfrac{1}{0.19} = 5.263$ pu.
+2. Base current: $\dfrac{110\times10^6}{\sqrt3\times11\times10^3} = 5773.5$ A.
+3. $5.263\times5773.5 = $ **30.39 kA**, option **(C)**.
 
 ### Why not the others
-- **(B) 22.2** transient. **(A) 4.44** steady. The great traps.
-- **(D)** no.
+- **(B) 22.20** uses the transient 26%. This is the main trap.
+- **(A) 4.44** uses the synchronous 130%.
+- **(D) 38.45** has no clear base.
+
+So three options are the current at three times: first moment 30 kA, after some cycles 22 kA, in the end 4.4 kA. This last value is even **smaller** than the rated current of 5.8 kA! An unloaded generator with a small field cannot feed more. So a slow overcurrent relay would not even notice this fault. That is why generators have a differential protection.
+
+The transformer does not count, since the fault lies before it. Only the generator feeds through these breakers.
+
+Without a calculator: 5.77 × 5.26 = 30.4. And 110 MVA at 11 kV is $\dfrac{10\,000}{\sqrt3}$ A.
 
 ```remember
-**Initial: X″. After a few cycles: X′. Lasting: X.**
+"Initial" → **X''''**. Then pu × base current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40677,17 +41297,37 @@ current component in line a will be
 ', '**Answer: (A) $5.78\angle-30°$.**
 
 ### The idea
-One wire open: the other two carry the same current to and fro. Turn $I_b$ by 120° and add.
+**Symmetrical components**: each uneven set of three phasors is the sum of three even sets. With $a = 1\angle120^\circ$ (a turn by a third):
 
-### This question
-$10+10\angle300° = 17.3\angle-30°$; ÷ 3 = $5.78\angle-30°$. Option **(A)**.
+```formula
+$$I_0 = \tfrac13(I_a + I_b + I_c),\quad I_1 = \tfrac13(I_a + aI_b + a^2I_c),\quad I_2 = \tfrac13(I_a + a^2I_b + aI_c)$$
+```
+
+The idea of $I_1$: turn b forward by 120° and c by 240°. If the set was normal, all three now point in one direction and add up.
+
+One line is open. Then the current goes out in a and comes back in b. It is a single-phase load, very uneven.
+
+### This question, step by step
+1. $aI_b = 10\angle(180^\circ + 120^\circ) = 10\angle300^\circ = 5 - j8.66$.
+2. $I_a + aI_b = 15 - j8.66 = 17.32\angle-30^\circ$.
+3. ÷ 3: **5.78∠−30°**, option **(A)**.
 
 ### Why not the others
-- **(D) 10** without the third. The great trap.
-- **(B)**, **(C)** wrong angle.
+- **(D)** 10∠−30° has the angle right, but the size is only divided by √3. This is the main trap.
+- **(B)** 5.78∠90° would be the positive part of **line c** or a turned one.
+- **(C)** 6.33 has no base.
+
+And the others? $I_2 = \tfrac13(10 + 10\angle60^\circ)$ (180 + 240 = 420 = 60°): 5.78∠+30°. $I_0 = 0$, because the currents add to zero (no neutral).
+
+### Check
+$I_1 + I_2 = 5.78\angle-30^\circ + 5.78\angle30^\circ = 10$ ✓: this is $I_a$.
+
+So half of the current turns the wrong way! For a motor on this line the negative part is dangerous: it heats the rotor. That is why motors need a protection against the loss of a phase.
+
+Remember: for a current in only two lines the size is always $\dfrac{I}{\sqrt3}$, for both parts.
 
 ```remember
-**One wire open: positive and negative part equal, 10/√3.** The zero part is 0.
+Open conductor: $I_1 = I_2 = \dfrac{I}{\sqrt3}$ in size, $I_0 = 0$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40697,17 +41337,37 @@ current component in line a will be
 ', solution_md = '**Answer: (A) $5.78\angle-30°$.**
 
 ### The idea
-One wire open: the other two carry the same current to and fro. Turn $I_b$ by 120° and add.
+**Symmetrical components**: each uneven set of three phasors is the sum of three even sets. With $a = 1\angle120^\circ$ (a turn by a third):
 
-### This question
-$10+10\angle300° = 17.3\angle-30°$; ÷ 3 = $5.78\angle-30°$. Option **(A)**.
+```formula
+$$I_0 = \tfrac13(I_a + I_b + I_c),\quad I_1 = \tfrac13(I_a + aI_b + a^2I_c),\quad I_2 = \tfrac13(I_a + a^2I_b + aI_c)$$
+```
+
+The idea of $I_1$: turn b forward by 120° and c by 240°. If the set was normal, all three now point in one direction and add up.
+
+One line is open. Then the current goes out in a and comes back in b. It is a single-phase load, very uneven.
+
+### This question, step by step
+1. $aI_b = 10\angle(180^\circ + 120^\circ) = 10\angle300^\circ = 5 - j8.66$.
+2. $I_a + aI_b = 15 - j8.66 = 17.32\angle-30^\circ$.
+3. ÷ 3: **5.78∠−30°**, option **(A)**.
 
 ### Why not the others
-- **(D) 10** without the third. The great trap.
-- **(B)**, **(C)** wrong angle.
+- **(D)** 10∠−30° has the angle right, but the size is only divided by √3. This is the main trap.
+- **(B)** 5.78∠90° would be the positive part of **line c** or a turned one.
+- **(C)** 6.33 has no base.
+
+And the others? $I_2 = \tfrac13(10 + 10\angle60^\circ)$ (180 + 240 = 420 = 60°): 5.78∠+30°. $I_0 = 0$, because the currents add to zero (no neutral).
+
+### Check
+$I_1 + I_2 = 5.78\angle-30^\circ + 5.78\angle30^\circ = 10$ ✓: this is $I_a$.
+
+So half of the current turns the wrong way! For a motor on this line the negative part is dangerous: it heats the rotor. That is why motors need a protection against the loss of a phase.
+
+Remember: for a current in only two lines the size is always $\dfrac{I}{\sqrt3}$, for both parts.
 
 ```remember
-**One wire open: positive and negative part equal, 10/√3.** The zero part is 0.
+Open conductor: $I_1 = I_2 = \dfrac{I}{\sqrt3}$ in size, $I_0 = 0$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40738,17 +41398,33 @@ single line to ground fault at the generator terminal in pu will be
 ', '**Answer: (D) 8.553.**
 
 ### The idea
-Earth fault: three over the sum of the three reactances.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{0.35} = 8.57$: nearest: option **(D)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+### This question, step by step
+1. Sum: $0.15 + 0.15 + 0.05 = 0.35$.
+2. $\dfrac{3}{0.35} = 8.57$ pu: option **(D)** (the paper printed 8.553).
 
 ### Why not the others
-- **(A) 2.851** forgets the 3. **(C) 6.667** the three-phase fault. The great traps.
-- **(B)** no.
+- **(A) 2.851** is $\dfrac{1}{0.35}$, the sequence current. This is the main trap. The current in the line is the sum of three equal parts, so three times as large.
+- **(C) 6.667** is the three-phase fault: $\dfrac{1}{0.15}$.
+- **(B) 3.333** is $\dfrac{1}{0.3}$: a mixture, without the zero sequence.
+
+So here again the earth fault (8.57) is larger than the three-phase fault (6.67), since $X_0$ is small.
+
+"Sub-transient" says that the given reactances are the ones of the first moment. "No load": the inner voltage is 1.
+
+In ampere: base $\dfrac{500}{\sqrt3\times22} = 13.1$ kA. So the fault current is 112 kA! The windings of the generator would be bent by the forces. For this reason large turbo generators have a high resistance in the neutral, and the earth fault current is kept below 10 A.
+
+The neutral is "solidly grounded": so no $3Z_n$.
 
 ```remember
-**Larger than the three-phase fault, since X₀ is small.** (The paper rounds a little differently.)
+Line current = **3 ×** sequence current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40759,17 +41435,33 @@ single line to ground fault at the generator terminal in pu will be
 ', solution_md = '**Answer: (D) 8.553.**
 
 ### The idea
-Earth fault: three over the sum of the three reactances.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{0.35} = 8.57$: nearest: option **(D)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+### This question, step by step
+1. Sum: $0.15 + 0.15 + 0.05 = 0.35$.
+2. $\dfrac{3}{0.35} = 8.57$ pu: option **(D)** (the paper printed 8.553).
 
 ### Why not the others
-- **(A) 2.851** forgets the 3. **(C) 6.667** the three-phase fault. The great traps.
-- **(B)** no.
+- **(A) 2.851** is $\dfrac{1}{0.35}$, the sequence current. This is the main trap. The current in the line is the sum of three equal parts, so three times as large.
+- **(C) 6.667** is the three-phase fault: $\dfrac{1}{0.15}$.
+- **(B) 3.333** is $\dfrac{1}{0.3}$: a mixture, without the zero sequence.
+
+So here again the earth fault (8.57) is larger than the three-phase fault (6.67), since $X_0$ is small.
+
+"Sub-transient" says that the given reactances are the ones of the first moment. "No load": the inner voltage is 1.
+
+In ampere: base $\dfrac{500}{\sqrt3\times22} = 13.1$ kA. So the fault current is 112 kA! The windings of the generator would be bent by the forces. For this reason large turbo generators have a high resistance in the neutral, and the earth fault current is kept below 10 A.
+
+The neutral is "solidly grounded": so no $3Z_n$.
 
 ```remember
-**Larger than the three-phase fault, since X₀ is small.** (The paper rounds a little differently.)
+Line current = **3 ×** sequence current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41045,17 +41737,30 @@ resistance $R_{IN}$ is
 ', '**Answer: (D) 2.5 kΩ.**
 
 ### The idea
-For the signal the supply is ground too. So both bias resistors and the base stand side by side.
+What does the signal source see when it looks into the amplifier? For the signal the supply $V_{CC}$ is the same as ground (a battery has no resistance). So both bias resistors go to ground, and also the base input $r_\pi$. All three are **parallel**.
 
-### This question
-$r_\pi = \dfrac{50}{10\ \text{mS}} = 5$ kΩ; $10\parallel10\parallel5 = 2.5$ kΩ. Option **(D)**.
+```formula
+$r_\pi = \dfrac{\beta}{g_m}$
+```
+
+### This question, step by step
+1. $r_\pi = \dfrac{50}{0.01} = 5$ kΩ.
+2. $10 \parallel 10 = 5$ kΩ.
+3. $5 \parallel 5 = $ **2.5 kΩ**, option **(D)**.
 
 ### Why not the others
-- **(C) 5** only one part of it. The great trap.
-- **(B)** $R_e$ not bypassed. **(A)** no.
+- **(C) 5.0** is $r_\pi$ alone, or the two resistors alone. This is the main trap.
+- **(B) 8.3** is $10 \parallel 50$ kΩ. It would come from an emitter resistor of 1 kΩ that is not bypassed (about 51 kΩ), with only one bias resistor.
+- **(A) 10** takes one resistor.
+
+What if the emitter resistor were not bypassed? Then the base would show $5 + 51 = 56$ kΩ. $5 \parallel 56 = 4.6$ kΩ. So the capacitor makes the gain large, but the input resistance small.
+
+The coupling capacitor is "large": for the signal a short circuit.
+
+A small input resistance is bad for a weak source. If the source has 2.5 kΩ itself, half of the signal is lost.
 
 ```remember
-**r_π = β ÷ g_m.**
+For the signal **$V_{CC}$ is ground**: all three in parallel.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41066,17 +41771,30 @@ resistance $R_{IN}$ is
 ', solution_md = '**Answer: (D) 2.5 kΩ.**
 
 ### The idea
-For the signal the supply is ground too. So both bias resistors and the base stand side by side.
+What does the signal source see when it looks into the amplifier? For the signal the supply $V_{CC}$ is the same as ground (a battery has no resistance). So both bias resistors go to ground, and also the base input $r_\pi$. All three are **parallel**.
 
-### This question
-$r_\pi = \dfrac{50}{10\ \text{mS}} = 5$ kΩ; $10\parallel10\parallel5 = 2.5$ kΩ. Option **(D)**.
+```formula
+$r_\pi = \dfrac{\beta}{g_m}$
+```
+
+### This question, step by step
+1. $r_\pi = \dfrac{50}{0.01} = 5$ kΩ.
+2. $10 \parallel 10 = 5$ kΩ.
+3. $5 \parallel 5 = $ **2.5 kΩ**, option **(D)**.
 
 ### Why not the others
-- **(C) 5** only one part of it. The great trap.
-- **(B)** $R_e$ not bypassed. **(A)** no.
+- **(C) 5.0** is $r_\pi$ alone, or the two resistors alone. This is the main trap.
+- **(B) 8.3** is $10 \parallel 50$ kΩ. It would come from an emitter resistor of 1 kΩ that is not bypassed (about 51 kΩ), with only one bias resistor.
+- **(A) 10** takes one resistor.
+
+What if the emitter resistor were not bypassed? Then the base would show $5 + 51 = 56$ kΩ. $5 \parallel 56 = 4.6$ kΩ. So the capacitor makes the gain large, but the input resistance small.
+
+The coupling capacitor is "large": for the signal a short circuit.
+
+A small input resistance is bad for a weak source. If the source has 2.5 kΩ itself, half of the signal is lost.
 
 ```remember
-**r_π = β ÷ g_m.**
+For the signal **$V_{CC}$ is ground**: all three in parallel.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41106,16 +41824,34 @@ $r_\pi = \dfrac{50}{10\ \text{mS}} = 5$ kΩ; $10\parallel10\parallel5 = 2.5$ kΩ
 ', '**Answer: (D) 1200 Ω.**
 
 ### The idea
-Linear = little voltage left across the transistor: less than $4-1 = 3$ V. So the resistor must take more than 1 V.
+A PMOS works upside down: the source is at the plus side, and the gate must be **lower** than the source. Work with positive numbers: $V_{SG}$ and $V_{SD}$.
 
-### This question
-1 mA: more than 1 kΩ: option **(D)**.
+```formula
+linear region: $V_{SD} < V_{SG} - |V_T|$ (small voltage at the transistor)
+```
+
+### This question, step by step
+1. $V_{SG} = 4 - 0 = 4$ V. $4 - 1 = 3$ V is the limit.
+2. The drain is at $1\text{ mA}\times R$. So $V_{SD} = 4 - R$ (R in kΩ).
+3. $4 - R < 3$ → $R > 1$ kΩ.
+4. Only **1200 Ω**, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** drain too low: saturated. The great trap is to mix the names: "saturation" in a MOSFET is the active part.
+- **(A)**, **(B)**, **(C)** are all below 1 kΩ: there the transistor is in **saturation**. This is the main trap: one turns the sign of the condition round.
+
+A picture instead of a formula: a large R takes much voltage. Little is left for the transistor. So it is "fully open", like a switch: the linear region. A small R leaves much for the transistor: saturation, a source of current.
+
+It is the same as in the BJT, only the names are confusing:
+
+| | much voltage at it | little voltage at it |
+|---|---|---|
+| BJT | active | **saturation** |
+| MOSFET | **saturation** | linear (triode) |
+
+The word "saturation" means opposite things!
 
 ```remember
-**Linear: V_SD < V_SG − |V_T|.**
+Large load resistor: MOSFET **linear**, BJT saturated.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41125,16 +41861,34 @@ Linear = little voltage left across the transistor: less than $4-1 = 3$ V. So th
 ', solution_md = '**Answer: (D) 1200 Ω.**
 
 ### The idea
-Linear = little voltage left across the transistor: less than $4-1 = 3$ V. So the resistor must take more than 1 V.
+A PMOS works upside down: the source is at the plus side, and the gate must be **lower** than the source. Work with positive numbers: $V_{SG}$ and $V_{SD}$.
 
-### This question
-1 mA: more than 1 kΩ: option **(D)**.
+```formula
+linear region: $V_{SD} < V_{SG} - |V_T|$ (small voltage at the transistor)
+```
+
+### This question, step by step
+1. $V_{SG} = 4 - 0 = 4$ V. $4 - 1 = 3$ V is the limit.
+2. The drain is at $1\text{ mA}\times R$. So $V_{SD} = 4 - R$ (R in kΩ).
+3. $4 - R < 3$ → $R > 1$ kΩ.
+4. Only **1200 Ω**, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** drain too low: saturated. The great trap is to mix the names: "saturation" in a MOSFET is the active part.
+- **(A)**, **(B)**, **(C)** are all below 1 kΩ: there the transistor is in **saturation**. This is the main trap: one turns the sign of the condition round.
+
+A picture instead of a formula: a large R takes much voltage. Little is left for the transistor. So it is "fully open", like a switch: the linear region. A small R leaves much for the transistor: saturation, a source of current.
+
+It is the same as in the BJT, only the names are confusing:
+
+| | much voltage at it | little voltage at it |
+|---|---|---|
+| BJT | active | **saturation** |
+| MOSFET | **saturation** | linear (triode) |
+
+The word "saturation" means opposite things!
 
 ```remember
-**Linear: V_SD < V_SG − |V_T|.**
+Large load resistor: MOSFET **linear**, BJT saturated.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41406,17 +42160,25 @@ output logic low level ($V_{OL}$) is
 ', '**Answer: (B) 1.35 V.**
 
 ### The idea
-"Low" here is not zero: the common emitter resistor lifts the emitter.
+When a transistor is saturated, its collector and emitter are nearly joined: only 0.1 V lies between. So the output is the emitter voltage plus this little rest.
 
-### This question
-$1.25\ \text{mA}\cdot1\text{k} = 1.25$; $+0.1 = 1.35$ V. Option **(B)**.
+### This question, step by step
+1. Emitter: $1.25\text{ mA}\times1\text{ k}\Omega = 1.25$ V.
+2. Output: $1.25 + 0.1 = $ **1.35 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.25** only the emitter. The great trap.
-- **(D)** the high level. **(C)** no.
+- **(A) 1.25** forgets the 0.1 V. This is the main trap.
+- **(D) 5.00** is the **high** level: when the second transistor is off, no current flows in its 200 Ω.
+- **(C) 2.50** is half of the supply.
+
+So here the "low" is not near zero! For normal logic (low below 0.8 V) one would need a further stage. The emitter resistor lifts everything.
+
+What is a **Schmitt trigger** good for? It switches on at one input voltage and off at a lower one. In between it keeps its state. So a slow or noisy input gives a clean output, with no trembling.
+
+Where do the two limits come from? The common emitter resistor. When the second transistor conducts, the emitter is at 1.25 V, and the input must go above about $1.25 + 0.7 = 1.95$ V to switch the first one on. After switching another current flows, so another limit is valid.
 
 ```remember
-**Collector = emitter + V_CE.**
+Saturated: **V_C = V_E + V_CE(sat)**. Do not forget the lifted emitter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41427,17 +42189,25 @@ output logic low level ($V_{OL}$) is
 ', solution_md = '**Answer: (B) 1.35 V.**
 
 ### The idea
-"Low" here is not zero: the common emitter resistor lifts the emitter.
+When a transistor is saturated, its collector and emitter are nearly joined: only 0.1 V lies between. So the output is the emitter voltage plus this little rest.
 
-### This question
-$1.25\ \text{mA}\cdot1\text{k} = 1.25$; $+0.1 = 1.35$ V. Option **(B)**.
+### This question, step by step
+1. Emitter: $1.25\text{ mA}\times1\text{ k}\Omega = 1.25$ V.
+2. Output: $1.25 + 0.1 = $ **1.35 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.25** only the emitter. The great trap.
-- **(D)** the high level. **(C)** no.
+- **(A) 1.25** forgets the 0.1 V. This is the main trap.
+- **(D) 5.00** is the **high** level: when the second transistor is off, no current flows in its 200 Ω.
+- **(C) 2.50** is half of the supply.
+
+So here the "low" is not near zero! For normal logic (low below 0.8 V) one would need a further stage. The emitter resistor lifts everything.
+
+What is a **Schmitt trigger** good for? It switches on at one input voltage and off at a lower one. In between it keeps its state. So a slow or noisy input gives a clean output, with no trembling.
+
+Where do the two limits come from? The common emitter resistor. When the second transistor conducts, the emitter is at 1.25 V, and the input must go above about $1.25 + 0.7 = 1.95$ V to switch the first one on. After switching another current flows, so another limit is valid.
 
 ```remember
-**Collector = emitter + V_CE.**
+Saturated: **V_C = V_E + V_CE(sat)**. Do not forget the lifted emitter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44284,17 +45054,28 @@ $V_{ab}$ between nodes a and b is
 ', '**Answer: (D) 0 V.**
 
 ### The idea
-Gate at 2 V, threshold 1: on. An ideal one is then a wire.
+The MOSFET is **ideal** and works as a switch: on = a wire, off = open.
 
-### This question
-Node D at ground: nothing for the rest. Option **(D)**.
+### This question, step by step
+1. Gate voltage 2 V, threshold 1 V. $2 > 1$: **on**.
+2. So D is joined with the lower rail (b). The voltage between them is zero.
+3. The branch with 1 kΩ and 2 kΩ hangs at D and b. No voltage at it, so no current in it.
+4. $V_{ab} = $ **0 V**, option **(D)**.
 
 ### Why not the others
-- **(A) 5** as if it were off. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 5 V** is right if the MOSFET were **off**: $10\times\dfrac{2}{1 + 1 + 2} = 5$. This is the main trap: one overlooks the switch.
+- **(B) 2 V** is the gate voltage. **(C) 1 V** is the threshold.
+
+What does the supply give? $\dfrac{10}{1\text{k}} = 10$ mA, all of it through the MOSFET.
+
+This is the simplest logic gate, the inverter: input high → output low. Input low → output high. With millions of them a computer is built. (There one takes a second transistor instead of the resistor, so that no current flows in the on state.)
+
+A real MOSFET would have a small resistance when on, for example 50 Ω. Then D would be at about 0.5 V.
+
+"Ideal" and "threshold" are the two words that show the way.
 
 ```remember
-**Switch on: short. Off: open. "Ideal" says no more.**
+Is the gate above the threshold? Then **drain = source**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44305,17 +45086,28 @@ $V_{ab}$ between nodes a and b is
 ', solution_md = '**Answer: (D) 0 V.**
 
 ### The idea
-Gate at 2 V, threshold 1: on. An ideal one is then a wire.
+The MOSFET is **ideal** and works as a switch: on = a wire, off = open.
 
-### This question
-Node D at ground: nothing for the rest. Option **(D)**.
+### This question, step by step
+1. Gate voltage 2 V, threshold 1 V. $2 > 1$: **on**.
+2. So D is joined with the lower rail (b). The voltage between them is zero.
+3. The branch with 1 kΩ and 2 kΩ hangs at D and b. No voltage at it, so no current in it.
+4. $V_{ab} = $ **0 V**, option **(D)**.
 
 ### Why not the others
-- **(A) 5** as if it were off. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 5 V** is right if the MOSFET were **off**: $10\times\dfrac{2}{1 + 1 + 2} = 5$. This is the main trap: one overlooks the switch.
+- **(B) 2 V** is the gate voltage. **(C) 1 V** is the threshold.
+
+What does the supply give? $\dfrac{10}{1\text{k}} = 10$ mA, all of it through the MOSFET.
+
+This is the simplest logic gate, the inverter: input high → output low. Input low → output high. With millions of them a computer is built. (There one takes a second transistor instead of the resistor, so that no current flows in the on state.)
+
+A real MOSFET would have a small resistance when on, for example 50 Ω. Then D would be at about 0.5 V.
+
+"Ideal" and "threshold" are the two words that show the way.
 
 ```remember
-**Switch on: short. Off: open. "Ideal" says no more.**
+Is the gate above the threshold? Then **drain = source**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47142,17 +47934,28 @@ its emitter. The approximate base current is
 ', '**Answer: (B) 10 μA.**
 
 ### The idea
-Of the emitter''s current about one part in a hundred comes through the base.
+A current source in the emitter fixes the emitter current: 1 mA, whatever happens. The emitter current is the sum of the collector and the base current. The base has only a small share.
 
-### This question
-$\dfrac{1000}{101} \approx 10\ \mu$A. Option **(B)**.
+```formula
+$I_E = (\beta + 1)\,I_B$
+```
+
+### This question, step by step
+1. $I_B = \dfrac{1\text{ mA}}{101} = 9.9$ µA $\approx$ **10 µA**, option **(B)**.
 
 ### Why not the others
-- **(C)**, **(D)** powers of ten. The great trap.
-- **(A)** no.
+- **(D) 1000 µA** is the emitter current itself. This is the main trap for a hasty reader: 1 mA = 1000 µA.
+- **(C) 100 µA** would need β = 10.
+- **(A) 0** is a good approximation in many calculations, but here the base current is asked.
+
+Is the transistor active? $I_C = 0.99$ mA, drop at $R_C$ 0.99 V. So the collector is at 4 V: yes.
+
+Why is a current source better than a resistor for the bias? β differs from one transistor to the next, from 50 to 300. With fixed base current the collector current would differ just as much. With a fixed emitter current it is always nearly 1 mA, and only the small base current changes.
+
+From this value one also gets the signal data: $g_m = \dfrac{1\text{ mA}}{25\text{ mV}} = 40$ mS, gain $40\times1 = 40$.
 
 ```remember
-**I_B = I_E ÷ (β + 1).**
+Base current = emitter current ÷ **(β + 1)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q69', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -47161,17 +47964,28 @@ its emitter. The approximate base current is
 ', solution_md = '**Answer: (B) 10 μA.**
 
 ### The idea
-Of the emitter''s current about one part in a hundred comes through the base.
+A current source in the emitter fixes the emitter current: 1 mA, whatever happens. The emitter current is the sum of the collector and the base current. The base has only a small share.
 
-### This question
-$\dfrac{1000}{101} \approx 10\ \mu$A. Option **(B)**.
+```formula
+$I_E = (\beta + 1)\,I_B$
+```
+
+### This question, step by step
+1. $I_B = \dfrac{1\text{ mA}}{101} = 9.9$ µA $\approx$ **10 µA**, option **(B)**.
 
 ### Why not the others
-- **(C)**, **(D)** powers of ten. The great trap.
-- **(A)** no.
+- **(D) 1000 µA** is the emitter current itself. This is the main trap for a hasty reader: 1 mA = 1000 µA.
+- **(C) 100 µA** would need β = 10.
+- **(A) 0** is a good approximation in many calculations, but here the base current is asked.
+
+Is the transistor active? $I_C = 0.99$ mA, drop at $R_C$ 0.99 V. So the collector is at 4 V: yes.
+
+Why is a current source better than a resistor for the bias? β differs from one transistor to the next, from 50 to 300. With fixed base current the collector current would differ just as much. With a fixed emitter current it is always nearly 1 mA, and only the small base current changes.
+
+From this value one also gets the signal data: $g_m = \dfrac{1\text{ mA}}{25\text{ mV}} = 40$ mS, gain $40\times1 = 40$.
 
 ```remember
-**I_B = I_E ÷ (β + 1).**
+Base current = emitter current ÷ **(β + 1)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47259,17 +48073,27 @@ $\dfrac{1\ \text{M}}{10} = 100$ kΩ. Option **(C)**.
 ', '**Answer: (B) gain flat from zero frequency (dc), falling only at high frequencies.**
 
 ### The idea
-Coupling capacitors block low frequencies. Directly coupled: there are none. Above, the tiny capacitances inside the transistor always slow it down.
+Why does the gain of an amplifier fall at all?
 
-### This question
-Option **(B)**.
+- At **low** frequencies: the coupling and bypass capacitors no longer let the signal through.
+- At **high** frequencies: the tiny capacitances inside the transistor short the signal.
+
+### This question, step by step
+1. **Direct coupled**: the stages are joined by a wire, without a capacitor. So nothing blocks low frequencies. The gain is flat down to dc.
+2. The inner capacitances of the transistor are always there. So it falls at high frequencies.
+3. Option **(B)**.
 
 ### Why not the others
-- **(A)** an RC-coupled amplifier. The great trap.
-- **(C)**, **(D)** no real amplifier goes on for ever.
+- **(A)** falls at both ends: this is the **RC-coupled** amplifier. This is the main trap, because it is the curve that everyone has seen in the book.
+- **(D)** flat everywhere does not exist. No transistor is endlessly fast.
+- **(C)** flat for all high frequencies: the same objection.
+
+Where is direct coupling used? For slow signals: temperature, pressure, heartbeats. And in all operational amplifiers, because on a chip one cannot make large capacitors.
+
+Its weakness is **drift**: if the first stage changes a little with the temperature, the next stage amplifies this too. It cannot tell a slow signal from a slow error. The differential amplifier was invented against this.
 
 ```remember
-**Low end: outer capacitors. High end: inner ones.**
+No coupling capacitor: gain down to **zero frequency**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -47277,17 +48101,27 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) gain flat from zero frequency (dc), falling only at high frequencies.**
 
 ### The idea
-Coupling capacitors block low frequencies. Directly coupled: there are none. Above, the tiny capacitances inside the transistor always slow it down.
+Why does the gain of an amplifier fall at all?
 
-### This question
-Option **(B)**.
+- At **low** frequencies: the coupling and bypass capacitors no longer let the signal through.
+- At **high** frequencies: the tiny capacitances inside the transistor short the signal.
+
+### This question, step by step
+1. **Direct coupled**: the stages are joined by a wire, without a capacitor. So nothing blocks low frequencies. The gain is flat down to dc.
+2. The inner capacitances of the transistor are always there. So it falls at high frequencies.
+3. Option **(B)**.
 
 ### Why not the others
-- **(A)** an RC-coupled amplifier. The great trap.
-- **(C)**, **(D)** no real amplifier goes on for ever.
+- **(A)** falls at both ends: this is the **RC-coupled** amplifier. This is the main trap, because it is the curve that everyone has seen in the book.
+- **(D)** flat everywhere does not exist. No transistor is endlessly fast.
+- **(C)** flat for all high frequencies: the same objection.
+
+Where is direct coupling used? For slow signals: temperature, pressure, heartbeats. And in all operational amplifiers, because on a chip one cannot make large capacitors.
+
+Its weakness is **drift**: if the first stage changes a little with the temperature, the next stage amplifies this too. It cannot tell a slow signal from a slow error. The differential amplifier was invented against this.
 
 ```remember
-**Low end: outer capacitors. High end: inner ones.**
+No coupling capacitor: gain down to **zero frequency**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48547,16 +49381,28 @@ bus is
 ', '**Answer: (D) 12.1 Ω.**
 
 ### The idea
-Three-phase fault: only the positive sequence. $X = \dfrac{V^2}{S}$.
+The fault level tells how strong the net is at this place. For a three-phase fault only the positive-sequence reactance counts.
 
-### This question
-$\dfrac{220^2}{4000} = 12.1\ \Omega$. Option **(D)**.
+```formula
+$$MVA_{3\phi} = \frac{V_L^2}{X_1}\qquad\text{(kV and MVA give } \Omega)$$
+```
+
+### This question, step by step
+1. $X_1 = \dfrac{220^2}{4000} = \dfrac{48\,400}{4000} = $ **12.1 Ω**, option **(D)**.
 
 ### Why not the others
-9.68 (with 5000) would be the great trap. **(B)** 12.1 ÷ 3. **(A)**, **(C)** no.
+- $\dfrac{48\,400}{5000} = 9.68$ takes the wrong fault level. This is the usual main trap. It is not offered.
+- **(B) 4.033** is $\dfrac{12.1}{3}$: one divides by 3 once too often. With line voltage and three-phase MVA nothing has to be divided.
+- **(A) 2.5** and **(C) 5.5** have no clear base.
+
+Why does it work without √3? $MVA = \sqrt3\,V_LI$ and $I = \dfrac{V_L}{\sqrt3X}$. The two √3 cancel. So with line voltage and total power always $X = \dfrac{V^2}{S}$.
+
+Fault current: $\dfrac{4000}{\sqrt3\times220} = 10.5$ kA.
+
+What does "strong" mean? If a load of 100 MVAr is switched on here, the voltage falls by about $\dfrac{100}{4000} = 2.5\%$. This rule of thumb is used every day by net engineers.
 
 ```remember
-**kV² ÷ MVA = Ω.** The line-to-ground level serves for X₀ later.
+$X_1 = \dfrac{kV^2}{MVA}$, no 3, no √3.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q84a', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48566,16 +49412,28 @@ bus is
 ', solution_md = '**Answer: (D) 12.1 Ω.**
 
 ### The idea
-Three-phase fault: only the positive sequence. $X = \dfrac{V^2}{S}$.
+The fault level tells how strong the net is at this place. For a three-phase fault only the positive-sequence reactance counts.
 
-### This question
-$\dfrac{220^2}{4000} = 12.1\ \Omega$. Option **(D)**.
+```formula
+$$MVA_{3\phi} = \frac{V_L^2}{X_1}\qquad\text{(kV and MVA give } \Omega)$$
+```
+
+### This question, step by step
+1. $X_1 = \dfrac{220^2}{4000} = \dfrac{48\,400}{4000} = $ **12.1 Ω**, option **(D)**.
 
 ### Why not the others
-9.68 (with 5000) would be the great trap. **(B)** 12.1 ÷ 3. **(A)**, **(C)** no.
+- $\dfrac{48\,400}{5000} = 9.68$ takes the wrong fault level. This is the usual main trap. It is not offered.
+- **(B) 4.033** is $\dfrac{12.1}{3}$: one divides by 3 once too often. With line voltage and three-phase MVA nothing has to be divided.
+- **(A) 2.5** and **(C) 5.5** have no clear base.
+
+Why does it work without √3? $MVA = \sqrt3\,V_LI$ and $I = \dfrac{V_L}{\sqrt3X}$. The two √3 cancel. So with line voltage and total power always $X = \dfrac{V^2}{S}$.
+
+Fault current: $\dfrac{4000}{\sqrt3\times220} = 10.5$ kA.
+
+What does "strong" mean? If a load of 100 MVAr is switched on here, the voltage falls by about $\dfrac{100}{4000} = 2.5\%$. This rule of thumb is used every day by net engineers.
 
 ```remember
-**kV² ÷ MVA = Ω.** The line-to-ground level serves for X₀ later.
+$X_1 = \dfrac{kV^2}{MVA}$, no 3, no √3.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q84a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48604,17 +49462,38 @@ level is 5000 MVA. Neglecting resistance and shunt susceptances, the zero sequen
 ', '**Answer: (B) 4.84 Ω.**
 
 ### The idea
-From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+In MVA the earth fault level is:
+
+```formula
+$$MVA_{LG} = \frac{3V_L^2}{X_1 + X_2 + X_0}$$
+```
 
 ### This question, step by step
-1. Sum: $\dfrac{3\cdot220^2}{5000} = 29.04\ \Omega$
-2. $29.04-24.2 = 4.84$. Option **(B)**.
+1. $X_1 + X_2 + X_0 = \dfrac{3\times48\,400}{5000} = 29.04$ Ω.
+2. From the first part $X_1 = X_2 = 12.1$ Ω.
+3. $X_0 = 29.04 - 24.2 = $ **4.84 Ω**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(C)**, **(D)** no. The trap: taking off only one 12.1 (16.9).
+- 16.94 would be $29.04 - 12.1$: only one of the two is subtracted. This is the usual main trap. **(C) 18.18** lies near it.
+- **(A) 2.2** and **(D) 22.72** have no clear base.
+- Without the 3: $9.68 - 24.2$ is negative. If a reactance comes out negative, something is forgotten.
+
+A sensible look before calculating: the earth fault level (5000) is **higher** than the three-phase level (4000). This is only possible if $X_0$ is smaller than $X_1$. So it must be below 12.1 Ω. (C) and (D) fall at once.
+
+And what does it tell about the substation? There are transformers with delta windings and grounded stars nearby. They give an easy way to ground.
+
+Neat ratio: $\dfrac{4.84}{12.1} = 0.4$. Test: $\dfrac{3}{2 + 0.4} = 1.25 = \dfrac{5000}{4000}$ ✓.
 
 ```remember
-**5000 > 4000 → X₀ must be smaller than X₁ ✓.**
+First decide: LG level higher? Then **$X_0 < X_1$**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2005-q84b', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48623,17 +49502,38 @@ level is 5000 MVA. Neglecting resistance and shunt susceptances, the zero sequen
 ', solution_md = '**Answer: (B) 4.84 Ω.**
 
 ### The idea
-From the earth-fault level get the sum $2X_1+X_0$, then take off what is known.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+In MVA the earth fault level is:
+
+```formula
+$$MVA_{LG} = \frac{3V_L^2}{X_1 + X_2 + X_0}$$
+```
 
 ### This question, step by step
-1. Sum: $\dfrac{3\cdot220^2}{5000} = 29.04\ \Omega$
-2. $29.04-24.2 = 4.84$. Option **(B)**.
+1. $X_1 + X_2 + X_0 = \dfrac{3\times48\,400}{5000} = 29.04$ Ω.
+2. From the first part $X_1 = X_2 = 12.1$ Ω.
+3. $X_0 = 29.04 - 24.2 = $ **4.84 Ω**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(C)**, **(D)** no. The trap: taking off only one 12.1 (16.9).
+- 16.94 would be $29.04 - 12.1$: only one of the two is subtracted. This is the usual main trap. **(C) 18.18** lies near it.
+- **(A) 2.2** and **(D) 22.72** have no clear base.
+- Without the 3: $9.68 - 24.2$ is negative. If a reactance comes out negative, something is forgotten.
+
+A sensible look before calculating: the earth fault level (5000) is **higher** than the three-phase level (4000). This is only possible if $X_0$ is smaller than $X_1$. So it must be below 12.1 Ω. (C) and (D) fall at once.
+
+And what does it tell about the substation? There are transformers with delta windings and grounded stars nearby. They give an easy way to ground.
+
+Neat ratio: $\dfrac{4.84}{12.1} = 0.4$. Test: $\dfrac{3}{2 + 0.4} = 1.25 = \dfrac{5000}{4000}$ ✓.
 
 ```remember
-**5000 > 4000 → X₀ must be smaller than X₁ ✓.**
+First decide: LG level higher? Then **$X_0 < X_1$**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2005-q84b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48663,17 +49563,31 @@ $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
 ', '**Answer: (B) 1 mS.**
 
 ### The idea
-How much more current per volt at the gate?
+The **transconductance** says: by how much does the drain current rise if the gate voltage rises by one volt? It is the slope of the line $I_D$ over $V_{GS}$.
 
-### This question
-1 mA per 1 V. Option **(B)**.
+```formula
+$$g_m = \frac{\Delta I_D}{\Delta V_{GS}}$$
+```
+
+### This question, step by step
+1. From 2 V to 3 V the current rises from 2 to 3 mA.
+2. $g_m = \dfrac{1\text{ mA}}{1\text{ V}} = $ **1 mS**, option **(B)**.
 
 ### Why not the others
-- **(C) 2** the current at 2 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 2 mS** reads the current at 2 V: 2 mA. This is the main trap. The **change** counts, not the value.
+- **(D) 10** is the gain with $R = 10$ kΩ, without a sign.
+- **(A) 0.75** has no clear base.
+
+Unit: ampere per volt is **siemens**. 1 mA/V = 1 mS.
+
+Is such an even spacing usual? A real MOSFET follows a parabola: the steps grow (1, 4, 9 …). Then $g_m$ depends on the working point. Here the question has chosen equal steps. So $g_m$ is the same everywhere, and the signal is not distorted.
+
+In a picture of the output curves: look at the distance between two lines in the flat part, and divide by the step of the gate voltage. That is all.
+
+The second part of the question then uses it for the gain.
 
 ```remember
-**g_m: slope, change by change.**
+**Step** of the current ÷ step of the gate voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q85a', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48683,17 +49597,31 @@ $V_{GS}$ = 1, 2, 3 and 4 V respectively. The transconductance of the MOSFET is
 ', solution_md = '**Answer: (B) 1 mS.**
 
 ### The idea
-How much more current per volt at the gate?
+The **transconductance** says: by how much does the drain current rise if the gate voltage rises by one volt? It is the slope of the line $I_D$ over $V_{GS}$.
 
-### This question
-1 mA per 1 V. Option **(B)**.
+```formula
+$$g_m = \frac{\Delta I_D}{\Delta V_{GS}}$$
+```
+
+### This question, step by step
+1. From 2 V to 3 V the current rises from 2 to 3 mA.
+2. $g_m = \dfrac{1\text{ mA}}{1\text{ V}} = $ **1 mS**, option **(B)**.
 
 ### Why not the others
-- **(C) 2** the current at 2 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 2 mS** reads the current at 2 V: 2 mA. This is the main trap. The **change** counts, not the value.
+- **(D) 10** is the gain with $R = 10$ kΩ, without a sign.
+- **(A) 0.75** has no clear base.
+
+Unit: ampere per volt is **siemens**. 1 mA/V = 1 mS.
+
+Is such an even spacing usual? A real MOSFET follows a parabola: the steps grow (1, 4, 9 …). Then $g_m$ depends on the working point. Here the question has chosen equal steps. So $g_m$ is the same everywhere, and the signal is not distorted.
+
+In a picture of the output curves: look at the distance between two lines in the flat part, and divide by the step of the gate voltage. That is all.
+
+The second part of the question then uses it for the gain.
 
 ```remember
-**g_m: slope, change by change.**
+**Step** of the current ÷ step of the gate voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q85a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48723,17 +49651,34 @@ $V_{GS}$ = 1, 2, 3 and 4 V respectively. The voltage gain of the amplifier is
 ', '**Answer: (D) -10.**
 
 ### The idea
-Gate up, current up, drain down: minus.
+The gate moves by a little. The current follows with $g_m$. The current flows through R and makes a voltage. More current → more is lost at R → the output falls. So the sign is negative.
 
-### This question
-$1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
+```formula
+$$A_v = -g_mR$$
+```
+
+### This question, step by step
+1. $g_m = 1$ mA/V (from the equal steps of the lines).
+2. $A_v = -1\text{ mS}\times10\text{ k}\Omega = $ **−10**, option **(D)**.
 
 ### Why not the others
-- **(C) +10** the sign. The great trap.
-- **(A)**, **(B)** no.
+- **(C) +10** has lost the sign. This is the main trap.
+- **(B) −7.5** would come from $g_m = 0.75$, the wrong option of the first part.
+- **(A) +5** has no clear base.
+
+mS × kΩ gives a plain number: milli and kilo cancel. A good habit for such questions.
+
+### Check
+Signal 2 mV: current change 2 µA, voltage at R: 20 mV. $\dfrac{20}{2} = 10$ ✓.
+
+Working point: at 2 V gate voltage 2 mA flow. At R: 20 V. So the drain is at $25 - 20 = 5$ V. For saturation $V_{DS}$ must be large enough. 5 V will do.
+
+And the largest signal? The drain can fall by less than 5 V. So the input may be at most about 0.4 V.
+
+In linked questions a mistake in the first part destroys the second. So check $g_m$ twice.
 
 ```remember
-**mS · kΩ = plain number.**
+Common source: **−g_m R_D**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q85b', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48743,17 +49688,34 @@ $V_{GS}$ = 1, 2, 3 and 4 V respectively. The voltage gain of the amplifier is
 ', solution_md = '**Answer: (D) -10.**
 
 ### The idea
-Gate up, current up, drain down: minus.
+The gate moves by a little. The current follows with $g_m$. The current flows through R and makes a voltage. More current → more is lost at R → the output falls. So the sign is negative.
 
-### This question
-$1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
+```formula
+$$A_v = -g_mR$$
+```
+
+### This question, step by step
+1. $g_m = 1$ mA/V (from the equal steps of the lines).
+2. $A_v = -1\text{ mS}\times10\text{ k}\Omega = $ **−10**, option **(D)**.
 
 ### Why not the others
-- **(C) +10** the sign. The great trap.
-- **(A)**, **(B)** no.
+- **(C) +10** has lost the sign. This is the main trap.
+- **(B) −7.5** would come from $g_m = 0.75$, the wrong option of the first part.
+- **(A) +5** has no clear base.
+
+mS × kΩ gives a plain number: milli and kilo cancel. A good habit for such questions.
+
+### Check
+Signal 2 mV: current change 2 µA, voltage at R: 20 mV. $\dfrac{20}{2} = 10$ ✓.
+
+Working point: at 2 V gate voltage 2 mA flow. At R: 20 V. So the drain is at $25 - 20 = 5$ V. For saturation $V_{DS}$ must be large enough. 5 V will do.
+
+And the largest signal? The drain can fall by less than 5 V. So the input may be at most about 0.4 V.
+
+In linked questions a mistake in the first part destroys the second. So check $g_m$ twice.
 
 ```remember
-**mS · kΩ = plain number.**
+Common source: **−g_m R_D**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q85b', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52400,17 +53362,28 @@ sequence voltages are
 ', '**Answer: (B) $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.**
 
 ### The idea
-Phase voltage stands 30° **behind** the line voltage in the positive system, 30° **ahead** in the negative one. The √3 vanishes in p.u., as each has its own base.
+Line voltage and phase voltage have a fixed relation. For the usual order (positive) the line voltage is **30° ahead** of the phase voltage. For the reversed order (negative) everything is mirrored: it is 30° **behind**.
 
-### This question
-Option **(B)**.
+### This question, step by step
+1. Positive: $V_{an1}$ = line voltage turned **back** by 30°: $\theta_1 - 30^\circ$.
+2. Negative: turned **forward**: $\theta_2 + 30^\circ$.
+3. Size: in volts ÷ √3. But in per unit the base for line voltage is also √3 times as large. So the √3 vanishes: X and Y.
+4. Option **(B)**.
+
+```watchout
+The answer list in our copy of the paper says (C). But (C) keeps $\dfrac{1}{\sqrt3}$, which is only right in volts, and gives both the same turn of −30°, which cannot be right for the negative sequence. We keep (B).
+```
 
 ### Why not the others
-- **(C)** keeps $\dfrac1{\sqrt3}$. **(A)** both signs turned. The great traps.
-- **(D)** 60°: no.
+- **(A)** has both signs turned round. This is the main trap.
+- **(D)** turns by 60°.
+
+"All per-unit calculations with the respective base values" is the key phrase: line voltage with the line base, phase voltage with the phase base.
+
+The same ±30° appears in star-delta transformers: the positive part is turned one way, the negative part the other way. That is why a single-line fault on one side looks quite different on the other.
 
 ```remember
-**Per unit eats √3, but never the angle.**
+Positive **−30°**, negative **+30°**, no √3 in per unit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52421,17 +53394,28 @@ sequence voltages are
 ', solution_md = '**Answer: (B) $V_{an1} = X\angle(\theta_1 - 30°)$, $V_{an2} = Y\angle(\theta_2 + 30°)$.**
 
 ### The idea
-Phase voltage stands 30° **behind** the line voltage in the positive system, 30° **ahead** in the negative one. The √3 vanishes in p.u., as each has its own base.
+Line voltage and phase voltage have a fixed relation. For the usual order (positive) the line voltage is **30° ahead** of the phase voltage. For the reversed order (negative) everything is mirrored: it is 30° **behind**.
 
-### This question
-Option **(B)**.
+### This question, step by step
+1. Positive: $V_{an1}$ = line voltage turned **back** by 30°: $\theta_1 - 30^\circ$.
+2. Negative: turned **forward**: $\theta_2 + 30^\circ$.
+3. Size: in volts ÷ √3. But in per unit the base for line voltage is also √3 times as large. So the √3 vanishes: X and Y.
+4. Option **(B)**.
+
+```watchout
+The answer list in our copy of the paper says (C). But (C) keeps $\dfrac{1}{\sqrt3}$, which is only right in volts, and gives both the same turn of −30°, which cannot be right for the negative sequence. We keep (B).
+```
 
 ### Why not the others
-- **(C)** keeps $\dfrac1{\sqrt3}$. **(A)** both signs turned. The great traps.
-- **(D)** 60°: no.
+- **(A)** has both signs turned round. This is the main trap.
+- **(D)** turns by 60°.
+
+"All per-unit calculations with the respective base values" is the key phrase: line voltage with the line base, phase voltage with the phase base.
+
+The same ±30° appears in star-delta transformers: the positive part is turned one way, the negative part the other way. That is why a single-line fault on one side looks quite different on the other.
 
 ```remember
-**Per unit eats √3, but never the angle.**
+Positive **−30°**, negative **+30°**, no √3 in per unit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53848,18 +54832,35 @@ voltage is +5 V, then transistor would be operating in
 ', '**Answer: (B) active region.**
 
 ### The idea
-Compare the base current you have with the one that saturation needs.
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+Here the base is fed from two sides: 5 V through 15 kΩ, and −12 V through 100 kΩ. The −12 V pulls some current away.
 
 ### This question, step by step
-1. In: $\dfrac{5-0.7}{15} = 0.287$ mA; away to −12 V: $\dfrac{12.7}{100} = 0.127$. Left: 0.16 mA
-2. Needed: $\dfrac{11.8}{2.2\cdot30} = 0.18$ mA. Not enough: active. Option **(B)**.
+1. Base at 0.7 V. Through 15 kΩ comes $\dfrac{5 - 0.7}{15} = 0.287$ mA.
+2. Through 100 kΩ goes away $\dfrac{0.7 + 12}{100} = 0.127$ mA.
+3. $I_B = 0.287 - 0.127 = 0.160$ mA.
+4. If active: $I_C = 30\times0.160 = 4.8$ mA.
+5. The circuit can give at most $\dfrac{12 - 0.2}{2.2} = 5.36$ mA.
+6. 4.8 is smaller: **active**, option **(B)**.
+
+```watchout
+Some answer lists give (A), saturation. One gets it by neglecting the 0.7 V: $\dfrac{5}{15} - \dfrac{12}{100} = 0.213$ mA, and $30\times0.213 = 6.4$ mA. With the usual 0.7 V the transistor is active, though only just ($V_{CE} = 1.4$ V).
+```
 
 ### Why not the others
-- **(A)** forgets the 100 kΩ to −12 V. The great trap.
-- **(D)**, **(C)** no.
+- **(D)** cut-off: this would be so for an input of 0 V. Then the −12 V keeps the base negative. That is its purpose: a safe off state.
+- **(C)** breakdown needs a much larger voltage.
+
+The leakage current of 20 nA adds only 0.6 µA. It can be forgotten here. It matters at high temperature, where it doubles about every 10 degrees.
 
 ```remember
-**The negative supply is there to switch it off fast.**
+Two feeds at the base: **add and subtract the currents** at 0.7 V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53870,18 +54871,35 @@ voltage is +5 V, then transistor would be operating in
 ', solution_md = '**Answer: (B) active region.**
 
 ### The idea
-Compare the base current you have with the one that saturation needs.
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+Here the base is fed from two sides: 5 V through 15 kΩ, and −12 V through 100 kΩ. The −12 V pulls some current away.
 
 ### This question, step by step
-1. In: $\dfrac{5-0.7}{15} = 0.287$ mA; away to −12 V: $\dfrac{12.7}{100} = 0.127$. Left: 0.16 mA
-2. Needed: $\dfrac{11.8}{2.2\cdot30} = 0.18$ mA. Not enough: active. Option **(B)**.
+1. Base at 0.7 V. Through 15 kΩ comes $\dfrac{5 - 0.7}{15} = 0.287$ mA.
+2. Through 100 kΩ goes away $\dfrac{0.7 + 12}{100} = 0.127$ mA.
+3. $I_B = 0.287 - 0.127 = 0.160$ mA.
+4. If active: $I_C = 30\times0.160 = 4.8$ mA.
+5. The circuit can give at most $\dfrac{12 - 0.2}{2.2} = 5.36$ mA.
+6. 4.8 is smaller: **active**, option **(B)**.
+
+```watchout
+Some answer lists give (A), saturation. One gets it by neglecting the 0.7 V: $\dfrac{5}{15} - \dfrac{12}{100} = 0.213$ mA, and $30\times0.213 = 6.4$ mA. With the usual 0.7 V the transistor is active, though only just ($V_{CE} = 1.4$ V).
+```
 
 ### Why not the others
-- **(A)** forgets the 100 kΩ to −12 V. The great trap.
-- **(D)**, **(C)** no.
+- **(D)** cut-off: this would be so for an input of 0 V. Then the −12 V keeps the base negative. That is its purpose: a safe off state.
+- **(C)** breakdown needs a much larger voltage.
+
+The leakage current of 20 nA adds only 0.6 µA. It can be forgotten here. It matters at high temperature, where it doubles about every 10 degrees.
 
 ```remember
-**The negative supply is there to switch it off fast.**
+Two feeds at the base: **add and subtract the currents** at 0.7 V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -54514,16 +55532,31 @@ will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\
 ', '**Answer: (B) 19.6%.**
 
 ### The idea
-The measure is the **largest** fundamental (full square), not the present one. Then only sine and 1/n remain.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$d = 72°$: $\dfrac{|\sin216°|}{3} = 0.196$. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+Here the width is called $2d$, so $\dfrac{\text{width}}{2} = d = 72^\circ$.
+
+The second point: with **what** is the third harmonic compared? $V_{o1\,max}$ is the largest possible fundamental, the one of the full square wave: $\dfrac{4V}{\pi}$.
+
+### This question, step by step
+1. Third harmonic: $\dfrac{4V}{\pi}\times\dfrac{|\sin216^\circ|}{3} = \dfrac{4V}{\pi}\times\dfrac{0.588}{3}$.
+2. Divide by $\dfrac{4V}{\pi}$: $0.196 = $ **19.6%**, option **(B)**.
 
 ### Why not the others
-20.6 (by the present fundamental) is the great trap, not listed. **(A)** needs 120°. **(C)**, **(D)** no.
+- 20.6% would come if one divides by the present fundamental ($\sin72^\circ = 0.951$). This is the main trap. It is not offered, so one goes back and reads "max".
+- **(A) 0.0%** thinks that the third is also gone.
+- **(C) 31.7%** and **(D) 53.9%** have no clear base. No third harmonic of a single pulse can be larger than 33.3% of the greatest fundamental. So (D) is impossible.
+
+So the width of 144° removes the fifth, but the third has still nearly 20%. The width of 120° does the opposite: third gone, fifth 17%. In three-phase systems one takes 144° gladly, because the third is harmless there.
 
 ```remember
-**Read what the percentage is OF.**
+Read the **reference**: present fundamental or the maximum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54535,16 +55568,31 @@ will be percentage of 3rd harmonic present in the output voltage $(V_{o3}/V_{o1\
 ', solution_md = '**Answer: (B) 19.6%.**
 
 ### The idea
-The measure is the **largest** fundamental (full square), not the present one. Then only sine and 1/n remain.
+One pulse in each half period, in the middle, with the width **d** (the rest of the time zero). A narrower pulse means less voltage:
 
-### This question
-$d = 72°$: $\dfrac{|\sin216°|}{3} = 0.196$. Option **(B)**.
+```formula
+fundamental, peak: $\dfrac{4V}{\pi}\sin\dfrac d2$, rms: $0.9V\sin\dfrac d2$. The n-th harmonic: $\dfrac{4V}{n\pi}\sin\dfrac{nd}{2}$
+```
+
+Watch what the picture shows: the **whole** width, half of it, or the gap at the sides. For a gap θ on each side: $d = 180^\circ - 2\theta$, and $\sin\dfrac d2 = \cos\theta$.
+
+Here the width is called $2d$, so $\dfrac{\text{width}}{2} = d = 72^\circ$.
+
+The second point: with **what** is the third harmonic compared? $V_{o1\,max}$ is the largest possible fundamental, the one of the full square wave: $\dfrac{4V}{\pi}$.
+
+### This question, step by step
+1. Third harmonic: $\dfrac{4V}{\pi}\times\dfrac{|\sin216^\circ|}{3} = \dfrac{4V}{\pi}\times\dfrac{0.588}{3}$.
+2. Divide by $\dfrac{4V}{\pi}$: $0.196 = $ **19.6%**, option **(B)**.
 
 ### Why not the others
-20.6 (by the present fundamental) is the great trap, not listed. **(A)** needs 120°. **(C)**, **(D)** no.
+- 20.6% would come if one divides by the present fundamental ($\sin72^\circ = 0.951$). This is the main trap. It is not offered, so one goes back and reads "max".
+- **(A) 0.0%** thinks that the third is also gone.
+- **(C) 31.7%** and **(D) 53.9%** have no clear base. No third harmonic of a single pulse can be larger than 33.3% of the greatest fundamental. So (D) is impossible.
+
+So the width of 144° removes the fifth, but the third has still nearly 20%. The width of 120° does the opposite: third gone, fifth 17%. In three-phase systems one takes 144° gladly, because the third is harmless there.
 
 ```remember
-**Read what the percentage is OF.**
+Read the **reference**: present fundamental or the maximum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -55660,17 +56708,33 @@ takes place at bus 2. The post fault voltages at buses 1 and 3 in per unit respe
 ', '**Answer: (D) 0.67, 0.33.**
 
 ### The idea
-Fault at bus 2: the voltage of the others falls by $\dfrac{Z_{i2}}{Z_{22}}$.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
 
-### This question
-Bus 1: $1-\dfrac{0.08}{0.24} = 0.67$. Bus 3: $1-\dfrac{0.16}{0.24} = 0.33$. Option **(D)**.
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
+
+For a solid fault $Z_f = 0$, so $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk}}$.
+
+### This question, step by step
+1. Bus 1: $1 - \dfrac{0.08}{0.24} = 0.67$.
+2. Bus 3: $1 - \dfrac{0.16}{0.24} = 0.33$.
+3. Option **(D)**.
 
 ### Why not the others
-- **(C)** exchanged or only the drops. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** 0.33, 0.67 gives the drops, or exchanges the buses. This is the main trap.
+- **(A)** and **(B)** use other elements, such as the diagonal of the own bus: $1 - \dfrac{0.12}{0.16}$ and the like. For a fault at bus 2 all numbers come from **column 2**.
+
+A sensible look: $Z_{32} = 0.16$ is larger than $Z_{12} = 0.08$. So bus 3 is electrically nearer to bus 2, and it suffers more ✓.
+
+Fault current: $\dfrac{1}{0.24} = 4.17$ pu.
+
+Then one can find the current in a line. Between bus 1 and bus 3, for example: $\dfrac{0.67 - 0.33}{Z_{line}}$. That is how the settings of relays are calculated: for each fault the voltages of all buses, then the currents in all lines. The matrix is made once, then each fault costs one short line.
 
 ```remember
-**The larger $Z_{i2}$, the nearer to the fault, the lower the voltage.**
+Fault at k: only **column k**. Large $Z_{ik}$ = near = low voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q82', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -55681,17 +56745,33 @@ takes place at bus 2. The post fault voltages at buses 1 and 3 in per unit respe
 ', solution_md = '**Answer: (D) 0.67, 0.33.**
 
 ### The idea
-Fault at bus 2: the voltage of the others falls by $\dfrac{Z_{i2}}{Z_{22}}$.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
 
-### This question
-Bus 1: $1-\dfrac{0.08}{0.24} = 0.67$. Bus 3: $1-\dfrac{0.16}{0.24} = 0.33$. Option **(D)**.
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
+
+For a solid fault $Z_f = 0$, so $V_i = 1 - \dfrac{Z_{ik}}{Z_{kk}}$.
+
+### This question, step by step
+1. Bus 1: $1 - \dfrac{0.08}{0.24} = 0.67$.
+2. Bus 3: $1 - \dfrac{0.16}{0.24} = 0.33$.
+3. Option **(D)**.
 
 ### Why not the others
-- **(C)** exchanged or only the drops. The great trap.
-- **(A)**, **(B)** no.
+- **(C)** 0.33, 0.67 gives the drops, or exchanges the buses. This is the main trap.
+- **(A)** and **(B)** use other elements, such as the diagonal of the own bus: $1 - \dfrac{0.12}{0.16}$ and the like. For a fault at bus 2 all numbers come from **column 2**.
+
+A sensible look: $Z_{32} = 0.16$ is larger than $Z_{12} = 0.08$. So bus 3 is electrically nearer to bus 2, and it suffers more ✓.
+
+Fault current: $\dfrac{1}{0.24} = 4.17$ pu.
+
+Then one can find the current in a line. Between bus 1 and bus 3, for example: $\dfrac{0.67 - 0.33}{Z_{line}}$. That is how the settings of relays are calculated: for each fault the voltages of all buses, then the currents in all lines. The matrix is made once, then each fault costs one short line.
 
 ```remember
-**The larger $Z_{i2}$, the nearer to the fault, the lower the voltage.**
+Fault at k: only **column k**. Large $Z_{ik}$ = near = low voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56055,17 +57135,25 @@ $R_L$. What is the efficiency of this circuit for the given input? Choose the cl
 ', '**Answer: (C) 63%.**
 
 ### The idea
-A follower: the output is 0.7 V less than the input. The same current runs from the supply (10 V) and through the load (6.3 V).
+A **push-pull** stage: the upper transistor works for the positive half, the lower one for the negative half. Each is an emitter follower: the output is the input less 0.7 V.
 
-### This question
-$\dfrac{6.3}{10} = 63\%$. Option **(C)**.
+### This question, step by step
+1. Output: $7 - 0.7 = 6.3$ V, all the time (only the sign changes).
+2. The same current flows from the 10 V supply through the transistor and the load.
+3. Efficiency: $\dfrac{6.3\,I}{10\,I} = $ **63%**, option **(C)**.
 
 ### Why not the others
-- **(B) 55** a sine: $\tfrac\pi4\cdot0.7$. The great trap: here it is a square wave.
-- **(A)**, **(D)** no.
+- With 7 V: 70%. This is the usual main trap, the 0.7 V are forgotten.
+- 78.5% is the famous largest value of class B. But this is for a **sine** at full swing.
+- **(B) 55%** would come from the sine formula: $\dfrac\pi4\times\dfrac7{10} = 55\%$. The input is a square wave, so it is wrong here.
+- **(A) 46%** and **(D) 92%** have no clear base.
+
+Where do the other 37% go? 3.7 V lie at the transistor while the current flows. It gets hot: $3.7\times0.63 = 2.3$ W, shared by the two.
+
+For a square wave no integral is needed, since current and voltage are constant. If the output could reach 10 V, the efficiency would be 100%. This is the idea of **class D** amplifiers: switch fully, and make the sine with PWM.
 
 ```remember
-**Square wave: V_out ÷ V_supply.**
+Square wave: efficiency = **V_out ÷ V_supply**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56077,17 +57165,25 @@ $R_L$. What is the efficiency of this circuit for the given input? Choose the cl
 ', solution_md = '**Answer: (C) 63%.**
 
 ### The idea
-A follower: the output is 0.7 V less than the input. The same current runs from the supply (10 V) and through the load (6.3 V).
+A **push-pull** stage: the upper transistor works for the positive half, the lower one for the negative half. Each is an emitter follower: the output is the input less 0.7 V.
 
-### This question
-$\dfrac{6.3}{10} = 63\%$. Option **(C)**.
+### This question, step by step
+1. Output: $7 - 0.7 = 6.3$ V, all the time (only the sign changes).
+2. The same current flows from the 10 V supply through the transistor and the load.
+3. Efficiency: $\dfrac{6.3\,I}{10\,I} = $ **63%**, option **(C)**.
 
 ### Why not the others
-- **(B) 55** a sine: $\tfrac\pi4\cdot0.7$. The great trap: here it is a square wave.
-- **(A)**, **(D)** no.
+- With 7 V: 70%. This is the usual main trap, the 0.7 V are forgotten.
+- 78.5% is the famous largest value of class B. But this is for a **sine** at full swing.
+- **(B) 55%** would come from the sine formula: $\dfrac\pi4\times\dfrac7{10} = 55\%$. The input is a square wave, so it is wrong here.
+- **(A) 46%** and **(D) 92%** have no clear base.
+
+Where do the other 37% go? 3.7 V lie at the transistor while the current flows. It gets hot: $3.7\times0.63 = 2.3$ W, shared by the two.
+
+For a square wave no integral is needed, since current and voltage are constant. If the output could reach 10 V, the efficiency would be 100%. This is the idea of **class D** amplifiers: switch fully, and make the sine with PWM.
 
 ```remember
-**Square wave: V_out ÷ V_supply.**
+Square wave: efficiency = **V_out ÷ V_supply**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56677,20 +57773,36 @@ $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 
 \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
 
 then,
-', '**Answer: (B) own 1.0, mutual 0.5 everywhere.**
+', '**Answer: (B) $Z = \begin{bmatrix} 1.0 & 0.5 & 0.5 \\ 0.5 & 1.0 & 0.5 \\ 0.5 & 0.5 & 1.0 \end{bmatrix}$.**
 
 ### The idea
-Positive and negative impedance equal: then all three phases are alike and each pair too. So the matrix must be **symmetrical**.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$Z_s = \dfrac{2+2\cdot0.5}{3} = 1$; $Z_m = \dfrac{2-0.5}{3} = 0.5$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+Here the letters are p, n, o instead of 1, 2, 0. The constant k multiplies voltages and currents alike. So it cancels in $Z = \dfrac VI$.
+
+### This question, step by step
+1. $Z_s - Z_m = 0.5$ (p and n are equal).
+2. $Z_s + 2Z_m = 2.0$.
+3. Subtract: $3Z_m = 1.5$, so $Z_m = 0.5$.
+4. $Z_s = 1.0$.
+5. 1.0 on the diagonal, 0.5 elsewhere: option **(B)**.
 
 ### Why not the others
-- **(A)**, **(C)** unequal beside the diagonal: only with $Z_1\ne Z_2$ (machines). The great trap.
-- **(D)** keeps a k: it cancels.
+- **(C)** and **(D)** contain k. They fall at once. This is a trap for those who think that the constant must appear.
+- **(A)** has different values above and below the diagonal. This is the form of a **rotating** machine, where p and n have different impedances. Here they are equal.
+
+Row test: if all three currents are equal (zero sequence), each row gives the sum of its elements: $1 + 0.5 + 0.5 = 2$ ✓ $= Z_o$.
+
+So one can choose without any matrix multiplication. A direct way with the 3×3 matrices would cost five minutes.
+
+Physically: this is an even line. $Z_o$ is four times $Z_p$, a bit more than usual (about 3).
 
 ```remember
-$Z_s = \dfrac{Z_0+2Z_1}{3}$, $Z_m = \dfrac{Z_0-Z_1}{3}$.
+$Z_p = Z_n$ → even matrix. Row sum = **Z_0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56706,20 +57818,36 @@ $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 
 \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
 
 then,
-', solution_md = '**Answer: (B) own 1.0, mutual 0.5 everywhere.**
+', solution_md = '**Answer: (B) $Z = \begin{bmatrix} 1.0 & 0.5 & 0.5 \\ 0.5 & 1.0 & 0.5 \\ 0.5 & 0.5 & 1.0 \end{bmatrix}$.**
 
 ### The idea
-Positive and negative impedance equal: then all three phases are alike and each pair too. So the matrix must be **symmetrical**.
+For an even (transposed) line each phase has the same own impedance $Z_s$, and each pair the same mutual one $Z_m$. In normal running the currents add to zero, so the mutual part helps. For zero sequence all three push in the same direction, so it hinders twice.
 
-### This question
-$Z_s = \dfrac{2+2\cdot0.5}{3} = 1$; $Z_m = \dfrac{2-0.5}{3} = 0.5$. Option **(B)**.
+```formula
+$$Z_1 = Z_2 = Z_s - Z_m,\qquad Z_0 = Z_s + 2Z_m$$
+```
+
+Here the letters are p, n, o instead of 1, 2, 0. The constant k multiplies voltages and currents alike. So it cancels in $Z = \dfrac VI$.
+
+### This question, step by step
+1. $Z_s - Z_m = 0.5$ (p and n are equal).
+2. $Z_s + 2Z_m = 2.0$.
+3. Subtract: $3Z_m = 1.5$, so $Z_m = 0.5$.
+4. $Z_s = 1.0$.
+5. 1.0 on the diagonal, 0.5 elsewhere: option **(B)**.
 
 ### Why not the others
-- **(A)**, **(C)** unequal beside the diagonal: only with $Z_1\ne Z_2$ (machines). The great trap.
-- **(D)** keeps a k: it cancels.
+- **(C)** and **(D)** contain k. They fall at once. This is a trap for those who think that the constant must appear.
+- **(A)** has different values above and below the diagonal. This is the form of a **rotating** machine, where p and n have different impedances. Here they are equal.
+
+Row test: if all three currents are equal (zero sequence), each row gives the sum of its elements: $1 + 0.5 + 0.5 = 2$ ✓ $= Z_o$.
+
+So one can choose without any matrix multiplication. A direct way with the 3×3 matrices would cost five minutes.
+
+Physically: this is an even line. $Z_o$ is four times $Z_p$, a bit more than usual (about 3).
 
 ```remember
-$Z_s = \dfrac{Z_0+2Z_1}{3}$, $Z_m = \dfrac{Z_0-Z_1}{3}$.
+$Z_p = Z_n$ → even matrix. Row sum = **Z_0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -60827,17 +61955,29 @@ high and the forward voltage drop in diodes to be 0.7 V, the value of current $I
 ', '**Answer: (B) 3.6 mA.**
 
 ### The idea
-A current mirror. In the reference path there are **two** drops: the diode and Q₁.
+**Current mirror**: two equal transistors with joined bases and joined emitters. So both have the same $V_{BE}$. Equal transistors with equal $V_{BE}$ carry equal currents. The first one is a diode (collector tied to its base) and sets the current. The second one copies it, whatever its own collector voltage is.
 
-### This question
-$\dfrac{5-1.4}{1} = 3.6$ mA. Option **(B)**.
+Compared with the similar question of 2004 there is one diode more in the first branch.
+
+### This question, step by step
+1. From ground to −5 V: 5 V in all.
+2. On the way: 1 kΩ, the diode (0.7 V), and the base-emitter junction (0.7 V).
+3. Left for the resistor: $5 - 1.4 = 3.6$ V.
+4. $\dfrac{3.6}{1\text{k}} = 3.6$ mA. The second transistor copies it: **3.6 mA**, option **(B)**.
 
 ### Why not the others
-- **(C) 4.3** only one drop. The great trap (that was GATE 2004 Q17).
-- **(D)**, **(A)** no.
+- **(C) 4.3 mA** counts only one drop. This is the main trap. It is the answer of the 2004 question without the diode. So do not answer from memory!
+- **(D) 5.7 mA** adds 0.7 instead of subtracting.
+- **(A) 0** thinks that no current can flow from ground. But ground is 5 V higher than the lower rail.
+
+The +5 V at the second collector is not needed. It only keeps the transistor active.
+
+The rule for such chains: walk from the higher to the lower potential, take off 0.7 V for each junction, and give the rest to the resistor.
+
+With a second diode it would be 2.9 mA. With an LED instead (2 V): 2.3 mA.
 
 ```remember
-**Count the junctions in the reference path.**
+Count the **junctions** in the first branch, 0.7 V each.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -60848,17 +61988,29 @@ high and the forward voltage drop in diodes to be 0.7 V, the value of current $I
 ', solution_md = '**Answer: (B) 3.6 mA.**
 
 ### The idea
-A current mirror. In the reference path there are **two** drops: the diode and Q₁.
+**Current mirror**: two equal transistors with joined bases and joined emitters. So both have the same $V_{BE}$. Equal transistors with equal $V_{BE}$ carry equal currents. The first one is a diode (collector tied to its base) and sets the current. The second one copies it, whatever its own collector voltage is.
 
-### This question
-$\dfrac{5-1.4}{1} = 3.6$ mA. Option **(B)**.
+Compared with the similar question of 2004 there is one diode more in the first branch.
+
+### This question, step by step
+1. From ground to −5 V: 5 V in all.
+2. On the way: 1 kΩ, the diode (0.7 V), and the base-emitter junction (0.7 V).
+3. Left for the resistor: $5 - 1.4 = 3.6$ V.
+4. $\dfrac{3.6}{1\text{k}} = 3.6$ mA. The second transistor copies it: **3.6 mA**, option **(B)**.
 
 ### Why not the others
-- **(C) 4.3** only one drop. The great trap (that was GATE 2004 Q17).
-- **(D)**, **(A)** no.
+- **(C) 4.3 mA** counts only one drop. This is the main trap. It is the answer of the 2004 question without the diode. So do not answer from memory!
+- **(D) 5.7 mA** adds 0.7 instead of subtracting.
+- **(A) 0** thinks that no current can flow from ground. But ground is 5 V higher than the lower rail.
+
+The +5 V at the second collector is not needed. It only keeps the transistor active.
+
+The rule for such chains: walk from the higher to the lower potential, take off 0.7 V for each junction, and give the rest to the resistor.
+
+With a second diode it would be 2.9 mA. With an LED instead (2 V): 2.3 mA.
 
 ```remember
-**Count the junctions in the reference path.**
+Count the **junctions** in the first branch, 0.7 V each.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -63054,17 +64206,29 @@ The rms value of the ac component of fault current ($I_X$) will be
 ', '**Answer: (A) 3.59 kA.**
 
 ### The idea
-$I_X$ is only what comes from the **left** source. Voltage over the impedance on that side.
+The fault lies in the middle. Both sources feed it, each through its own half. $I_X$ is only the part from the left source.
 
-### This question
-$\dfrac{1}{0.0402} = 24.9$ pu; base $\dfrac{100}{\sqrt3\cdot400} = 144$ A: 3.59 kA. Option **(A)**.
+### This question, step by step
+1. Impedance from $S_1$ to F: $\sqrt{0.004^2 + 0.04^2} = 0.0402$ pu.
+2. $I_X = \dfrac{1}{0.0402} = 24.88$ pu.
+3. Base current: $\dfrac{100\times10^6}{\sqrt3\times400\times10^3} = 144.3$ A.
+4. $24.88\times144.3 = $ **3.59 kA**, option **(A)**.
 
 ### Why not the others
-- **(C) 7.18** both sides together. **(B) 5.07** the peak. The great traps.
-- **(D)** both.
+- **(C) 7.18** is the **total** current in the fault, from both sides. This is the main trap.
+- **(B) 5.07** is the peak: $3.59\times\sqrt2$. "rms" is asked.
+- **(D) 10.15** is total and peak.
+
+So the options are a table: one side or both, rms or peak.
+
+"The ac component": in the first moments there is also a dc part, because the current of a coil cannot jump. How long does it last? $\dfrac{X}{R} = 10$: $\tau = \dfrac{10}{314} = 32$ ms, about one and a half periods. The question leaves it out.
+
+Without a calculator: $\dfrac{1}{0.04} = 25$, $25\times144 = 3600$ A ✓.
+
+A relay at bus X sees just this current. It does not see what comes from the other side.
 
 ```remember
-**Read which arrow is asked: I_X or I_F.**
+Which current: **one side** or the fault itself? rms or peak?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63082,17 +64246,29 @@ The rms value of the ac component of fault current ($I_X$) will be
 ', solution_md = '**Answer: (A) 3.59 kA.**
 
 ### The idea
-$I_X$ is only what comes from the **left** source. Voltage over the impedance on that side.
+The fault lies in the middle. Both sources feed it, each through its own half. $I_X$ is only the part from the left source.
 
-### This question
-$\dfrac{1}{0.0402} = 24.9$ pu; base $\dfrac{100}{\sqrt3\cdot400} = 144$ A: 3.59 kA. Option **(A)**.
+### This question, step by step
+1. Impedance from $S_1$ to F: $\sqrt{0.004^2 + 0.04^2} = 0.0402$ pu.
+2. $I_X = \dfrac{1}{0.0402} = 24.88$ pu.
+3. Base current: $\dfrac{100\times10^6}{\sqrt3\times400\times10^3} = 144.3$ A.
+4. $24.88\times144.3 = $ **3.59 kA**, option **(A)**.
 
 ### Why not the others
-- **(C) 7.18** both sides together. **(B) 5.07** the peak. The great traps.
-- **(D)** both.
+- **(C) 7.18** is the **total** current in the fault, from both sides. This is the main trap.
+- **(B) 5.07** is the peak: $3.59\times\sqrt2$. "rms" is asked.
+- **(D) 10.15** is total and peak.
+
+So the options are a table: one side or both, rms or peak.
+
+"The ac component": in the first moments there is also a dc part, because the current of a coil cannot jump. How long does it last? $\dfrac{X}{R} = 10$: $\tau = \dfrac{10}{314} = 32$ ms, about one and a half periods. The question leaves it out.
+
+Without a calculator: $\dfrac{1}{0.04} = 25$, $25\times144 = 3600$ A ✓.
+
+A relay at bus X sees just this current. It does not see what comes from the other side.
 
 ```remember
-**Read which arrow is asked: I_X or I_F.**
+Which current: **one side** or the fault itself? rms or peak?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -63170,19 +64346,35 @@ rms value of the ac component of fault current ($I_X$) for phase ''a'' will be
 ', '**Answer: (C) 14.93 pu.**
 
 ### The idea
-Now all three networks in a row, each with two equal sides in parallel. At the end half comes from each side.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The total current first, then the part of the left side.
 
 ### This question, step by step
-1. $Z_1 = Z_2 = 0.0201$, $Z_0 = 0.0603$: sum 0.1005
-2. $I_F = \dfrac{3}{0.1005} = 29.85$
-3. Half: 14.93. Option **(C)**.
+1. One side: 0.0402 pu. Two equal sides in parallel: $Z_1 = 0.0201$.
+2. $Z_2 = 0.0201$, $Z_0 = 3\times0.0201 = 0.0603$.
+3. Sum: 0.1005. $I_F = \dfrac{3}{0.1005} = 29.85$ pu.
+4. Both sides are alike, so half comes from the left: **14.93 pu**, option **(C)**.
 
 ### Why not the others
-- **(D) 29.85** the whole. The great trap.
-- **(A)** one sequence of one side. **(B)** no.
+- **(D) 29.85** is the total fault current. This is the main trap.
+- **(A) 4.97** is one sequence part of the left side: the 3 is forgotten.
+- **(B) 7.0** has no clear base.
+
+May the sizes simply be added? Only because all impedances have the same angle (ratio 1 : 10). Otherwise one has to add complex numbers.
+
+Compare with the three-phase fault: from the left 24.88 pu. Now 14.93: exactly $\dfrac35$. The reason: $\dfrac{3}{1 + 1 + 3} = \dfrac35$. With this one needs no numbers at all: $24.88\times0.6 = 14.93$ ✓.
+
+This ratio is typical for a fault in the middle of a long line, where $X_0 = 3X_1$. So here the three-phase fault is the worse one.
 
 ```remember
-**The network is a mirror about F: always half and half.**
+$\dfrac{I_{LG}}{I_{3\phi}} = \dfrac{3}{2 + Z_0/Z_1}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63200,19 +64392,35 @@ rms value of the ac component of fault current ($I_X$) for phase ''a'' will be
 ', solution_md = '**Answer: (C) 14.93 pu.**
 
 ### The idea
-Now all three networks in a row, each with two equal sides in parallel. At the end half comes from each side.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The total current first, then the part of the left side.
 
 ### This question, step by step
-1. $Z_1 = Z_2 = 0.0201$, $Z_0 = 0.0603$: sum 0.1005
-2. $I_F = \dfrac{3}{0.1005} = 29.85$
-3. Half: 14.93. Option **(C)**.
+1. One side: 0.0402 pu. Two equal sides in parallel: $Z_1 = 0.0201$.
+2. $Z_2 = 0.0201$, $Z_0 = 3\times0.0201 = 0.0603$.
+3. Sum: 0.1005. $I_F = \dfrac{3}{0.1005} = 29.85$ pu.
+4. Both sides are alike, so half comes from the left: **14.93 pu**, option **(C)**.
 
 ### Why not the others
-- **(D) 29.85** the whole. The great trap.
-- **(A)** one sequence of one side. **(B)** no.
+- **(D) 29.85** is the total fault current. This is the main trap.
+- **(A) 4.97** is one sequence part of the left side: the 3 is forgotten.
+- **(B) 7.0** has no clear base.
+
+May the sizes simply be added? Only because all impedances have the same angle (ratio 1 : 10). Otherwise one has to add complex numbers.
+
+Compare with the three-phase fault: from the left 24.88 pu. Now 14.93: exactly $\dfrac35$. The reason: $\dfrac{3}{1 + 1 + 3} = \dfrac35$. With this one needs no numbers at all: $24.88\times0.6 = 14.93$ ✓.
+
+This ratio is typical for a fault in the middle of a long line, where $X_0 = 3X_1$. So here the three-phase fault is the worse one.
 
 ```remember
-**The network is a mirror about F: always half and half.**
+$\dfrac{I_{LG}}{I_{3\phi}} = \dfrac{3}{2 + Z_0/Z_1}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64528,17 +65736,27 @@ between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
 ', '**Answer: (D) $P_{in} = P_{out}$ for transformer and $P_{in} < P_{out}$ for emitter follower.**
 
 ### The idea
-A transformer only trades volts for amps. A transistor adds power from its supply.
+Matching means: the loudspeaker has 8 Ω, the amplifier would like to see 1000 Ω. There are two helpers.
 
-### This question
-Follower: same voltage, much more current: more power. Option **(D)**.
+- **Transformer**: only iron and wire. It has no supply. So it cannot give more than it gets.
+- **Emitter follower**: a transistor with a supply. It can take power from the supply and add it to the signal.
+
+### This question, step by step
+1. Transformer (ideal): voltage down, current up. $P_{in} = P_{out}$.
+2. Emitter follower: voltage gain about 1, current gain $\beta + 1$. So power gain about $\beta + 1$: $P_{in} < P_{out}$.
+3. Option **(D)**.
 
 ### Why not the others
-- **(A)** the great trap: "voltage gain 1, so power gain 1".
-- **(B)**, **(C)** no.
+- **(A)** both equal is the main trap: "the emitter follower has a gain of 1". Yes, but only for the **voltage**.
+- **(B)** output smaller in both: this would be the real transformer with losses, but not the transistor.
+- **(C)** exchanges the two.
+
+With numbers: input 1 V and 0.1 mA: 0.1 mW. The emitter follower with β = 99 gives 1 V and 10 mA: 10 mW. A hundred times more. The additional 9.9 mW come from the supply.
+
+Which one is used today? The transistor: light, cheap, and good also for low tones. Output transformers are still found in valve amplifiers and in loudspeaker systems of railway stations.
 
 ```remember
-**Follower: voltage gain 1, current gain β + 1.**
+Passive: no power gain. **Active**: power from the supply.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64547,17 +65765,27 @@ between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
 ', solution_md = '**Answer: (D) $P_{in} = P_{out}$ for transformer and $P_{in} < P_{out}$ for emitter follower.**
 
 ### The idea
-A transformer only trades volts for amps. A transistor adds power from its supply.
+Matching means: the loudspeaker has 8 Ω, the amplifier would like to see 1000 Ω. There are two helpers.
 
-### This question
-Follower: same voltage, much more current: more power. Option **(D)**.
+- **Transformer**: only iron and wire. It has no supply. So it cannot give more than it gets.
+- **Emitter follower**: a transistor with a supply. It can take power from the supply and add it to the signal.
+
+### This question, step by step
+1. Transformer (ideal): voltage down, current up. $P_{in} = P_{out}$.
+2. Emitter follower: voltage gain about 1, current gain $\beta + 1$. So power gain about $\beta + 1$: $P_{in} < P_{out}$.
+3. Option **(D)**.
 
 ### Why not the others
-- **(A)** the great trap: "voltage gain 1, so power gain 1".
-- **(B)**, **(C)** no.
+- **(A)** both equal is the main trap: "the emitter follower has a gain of 1". Yes, but only for the **voltage**.
+- **(B)** output smaller in both: this would be the real transformer with losses, but not the transistor.
+- **(C)** exchanges the two.
+
+With numbers: input 1 V and 0.1 mA: 0.1 mW. The emitter follower with β = 99 gives 1 V and 10 mA: 10 mW. A hundred times more. The additional 9.9 mW come from the supply.
+
+Which one is used today? The transistor: light, cheap, and good also for low tones. Output transformers are still found in valve amplifiers and in loudspeaker systems of railway stations.
 
 ```remember
-**Follower: voltage gain 1, current gain β + 1.**
+Passive: no power gain. **Active**: power from the supply.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68367,17 +69595,30 @@ Ohms → pu: divide by **kV²/MVA** of the zone where the part stands.
 ', '**Answer: (A) 4.65 V.**
 
 ### The idea
-From the base, 100 Ω in the emitter look like 10 kΩ. So 9.3 V fall on two equal parts.
+Walk round the base loop: supply → 10 kΩ → base-emitter → 100 Ω → ground.
 
-### This question
-Half: 4.65 V. Option **(A)**.
+The emitter current is 100 times the base current. So the 100 Ω look like $100\times100 = 10$ kΩ from the base side.
+
+### This question, step by step
+1. For the two "resistors" are left: $10 - 0.7 = 9.3$ V.
+2. Both are 10 kΩ. So each gets half: 4.65 V.
+3. $V_0$ is the voltage at the 100 Ω: **4.65 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 5** forgets 0.7 V. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 5 V** forgets the 0.7 V: $\dfrac{10}{2}$. This is the main trap.
+- **(C) 6.3** and **(D) 7.23** have no clear base.
+
+### Check
+$I_B = \dfrac{9.3}{20\,000} = 0.465$ mA. $I_E = 46.5$ mA. $46.5\text{ mA}\times100 = 4.65$ V ✓. The collector: $10 - 50\times0.0465 = 7.7$ V. This is above the base (5.35 V), so the transistor is active ✓.
+
+With β + 1 = 101 one would get 4.67 V. The question says $I_C \approx I_E$, so it wants the simple way.
+
+What does the 50 Ω do? Nothing for $V_0$. It only takes some heat away from the transistor.
+
+If β were 200: the emitter would look like 20 kΩ, and $V_0 = 6.2$ V. So this simple bias depends strongly on β.
 
 ```remember
-**Emitter resistor · β, seen from the base.** Collector: $10-2.3 = 7.7$ V: active ✓.
+Emitter resistor, seen from the base: **× β**. Then a voltage divider.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68387,17 +69628,30 @@ Half: 4.65 V. Option **(A)**.
 ', solution_md = '**Answer: (A) 4.65 V.**
 
 ### The idea
-From the base, 100 Ω in the emitter look like 10 kΩ. So 9.3 V fall on two equal parts.
+Walk round the base loop: supply → 10 kΩ → base-emitter → 100 Ω → ground.
 
-### This question
-Half: 4.65 V. Option **(A)**.
+The emitter current is 100 times the base current. So the 100 Ω look like $100\times100 = 10$ kΩ from the base side.
+
+### This question, step by step
+1. For the two "resistors" are left: $10 - 0.7 = 9.3$ V.
+2. Both are 10 kΩ. So each gets half: 4.65 V.
+3. $V_0$ is the voltage at the 100 Ω: **4.65 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 5** forgets 0.7 V. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 5 V** forgets the 0.7 V: $\dfrac{10}{2}$. This is the main trap.
+- **(C) 6.3** and **(D) 7.23** have no clear base.
+
+### Check
+$I_B = \dfrac{9.3}{20\,000} = 0.465$ mA. $I_E = 46.5$ mA. $46.5\text{ mA}\times100 = 4.65$ V ✓. The collector: $10 - 50\times0.0465 = 7.7$ V. This is above the base (5.35 V), so the transistor is active ✓.
+
+With β + 1 = 101 one would get 4.67 V. The question says $I_C \approx I_E$, so it wants the simple way.
+
+What does the 50 Ω do? Nothing for $V_0$. It only takes some heat away from the transistor.
+
+If β were 200: the emitter would look like 20 kΩ, and $V_0 = 6.2$ V. So this simple bias depends strongly on β.
 
 ```remember
-**Emitter resistor · β, seen from the base.** Collector: $10-2.3 = 7.7$ V: active ✓.
+Emitter resistor, seen from the base: **× β**. Then a voltage divider.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -70194,18 +71448,32 @@ If the forward voltage drop of diode is 0.7 V, then the current through collecto
 ', '**Answer: (D) 5.36 mA.**
 
 ### The idea
-Base current first; then ask whether the collector resistor lets β times as much through.
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+The supply runs from ground (top) to −12 V (bottom). This is confusing only at first. Count everything from the lower rail: then it is a normal circuit with 12 V.
 
 ### This question, step by step
-1. $\dfrac{5-1.4}{1} = 3.6$ mA: would like 108 mA
-2. At most $\dfrac{12-0.2}{2.2} = 5.36$ mA: saturated. Option **(D)**.
+1. The Zener holds 5 V.
+2. Base loop: 5 V = 1 kΩ + diode (0.7) + base-emitter (0.7). $I_B = \dfrac{3.6}{1\text{k}} = 3.6$ mA.
+3. If active: $30\times3.6 = 108$ mA.
+4. The circuit can give at most $\dfrac{12 - 0.2}{2.2\text{k}} = 5.36$ mA.
+5. The smaller one: **5.36 mA**, saturated. Option **(D)**.
 
 ### Why not the others
-- **(B) 108** β times, untested. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 108 mA** is $\beta I_B$ without the test. This is the main trap. It would need 238 V at the 2.2 kΩ.
+- **(A) 168** and **(C) 20.54** have no clear base.
+
+Can the Zener really hold 5 V? Through 15 kΩ come only $\dfrac{7}{15} = 0.47$ mA, but the base wants 3.6 mA! So strictly the Zener is off. Then $I_B = \dfrac{12 - 1.4}{16} = 0.66$ mA. $30\times0.66 = 19.9$ mA: still far more than 5.36. So the transistor is saturated in any case, and the answer stays the same.
+
+It is a good habit to ask this question.
 
 ```remember
-**The smaller of the two wins.**
+Always compare $\beta I_B$ with $\dfrac{V_{CC}}{R_C}$. The **smaller** wins.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -70217,18 +71485,32 @@ If the forward voltage drop of diode is 0.7 V, then the current through collecto
 ', solution_md = '**Answer: (D) 5.36 mA.**
 
 ### The idea
-Base current first; then ask whether the collector resistor lets β times as much through.
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+The supply runs from ground (top) to −12 V (bottom). This is confusing only at first. Count everything from the lower rail: then it is a normal circuit with 12 V.
 
 ### This question, step by step
-1. $\dfrac{5-1.4}{1} = 3.6$ mA: would like 108 mA
-2. At most $\dfrac{12-0.2}{2.2} = 5.36$ mA: saturated. Option **(D)**.
+1. The Zener holds 5 V.
+2. Base loop: 5 V = 1 kΩ + diode (0.7) + base-emitter (0.7). $I_B = \dfrac{3.6}{1\text{k}} = 3.6$ mA.
+3. If active: $30\times3.6 = 108$ mA.
+4. The circuit can give at most $\dfrac{12 - 0.2}{2.2\text{k}} = 5.36$ mA.
+5. The smaller one: **5.36 mA**, saturated. Option **(D)**.
 
 ### Why not the others
-- **(B) 108** β times, untested. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 108 mA** is $\beta I_B$ without the test. This is the main trap. It would need 238 V at the 2.2 kΩ.
+- **(A) 168** and **(C) 20.54** have no clear base.
+
+Can the Zener really hold 5 V? Through 15 kΩ come only $\dfrac{7}{15} = 0.47$ mA, but the base wants 3.6 mA! So strictly the Zener is off. Then $I_B = \dfrac{12 - 1.4}{16} = 0.66$ mA. $30\times0.66 = 19.9$ mA: still far more than 5.36. So the transistor is saturated in any case, and the answer stays the same.
+
+It is a good habit to ask this question.
 
 ```remember
-**The smaller of the two wins.**
+Always compare $\beta I_B$ with $\dfrac{V_{CC}}{R_C}$. The **smaller** wins.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71365,20 +72647,32 @@ For the above system, the positive sequence diagram has G1, $L_1$, $L_2$ and G2 
 ', '**Answer: (A) j0.10; j1.0; j1.0; j0.10.**
 
 ### The idea
-All on 100 MVA. A 250 MVA machine looks smaller on a 100 MVA base.
+In per unit all parts must stand on the **same** base. Two rules:
+
+```formula
+machine: $X_{new} = X_{old}\times\dfrac{MVA_{new}}{MVA_{old}}$. Line: $X_{pu} = \dfrac{X\,(\Omega)}{kV^2/MVA}$
+```
 
 ### This question, step by step
-1. $0.25\cdot\dfrac{100}{250} = 0.10$
-2. Base $\dfrac{15^2}{100} = 2.25\ \Omega$; line 2.25 Ω: 1.0
-
-Option **(A)**.
+1. G1: $0.25\times\dfrac{100}{250} = 0.10$.
+2. G2: already on 100 MVA: 0.10.
+3. Base ohm: $\dfrac{15^2}{100} = 2.25$ Ω.
+4. Each line: $0.225\times10 = 2.25$ Ω = **1.0 pu**.
+5. Option **(A)**.
 
 ### Why not the others
-- **(C)** ohms taken as p.u. **(B)** G1 not changed. The great traps.
-- **(D)** both.
+- **(C)** writes the ohms of the line (2.25) as per unit. This is the main trap.
+- **(B)** leaves G1 at 0.25.
+- **(D)** makes both mistakes.
+
+So the options are a table of two decisions: G1 converted or not, line converted or not.
+
+A larger machine has a smaller reactance on the common base. G1 is 2.5 times as large as 100 MVA, so its reactance gets 2.5 times smaller ✓. In ohms: $0.25\times\dfrac{225}{250} = 0.225$ Ω. Compare with the line: 2.25 Ω, ten times more ✓ (0.1 and 1.0).
+
+So the line counts far more than the generators. This will be seen in the fault level of the next question.
 
 ```remember
-**A line of 1.0 pu at 15 kV: far too long for such power.**
+Machine: **× new/old MVA**. Line: ÷ base ohm.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71396,20 +72690,32 @@ For the above system, the positive sequence diagram has G1, $L_1$, $L_2$ and G2 
 ', solution_md = '**Answer: (A) j0.10; j1.0; j1.0; j0.10.**
 
 ### The idea
-All on 100 MVA. A 250 MVA machine looks smaller on a 100 MVA base.
+In per unit all parts must stand on the **same** base. Two rules:
+
+```formula
+machine: $X_{new} = X_{old}\times\dfrac{MVA_{new}}{MVA_{old}}$. Line: $X_{pu} = \dfrac{X\,(\Omega)}{kV^2/MVA}$
+```
 
 ### This question, step by step
-1. $0.25\cdot\dfrac{100}{250} = 0.10$
-2. Base $\dfrac{15^2}{100} = 2.25\ \Omega$; line 2.25 Ω: 1.0
-
-Option **(A)**.
+1. G1: $0.25\times\dfrac{100}{250} = 0.10$.
+2. G2: already on 100 MVA: 0.10.
+3. Base ohm: $\dfrac{15^2}{100} = 2.25$ Ω.
+4. Each line: $0.225\times10 = 2.25$ Ω = **1.0 pu**.
+5. Option **(A)**.
 
 ### Why not the others
-- **(C)** ohms taken as p.u. **(B)** G1 not changed. The great traps.
-- **(D)** both.
+- **(C)** writes the ohms of the line (2.25) as per unit. This is the main trap.
+- **(B)** leaves G1 at 0.25.
+- **(D)** makes both mistakes.
+
+So the options are a table of two decisions: G1 converted or not, line converted or not.
+
+A larger machine has a smaller reactance on the common base. G1 is 2.5 times as large as 100 MVA, so its reactance gets 2.5 times smaller ✓. In ohms: $0.25\times\dfrac{225}{250} = 0.225$ Ω. Compare with the line: 2.25 Ω, ten times more ✓ (0.1 and 1.0).
+
+So the line counts far more than the generators. This will be seen in the fault level of the next question.
 
 ```remember
-**A line of 1.0 pu at 15 kV: far too long for such power.**
+Machine: **× new/old MVA**. Line: ÷ base ohm.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71476,18 +72782,33 @@ In the above system, the three-phase fault MVA at the bus 3 is
 ', '**Answer: (D) 181.82 MVA.**
 
 ### The idea
-Look from the fault into the network: two ways to a source, both 1.1 pu, side by side.
+**Fault level** in MVA: how much a short circuit would draw from the net.
+
+```formula
+$$\text{fault MVA} = \frac{\text{base MVA}}{X\ (\text{pu, seen from the fault})}$$
+```
+
+From bus 3, in the middle, one looks to the left and to the right. Both sides feed the fault.
 
 ### This question, step by step
-1. $0.1+1.0 = 1.1$ on each side
-2. Together 0.55; $\dfrac{100}{0.55} = 181.8$. Option **(D)**.
+1. Base 100 MVA: G1 0.1, G2 0.1, each line 1.0 (from the first part).
+2. Left: $0.1 + 1.0 = 1.1$. Right: the same.
+3. In parallel: 0.55.
+4. $\dfrac{100}{0.55} = $ **181.82 MVA**, option **(D)**.
 
 ### Why not the others
-- 90.9 (one side only) would be the trap; **(B)**, **(A)** near.
-- **(C)** no.
+- 90.9 would be one side only. This is the usual main trap. **(A) 82.55** and **(B) 85.11** lie near it.
+- **(C) 170.91** has no clear base.
+- 45.5 would be all four in series.
+
+Shorter: each side gives $\dfrac{100}{1.1} = 90.9$ MVA. Together 181.8 ✓.
+
+Compare with a fault at bus 1: G1 alone gives $\dfrac{100}{0.1} = 1000$ MVA, and from the other side come $\dfrac{100}{2.1} = 48$ MVA. So near a generator the level is six times as high. The 10 km of line weaken the fault strongly, because the voltage of 15 kV is low for such a power.
+
+The current at bus 3: $\dfrac{181.8}{\sqrt3\times15} = 7.0$ kA.
 
 ```remember
-**The lines rule, not the big machines:** ten times the reactance.
+From the fault look in **each direction**. Sides in parallel, fault MVA add.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71505,18 +72826,33 @@ In the above system, the three-phase fault MVA at the bus 3 is
 ', solution_md = '**Answer: (D) 181.82 MVA.**
 
 ### The idea
-Look from the fault into the network: two ways to a source, both 1.1 pu, side by side.
+**Fault level** in MVA: how much a short circuit would draw from the net.
+
+```formula
+$$\text{fault MVA} = \frac{\text{base MVA}}{X\ (\text{pu, seen from the fault})}$$
+```
+
+From bus 3, in the middle, one looks to the left and to the right. Both sides feed the fault.
 
 ### This question, step by step
-1. $0.1+1.0 = 1.1$ on each side
-2. Together 0.55; $\dfrac{100}{0.55} = 181.8$. Option **(D)**.
+1. Base 100 MVA: G1 0.1, G2 0.1, each line 1.0 (from the first part).
+2. Left: $0.1 + 1.0 = 1.1$. Right: the same.
+3. In parallel: 0.55.
+4. $\dfrac{100}{0.55} = $ **181.82 MVA**, option **(D)**.
 
 ### Why not the others
-- 90.9 (one side only) would be the trap; **(B)**, **(A)** near.
-- **(C)** no.
+- 90.9 would be one side only. This is the usual main trap. **(A) 82.55** and **(B) 85.11** lie near it.
+- **(C) 170.91** has no clear base.
+- 45.5 would be all four in series.
+
+Shorter: each side gives $\dfrac{100}{1.1} = 90.9$ MVA. Together 181.8 ✓.
+
+Compare with a fault at bus 1: G1 alone gives $\dfrac{100}{0.1} = 1000$ MVA, and from the other side come $\dfrac{100}{2.1} = 48$ MVA. So near a generator the level is six times as high. The 10 km of line weaken the fault strongly, because the voltage of 15 kV is low for such a power.
+
+The current at bus 3: $\dfrac{181.8}{\sqrt3\times15} = 7.0$ kA.
 
 ```remember
-**The lines rule, not the big machines:** ten times the reactance.
+From the fault look in **each direction**. Sides in parallel, fault MVA add.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72235,40 +73571,64 @@ Choose the centre as zero. The two voltage sources then fix the left and the rig
     VALUES (subj, tid, 'The voltage gain $Av$ of the circuit shown below is', 'The voltage gain $A_v$ of the circuit shown below is
 
 ![NPN transistor with β = 100, emitter grounded, 12 kΩ from the collector to 13.7 V, 100 kΩ from collector to base. The source vi drives the base through a capacitor C and 10 kΩ. The output vo is taken from the collector through a capacitor C](fig:q-gate2012-q29)
-', '**Answer: (D) $|A_v| \approx 10$.**
+', '**Answer: (D).**
 
 ### The idea
-A resistor from collector back to base: this is an inverting amplifier like with an op-amp: $R_F\div R_S$.
+The resistor from the collector back to the base is a **feedback**. The transistor alone has a very large gain. With the feedback it behaves like an inverting operational amplifier:
 
-### This question
-$\dfrac{100}{10} = 10$. Option **(D)**.
+```formula
+$|A| \approx \dfrac{R_F}{R_S}$, if the gain without feedback is much larger
+```
+
+### This question, step by step
+1. Is the own gain large? DC: $13.7 - 0.7 = I_B(101\times12\text{k} + 100\text{k})$. $I_B \approx 0.01$ mA, $I_C \approx 1$ mA.
+2. $r_e = \dfrac{26\text{ mV}}{1\text{ mA}} = 26$ Ω. Gain: about $\dfrac{12\,000}{26} = 460$. Large ✓.
+3. So $|A| \approx \dfrac{100\text{k}}{10\text{k}} = $ **10**, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(A)** the gain of the bare transistor. The great trap.
-- **(C)** no.
+- **(B) 100** is β. This is a trap for those who grasp a number from the picture.
+- **(A) 200** and **(C) 20** have no clear base.
+
+Why is the ratio of the resistors enough? The base hardly moves: for 1 V at the output only 2 mV are needed there. So the whole input voltage lies at the 10 kΩ, and the whole output voltage at the 100 kΩ. The same current flows through both (the base takes hardly any).
+
+Exactly it would be about 9 to 9.5. "≈" allows this.
+
+The great profit: 10 depends only on two resistors, not on the transistor.
 
 ```remember
-**Strong feedback: only the resistors count.**
+Resistor from collector to base: think of an **op-amp**, R_F/R_S.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage gain $Av$ of the circuit shown below is'), stem_md = 'The voltage gain $A_v$ of the circuit shown below is
 
 ![NPN transistor with β = 100, emitter grounded, 12 kΩ from the collector to 13.7 V, 100 kΩ from collector to base. The source vi drives the base through a capacitor C and 10 kΩ. The output vo is taken from the collector through a capacitor C](fig:q-gate2012-q29)
-', solution_md = '**Answer: (D) $|A_v| \approx 10$.**
+', solution_md = '**Answer: (D).**
 
 ### The idea
-A resistor from collector back to base: this is an inverting amplifier like with an op-amp: $R_F\div R_S$.
+The resistor from the collector back to the base is a **feedback**. The transistor alone has a very large gain. With the feedback it behaves like an inverting operational amplifier:
 
-### This question
-$\dfrac{100}{10} = 10$. Option **(D)**.
+```formula
+$|A| \approx \dfrac{R_F}{R_S}$, if the gain without feedback is much larger
+```
+
+### This question, step by step
+1. Is the own gain large? DC: $13.7 - 0.7 = I_B(101\times12\text{k} + 100\text{k})$. $I_B \approx 0.01$ mA, $I_C \approx 1$ mA.
+2. $r_e = \dfrac{26\text{ mV}}{1\text{ mA}} = 26$ Ω. Gain: about $\dfrac{12\,000}{26} = 460$. Large ✓.
+3. So $|A| \approx \dfrac{100\text{k}}{10\text{k}} = $ **10**, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(A)** the gain of the bare transistor. The great trap.
-- **(C)** no.
+- **(B) 100** is β. This is a trap for those who grasp a number from the picture.
+- **(A) 200** and **(C) 20** have no clear base.
+
+Why is the ratio of the resistors enough? The base hardly moves: for 1 V at the output only 2 mV are needed there. So the whole input voltage lies at the 10 kΩ, and the whole output voltage at the 100 kΩ. The same current flows through both (the base takes hardly any).
+
+Exactly it would be about 9 to 9.5. "≈" allows this.
+
+The great profit: 10 depends only on two resistors, not on the transistor.
 
 ```remember
-**Strong feedback: only the resistors count.**
+Resistor from collector to base: think of an **op-amp**, R_F/R_S.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -75085,18 +76445,23 @@ the reference node, the current drawn by the capacitor per unit is
 ', '**Answer: (D) $0.433\angle 80^\circ$.**
 
 ### The idea
-$Z_{33}$ is all the network seen from node 3: one source (1.3) behind one impedance (j0.5).
+$Z_{33}$ is the **Thevenin impedance** of the whole network, seen from node 3. The voltage at node 3 before is the Thevenin voltage. So the huge network shrinks to one source and one coil. Now the capacitor is put on it.
 
 ### This question, step by step
-1. $j0.5-j3.5 = -j3$
-2. $\dfrac{1.3\angle-10°}{3\angle-90°} = 0.433\angle80°$. Option **(D)**.
+1. Together: $j0.5 - j3.5 = -j3 = 3\angle-90^\circ$.
+2. $I = \dfrac{1.3\angle-10^\circ}{3\angle-90^\circ} = $ **0.433∠80°**, option **(D)**.
 
 ### Why not the others
-- **(B) 0.325** adds 0.5 and 3.5. **(C)**, 0.371 only the capacitor. The great traps.
-- **(A)** no.
+- **(B)** 0.325∠80° adds the sizes: $0.5 + 3.5 = 4$. This is the main trap. A coil and a capacitor in series **subtract**.
+- **(C)** 0.371 uses only the capacitor: $\dfrac{1.3}{3.5}$, and the wrong angle.
+- **(A)** the wrong size and the wrong angle.
+
+Angle test: the current of a capacitor is 90° ahead of the voltage: $-10 + 90 = 80^\circ$. So (A) and (C) fall at once.
+
+What is the new voltage at node 3? $0.433\times3.5 = 1.517$ pu. It has **risen** from 1.3 to 1.52! This is the reason for capacitors in the net: they lift the voltage. (1.3 is not a real value, a normal net has about 1.0. It is only an example.)
 
 ```remember
-**The diagonal of Z_bus = Thevenin impedance.**
+$Z_{kk}$ = **Thevenin**. Coil and capacitor in series: subtract.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -75105,18 +76470,23 @@ the reference node, the current drawn by the capacitor per unit is
 ', solution_md = '**Answer: (D) $0.433\angle 80^\circ$.**
 
 ### The idea
-$Z_{33}$ is all the network seen from node 3: one source (1.3) behind one impedance (j0.5).
+$Z_{33}$ is the **Thevenin impedance** of the whole network, seen from node 3. The voltage at node 3 before is the Thevenin voltage. So the huge network shrinks to one source and one coil. Now the capacitor is put on it.
 
 ### This question, step by step
-1. $j0.5-j3.5 = -j3$
-2. $\dfrac{1.3\angle-10°}{3\angle-90°} = 0.433\angle80°$. Option **(D)**.
+1. Together: $j0.5 - j3.5 = -j3 = 3\angle-90^\circ$.
+2. $I = \dfrac{1.3\angle-10^\circ}{3\angle-90^\circ} = $ **0.433∠80°**, option **(D)**.
 
 ### Why not the others
-- **(B) 0.325** adds 0.5 and 3.5. **(C)**, 0.371 only the capacitor. The great traps.
-- **(A)** no.
+- **(B)** 0.325∠80° adds the sizes: $0.5 + 3.5 = 4$. This is the main trap. A coil and a capacitor in series **subtract**.
+- **(C)** 0.371 uses only the capacitor: $\dfrac{1.3}{3.5}$, and the wrong angle.
+- **(A)** the wrong size and the wrong angle.
+
+Angle test: the current of a capacitor is 90° ahead of the voltage: $-10 + 90 = 80^\circ$. So (A) and (C) fall at once.
+
+What is the new voltage at node 3? $0.433\times3.5 = 1.517$ pu. It has **risen** from 1.3 to 1.52! This is the reason for capacitors in the net: they lift the voltage. (1.3 is not a real value, a normal net has about 1.0. It is only an example.)
 
 ```remember
-**The diagonal of Z_bus = Thevenin impedance.**
+$Z_{kk}$ = **Thevenin**. Coil and capacitor in series: subtract.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76667,17 +78037,27 @@ Formula in $n$ in the options? **Put $n = 1$, and then $n = 2$.** You need not d
 ', '**Answer: (D) 100.**
 
 ### The idea
-In the mid band the capacitors are wires: the emitter is at ground. The base resistor of 10 kΩ sets the current.
+"Mid-band" means: all capacitors shown are short circuits for the signal. So the 1 kΩ in the emitter is bridged. The emitter is at ground.
 
-### This question
-$100\cdot\dfrac{10}{10} = 100$. Option **(D)**.
+### This question, step by step
+1. Base current: $i_b = \dfrac{v_i}{10\text{k}}$ (the input resistance of the transistor is not given, so it is neglected).
+2. Collector current: $100\,i_b$.
+3. Output: $100\,i_b\times10\text{k} = 100\,v_i\times\dfrac{10\text{k}}{10\text{k}}$.
+4. Gain: **100**, option **(D)**.
 
 ### Why not the others
-- **(B) 10** $R_C\div R_E$: without the bypass. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 10** is $\dfrac{R_C}{R_E}$. This is the main trap. This rule is only valid if the emitter resistor is **not** bridged.
+- **(A) 1** is $\dfrac{10\text{k}}{10\text{k}}$: the current gain is forgotten.
+- **(C) 20** has no clear base.
+
+Do not confuse it with the question of 2012: there the 100 kΩ went from collector to base (feedback), and the gain was the ratio of the resistors. Here there is no feedback, so the current gain counts.
+
+In reality $h_{ie}$ is about 1 to 2 kΩ. The gain would then be about 85 to 90. 100 is still the nearest.
+
+A resistor of 10 kΩ in series with the base makes the amplifier weaker, but more even: the gain no longer depends on the curved input line of the transistor.
 
 ```remember
-**First look: is R_E bypassed?**
+First decide: is $R_E$ **bridged**? Then $h_{fe}\dfrac{R_C}{R_{in}}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76687,17 +78067,27 @@ $100\cdot\dfrac{10}{10} = 100$. Option **(D)**.
 ', solution_md = '**Answer: (D) 100.**
 
 ### The idea
-In the mid band the capacitors are wires: the emitter is at ground. The base resistor of 10 kΩ sets the current.
+"Mid-band" means: all capacitors shown are short circuits for the signal. So the 1 kΩ in the emitter is bridged. The emitter is at ground.
 
-### This question
-$100\cdot\dfrac{10}{10} = 100$. Option **(D)**.
+### This question, step by step
+1. Base current: $i_b = \dfrac{v_i}{10\text{k}}$ (the input resistance of the transistor is not given, so it is neglected).
+2. Collector current: $100\,i_b$.
+3. Output: $100\,i_b\times10\text{k} = 100\,v_i\times\dfrac{10\text{k}}{10\text{k}}$.
+4. Gain: **100**, option **(D)**.
 
 ### Why not the others
-- **(B) 10** $R_C\div R_E$: without the bypass. The great trap.
-- **(A)**, **(C)** no.
+- **(B) 10** is $\dfrac{R_C}{R_E}$. This is the main trap. This rule is only valid if the emitter resistor is **not** bridged.
+- **(A) 1** is $\dfrac{10\text{k}}{10\text{k}}$: the current gain is forgotten.
+- **(C) 20** has no clear base.
+
+Do not confuse it with the question of 2012: there the 100 kΩ went from collector to base (feedback), and the gain was the ratio of the resistors. Here there is no feedback, so the current gain counts.
+
+In reality $h_{ie}$ is about 1 to 2 kΩ. The gain would then be about 85 to 90. 100 is still the nearest.
+
+A resistor of 10 kΩ in series with the base makes the amplifier weaker, but more even: the gain no longer depends on the curved input line of the transistor.
 
 ```remember
-**First look: is R_E bypassed?**
+First decide: is $R_E$ **bridged**? Then $h_{fe}\dfrac{R_C}{R_{in}}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80272,18 +81662,39 @@ ground fault occurs at the terminal of the unloaded generator, the fault current
 ', '**Answer: (D) 15396.**
 
 ### The idea
-Earth fault: 3 over the sum. Then base current.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
 
 ### This question, step by step
-1. $\dfrac{3}{0.45} = 6.67$ pu
-2. $\dfrac{100}{\sqrt3\cdot25} = 2309$ A: 15 396. Option **(D)**.
+1. Sum: $0.2 + 0.2 + 0.05 = 0.45$.
+2. $\dfrac{3}{0.45} = 6.667$ pu.
+3. Base current: $\dfrac{100\times10^6}{\sqrt3\times25\times10^3} = 2309.4$ A.
+4. $6.667\times2309.4 = $ **15 396 A**, option **(D)** (official range 15300 to 15500).
 
 ### Why not the others
-- **(C) 11 547** the three-phase fault. **(A) 5132** forgets the 3. The great traps.
-- **(B)** one √3 more.
+- **(A) 5132** forgets the 3. This is the main trap.
+- **(C) 11 547** is the three-phase fault: 5 pu.
+- **(B) 8889** has no clear base.
+
+The same question with other numbers was asked in 2004, 2014 and 2018. The plan is always:
+
+1. add the three sequence values (and $3Z_n$),
+2. 3 divided by the sum,
+3. times the base current.
+
+Words that help: "bolted" = no fault impedance. "Solidly grounded" = $Z_n = 0$. "Unloaded" = inner voltage 1 pu. "Immediately after" = the given (sub-transient) values.
+
+Without a calculator: $\dfrac{4000}{1.732} = 2309$. $\dfrac{20}{3}\times2309 = 15\,396$ ✓.
+
+The earth fault is larger than the three-phase one by a third. The small $X_0$ is the reason.
 
 ```remember
-**Base current always with √3.**
+Three steps: **sum → 3/sum → × base current**.
 ```
 ', 'READY', 'NAT', 15300, 15500, 2, 'OFFICIAL_KEY', 'gate2014-s2-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80292,18 +81703,39 @@ ground fault occurs at the terminal of the unloaded generator, the fault current
 ', solution_md = '**Answer: (D) 15396.**
 
 ### The idea
-Earth fault: 3 over the sum. Then base current.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
 
 ### This question, step by step
-1. $\dfrac{3}{0.45} = 6.67$ pu
-2. $\dfrac{100}{\sqrt3\cdot25} = 2309$ A: 15 396. Option **(D)**.
+1. Sum: $0.2 + 0.2 + 0.05 = 0.45$.
+2. $\dfrac{3}{0.45} = 6.667$ pu.
+3. Base current: $\dfrac{100\times10^6}{\sqrt3\times25\times10^3} = 2309.4$ A.
+4. $6.667\times2309.4 = $ **15 396 A**, option **(D)** (official range 15300 to 15500).
 
 ### Why not the others
-- **(C) 11 547** the three-phase fault. **(A) 5132** forgets the 3. The great traps.
-- **(B)** one √3 more.
+- **(A) 5132** forgets the 3. This is the main trap.
+- **(C) 11 547** is the three-phase fault: 5 pu.
+- **(B) 8889** has no clear base.
+
+The same question with other numbers was asked in 2004, 2014 and 2018. The plan is always:
+
+1. add the three sequence values (and $3Z_n$),
+2. 3 divided by the sum,
+3. times the base current.
+
+Words that help: "bolted" = no fault impedance. "Solidly grounded" = $Z_n = 0$. "Unloaded" = inner voltage 1 pu. "Immediately after" = the given (sub-transient) values.
+
+Without a calculator: $\dfrac{4000}{1.732} = 2309$. $\dfrac{20}{3}\times2309 = 15\,396$ ✓.
+
+The earth fault is larger than the three-phase one by a third. The small $X_0$ is the reason.
 
 ```remember
-**Base current always with √3.**
+Three steps: **sum → 3/sum → × base current**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15300, nat_max = 15500, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90743,19 +92175,28 @@ XOR = **different**, XNOR = **equal**. MUX: write one line for each select value
 ', '**Answer: (B) 19.**
 
 ### The idea
-The Zener holds the base. From there go to the emitter; the base current is what the Zener does not take.
+Go step by step from the fixed point. The Zener diode holds the base at 5.3 V. From there one gets all currents.
 
 ### This question, step by step
-1. Emitter 4.7 V: 10 mA
-2. 4.7 kΩ: 1 mA; Zener 0.5: base 0.5 mA
-3. $\dfrac{9.5}{0.5} = 19$. Option **(B)**.
+1. Emitter: $5.3 - 0.6 = 4.7$ V. $I_E = \dfrac{4.7}{470} = 10$ mA.
+2. Current in the 4.7 kΩ: $\dfrac{10 - 5.3}{4.7\text{k}} = 1$ mA.
+3. The Zener takes 0.5 mA of it. So $I_B = 0.5$ mA.
+4. $\beta + 1 = \dfrac{I_E}{I_B} = \dfrac{10}{0.5} = 20$.
+5. $\beta = $ **19**, option **(B)** (accepted 18 to 20).
 
 ### Why not the others
-- **(A) 9** forgets the Zener. The great trap. (20 = $I_E/I_B$.)
-- **(C)**, **(D)** no.
+- **(A) 9** forgets the Zener current: $I_B = 1$ mA. This is the main trap.
+- **(C) 22** forgets the 0.6 V: $I_E = 11.3$ mA.
+- **(D) 9.5** is the collector current in mA.
+
+Is the transistor active? Collector: $10 - 220\times0.0095 = 7.9$ V, emitter 4.7 V. Yes.
+
+What is this circuit good for? The collector current is 9.5 mA, whatever the supply does. If the 10 V rise to 12 V, the Zener keeps the base at 5.3 V, and $I_E$ stays. It is a **constant current source**, for example for an LED.
+
+The 220 Ω is not needed for β. It only shows that there is enough room for the transistor.
 
 ```remember
-**β = I_C ÷ I_B, and I_C = I_E − I_B.**
+Zener fixes the base → I_E. The **rest** of the feed current is I_B.
 ```
 ', 'READY', 'NAT', 18, 20, 2, 'OFFICIAL_KEY', 'gate2016-s1-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90766,19 +92207,28 @@ The Zener holds the base. From there go to the emitter; the base current is what
 ', solution_md = '**Answer: (B) 19.**
 
 ### The idea
-The Zener holds the base. From there go to the emitter; the base current is what the Zener does not take.
+Go step by step from the fixed point. The Zener diode holds the base at 5.3 V. From there one gets all currents.
 
 ### This question, step by step
-1. Emitter 4.7 V: 10 mA
-2. 4.7 kΩ: 1 mA; Zener 0.5: base 0.5 mA
-3. $\dfrac{9.5}{0.5} = 19$. Option **(B)**.
+1. Emitter: $5.3 - 0.6 = 4.7$ V. $I_E = \dfrac{4.7}{470} = 10$ mA.
+2. Current in the 4.7 kΩ: $\dfrac{10 - 5.3}{4.7\text{k}} = 1$ mA.
+3. The Zener takes 0.5 mA of it. So $I_B = 0.5$ mA.
+4. $\beta + 1 = \dfrac{I_E}{I_B} = \dfrac{10}{0.5} = 20$.
+5. $\beta = $ **19**, option **(B)** (accepted 18 to 20).
 
 ### Why not the others
-- **(A) 9** forgets the Zener. The great trap. (20 = $I_E/I_B$.)
-- **(C)**, **(D)** no.
+- **(A) 9** forgets the Zener current: $I_B = 1$ mA. This is the main trap.
+- **(C) 22** forgets the 0.6 V: $I_E = 11.3$ mA.
+- **(D) 9.5** is the collector current in mA.
+
+Is the transistor active? Collector: $10 - 220\times0.0095 = 7.9$ V, emitter 4.7 V. Yes.
+
+What is this circuit good for? The collector current is 9.5 mA, whatever the supply does. If the 10 V rise to 12 V, the Zener keeps the base at 5.3 V, and $I_E$ stays. It is a **constant current source**, for example for an LED.
+
+The 220 Ω is not needed for β. It only shows that there is enough room for the transistor.
 
 ```remember
-**β = I_C ÷ I_B, and I_C = I_E − I_B.**
+Zener fixes the base → I_E. The **rest** of the feed current is I_B.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 18, nat_max = 20, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91169,18 +92619,35 @@ three-phase fault at bus B, in pu, is ________.
 ', '**Answer: (B) 0.84.**
 
 ### The idea
-How strongly A feels a fault at B is the same number as how strongly B feels one at A: $Z_{AB} = Z_{BA}$. But the fault currents differ.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
+
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
+
+One property of the matrix solves this question: it is **symmetrical**, $Z_{AB} = Z_{BA}$. What A does to B, B does to A, for the same current.
 
 ### This question, step by step
-1. $1-10Z_{AB} = 0.8$: $Z_{AB} = 0.02$
-2. $1-8\cdot0.02 = 0.84$. Option **(B)**.
+1. Fault at A: 10 pu. Bus B falls by $1 - 0.8 = 0.2$.
+2. So $Z_{BA} = \dfrac{0.2}{10} = 0.02$.
+3. Fault at B: 8 pu. Bus A falls by $0.02\times8 = 0.16$.
+4. $V_A = 1 - 0.16 = $ **0.84**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.80** takes it as symmetrical. The great trap.
-- **(D)** only the drop. **(C)** no.
+- **(A) 0.80** thinks that the voltage must also be equal. This is the main trap. The **impedance** is equal, not the voltage. The current is smaller, so the drop is smaller.
+- **(D) 0.16** is the drop.
+- **(C) 0.75** uses $\dfrac{10}{8}$ instead of $\dfrac{8}{10}$: $1 - 0.25$.
+
+In one line: $0.2\times\dfrac{8}{10} = 0.16$.
+
+Which bus is nearer to the generators? A has the larger fault current, so it is the stronger one ($Z_{AA} = 0.1$, $Z_{BB} = 0.125$). It is hurt less by a fault at B than the other way round ✓.
+
+The buses are electrically far apart, since the voltage stays above 0.8.
 
 ```remember
-$V_j = 1-Z_{jk}I_f$. **Smaller fault, smaller dip.**
+Same transfer impedance: **drop ∝ fault current**.
 ```
 ', 'READY', 'NAT', 0.83, 0.85, 2, 'OFFICIAL_KEY', 'gate2016-s1-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91191,18 +92658,35 @@ three-phase fault at bus B, in pu, is ________.
 ', solution_md = '**Answer: (B) 0.84.**
 
 ### The idea
-How strongly A feels a fault at B is the same number as how strongly B feels one at A: $Z_{AB} = Z_{BA}$. But the fault currents differ.
+The **bus impedance matrix** answers: what happens at bus i, if a current is taken out at bus k? For a fault at bus k (voltage before: 1 pu):
+
+```formula
+$$I_f = \frac{1}{Z_{kk} + Z_f},\qquad V_i = 1 - Z_{ik}\,I_f$$
+```
+
+The diagonal value $Z_{kk}$ is the Thevenin impedance at this bus.
+
+One property of the matrix solves this question: it is **symmetrical**, $Z_{AB} = Z_{BA}$. What A does to B, B does to A, for the same current.
 
 ### This question, step by step
-1. $1-10Z_{AB} = 0.8$: $Z_{AB} = 0.02$
-2. $1-8\cdot0.02 = 0.84$. Option **(B)**.
+1. Fault at A: 10 pu. Bus B falls by $1 - 0.8 = 0.2$.
+2. So $Z_{BA} = \dfrac{0.2}{10} = 0.02$.
+3. Fault at B: 8 pu. Bus A falls by $0.02\times8 = 0.16$.
+4. $V_A = 1 - 0.16 = $ **0.84**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.80** takes it as symmetrical. The great trap.
-- **(D)** only the drop. **(C)** no.
+- **(A) 0.80** thinks that the voltage must also be equal. This is the main trap. The **impedance** is equal, not the voltage. The current is smaller, so the drop is smaller.
+- **(D) 0.16** is the drop.
+- **(C) 0.75** uses $\dfrac{10}{8}$ instead of $\dfrac{8}{10}$: $1 - 0.25$.
+
+In one line: $0.2\times\dfrac{8}{10} = 0.16$.
+
+Which bus is nearer to the generators? A has the larger fault current, so it is the stronger one ($Z_{AA} = 0.1$, $Z_{BB} = 0.125$). It is hurt less by a fault at B than the other way round ✓.
+
+The buses are electrically far apart, since the voltage stays above 0.8.
 
 ```remember
-$V_j = 1-Z_{jk}I_f$. **Smaller fault, smaller dip.**
+Same transfer impedance: **drop ∝ fault current**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.85, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92309,19 +93793,30 @@ positive sequence generator current to 4270 A is _________.
 ', '**Answer: (A) 1.07.**
 
 ### The idea
-Double earth fault: the positive network in a row with **negative beside zero**. What lies in the earth path (neutral, fault) counts three times.
+Two lines to ground: the positive network lies in series with the negative and the zero network, which are in **parallel**.
+
+```formula
+$$I_1 = \frac{E}{Z_1 + (Z_2 \parallel Z_0'')},\qquad Z_0'' = Z_0 + 3Z_f + 3X_n$$
+```
 
 ### This question, step by step
-1. $\dfrac{4270}{1255} = 3.40$ pu: whole reactance 0.294
-2. $0.294-0.15 = 0.144 = 0.15\parallel Z_0''$: $Z_0'' = 3.55$
-3. $0.05+3\cdot0.1+3X_n = 3.55$: $X_n = 1.07$. Option **(A)**.
+1. Base current: $\dfrac{30\times10^6}{\sqrt3\times13\,800} = 1255$ A. $I_1 = \dfrac{4270}{1255} = 3.402$ pu.
+2. $Z_1 + (Z_2 \parallel Z_0'') = \dfrac{1}{3.402} = 0.2939$. So the parallel part is 0.1439.
+3. $\dfrac{1}{Z_0''} = \dfrac{1}{0.1439} - \dfrac{1}{0.15} = 0.281$. $Z_0'' = 3.56$.
+4. $3X_n = 3.56 - 0.05 - 0.3 = 3.21$.
+5. $X_n = $ **1.07**, option **(A)** (accepted 1.05 to 1.15).
 
 ### Why not the others
-- **(B) 3.21** is $3X_n$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3.21** forgets the last division by 3. This is the main trap.
+- **(C) 3.41** takes $Z_f$ and $X_n$ only once.
+- **(D) 0.36** has no clear base.
+
+Be careful with rounding: in step 3 two nearly equal numbers are subtracted. If you use 3.4 instead of 3.402, you get another value. Keep five digits.
+
+Why so sensitive? The zero way is already so large that it hardly matters. Beyond this a larger $X_n$ changes the current almost not at all: the limit is $\dfrac{1}{0.3} = 3.33$ pu.
 
 ```remember
-**One earth fault: all in a row. Double earth fault: 1 + (2 ∥ 0).**
+LLG: $Z_1$ in series with **$Z_2 \parallel Z_0''$**, all ground parts × 3.
 ```
 ', 'READY', 'NAT', 1.05, 1.15, 3, 'OFFICIAL_KEY', 'gate2016-s1-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92332,19 +93827,30 @@ positive sequence generator current to 4270 A is _________.
 ', solution_md = '**Answer: (A) 1.07.**
 
 ### The idea
-Double earth fault: the positive network in a row with **negative beside zero**. What lies in the earth path (neutral, fault) counts three times.
+Two lines to ground: the positive network lies in series with the negative and the zero network, which are in **parallel**.
+
+```formula
+$$I_1 = \frac{E}{Z_1 + (Z_2 \parallel Z_0'')},\qquad Z_0'' = Z_0 + 3Z_f + 3X_n$$
+```
 
 ### This question, step by step
-1. $\dfrac{4270}{1255} = 3.40$ pu: whole reactance 0.294
-2. $0.294-0.15 = 0.144 = 0.15\parallel Z_0''$: $Z_0'' = 3.55$
-3. $0.05+3\cdot0.1+3X_n = 3.55$: $X_n = 1.07$. Option **(A)**.
+1. Base current: $\dfrac{30\times10^6}{\sqrt3\times13\,800} = 1255$ A. $I_1 = \dfrac{4270}{1255} = 3.402$ pu.
+2. $Z_1 + (Z_2 \parallel Z_0'') = \dfrac{1}{3.402} = 0.2939$. So the parallel part is 0.1439.
+3. $\dfrac{1}{Z_0''} = \dfrac{1}{0.1439} - \dfrac{1}{0.15} = 0.281$. $Z_0'' = 3.56$.
+4. $3X_n = 3.56 - 0.05 - 0.3 = 3.21$.
+5. $X_n = $ **1.07**, option **(A)** (accepted 1.05 to 1.15).
 
 ### Why not the others
-- **(B) 3.21** is $3X_n$. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3.21** forgets the last division by 3. This is the main trap.
+- **(C) 3.41** takes $Z_f$ and $X_n$ only once.
+- **(D) 0.36** has no clear base.
+
+Be careful with rounding: in step 3 two nearly equal numbers are subtracted. If you use 3.4 instead of 3.402, you get another value. Keep five digits.
+
+Why so sensitive? The zero way is already so large that it hardly matters. Beyond this a larger $X_n$ changes the current almost not at all: the limit is $\dfrac{1}{0.3} = 3.33$ pu.
 
 ```remember
-**One earth fault: all in a row. Double earth fault: 1 + (2 ∥ 0).**
+LLG: $Z_1$ in series with **$Z_2 \parallel Z_0''$**, all ground parts × 3.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.05, nat_max = 1.15, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92584,17 +94090,32 @@ frequency is 5 kHz. The peak value of the 100 Hz component of the load current (
 ', '**Answer: (A) 10.**
 
 ### The idea
-The reference has 100 Hz, so the output''s fundamental is 100 Hz. Its peak: 0.8 of 250 V. Then Ohm.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
 
-### This question
-$\dfrac{200}{\sqrt{12^2+16^2}} = \dfrac{200}{20} = 10$ A. Option **(A)**.
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
+
+### This question, step by step
+1. $m = \dfrac{0.8}{1} = 0.8$.
+2. Half bridge: the output swings to ±250 V. Peak: $0.8\times250 = 200$ V.
+3. The sine $200\pi t$ has 100 Hz. The load at 100 Hz: $\sqrt{12^2 + 16^2} = 20$ Ω.
+4. $\dfrac{200}{20} = $ **10 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.5** without 0.8. **(C) 20** with 500 V. The great traps.
-- **(D)** without X.
+- **(C) 20** uses the whole 500 V. This is the main trap.
+- **(B) 12.5** divides by the reactance only, **(D) 16.7** by the resistance only.
+
+The 5 kHz are not needed for the calculation. They only tell that the fast part is far away from 100 Hz: at 5 kHz the reactance is 800 Ω, so nearly no fast current flows.
+
+12-16-20 is the triangle 3-4-5, times 4. Such numbers are made for calculating in the head.
+
+What if m were 1? 250 V peak, 12.5 A. This is the limit of the linear range. Beyond it (overmodulation) the output grows more slowly and low harmonics come back. The end is the square wave with $\dfrac4\pi\times250 = 318$ V.
 
 ```remember
-**12-16-20: a 3-4-5 triangle.**
+Half bridge: **m × V_dc/2**. Then ÷ Z at the frequency of the sine.
 ```
 ', 'READY', 'NAT', 9.9, 10.1, 2, 'OFFICIAL_KEY', 'gate2016-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92608,17 +94129,32 @@ frequency is 5 kHz. The peak value of the 100 Hz component of the load current (
 ', solution_md = '**Answer: (A) 10.**
 
 ### The idea
-The reference has 100 Hz, so the output''s fundamental is 100 Hz. Its peak: 0.8 of 250 V. Then Ohm.
+Sine PWM compares a sine (what we want) with a fast triangle. The output is a fast row of pulses whose average follows the sine.
 
-### This question
-$\dfrac{200}{\sqrt{12^2+16^2}} = \dfrac{200}{20} = 10$ A. Option **(A)**.
+```formula
+peak of the fundamental $= m\times$ (the height to which the output swings)
+```
+
+One leg against the middle point swings to $\pm\dfrac{V_{dc}}{2}$. So one phase: $m\,\dfrac{V_{dc}}{2}$. A single-phase full bridge swings to $\pm V_{dc}$.
+
+### This question, step by step
+1. $m = \dfrac{0.8}{1} = 0.8$.
+2. Half bridge: the output swings to ±250 V. Peak: $0.8\times250 = 200$ V.
+3. The sine $200\pi t$ has 100 Hz. The load at 100 Hz: $\sqrt{12^2 + 16^2} = 20$ Ω.
+4. $\dfrac{200}{20} = $ **10 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.5** without 0.8. **(C) 20** with 500 V. The great traps.
-- **(D)** without X.
+- **(C) 20** uses the whole 500 V. This is the main trap.
+- **(B) 12.5** divides by the reactance only, **(D) 16.7** by the resistance only.
+
+The 5 kHz are not needed for the calculation. They only tell that the fast part is far away from 100 Hz: at 5 kHz the reactance is 800 Ω, so nearly no fast current flows.
+
+12-16-20 is the triangle 3-4-5, times 4. Such numbers are made for calculating in the head.
+
+What if m were 1? 250 V peak, 12.5 A. This is the limit of the linear range. Beyond it (overmodulation) the output grows more slowly and low harmonics come back. The end is the square wave with $\dfrac4\pi\times250 = 318$ V.
 
 ```remember
-**12-16-20: a 3-4-5 triangle.**
+Half bridge: **m × V_dc/2**. Then ÷ Z at the frequency of the sine.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.9, nat_max = 10.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -94472,17 +96008,36 @@ the sinusoidal component of the short circuit current is ________.
 ', '**Answer: (A) 5.**
 
 ### The idea
-Same voltage, first 0.2, in the end 1: currents the other way round.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
 
-### This question
-$\dfrac{1/0.2}{1/1} = 5$. Option **(A)**.
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+The inner voltage is the same at the beginning and at the end, because the field current is the same and the machine was unloaded. Only the reactance changes.
+
+### This question, step by step
+1. Beginning: $\dfrac{1}{0.2} = 5$ pu.
+2. End: $\dfrac11 = 1$ pu.
+3. Ratio: **5**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.2** upside down. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.2** is turned round. This is the main trap. Read: initial **to** final. The initial one is larger, so the ratio must be above 1.
+- **(C) 25** squares it.
+- **(D) 2.5** has no base.
+
+The 50 MVA, 10 kV, 50 Hz are not needed. A ratio needs only the two reactances: $\dfrac{X_d}{X_d''''}$.
+
+Why does the question say "sinusoidal component"? The real current has also a dc part, because the current of a coil cannot jump. In the worst case the first peak is about 1.8 times the peak of the sine. The question leaves this part out.
+
+And "unloaded": so the inner voltage is just 1 pu. With load it would be larger, and slightly different for the beginning and the end.
+
+In ampere: rated current 2887 A, at first 14.4 kA.
 
 ```remember
-**The lasting short-circuit current may even be below rated current.** MVA and kV not needed.
+Ratio of the currents = **inverse** ratio of the reactances.
 ```
 ', 'READY', 'NAT', 4.9, 5.1, 1, 'OFFICIAL_KEY', 'gate2016-s2-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -94492,17 +96047,36 @@ the sinusoidal component of the short circuit current is ________.
 ', solution_md = '**Answer: (A) 5.**
 
 ### The idea
-Same voltage, first 0.2, in the end 1: currents the other way round.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
 
-### This question
-$\dfrac{1/0.2}{1/1} = 5$. Option **(A)**.
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+The inner voltage is the same at the beginning and at the end, because the field current is the same and the machine was unloaded. Only the reactance changes.
+
+### This question, step by step
+1. Beginning: $\dfrac{1}{0.2} = 5$ pu.
+2. End: $\dfrac11 = 1$ pu.
+3. Ratio: **5**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.2** upside down. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.2** is turned round. This is the main trap. Read: initial **to** final. The initial one is larger, so the ratio must be above 1.
+- **(C) 25** squares it.
+- **(D) 2.5** has no base.
+
+The 50 MVA, 10 kV, 50 Hz are not needed. A ratio needs only the two reactances: $\dfrac{X_d}{X_d''''}$.
+
+Why does the question say "sinusoidal component"? The real current has also a dc part, because the current of a coil cannot jump. In the worst case the first peak is about 1.8 times the peak of the sine. The question leaves this part out.
+
+And "unloaded": so the inner voltage is just 1 pu. With load it would be larger, and slightly different for the beginning and the end.
+
+In ampere: rated current 2887 A, at first 14.4 kA.
 
 ```remember
-**The lasting short-circuit current may even be below rated current.** MVA and kV not needed.
+Ratio of the currents = **inverse** ratio of the reactances.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.9, nat_max = 5.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96051,17 +97625,34 @@ is fed from a 600 V battery, with 180° conduction of solid-state devices, the p
 ', '**Answer: (A) 24.**
 
 ### The idea
-In delta each resistor sees the **line** voltage: full DC for two thirds of the time.
+The two simple ways to run a three-phase bridge:
 
-### This question
-$\dfrac23\cdot\dfrac{600^2}{30} = 8$ kW each; three: 24. Option **(A)**.
+| | 180° mode | 120° mode |
+|---|---|---|
+| switches on at a time | 3 | 2 |
+| phase voltage (star), rms | $\dfrac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$ | $\dfrac{V_{dc}}{\sqrt6} = 0.408V_{dc}$ |
+| line voltage, rms | $\sqrt{\dfrac23}V_{dc} = 0.816V_{dc}$ | $\dfrac{V_{dc}}{\sqrt2} = 0.707V_{dc}$ |
+
+In a **delta** each resistor lies between two lines. So take the line voltage.
+
+### This question, step by step
+1. $V_L^2 = \dfrac23\times600^2 = 240\,000$.
+2. One resistor: $\dfrac{240\,000}{30} = 8$ kW.
+3. All three: **24 kW**, option **(A)**.
 
 ### Why not the others
-- **(B) 8** one resistor. **(C) 36** without ⅔. The great traps.
-- **(D)** no.
+- **(B) 8** is one resistor only. This is the main trap. One can also get it by using the phase voltage of a star.
+- **(D) 18** uses the 120° mode: $\dfrac{V_{dc}}{\sqrt2}$.
+- **(C) 36** puts the full 600 V at each resistor all the time.
+
+Another way, only with resistors: in 180° mode at each moment two of the lines have the same potential. Then one resistor of the delta is shorted, and the other two lie parallel between + and −: 15 Ω. $\dfrac{600^2}{15} = 24$ kW ✓. This is the fastest way, and it shows that the power is constant.
+
+Compare the same resistors in star: $\dfrac{600^2}{45} = 8$ kW. A third, as always between star and delta.
+
+Work with $V^2$, so no root is needed.
 
 ```remember
-**Check with star: 30 Ω delta = 10 Ω star: V²/1.5R = 24 kW ✓.**
+Delta, 180° mode: two resistors **parallel** at the full dc voltage.
 ```
 ', 'READY', 'NAT', 23, 25, 2, 'OFFICIAL_KEY', 'gate2016-s2-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96072,17 +97663,34 @@ is fed from a 600 V battery, with 180° conduction of solid-state devices, the p
 ', solution_md = '**Answer: (A) 24.**
 
 ### The idea
-In delta each resistor sees the **line** voltage: full DC for two thirds of the time.
+The two simple ways to run a three-phase bridge:
 
-### This question
-$\dfrac23\cdot\dfrac{600^2}{30} = 8$ kW each; three: 24. Option **(A)**.
+| | 180° mode | 120° mode |
+|---|---|---|
+| switches on at a time | 3 | 2 |
+| phase voltage (star), rms | $\dfrac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$ | $\dfrac{V_{dc}}{\sqrt6} = 0.408V_{dc}$ |
+| line voltage, rms | $\sqrt{\dfrac23}V_{dc} = 0.816V_{dc}$ | $\dfrac{V_{dc}}{\sqrt2} = 0.707V_{dc}$ |
+
+In a **delta** each resistor lies between two lines. So take the line voltage.
+
+### This question, step by step
+1. $V_L^2 = \dfrac23\times600^2 = 240\,000$.
+2. One resistor: $\dfrac{240\,000}{30} = 8$ kW.
+3. All three: **24 kW**, option **(A)**.
 
 ### Why not the others
-- **(B) 8** one resistor. **(C) 36** without ⅔. The great traps.
-- **(D)** no.
+- **(B) 8** is one resistor only. This is the main trap. One can also get it by using the phase voltage of a star.
+- **(D) 18** uses the 120° mode: $\dfrac{V_{dc}}{\sqrt2}$.
+- **(C) 36** puts the full 600 V at each resistor all the time.
+
+Another way, only with resistors: in 180° mode at each moment two of the lines have the same potential. Then one resistor of the delta is shorted, and the other two lie parallel between + and −: 15 Ω. $\dfrac{600^2}{15} = 24$ kW ✓. This is the fastest way, and it shows that the power is constant.
+
+Compare the same resistors in star: $\dfrac{600^2}{45} = 8$ kW. A third, as always between star and delta.
+
+Work with $V^2$, so no root is needed.
 
 ```remember
-**Check with star: 30 Ω delta = 10 Ω star: V²/1.5R = 24 kW ✓.**
+Delta, 180° mode: two resistors **parallel** at the full dc voltage.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96209,18 +97817,30 @@ side interfacing inductor is 5 mH and the switches are operated at 20 kHz, then 
 ', '**Answer: (A) 9.22.**
 
 ### The idea
-Current in line with the mains; the coil''s drop stands at a right angle to it. So a right triangle.
+The converter makes its own ac voltage $V_{C1}$. Between it and the mains lies only a coil. By choosing size and angle of $V_{C1}$ one decides which current flows.
+
+At unity power factor the current lies along $V_s$. The drop in the coil is always at a right angle to the current. So the three voltages make a right-angled triangle.
 
 ### This question, step by step
-1. $\dfrac{5000}{220} = 22.7$ A; · 1.57 Ω = 35.7 V
-2. $\tan\delta = \dfrac{35.7}{220}$: 9.22°. Option **(A)**.
+1. $I_s = \dfrac{5000}{220} = 22.7$ A.
+2. $X_s = 314.16\times0.005 = 1.571$ Ω.
+3. Drop: $22.7\times1.571 = 35.7$ V.
+4. $\tan\delta = \dfrac{35.7}{220} = 0.162$, $\delta = $ **9.22°**, option **(A)** (official range 9.1 to 9.3).
 
 ### Why not the others
-- **(D) 80.8** the other angle. The great trap.
-- **(C)**, **(B)** no.
+- **(B) 6.55** uses 311 V (peak) with an rms drop. This is the main trap: do not mix.
+- **(D) 80.8** is the other angle of the triangle.
+- **(C) 0** would mean no power.
+
+Size of $V_{C1}$: $\dfrac{220}{\cos9.22^\circ} = 222.9$ V. So it must be a bit larger than the mains.
+
+### Check
+Power over the coil: $\dfrac{220\times222.9}{1.571}\sin9.22^\circ = 5000$ W ✓. The same formula as for a synchronous machine or a line.
+
+The battery voltage, the 20 kHz and the 1 mF are not needed. 400 V are enough, since the peak of 222.9 V is 315 V.
 
 ```remember
-**The converter''s voltage is slightly larger than the mains and shifted.**
+Unity power factor: $\tan\delta = \dfrac{IX}{V}$.
 ```
 ', 'READY', 'NAT', 9.1, 9.3, 2, 'OFFICIAL_KEY', 'gate2016-s2-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96235,18 +97855,30 @@ side interfacing inductor is 5 mH and the switches are operated at 20 kHz, then 
 ', solution_md = '**Answer: (A) 9.22.**
 
 ### The idea
-Current in line with the mains; the coil''s drop stands at a right angle to it. So a right triangle.
+The converter makes its own ac voltage $V_{C1}$. Between it and the mains lies only a coil. By choosing size and angle of $V_{C1}$ one decides which current flows.
+
+At unity power factor the current lies along $V_s$. The drop in the coil is always at a right angle to the current. So the three voltages make a right-angled triangle.
 
 ### This question, step by step
-1. $\dfrac{5000}{220} = 22.7$ A; · 1.57 Ω = 35.7 V
-2. $\tan\delta = \dfrac{35.7}{220}$: 9.22°. Option **(A)**.
+1. $I_s = \dfrac{5000}{220} = 22.7$ A.
+2. $X_s = 314.16\times0.005 = 1.571$ Ω.
+3. Drop: $22.7\times1.571 = 35.7$ V.
+4. $\tan\delta = \dfrac{35.7}{220} = 0.162$, $\delta = $ **9.22°**, option **(A)** (official range 9.1 to 9.3).
 
 ### Why not the others
-- **(D) 80.8** the other angle. The great trap.
-- **(C)**, **(B)** no.
+- **(B) 6.55** uses 311 V (peak) with an rms drop. This is the main trap: do not mix.
+- **(D) 80.8** is the other angle of the triangle.
+- **(C) 0** would mean no power.
+
+Size of $V_{C1}$: $\dfrac{220}{\cos9.22^\circ} = 222.9$ V. So it must be a bit larger than the mains.
+
+### Check
+Power over the coil: $\dfrac{220\times222.9}{1.571}\sin9.22^\circ = 5000$ W ✓. The same formula as for a synchronous machine or a line.
+
+The battery voltage, the 20 kHz and the 1 mF are not needed. 400 V are enough, since the peak of 222.9 V is 315 V.
 
 ```remember
-**The converter''s voltage is slightly larger than the mains and shifted.**
+Unity power factor: $\tan\delta = \dfrac{IX}{V}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.1, nat_max = 9.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96707,17 +98339,39 @@ line-to-ground (L-G) fault at the terminals of the generators, the fault current
 ', '**Answer: (A) 6.**
 
 ### The idea
-Two machines side by side halve positive and negative. But zero current needs an earthed neutral: only one machine has it.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{0.2+0.15+0.15} = 6$. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
+
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+### This question, step by step
+1. $Z_1$: both generators in parallel: 0.2.
+2. $Z_2$: also both: 0.15.
+3. $Z_0$: only the **grounded** one: 0.15.
+4. $I_f = \dfrac{3}{0.2 + 0.15 + 0.15} = \dfrac{3}{0.5} = $ **6 pu**, option **(A)**.
 
 ### Why not the others
-- **(B) 7.06** halves the zero part too. The great trap.
-- **(C)** one machine alone. **(D)** forgets the 3.
+- **(B) 7.06** halves $Z_0$ too: $\dfrac{3}{0.425}$. This is the main trap. One does not look at the neutrals in the picture.
+- **(C) 3.53** takes a single generator: $\dfrac{3}{0.85}$.
+- **(D) 2** forgets the 3.
+
+So look first at each neutral: grounded or not? The generator without ground still helps with positive and negative current. Only the zero-sequence part cannot come from it.
+
+In real power stations exactly this is done: of several generators in parallel only **one** is grounded. This keeps the earth fault current small. And between the neutrals no current of third harmonics can go round.
+
+If that one generator is switched off, another one must be grounded. Otherwise the net is without ground.
 
 ```remember
-**Free star: not present in the zero network.**
+Zero sequence: count only the machines with a **grounded** neutral.
 ```
 ', 'READY', 'NAT', 5.5, 6.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96729,17 +98383,39 @@ line-to-ground (L-G) fault at the terminals of the generators, the fault current
 ', solution_md = '**Answer: (A) 6.**
 
 ### The idea
-Two machines side by side halve positive and negative. But zero current needs an earthed neutral: only one machine has it.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{0.2+0.15+0.15} = 6$. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The **zero sequence** current has the same direction in all three phases. So it cannot come back in the other phases. It needs a way to ground.
+
+- star, neutral grounded: open for it. A resistance or reactance $Z_n$ in the neutral counts **three times** (three currents flow through it).
+- star, neutral not grounded: closed.
+- delta: from the grounded star side it finds a way to ground through the transformer. But it cannot pass to the other side.
+
+### This question, step by step
+1. $Z_1$: both generators in parallel: 0.2.
+2. $Z_2$: also both: 0.15.
+3. $Z_0$: only the **grounded** one: 0.15.
+4. $I_f = \dfrac{3}{0.2 + 0.15 + 0.15} = \dfrac{3}{0.5} = $ **6 pu**, option **(A)**.
 
 ### Why not the others
-- **(B) 7.06** halves the zero part too. The great trap.
-- **(C)** one machine alone. **(D)** forgets the 3.
+- **(B) 7.06** halves $Z_0$ too: $\dfrac{3}{0.425}$. This is the main trap. One does not look at the neutrals in the picture.
+- **(C) 3.53** takes a single generator: $\dfrac{3}{0.85}$.
+- **(D) 2** forgets the 3.
+
+So look first at each neutral: grounded or not? The generator without ground still helps with positive and negative current. Only the zero-sequence part cannot come from it.
+
+In real power stations exactly this is done: of several generators in parallel only **one** is grounded. This keeps the earth fault current small. And between the neutrals no current of third harmonics can go round.
+
+If that one generator is switched off, another one must be grounded. Otherwise the net is without ground.
 
 ```remember
-**Free star: not present in the zero network.**
+Zero sequence: count only the machines with a **grounded** neutral.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.5, nat_max = 6.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99310,17 +100986,28 @@ block shown is _______. (Give the answer up to one decimal place.)
 ', '**Answer: (C) 172.7.**
 
 ### The idea
-How to make 1 µA from 1 mA without giant resistors: put R in one emitter. It takes the small difference of the two base voltages. (Widlar.)
+A plain current mirror copies 1:1. How does one make a very small current (1 µA) from a large one (1 mA)? One puts a resistor into the emitter of the second transistor. It takes away a little of the base-emitter voltage. Since the current depends on this voltage **exponentially**, a few millivolts make a huge difference. This is the **Widlar** source.
 
-### This question
-$25\ln1000 = 172.7$ mV; ÷ 1 µA = 172.7 kΩ. Option **(C)**.
+```formula
+$$I_2R = V_{BE1} - V_{BE2} = V_T\ln\frac{I_1}{I_2}$$
+```
+
+### This question, step by step
+1. $\dfrac{I_1}{I_2} = \dfrac{1\text{ mA}}{1\text{ µA}} = 1000$. $\ln1000 = 6.908$.
+2. Voltage at R: $25\text{ mV}\times6.908 = 172.7$ mV.
+3. $R = \dfrac{172.7\text{ mV}}{1\text{ µA}} = $ **172.7 kΩ**, option **(C)** (official range 170 to 174).
 
 ### Why not the others
-- **(D) 700** 0.7 V over it. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 700** uses 0.7 V: as if the whole base-emitter voltage lay at R. This is the main trap.
+- **(A) 11.3** calculates the resistor of the left branch: $\dfrac{12 - 0.7}{1\text{ mA}}$.
+- **(B) 25** has only $V_T$, the logarithm is missing.
+
+A useful number: for each factor of 10 in the current the base-emitter voltage changes by $25\times2.303 = 57.6$ mV (about 60 mV). Three factors of 10: 173 mV ✓.
+
+With a simple mirror one would need a resistor of 11.3 MΩ for 1 µA. On a chip this is impossible.
 
 ```remember
-**Every factor 10 in current: 58 mV.** Three tens: 173.
+Factor 10 in the current = **60 mV** at the base-emitter.
 ```
 ', 'READY', 'NAT', 170, 174, 2, 'OFFICIAL_KEY', 'gate2017-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99331,17 +101018,28 @@ block shown is _______. (Give the answer up to one decimal place.)
 ', solution_md = '**Answer: (C) 172.7.**
 
 ### The idea
-How to make 1 µA from 1 mA without giant resistors: put R in one emitter. It takes the small difference of the two base voltages. (Widlar.)
+A plain current mirror copies 1:1. How does one make a very small current (1 µA) from a large one (1 mA)? One puts a resistor into the emitter of the second transistor. It takes away a little of the base-emitter voltage. Since the current depends on this voltage **exponentially**, a few millivolts make a huge difference. This is the **Widlar** source.
 
-### This question
-$25\ln1000 = 172.7$ mV; ÷ 1 µA = 172.7 kΩ. Option **(C)**.
+```formula
+$$I_2R = V_{BE1} - V_{BE2} = V_T\ln\frac{I_1}{I_2}$$
+```
+
+### This question, step by step
+1. $\dfrac{I_1}{I_2} = \dfrac{1\text{ mA}}{1\text{ µA}} = 1000$. $\ln1000 = 6.908$.
+2. Voltage at R: $25\text{ mV}\times6.908 = 172.7$ mV.
+3. $R = \dfrac{172.7\text{ mV}}{1\text{ µA}} = $ **172.7 kΩ**, option **(C)** (official range 170 to 174).
 
 ### Why not the others
-- **(D) 700** 0.7 V over it. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 700** uses 0.7 V: as if the whole base-emitter voltage lay at R. This is the main trap.
+- **(A) 11.3** calculates the resistor of the left branch: $\dfrac{12 - 0.7}{1\text{ mA}}$.
+- **(B) 25** has only $V_T$, the logarithm is missing.
+
+A useful number: for each factor of 10 in the current the base-emitter voltage changes by $25\times2.303 = 57.6$ mV (about 60 mV). Three factors of 10: 173 mV ✓.
+
+With a simple mirror one would need a resistor of 11.3 MΩ for 1 µA. On a chip this is impossible.
 
 ```remember
-**Every factor 10 in current: 58 mV.** Three tens: 173.
+Factor 10 in the current = **60 mV** at the base-emitter.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 170, nat_max = 174, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99414,17 +101112,42 @@ required to be connected between neutral and ground so that the fault current do
 ', '**Answer: (A) 0.1.**
 
 ### The idea
-A larger sum lets less current through. The reactor in the neutral counts three times.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{3.75} = 0.8$; present 0.5; missing $0.3 = 3X_n$: 0.1. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The current shall not exceed 3.75. So the sum below must be at least so large.
+
+### This question, step by step
+1. Needed: $\dfrac{3}{3.75} = 0.8$.
+2. The machine has $0.2 + 0.2 + 0.1 = 0.5$.
+3. Missing: 0.3. This is $3X_n$.
+4. $X_n = $ **0.1 pu**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.3** forgets the 3. **(D)** the whole sum. The great traps.
-- **(B)** no.
+- **(C) 0.3** forgets the division by 3. This is the main trap.
+- **(D) 0.8** is the needed sum.
+- **(B) 0.2** is one of the given values.
+
+### Check
+$\dfrac{3}{0.5 + 0.3} = 3.75$ ✓.
+
+Without a coil the fault would be $\dfrac{3}{0.5} = 6$ pu. The three-phase fault is $\dfrac{1}{0.2} = 5$ pu. So with the coil the earth fault is the smaller one.
+
+This question, those of 2000, 2016 and 2019 all belong to one family: "how large must $X_n$ be?" The way is the same each time:
+
+1. find the needed sum from the wanted current,
+2. take off what the machine has,
+3. divide by 3.
+
+Could one use a resistor instead? Yes, then the sum has to be made with Pythagoras: $\sqrt{0.5^2 + (3R)^2} = 0.8$, $R = 0.21$.
 
 ```remember
-**Reactor in the neutral: a small thing with a threefold effect.**
+Needed sum − own sum, then **÷ 3**.
 ```
 ', 'READY', 'NAT', 0.1, 0.1, 2, 'OFFICIAL_KEY', 'gate2017-s1-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99433,17 +101156,42 @@ required to be connected between neutral and ground so that the fault current do
 ', solution_md = '**Answer: (A) 0.1.**
 
 ### The idea
-A larger sum lets less current through. The reactor in the neutral counts three times.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$\dfrac{3}{3.75} = 0.8$; present 0.5; missing $0.3 = 3X_n$: 0.1. Option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+The current shall not exceed 3.75. So the sum below must be at least so large.
+
+### This question, step by step
+1. Needed: $\dfrac{3}{3.75} = 0.8$.
+2. The machine has $0.2 + 0.2 + 0.1 = 0.5$.
+3. Missing: 0.3. This is $3X_n$.
+4. $X_n = $ **0.1 pu**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.3** forgets the 3. **(D)** the whole sum. The great traps.
-- **(B)** no.
+- **(C) 0.3** forgets the division by 3. This is the main trap.
+- **(D) 0.8** is the needed sum.
+- **(B) 0.2** is one of the given values.
+
+### Check
+$\dfrac{3}{0.5 + 0.3} = 3.75$ ✓.
+
+Without a coil the fault would be $\dfrac{3}{0.5} = 6$ pu. The three-phase fault is $\dfrac{1}{0.2} = 5$ pu. So with the coil the earth fault is the smaller one.
+
+This question, those of 2000, 2016 and 2019 all belong to one family: "how large must $X_n$ be?" The way is the same each time:
+
+1. find the needed sum from the wanted current,
+2. take off what the machine has,
+3. divide by 3.
+
+Could one use a resistor instead? Yes, then the sum has to be made with Pythagoras: $\sqrt{0.5^2 + (3R)^2} = 0.8$, $R = 0.21$.
 
 ```remember
-**Reactor in the neutral: a small thing with a threefold effect.**
+Needed sum − own sum, then **÷ 3**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100887,19 +102635,25 @@ For this circuit, the value of $\dfrac{R_B}{R}$ is
 ', '**Answer: (D) 129.**
 
 ### The idea
-4R carries collector **and** base current: the same as R. So both see the emitter current.
+Collector feedback with an emitter resistor. The trick: through the 4R flows $I_C + I_B$, because the base current is taken from the collector. That is just $I_E$. So 4R and R carry **the same** current.
 
 ### This question, step by step
-1. $5R\cdot I_E = 5$ V: $RI_E = 1$
-2. $R_BI_B = 5-0.7 = 4.3$
-3. $\dfrac{R_B}{R} = 4.3\cdot30 = 129$. Option **(D)**.
+1. $V_{CE} = \dfrac{10}{2} = 5$ V. The other 5 V are left for 4R + R.
+2. $5R\,I_E = 5$, so $R\,I_E = 1$ V.
+3. $R_B$ lies between collector and base: $I_BR_B = 5 - 0.7 = 4.3$ V.
+4. $I_B = \dfrac{I_E}{30}$. So $R_B = \dfrac{4.3\times30}{I_E} = \dfrac{129}{I_E}$ and $R = \dfrac{1}{I_E}$.
+5. $\dfrac{R_B}{R} = $ **129**, option **(D)**.
 
 ### Why not the others
-- **(C) 121** or **(B)**: mix-ups; 124.7 with β = 29 is the great trap.
-- **(A)** no.
+- $4.3\times29 = 124.7$ uses β instead of β + 1. This is the usual main trap. The options **(C) 121** and (D) 129 lie on both sides of it.
+- **(A) 43** and **(B) 92** have no clear base.
+
+β = 29 is chosen so that β + 1 is the round number 30. When you see 29, 49 or 99 in a question, it always wants β + 1.
+
+Why only the ratio? If all resistors were ten times as large, all currents would be a tenth, and all voltages the same. So only the ratio can be found.
 
 ```remember
-**I_E = (β + 1) I_B: here 30.**
+Base fed from the collector: $R_C$ carries **I_E**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -100911,19 +102665,25 @@ For this circuit, the value of $\dfrac{R_B}{R}$ is
 ', solution_md = '**Answer: (D) 129.**
 
 ### The idea
-4R carries collector **and** base current: the same as R. So both see the emitter current.
+Collector feedback with an emitter resistor. The trick: through the 4R flows $I_C + I_B$, because the base current is taken from the collector. That is just $I_E$. So 4R and R carry **the same** current.
 
 ### This question, step by step
-1. $5R\cdot I_E = 5$ V: $RI_E = 1$
-2. $R_BI_B = 5-0.7 = 4.3$
-3. $\dfrac{R_B}{R} = 4.3\cdot30 = 129$. Option **(D)**.
+1. $V_{CE} = \dfrac{10}{2} = 5$ V. The other 5 V are left for 4R + R.
+2. $5R\,I_E = 5$, so $R\,I_E = 1$ V.
+3. $R_B$ lies between collector and base: $I_BR_B = 5 - 0.7 = 4.3$ V.
+4. $I_B = \dfrac{I_E}{30}$. So $R_B = \dfrac{4.3\times30}{I_E} = \dfrac{129}{I_E}$ and $R = \dfrac{1}{I_E}$.
+5. $\dfrac{R_B}{R} = $ **129**, option **(D)**.
 
 ### Why not the others
-- **(C) 121** or **(B)**: mix-ups; 124.7 with β = 29 is the great trap.
-- **(A)** no.
+- $4.3\times29 = 124.7$ uses β instead of β + 1. This is the usual main trap. The options **(C) 121** and (D) 129 lie on both sides of it.
+- **(A) 43** and **(B) 92** have no clear base.
+
+β = 29 is chosen so that β + 1 is the round number 30. When you see 29, 49 or 99 in a question, it always wants β + 1.
+
+Why only the ratio? If all resistors were ten times as large, all currents would be a tenth, and all voltages the same. So only the ratio can be found.
 
 ```remember
-**I_E = (β + 1) I_B: here 30.**
+Base fed from the collector: $R_C$ carries **I_E**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102909,17 +104669,40 @@ impedance. The relation between $Z_f$ and $k$ is
 ', '**Answer: (A) $Z_f = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.**
 
 ### The idea
-Fault between two wires: $\dfrac{\sqrt3E}{Z_1+Z_2+Z_f}$. The fault impedance only makes the sum longer.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$k = \dfrac{Z_1+Z_2}{Z_1+Z_2+Z_f}$; solved for $Z_f$: option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+In a line-to-line fault nothing goes to ground. So $Z_0$ does not appear, and it is not in the options either.
+
+### This question, step by step
+1. Without $Z_f$: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2}$. With it: $\dfrac{\sqrt3E}{Z_1 + Z_2 + Z_f}$.
+2. $k = \dfrac{Z_1 + Z_2}{Z_1 + Z_2 + Z_f}$.
+3. $Z_f = (Z_1 + Z_2)\left(\dfrac1k - 1\right) = $ $\dfrac{(Z_1 + Z_2)(1 - k)}{k}$, option **(A)**.
 
 ### Why not the others
-- **(C)** upside down. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** is turned upside down. This is the main trap.
+- **(B)** and **(D)** have plus instead of minus.
+
+It is faster to test the ends. k = 1 means: the current is not weakened, so $Z_f = 0$.
+
+- (A): 0 ✓
+- (B): $2(Z_1 + Z_2)$ ✗
+- (C): infinite ✗
+- (D): $\frac12(Z_1 + Z_2)$ ✗
+
+Only (A) is left. Five seconds, and no fault theory is needed!
+
+A second test: k very small (hardly any current) must need a huge $Z_f$ ✓.
+
+With numbers: $Z_1 + Z_2 = 0.3$, the current shall be halved: $Z_f = 0.3$. Just as large as the rest ✓.
 
 ```remember
-**Test: k = 1 must give 0, k → 0 must give ∞.** Only (A) does.
+Options with a variable: put in the **extreme values** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102928,17 +104711,40 @@ impedance. The relation between $Z_f$ and $k$ is
 ', solution_md = '**Answer: (A) $Z_f = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.**
 
 ### The idea
-Fault between two wires: $\dfrac{\sqrt3E}{Z_1+Z_2+Z_f}$. The fault impedance only makes the sum longer.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
 
-### This question
-$k = \dfrac{Z_1+Z_2}{Z_1+Z_2+Z_f}$; solved for $Z_f$: option **(A)**.
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+In a line-to-line fault nothing goes to ground. So $Z_0$ does not appear, and it is not in the options either.
+
+### This question, step by step
+1. Without $Z_f$: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2}$. With it: $\dfrac{\sqrt3E}{Z_1 + Z_2 + Z_f}$.
+2. $k = \dfrac{Z_1 + Z_2}{Z_1 + Z_2 + Z_f}$.
+3. $Z_f = (Z_1 + Z_2)\left(\dfrac1k - 1\right) = $ $\dfrac{(Z_1 + Z_2)(1 - k)}{k}$, option **(A)**.
 
 ### Why not the others
-- **(C)** upside down. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** is turned upside down. This is the main trap.
+- **(B)** and **(D)** have plus instead of minus.
+
+It is faster to test the ends. k = 1 means: the current is not weakened, so $Z_f = 0$.
+
+- (A): 0 ✓
+- (B): $2(Z_1 + Z_2)$ ✗
+- (C): infinite ✗
+- (D): $\frac12(Z_1 + Z_2)$ ✗
+
+Only (A) is left. Five seconds, and no fault theory is needed!
+
+A second test: k very small (hardly any current) must need a huge $Z_f$ ✓.
+
+With numbers: $Z_1 + Z_2 = 0.3$, the current shall be halved: $Z_f = 0.3$. Just as large as the rest ✓.
 
 ```remember
-**Test: k = 1 must give 0, k → 0 must give ∞.** Only (A) does.
+Options with a variable: put in the **extreme values** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103346,17 +105152,26 @@ The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \
 ', '**Answer: (C) $x_{1f} = x_{2f} < \infty$.**
 
 ### The idea
-Two water tanks with a pipe between them: they level out. Nothing is lost.
+Read the equations as a picture. Two equal water tanks are joined by a pipe. Water always flows from the higher to the lower level, the faster the larger the difference. What stands in the end? The same level in both.
 
-### This question
-Both end at the mean. Option **(C)**.
+### This question, step by step
+1. Add the equations: $(x_1 + x_2)'' = 0$. The sum stays: no water is lost, and none is added.
+2. Subtract: $(x_1 - x_2)'' = -2(x_1 - x_2)$. The difference dies out as $e^{-2t}$.
+3. In the end: $x_1 = x_2 = \dfrac{x_1(0) + x_2(0)}{2}$, a finite value. Option **(C)**.
 
 ### Why not the others
-- **(A)** the start order stays? No. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** thinks that the order of the start remains. This is the main trap.
+- **(B)** thinks that they change places. For this they would have to swing past each other. A first-order pipe does not swing.
+- **(D)** infinite: not possible, since the sum is constant.
+
+The matrix is $\begin{bmatrix}-1 & 1\\1 & -1\end{bmatrix}$. Eigenvalues: 0 and −2. The 0 belongs to the sum (it stays), the −2 to the difference (it dies).
+
+The electrical picture: two equal capacitors joined by a resistor. The charge is kept, the voltages become equal.
+
+Adding and subtracting is a strong trick for all symmetrical pairs of equations.
 
 ```remember
-**Sum constant, difference dies as e^(−2t).**
+Symmetrical pair: look at the **sum and the difference**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103368,17 +105183,26 @@ The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \
 ', solution_md = '**Answer: (C) $x_{1f} = x_{2f} < \infty$.**
 
 ### The idea
-Two water tanks with a pipe between them: they level out. Nothing is lost.
+Read the equations as a picture. Two equal water tanks are joined by a pipe. Water always flows from the higher to the lower level, the faster the larger the difference. What stands in the end? The same level in both.
 
-### This question
-Both end at the mean. Option **(C)**.
+### This question, step by step
+1. Add the equations: $(x_1 + x_2)'' = 0$. The sum stays: no water is lost, and none is added.
+2. Subtract: $(x_1 - x_2)'' = -2(x_1 - x_2)$. The difference dies out as $e^{-2t}$.
+3. In the end: $x_1 = x_2 = \dfrac{x_1(0) + x_2(0)}{2}$, a finite value. Option **(C)**.
 
 ### Why not the others
-- **(A)** the start order stays? No. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** thinks that the order of the start remains. This is the main trap.
+- **(B)** thinks that they change places. For this they would have to swing past each other. A first-order pipe does not swing.
+- **(D)** infinite: not possible, since the sum is constant.
+
+The matrix is $\begin{bmatrix}-1 & 1\\1 & -1\end{bmatrix}$. Eigenvalues: 0 and −2. The 0 belongs to the sum (it stays), the −2 to the difference (it dies).
+
+The electrical picture: two equal capacitors joined by a resistor. The charge is kept, the voltages become equal.
+
+Adding and subtracting is a strong trick for all symmetrical pairs of equations.
 
 ```remember
-**Sum constant, difference dies as e^(−2t).**
+Symmetrical pair: look at the **sum and the difference**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103675,17 +105499,31 @@ to 2 decimal places).
 ', '**Answer: (B) 90.09.**
 
 ### The idea
-Looking into the emitter, a resistor at the base appears $(\beta+1)$ times **smaller**.
+What does one see when looking **into the emitter** of a transistor? The base current is only $\dfrac{1}{\beta + 1}$ of the emitter current. So a resistor in the base makes only a small voltage. It looks $(\beta + 1)$ times **smaller**.
 
-### This question
-$\dfrac{10000}{101} = 99$; beside 1000: 90.09 Ω. Option **(B)**.
+### This question, step by step
+1. For the Thevenin resistance all dc sources are shorted.
+2. 10 kΩ in the base: $\dfrac{10\,000}{101} = 99.01$ Ω, seen from the emitter.
+3. Beside it lies 1 kΩ: $\dfrac{99.01\times1000}{1099.01} = $ **90.09 Ω**, option **(B)** (official range 89.0 to 91.5).
 
 ### Why not the others
-- **(C) 99.01** forgets the 1 kΩ. The great trap.
-- **(A)** 1 kΩ in the base. **(D)** no.
+- **(C) 99.01** forgets the 1 kΩ. This is the main trap.
+- **(D) 909.09** is $10\text{k} \parallel 1\text{k}$: the transistor is forgotten.
+- **(A) 9.90** is $10 \parallel 1000$: one thinks that the collector resistor is seen. But the collector is a source of current. What lies behind it does not matter, as long as the transistor is active.
+
+The drop of 0.7 V is constant, so it is like a battery. For changes it is a short.
+
+Both directions of the rule:
+
+| Look into | a resistor on the other side looks |
+|---|---|
+| base | × (β + 1) |
+| emitter | ÷ (β + 1) |
+
+That is the secret of the emitter follower: a small output resistance.
 
 ```remember
-**Base → emitter: ÷ (β+1). Emitter → base: · (β+1).**
+From the emitter: base resistor **÷ (β + 1)**.
 ```
 ', 'READY', 'NAT', 89, 91.5, 3, 'OFFICIAL_KEY', 'gate2018-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103696,17 +105534,31 @@ to 2 decimal places).
 ', solution_md = '**Answer: (B) 90.09.**
 
 ### The idea
-Looking into the emitter, a resistor at the base appears $(\beta+1)$ times **smaller**.
+What does one see when looking **into the emitter** of a transistor? The base current is only $\dfrac{1}{\beta + 1}$ of the emitter current. So a resistor in the base makes only a small voltage. It looks $(\beta + 1)$ times **smaller**.
 
-### This question
-$\dfrac{10000}{101} = 99$; beside 1000: 90.09 Ω. Option **(B)**.
+### This question, step by step
+1. For the Thevenin resistance all dc sources are shorted.
+2. 10 kΩ in the base: $\dfrac{10\,000}{101} = 99.01$ Ω, seen from the emitter.
+3. Beside it lies 1 kΩ: $\dfrac{99.01\times1000}{1099.01} = $ **90.09 Ω**, option **(B)** (official range 89.0 to 91.5).
 
 ### Why not the others
-- **(C) 99.01** forgets the 1 kΩ. The great trap.
-- **(A)** 1 kΩ in the base. **(D)** no.
+- **(C) 99.01** forgets the 1 kΩ. This is the main trap.
+- **(D) 909.09** is $10\text{k} \parallel 1\text{k}$: the transistor is forgotten.
+- **(A) 9.90** is $10 \parallel 1000$: one thinks that the collector resistor is seen. But the collector is a source of current. What lies behind it does not matter, as long as the transistor is active.
+
+The drop of 0.7 V is constant, so it is like a battery. For changes it is a short.
+
+Both directions of the rule:
+
+| Look into | a resistor on the other side looks |
+|---|---|
+| base | × (β + 1) |
+| emitter | ÷ (β + 1) |
+
+That is the secret of the emitter follower: a small output resistance.
 
 ```remember
-**Base → emitter: ÷ (β+1). Emitter → base: · (β+1).**
+From the emitter: base resistor **÷ (β + 1)**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 89, nat_max = 91.5, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -105402,17 +107254,36 @@ $\omega_n = \sqrt\alpha$, $2\xi\sqrt\alpha = 2\beta$. Option **(A)**.
 ', '**Answer: (C) 600 mV.**
 
 ### The idea
-Gate tied to drain: saturated. The current fixes how far it is above the threshold.
+An n-channel MOSFET needs a gate voltage above the threshold $V_T$ to conduct. In saturation:
 
-### This question
-$5 = 500\,x^2$: $x = 0.1$; $0.5+0.1 = 0.6$ V. Option **(C)**.
+```formula
+$$I_D = k\,(V_{GS} - V_T)^2,\qquad k = \frac12\mu C_{ox}\frac WL$$
+```
+
+If the **gate is joined to the drain**, it is always in saturation, and $V_{DS} = V_{GS}$. It works like a diode.
+
+Here a current source sets the current. The gate voltage adjusts itself until the transistor carries just this current.
+
+### This question, step by step
+1. $k = \dfrac12\times100\times\dfrac{10}{1} = 500$ µA/V².
+2. $5 = 500\,(V_{GS} - 0.5)^2$.
+3. $(V_{GS} - 0.5)^2 = 0.01$, so $V_{GS} - 0.5 = 0.1$ V.
+4. $V_{out} = V_{GS} = $ **600 mV**, option **(C)**.
 
 ### Why not the others
-- **(A) 100** only the excess. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 100 mV** is only the part above the threshold. This is the main trap.
+- **(B) 500 mV** is only the threshold.
+- **(D) 2 V** is the supply.
+- If the ½ is forgotten: $\sqrt{0.005} = 71$ mV, so 571 mV. It is not offered.
+
+A sensible look: for a tiny current the gate must be only a little above the threshold. So "a bit more than 500 mV" ✓. The option can nearly be guessed.
+
+What happens with four times the current (20 µA)? The part above the threshold doubles: 700 mV. Hundred times the current: 1.5 V. So the voltage changes slowly, as with a diode.
+
+This circuit is the first half of a current mirror with MOSFETs. A second transistor at the same gate would also carry 5 µA.
 
 ```remember
-**½ · µC · W/L: do not forget the half.**
+Gate = drain: $V_{out} = V_T + \sqrt{I/k}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -105422,17 +107293,36 @@ $5 = 500\,x^2$: $x = 0.1$; $0.5+0.1 = 0.6$ V. Option **(C)**.
 ', solution_md = '**Answer: (C) 600 mV.**
 
 ### The idea
-Gate tied to drain: saturated. The current fixes how far it is above the threshold.
+An n-channel MOSFET needs a gate voltage above the threshold $V_T$ to conduct. In saturation:
 
-### This question
-$5 = 500\,x^2$: $x = 0.1$; $0.5+0.1 = 0.6$ V. Option **(C)**.
+```formula
+$$I_D = k\,(V_{GS} - V_T)^2,\qquad k = \frac12\mu C_{ox}\frac WL$$
+```
+
+If the **gate is joined to the drain**, it is always in saturation, and $V_{DS} = V_{GS}$. It works like a diode.
+
+Here a current source sets the current. The gate voltage adjusts itself until the transistor carries just this current.
+
+### This question, step by step
+1. $k = \dfrac12\times100\times\dfrac{10}{1} = 500$ µA/V².
+2. $5 = 500\,(V_{GS} - 0.5)^2$.
+3. $(V_{GS} - 0.5)^2 = 0.01$, so $V_{GS} - 0.5 = 0.1$ V.
+4. $V_{out} = V_{GS} = $ **600 mV**, option **(C)**.
 
 ### Why not the others
-- **(A) 100** only the excess. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 100 mV** is only the part above the threshold. This is the main trap.
+- **(B) 500 mV** is only the threshold.
+- **(D) 2 V** is the supply.
+- If the ½ is forgotten: $\sqrt{0.005} = 71$ mV, so 571 mV. It is not offered.
+
+A sensible look: for a tiny current the gate must be only a little above the threshold. So "a bit more than 500 mV" ✓. The option can nearly be guessed.
+
+What happens with four times the current (20 µA)? The part above the threshold doubles: 700 mV. Hundred times the current: 1.5 V. So the voltage changes slowly, as with a diode.
+
+This circuit is the first half of a current mirror with MOSFETs. A second transistor at the same gate would also carry 5 µA.
 
 ```remember
-**½ · µC · W/L: do not forget the half.**
+Gate = drain: $V_{out} = V_T + \sqrt{I/k}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106032,18 +107922,39 @@ three-phase fault at the generator terminal are equal. The value of grounding re
 ', '**Answer: (B) 1.8.**
 
 ### The idea
-Make both fault currents equal, then from p.u. to ohms.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Set both equal. Careful: here $X_2$ is not equal to $X_1$. So do not use the short formula blindly.
 
 ### This question, step by step
-1. $0.25+0.15+0.05+3X_n = 3\cdot0.25$: $X_n = 0.1$ pu
-2. $\dfrac{30^2}{50} = 18\ \Omega$: 1.8. Option **(B)**.
+1. $\dfrac{3}{X_1 + X_2 + X_0 + 3X_n} = \dfrac{1}{X_1}$, so the sum must be $3X_1 = 0.75$.
+2. $0.25 + 0.15 + 0.05 = 0.45$. Missing: 0.30.
+3. $X_n = 0.1$ pu.
+4. Base: $\dfrac{30^2}{50} = 18$ Ω.
+5. $0.1\times18 = $ **1.8 Ω**, option **(B)** (official range 1.7 to 1.9).
 
 ### Why not the others
-- **(A) 0.1** left in p.u. **(C) 5.4** three times. The great traps.
-- **(D)** the base.
+- **(A) 0.1** is in per unit. This is the main trap: the question says "in ohms".
+- **(C) 5.4** forgets the division by 3.
+- **(D) 18.0** is the base.
+
+With the formula $\dfrac{X_1 - X_0}{3} = 0.067$ pu one gets 1.2 Ω: wrong, because it needs $X_2 = X_1$.
+
+### Check
+Three-phase: $\dfrac{1}{0.25} = 4$ pu. Earth fault: $\dfrac{3}{0.45 + 0.3} = 4$ pu ✓.
+
+In ampere: base 962 A, so 3.85 kA in both cases.
+
+Underline the wanted unit at the start. In GATE the given numbers are often in per unit and the answer in Ω, A or kV.
 
 ```remember
-**The last step is often: p.u. → Ω.**
+Sum = **3X_1**. Then pu × base ohm.
 ```
 ', 'READY', 'NAT', 1.7, 1.9, 2, 'OFFICIAL_KEY', 'gate2019-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106052,18 +107963,39 @@ three-phase fault at the generator terminal are equal. The value of grounding re
 ', solution_md = '**Answer: (B) 1.8.**
 
 ### The idea
-Make both fault currents equal, then from p.u. to ohms.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Set both equal. Careful: here $X_2$ is not equal to $X_1$. So do not use the short formula blindly.
 
 ### This question, step by step
-1. $0.25+0.15+0.05+3X_n = 3\cdot0.25$: $X_n = 0.1$ pu
-2. $\dfrac{30^2}{50} = 18\ \Omega$: 1.8. Option **(B)**.
+1. $\dfrac{3}{X_1 + X_2 + X_0 + 3X_n} = \dfrac{1}{X_1}$, so the sum must be $3X_1 = 0.75$.
+2. $0.25 + 0.15 + 0.05 = 0.45$. Missing: 0.30.
+3. $X_n = 0.1$ pu.
+4. Base: $\dfrac{30^2}{50} = 18$ Ω.
+5. $0.1\times18 = $ **1.8 Ω**, option **(B)** (official range 1.7 to 1.9).
 
 ### Why not the others
-- **(A) 0.1** left in p.u. **(C) 5.4** three times. The great traps.
-- **(D)** the base.
+- **(A) 0.1** is in per unit. This is the main trap: the question says "in ohms".
+- **(C) 5.4** forgets the division by 3.
+- **(D) 18.0** is the base.
+
+With the formula $\dfrac{X_1 - X_0}{3} = 0.067$ pu one gets 1.2 Ω: wrong, because it needs $X_2 = X_1$.
+
+### Check
+Three-phase: $\dfrac{1}{0.25} = 4$ pu. Earth fault: $\dfrac{3}{0.45 + 0.3} = 4$ pu ✓.
+
+In ampere: base 962 A, so 3.85 kA in both cases.
+
+Underline the wanted unit at the start. In GATE the given numbers are often in per unit and the answer in Ω, A or kV.
 
 ```remember
-**The last step is often: p.u. → Ω.**
+Sum = **3X_1**. Then pu × base ohm.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.7, nat_max = 1.9, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107995,18 +109927,38 @@ at the terminal of the generator, the magnitude of the subtransient internal emf
 ', '**Answer: (B) 1.02.**
 
 ### The idea
-Before the fault a current flowed. The voltage behind the subtransient reactance belongs to **that** current and cannot jump.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
+
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+The question asks for the inner voltage **behind** the sub-transient reactance. At the moment of the fault the flux in the rotor cannot jump. So this voltage is the same as just before the fault. Calculate it from the load **before** the fault.
+
+```formula
+$$E'''' = V + jX''''I$$
+```
 
 ### This question, step by step
-1. $I = \dfrac{j0.7}{j0.7} = 1$
-2. $1+j0.2$: size 1.02. Option **(B)**.
+1. Load current: $I = \dfrac{E - V}{jX_d} = \dfrac{j0.7}{j0.7} = 1$ pu.
+2. $E'''' = 1 + j0.2\times1$.
+3. $|E''''| = \sqrt{1 + 0.04} = $ **1.02**, option **(B)** (official range 1.01 to 1.03).
 
 ### Why not the others
-- **(D) 1.22** the steady EMF; **1.2** adds straight. The great traps.
-- **(A)** no load. **(C)** no.
+- **(D) 1.22** is $\sqrt{1 + 0.49}$, the usual inner voltage. This is the main trap.
+- **(A) 1.00** is the terminal voltage.
+- **(C) 1.12** has no clear base.
+
+For what is it used? The fault current of the first moment: $\dfrac{1.02}{0.2} = 5.1$ pu. For the final current one takes the other one: $\dfrac{1.22}{0.7} = 1.74$ pu. So to each reactance belongs its **own** inner voltage.
+
+If the machine had been without load, both would be 1.
+
+Without a calculator: $\sqrt{1.04} \approx 1 + \dfrac{0.04}{2} = 1.02$ ✓.
 
 ```remember
-**E″ = V + jX″I, with the load current before the fault.**
+First the **load current** before the fault, then go in only as far as X''''.
 ```
 ', 'READY', 'NAT', 1.01, 1.03, 2, 'OFFICIAL_KEY', 'gate2020-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108015,18 +109967,38 @@ at the terminal of the generator, the magnitude of the subtransient internal emf
 ', solution_md = '**Answer: (B) 1.02.**
 
 ### The idea
-Before the fault a current flowed. The voltage behind the subtransient reactance belongs to **that** current and cannot jump.
+What limits a short-circuit current changes with time. At first the damper bars and the field winding fight against the change of flux. So the flux is pushed into the air, and the reactance is small. Then these currents die out.
+
+| Time | Reactance | Typical |
+|---|---|---|
+| first cycles | $X_d''''$ sub-transient | 0.2 pu |
+| up to a second | $X_d''$ transient | 0.3 pu |
+| later | $X_d$ synchronous | 1 pu and more |
+
+The question asks for the inner voltage **behind** the sub-transient reactance. At the moment of the fault the flux in the rotor cannot jump. So this voltage is the same as just before the fault. Calculate it from the load **before** the fault.
+
+```formula
+$$E'''' = V + jX''''I$$
+```
 
 ### This question, step by step
-1. $I = \dfrac{j0.7}{j0.7} = 1$
-2. $1+j0.2$: size 1.02. Option **(B)**.
+1. Load current: $I = \dfrac{E - V}{jX_d} = \dfrac{j0.7}{j0.7} = 1$ pu.
+2. $E'''' = 1 + j0.2\times1$.
+3. $|E''''| = \sqrt{1 + 0.04} = $ **1.02**, option **(B)** (official range 1.01 to 1.03).
 
 ### Why not the others
-- **(D) 1.22** the steady EMF; **1.2** adds straight. The great traps.
-- **(A)** no load. **(C)** no.
+- **(D) 1.22** is $\sqrt{1 + 0.49}$, the usual inner voltage. This is the main trap.
+- **(A) 1.00** is the terminal voltage.
+- **(C) 1.12** has no clear base.
+
+For what is it used? The fault current of the first moment: $\dfrac{1.02}{0.2} = 5.1$ pu. For the final current one takes the other one: $\dfrac{1.22}{0.7} = 1.74$ pu. So to each reactance belongs its **own** inner voltage.
+
+If the machine had been without load, both would be 1.
+
+Without a calculator: $\sqrt{1.04} \approx 1 + \dfrac{0.04}{2} = 1.02$ ✓.
 
 ```remember
-**E″ = V + jX″I, with the load current before the fault.**
+First the **load current** before the fault, then go in only as far as X''''.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.01, nat_max = 1.03, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108947,18 +110919,29 @@ will be 5 V when $R_2$ is _______ kΩ. (Round off to 2 decimal places.)
 ', '**Answer: (C) 17.06.**
 
 ### The idea
-Start from what is known: the collector current. Climb to the emitter, over to the base, then add currents.
+A pnp transistor: the emitter is at the top, at the plus side. The base is 0.7 V **below** the emitter. The base current flows **out** of the base.
+
+Start with what is known, the 5 V at $R_C$, and walk through the circuit.
 
 ### This question, step by step
-1. $I_C = 1.515$, $I_E = 1.53$ mA; emitter 10.16 V, base 9.46 V
-2. $R_1$: 0.540 mA; the base (pnp) adds 0.015
-3. $\dfrac{9.46}{0.555} = 17.06$ kΩ. Option **(C)**.
+1. $I_C = \dfrac{5}{3.3} = 1.515$ mA. $I_B = 0.01515$ mA. $I_E = 1.530$ mA.
+2. Emitter: $12 - 1.2\times1.530 = 10.164$ V.
+3. Base: $10.164 - 0.7 = 9.464$ V.
+4. Through $R_1$: $\dfrac{12 - 9.464}{4.7} = 0.5397$ mA.
+5. Into $R_2$ goes this **plus** the base current: $0.5548$ mA.
+6. $R_2 = \dfrac{9.464}{0.5548} = $ **17.06 kΩ**, option **(C)**.
 
 ### Why not the others
-17.5 (base current neglected) is the great trap. **(A)**, **(B)**, **(D)** no.
+- Without the base current: $\dfrac{9.464}{0.5397} = 17.54$ kΩ. This is the usual main trap.
+- With minus instead of plus: 18.04 kΩ. That would be an npn.
+- **(A) 12.50**, **(B) 15.20** and **(D) 19.40** have no clear base.
+
+Is it active? The collector is at 5 V, the emitter at 10.16 V: 5.2 V between. Yes.
+
+The value is asked with two decimals. So keep four digits on the way. The subtraction $12 - 9.464$ is where digits get lost.
 
 ```remember
-**pnp: base current flows OUT, so into R₂.**
+pnp: base **0.7 V below** the emitter, base current **into** $R_2$.
 ```
 ', 'READY', 'NAT', 16.7, 17.7, 2, 'OFFICIAL_KEY', 'gate2021-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108969,18 +110952,29 @@ will be 5 V when $R_2$ is _______ kΩ. (Round off to 2 decimal places.)
 ', solution_md = '**Answer: (C) 17.06.**
 
 ### The idea
-Start from what is known: the collector current. Climb to the emitter, over to the base, then add currents.
+A pnp transistor: the emitter is at the top, at the plus side. The base is 0.7 V **below** the emitter. The base current flows **out** of the base.
+
+Start with what is known, the 5 V at $R_C$, and walk through the circuit.
 
 ### This question, step by step
-1. $I_C = 1.515$, $I_E = 1.53$ mA; emitter 10.16 V, base 9.46 V
-2. $R_1$: 0.540 mA; the base (pnp) adds 0.015
-3. $\dfrac{9.46}{0.555} = 17.06$ kΩ. Option **(C)**.
+1. $I_C = \dfrac{5}{3.3} = 1.515$ mA. $I_B = 0.01515$ mA. $I_E = 1.530$ mA.
+2. Emitter: $12 - 1.2\times1.530 = 10.164$ V.
+3. Base: $10.164 - 0.7 = 9.464$ V.
+4. Through $R_1$: $\dfrac{12 - 9.464}{4.7} = 0.5397$ mA.
+5. Into $R_2$ goes this **plus** the base current: $0.5548$ mA.
+6. $R_2 = \dfrac{9.464}{0.5548} = $ **17.06 kΩ**, option **(C)**.
 
 ### Why not the others
-17.5 (base current neglected) is the great trap. **(A)**, **(B)**, **(D)** no.
+- Without the base current: $\dfrac{9.464}{0.5397} = 17.54$ kΩ. This is the usual main trap.
+- With minus instead of plus: 18.04 kΩ. That would be an npn.
+- **(A) 12.50**, **(B) 15.20** and **(D) 19.40** have no clear base.
+
+Is it active? The collector is at 5 V, the emitter at 10.16 V: 5.2 V between. Yes.
+
+The value is asked with two decimals. So keep four digits on the way. The subtraction $12 - 9.464$ is where digits get lost.
 
 ```remember
-**pnp: base current flows OUT, so into R₂.**
+pnp: base **0.7 V below** the emitter, base current **into** $R_2$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.7, nat_max = 17.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109606,17 +111600,29 @@ $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
 ', '**Answer: (D) $1\angle-120^\circ + 0.1\angle0^\circ$.**
 
 ### The idea
-Look at A and C: each is a balanced 1 pu arrow **plus 0.1**. That 0.1 is the zero part, equal in all. So B must look the same.
+The zero-sequence current is the **same** in all three phases: same size, same direction. So $I_{B0} = 0.1$ means that $I_{A0} = I_{C0} = 0.1$ too.
 
-### This question
-$1\angle-120°+0.1$. Option **(D)**.
+Take this part away from each phase. What is left has no zero sequence, so it must add to zero.
+
+### This question, step by step
+1. A: $1.1 - 0.1 = 1\angle0^\circ$.
+2. C: $(1\angle120^\circ + 0.1) - 0.1 = 1\angle120^\circ$.
+3. The rest of B must bring the sum to zero: $1\angle-120^\circ$.
+4. Add 0.1 again: $I_B = 1\angle-120^\circ + 0.1$, option **(D)**.
 
 ### Why not the others
-- **(A)** minus 0.1. The great trap.
-- **(B)**, **(C)** 1.1 turned: only in phase A do both add up straight.
+- **(A)** $1\angle240^\circ - 0.1$ has the sign wrong. This is the main trap. (240° is the same as −120°.)
+- **(C)** and **(B)** take 1.1 as the size of the rest: read from $I_A = 1.1$.
+
+### Check
+$I_A + I_B + I_C = 1.1 + (-0.5 - j0.866 + 0.1) + (-0.5 + j0.866 + 0.1) = 0.3 = 3\times0.1$ ✓.
+
+So this set is an even three-phase system with 1 pu, plus a small zero sequence of 0.1. It has no negative sequence at all.
+
+The neutral wire carries $3I_0 = 0.3$ pu. This is what an earth-fault relay sees.
 
 ```remember
-**Check: the sum must be 0.3 ✓.**
+Take $I_0$ off **each** phase. The rest adds to zero.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109625,17 +111631,29 @@ $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
 ', solution_md = '**Answer: (D) $1\angle-120^\circ + 0.1\angle0^\circ$.**
 
 ### The idea
-Look at A and C: each is a balanced 1 pu arrow **plus 0.1**. That 0.1 is the zero part, equal in all. So B must look the same.
+The zero-sequence current is the **same** in all three phases: same size, same direction. So $I_{B0} = 0.1$ means that $I_{A0} = I_{C0} = 0.1$ too.
 
-### This question
-$1\angle-120°+0.1$. Option **(D)**.
+Take this part away from each phase. What is left has no zero sequence, so it must add to zero.
+
+### This question, step by step
+1. A: $1.1 - 0.1 = 1\angle0^\circ$.
+2. C: $(1\angle120^\circ + 0.1) - 0.1 = 1\angle120^\circ$.
+3. The rest of B must bring the sum to zero: $1\angle-120^\circ$.
+4. Add 0.1 again: $I_B = 1\angle-120^\circ + 0.1$, option **(D)**.
 
 ### Why not the others
-- **(A)** minus 0.1. The great trap.
-- **(B)**, **(C)** 1.1 turned: only in phase A do both add up straight.
+- **(A)** $1\angle240^\circ - 0.1$ has the sign wrong. This is the main trap. (240° is the same as −120°.)
+- **(C)** and **(B)** take 1.1 as the size of the rest: read from $I_A = 1.1$.
+
+### Check
+$I_A + I_B + I_C = 1.1 + (-0.5 - j0.866 + 0.1) + (-0.5 + j0.866 + 0.1) = 0.3 = 3\times0.1$ ✓.
+
+So this set is an even three-phase system with 1 pu, plus a small zero sequence of 0.1. It has no negative sequence at all.
+
+The neutral wire carries $3I_0 = 0.3$ pu. This is what an earth-fault relay sees.
 
 ```remember
-**Check: the sum must be 0.3 ✓.**
+Take $I_0$ off **each** phase. The rest adds to zero.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -115441,18 +117459,34 @@ places).
 ', '**Answer: (C) 7.22.**
 
 ### The idea
-Wire to wire: no earth, no zero network. Positive and negative in a row, and √3 on top.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Line-to-line: only positive and negative sequence. The large picture of the zero sequence can be crossed out.
 
 ### This question, step by step
-1. At bus 1: $0.2\parallel0.3 = 0.12$, both networks
-2. $\dfrac{\sqrt3}{0.24} = 7.22$. Option **(C)**.
+1. Look from bus 1: to the left $0.1 + 0.1 = 0.2$ (generator and transformer). To the right 0.3 (motor).
+2. $X_1 = \dfrac{0.2\times0.3}{0.5} = 0.12$. $X_2$ the same.
+3. $I_f = \dfrac{\sqrt3}{0.24} = $ **7.22 pu**, option **(C)** (official range 7.1 to 7.3).
 
 ### Why not the others
-- **(D) 8.33** the three-phase fault. The great trap.
-- **(A) 4.17** forgets √3. **(B)** no.
+- **(D) 8.33** is the three-phase fault $\dfrac{1}{0.12}$. This is a trap for a hasty reader.
+- **(A) 4.17** is $\dfrac{1}{0.24}$: the √3 is forgotten. This is the main trap.
+- **(B) 5.56** has no clear base.
+
+A motor also feeds a fault! Its field is still there and it goes on turning. So for the first moments it works as a generator. That is why the 0.3 lies in parallel.
+
+The turn of 30° by the star-delta transformer does not matter for the size at bus 1.
+
+A useful fact: if $X_1 = X_2$, the line-to-line fault is always $\dfrac{\sqrt3}{2} = 86.6\%$ of the three-phase fault: $8.33\times0.866 = 7.22$ ✓.
 
 ```remember
-**Two-phase fault = 86.6% of the three-phase one** (if X₁ = X₂).
+Line-to-line: **0.866 ×** the three-phase fault current.
 ```
 ', 'READY', 'NAT', 7.1, 7.3, 2, 'OFFICIAL_KEY', 'gate2023-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -115464,18 +117498,34 @@ places).
 ', solution_md = '**Answer: (C) 7.22.**
 
 ### The idea
-Wire to wire: no earth, no zero network. Positive and negative in a row, and √3 on top.
+**One line to ground** (the most common fault): the three sequence networks lie in **series**.
+
+```formula
+$$I_f = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_n}$$
+```
+
+Compare: three-phase fault $I = \dfrac{E}{Z_1}$. Line-to-line fault $I = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+
+Line-to-line: only positive and negative sequence. The large picture of the zero sequence can be crossed out.
 
 ### This question, step by step
-1. At bus 1: $0.2\parallel0.3 = 0.12$, both networks
-2. $\dfrac{\sqrt3}{0.24} = 7.22$. Option **(C)**.
+1. Look from bus 1: to the left $0.1 + 0.1 = 0.2$ (generator and transformer). To the right 0.3 (motor).
+2. $X_1 = \dfrac{0.2\times0.3}{0.5} = 0.12$. $X_2$ the same.
+3. $I_f = \dfrac{\sqrt3}{0.24} = $ **7.22 pu**, option **(C)** (official range 7.1 to 7.3).
 
 ### Why not the others
-- **(D) 8.33** the three-phase fault. The great trap.
-- **(A) 4.17** forgets √3. **(B)** no.
+- **(D) 8.33** is the three-phase fault $\dfrac{1}{0.12}$. This is a trap for a hasty reader.
+- **(A) 4.17** is $\dfrac{1}{0.24}$: the √3 is forgotten. This is the main trap.
+- **(B) 5.56** has no clear base.
+
+A motor also feeds a fault! Its field is still there and it goes on turning. So for the first moments it works as a generator. That is why the 0.3 lies in parallel.
+
+The turn of 30° by the star-delta transformer does not matter for the size at bus 1.
+
+A useful fact: if $X_1 = X_2$, the line-to-line fault is always $\dfrac{\sqrt3}{2} = 86.6\%$ of the three-phase fault: $8.33\times0.866 = 7.22$ ✓.
 
 ```remember
-**Two-phase fault = 86.6% of the three-phase one** (if X₁ = X₂).
+Line-to-line: **0.866 ×** the three-phase fault current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.1, nat_max = 7.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116702,18 +118752,26 @@ Small angles: treat it as a **dc circuit**. No flow means equal angles.
 ', '**Answer: (A) 4.6 V and 2.46 mA.**
 
 ### The idea
-Divider with large resistors: do not neglect the base current. Take Thevenin.
+Change the divider at the base into one source with one resistor (Thevenin). Then there is only one loop.
+
+The divider here is **weak**: its resistors are large (33 kΩ). So the base current may not be neglected.
 
 ### This question, step by step
-1. 4 V behind 33.3 kΩ
-2. $I_B = \dfrac{3.3}{33.3+101} = 24.6\ \mu$A; $I_C = 2.46$ mA
-3. $12-4.92-2.48 = 4.6$ V. Option **(A)**.
+1. $V_{th} = 12\times\dfrac{50}{150} = 4$ V. $R_{th} = 100 \parallel 50 = 33.3$ kΩ.
+2. Emitter resistor seen from the base: $101\times1 = 101$ kΩ.
+3. $I_B = \dfrac{4 - 0.7}{33.3 + 101} = 0.0246$ mA. $I_C = 2.46$ mA.
+4. $V_{CE} = 12 - 2.46\times2 - 2.48\times1 = 4.6$ V. Option **(A)**.
 
 ### Why not the others
-- **(B)** the right current, wrong voltage. **(C)**, **(D)** base current neglected or part of it. The great trap.
+- With the short way ($I_E = \dfrac{3.3}{1\text{k}} = 3.3$ mA) one gets 2.1 V. This is the usual main trap. **(C)** with 3.13 mA lies in this direction.
+- **(B)** and **(D)** do not even fit together. Test: $V_{CE} \approx 12 - 3I_C$. For 2.46 mA: 4.6 V. For 3.13 mA: 2.6 V. So only (A) and (C) lie on the load line.
+
+So the load line leaves two options. And then: the base current is not negligible, so the current must be clearly below 3.3 mA.
+
+When may the short way be used? If $\beta R_E$ is at least ten times $R_{th}$. Here it is only three times.
 
 ```remember
-**Neglect only if the divider is much smaller than β·R_E.**
+Test the **load line** first. Weak divider: use Thevenin.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -116723,18 +118781,26 @@ Divider with large resistors: do not neglect the base current. Take Thevenin.
 ', solution_md = '**Answer: (A) 4.6 V and 2.46 mA.**
 
 ### The idea
-Divider with large resistors: do not neglect the base current. Take Thevenin.
+Change the divider at the base into one source with one resistor (Thevenin). Then there is only one loop.
+
+The divider here is **weak**: its resistors are large (33 kΩ). So the base current may not be neglected.
 
 ### This question, step by step
-1. 4 V behind 33.3 kΩ
-2. $I_B = \dfrac{3.3}{33.3+101} = 24.6\ \mu$A; $I_C = 2.46$ mA
-3. $12-4.92-2.48 = 4.6$ V. Option **(A)**.
+1. $V_{th} = 12\times\dfrac{50}{150} = 4$ V. $R_{th} = 100 \parallel 50 = 33.3$ kΩ.
+2. Emitter resistor seen from the base: $101\times1 = 101$ kΩ.
+3. $I_B = \dfrac{4 - 0.7}{33.3 + 101} = 0.0246$ mA. $I_C = 2.46$ mA.
+4. $V_{CE} = 12 - 2.46\times2 - 2.48\times1 = 4.6$ V. Option **(A)**.
 
 ### Why not the others
-- **(B)** the right current, wrong voltage. **(C)**, **(D)** base current neglected or part of it. The great trap.
+- With the short way ($I_E = \dfrac{3.3}{1\text{k}} = 3.3$ mA) one gets 2.1 V. This is the usual main trap. **(C)** with 3.13 mA lies in this direction.
+- **(B)** and **(D)** do not even fit together. Test: $V_{CE} \approx 12 - 3I_C$. For 2.46 mA: 4.6 V. For 3.13 mA: 2.6 V. So only (A) and (C) lie on the load line.
+
+So the load line leaves two options. And then: the base current is not negligible, so the current must be clearly below 3.3 mA.
+
+When may the short way be used? If $\beta R_E$ is at least ten times $R_{th}$. Here it is only three times.
 
 ```remember
-**Neglect only if the divider is much smaller than β·R_E.**
+Test the **load line** first. Weak divider: use Thevenin.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -116799,38 +118865,64 @@ Divider with large resistors: do not neglect the base current. Take Thevenin.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a two-phase network, the phase voltages $Vp$ and $Vq$ are to be expressed in terms of sequence voltages $V\alpha$ and $V\beta$ as $\begin{bmatrix} Vp \\...', 'For a two-phase network, the phase voltages $V_p$ and $V_q$ are to be expressed in terms of sequence voltages $V_\alpha$ and $V_\beta$ as $\begin{bmatrix} V_p \\ V_q \end{bmatrix} = \mathbf S\begin{bmatrix} V_\alpha \\ V_\beta \end{bmatrix}$. The possible option(s) for matrix $\mathbf S$ is/are
-', '**Answer: (A, D).**
+', '**Answer: (A), (D).**
 
 ### The idea
-Two phases: two *balanced sets*: both equal (1, 1) and both opposite (1, −1). Each column of the matrix is one set.
+What is the idea behind symmetrical components? Any two uneven voltages are split into **even** sets. For three phases there are three such sets. For **two** phases there are two:
 
-### This question
-**(A)** columns (1, 1) and (1, −1) ✓. **(D)** columns (−1, 1) and (1, 1) ✓.
+- both equal: (1, 1)
+- both opposite: (1, −1)
+
+Each column of S must be one of these sets. And the two columns must be different, so that one can also calculate back.
+
+### This question, step by step
+1. **(A)** columns (1, 1) and (1, −1): both sets ✓.
+2. **(B)** both columns (1, 1): the same set twice. Determinant 0, no way back ✗.
+3. **(C)** second column (1, 0): one phase has voltage, the other has none. This is not an even set ✗.
+4. **(D)** columns (−1, 1) and (1, 1): the same two sets, in another order, one with a turned sign ✓.
+5. Options **(A)** and **(D)**.
 
 ### Why not the others
-- **(B)** both columns alike: cannot be turned round. 
-- **(C)** (1, 0): only one phase: not balanced. The trap, since it can be inverted.
+- (C) is the main trap: it can be inverted (determinant −1), so it would be a possible transformation. But it does not make sequence voltages.
+- Only (A) is the second trap. "Option(s) is/are": more than one may be right. The order of the names α and β is free.
+
+For three phases it is the same: the columns are (1, 1, 1), (1, a², a) and (1, a, a²). All of size 1, each turned by a fixed angle.
+
+A sign for good columns: they stand at right angles: $1\times1 + 1\times(-1) = 0$ ✓.
 
 ```remember
-**In three phases the sets turn by 120°, in two by 180°.**
+Columns = **even sets**, different, at right angles.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2024-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a two-phase network, the phase voltages $Vp$ and $Vq$ are to be expressed in terms of sequence voltages $V\alpha$ and $V\beta$ as $\begin{bmatrix} Vp \\...'), stem_md = 'For a two-phase network, the phase voltages $V_p$ and $V_q$ are to be expressed in terms of sequence voltages $V_\alpha$ and $V_\beta$ as $\begin{bmatrix} V_p \\ V_q \end{bmatrix} = \mathbf S\begin{bmatrix} V_\alpha \\ V_\beta \end{bmatrix}$. The possible option(s) for matrix $\mathbf S$ is/are
-', solution_md = '**Answer: (A, D).**
+', solution_md = '**Answer: (A), (D).**
 
 ### The idea
-Two phases: two *balanced sets*: both equal (1, 1) and both opposite (1, −1). Each column of the matrix is one set.
+What is the idea behind symmetrical components? Any two uneven voltages are split into **even** sets. For three phases there are three such sets. For **two** phases there are two:
 
-### This question
-**(A)** columns (1, 1) and (1, −1) ✓. **(D)** columns (−1, 1) and (1, 1) ✓.
+- both equal: (1, 1)
+- both opposite: (1, −1)
+
+Each column of S must be one of these sets. And the two columns must be different, so that one can also calculate back.
+
+### This question, step by step
+1. **(A)** columns (1, 1) and (1, −1): both sets ✓.
+2. **(B)** both columns (1, 1): the same set twice. Determinant 0, no way back ✗.
+3. **(C)** second column (1, 0): one phase has voltage, the other has none. This is not an even set ✗.
+4. **(D)** columns (−1, 1) and (1, 1): the same two sets, in another order, one with a turned sign ✓.
+5. Options **(A)** and **(D)**.
 
 ### Why not the others
-- **(B)** both columns alike: cannot be turned round. 
-- **(C)** (1, 0): only one phase: not balanced. The trap, since it can be inverted.
+- (C) is the main trap: it can be inverted (determinant −1), so it would be a possible transformation. But it does not make sequence voltages.
+- Only (A) is the second trap. "Option(s) is/are": more than one may be right. The order of the names α and β is free.
+
+For three phases it is the same: the columns are (1, 1, 1), (1, a², a) and (1, a, a²). All of size 1, each turned by a fixed angle.
+
+A sign for good columns: they stand at right angles: $1\times1 + 1\times(-1) = 0$ ✓.
 
 ```remember
-**In three phases the sets turn by 120°, in two by 180°.**
+Columns = **even sets**, different, at right angles.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -118949,18 +121041,27 @@ $P = 0$, one turn: not zero, so not stable. Option **(D)**.
 ', '**Answer: (C) $g_m r_{ds}^2 + 2r_{ds}$.**
 
 ### The idea
-A cascode: the upper transistor shields the lower one. A push at the output lifts the middle node a bit; M₂ answers by closing: so the resistance is multiplied.
+Two transistors, one standing on the other: a **cascode**. We look for the output resistance. Method: input signal zero, push a test current i into the output, find the voltage.
 
 ### This question, step by step
-1. Middle: $i\,r_{ds}$; so M₂''s gate voltage is $-i\,r_{ds}$
-2. $v = i\,r_{ds}+(i+g_mi\,r_{ds})r_{ds}$. Option **(C)**.
+1. The ideal current source is an open circuit for the signal.
+2. $M_1$: gate and source are quiet, so it is only its $r_{ds}$. Voltage at it: $v_x = i\,r_{ds}$.
+3. This lifts the source of $M_2$. Its gate is quiet. So $v_{gs} = -i\,r_{ds}$: $M_2$ wants to carry less.
+4. The current i has to flow anyway. So through its own $r_{ds}$ flows more: $i(1 + g_mr_{ds})$.
+5. $v = i\,r_{ds} + i\,r_{ds}(1 + g_mr_{ds})$.
+6. $R_{out} = $ **$g_mr_{ds}^2 + 2r_{ds}$**, option **(C)**.
 
 ### Why not the others
-- **(A)** just in series. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $2r_{ds}$ is the main trap: two resistances in series. The action of $M_2$ is forgotten.
+- **(D)** infinity is true for the current source alone. But the transistors lie beside it.
+- **(B)** $\dfrac{1}{g_m} + r_{ds}$ takes $M_2$ as a diode.
+
+With numbers: $r_{ds} = 50$ kΩ, $g_m = 1$ mS: $2500 + 100 = 2600$ kΩ. Fifty times more than one transistor! So cascodes give very good current sources and large gain.
+
+Test with $g_m = 0$: $2r_{ds}$ ✓.
 
 ```remember
-**Cascode ≈ g_m r².**
+Cascode: lower resistance **× g_m r_ds**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -118970,18 +121071,27 @@ A cascode: the upper transistor shields the lower one. A push at the output lift
 ', solution_md = '**Answer: (C) $g_m r_{ds}^2 + 2r_{ds}$.**
 
 ### The idea
-A cascode: the upper transistor shields the lower one. A push at the output lifts the middle node a bit; M₂ answers by closing: so the resistance is multiplied.
+Two transistors, one standing on the other: a **cascode**. We look for the output resistance. Method: input signal zero, push a test current i into the output, find the voltage.
 
 ### This question, step by step
-1. Middle: $i\,r_{ds}$; so M₂''s gate voltage is $-i\,r_{ds}$
-2. $v = i\,r_{ds}+(i+g_mi\,r_{ds})r_{ds}$. Option **(C)**.
+1. The ideal current source is an open circuit for the signal.
+2. $M_1$: gate and source are quiet, so it is only its $r_{ds}$. Voltage at it: $v_x = i\,r_{ds}$.
+3. This lifts the source of $M_2$. Its gate is quiet. So $v_{gs} = -i\,r_{ds}$: $M_2$ wants to carry less.
+4. The current i has to flow anyway. So through its own $r_{ds}$ flows more: $i(1 + g_mr_{ds})$.
+5. $v = i\,r_{ds} + i\,r_{ds}(1 + g_mr_{ds})$.
+6. $R_{out} = $ **$g_mr_{ds}^2 + 2r_{ds}$**, option **(C)**.
 
 ### Why not the others
-- **(A)** just in series. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $2r_{ds}$ is the main trap: two resistances in series. The action of $M_2$ is forgotten.
+- **(D)** infinity is true for the current source alone. But the transistors lie beside it.
+- **(B)** $\dfrac{1}{g_m} + r_{ds}$ takes $M_2$ as a diode.
+
+With numbers: $r_{ds} = 50$ kΩ, $g_m = 1$ mS: $2500 + 100 = 2600$ kΩ. Fifty times more than one transistor! So cascodes give very good current sources and large gain.
+
+Test with $g_m = 0$: $2r_{ds}$ ✓.
 
 ```remember
-**Cascode ≈ g_m r².**
+Cascode: lower resistance **× g_m r_ds**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

@@ -23576,17 +23576,38 @@ The residue at $z = 1$ (4th order) would need three derivatives. Trick: **all** 
 ', '**Answer: (A) $-\dfrac13 e^{-3x} + K$.**
 
 ### The idea
-Integrate: divide by the −3.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Test: the slope of (A) is $e^{-3x}$ ✓.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+Here the right side contains only x. So just integrate. Integrating an exponential: **divide** by the number in front of x.
+
+### This question, step by step
+1. $y = \displaystyle\int e^{-3x}\,dx = \dfrac{e^{-3x}}{-3} + K$.
+2. $y = $ **$-\dfrac13e^{-3x} + K$**, option **(A)**.
 
 ### Why not the others
-- **(C)** multiplied: that is differentiating. The great trap.
-- **(B)**, **(D)** the power changed.
+- **(C)** $-3e^{-3x}$ multiplies by −3. This is the main trap: that is differentiating.
+- **(B)** has lost the minus in the exponent.
+- **(D)** changes the exponent to −x.
+
+The surest way is to **differentiate the options**. The derivative must be $e^{-3x}$:
+
+- (A): $-\dfrac13\times(-3)e^{-3x} = e^{-3x}$ ✓
+- (B): $-e^{3x}$ ✗
+- (C): $9e^{-3x}$ ✗
+- (D): $3e^{-x}$ ✗
+
+Differentiating is always easier than integrating. For each question "which is the solution?" this is the best way.
+
+What is the constant K for? Each curve can be moved up or down and still has the same slope. A start value, for example y(0) = 0, would fix it: $K = \dfrac13$.
 
 ```remember
-**Check by differentiating.**
+"Which is the solution?" → **differentiate the options**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23594,17 +23615,38 @@ Test: the slope of (A) is $e^{-3x}$ ✓.
 ', solution_md = '**Answer: (A) $-\dfrac13 e^{-3x} + K$.**
 
 ### The idea
-Integrate: divide by the −3.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Test: the slope of (A) is $e^{-3x}$ ✓.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+Here the right side contains only x. So just integrate. Integrating an exponential: **divide** by the number in front of x.
+
+### This question, step by step
+1. $y = \displaystyle\int e^{-3x}\,dx = \dfrac{e^{-3x}}{-3} + K$.
+2. $y = $ **$-\dfrac13e^{-3x} + K$**, option **(A)**.
 
 ### Why not the others
-- **(C)** multiplied: that is differentiating. The great trap.
-- **(B)**, **(D)** the power changed.
+- **(C)** $-3e^{-3x}$ multiplies by −3. This is the main trap: that is differentiating.
+- **(B)** has lost the minus in the exponent.
+- **(D)** changes the exponent to −x.
+
+The surest way is to **differentiate the options**. The derivative must be $e^{-3x}$:
+
+- (A): $-\dfrac13\times(-3)e^{-3x} = e^{-3x}$ ✓
+- (B): $-e^{3x}$ ✗
+- (C): $9e^{-3x}$ ✗
+- (D): $3e^{-x}$ ✗
+
+Differentiating is always easier than integrating. For each question "which is the solution?" this is the best way.
+
+What is the constant K for? Each curve can be moved up or down and still has the same slope. A start value, for example y(0) = 0, would fix it: $K = \dfrac13$.
 
 ```remember
-**Check by differentiating.**
+"Which is the solution?" → **differentiate the options**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23638,17 +23680,33 @@ Which one of the following options is correct?
 ', '**Answer: (A) It is a linear differential equation.**
 
 ### The idea
-y, y′, y″ stand alone, first power. t may be anywhere.
+An equation is **linear** if the unknown and its derivatives appear only to the first power, never multiplied with each other and never inside another function. What the time t does is not important: $t^2$, $\cos t$, $e^t$ as factors are allowed.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. y, y'', y'''' stand to the first power. No products among them. **Linear** ✓.
+2. The factors $t^2$, $7t$, $8t$ change with time: so it is time-**varying**.
+3. There is only one variable, t: an **ordinary** equation, not a partial one.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** because of t² and sin t? No. The great trap.
-- **(C)** the coefficients change with t. **(D)** only one variable.
+- **(B)** nonlinear is the main trap: one sees $t^2$ and $\sin t$. But these contain the time, not y.
+- **(C)** time-invariant would need constant factors, such as $2y'''' + 7y'' + 8y$.
+- **(D)** "second-order" is right, "partial" is wrong. Partial equations have two variables, for example place and time: $\dfrac{\partial^2u}{\partial x^2} = \dfrac{\partial u}{\partial t}$.
+
+Three separate questions can be asked about each equation:
+
+| Question | Look at |
+|---|---|
+| linear? | how y appears |
+| time-invariant? | whether the factors contain t |
+| ordinary or partial? | how many variables |
+
+They have nothing to do with each other.
+
+Is it a Cauchy-Euler equation? Nearly: this would have 8y at the end, not 8ty.
 
 ```remember
-**Linear: about y. Time-invariant: about the coefficients.**
+Factor with **t**: time-varying. Factor with **y**: nonlinear.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23660,17 +23718,33 @@ Which one of the following options is correct?
 ', solution_md = '**Answer: (A) It is a linear differential equation.**
 
 ### The idea
-y, y′, y″ stand alone, first power. t may be anywhere.
+An equation is **linear** if the unknown and its derivatives appear only to the first power, never multiplied with each other and never inside another function. What the time t does is not important: $t^2$, $\cos t$, $e^t$ as factors are allowed.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. y, y'', y'''' stand to the first power. No products among them. **Linear** ✓.
+2. The factors $t^2$, $7t$, $8t$ change with time: so it is time-**varying**.
+3. There is only one variable, t: an **ordinary** equation, not a partial one.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** because of t² and sin t? No. The great trap.
-- **(C)** the coefficients change with t. **(D)** only one variable.
+- **(B)** nonlinear is the main trap: one sees $t^2$ and $\sin t$. But these contain the time, not y.
+- **(C)** time-invariant would need constant factors, such as $2y'''' + 7y'' + 8y$.
+- **(D)** "second-order" is right, "partial" is wrong. Partial equations have two variables, for example place and time: $\dfrac{\partial^2u}{\partial x^2} = \dfrac{\partial u}{\partial t}$.
+
+Three separate questions can be asked about each equation:
+
+| Question | Look at |
+|---|---|
+| linear? | how y appears |
+| time-invariant? | whether the factors contain t |
+| ordinary or partial? | how many variables |
+
+They have nothing to do with each other.
+
+Is it a Cauchy-Euler equation? Nearly: this would have 8y at the end, not 8ty.
 
 ```remember
-**Linear: about y. Time-invariant: about the coefficients.**
+Factor with **t**: time-varying. Factor with **y**: nonlinear.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23697,36 +23771,54 @@ Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following differential equations is/are nonlinear?', 'Which of the following differential equations is/are nonlinear?
-', '**Answer: (B, D) the second and the fourth.**
+', '**Answer: (B), (D).**
 
 ### The idea
-Look only at x and its slope. x times slope, or slope in an exponent: not linear.
+An equation is **linear** if the unknown and its derivatives appear only to the first power, never multiplied with each other and never inside another function. What the time t does is not important: $t^2$, $\cos t$, $e^t$ as factors are allowed.
 
-### This question
-(B): $x\,\dot x$. (D): $e^{\dot x}$. 
+### This question, step by step
+1. (A) $t\,x + x'' = t^2e^t$: x and x'' to the first power. The factors contain only t. Linear.
+2. (B) $\dfrac12e^t + x\,x'' = 0$: x **times** x''. **Nonlinear** ✓.
+3. (C) $x\cos t - x''\sin t = 1$: factors only with t. Linear.
+4. (D) $x + e^{x''} = 1$: the derivative stands **inside** an exponential. **Nonlinear** ✓.
+5. Options **(B)** and **(D)**.
 
 ### Why not the others
-- **(A)**, **(C)** t may do what it likes: $te^t$, cos t. The great trap.
+- (A) and (C) are the main trap: $t^2e^t$, $\cos t$ and $\sin t$ look "crooked". But they contain only the time, not the unknown. They make the equation time-varying, not nonlinear.
+- "is/are": more than one can be right. For such questions there are no part marks for a wrong extra tick. So test each option by itself.
+
+A practical test: cover all t-terms with your finger. What is left of x? If you see only x, x'', x'''' standing alone, it is linear.
+
+Why does it matter? For linear equations the sum of two solutions is again a solution, and there are formulas. For nonlinear ones each case is a new adventure. (B) can still be solved: $x\,dx = -\frac12e^t\,dt$.
 
 ```remember
-**Linear: x and its slopes alone, to the first power.**
+Look at the **unknown**, not at the time.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following differential equations is/are nonlinear?'), stem_md = 'Which of the following differential equations is/are nonlinear?
-', solution_md = '**Answer: (B, D) the second and the fourth.**
+', solution_md = '**Answer: (B), (D).**
 
 ### The idea
-Look only at x and its slope. x times slope, or slope in an exponent: not linear.
+An equation is **linear** if the unknown and its derivatives appear only to the first power, never multiplied with each other and never inside another function. What the time t does is not important: $t^2$, $\cos t$, $e^t$ as factors are allowed.
 
-### This question
-(B): $x\,\dot x$. (D): $e^{\dot x}$. 
+### This question, step by step
+1. (A) $t\,x + x'' = t^2e^t$: x and x'' to the first power. The factors contain only t. Linear.
+2. (B) $\dfrac12e^t + x\,x'' = 0$: x **times** x''. **Nonlinear** ✓.
+3. (C) $x\cos t - x''\sin t = 1$: factors only with t. Linear.
+4. (D) $x + e^{x''} = 1$: the derivative stands **inside** an exponential. **Nonlinear** ✓.
+5. Options **(B)** and **(D)**.
 
 ### Why not the others
-- **(A)**, **(C)** t may do what it likes: $te^t$, cos t. The great trap.
+- (A) and (C) are the main trap: $t^2e^t$, $\cos t$ and $\sin t$ look "crooked". But they contain only the time, not the unknown. They make the equation time-varying, not nonlinear.
+- "is/are": more than one can be right. For such questions there are no part marks for a wrong extra tick. So test each option by itself.
+
+A practical test: cover all t-terms with your finger. What is left of x? If you see only x, x'', x'''' standing alone, it is linear.
+
+Why does it matter? For linear equations the sum of two solutions is again a solution, and there are formulas. For nonlinear ones each case is a new adventure. (B) can still be solved: $x\,dx = -\frac12e^t\,dt$.
 
 ```remember
-**Linear: x and its slopes alone, to the first power.**
+Look at the **unknown**, not at the time.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23768,17 +23860,26 @@ If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1
 ', '**Answer: (A) 2.**
 
 ### The idea
-First the second equation, then the first.
+Two equations, one after the other: r feeds $x_2$, and $x_2$ feeds $x_1$. So start at the end of the chain that is known, with r.
 
-### This question
-$x_2 = t$; $\dot x_1 = 2t$: $x_1 = 1+t^2 = 2$. Option **(A)**.
+### This question, step by step
+1. $\dot x_2 = 1$, start 0: $x_2 = t$.
+2. $\dot x_1 = 2t$: $x_1 = t^2 + C$. Start: $x_1(0) = 1$, so $C = 1$.
+3. $x_1(1) = 1 + 1 = $ **2**, option **(A)**.
 
 ### Why not the others
-- **(B)** forgets the start or the growth. The great trap.
-- **(C)**: $1+2t$. **(D)** no.
+- **(B) 1** forgets the start value 1. This is the main trap.
+- **(C) 3** treats $x_2$ as constant 1: $1 + 2t$.
+- **(D) 0** has no base.
+
+A picture: $x_2$ is the speed, $x_1$ the way (times 2), r the acceleration. A car starts from rest with constant acceleration. The speed grows in a straight line, the way like a parabola. It started at the mark 1.
+
+This is the state-space form of a double integrator: $A = \begin{bmatrix}0 & 2\\0 & 0\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$. With the matrix formula $e^{At}$ one gets the same, but with more writing. If the matrix has zeros below the diagonal and on it, simply integrate step by step.
+
+GATE likes this in mathematics, control and signals alike.
 
 ```remember
-**Feed from the end of the chain.**
+Chain: solve the **last** equation first. Do not forget the start value.
 ```
 ', 'READY', 'NAT', 2, 2, 2, 'UNVERIFIED', 'gate-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23794,17 +23895,26 @@ If $r(t) = \begin{cases} 1, & t \ge 0 \\ 0, & t < 0 \end{cases}$, then at $t = 1
 ', solution_md = '**Answer: (A) 2.**
 
 ### The idea
-First the second equation, then the first.
+Two equations, one after the other: r feeds $x_2$, and $x_2$ feeds $x_1$. So start at the end of the chain that is known, with r.
 
-### This question
-$x_2 = t$; $\dot x_1 = 2t$: $x_1 = 1+t^2 = 2$. Option **(A)**.
+### This question, step by step
+1. $\dot x_2 = 1$, start 0: $x_2 = t$.
+2. $\dot x_1 = 2t$: $x_1 = t^2 + C$. Start: $x_1(0) = 1$, so $C = 1$.
+3. $x_1(1) = 1 + 1 = $ **2**, option **(A)**.
 
 ### Why not the others
-- **(B)** forgets the start or the growth. The great trap.
-- **(C)**: $1+2t$. **(D)** no.
+- **(B) 1** forgets the start value 1. This is the main trap.
+- **(C) 3** treats $x_2$ as constant 1: $1 + 2t$.
+- **(D) 0** has no base.
+
+A picture: $x_2$ is the speed, $x_1$ the way (times 2), r the acceleration. A car starts from rest with constant acceleration. The speed grows in a straight line, the way like a parabola. It started at the mark 1.
+
+This is the state-space form of a double integrator: $A = \begin{bmatrix}0 & 2\\0 & 0\end{bmatrix}$, $B = \begin{bmatrix}0\\1\end{bmatrix}$. With the matrix formula $e^{At}$ one gets the same, but with more writing. If the matrix has zeros below the diagonal and on it, simply integrate step by step.
+
+GATE likes this in mathematics, control and signals alike.
 
 ```remember
-**Feed from the end of the chain.**
+Chain: solve the **last** equation first. Do not forget the start value.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23836,16 +23946,33 @@ $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text
 ', '**Answer: (A) 0.50.**
 
 ### The idea
-α is tiny: in the whole second hardly anything changes. The slope stays about ½.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$\tfrac12\cdot1 \approx 0.4963$: 0.50. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+The right side contains only t. So y(1) is the area under the curve from 0 to 1. The integral has no nice formula. But look at the number: α = 0.01 is tiny.
+
+### This question, step by step
+1. At t = 0: $\dfrac{1}{2} = 0.5$.
+2. At t = 1: $\dfrac{e^{-0.01}}{2.01} = \dfrac{0.990}{2.01} = 0.4926$.
+3. The function hardly changes. Mean: about 0.496. Times the width 1: 0.496.
+4. Rounded to two decimals: **0.50**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to search for a formula: there is none.
+- **(B) 0.99** is only $e^{-0.01}$: the 2 below is forgotten.
+- **(C) 0.25** would divide twice by 2.
+- **(D) 0.37** is $e^{-1}$: α taken as 1. This is a trap for a hasty reader.
+
+"Numerically obtained" sounds like much work (Euler, Runge-Kutta). One could do that. But since the right side does not contain y, all these methods are just ways to find an area. The trapezoidal rule with a single step gives $\dfrac{0.5 + 0.4926}{2} = 0.4963$. The exact value is also 0.4963.
+
+So before you start a long method, look how strongly the function changes. If the question asks only for two decimals, a rough way is often enough.
 
 ```remember
-**Small α: put 0, see what is left.**
+Small α: the function is **nearly constant**. Area = height × width.
 ```
 ', 'READY', 'NAT', 0.49, 0.51, 2, 'UNVERIFIED', 'gate-2023-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23855,16 +23982,33 @@ $$\frac{dy}{dt} = \frac{e^{-\alpha t}}{2 + \alpha t}, \qquad \alpha = 0.01 \text
 ', solution_md = '**Answer: (A) 0.50.**
 
 ### The idea
-α is tiny: in the whole second hardly anything changes. The slope stays about ½.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$\tfrac12\cdot1 \approx 0.4963$: 0.50. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+The right side contains only t. So y(1) is the area under the curve from 0 to 1. The integral has no nice formula. But look at the number: α = 0.01 is tiny.
+
+### This question, step by step
+1. At t = 0: $\dfrac{1}{2} = 0.5$.
+2. At t = 1: $\dfrac{e^{-0.01}}{2.01} = \dfrac{0.990}{2.01} = 0.4926$.
+3. The function hardly changes. Mean: about 0.496. Times the width 1: 0.496.
+4. Rounded to two decimals: **0.50**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to search for a formula: there is none.
+- **(B) 0.99** is only $e^{-0.01}$: the 2 below is forgotten.
+- **(C) 0.25** would divide twice by 2.
+- **(D) 0.37** is $e^{-1}$: α taken as 1. This is a trap for a hasty reader.
+
+"Numerically obtained" sounds like much work (Euler, Runge-Kutta). One could do that. But since the right side does not contain y, all these methods are just ways to find an area. The trapezoidal rule with a single step gives $\dfrac{0.5 + 0.4926}{2} = 0.4963$. The exact value is also 0.4963.
+
+So before you start a long method, look how strongly the function changes. If the question asks only for two decimals, a rough way is often enough.
 
 ```remember
-**Small α: put 0, see what is left.**
+Small α: the function is **nearly constant**. Area = height × width.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.49, nat_max = 0.51, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23898,16 +24042,36 @@ is
 ', '**Answer: (D) $x = \dfrac{t}{2}$.**
 
 ### The idea
-The left side is the slope of t · x.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$tx = \dfrac{t^2}{2}+c$; x(1) = ½: c = 0. Option **(D)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+Look at the left side: $t\,x'' + x$. This is exactly the product rule for $t\cdot x$: $(t\,x)'' = t\,x'' + x$. If you see this, the work is already done.
+
+### This question, step by step
+1. $(t\,x)'' = t$.
+2. Integrate: $t\,x = \dfrac{t^2}{2} + C$.
+3. $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
+4. $x = \dfrac t2$, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** all give ½ at t = 1. The great trap: the start value alone decides nothing.
+- All four options give 0.5 at t = 1! So the start value alone decides nothing. This is the main trap.
+- So put them into the equation:
+  - (D): $t\times\dfrac12 + \dfrac t2 = t$ ✓
+  - (A): $t\times1 + t - \dfrac12 = 2t - \dfrac12$ ✗
+  - (B): $2t^2 + t^2 - \dfrac12$ ✗
+  - (C): $t^2 + \dfrac{t^2}{2}$ ✗
+
+With the general method: divide by t: $x'' + \dfrac1tx = 1$. Factor: $e^{\int\frac1t dt} = t$. This brings one back to the given form.
+
+The product rule in reverse is worth seeing at once. It saves the whole long method.
 
 ```remember
-**Put the option into the equation.**
+See **t·x'' + x** → it is $(t\,x)''$.
 ```
 
 *Official key: D.*
@@ -23921,16 +24085,36 @@ is
 ', solution_md = '**Answer: (D) $x = \dfrac{t}{2}$.**
 
 ### The idea
-The left side is the slope of t · x.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$tx = \dfrac{t^2}{2}+c$; x(1) = ½: c = 0. Option **(D)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+Look at the left side: $t\,x'' + x$. This is exactly the product rule for $t\cdot x$: $(t\,x)'' = t\,x'' + x$. If you see this, the work is already done.
+
+### This question, step by step
+1. $(t\,x)'' = t$.
+2. Integrate: $t\,x = \dfrac{t^2}{2} + C$.
+3. $x(1) = 0.5$: $0.5 = 0.5 + C$, so $C = 0$.
+4. $x = \dfrac t2$, option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** all give ½ at t = 1. The great trap: the start value alone decides nothing.
+- All four options give 0.5 at t = 1! So the start value alone decides nothing. This is the main trap.
+- So put them into the equation:
+  - (D): $t\times\dfrac12 + \dfrac t2 = t$ ✓
+  - (A): $t\times1 + t - \dfrac12 = 2t - \dfrac12$ ✗
+  - (B): $2t^2 + t^2 - \dfrac12$ ✗
+  - (C): $t^2 + \dfrac{t^2}{2}$ ✗
+
+With the general method: divide by t: $x'' + \dfrac1tx = 1$. Factor: $e^{\int\frac1t dt} = t$. This brings one back to the given form.
+
+The product rule in reverse is worth seeing at once. It saves the whole long method.
 
 ```remember
-**Put the option into the equation.**
+See **t·x'' + x** → it is $(t\,x)''$.
 ```
 
 *Official key: D.*
@@ -23962,17 +24146,34 @@ $tx = \dfrac{t^2}{2}+c$; x(1) = ½: c = 0. Option **(D)**.
 ', '**Answer: (A) 1.65.**
 
 ### The idea
-$\dot i = +0.2i$: it grows. Going back, it must be smaller.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$10e^{-1.8} = 1.65$. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+$i'' = +0.2\,i$: the more there is, the faster it **grows**. Bring the −0.2i to the other side, then the sign is clear.
+
+### This question, step by step
+1. $i(t) = i(4)\,e^{0.2(t - 4)}$.
+2. $t = -5$: $t - 4 = -9$. $e^{-1.8} = 0.1653$.
+3. $10\times0.1653 = $ **1.65**, option **(A)** (official range 1.6 to 1.7).
 
 ### Why not the others
-- **(B) 60.5** the sign. The great trap.
-- **(C)**, **(D)** wrong time.
+- **(B) 60.50** uses $e^{+1.8}$: wrong sign. This is the main trap. Think: it grows with time, so at an **earlier** time it was smaller than 10.
+- **(C) 4.07** is $10e^{-0.9}$: half of the way.
+- **(D) 0.37** is $e^{-1}$.
+
+One needs no $i(0)$. The formula works from each known point: value there × $e^{k\times\text{time difference}}$. Those who first calculate $i(0) = 4.49$ get the same, but with one more rounding.
+
+Without a calculator: $e^{-1.8} = e^{-2}\times e^{0.2} = 0.1353\times1.221 = 0.165$ ✓.
+
+A growing current by itself is strange for a circuit. It would need a source of energy, for example a negative resistance. The question is only mathematics.
 
 ```remember
-**From 4 to −5: 9 seconds.**
+$i(t) = i(t_0)\,e^{k(t - t_0)}$. Test: growing or falling?
 ```
 
 *Official key: 1.6 to 1.7.*
@@ -23982,17 +24183,34 @@ $10e^{-1.8} = 1.65$. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.65.**
 
 ### The idea
-$\dot i = +0.2i$: it grows. Going back, it must be smaller.
+How to handle a first-order equation: look at its form first.
 
-### This question
-$10e^{-1.8} = 1.65$. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+$i'' = +0.2\,i$: the more there is, the faster it **grows**. Bring the −0.2i to the other side, then the sign is clear.
+
+### This question, step by step
+1. $i(t) = i(4)\,e^{0.2(t - 4)}$.
+2. $t = -5$: $t - 4 = -9$. $e^{-1.8} = 0.1653$.
+3. $10\times0.1653 = $ **1.65**, option **(A)** (official range 1.6 to 1.7).
 
 ### Why not the others
-- **(B) 60.5** the sign. The great trap.
-- **(C)**, **(D)** wrong time.
+- **(B) 60.50** uses $e^{+1.8}$: wrong sign. This is the main trap. Think: it grows with time, so at an **earlier** time it was smaller than 10.
+- **(C) 4.07** is $10e^{-0.9}$: half of the way.
+- **(D) 0.37** is $e^{-1}$.
+
+One needs no $i(0)$. The formula works from each known point: value there × $e^{k\times\text{time difference}}$. Those who first calculate $i(0) = 4.49$ get the same, but with one more rounding.
+
+Without a calculator: $e^{-1.8} = e^{-2}\times e^{0.2} = 0.1353\times1.221 = 0.165$ ✓.
+
+A growing current by itself is strange for a circuit. It would need a source of energy, for example a negative resistance. The question is only mathematics.
 
 ```remember
-**From 4 to −5: 9 seconds.**
+$i(t) = i(t_0)\,e^{k(t - t_0)}$. Test: growing or falling?
 ```
 
 *Official key: 1.6 to 1.7.*
@@ -24026,17 +24244,36 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
 ', '**Answer: (A) 0.886.**
 
 ### The idea
-A particular solution plus $Ce^{-x}$.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Try $2x-2$ ✓. $C = 3$. At ln 2: $1.386-2+1.5 = 0.886$. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+$y'' + y = 2x$: P = 1, so the factor is $e^x$.
+
+There is a faster way: guess. The right side is a straight line. So one solution is also a straight line, $y = ax + b$. Then add the solution without right side, $Ce^{-x}$.
+
+### This question, step by step
+1. Put $y = ax + b$ in: $a + ax + b = 2x$. So $a = 2$, $b = -2$.
+2. $y = 2x - 2 + Ce^{-x}$.
+3. $y(0) = 1$: $-2 + C = 1$, $C = 3$.
+4. $x = \ln2$: $e^{-x} = \dfrac12$. $y = 1.386 - 2 + 1.5 = $ **0.886**, option **(A)** (official range 0.8774 to 0.8952).
 
 ### Why not the others
-- **(C) 1.886** the great trap: slip by 1.
-- **(D)** ln 2. **(B)** no.
+- **(C) 1.886** forgets the −2: $y = 2x + e^{-x}$. This is the main trap.
+- **(B) 0.500** takes only $e^{-x}$.
+- **(D) 0.693** is ln 2 itself.
+
+### Check
+$y'' = 2 - 3e^{-x} = 0.5$. $2x - y = 1.386 - 0.886 = 0.5$ ✓.
+
+After a long time $e^{-x}$ is gone and y follows the line $2x - 2$. It runs behind 2x by a constant 2. In control engineering this is the steady-state error of a first-order system with a ramp at the input: slope × time constant = 2 × 1.
 
 ```remember
-$e^{-\ln2} = \tfrac12$.
+Right side a line: **guess a line**, then add $Ce^{-x}$.
 ```
 
 *Official key: 0.8774 to 0.8952.*
@@ -24048,17 +24285,36 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
 ', solution_md = '**Answer: (A) 0.886.**
 
 ### The idea
-A particular solution plus $Ce^{-x}$.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Try $2x-2$ ✓. $C = 3$. At ln 2: $1.386-2+1.5 = 0.886$. Option **(A)**.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+$y'' + y = 2x$: P = 1, so the factor is $e^x$.
+
+There is a faster way: guess. The right side is a straight line. So one solution is also a straight line, $y = ax + b$. Then add the solution without right side, $Ce^{-x}$.
+
+### This question, step by step
+1. Put $y = ax + b$ in: $a + ax + b = 2x$. So $a = 2$, $b = -2$.
+2. $y = 2x - 2 + Ce^{-x}$.
+3. $y(0) = 1$: $-2 + C = 1$, $C = 3$.
+4. $x = \ln2$: $e^{-x} = \dfrac12$. $y = 1.386 - 2 + 1.5 = $ **0.886**, option **(A)** (official range 0.8774 to 0.8952).
 
 ### Why not the others
-- **(C) 1.886** the great trap: slip by 1.
-- **(D)** ln 2. **(B)** no.
+- **(C) 1.886** forgets the −2: $y = 2x + e^{-x}$. This is the main trap.
+- **(B) 0.500** takes only $e^{-x}$.
+- **(D) 0.693** is ln 2 itself.
+
+### Check
+$y'' = 2 - 3e^{-x} = 0.5$. $2x - y = 1.386 - 0.886 = 0.5$ ✓.
+
+After a long time $e^{-x}$ is gone and y follows the line $2x - 2$. It runs behind 2x by a constant 2. In control engineering this is the steady-state error of a first-order system with a ramp at the input: slope × time constant = 2 × 1.
 
 ```remember
-$e^{-\ln2} = \tfrac12$.
+Right side a line: **guess a line**, then add $Ce^{-x}$.
 ```
 
 *Official key: 0.8774 to 0.8952.*
@@ -24090,16 +24346,31 @@ $e^{-\ln2} = \tfrac12$.
 ', '**Answer: (A) $(-2, 2)$.**
 
 ### The idea
-At t = ±9 the first coefficient is 0: there the equation breaks. The interval must hold the start (1) and stay away from ±9.
+Bring the equation into the form $y'' + P\,y = Q$. A unique solution is certain on each interval that
 
-### This question
-Only (−2, 2). Option **(A)**.
+- contains the **start point**, and
+- on which P and Q have **no break**.
+
+Where would they break? Where one divides by zero.
+
+### This question, step by step
+1. Divide: $y'' + \dfrac{5t}{t^2 - 81}y = \dfrac{\sin t}{t^2 - 81}$.
+2. $t^2 - 81 = 0$ at $t = \pm9$. There are the breaks.
+3. The start point 1 lies between −9 and 9. So each interval inside (−9, 9) with 1 in it is allowed.
+4. $(-2, 2)$: inside ✓, contains 1 ✓. Option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** cross −9 or 9. The great trap: "the widest is best".
+- **(B)** (−10, 10) contains both breaks. **(C)** (−10, 2) contains −9. **(D)** (0, 10) contains 9.
+- The main trap is to look for the largest interval. The largest would be (−9, 9). It is not offered. But a smaller one inside is just as right.
+
+What happens at t = 9? The factor before y'' is zero. So the equation says nothing about the slope there. Solutions may run to infinity, or several may meet.
+
+The sine and the 2π do not matter. They only fill the question.
+
+No solution has to be calculated. Such "existence" questions are always decided by the zeros of the leading factor.
 
 ```remember
-**Divide by the first coefficient: where is it 0?**
+Zeros of the factor before **y''** are walls. Stay on the side of the start point.
 ```
 
 *Official key: A.*
@@ -24109,16 +24380,31 @@ Only (−2, 2). Option **(A)**.
 ', solution_md = '**Answer: (A) $(-2, 2)$.**
 
 ### The idea
-At t = ±9 the first coefficient is 0: there the equation breaks. The interval must hold the start (1) and stay away from ±9.
+Bring the equation into the form $y'' + P\,y = Q$. A unique solution is certain on each interval that
 
-### This question
-Only (−2, 2). Option **(A)**.
+- contains the **start point**, and
+- on which P and Q have **no break**.
+
+Where would they break? Where one divides by zero.
+
+### This question, step by step
+1. Divide: $y'' + \dfrac{5t}{t^2 - 81}y = \dfrac{\sin t}{t^2 - 81}$.
+2. $t^2 - 81 = 0$ at $t = \pm9$. There are the breaks.
+3. The start point 1 lies between −9 and 9. So each interval inside (−9, 9) with 1 in it is allowed.
+4. $(-2, 2)$: inside ✓, contains 1 ✓. Option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** cross −9 or 9. The great trap: "the widest is best".
+- **(B)** (−10, 10) contains both breaks. **(C)** (−10, 2) contains −9. **(D)** (0, 10) contains 9.
+- The main trap is to look for the largest interval. The largest would be (−9, 9). It is not offered. But a smaller one inside is just as right.
+
+What happens at t = 9? The factor before y'' is zero. So the equation says nothing about the slope there. Solutions may run to infinity, or several may meet.
+
+The sine and the 2π do not matter. They only fill the question.
+
+No solution has to be calculated. Such "existence" questions are always decided by the zeros of the leading factor.
 
 ```remember
-**Divide by the first coefficient: where is it 0?**
+Zeros of the factor before **y''** are walls. Stay on the side of the start point.
 ```
 
 *Official key: A.*
@@ -24150,17 +24436,36 @@ Only (−2, 2). Option **(A)**.
 ', '**Answer: (A) $x(t) = x_0 e^{-3t}$.**
 
 ### The idea
-What falls in proportion to itself, falls exponentially.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Test: slope = −3 times itself ✓.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+The equation says in words: the speed of change is −3 times the present value. The more there is, the faster it falls. Such things always fall exponentially: a hot cup of tea, a capacitor, radioactivity.
+
+### This question, step by step
+1. Form $x'' = kx$ with $k = -3$.
+2. $x(t) = $ **$x_0e^{-3t}$**, option **(A)**.
 
 ### Why not the others
-- **(C)** the 3 as time constant. The great trap: it is the rate.
-- **(B)** constant. **(D)** no.
+- **(C)** $e^{-t/3}$ mixes the factor and the time constant. This is the main trap. The time constant is $\dfrac13$ s, so $e^{-t/(1/3)} = e^{-3t}$.
+- **(B)** $e^{-3}$ contains no t: a constant. Its derivative is zero.
+- **(D)** $e^{-t}$ has lost the 3.
+
+### Check
+Differentiate (A): $-3x_0e^{-3t} = -3x$ ✓. At t = 0: $x_0$ ✓.
+
+How fast does it fall? After $\dfrac13$ s 37% are left, after 1 s 5%.
+
+In control engineering this is a pole at −3. The further left the pole, the faster the end. With +3 instead of −3 it would grow without limit: unstable.
+
+All start values give the same shape, only larger or smaller. That is the sign of a linear equation.
 
 ```remember
-**ẋ = −ax: e^(−at), τ = 1/a.**
+$x'' = kx$ → **$x_0e^{kt}$**. The factor goes straight into the exponent.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24168,17 +24473,36 @@ Test: slope = −3 times itself ✓.
 ', solution_md = '**Answer: (A) $x(t) = x_0 e^{-3t}$.**
 
 ### The idea
-What falls in proportion to itself, falls exponentially.
+How to handle a first-order equation: look at its form first.
 
-### This question
-Test: slope = −3 times itself ✓.
+| Form | Way |
+|---|---|
+| $y'' = f(t)$ | just integrate |
+| $y'' = ky$ | $y = y_0e^{kt}$ |
+| $y'' + Py = Q$ | multiply by $e^{\int P\,dt}$, then the left side is one derivative |
+
+The equation says in words: the speed of change is −3 times the present value. The more there is, the faster it falls. Such things always fall exponentially: a hot cup of tea, a capacitor, radioactivity.
+
+### This question, step by step
+1. Form $x'' = kx$ with $k = -3$.
+2. $x(t) = $ **$x_0e^{-3t}$**, option **(A)**.
 
 ### Why not the others
-- **(C)** the 3 as time constant. The great trap: it is the rate.
-- **(B)** constant. **(D)** no.
+- **(C)** $e^{-t/3}$ mixes the factor and the time constant. This is the main trap. The time constant is $\dfrac13$ s, so $e^{-t/(1/3)} = e^{-3t}$.
+- **(B)** $e^{-3}$ contains no t: a constant. Its derivative is zero.
+- **(D)** $e^{-t}$ has lost the 3.
+
+### Check
+Differentiate (A): $-3x_0e^{-3t} = -3x$ ✓. At t = 0: $x_0$ ✓.
+
+How fast does it fall? After $\dfrac13$ s 37% are left, after 1 s 5%.
+
+In control engineering this is a pole at −3. The further left the pole, the faster the end. With +3 instead of −3 it would grow without limit: unstable.
+
+All start values give the same shape, only larger or smaller. That is the sign of a linear equation.
 
 ```remember
-**ẋ = −ax: e^(−at), τ = 1/a.**
+$x'' = kx$ → **$x_0e^{kt}$**. The factor goes straight into the exponent.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24212,17 +24536,37 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
 ', '**Answer: (C) $\frac13\sin 3t + \cos 3t$.**
 
 ### The idea
-A free swing with ω = 3.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Start 1 ✓; slope $\tfrac13\cdot3 = 1$ ✓. Option **(C)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+$x'''' = -9x$: the acceleration is always directed back to the middle. This is a swing without friction. The roots are $\pm j3$, so sine and cosine with 3t, and no exponential.
+
+### This question, step by step
+1. $x = C_1\cos3t + C_2\sin3t$.
+2. $x(0) = C_1 = 1$.
+3. $x''(0) = 3C_2 = 1$, so $C_2 = \dfrac13$.
+4. **$\dfrac13\sin3t + \cos3t$**, option **(C)**.
 
 ### Why not the others
-- **(D)**, **(B)** the right start, but t or ⅔ do not swing. The great trap.
-- **(A)** no.
+- **(B)** $\sin3t + \dfrac13\cos3t + \dfrac23$: the factors are exchanged, and a constant is added so that x(0) = 1. This is the main trap. A constant does not solve $x'''' = -9x$.
+- **(D)** $\cos3t + t$: right at the start, but t grows without end.
+- **(A)** is a polynomial: its second derivative is 2, not $-9x$.
+
+Why the $\dfrac13$? Differentiating $\sin3t$ brings a 3 out. To have the start speed 1, one must take a third.
+
+Size of the swing: $\sqrt{1 + \dfrac19} = 1.054$. Period: $\dfrac{2\pi}{3} = 2.09$ s.
+
+The same equation stands for a coil and a capacitor without resistance: $\omega^2 = \dfrac{1}{LC} = 9$.
 
 ```remember
-**The slope brings a factor 3: so ⅓.**
+Sine part = **start speed ÷ ω**. Cosine part = start value.
 ```
 
 *Official key: C.*
@@ -24236,17 +24580,37 @@ with initial conditions $x(0) = 1$ and $\left.\dfrac{dx}{dt}\right|_{t=0} = 1$, 
 ', solution_md = '**Answer: (C) $\frac13\sin 3t + \cos 3t$.**
 
 ### The idea
-A free swing with ω = 3.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Start 1 ✓; slope $\tfrac13\cdot3 = 1$ ✓. Option **(C)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+$x'''' = -9x$: the acceleration is always directed back to the middle. This is a swing without friction. The roots are $\pm j3$, so sine and cosine with 3t, and no exponential.
+
+### This question, step by step
+1. $x = C_1\cos3t + C_2\sin3t$.
+2. $x(0) = C_1 = 1$.
+3. $x''(0) = 3C_2 = 1$, so $C_2 = \dfrac13$.
+4. **$\dfrac13\sin3t + \cos3t$**, option **(C)**.
 
 ### Why not the others
-- **(D)**, **(B)** the right start, but t or ⅔ do not swing. The great trap.
-- **(A)** no.
+- **(B)** $\sin3t + \dfrac13\cos3t + \dfrac23$: the factors are exchanged, and a constant is added so that x(0) = 1. This is the main trap. A constant does not solve $x'''' = -9x$.
+- **(D)** $\cos3t + t$: right at the start, but t grows without end.
+- **(A)** is a polynomial: its second derivative is 2, not $-9x$.
+
+Why the $\dfrac13$? Differentiating $\sin3t$ brings a 3 out. To have the start speed 1, one must take a third.
+
+Size of the swing: $\sqrt{1 + \dfrac19} = 1.054$. Period: $\dfrac{2\pi}{3} = 2.09$ s.
+
+The same equation stands for a coil and a capacitor without resistance: $\omega^2 = \dfrac{1}{LC} = 9$.
 
 ```remember
-**The slope brings a factor 3: so ⅓.**
+Sine part = **start speed ÷ ω**. Cosine part = start value.
 ```
 
 *Official key: C.*
@@ -24278,17 +24642,36 @@ Start 1 ✓; slope $\tfrac13\cdot3 = 1$ ✓. Option **(C)**.
 ', '**Answer: (B) $x(t) = 2e^{-2t} - e^{-4t}$.**
 
 ### The idea
-$m^2+6m+8 = 0$: −2 and −4. Only two options have these.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + 6m + 8 = (m + 2)(m + 4)$. Roots −2 and −4.
+2. $x = C_1e^{-2t} + C_2e^{-4t}$.
+3. $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$, so $C_1 = -2C_2$.
+4. $C_2 = -1$, $C_1 = 2$: **$2e^{-2t} - e^{-4t}$**, option **(B)**.
 
 ### Why not the others
-- **(D)** starts at 3. The great trap.
-- **(A)**, **(C)** −6: no root.
+- **(D)** has the right exponents, but at the start it is 3. This is the main trap for those who only look at the roots.
+- **(A)** and **(C)** contain −6: the 6 of the equation is read as a root.
+
+With the options it goes in two steps: only (B) and (D) have −2 **and** −4. Then t = 0: (B) $2 - 1 = 1$ ✓, (D) 3 ✗. No calculation of constants.
+
+The second start value as a test: $-4 + 4 = 0$ ✓.
+
+What is it in reality? A mass on a spring with strong friction, pulled out by 1 and let go. It creeps back without swinging. The slow part ($e^{-2t}$) decides how long it takes: about 2 s.
+
+In an RLC circuit: $\dfrac RL = 6$, $\dfrac{1}{LC} = 8$, overdamped.
 
 ```remember
-**First roots, then start values.**
+Roots first, then **t = 0** in the options.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24296,17 +24679,36 @@ Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
 ', solution_md = '**Answer: (B) $x(t) = 2e^{-2t} - e^{-4t}$.**
 
 ### The idea
-$m^2+6m+8 = 0$: −2 and −4. Only two options have these.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + 6m + 8 = (m + 2)(m + 4)$. Roots −2 and −4.
+2. $x = C_1e^{-2t} + C_2e^{-4t}$.
+3. $C_1 + C_2 = 1$ and $-2C_1 - 4C_2 = 0$, so $C_1 = -2C_2$.
+4. $C_2 = -1$, $C_1 = 2$: **$2e^{-2t} - e^{-4t}$**, option **(B)**.
 
 ### Why not the others
-- **(D)** starts at 3. The great trap.
-- **(A)**, **(C)** −6: no root.
+- **(D)** has the right exponents, but at the start it is 3. This is the main trap for those who only look at the roots.
+- **(A)** and **(C)** contain −6: the 6 of the equation is read as a root.
+
+With the options it goes in two steps: only (B) and (D) have −2 **and** −4. Then t = 0: (B) $2 - 1 = 1$ ✓, (D) 3 ✗. No calculation of constants.
+
+The second start value as a test: $-4 + 4 = 0$ ✓.
+
+What is it in reality? A mass on a spring with strong friction, pulled out by 1 and let go. It creeps back without swinging. The slow part ($e^{-2t}$) decides how long it takes: about 2 s.
+
+In an RLC circuit: $\dfrac RL = 6$, $\dfrac{1}{LC} = 8$, overdamped.
 
 ```remember
-**First roots, then start values.**
+Roots first, then **t = 0** in the options.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24336,17 +24738,35 @@ Slope at 0: (B): $-4+4 = 0$ ✓. Option **(B)**.
 ', '**Answer: (A) -3.**
 
 ### The idea
-Read the given value apart: $\dfrac{3e-1}{e^3} = 3e^{-2}-e^{-3}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+Here the second value is not a slope but y at t = 1. It is written in a complicated way, so that one gets frightened. Sort it by $e^{-2}$ and $e^{-3}$.
+
+### This question, step by step
+1. $m^2 + 5m + 6 = 0$: −2 and −3. $y = C_1e^{-2t} + C_2e^{-3t}$.
+2. $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e}{e^3} - \dfrac{1}{e^3} = 3e^{-2} - e^{-3}$.
+3. Compare: $C_1 = 3$, $C_2 = -1$. Test: $3 - 1 = 2 = y(0)$ ✓.
+4. $y''(0) = -2\times3 - 3\times(-1) = -6 + 3 = $ **−3**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3** has lost the minus. This is the main trap.
+- **(C) −5** is the wrong sign of the 5 in the equation.
+- **(D) −1** adds only a part.
+
+If one does not see the comparison: two equations, $C_1 + C_2 = 2$ and $C_1e^{-2} + C_2e^{-3} = y(1) = 0.3562$. With the calculator: $C_1 = 3$, $C_2 = -1$. It works too.
+
+A look at the numbers: y starts at 2 and falls at the rate of 3 per second. After 1 s it is at 0.36. That fits: it falls fast at first, then slower.
 
 ```remember
-**Odd-looking values hide the constants.**
+Strange start values: write them as **$e^{m_1}$ and $e^{m_2}$**.
 ```
 
 *Official key: −3.*
@@ -24356,17 +24776,35 @@ So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
 ', solution_md = '**Answer: (A) -3.**
 
 ### The idea
-Read the given value apart: $\dfrac{3e-1}{e^3} = 3e^{-2}-e^{-3}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+Here the second value is not a slope but y at t = 1. It is written in a complicated way, so that one gets frightened. Sort it by $e^{-2}$ and $e^{-3}$.
+
+### This question, step by step
+1. $m^2 + 5m + 6 = 0$: −2 and −3. $y = C_1e^{-2t} + C_2e^{-3t}$.
+2. $y(1) = -\dfrac{1 - 3e}{e^3} = \dfrac{3e}{e^3} - \dfrac{1}{e^3} = 3e^{-2} - e^{-3}$.
+3. Compare: $C_1 = 3$, $C_2 = -1$. Test: $3 - 1 = 2 = y(0)$ ✓.
+4. $y''(0) = -2\times3 - 3\times(-1) = -6 + 3 = $ **−3**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3** has lost the minus. This is the main trap.
+- **(C) −5** is the wrong sign of the 5 in the equation.
+- **(D) −1** adds only a part.
+
+If one does not see the comparison: two equations, $C_1 + C_2 = 2$ and $C_1e^{-2} + C_2e^{-3} = y(1) = 0.3562$. With the calculator: $C_1 = 3$, $C_2 = -1$. It works too.
+
+A look at the numbers: y starts at 2 and falls at the rate of 3 per second. After 1 s it is at 0.36. That fits: it falls fast at first, then slower.
 
 ```remember
-**Odd-looking values hide the constants.**
+Strange start values: write them as **$e^{m_1}$ and $e^{m_2}$**.
 ```
 
 *Official key: −3.*
@@ -24398,17 +24836,36 @@ So $y = 3e^{-2t}-e^{-3t}$ (start 2 ✓). Slope: $-6+3 = -3$. Option **(A)**.
 ', '**Answer: (B) $5e^{-2}$.**
 
 ### The idea
-Double root: $(1+Ct)e^{-t}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-$1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + 2m + 1 = (m + 1)^2$: the root −1 twice. $y = (C_1 + C_2t)e^{-t}$.
+2. $y(0) = C_1 = 1$.
+3. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
+4. $y(2) = (1 + 4)e^{-2} = $ **$5e^{-2}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** $e^{-1}$ at t = 2. The great trap.
-- **(C)**, **(D)** 7: no.
+- **(D)** $7e^{-2}$ would be $C_2 = 3$: one takes the 3 directly. This is the main trap.
+- **(A)** and **(C)** have $e^{-1}$. At t = 2 it must be $e^{-2}$. They fall at once.
+
+A nice short way: call the bracket g(t) = $y\,e^t$. It is a straight line. g(0) = 1, g(1) = 3, so g(2) = 5. Then $y(2) = 5e^{-2}$. Nothing more is needed.
+
+Why does a double root need the factor t? With one exponential alone there is only one constant. Two start values need two constants. $te^{-t}$ is the missing second solution.
+
+In control engineering this is critical damping: the fastest return without overshoot. In the root locus: the point where two poles meet on the real axis.
+
+Value: $5\times0.135 = 0.68$.
 
 ```remember
-**1, 3, 5: rises by 2 each second.**
+Double root: $y\,e^{-mt}$ is a **straight line**.
 ```
 
 *Official key: B.*
@@ -24418,17 +24875,36 @@ $1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
 ', solution_md = '**Answer: (B) $5e^{-2}$.**
 
 ### The idea
-Double root: $(1+Ct)e^{-t}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-$1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + 2m + 1 = (m + 1)^2$: the root −1 twice. $y = (C_1 + C_2t)e^{-t}$.
+2. $y(0) = C_1 = 1$.
+3. $y(1) = (1 + C_2)e^{-1} = 3e^{-1}$, so $C_2 = 2$.
+4. $y(2) = (1 + 4)e^{-2} = $ **$5e^{-2}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** $e^{-1}$ at t = 2. The great trap.
-- **(C)**, **(D)** 7: no.
+- **(D)** $7e^{-2}$ would be $C_2 = 3$: one takes the 3 directly. This is the main trap.
+- **(A)** and **(C)** have $e^{-1}$. At t = 2 it must be $e^{-2}$. They fall at once.
+
+A nice short way: call the bracket g(t) = $y\,e^t$. It is a straight line. g(0) = 1, g(1) = 3, so g(2) = 5. Then $y(2) = 5e^{-2}$. Nothing more is needed.
+
+Why does a double root need the factor t? With one exponential alone there is only one constant. Two start values need two constants. $te^{-t}$ is the missing second solution.
+
+In control engineering this is critical damping: the fastest return without overshoot. In the root locus: the point where two poles meet on the real axis.
+
+Value: $5\times0.135 = 0.68$.
 
 ```remember
-**1, 3, 5: rises by 2 each second.**
+Double root: $y\,e^{-mt}$ is a **straight line**.
 ```
 
 *Official key: B.*
@@ -24460,16 +24936,36 @@ $1+C = 3$: C = 2. $y(2) = 5e^{-2}$. Option **(B)**.
 ', '**Answer: (A) $te^{-t}u(t)$.**
 
 ### The idea
-Double root −1, starts at 0.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Only (A) starts at 0. Slope 1 ✓.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $(m + 1)^2 = 0$: the root −1 twice. $y = (C_1 + C_2t)e^{-t}$.
+2. $y(0) = 0$: $C_1 = 0$.
+3. $y''(0) = 1$: $C_2 = 1$.
+4. **$t\,e^{-t}u(t)$**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(D)** start at 1, **(C)** at −1. The great trap is to solve it all.
+- Only look at t = 0: (B) gives 1, (C) gives −1, (D) gives 1. Only (A) gives 0 ✓. So one start value is enough to decide!
+- **(D)** $e^{-t}$ is the main trap: the double root is overlooked.
+
+The slope as a test: $(t\,e^{-t})'' = e^{-t} - t\,e^{-t}$. At zero: 1 ✓.
+
+How does the curve look? It starts at 0, rises, has its highest point at t = 1 ($e^{-1} = 0.37$), then falls. Like the glow of a lamp that is switched on for a moment.
+
+This function appears again and again: it is the impulse response of $\dfrac{1}{(s + 1)^2}$. And indeed: a kick (impulse) gives a system at rest just the start speed 1. So "y(0) = 0, y''(0) = 1" and "impulse at the input" are the same thing.
+
+u(t) only says: before t = 0 there is nothing.
 
 ```remember
-**This is the impulse answer of a critically damped system.**
+Options with y(0): **put t = 0 first**.
 ```
 
 *Official key: A.*
@@ -24479,16 +24975,36 @@ Only (A) starts at 0. Slope 1 ✓.
 ', solution_md = '**Answer: (A) $te^{-t}u(t)$.**
 
 ### The idea
-Double root −1, starts at 0.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-Only (A) starts at 0. Slope 1 ✓.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $(m + 1)^2 = 0$: the root −1 twice. $y = (C_1 + C_2t)e^{-t}$.
+2. $y(0) = 0$: $C_1 = 0$.
+3. $y''(0) = 1$: $C_2 = 1$.
+4. **$t\,e^{-t}u(t)$**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(D)** start at 1, **(C)** at −1. The great trap is to solve it all.
+- Only look at t = 0: (B) gives 1, (C) gives −1, (D) gives 1. Only (A) gives 0 ✓. So one start value is enough to decide!
+- **(D)** $e^{-t}$ is the main trap: the double root is overlooked.
+
+The slope as a test: $(t\,e^{-t})'' = e^{-t} - t\,e^{-t}$. At zero: 1 ✓.
+
+How does the curve look? It starts at 0, rises, has its highest point at t = 1 ($e^{-1} = 0.37$), then falls. Like the glow of a lamp that is switched on for a moment.
+
+This function appears again and again: it is the impulse response of $\dfrac{1}{(s + 1)^2}$. And indeed: a kick (impulse) gives a system at rest just the start speed 1. So "y(0) = 0, y''(0) = 1" and "impulse at the input" are the same thing.
+
+u(t) only says: before t = 0 there is nothing.
 
 ```remember
-**This is the impulse answer of a critically damped system.**
+Options with y(0): **put t = 0 first**.
 ```
 
 *Official key: A.*
@@ -24520,17 +25036,36 @@ Only (A) starts at 0. Slope 1 ✓.
 ', '**Answer: (A) 7.39.**
 
 ### The idea
-Double root **+2**: $Cxe^{2x}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-C = 1: $e^2 = 7.39$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 - 4m + 4 = (m - 2)^2$: the root **+2** twice. $y = (C_1 + C_2x)e^{2x}$.
+2. $y(0) = C_1 = 0$.
+3. $y''(0) = C_2 + 2C_1 = C_2 = 1$.
+4. $y = x\,e^{2x}$. $y(1) = e^2 = $ **7.39**, option **(A)** (official range 7.0 to 7.5).
 
 ### Why not the others
-- **(B) 3.69** C = ½. The great trap.
-- **(C)** $e^1$. **(D)** no.
+- **(B) 3.69** is half: one writes $y''(0) = 2C_2$. This is the main trap. The derivative of $x\,e^{2x}$ is $e^{2x} + 2x\,e^{2x}$. At zero only the first part is left.
+- **(C) 2.72** is $e^1$: the root 1 instead of 2.
+- **(D) 0** leaves out the part with x.
+- With root −2: 0.135. Careful with the sign of $-4y''$: the root is positive.
+
+If the start value is 0 and the root is double, then the solution is always $y''(0)\cdot x\,e^{mx}$. This is worth remembering.
+
+Here the solution **grows**. In control engineering: two poles in the right half, unstable.
+
+Without a calculator: $e^2 = 2.718^2 = 7.39$. This number should be known by heart, as $e^{-1} = 0.368$ and $e^{-2} = 0.135$.
 
 ```remember
-**−4y′: the root is positive.**
+y(0) = 0, double root m: **$y = y''(0)\,x\,e^{mx}$**.
 ```
 
 *Official key: 7.0 to 7.5.*
@@ -24540,17 +25075,36 @@ C = 1: $e^2 = 7.39$. Option **(A)**.
 ', solution_md = '**Answer: (A) 7.39.**
 
 ### The idea
-Double root **+2**: $Cxe^{2x}$.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-C = 1: $e^2 = 7.39$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 - 4m + 4 = (m - 2)^2$: the root **+2** twice. $y = (C_1 + C_2x)e^{2x}$.
+2. $y(0) = C_1 = 0$.
+3. $y''(0) = C_2 + 2C_1 = C_2 = 1$.
+4. $y = x\,e^{2x}$. $y(1) = e^2 = $ **7.39**, option **(A)** (official range 7.0 to 7.5).
 
 ### Why not the others
-- **(B) 3.69** C = ½. The great trap.
-- **(C)** $e^1$. **(D)** no.
+- **(B) 3.69** is half: one writes $y''(0) = 2C_2$. This is the main trap. The derivative of $x\,e^{2x}$ is $e^{2x} + 2x\,e^{2x}$. At zero only the first part is left.
+- **(C) 2.72** is $e^1$: the root 1 instead of 2.
+- **(D) 0** leaves out the part with x.
+- With root −2: 0.135. Careful with the sign of $-4y''$: the root is positive.
+
+If the start value is 0 and the root is double, then the solution is always $y''(0)\cdot x\,e^{mx}$. This is worth remembering.
+
+Here the solution **grows**. In control engineering: two poles in the right half, unstable.
+
+Without a calculator: $e^2 = 2.718^2 = 7.39$. This number should be known by heart, as $e^{-1} = 0.368$ and $e^{-2} = 0.135$.
 
 ```remember
-**−4y′: the root is positive.**
+y(0) = 0, double root m: **$y = y''(0)\,x\,e^{mx}$**.
 ```
 
 *Official key: 7.0 to 7.5.*
@@ -24587,20 +25141,38 @@ with initial conditions
 $$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
 
 The solution is given by
-', '**Answer: (A) with $+\sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)$.**
+', '**Answer: (A) $y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$.**
 
 ### The idea
-All options start at 1. So only the slope decides.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-$-\tfrac12+\tfrac{\sqrt3}2C = 1$: $C = \sqrt3$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + m + 1 = 0$: $m = -\dfrac12 \pm j\dfrac{\sqrt3}{2}$. This fits all options.
+2. $y(0) = C_1 = 1$. This too fits all.
+3. $y''(0) = \alpha C_1 + \beta C_2 = -\dfrac12 + \dfrac{\sqrt3}{2}C_2 = 1$.
+4. $C_2 = \dfrac{3/2}{\sqrt3/2} = \sqrt3$, option **(A)**.
 
 ### Why not the others
-- **(B)** $\tfrac1{\sqrt3}$: slope 0. The great trap: it forgets that the 1 has to be reached from −½.
-- **(C)**, **(D)** minus.
+- **(B)** $\dfrac{1}{\sqrt3}$ belongs to $y''(0) = 0$. This is the main trap.
+- **(D)** and **(C)** have a minus: then the slope at the start would be negative.
+- If one forgets the $-\dfrac12$: $C_2 = \dfrac{2}{\sqrt3}$. It is not offered.
+
+So the whole question is the slope at zero. Remember this: when $e^{\alpha t}$ stands in front, the derivative at zero has **two** parts, from the exponential and from the sine.
+
+Quick test of (A): slope $= -\dfrac12 + \dfrac{\sqrt3}{2}\times\sqrt3 = -\dfrac12 + \dfrac32 = 1$ ✓.
+
+The curve: it starts at 1, rises at first (slope 1), then swings back and dies out. Damping: $2\zeta\omega = 1$, ω = 1, so ζ = 0.5.
 
 ```remember
-**The e-part has a slope of its own: −½.**
+$y''(0) = \alpha C_1 + \beta C_2$: **two** parts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24613,20 +25185,38 @@ with initial conditions
 $$y(0) = 1, \qquad \left.\frac{dy}{dx}\right|_{x=0} = 1$$
 
 The solution is given by
-', solution_md = '**Answer: (A) with $+\sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)$.**
+', solution_md = '**Answer: (A) $y(x) = \exp(-x/2)\left(\cos\left(\frac{\sqrt3 x}{2}\right) + \sqrt3\sin\left(\frac{\sqrt3 x}{2}\right)\right)$.**
 
 ### The idea
-All options start at 1. So only the slope decides.
+For $y'''' + ay'' + by = 0$ write $m^2 + am + b = 0$. The two roots give the solution:
 
-### This question
-$-\tfrac12+\tfrac{\sqrt3}2C = 1$: $C = \sqrt3$. Option **(A)**.
+| Roots | Solution |
+|---|---|
+| two real ones $m_1, m_2$ | $C_1e^{m_1t} + C_2e^{m_2t}$ |
+| the same twice, m | $(C_1 + C_2t)\,e^{mt}$ |
+| $\alpha \pm j\beta$ | $e^{\alpha t}(C_1\cos\beta t + C_2\sin\beta t)$ |
+
+The two start values then give $C_1$ and $C_2$.
+
+### This question, step by step
+1. $m^2 + m + 1 = 0$: $m = -\dfrac12 \pm j\dfrac{\sqrt3}{2}$. This fits all options.
+2. $y(0) = C_1 = 1$. This too fits all.
+3. $y''(0) = \alpha C_1 + \beta C_2 = -\dfrac12 + \dfrac{\sqrt3}{2}C_2 = 1$.
+4. $C_2 = \dfrac{3/2}{\sqrt3/2} = \sqrt3$, option **(A)**.
 
 ### Why not the others
-- **(B)** $\tfrac1{\sqrt3}$: slope 0. The great trap: it forgets that the 1 has to be reached from −½.
-- **(C)**, **(D)** minus.
+- **(B)** $\dfrac{1}{\sqrt3}$ belongs to $y''(0) = 0$. This is the main trap.
+- **(D)** and **(C)** have a minus: then the slope at the start would be negative.
+- If one forgets the $-\dfrac12$: $C_2 = \dfrac{2}{\sqrt3}$. It is not offered.
+
+So the whole question is the slope at zero. Remember this: when $e^{\alpha t}$ stands in front, the derivative at zero has **two** parts, from the exponential and from the sine.
+
+Quick test of (A): slope $= -\dfrac12 + \dfrac{\sqrt3}{2}\times\sqrt3 = -\dfrac12 + \dfrac32 = 1$ ✓.
+
+The curve: it starts at 1, rises at first (slope 1), then swings back and dies out. Damping: $2\zeta\omega = 1$, ω = 1, so ζ = 0.5.
 
 ```remember
-**The e-part has a slope of its own: −½.**
+$y''(0) = \alpha C_1 + \beta C_2$: **two** parts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24660,17 +25250,28 @@ The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
 ', '**Answer: (D) 1.**
 
 ### The idea
-An impulse is a hammer blow: position stays, speed jumps by 1.
+An impulse is a kick: very short, very strong, with the area 1. What does a kick do to a ball? It does not move it at once, but it gives it a **speed** at once. So the place stays, the speed jumps.
 
-### This question
-$0+1 = 1$. Option **(D)**.
+### This question, step by step
+1. Integrate the equation over the tiny time from $0^-$ to $0^+$.
+2. $y''''$ gives $y''(0^+) - y''(0^-)$.
+3. $2y''$ gives $2[y(0^+) - y(0^-)] = 0$, since y cannot jump. y gives 0.
+4. The impulse gives 1.
+5. $y''(0^+) = 0 + 1 = $ **1**, option **(D)**.
 
 ### Why not the others
-- **(A) −2** the position. The great trap.
-- **(B)**, **(C)** no.
+- **(A) −2** is the start value of y. This is the main trap: the −2 is not needed at all.
+- **(C) 0** thinks that the speed cannot jump.
+- **(B) −1** adds something of the −2.
+
+If the factor before y'''' were 5, the jump would be $\dfrac15$. A heavier ball gets less speed from the same kick.
+
+What comes afterwards? $y = (C_1 + C_2t)e^{-t}$ with y(0) = −2, y'' = 1: $C_1 = -2$, $C_2 = -1$. The impulse has now become a start value.
+
+In circuits it is the same: an impulse of voltage at a coil makes its current jump by $\dfrac1L$.
 
 ```remember
-**δ on the right: the highest slope but one jumps.**
+Impulse: the **highest but one** derivative jumps by 1/(factor of the highest).
 ```
 
 *Official key: D.*
@@ -24684,17 +25285,28 @@ The numerical value of $\left.\dfrac{dy}{dt}\right|_{t=0^+}$ is
 ', solution_md = '**Answer: (D) 1.**
 
 ### The idea
-An impulse is a hammer blow: position stays, speed jumps by 1.
+An impulse is a kick: very short, very strong, with the area 1. What does a kick do to a ball? It does not move it at once, but it gives it a **speed** at once. So the place stays, the speed jumps.
 
-### This question
-$0+1 = 1$. Option **(D)**.
+### This question, step by step
+1. Integrate the equation over the tiny time from $0^-$ to $0^+$.
+2. $y''''$ gives $y''(0^+) - y''(0^-)$.
+3. $2y''$ gives $2[y(0^+) - y(0^-)] = 0$, since y cannot jump. y gives 0.
+4. The impulse gives 1.
+5. $y''(0^+) = 0 + 1 = $ **1**, option **(D)**.
 
 ### Why not the others
-- **(A) −2** the position. The great trap.
-- **(B)**, **(C)** no.
+- **(A) −2** is the start value of y. This is the main trap: the −2 is not needed at all.
+- **(C) 0** thinks that the speed cannot jump.
+- **(B) −1** adds something of the −2.
+
+If the factor before y'''' were 5, the jump would be $\dfrac15$. A heavier ball gets less speed from the same kick.
+
+What comes afterwards? $y = (C_1 + C_2t)e^{-t}$ with y(0) = −2, y'' = 1: $C_1 = -2$, $C_2 = -1$. The impulse has now become a start value.
+
+In circuits it is the same: an impulse of voltage at a coil makes its current jump by $\dfrac1L$.
 
 ```remember
-**δ on the right: the highest slope but one jumps.**
+Impulse: the **highest but one** derivative jumps by 1/(factor of the highest).
 ```
 
 *Official key: D.*
@@ -24726,17 +25338,28 @@ $0+1 = 1$. Option **(D)**.
 ', '**Answer: (C) $1/x$.**
 
 ### The idea
-Try $x^m$: $m^2 = 1$.
+In each term the power of x is equal to the order of the derivative: $x^2y''''$, $x\,y''$, $y$. This is a **Cauchy-Euler** equation. Then a power $y = x^m$ always fits, because differentiating takes one x away, and the factor brings it back.
 
-### This question
-m = 1 or −1. Option **(C)**.
+### This question, step by step
+1. $y = x^m$: $m(m - 1) + m - 1 = 0$.
+2. $m^2 - 1 = 0$, so $m = 1$ or $m = -1$.
+3. Solutions: x and $\dfrac1x$. Offered is **$\dfrac1x$**, option **(C)**.
 
 ### Why not the others
-- **(B)** $m = 2$: $3x^2$ is left. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** $x^2$: $2x^2 + 2x^2 - x^2 = 3x^2$ ✗.
+- **(A)** $e^x$: $(x^2 + x - 1)e^x$ ✗. This is the main trap: one takes the way of equations with constant factors.
+- **(D)** $\ln x$: $-1 + 1 - \ln x$ ✗. (ln x appears only when m is a double root.)
+
+Here, too, one can simply put in the options:
+
+(C): $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$ ✓.
+
+Where does it appear in electrical engineering? Potential in a coaxial cable or round a ball. There the area grows with the radius, so factors with r stand before the derivatives.
+
+"For x > 0": at zero $\dfrac1x$ would explode.
 
 ```remember
-**x²y″, xy′, y: try a power.**
+Powers of x match the order: try **$x^m$**.
 ```
 
 *Official key: C.*
@@ -24746,17 +25369,28 @@ m = 1 or −1. Option **(C)**.
 ', solution_md = '**Answer: (C) $1/x$.**
 
 ### The idea
-Try $x^m$: $m^2 = 1$.
+In each term the power of x is equal to the order of the derivative: $x^2y''''$, $x\,y''$, $y$. This is a **Cauchy-Euler** equation. Then a power $y = x^m$ always fits, because differentiating takes one x away, and the factor brings it back.
 
-### This question
-m = 1 or −1. Option **(C)**.
+### This question, step by step
+1. $y = x^m$: $m(m - 1) + m - 1 = 0$.
+2. $m^2 - 1 = 0$, so $m = 1$ or $m = -1$.
+3. Solutions: x and $\dfrac1x$. Offered is **$\dfrac1x$**, option **(C)**.
 
 ### Why not the others
-- **(B)** $m = 2$: $3x^2$ is left. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** $x^2$: $2x^2 + 2x^2 - x^2 = 3x^2$ ✗.
+- **(A)** $e^x$: $(x^2 + x - 1)e^x$ ✗. This is the main trap: one takes the way of equations with constant factors.
+- **(D)** $\ln x$: $-1 + 1 - \ln x$ ✗. (ln x appears only when m is a double root.)
+
+Here, too, one can simply put in the options:
+
+(C): $y'' = -x^{-2}$, $y'''' = 2x^{-3}$: $2x^{-1} - x^{-1} - x^{-1} = 0$ ✓.
+
+Where does it appear in electrical engineering? Potential in a coaxial cable or round a ball. There the area grows with the radius, so factors with r stand before the derivatives.
+
+"For x > 0": at zero $\dfrac1x$ would explode.
 
 ```remember
-**x²y″, xy′, y: try a power.**
+Powers of x match the order: try **$x^m$**.
 ```
 
 *Official key: C.*
@@ -24792,17 +25426,32 @@ is known as
 ', '**Answer: (B) wave equation.**
 
 ### The idea
-Count the slopes in time: two: it swings: a wave.
+Three famous partial equations. One tells them apart by the **time**:
 
-### This question
-Option **(B)**.
+| Time part | Name | What it describes |
+|---|---|---|
+| second derivative $u_{tt}$ | **wave** | sound, string, light, travelling wave on a line |
+| first derivative $u_t$ | heat (diffusion) | temperature, current pushing into a conductor |
+| none, right side 0 | Laplace | potential without charge |
+| none, right side not 0 | Poisson | potential with charge |
+
+### This question, step by step
+1. $\dfrac{\partial^2u}{\partial t^2} = c^2\left(\dfrac{\partial^2u}{\partial x^2} + \dfrac{\partial^2u}{\partial y^2}\right)$: a second derivative in time.
+2. **Wave equation**, option **(B)**.
 
 ### Why not the others
-- **(A)** heat: only one. The great trap.
-- **(D)** none, right side 0. **(C)** none, right side given.
+- **(D)** Laplace is the main trap: the bracket with the two second derivatives **is** the Laplace operator. But the time part makes it a wave.
+- **(A)** heat has only the first derivative.
+- **(C)** Poisson has no time.
+
+c is the speed of the wave. In one dimension each solution is $f(x - ct) + g(x + ct)$: a shape running to the right and one running to the left, without changing.
+
+Here there are two directions, x and y: the skin of a drum, or rings on water.
+
+For a transmission line without losses: $c = \dfrac{1}{\sqrt{LC}}$, nearly the speed of light for overhead lines.
 
 ```remember
-**2: wave. 1: heat. 0: Laplace.**
+$u_{tt}$ **wave**, $u_t$ **heat**, no t: Laplace (0) or Poisson (charge).
 ```
 
 *Official key: B.*
@@ -24816,17 +25465,32 @@ is known as
 ', solution_md = '**Answer: (B) wave equation.**
 
 ### The idea
-Count the slopes in time: two: it swings: a wave.
+Three famous partial equations. One tells them apart by the **time**:
 
-### This question
-Option **(B)**.
+| Time part | Name | What it describes |
+|---|---|---|
+| second derivative $u_{tt}$ | **wave** | sound, string, light, travelling wave on a line |
+| first derivative $u_t$ | heat (diffusion) | temperature, current pushing into a conductor |
+| none, right side 0 | Laplace | potential without charge |
+| none, right side not 0 | Poisson | potential with charge |
+
+### This question, step by step
+1. $\dfrac{\partial^2u}{\partial t^2} = c^2\left(\dfrac{\partial^2u}{\partial x^2} + \dfrac{\partial^2u}{\partial y^2}\right)$: a second derivative in time.
+2. **Wave equation**, option **(B)**.
 
 ### Why not the others
-- **(A)** heat: only one. The great trap.
-- **(D)** none, right side 0. **(C)** none, right side given.
+- **(D)** Laplace is the main trap: the bracket with the two second derivatives **is** the Laplace operator. But the time part makes it a wave.
+- **(A)** heat has only the first derivative.
+- **(C)** Poisson has no time.
+
+c is the speed of the wave. In one dimension each solution is $f(x - ct) + g(x + ct)$: a shape running to the right and one running to the left, without changing.
+
+Here there are two directions, x and y: the skin of a drum, or rings on water.
+
+For a transmission line without losses: $c = \dfrac{1}{\sqrt{LC}}$, nearly the speed of light for overhead lines.
 
 ```remember
-**2: wave. 1: heat. 0: Laplace.**
+$u_{tt}$ **wave**, $u_t$ **heat**, no t: Laplace (0) or Poisson (charge).
 ```
 
 *Official key: B.*

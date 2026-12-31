@@ -20681,17 +20681,36 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
 ', '**Answer: (C) 13.**
 
 ### The idea
-Loss in dB: 10 log of in ÷ out.
+Decibels turn a ratio into a small number. For **powers**:
 
-### This question
-$\dfrac{1}{0.05} = 20$: $10+3 = 13$ dB. Option **(C)**.
+```formula
+$$dB = 10\log_{10}\frac{P_1}{P_2}\qquad\text{(for voltages: }20\log\text{)}$$
+```
+
+### This question, step by step
+1. Of 100 parts only 5 arrive: ratio $\dfrac{100}{5} = 20$.
+2. $10\log20 = 10\times1.301 = $ **13 dB**, option **(C)**.
 
 ### Why not the others
-- **(D) 26** 20 log is for voltages. The great trap.
-- **(A)** the per cent. **(B)** no.
+- **(D) 26** uses $20\log$. This is the main trap. 20 stands before the logarithm only for voltages and currents.
+- **(A) 5** simply takes the percentage.
+- **(B) 10** would be a tenth left (10%).
+- With the lost part, $10\log\dfrac{100}{95} = 0.2$ dB: a wrong idea too. The "loss in decibels" compares input and **output**.
+
+Calculate in the head with two small numbers: a factor of 2 is 3 dB, a factor of 10 is 10 dB. $20 = 2\times10$: $3 + 10 = 13$ ✓.
+
+| left | loss |
+|---|---|
+| 50% | 3 dB |
+| 25% | 6 dB |
+| 10% | 10 dB |
+| 5% | 13 dB |
+| 1% | 20 dB |
+
+Decibels are practical, since the losses of several cables in series are simply added.
 
 ```remember
-**× 2 = 3 dB, × 10 = 10 dB: × 20 = 13.**
+Power: **10 log**. Factor 2 = 3 dB, factor 10 = 10 dB.
 ```
 ', 'READY', 'NAT', 13, 13, 1, 'UNVERIFIED', 'gate-2022-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20699,17 +20718,36 @@ $\dfrac{1}{0.05} = 20$: $10+3 = 13$ dB. Option **(C)**.
 ', solution_md = '**Answer: (C) 13.**
 
 ### The idea
-Loss in dB: 10 log of in ÷ out.
+Decibels turn a ratio into a small number. For **powers**:
 
-### This question
-$\dfrac{1}{0.05} = 20$: $10+3 = 13$ dB. Option **(C)**.
+```formula
+$$dB = 10\log_{10}\frac{P_1}{P_2}\qquad\text{(for voltages: }20\log\text{)}$$
+```
+
+### This question, step by step
+1. Of 100 parts only 5 arrive: ratio $\dfrac{100}{5} = 20$.
+2. $10\log20 = 10\times1.301 = $ **13 dB**, option **(C)**.
 
 ### Why not the others
-- **(D) 26** 20 log is for voltages. The great trap.
-- **(A)** the per cent. **(B)** no.
+- **(D) 26** uses $20\log$. This is the main trap. 20 stands before the logarithm only for voltages and currents.
+- **(A) 5** simply takes the percentage.
+- **(B) 10** would be a tenth left (10%).
+- With the lost part, $10\log\dfrac{100}{95} = 0.2$ dB: a wrong idea too. The "loss in decibels" compares input and **output**.
+
+Calculate in the head with two small numbers: a factor of 2 is 3 dB, a factor of 10 is 10 dB. $20 = 2\times10$: $3 + 10 = 13$ ✓.
+
+| left | loss |
+|---|---|
+| 50% | 3 dB |
+| 25% | 6 dB |
+| 10% | 10 dB |
+| 5% | 13 dB |
+| 1% | 20 dB |
+
+Decibels are practical, since the losses of several cables in series are simply added.
 
 ```remember
-**× 2 = 3 dB, × 10 = 10 dB: × 20 = 13.**
+Power: **10 log**. Factor 2 = 3 dB, factor 10 = 10 dB.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 13, nat_max = 13, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20950,16 +20988,33 @@ mA/V × kΩ = plain number. Common source and common emitter: **inverted**.
 ', '**Answer: (C) Common source amplifier is inverting and common gate amplifier is non-inverting amplifier.**
 
 ### The idea
-Gate up → more current → drain sinks: inverted. Source up → less current → drain rises: not inverted.
+Think what happens when the input rises a little.
 
-### This question
-Option **(C)**.
+- **Common source** (input at the gate): the gate rises, more current, more voltage is lost at $R_D$, the drain **falls**. Inverting.
+- **Common gate** (input at the source): the source rises, $V_{GS}$ gets smaller, less current, less is lost at $R_D$, the drain **rises**. Not inverting.
+
+### This question, step by step
+1. CS: $-g_mR_D$. CG: $+g_mR_D$.
+2. Option **(C)**.
 
 ### Why not the others
-**(D)** swapped: the great trap. **(A)**, **(B)** no.
+- **(D)** exchanges the two. This is the main trap.
+- **(A)** both inverting and **(B)** both not.
+
+All three circuits together, with the BJT beside:
+
+| MOSFET | BJT | Gain | Good for |
+|---|---|---|---|
+| common source | common emitter | **negative**, large | the usual amplifier |
+| common gate | common base | positive, large | high frequencies |
+| common drain (follower) | common collector | positive, about 1 | low output resistance |
+
+So only one of the three inverts. It is enough to remember this one.
+
+The sizes of CS and CG are equal. The difference lies in the input resistance: at the gate endless, at the source only $\dfrac{1}{g_m}$.
 
 ```remember
-**CS = CE (−), CG = CB (+), CD = CC (+, about 1).**
+Only the **common source** (common emitter) turns the sign.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20967,16 +21022,33 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) Common source amplifier is inverting and common gate amplifier is non-inverting amplifier.**
 
 ### The idea
-Gate up → more current → drain sinks: inverted. Source up → less current → drain rises: not inverted.
+Think what happens when the input rises a little.
 
-### This question
-Option **(C)**.
+- **Common source** (input at the gate): the gate rises, more current, more voltage is lost at $R_D$, the drain **falls**. Inverting.
+- **Common gate** (input at the source): the source rises, $V_{GS}$ gets smaller, less current, less is lost at $R_D$, the drain **rises**. Not inverting.
+
+### This question, step by step
+1. CS: $-g_mR_D$. CG: $+g_mR_D$.
+2. Option **(C)**.
 
 ### Why not the others
-**(D)** swapped: the great trap. **(A)**, **(B)** no.
+- **(D)** exchanges the two. This is the main trap.
+- **(A)** both inverting and **(B)** both not.
+
+All three circuits together, with the BJT beside:
+
+| MOSFET | BJT | Gain | Good for |
+|---|---|---|---|
+| common source | common emitter | **negative**, large | the usual amplifier |
+| common gate | common base | positive, large | high frequencies |
+| common drain (follower) | common collector | positive, about 1 | low output resistance |
+
+So only one of the three inverts. It is enough to remember this one.
+
+The sizes of CS and CG are equal. The difference lies in the input resistance: at the gate endless, at the source only $\dfrac{1}{g_m}$.
 
 ```remember
-**CS = CE (−), CG = CB (+), CD = CC (+, about 1).**
+Only the **common source** (common emitter) turns the sign.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21103,16 +21175,42 @@ Follower: voltage gain ≈ 1, **current gain huge**, input resistance huge, outp
 ', '**Answer: (D) 1000 kΩ.**
 
 ### The idea
-Feedback makes an amplifier better. A **current** output should have a high impedance: so it goes up.
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-$100\cdot(1+9) = 1000$ kΩ. Option **(D)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+A CCCS is a **current** amplifier: a current goes in, a current comes out. For a good one: input resistance small, output resistance large. Negative feedback makes each amplifier **better** at its job.
+
+### This question, step by step
+1. Output current shall stay constant: the feedback takes the current, in series. Output resistance rises.
+2. Factor: $1 + 9 = 10$.
+3. $100\times10 = $ **1000 kΩ**, option **(D)**.
 
 ### Why not the others
-10 kΩ (divided) is the great trap, not listed. **(C)** unchanged. **(A)**, **(B)** the input.
+- **(C) 100 kΩ** forgets the feedback.
+- **(A) 10 Ω** and **(B) 100 Ω** belong to the input side, or divide. This is the main trap: "output resistance falls with feedback". True only if the feedback takes the **voltage**.
+- With 9 instead of 10: 900 kΩ. It is not offered.
+
+And the input? It is a current input: resistance falls, $\dfrac{10}{10} = 1$ Ω.
+
+Instead of learning the table one can always ask: what is ideal?
+
+| Amplifier | input | output |
+|---|---|---|
+| voltage | large | small |
+| **current** | small | **large** |
+| voltage → current | large | large |
+| current → voltage | small | small |
+
+Feedback moves everything in the direction of the ideal.
 
 ```remember
-**Current out: impedance up. Voltage out: down.**
+Feedback makes it **more ideal**, by the factor 1 + T.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21120,16 +21218,42 @@ $100\cdot(1+9) = 1000$ kΩ. Option **(D)**.
 ', solution_md = '**Answer: (D) 1000 kΩ.**
 
 ### The idea
-Feedback makes an amplifier better. A **current** output should have a high impedance: so it goes up.
+Feedback has two sides. Look how it is joined to each:
 
-### This question
-$100\cdot(1+9) = 1000$ kΩ. Option **(D)**.
+| Side | in shunt (same node) | in series (in the loop) |
+|---|---|---|
+| **output** | takes the voltage, output resistance **falls** | takes the current, output resistance **rises** |
+| **input** | adds a current, input resistance **falls** | adds a voltage, input resistance **rises** |
+
+Falling or rising by the factor $(1 + \text{loop gain})$.
+
+A CCCS is a **current** amplifier: a current goes in, a current comes out. For a good one: input resistance small, output resistance large. Negative feedback makes each amplifier **better** at its job.
+
+### This question, step by step
+1. Output current shall stay constant: the feedback takes the current, in series. Output resistance rises.
+2. Factor: $1 + 9 = 10$.
+3. $100\times10 = $ **1000 kΩ**, option **(D)**.
 
 ### Why not the others
-10 kΩ (divided) is the great trap, not listed. **(C)** unchanged. **(A)**, **(B)** the input.
+- **(C) 100 kΩ** forgets the feedback.
+- **(A) 10 Ω** and **(B) 100 Ω** belong to the input side, or divide. This is the main trap: "output resistance falls with feedback". True only if the feedback takes the **voltage**.
+- With 9 instead of 10: 900 kΩ. It is not offered.
+
+And the input? It is a current input: resistance falls, $\dfrac{10}{10} = 1$ Ω.
+
+Instead of learning the table one can always ask: what is ideal?
+
+| Amplifier | input | output |
+|---|---|---|
+| voltage | large | small |
+| **current** | small | **large** |
+| voltage → current | large | large |
+| current → voltage | small | small |
+
+Feedback moves everything in the direction of the ideal.
 
 ```remember
-**Current out: impedance up. Voltage out: down.**
+Feedback makes it **more ideal**, by the factor 1 + T.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21280,18 +21404,31 @@ The transistor is operating in
 ', '**Answer: (D) Forward active region.**
 
 ### The idea
-Find the base current. Then see if enough voltage is left between emitter and collector.
+First look at the arrow: it points **into** the transistor. So it is a **pnp**. Everything is turned round: the emitter is at the plus side, and the base must be lower than the emitter to switch it on. Here the base goes to ground. So it is on.
+
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
 
 ### This question, step by step
-1. $I_B = \dfrac{9.3}{270+101} = 25\ \mu$A; $I_C = 2.5$ mA
-2. $V_{EC} \approx 10-2.5-2.5 = 5$ V: plenty. Option **(D)**.
+1. Loop: $10 = 1\text{k}\times101I_B + 0.7 + 270\text{k}\times I_B$.
+2. $I_B = \dfrac{9.3}{371\text{k}} = 25$ µA.
+3. If active: $I_C = 2.5$ mA.
+4. $V_E = 10 - 2.5 = 7.5$ V, $V_C = 2.5\times1 = 2.5$ V. $V_{EC} = 5$ V.
+5. 5 V is far above 0.2 V. So it is really in the **forward active region**, option **(D)**.
 
 ### Why not the others
-- **(A)** then $V_{EC} \approx 0.2$. The great trap: test it.
-- **(B)**, **(C)** the base goes to ground: a pnp is on.
+- **(B)** cutoff is the main trap: "the base is at ground, so it is off". This is right for an npn.
+- **(A)** saturation would need a much smaller base resistor. Limit: $I_C = \dfrac{9.8}{2} = 4.9$ mA.
+- **(C)** reverse active: emitter and collector would have changed their places.
+
+The emitter resistor of 1 kΩ looks 101 times as large from the base. This is the fast way: 101 + 270 = 371 kΩ.
 
 ```remember
-**1 kΩ at the emitter counts β + 1 times at the base.**
+Arrow in: **pnp**. Low base = on. Then test $V_{EC}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21306,18 +21443,31 @@ The transistor is operating in
 ', solution_md = '**Answer: (D) Forward active region.**
 
 ### The idea
-Find the base current. Then see if enough voltage is left between emitter and collector.
+First look at the arrow: it points **into** the transistor. So it is a **pnp**. Everything is turned round: the emitter is at the plus side, and the base must be lower than the emitter to switch it on. Here the base goes to ground. So it is on.
+
+How to find the state of a transistor:
+
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
 
 ### This question, step by step
-1. $I_B = \dfrac{9.3}{270+101} = 25\ \mu$A; $I_C = 2.5$ mA
-2. $V_{EC} \approx 10-2.5-2.5 = 5$ V: plenty. Option **(D)**.
+1. Loop: $10 = 1\text{k}\times101I_B + 0.7 + 270\text{k}\times I_B$.
+2. $I_B = \dfrac{9.3}{371\text{k}} = 25$ µA.
+3. If active: $I_C = 2.5$ mA.
+4. $V_E = 10 - 2.5 = 7.5$ V, $V_C = 2.5\times1 = 2.5$ V. $V_{EC} = 5$ V.
+5. 5 V is far above 0.2 V. So it is really in the **forward active region**, option **(D)**.
 
 ### Why not the others
-- **(A)** then $V_{EC} \approx 0.2$. The great trap: test it.
-- **(B)**, **(C)** the base goes to ground: a pnp is on.
+- **(B)** cutoff is the main trap: "the base is at ground, so it is off". This is right for an npn.
+- **(A)** saturation would need a much smaller base resistor. Limit: $I_C = \dfrac{9.8}{2} = 4.9$ mA.
+- **(C)** reverse active: emitter and collector would have changed their places.
+
+The emitter resistor of 1 kΩ looks 101 times as large from the base. This is the fast way: 101 + 270 = 371 kΩ.
 
 ```remember
-**1 kΩ at the emitter counts β + 1 times at the base.**
+Arrow in: **pnp**. Low base = on. Then test $V_{EC}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21355,16 +21505,33 @@ to a separate 5 V supply; $\beta = 100$.)
 ', '**Answer: (C) 22.3.**
 
 ### The idea
-The collector current is fixed by the base. The larger $R_c$, the less is left for the transistor: down to 0.2 V.
+How to find the state of a transistor:
 
-### This question
-$I_B = 2.15$ mA, $I_C = 215$ mA; $\dfrac{4.8}{0.215} = 22.3\ \Omega$. Option **(C)**.
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+Here the question is turned round: how large may $R_C$ be, so that the transistor is just not yet saturated? A larger $R_C$ takes more voltage for the same current, so less is left for the transistor.
+
+### This question, step by step
+1. $I_B = \dfrac{5 - 0.7}{2000} = 2.15$ mA.
+2. $I_C = 100\times2.15 = 215$ mA.
+3. At the limit 0.2 V are left: $R_C = \dfrac{5 - 0.2}{0.215} = $ **22.3 Ω**, option **(C)** (official range 22 to 23).
 
 ### Why not the others
-**(A)**, **(D)** powers of ten: the great trap. **(B)** half.
+- 23.3 Ω forgets the 0.2 V. This is the usual main trap. It is not offered, but it lies outside the official range.
+- **(A) 2.23** and **(D) 223** are the same digits with a wrong power of ten. mA and kΩ mixed: be careful.
+- **(B) 11.2** is half.
+
+Why is $R_C$ so small? The base current is very large (2 mA). With a normal base resistor of 200 kΩ it would be 21 µA, and $R_C$ up to 2.2 kΩ.
+
+As an amplifier one would choose about half of the limit. Then the output can swing up and down.
+
+As a switch one does the opposite: $R_C$ well above the limit, so that the transistor is surely saturated.
 
 ```remember
-**Saturation begins where R_c · I_C uses up the supply.**
+Limit: $R_C = \dfrac{V_{CC} - V_{CE,sat}}{\beta I_B}$.
 ```
 ', 'READY', 'NAT', 22, 23, 2, 'UNVERIFIED', 'gate-2014-s2-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21378,16 +21545,33 @@ to a separate 5 V supply; $\beta = 100$.)
 ', solution_md = '**Answer: (C) 22.3.**
 
 ### The idea
-The collector current is fixed by the base. The larger $R_c$, the less is left for the transistor: down to 0.2 V.
+How to find the state of a transistor:
 
-### This question
-$I_B = 2.15$ mA, $I_C = 215$ mA; $\dfrac{4.8}{0.215} = 22.3\ \Omega$. Option **(C)**.
+1. Find the base current $I_B$.
+2. **Suppose** it is active: $I_C = \beta I_B$.
+3. Find the largest current that the collector circuit can give: $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$.
+4. The **smaller** one of the two is true. If it is the second, the transistor is saturated.
+
+Here the question is turned round: how large may $R_C$ be, so that the transistor is just not yet saturated? A larger $R_C$ takes more voltage for the same current, so less is left for the transistor.
+
+### This question, step by step
+1. $I_B = \dfrac{5 - 0.7}{2000} = 2.15$ mA.
+2. $I_C = 100\times2.15 = 215$ mA.
+3. At the limit 0.2 V are left: $R_C = \dfrac{5 - 0.2}{0.215} = $ **22.3 Ω**, option **(C)** (official range 22 to 23).
 
 ### Why not the others
-**(A)**, **(D)** powers of ten: the great trap. **(B)** half.
+- 23.3 Ω forgets the 0.2 V. This is the usual main trap. It is not offered, but it lies outside the official range.
+- **(A) 2.23** and **(D) 223** are the same digits with a wrong power of ten. mA and kΩ mixed: be careful.
+- **(B) 11.2** is half.
+
+Why is $R_C$ so small? The base current is very large (2 mA). With a normal base resistor of 200 kΩ it would be 21 µA, and $R_C$ up to 2.2 kΩ.
+
+As an amplifier one would choose about half of the limit. Then the output can swing up and down.
+
+As a switch one does the opposite: $R_C$ well above the limit, so that the transistor is surely saturated.
 
 ```remember
-**Saturation begins where R_c · I_C uses up the supply.**
+Limit: $R_C = \dfrac{V_{CC} - V_{CE,sat}}{\beta I_B}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 22, nat_max = 23, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21454,17 +21638,25 @@ base; the emitter is grounded.)
 ', '**Answer: (B) 105.**
 
 ### The idea
-$R_C$ carries collector **and** base current: 76 times $I_B$. $R_B$ carries $I_B$ alone.
+**Collector feedback**: the base gets its current not from the supply but from the collector. So $R_C$ carries both currents, $I_C$ and $I_B$.
 
-### This question
-$\dfrac{6}{R_C} = 76\cdot\dfrac{8.3}{R_B}$: ratio 105. Option **(B)**.
+### This question, step by step
+1. Voltage at $R_B$: $9 - 0.7 = 8.3$ V. So $I_B = \dfrac{8.3}{R_B}$.
+2. Voltage at $R_C$: $15 - 9 = 6$ V. Current: $\dfrac{6}{R_C} = (\beta + 1)I_B = 76\,I_B$.
+3. $\dfrac{R_B}{R_C} = \dfrac{76\times8.3}{6} = $ **105.1**, option **(B)** (official range 100 to 110).
 
 ### Why not the others
-- **(A) 75** only β. The great trap.
-- **(C)**, **(D)** no.
+- With 75 instead of 76: 103.75. This is the usual main trap. It is still inside the official range, but the clean way is 76.
+- With 9 V instead of 8.3 V: 114.
+- **(A) 75** is only β.
+- **(C) 125** and **(D) 150** have no clear base. (150 = β·15/7.5.)
+
+Why is this circuit used? It helps itself. If the transistor becomes hot, $I_C$ rises. Then more voltage is lost at $R_C$, the collector voltage falls, and with it the base current. $I_C$ is brought back. With a base resistor from the supply (fixed bias) nobody brakes.
+
+It also can never be saturated: the collector always stays above the base.
 
 ```remember
-**Collector feedback: self-correcting. More I_C, lower V_C, less I_B.**
+In $R_C$ flows **(β + 1)·I_B**.
 ```
 ', 'READY', 'NAT', 100, 110, 2, 'OFFICIAL_KEY', 'gate-2015-s1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21478,17 +21670,25 @@ base; the emitter is grounded.)
 ', solution_md = '**Answer: (B) 105.**
 
 ### The idea
-$R_C$ carries collector **and** base current: 76 times $I_B$. $R_B$ carries $I_B$ alone.
+**Collector feedback**: the base gets its current not from the supply but from the collector. So $R_C$ carries both currents, $I_C$ and $I_B$.
 
-### This question
-$\dfrac{6}{R_C} = 76\cdot\dfrac{8.3}{R_B}$: ratio 105. Option **(B)**.
+### This question, step by step
+1. Voltage at $R_B$: $9 - 0.7 = 8.3$ V. So $I_B = \dfrac{8.3}{R_B}$.
+2. Voltage at $R_C$: $15 - 9 = 6$ V. Current: $\dfrac{6}{R_C} = (\beta + 1)I_B = 76\,I_B$.
+3. $\dfrac{R_B}{R_C} = \dfrac{76\times8.3}{6} = $ **105.1**, option **(B)** (official range 100 to 110).
 
 ### Why not the others
-- **(A) 75** only β. The great trap.
-- **(C)**, **(D)** no.
+- With 75 instead of 76: 103.75. This is the usual main trap. It is still inside the official range, but the clean way is 76.
+- With 9 V instead of 8.3 V: 114.
+- **(A) 75** is only β.
+- **(C) 125** and **(D) 150** have no clear base. (150 = β·15/7.5.)
+
+Why is this circuit used? It helps itself. If the transistor becomes hot, $I_C$ rises. Then more voltage is lost at $R_C$, the collector voltage falls, and with it the base current. $I_C$ is brought back. With a base resistor from the supply (fixed bias) nobody brakes.
+
+It also can never be saturated: the collector always stays above the base.
 
 ```remember
-**Collector feedback: self-correcting. More I_C, lower V_C, less I_B.**
+In $R_C$ flows **(β + 1)·I_B**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 100, nat_max = 110, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21552,17 +21752,26 @@ $R_C''$. Then the ratio $R_C''/R_C$ is ______.
 ', '**Answer: (B) 0.75.**
 
 ### The idea
-The base does not know about $R_C$: the current stays. So the resistor goes with its voltage **drop**.
+In fixed bias the base current comes from the supply over $R_B$. It knows nothing of $R_C$. In the active region $I_C = \beta I_B$. So $I_C$ stays the same, whatever $R_C$ is. The transistor is a source of current.
 
-### This question
-Drop from 8 to 6 V: $\dfrac68 = 0.75$. Option **(B)**.
+### This question, step by step
+1. Now: $R_C$ takes $10 - 2 = 8$ V.
+2. Wanted: $R_C''$ takes $10 - 4 = 6$ V.
+3. Same current: $\dfrac{R_C''}{R_C} = \dfrac68 = $ **0.75**, option **(B)** (official range 0.74 to 0.76).
 
 ### Why not the others
-- **(D) 2** ratio of the collector voltages. The great trap.
-- **(C)** upside down. **(A)** no.
+- **(D) 2** is $\dfrac42$, the ratio of the collector voltages. This is the main trap. The voltages at the resistor count, not those at the transistor.
+- **(C) 1.33** is turned round. A quick test: the collector voltage shall rise, so less must be lost at the resistor, so $R_C$ must become **smaller**.
+- **(A) 0.5** halves for no reason.
+
+Is it still active afterwards? $V_{CE} = 4$ V: yes, even more surely than before.
+
+What is the greatest $R_C$ possible? The one that takes 9.8 V: $\dfrac{9.8}{8} = 1.22$ times the present one. Beyond this the transistor is saturated, and the rule "same current" ends.
+
+β and $R_B$ are not needed.
 
 ```remember
-**Active region: the collector is a current source.**
+Active: $I_C$ is **fixed**. The voltage at $R_C$ is proportional to $R_C$.
 ```
 ', 'READY', 'NAT', 0.74, 0.76, 1, 'OFFICIAL_KEY', 'gate-2015-s2-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21575,17 +21784,26 @@ $R_C''$. Then the ratio $R_C''/R_C$ is ______.
 ', solution_md = '**Answer: (B) 0.75.**
 
 ### The idea
-The base does not know about $R_C$: the current stays. So the resistor goes with its voltage **drop**.
+In fixed bias the base current comes from the supply over $R_B$. It knows nothing of $R_C$. In the active region $I_C = \beta I_B$. So $I_C$ stays the same, whatever $R_C$ is. The transistor is a source of current.
 
-### This question
-Drop from 8 to 6 V: $\dfrac68 = 0.75$. Option **(B)**.
+### This question, step by step
+1. Now: $R_C$ takes $10 - 2 = 8$ V.
+2. Wanted: $R_C''$ takes $10 - 4 = 6$ V.
+3. Same current: $\dfrac{R_C''}{R_C} = \dfrac68 = $ **0.75**, option **(B)** (official range 0.74 to 0.76).
 
 ### Why not the others
-- **(D) 2** ratio of the collector voltages. The great trap.
-- **(C)** upside down. **(A)** no.
+- **(D) 2** is $\dfrac42$, the ratio of the collector voltages. This is the main trap. The voltages at the resistor count, not those at the transistor.
+- **(C) 1.33** is turned round. A quick test: the collector voltage shall rise, so less must be lost at the resistor, so $R_C$ must become **smaller**.
+- **(A) 0.5** halves for no reason.
+
+Is it still active afterwards? $V_{CE} = 4$ V: yes, even more surely than before.
+
+What is the greatest $R_C$ possible? The one that takes 9.8 V: $\dfrac{9.8}{8} = 1.22$ times the present one. Beyond this the transistor is saturated, and the rule "same current" ends.
+
+β and $R_B$ are not needed.
 
 ```remember
-**Active region: the collector is a current source.**
+Active: $I_C$ is **fixed**. The voltage at $R_C$ is proportional to $R_C$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.74, nat_max = 0.76, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21622,17 +21840,27 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
 ', '**Answer: (A) 0.**
 
 ### The idea
-A battery makes no charge, it only moves it from one plate to the other. Both plates are in the box.
+A battery does not make charge. It only **moves** charge from one side to the other. What it puts on the gate it has taken from the body.
 
-### This question
-As much plus as minus: 0. Option **(A)**.
+### This question, step by step
+1. Before: everything neutral. Total charge 0.
+2. The box contains the gate, the oxide, the silicon and the body contact: everything.
+3. The battery takes electrons from the gate and puts the same number on the body contact. Both are inside the box.
+4. So the total stays **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** only the oxide''s charge. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1** is the main trap: "+Q in the oxide, so the box has Q". The charge in the oxide is only one part. The silicon and the gate have the opposite.
+- **(C) 2** adds the gate and the oxide.
+- **(D) 3** plays with the +3 V.
+
+The question gives much detail: the voltage, the charge in the oxide. All this is not needed. The wording "starting from an uncharged condition" is the key.
+
+Each capacitor behaves in this way: +Q on one plate, −Q on the other, together zero. We say "the capacitor is charged with Q", but as a whole it is neutral. That is why the current into one end is equal to the current out of the other end.
+
+If the box enclosed only the upper half, the answer would not be zero.
 
 ```remember
-**Both contacts inside: total zero, whatever happens.**
+Whole element inside the box: total charge **zero**.
 ```
 ', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-2020-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21645,17 +21873,27 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-A battery makes no charge, it only moves it from one plate to the other. Both plates are in the box.
+A battery does not make charge. It only **moves** charge from one side to the other. What it puts on the gate it has taken from the body.
 
-### This question
-As much plus as minus: 0. Option **(A)**.
+### This question, step by step
+1. Before: everything neutral. Total charge 0.
+2. The box contains the gate, the oxide, the silicon and the body contact: everything.
+3. The battery takes electrons from the gate and puts the same number on the body contact. Both are inside the box.
+4. So the total stays **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** only the oxide''s charge. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1** is the main trap: "+Q in the oxide, so the box has Q". The charge in the oxide is only one part. The silicon and the gate have the opposite.
+- **(C) 2** adds the gate and the oxide.
+- **(D) 3** plays with the +3 V.
+
+The question gives much detail: the voltage, the charge in the oxide. All this is not needed. The wording "starting from an uncharged condition" is the key.
+
+Each capacitor behaves in this way: +Q on one plate, −Q on the other, together zero. We say "the capacitor is charged with Q", but as a whole it is neutral. That is why the current into one end is equal to the current out of the other end.
+
+If the box enclosed only the upper half, the answer would not be zero.
 
 ```remember
-**Both contacts inside: total zero, whatever happens.**
+Whole element inside the box: total charge **zero**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
