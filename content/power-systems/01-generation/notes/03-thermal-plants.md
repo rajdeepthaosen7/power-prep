@@ -128,6 +128,19 @@ Coal burnt per hour, and the heat rate.
 860 / 0.25 = 3440 kcal/kWh
 :::answer
 About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a calculator: 860/0.25 = 3440 and 50 000/5000 = 10, so 3440 × 10 = 34 400 kg.
+:::more **Feel the size:** 34 tonnes an hour: two lorries each hour, 825 t a day: a third of a goods train. Kilogram per unit: $34\,400/50\,000 = 0.69$ kg/kWh: Indian coal: 0.6 to 0.7 ✓.
+
+**Wrong turns**
+- × 0.25 instead of ÷: the plant would then give more than it takes.
+- 860 kcal per kWh forgotten or 3600 used (that is kJ).
+
+**With kJ:** 3600/0.25 = 14 400 kJ/kWh; coal 20 900 kJ/kg: 0.69 kg ✓.
+
+**A modern plant** (supercritical, 40%): heat rate 2150: 0.43 kg/kWh: nearly 40% less coal for the same light. That is why old small units are closed.
+
+**CO₂:** about 1 kg per kWh from coal; from gas half of it.
+
+**Where do the 75% go?** Most into the cooling water; some up the chimney.
 :::remember **Heat rate = 860/η; coal = heat/calorific value.**
 ```
 
@@ -141,6 +154,17 @@ Overall efficiency.
 0.85 × 0.42 × 0.97 = 0.357 × 0.97 ≈ 0.346
 :::answer
 Overall efficiency ≈ **35 %**.
+:::more **Three gates one after another:** each lets only a part pass: of 100 kg of coal 85 heat the steam, 36 turn the shaft, 35 light the lamp.
+
+**Wrong turns**
+- Average: 75%.
+- Adding the losses: 15 + 58 + 3 = 76% → 24%: losses do not refer to the same whole.
+
+**Which gate is worth improving?** The smallest: the turbine cycle: 42 → 45% gives +2.4 points in all. Generator 97 → 98: only +0.36.
+
+**Why is the turbine so "bad"?** Carnot: between 540 °C (813 K) and 35 °C (308 K) at most 62% is possible, whatever one builds. The latent heat in the condenser must be thrown away.
+
+**Net at the wires:** the station itself needs 6 to 8% (pumps, mills, fans): 34.6 × 0.93 = 32%. Exams call it auxiliary consumption.
 :::remember **In a chain efficiencies multiply.**
 ```
 

@@ -140,6 +140,18 @@ $7r + 5 = r^2 + 5$
 :::step Solve.
 $7r = r^2$, so $r = 7$
 :::answer $\ans{r = 7}$. Check: the largest digit is 5, less than 7. In base ten: $29 + 25 = 54$, and $105_7 = 49 + 5 = 54$.
+:::more **How does a different base look from inside?** To someone with seven fingers "105" is quite normal: one bag of 49 and 5 loose ones.
+
+**Wrong turns**
+- $41 + 34 = 75$ compared with 105 as decimal numbers.
+- Solution r = 0 taken along: $r^2 = 7r$ has two: base 0 is no base.
+- Forgetting that all digits must be below r: here r > 5.
+
+**A shortcut:** look at the columns: units: 1 + 4 = 5: no carry. Next: 4 + 3 = 7, but written "10": so 7 is one full bag: r = 7 at once ✓.
+
+**Change one thing:** $\sqrt{41_r} = 5$: $4r + 1 = 25$: r = 6. The same way for "$(121)_r$ is a square": always $(r + 1)^2$.
+
+**In GATE:** quadratic equations whose roots are given in a strange base: write the sum and product of the roots in place values.
 :::remember **Unknown base: write the place values.** Any digit must be smaller than the base.
 ```
 
@@ -179,6 +191,16 @@ Convert 13.375 to binary.
 :::step 0.5 × 2.
 1.0, whole part 1. From the top down: .011
 :::answer $\ans{1101.011_2}$. Check: $8 + 4 + 1 + \tfrac14 + \tfrac18 = 13.375$.
+:::more **Weighing with weights 8, 4, 2, 1, ½, ¼, ⅛:** 13.375: 8 on (rest 5.375), 4 on (1.375), 2 off, 1 on (0.375), ½ off, ¼ on (0.125), ⅛ on ✓: for small numbers quicker than dividing.
+
+**Wrong turns**
+- Remainders read from top to bottom: 1011 = 11.
+- The fraction read from bottom to top: .110 = 0.75.
+- Dropping the first 0 behind the point: .11.
+
+**Not every fraction ends:** 0.1 gives 0.0001100110011 and so on without end: a computer can only store it nearly: that is why 0.1 + 0.2 is not exactly 0.3 in Java. It ends only if the denominator is a power of 2 (0.375 = 3/8 ✓).
+
+**To hex:** 1101.0110 → D.6: groups of four from the point. **To octal:** 1 101.011 → 15.3.
 :::remember **Left: divide, read up. Right: multiply, read down.**
 ```
 
@@ -206,6 +228,18 @@ $010\ 101\ 011 = 2\ 5\ 3$
 :::step Right of the point, groups of 3 going right. Add one 0 at the end.
 $110\ 011\ 010 = 6\ 3\ 2$
 :::answer $\ans{253.632_8}$
+:::more **Packing boxes again:** eggs in boxes of four are put into boxes of three. Nobody goes through single decimal numbers.
+
+**Wrong turns**
+- Cutting from the left end: 101 010 11: always start **at the point**.
+- The zero of the last group put in front: 001 = 1 instead of 010 = 2: 253.631: such an option is always there.
+- Going over decimal: 171.80: long and with rounding.
+
+**Check by value:** $AB_{16} = 171$; $253_8 = 128 + 40 + 3 = 171$ ✓. $0.CD = \dfrac{205}{256}$; $0.632 = \dfrac{410}{512}$ ✓ the same.
+
+**Backwards** (octal → hex): each digit three bits, regroup in fours.
+
+**Numbers of digits:** 8 bits: 2 hex or 3 octal digits. This is why one writes memory addresses in hex: exactly four digits for 16 bits.
 :::remember **Cut from the point outwards. Pad with zeros outside.**
 ```
 
@@ -262,6 +296,26 @@ $-128 + 64 + 32 + 4 + 1$
 $-128 + 101 = -27$
 :::answer $\ans{-27}$
 Second way: flip to 00011010, add 1 to get 00011011 = 27. So it is −27.
+:::more **A debt and some coins:** −128 is a big debt, the other ones pay it back: 101 paid: 27 left.
+
+**Wrong turns**
+- 229: read as unsigned.
+- −101: "sign bit and size": 1 | 1100101: another code (sign-magnitude).
+- −26: only flipped (1''s complement).
+
+**The three codes for the same bits 1110 0101**
+
+| code | value |
+|---|---|
+| sign-magnitude | −101 |
+| 1''s complement | −26 |
+| 2''s complement | −27 |
+
+**Unsigned 229 − 256 = −27** ✓: the quickest way.
+
+**Range with n bits:** $-2^{n-1}$ to $2^{n-1} - 1$: 8 bits: −128 to +127: one more on the minus side, as zero sits with the plus numbers.
+
+**Making it longer:** 16 bits: 1111 1111 1110 0101: repeat the sign: value unchanged: asked often.
 :::remember **First bit counts minus.**
 ```
 
@@ -279,6 +333,18 @@ $01001 + 10011 = 11100$
 :::step Read the result: it begins with 1.
 $-16 + 8 + 4 = -4$
 :::answer $\ans{11100_2 = -4}$
+:::more **Clock again:** 13 hours back on a clock with 32 hours is 19 forward: 9 + 19 = 28 = 11100, and 28 − 32 = −4 ✓.
+
+**Wrong turns**
+- With 4 bits: 13 does not fit (largest +7).
+- A carry out of the last place is simply dropped: for example 13 − 9: 01101 + 10111 = 1 00100: 4 ✓, the carry is no mistake.
+- Reading 11100 as 28.
+
+**When is the result wrong?** Overflow: two plus numbers give a minus, or two minus numbers a plus. Plus and minus together never overflow. Test in hardware: carry into the last place ≠ carry out: XOR.
+
+**Example:** 9 + 13 with 5 bits: 01001 + 01101 = 10110 = −10: wrong: 22 > 15.
+
+**Why do all computers use this?** One adder does both adding and subtracting: just XOR gates at B and a carry-in of 1.
 :::remember **Subtract = add the 2''s complement.**
 ```
 
@@ -306,6 +372,20 @@ $1101 + 0110 = 1\ 0011$
 :::step Read it as two digits.
 $0001\ 0011$
 :::answer $\ans{0001\ 0011 = 13}$
+:::more **An egg counter with 16 places which must stop at 10:** the six empty places have to be skipped.
+
+**Wrong turns**
+- Leaving 1101: D is no decimal digit.
+- Adding 6 always: 3 + 4 = 7 must stay.
+- Only looking at "above 9": 9 + 8 = 1 0001: the four bits show 1, but there was a carry: also add 6: 1 0111 = 17 ✓.
+
+**The circuit:** correction if carry or $S_3S_2$ or $S_3S_1$: a GATE question: $K + S_3S_2 + S_3S_1$.
+
+**In the 8085:** DAA does exactly this, with AC for the lower digit.
+
+**With two digits:** 48 + 35: 8 + 5 → 13 → 3, carry 1; 4 + 3 + 1 = 8: 83 ✓.
+
+**Excess-3 code:** each digit 3 more: then the carry comes by itself at 10; afterwards ±3 to correct. And its 9''s complement is just the flipped bits.
 :::remember **Above 9, or a carry: add 6.**
 ```
 
@@ -331,6 +411,19 @@ Write 1011 in Gray code, and turn it back.
 :::step Back: keep 1. Then $1\oplus1 = 0$, $1\oplus0 = 1$, $0\oplus1 = 1$.
 1011
 :::answer $\ans{1110}$
+:::more **A turning disc:** a sensor reads its position. In binary 0111 → 1000 four bits change at once; if one is late, for a moment nonsense is read. In Gray only one changes.
+
+**Wrong turns**
+- Back from Gray with the neighbours of the **Gray** number: 1, 0, 0, 1.
+- Adding with carry instead of XOR.
+
+**The first eight Gray numbers:** 000, 001, 011, 010, 110, 111, 101, 100: just the order at the edge of a K-map (00, 01, 11, 10).
+
+**Formula:** $G = B \oplus (B$ shifted right by one$)$: 1011 ⊕ 0101 = 1110 ✓.
+
+**Gates needed for n bits:** n − 1 XOR gates in both directions; but back it takes longer, since each stage waits for the one before.
+
+**Not a weighted code:** no place values: you cannot calculate with it.
 :::remember **To Gray: compare neighbours of the binary. Back: use the last binary bit you wrote.**
 ```
 
@@ -630,6 +723,24 @@ $Y(11) = 0$
 :::step Compare with the table.
 0, 1, 1, 0
 :::answer $\ans{\text{XOR}}$. If the lamp is on for 00, you get XNOR. AND and OR fail: in AND, with $B = 0$, moving $A$ does nothing.
+:::more **The real wiring at home:** two-way switches with two wires between them: the lamp burns when both levers point the same way or, depending on the wiring, opposite ways: XNOR or XOR: both are right for the user.
+
+**Wrong turns**
+- OR: with A = 1, B does nothing.
+- AND: with A = 0, B does nothing.
+
+**The general sentence:** XOR changes its output with **every** change of one input. With three switches: $A\oplus B\oplus C$: lamp on for an odd number of ones: a corridor with three doors: two two-way switches and one intermediate switch.
+
+**Other faces of XOR**
+
+| sentence | function |
+|---|---|
+| different or not? | XOR |
+| odd number of ones | XOR (parity) |
+| sum bit of a half adder | XOR |
+| turn round on command | XOR with 1 |
+
+**Equal?** XNOR: the heart of a comparator.
 :::remember **"Either switch changes it" = XOR.**
 ```
 
@@ -695,6 +806,19 @@ $Z = \bar Q + QR$
 :::step If $Q = 0$ it is 1; if $Q = 1$ it is $R$.
 $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
+:::more **From behind:** a NAND is lazy: as soon as one input is 0 it says 1 and looks no further.
+
+**The normal way as a check:** $Z = \overline{(\bar P + Q)\,Q\,(\bar Q + \bar R)}$. Inside: $(\bar P + Q)Q = Q$ (absorption); $Q(\bar Q + \bar R) = Q\bar R$. Bar: $\bar Q + R$ ✓.
+
+**Wrong turns**
+- $\overline{P\bar Q} = \bar P\bar Q$: the sign between must change too.
+- Stopping at $\bar Q + QR$: right, but not simplest: options show $\bar Q + R$.
+
+**Test with one row:** P = 0, Q = 1, R = 1: n₁ = 1, n₂ = 0: Z = 1; formula: 0 + 1 = 1 ✓. Q = 1, R = 0: n₁ = 1, n₂ = 1: Z = 0 ✓.
+
+**P has vanished:** in a big plant this saves a whole gate and a wire.
+
+**Rule for two levels:** NAND-NAND = AND-OR: read the first level as AND, the last as OR.
 :::remember **NAND at the end: "when is each input 0?", joined with OR.**
 ```
 
@@ -724,6 +848,24 @@ $Y = 1$
 :::step $X = 1$: inputs 1 and 0.
 $Y = 1$
 :::answer $\ans{Y = 1 \text{ always}}$
+:::more **The contrary friend:** whatever X says, he says the opposite: so "do you differ?" is always yes.
+
+**Wrong turns**
+- X or $\bar X$: "it must depend on X".
+- 0: that is XNOR.
+
+**The small table that solves such questions**
+
+| | result |
+|---|---|
+| X ⊕ 0 | X |
+| X ⊕ 1 | $\bar X$ |
+| X ⊕ X | 0 |
+| X ⊕ $\bar X$ | 1 |
+
+**Chains:** X ⊕ X ⊕ X = X: an odd number of the same leaves X, an even number 0. GATE: "a chain of n XOR gates": just count.
+
+**In real life not quite always 1:** the NOT gate is some nanoseconds late: during this time both inputs are equal and the output dips to 0 for a moment: a needle: "hazard". The next example makes a useful pulse of just this.
 :::remember **X ⊕ X̄ = 1, X ⊕ X = 0.**
 ```
 
@@ -746,6 +888,20 @@ two windows of 20 ns
 :::step The XOR gate shows them 10 ns later.
 10 to 30 ns, and 110 to 130 ns
 :::answer $\ans{Y \text{ is high from 10 to 30 ns and from 110 to 130 ns}}$
+:::more **An echo:** X speaks, 20 ns later its echo. XOR hears only the difference: at every start and every end a short bark.
+
+**Wrong turns**
+- Pulse from 0 to 20 ns: XOR''s own delay forgotten.
+- Only at the rising edge: both edges make one.
+- Using three inverters in the head: then the second input is also turned round: XOR would be 1 all the time except at the needles.
+
+**What is it good for?** Doubling the frequency: two pulses for each period: a clock doubler. And with an AND gate and an odd number of inverters: a pulse only at the **rising** edge: the inside of an edge-triggered flip-flop.
+
+**Width of the pulse** = delay of the chain (20 ns), not of the XOR.
+
+**Shorter than 20 ns input pulse?** Then the two windows overlap: draw it.
+
+**Method:** one line per wire, same time axis, shift, compare: no formula.
 :::remember **Draw each wire under the other, shifted by its delay. Then compare.**
 ```
 
@@ -1031,6 +1187,17 @@ $A\cdot B$
 $A\bar C + BC$
 :::answer $\ans{A\bar C + BC}$
 Check with $A = B = 1$, $C = 0$: before $1 + 1 + 0 = 1$, after $1 + 0 = 1$.
+:::more **In words:** "If C, then B decides; if not C, then A decides." If A and B both say yes, the result is yes anyway: so the third term says nothing new.
+
+**That is a multiplexer:** $A\bar C + BC$: select line C. So why would anyone build the third term? Against a needle: with A = B = 1 and C changing, for a moment both terms may be 0. The unneeded AB bridges it: "hazard-free". GATE asks both.
+
+**Wrong turns**
+- Throwing away another term: only the one **without** C may go.
+- Consensus only for two terms: there must be one letter both ways, and just one.
+
+**By algebra:** $AB = AB(C + \bar C) = ABC + AB\bar C$: the first lies in BC, the second in $A\bar C$ ✓.
+
+**Mirror image:** $(A + B)(A + \bar C)(B + C) = (A + \bar C)(B + C)$.
 :::remember **X and X̄ in two terms: the rest joined is not needed.**
 ```
 
@@ -1050,6 +1217,18 @@ $\bar B\bar CD$
 :::step $\bar ABCD$ lies inside $\bar AD$.
 $\bar AD + \bar B\bar CD$
 :::answer $\ans{Y = \bar AD + \bar B\bar CD}$
+:::more **School algebra with two extra gifts:** $B\bar B = 0$ and $DD = D$.
+
+**Wrong turns**
+- $D\cdot\bar AD = \bar AD^2$: there are no squares: DD = D.
+- Leaving out one of the four products.
+- Joining $\bar AD$ and $\bar B\bar CD$ to something shorter: they have no letter both ways: finished.
+
+**Check by one row:** A = 0, B = 0, C = 0, D = 1: first bracket: 0 + 1 = 1, second: 1 + 1 = 1: Y = 1; answer: 1 ✓. A = 1, B = 1, C = 0, D = 1: 1 × 0 = 0; answer 0 + 0 ✓.
+
+**Taking out D:** $D(\bar A + \bar B\bar C) = D\,\overline{A(B + C)}$: only 2-input gates: OR, NAND, AND: three pieces: when the question asks for the fewest gates, this form counts, not the SOP.
+
+**"Lies inside":** the shorter term covers more boxes of the map.
 :::remember **B·B̄ = 0 kills a term. More letters: lies inside.**
 ```
 
@@ -1065,6 +1244,22 @@ inside = 1
 :::step The bar over it.
 $\bar1 = 0$
 :::answer $\ans{0}$
+:::more **Read before you work:** a long expression is often a disguise for 0 or 1.
+
+**Wrong turns**
+- De Morgan at once: right in the end, but long: $\bar a\,b\,\bar c\,d\cdot\bar b\,c$: here $b\bar b = 0$ ✓: also zero.
+- Answer 1: the outer bar forgotten.
+
+**Search list, in this order**
+1. Do X and $\bar X$ stand in one OR? → 1.
+2. In an AND? → 0.
+3. Is one term inside another? → drop it.
+4. One letter both ways? → consensus.
+5. Only then break bars or draw a map.
+
+**Change one thing:** without $\bar b$ in the first bracket: $\overline{a + c + \bar d + b + \bar c}$: again c and $\bar c$: 0. With neither: $\overline{a + \bar d + b} = \bar a\,\bar b\,d$.
+
+**In the exam** two of five Boolean questions end in a single letter or constant.
 :::remember **First hunt for A + Ā = 1 and A·Ā = 0.** It can save the whole question.
 ```
 
@@ -1086,6 +1281,17 @@ $\bar P\bar Q + \bar Q\bar S + \bar PS$
 :::step $\bar Q\bar S$ and $\bar PS$ have $S$ both ways. The go-between is $\bar P\bar Q$. Throw it away.
 $\bar Q\bar S + \bar PS$
 :::answer $\ans{F = \bar PS + \bar Q\bar S}$
+:::more **The same with a map** (rows PQ, columns RS): $\bar P\bar Q$: whole row 00. $\bar PQS$: 0101, 0111. $P\bar Q\bar S$: 1000, 1010. Groups: $\bar PS$ (0001, 0011, 0101, 0111) and $\bar Q\bar S$ (0000, 0010, 1000, 1010) ✓: all eight ones covered with two groups of four.
+
+**Wrong turns**
+- Stopping at three terms: the go-between not seen: a wrong option.
+- $\bar Q + QS = \bar Q + S$, not $S$.
+
+**When algebra, when a map?** Up to 3 letters algebra; from 4 a map; with 5 or more try to take something out first.
+
+**Check with a row:** P = 1, Q = 0, R = 1, S = 0: original: last term 1 ✓; answer: $\bar Q\bar S = 1$ ✓. P = 1, Q = 1: both 0 ✓.
+
+**Read as a multiplexer:** S = 1 → $\bar P$, S = 0 → $\bar Q$: one 2-to-1 multiplexer builds it all.
 :::remember **Pair, shorten with A + ĀB, then look for a consensus.** With 4 letters a K-map (next lesson) is safer.
 ```
 
@@ -1128,6 +1334,19 @@ $M_4 = \bar A + B + C$
 $M_6 = \bar A + \bar B + C$
 :::answer $\ans{F = (A + \bar B + C)(\bar A + B + C)(\bar A + \bar B + C)}$
 Shorter: rows 2, 4, 6 together are "$C = 0$ but not row 0". So $F = C + \bar A\bar B$.
+:::more **Guest list and absent list:** five are present, three absent: the shorter list tells the same.
+
+**Wrong turns**
+- Bars as in SOP: for row 2 = 010: $\bar A B\bar C$ is a **min**term; as a **max**term each letter is turned: $A + \bar B + C$: it is 0 just in this row ✓.
+- The numbers of the ones used for POS.
+
+**Why turned round?** A factor must be 0 exactly in its row: with A = 0, B = 1, C = 0: $0 + 0 + 0$ ✓.
+
+**Simplest POS from the short form:** $F = C + \bar A\bar B = (C + \bar A)(C + \bar B)$: from three factors of three to two factors of two. So "canonical" (all letters) and "minimal" are two different questions: read which.
+
+**Complement:** $\bar F = \sum m(2, 4, 6)$ = $\prod M(0, 1, 3, 5, 7)$.
+
+**Number of functions** of 3 letters: $2^8 = 256$.
 :::remember **SOP: the ones. POS: the missing numbers, bars the other way.**
 ```
 
@@ -1143,6 +1362,18 @@ $\bar u + v + \bar w$
 :::step These two differ only in $v$.
 $\bar u + \bar w$
 :::answer $\ans{f = \bar u + \bar w = \overline{uw}}$
+:::more **The mirror:** exchange · and +, 0 and 1: every law has a twin. $Kx + K\bar x = K$ ↔ $(K + x)(K + \bar x) = K$.
+
+**Wrong turns**
+- Multiplying four brackets of four letters: 256 products.
+- Stopping at $(\bar u + \bar v + \bar w)(\bar u + v + \bar w)$: the rule can be used once more, for v.
+- Answer $uw$: the bar forgotten.
+
+**By numbers:** each factor is one zero of the map: uvwx = 1111, 1110, 1011, 1010: common: u = 1, w = 1: a group of four **zeros**: factor $\bar u + \bar w$ ✓. It is the fastest way.
+
+**One gate:** a NAND of u and w: from four 4-input ORs and an AND to a single gate.
+
+**When is f = 0?** Only if u and w are both 1: test: u = w = 1, v = x = 0: fourth factor: $\bar u + v + \bar w + x = 0$ ✓.
 :::remember **(K + x)(K + x̄) = K.**
 ```
 
@@ -1325,6 +1556,17 @@ $X\bar Y$
 :::step Can 2 join 4? 010 and 100 differ in two bits.
 no
 :::answer $\ans{\bar XY \text{ and } X\bar Y}$. Together they are $X\oplus Y$.
+:::more **Prime implicant:** a group that cannot be made larger. **Essential:** it holds a 1 that no other group reaches. Here both are prime and both essential.
+
+**Wrong turns**
+- 3 and 4 as neighbours, since the numbers follow each other: 011 and 100 differ in all three bits.
+- 2 and 4: opposite corners do not count.
+
+**What are neighbours?** Numbers whose difference is a power of 2 **and** with only one bit changed: 2 and 3 ✓, 4 and 5 ✓, 3 and 7 ✓; but 3 and 4 not.
+
+**How many gates?** Two AND, one OR, two NOT: or one XOR: a map does not show an XOR as a big group but as a chessboard or as two blocks placed crosswise: learn to see this pattern.
+
+**Change one thing:** add 6 and 7: then X and Y cover all but 0 and 1: $f = X + Y$.
 :::remember **Pair: 1 letter gone. Four: 2 gone. Eight: 3 gone.**
 ```
 
@@ -1342,6 +1584,17 @@ Minimise $F(A, B, C, D) = \sum m(0, 1, 3, 7, 11)$.
 :::step All ones covered? 0, 1, 3, 7, 11.
 yes. The pair 1 and 3 is not needed.
 :::answer $\ans{F = \bar A\bar B\bar C + \bar ACD + \bar BCD}$
+:::more **A puzzle:** begin with the piece that fits only in one place.
+
+**Wrong turns**
+- Starting with the pair 1, 3, since it stands in the middle: then three more pairs are needed: four terms instead of three: right, but not minimal.
+- $\bar ACD$ with 3 and 7: which letters stay? 0011 and 0111: A = 0, C = 1, D = 1 ✓; B falls out.
+
+**Words for the exam:** prime implicants: (0,1), (1,3), (3,7), (3,11): four. Essential: three: (0,1) because of 0, (3,7) because of 7, (3,11) because of 11. "Number of essential prime implicants" is a favourite: 3.
+
+**Take out CD:** $\bar A\bar B\bar C + CD(\bar A + \bar B) = \bar A\bar B\bar C + CD\,\overline{AB}$.
+
+**Check with 1 = 0001:** first term 1 ✓. With 15: $\bar ACD = 0$, $\bar BCD = 0$ ✓: 15 is a zero.
 :::remember **Begin with the 1 that has only one way out.**
 ```
 
@@ -1362,6 +1615,20 @@ a group of 4: $C$
 yes
 :::answer $\ans{F = \bar A + C}$
 Without the joker it would be $\bar A\bar C + AC + \bar AB$, more than twice as many gates.
+:::more **A joker in cards:** you may take it as what you like, but nobody forces you to use it.
+
+**Wrong turns**
+- Joker as 0 out of caution: three terms.
+- Joker as a 1 that must be covered: here it is anyway, but in other maps it leads to an unneeded extra group.
+- Writing "X" in the answer.
+
+**Where do jokers come from?** Input patterns that never occur: 1010 to 1111 in BCD; or outputs nobody looks at. In a seven-segment decoder they save about half of the gates.
+
+**What does our circuit give for m₁?** $\bar A + C = 1$: the joker has been fixed as 1. A different simplification could give 0: both allowed.
+
+**As POS:** zeros at 4 and 6: $\bar A + C$ ✓: the same with a single factor.
+
+**In words:** f is 0 only if A = 1 and C = 0.
 :::remember **A joker may be used twice, or not at all.**
 ```
 
@@ -1384,6 +1651,16 @@ a group of 4: $(A + C)$
 yes
 :::answer $\ans{f = \bar D(A + C)(\bar A + \bar B)}$
 Check with 8 = 1000: $1\cdot(1)\cdot(0 + 1) = 1$. Good, 8 is a one.
+:::more **Which is shorter?** Ones: 2, 6 (0x10) and 8, 10 (10x0): SOP: $\bar AC\bar D + A\bar B\bar D$: 6 letters. POS: 5 letters. Exam: "simplest POS" says which one is wanted.
+
+**Wrong turns**
+- Letters as with ones: group A = 1, B = 1 gives $(\bar A + \bar B)$, not (A + B).
+- Group of zeros at D = 1: factor $\bar D$, not D.
+- Writing + between the factors: they are multiplied.
+
+**From one to the other:** $\bar D(A + C)(\bar A + \bar B) = \bar D(A\bar B + \bar AC + \bar BC)$; the last is the go-between of A: drops: $\bar D(A\bar B + \bar AC)$ ✓ the SOP.
+
+**Quick test of options:** take a one (2 = 0010): $1\cdot1\cdot1 = 1$ ✓; a zero (12 = 1100): $\bar A + \bar B = 0$ ✓. Two rows usually kill three options.
 :::remember **Zeros: circle, then write each letter the other way round and join with +.**
 ```
 
@@ -1401,6 +1678,16 @@ a group of 8: $Q$
 :::step Middle rows are $RS = 01$ and $11$. $S = 1$ in both, all columns.
 a group of 8: $S$
 :::answer $\ans{Q + S}$
+:::more **Don''t trust the place, trust the label:** the map here is turned by 90° against the usual one: columns PQ, rows RS. The groups are the same, only the letters must be read from the edge.
+
+**Wrong turns**
+- Columns taken as RS: $S + Q$: here the result looks nearly the same by chance; in other maps not.
+- Middle columns as "P": columns 01 and 11: P changes, **Q** stays 1.
+- Many small groups: long expression, right but not simplest.
+
+**From the other side:** zeros only where Q = 0 and S = 0: the four corners: one group of four zeros: factor $Q + S$ ✓: four zeros are quicker to see than twelve ones.
+
+**The corners belong together:** 0000, 0010, 1000, 1010: the map is a tyre: left touches right, top touches bottom. As ones: $\bar Q\bar S$: the most overlooked group.
 :::remember **A group of 8 in a 4-letter map is a single letter.**
 ```
 
@@ -1428,6 +1715,24 @@ $\overline{D + \overline{A + C} + \overline{\bar A + \bar B}}$
 :::step De Morgan.
 $\bar D(A + C)(\bar A + \bar B)$
 :::answer $\ans{3 \text{ NOR gates}}$
+:::more **Why are NOR or NAND enough for everything?** With one kind one can build NOT (inputs joined), OR and AND: universal gates: a chip factory likes to have only one kind.
+
+**Wrong turns**
+- $\bar D$ into the last NOR: then the result has D: wrong way round.
+- 4 gates: one extra for D: only if D itself is not available (only $\bar D$ given).
+- Counting with 2-input gates only: the last one has 3 inputs: with 2-input NORs one needs more: OR of two = NOR + NOT: 5 in all.
+
+**Small numbers to remember**
+
+| function | NAND | NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+
+**With NAND** the same function as SOP: $\bar AC\bar D + A\bar B\bar D$: 3 NANDs too.
 :::remember **NOR only: POS. NAND only: SOP. A single letter goes in turned round.**
 ```
 

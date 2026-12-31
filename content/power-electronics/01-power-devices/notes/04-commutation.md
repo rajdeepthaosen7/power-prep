@@ -29,6 +29,17 @@ $t_c = 25 < t_q = 40$
 :::step The stored charge is not gone when the forward voltage returns.
 the SCR turns on again
 :::answer $\ans{\text{No. Increase } t_c \text{ (larger capacitor) or use a faster SCR}}$
+:::more **A tired guard:** when the current has gone, the inside is still full of charge. It needs 40 µs of quiet. If the voltage knocks after 25, the door opens by itself: no gate pulse needed.
+
+**Wrong turns**
+- Comparing the other way.
+- "Current is zero, so it is off."
+
+**Two times, two owners:** $t_q$: property of the **device** (data sheet). $t_c$: given by the **circuit**. The circuit must be the more patient one: $t_c > t_q$, usually 1.5 to 2 times.
+
+**Two classes of thyristors:** converter grade ($t_q$ 50 to 200 µs, for 50 Hz) and inverter grade (5 to 50 µs, dearer).
+
+**In a line-commutated inverter** $t_c$ is the margin angle: $\gamma/\omega$: at 5° and 50 Hz: 278 µs. If it gets too small: commutation failure: a real trouble in HVDC.
 :::remember **t_c > t_q, with margin.**
 ```
 
@@ -98,6 +109,17 @@ $\dfrac{100}{\pi} \times 10^{-6}$ s
 $\pi \times \dfrac{100}{\pi} \times 10^{-6} = 100 \times 10^{-6}$ s
 :::answer $\ans{100\ \mu\text{s}}$
 The 10 μs gate pulse and the 15 V do not change the time.
+:::more **A swing:** the time for one swing does not depend on how high you start. So the 15 V are unimportant, only L and C count.
+
+**Wrong turns**
+- $2\pi\sqrt{LC}$ = 200 µs: a full cycle: but the SCR stops at the first zero of the current: half.
+- Working with π numerically: the numbers are chosen so that π cancels.
+
+**What is left?** The capacitor ends at 30 V: twice the source. Then the SCR sees −15 V: it is turned off safely. Peak current: $V\sqrt{C/L} = 15$ A.
+
+**Self-commutation (class A):** the load itself brings the current to zero. Used in series inverters for heating: frequency above 1 kHz.
+
+**Why is the gate pulse not important?** The current passes the latching current after some µs, then the gate is no longer needed.
 :::remember **t = π√(LC).** The voltage does not matter.
 ```
 
@@ -136,6 +158,15 @@ $i_T = 5 - 10\sin(10^4t)$
 :::step Zero when $\sin(10^4t) = 0.5$, first at $10^4t = \pi/6$.
 $t = \dfrac{\pi/6}{10^4} = 52.4 \times 10^{-6}$ s
 :::answer $\ans{\approx 52\ \mu\text{s}}$
+:::more **A counter-stream:** 5 A flow down. A wave of up to 10 A comes up. When it reaches 5, nothing is left in the SCR.
+
+**Wrong turns**
+- Waiting for the peak (90°): 157 µs.
+- $\sin^{-1}(0.5) = 30$: degrees and rad/s mixed: use π/6.
+
+**Condition for success:** $I_p > I$: here 10 > 5 ✓. If the load took 12 A, it would never turn off: overload is dangerous for forced commutation: the time when one needs it most.
+
+**Will it rest long enough?** The capacitor has at this moment still $100\cos30° = 86.6$ V: this lies backwards across the SCR and then falls, as the load current discharges it: about $\dfrac{CV}{I} = \dfrac{10^{-5}\times86.6}{5} = 173$ µs ✓ more than enough.
 :::remember **I_p sin ωt = I. I_p = V√(C/L).**
 ```
 
@@ -156,6 +187,19 @@ $i_T = 25 + 50\sin(5 \times 10^5t)$
 $t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33 \times 10^{-6}$ s
 :::answer $\ans{7.33\ \mu\text{s}}$
 The resistor does not change the ring: the LC loop closes through T itself.
+:::more **First with the wind, then against it:** half a turn helping: up to 75 A; then the ring turns round and pulls the current down.
+
+**Wrong turns**
+- π/6 at once: 1.05 µs: that is the case of the example before. Always ask first: which plate is +, and which way does the first current run?
+- Letting the load current swing too: it is fixed by 100 V and 4 Ω while T is on.
+
+**Largest current in T:** 75 A: three times the load: the device must be chosen for this.
+
+**Condition:** 50 > 25 ✓.
+
+**Picture:** draw a sine on a pedestal of 25: where does it first touch zero? At 210°: ✓ 7π/6.
+
+**This is class B (resonant pulse):** T turns itself off after a fixed time: a chopper with fixed on-time and variable frequency.
 :::remember **Aids first: 180° + sin⁻¹(I/I_p).**
 ```
 
@@ -192,6 +236,17 @@ $RC\ln2 = 20 \times 10^{-6}$
 :::step Solve.
 $C = \dfrac{20 \times 10^{-6}}{10 \times 0.693} = 2.89 \times 10^{-6}$ F
 :::answer $\ans{\approx 2.9\ \mu\text{F}}$ (a larger value in practice, for a margin)
+:::more **Where does ln 2 come from?** The capacitor goes from −V towards +V. It is at zero when half of the way 2V is done: $e^{-t/RC} = \frac12$: t = RC ln 2 ✓. During this time the old SCR has reverse voltage.
+
+**Wrong turns**
+- $C = t/R = 2$ µF: ln 2 forgotten: too small by 30%.
+- Using both resistors: only the one through which C is charged.
+
+**With margin 2:** 5.8 µF: take 6.8.
+
+**Note:** the supply voltage does not appear: so it works at every voltage. But at higher **load current** (smaller R) the time gets shorter: this circuit too suffers from overload.
+
+**Where used?** The oldest SCR flip-flop: turning one on kills the other: static switches and flashers. Class C.
 :::remember **t_c = RC ln 2 = 0.693RC.**
 ```
 

@@ -60,6 +60,17 @@ $p = 12\times3 = 36$ W
 $i = 12/3 = 4$ A, $p = 12\times4 = 48$ W
 :::answer
 $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current and power followed the load.
+:::more **The shop with a fixed price:** the price (12 V) is written on the door. How much you buy (current) is your decision.
+
+**Wrong turns**
+- "The source gives 3 A": it gives what the load asks for. With 1 Ω: 12 A; with 0.001 Ω: 12 000 A: an ideal source would even do this.
+- Smaller resistance, less power: just the opposite: at fixed V the power is $V^2/R$.
+
+**Where is the limit?** In reality the inner resistance: a car battery really gives hundreds of ampere, a small torch cell only a few.
+
+**Forbidden:** a short across an ideal voltage source: 0 V and 12 V at once. In questions such a circuit has "no solution".
+
+**On the graph:** a straight line at the height 12 V, for all currents.
 :::remember **V source: load decides I.**
 ```
 
@@ -75,6 +86,15 @@ $v = 2\times6 = 12$ V
 $v = 2\times15 = 30$ V
 :::answer
 $\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push harder.
+:::more **Strange at first**, because no shop sells a current source. But there are some: a solar cell in bright sun, a welding set (nearly), a transistor, a current transformer.
+
+**Wrong turns**
+- "Greater resistance, less current": true with a voltage source. Here the current is fixed and the **voltage** grows.
+- Leaving it open: with no path the voltage would grow without end: an ideal current source must never be open. (A voltage source must never be shorted.)
+
+**Power:** $2^2\times6 = 24$ W, then 60 W: a larger R takes **more** power here.
+
+**When it does nothing:** a current source is at rest when it is **shorted**: 0 V, no power. A voltage source is at rest when it is open. That is why "set to zero" means: V source → wire, I source → gap.
 :::remember **I source: load decides V.**
 ```
 
@@ -117,6 +137,15 @@ $i_5 = 10/5 = 2$ A
 $i_{source} = 5 + 2 = 7$ A
 :::answer
 $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and the load still gets 5 A; only the source's current changes.
+:::more **Two neighbours at the same tap:** if the pressure is really constant, your shower does not notice when the neighbour opens his tap.
+
+**What follows for GATE circuits:** a resistor directly across an ideal voltage source can be **deleted** if the rest of the circuit is asked. It makes the picture easier. But put it back if the current or power **of the source** is asked: 7 A, 70 W.
+
+**Wrong turns**
+- $5\parallel2 = 1.43$: then 7 A as load current: that is the source's current.
+- Keeping the deletion too long.
+
+**At home:** all devices are in parallel at 230 V: each works as if it were alone. If the lights get dimmer when the motor starts, the source is not ideal: the wires have a resistance.
 :::remember **R beside a V source: forget it for the rest.**
 ```
 
@@ -134,6 +163,17 @@ $v_{source} = 2\times100 + 2\times3$
 $v_{source} = 206$ V
 :::answer
 $\ans{i_{load} = 2\ \text{A};\ v_{source} = 206\ \text{V}}$. The 100 Ω only makes the source push harder.
+:::more **Pushing through a narrow pipe:** the pump is told "2 litres per second, whatever it costs". A narrow pipe only makes it work harder.
+
+**What follows for GATE circuits:** a resistor in series with an ideal current source can be **replaced by a wire** if the rest is asked. For the Thevenin equivalent it has no influence at all. A trap: many students count it into $R_{th}$.
+
+**Wrong turns**
+- $2\times\dfrac{3}{103}$ or a divider: nothing divides in series.
+- Voltage of the source 6 V: only the load.
+
+**Power:** source $206\times2 = 412$ W; 400 in the 100 Ω, 12 in the load ✓.
+
+**The pair to remember:** V source: ignore what is **beside** it. I source: ignore what is **in line** with it.
 :::remember **R in series with an I source: forget it for the rest.**
 ```
 
@@ -182,6 +222,15 @@ $I = 12/(0.5 + 5.5) = 12/6 = 2$ A
 $V = 12 - 2\times0.5 = 11$ V
 :::answer
 $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 = 11$ V ✓.
+:::more **Where is the lost volt?** Inside, as heat: $2^2\times0.5 = 2$ W. The load gets $2\times11 = 22$ W, together 24 = $12\times2$ ✓.
+
+**Wrong turns**
+- $V = 12$ V: that is the value without load (E).
+- $V = 12 + 1 = 13$: this is right when the battery is being **charged** with 2 A! Then the outside must push against E and r.
+
+**Efficiency:** $11/12 = 92\%$.
+
+**Starting a car:** 200 A at r = 0.01 Ω: 2 V are lost: 10 V left: so the lights get weak. An old battery has a larger r: at 0.03 Ω: 6 V lost: the engine does not turn, although a voltmeter shows 12 V without load. So test a battery **with** load.
 :::remember **V = E − Ir.**
 ```
 
@@ -201,6 +250,15 @@ $r = 60/30 = 2$ Ω
 $3i + 2i = 60 \Rightarrow i = 12$ A
 :::answer
 $\ans{V_{oc} = 60\ \text{V},\ I_{sc} = 30\ \text{A},\ r = 2\ \Omega,\ i = 12\ \text{A}}$. Check: $v = 36$ V and $36 + 24 = 60$ ✓.
+:::more **Two points and a ruler:** (0 A, 60 V) and (30 A, 0 V). Draw the line. The load $v = 3i$ starts at the origin. They cross at (12, 36).
+
+**Wrong turns**
+- r = 2 read from the equation as "−2" or as ½: write it as $v = 60 - 2i$ and compare with $v = E - ri$.
+- $i = 60/3 = 20$ A: forgot the 2 Ω.
+
+**More from the same line:** power in the load: $36\times12 = 432$ W. The most one could get: at $R = r = 2$: $\dfrac{60^2}{4\times2} = 450$ W: at half the open voltage and half the short current: (15 A, 30 V): the middle of the line ✓.
+
+**Where you meet it:** any source that you may only look at from outside: Thevenin.
 :::remember **Open: i = 0. Short: v = 0.**
 ```
 
@@ -243,6 +301,15 @@ $V_{oc} = 6\times4 = 24$ V ✓
 $I_{sc} = 24/4 = 6$ A ✓
 :::answer
 $\ans{6\ \text{A in parallel with}\ 4\ \Omega}$.
+:::more **What is the same, what is not?** For everything **outside** both are the same: same V, same I for each load. **Inside** they differ: without load the voltage source rests (0 W), but the current source heats its own 4 Ω: $6^2\times4 = 144$ W. So never use the changed circuit to ask for the power inside the source.
+
+**Wrong turns**
+- Putting the 4 Ω in series with the current source.
+- $6 = 24\times4$: multiplied.
+
+**The arrow:** the current source points to the end where the + was.
+
+**When is it useful?** If two such sources are in parallel: turn both into current sources: then simply add currents. In series: turn them into voltage sources: add voltages. So one can clear up many circuits without a single equation.
 :::remember **E in series with r ↔ E/r beside r.**
 ```
 
@@ -275,6 +342,17 @@ $V = 5\times\dfrac{10000}{10050}$
 $V \approx 5\times0.995 = 4.975$ V
 :::answer
 $\ans{V \approx 4.98\ \text{V}}$: $r$ is 200 times smaller than $R_L$, so the sensor acts as a **constant-voltage** source; the meter sees almost all of $E$.
+:::more **In plain numbers:** 50 of 10 050 ohms are inside: half a percent is lost: 5 V → 4.975 V.
+
+**Turn it round:** the same sensor read by a 5 Ω meter: $I = \dfrac{5}{55} = 91$ mA; with 1 Ω: 98 mA; short: 100 mA. The current hardly changes: now it behaves like a **current** source of 100 mA.
+
+So "voltage source" or "current source" is no property of the thing alone: it depends on the load.
+
+**Wrong turns**
+- Saying "50 Ω is large, so current source": large against what?
+- Loading the sensor with 50 Ω to get "maximum power": then only 2.5 V are read: for measuring one wants the full voltage, not the power.
+
+**The rule in instruments:** voltmeter: large resistance. Ammeter: small.
 :::remember **r ≪ R_L: V source. r ≫ R_L: I source.**
 ```
 
@@ -317,6 +395,15 @@ $P = 12\times2 = 24$ W
 $R_L = 12/2 = 6$ Ω
 :::answer
 $\ans{R_L = 6\ \Omega,\ P_{max} = 24\ \text{W}}$ at 12 V and 2 A. There is no internal $r$ here to "match".
+:::more **Look at the area:** the power is the rectangle under the working point. Within the box 12 V × 2 A the largest rectangle is the box itself: 24 W.
+
+**Wrong turns**
+- $\dfrac{E^2}{4r}$ with some invented r.
+- Half of 12 V and half of 2 A: 6 W: this belongs to a sloping line, not to a corner.
+
+**What happens at other loads?** 3 Ω: current limit: 2 A, 6 V: 12 W. 12 Ω: voltage limit: 12 V, 1 A: 12 W. Both sides lower ✓.
+
+**Where you meet it:** a solar panel has a rounded corner of this kind: the MPPT electronics looks for it all day. And the capability of a dc motor: constant torque up to the base speed, then constant power: again a corner.
 :::remember **Matching holds only for a real inner resistance.**
 ```
 
@@ -347,6 +434,17 @@ $I = 3$ mA
 $V/2\ \text{k}\Omega = -3$ mA $\Rightarrow V = -6$ V
 :::answer
 $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\ \text{mA})$ and $(-6\ \text{V},\ 0)$, rising with slope 0.5 mA per volt.
+:::more **Read the sign with care:** here I **enters** the terminal. If V is negative enough (−6 V), the resistor takes the whole 3 mA in the other direction and nothing comes from outside.
+
+**Wrong turns**
+- +6 V: sign.
+- Slope 2 instead of 0.5: the graph is I over V: slope = 1/R.
+
+**With the usual arrow** (current coming out): $I_{out} = -I$: then the source current would point the other way.
+
+**Quick drawing:** mark the two crossings with the axes, use a ruler. Then each option of a "which graph" question can be tested with one point: V = 0.
+
+**Thevenin of the same thing:** 6 V behind 2 kΩ: the size of the crossing on the V axis is the open voltage ✓.
 :::remember **V = 0 gives the source current; I = 0 gives the open voltage.**
 ```
 
@@ -366,6 +464,15 @@ $R^2 = 32/8 = 4 \Rightarrow R = 2$ Ω
 $I^2 = 16 \Rightarrow I = 4$ A
 :::answer
 $\ans{R = 2\ \Omega,\ I = 4\ \text{A}}$. Check: $16/2 = 8$ W ✓.
+:::more **Why two different answers for the same resistor?** Pushing 4 A through 2 Ω costs 32 W. Laying 4 V across 2 Ω gives only 2 A: 8 W.
+
+**Quick rule:** the ratio is $R^2$. Ratio 1: R = 1 Ω: there both are equal. Ratio larger than 1: R larger than 1 Ω.
+
+**Wrong turns**
+- $R = 32/8 = 4$: the root forgotten.
+- Multiplying the two: $I^4 = 256$: I = 4 ✓: this is even a second way: $I^2R\times\dfrac{I^2}{R} = I^4$.
+
+**Change one thing:** put a second equal resistor in series: with the current source 64 W, with the voltage source 4 W. In parallel: 16 W and 16 W. So the kind of source decides whether "more resistance" means more heat or less.
 :::remember **Fixed I: P ∝ R. Fixed V: P ∝ 1/R.**
 ```
 

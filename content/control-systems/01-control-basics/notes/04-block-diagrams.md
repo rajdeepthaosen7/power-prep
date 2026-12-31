@@ -69,6 +69,17 @@ $\dfrac{E}{R} = \dfrac{1}{G}\times\dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
 **Memory aid:** "forward over one plus loop". With positive feedback the summing point adds, $E = R + HC$, and the same steps give $\frac{G}{1 - GH}$.
+:::more **In plain words:** what goes in is weakened by its own echo. The stronger the echo (GH), the more the output is ruled by the feedback: for large GH: $\dfrac{G}{GH} = \dfrac1H$: G has disappeared!
+
+**Wrong turns**
+- $\dfrac{G}{1 - GH}$ for negative feedback: the sign is turned **once**: minus at the circle, plus below.
+- $\dfrac{GH}{1 + GH}$: this is C·H/R.
+
+**Try numbers:** G = 10, H = 1: 0.909; error 0.091: together 1 ✓ (for H = 1: C + E = R).
+
+**Positive feedback** with GH = 1: endless: that is an oscillator: output without input. With GH < 1 it only raises the gain.
+
+**This formula carries the whole subject:** put $1 + GH = 0$ and you have stability; put s = 0 and you have the error; put $s = j\omega$ and you have Nyquist.
 :::remember **G/(1 + GH), error 1/(1 + GH).**
 ```
 
@@ -102,6 +113,17 @@ $\dfrac{10}{6} = 1.67$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{10}{s + 6}}$, DC gain $\ans{1.67}$.
 Shortcut for the DC gain: $\dfrac{G(0)}{1 + G(0)H} = \dfrac{10}{1 + 5} = 1.67$ ✓. Notice the pole moved from $-1$ to $-6$: the closed loop is 6 times faster (topic 6).
+:::more **What has been paid, what has been gained?** Gain: from 10 to 1.67: 6 times less. Speed: from 1 s to 1/6 s: 6 times faster. The same factor $1 + GH = 6$.
+
+**Wrong turns**
+- $\dfrac{10}{s + 1 + 0.5}$: the 10 must be multiplied with H: 5.
+- $H$ put on top: $\dfrac{5}{s + 6}$.
+
+**Quick rule for first order:** $G = \dfrac{K}{s + a}$: closed: $\dfrac{K}{s + a + KH}$: the loop gain K·H is simply added to a. Learn this: it saves the fractions.
+
+**With H = 1:** pole −11, DC gain 0.91. **With H = 0.1:** pole −2, DC gain 5.
+
+**Sign error test:** if your pole goes to the right with negative feedback here, you have made a slip.
 :::remember **DC short cut: G(0)/(1 + G(0)H).**
 ```
 
@@ -189,6 +211,15 @@ $\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
 **Pattern to recognise:** forward product over (1 + sum of the loop gains) when every loop touches every other loop and the forward path. Mason's formula (next topic) gives this in one line.
+:::more **Two ways, one result:** block by block (above) or Mason at once: one forward path, two loops, both touch each other and the path: $\dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}$. In an exam take Mason.
+
+**Wrong turns**
+- Moving a take-off point **past** $G_3$ without adding $\dfrac{1}{G_3}$.
+- Multiplying the two loop gains as well: only for loops that do **not** touch: here both contain $G_2$.
+
+**How do you remember the moves?** After the move the signal at the end of the branch must be the same as before: if it has gone through $G_3$ too much, divide by $G_3$.
+
+**Test with ones:** all blocks 1: $\dfrac{1}{1 + 1 + 1} = \frac13$. Directly from the picture: $E_1 = 1 - m$, $m = E_1 - C$, $C = m$: $2m = 1 - m$: ⅓ ✓. Such a test with ones shows any forgotten loop.
 :::remember **Touching loops: 1 + sum of the loop gains.**
 ```
 
@@ -223,6 +254,17 @@ $C(s + 1) = R(1 + 2s)$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{2s + 1}{s + 1}}$
 Sense checks: DC gain $= \frac11 = 1$ (the integrator inside the loop forces $C = R$ in steady state). At very high frequency $\frac{2s}{s} = 2$: only the feed-forward gain 2 gets through, since $\frac1s$ has died out ✓.
+:::more **Superposition view:** the way through the integrator and the direct way are added at the second circle. Closed loop of the first: $\dfrac{1}{s + 1}$; direct way through the loop: $\dfrac{2s}{s + 1}$; sum ✓.
+
+**Wrong turns**
+- $2 + \dfrac{1}{s + 1}$: the direct part also runs round the loop: it does not simply come out unchanged.
+- Loop gain 1/s and 2 mixed.
+
+**What does the direct path do?** It reacts at once: at the step the output jumps to 2 (too far), then falls to 1. So feed-forward gives speed; the feedback cares for exactness.
+
+**Where used:** power stations: the load change is told to the boiler before the pressure has fallen; in drives: "feed-forward of the load torque".
+
+**The zero** at −½ comes from the direct path: zeros are made by parallel ways, poles by loops.
 :::remember **A direct path adds on top.**
 ```
 
@@ -243,6 +285,17 @@ $\dfrac{5/(s + 3)}{1 + 5/(s + 3)}$
 $\dfrac{5}{s + 3 + 5} = \dfrac{5}{s + 8}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{5}{s + 8}}$. Close inner loops first; each loop just adds its loop gain into the denominator.
+:::more **An onion:** peel from the inside: the smallest ring first. Each ring becomes one block, and the next one is simple again.
+
+**Wrong turns**
+- Closing the outer loop first.
+- $\dfrac{5}{s + 3}\cdot\dfrac{1}{1 + 5}$: using only the number.
+
+**With the quick rule:** $\dfrac1s$ with 3: pole 0 → −3. Times 5, with 1: −3 → −8 ✓.
+
+**Compare without the inner loop:** $\dfrac{5}{s + 5}$: DC gain 1. With it: $\frac58$: a steady error, but faster. The inner loop has taken away the integrator (type 1 → type 0). Such trade-offs decide in practice.
+
+**Where you meet it:** a motor drive: inner loop current, middle loop speed, outer loop position. Each inner one must be clearly faster than the next.
 :::remember **Each loop adds its gain to the bottom.**
 ```
 
@@ -276,6 +329,15 @@ $\dfrac{1}{1 + 10\times1} = \dfrac{1}{11} = 0.091$
 :::answer
 Without feedback the disturbance moves the output by 1; with feedback only by $\ans{0.091}$.
 A larger $G_1$ (the part **before** the disturbance) shrinks it further: this is disturbance rejection (topic 6).
+:::more **Same bottom, other top:** all transfer functions of one circuit have the same $1 + G_1G_2$. On top stands only what lies on the direct way of **that** input.
+
+**Wrong turns**
+- $\dfrac{G_1G_2}{1 + G_1G_2} = 0.91$: this is the way from R, not from D.
+- $\dfrac{1}{1 + G_1}$ always: only since $G_2(0) = 1$ here.
+
+**Where should the gain be?** Put the same factor 10 into $G_2$ instead of $G_1$: $\dfrac{10}{11} = 0.91$: the disturbance passes nearly in full! So gain helps only **before** the place where the disturbance enters. That is a favourite trap.
+
+**With an integrator in $G_1$:** $G_1(0) = \infty$: the effect goes to zero: that is why nearly every controller has an I-part.
 :::remember **C/D = G₂/(1 + G₁G₂).** A strong controller presses it down.
 ```
 

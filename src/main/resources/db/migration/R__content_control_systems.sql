@@ -191,6 +191,19 @@ closed loop
 :::answer
 (a) open, (b) closed, (c) open, (d) closed.
 Sense check: the float valve has no electronics, yet it is closed loop. Feedback means "the output affects the action", not "it has a computer".
+:::more **Two questions that settle every case:**
+1. What is the output that we care about? (temperature, level, speed)
+2. Is **this** measured and used?
+
+A timer measures time, not temperature: so the geyser is open loop, however modern its display is.
+
+**Wrong turns**
+- "Automatic, so closed loop": a washing machine with a fixed programme is automatic and open loop. One that measures the dirt in the water is closed.
+- "A person is not a control system": you driving a car **are** a closed loop: eye, brain, hand.
+
+**More for practice:** traffic light with fixed times: open. Fridge, iron with thermostat: closed. Toaster: open. Cruise control: closed. Your body''s 37 °C: closed.
+
+**Which is better?** Open loop is cheap, simple and can never swing. Closed loop is exact, but can become unstable. That is the price which the rest of this subject deals with.
 :::remember **Output is looked at → closed loop.** Electronics are not needed.
 ```
 
@@ -236,6 +249,15 @@ $c = 5008/501 = 9.996$
 :::answer
 Open loop: 10 → 8 (20 % fall). Closed loop: 10 → 9.996 (0.04 % fall).
 Sense check: in the closed loop the disturbance was divided by 501, which is $1 + 10\times50$, "one plus the loop gain". You will meet this $1 + GH$ again and again in this chapter.
+:::more **What happens inside, in slow motion?** The load presses the output down a little. The error grows from 0.020 to 0.024; the controller multiplies it by 50 and gives $u = 1.2$ instead of 1.0: just the 0.2 that the plant needs against d = 2 ($10\times0.2$) ✓. So a tiny error remains: it is needed, for without error the controller would give nothing more.
+
+**Wrong turns**
+- Expecting exactly 10: a plain gain always leaves a small error. Only an **integrator** removes it fully.
+- $\frac{2}{500}$ instead of $\frac{2}{501}$: harmless here, but with small gain wrong: $1 + GK$.
+
+**Change one thing:** K = 5: 1 + 50 = 51: the fall is 0.039: still 50 times better than open loop.
+
+**So why not K = 1 000 000?** Real plants answer with delay: too much gain makes them swing. Chapter 3 and 5 tell how much is allowed.
 :::remember **Disturbance ÷ (1 + GK).**
 ```
 
@@ -259,6 +281,17 @@ $c = 4509/451 = 9.998$
 :::answer
 Open loop: 10 % change. Closed loop: 0.02 % change.
 Sense check: the closed loop cares about the plant gain only weakly, because the loop keeps correcting until the error is tiny. This is "reduced sensitivity" (topic 6 makes it exact).
+:::more **Why so little?** If the plant gives less, the error grows, and the controller presses harder: u rises from 1.0 to 1.11: exactly what is missing ($9\times1.11 = 10$).
+
+**With the formula:** sensitivity $\dfrac{1}{1 + GK} = \dfrac{1}{501}$: 10% ÷ 501 = 0.02% ✓.
+
+**Wrong turns**
+- Thinking that feedback makes the plant better: the plant is still tired; the loop only works around it.
+- Changing r along with it.
+
+**What if the sensor were wrong by 10%?** Then the loop would trust it, and the output would be wrong by nearly 10%. A captain with a false compass steers perfectly to the wrong place. So: cheap plant, good sensor.
+
+**In practice** this is why amplifiers with transistors that differ by a factor of three still have a gain that is exact to 1%.
 :::remember **Feedback: the plant hardly matters, H does.**
 ```
 
@@ -705,6 +738,16 @@ $s \to 0$: $\dfrac{6}{3} = 2$
 :::answer
 $\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
 **Sense check:** in steady state $y$ stops changing, so $y'' = 0$, and $3y = 6\times1$ gives $y = 2$ ✓.
+:::more **What is gained?** Instead of guessing a solution with $e^{mt}$, you do one division. The whole time story is then in the poles: $s = 0$ (from the step: the part that stays) and $s = -3$ (from the system: the part that dies): $y = 2 - 2e^{-3t}$.
+
+**Wrong turns**
+- Final value of Y itself instead of $sY$: infinite.
+- Forgetting the 1/s of the step: that would be the impulse response.
+- Starting value not zero: $\mathcal{L}\{y''\} = sY - y(0)$.
+
+**Read off without Laplace:** time constant: bring to the form $\frac13y'' + y = 2x$: $\tau = \frac13$ s, final value 2 ✓. For first order this is the quickest way.
+
+**The same as a circuit:** R-L with $L = 1$, $R = 3$, source 6 V: the current goes to $6/3 = 2$ A ✓. So you have already solved this equation many times.
 :::remember **d/dt → s, step → 1/s, end value → s·Y at s = 0.**
 ```
 
@@ -730,6 +773,17 @@ $F(0) = \dfrac{7}{29} \approx 0.241$
 :::answer
 $\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
 $F(0) = \int_0^\infty f(t)\,dt$ (the weight is 1 when $s = 0$): the total area under $f$. If $f$ is the **impulse response** of a system, this area is its **DC gain** (topic 3).
+:::more **Why does damping shift?** In the integral stands $e^{-st}\cdot e^{-2t} = e^{-(s+2)t}$: wherever there was s, there is now s + 2. Nothing else happens.
+
+**Wrong turns**
+- For the cosine writing only s on top: it must be **s + 2** too.
+- $(s+2)^2 + 5$: ω must be squared.
+
+**Backwards** (more often asked): given $\dfrac{s + 7}{s^2 + 4s + 29}$: complete the square: $(s+2)^2 + 25$; split the top: $(s + 2) + 5$: cosine and sine ✓.
+
+**Poles:** $-2\pm j5$: real part = damping, imaginary part = speed of the swing. You can see the picture of the signal from the bottom alone.
+
+**Check at the start:** $f(0) = 1$; and $\lim sF = \dfrac{s^2}{s^2} = 1$ ✓.
 :::remember **sin: ω on top. cos: s + a on top.**
 ```
 
@@ -751,6 +805,19 @@ $F(s) = \dfrac{1 - e^{-2s}}{s}$
 :::answer
 $\ans{F(s) = \dfrac{1 - e^{-2s}}{s}}$
 Sense check: at $s \to 0$, $1 - e^{-2s} \approx 2s$, so $F \to 2$: the area of a 1 V, 2 s pulse is 2 ✓.
+:::more **Building with bricks:** steps are bricks. Any stair-shaped signal can be built from them: up, down, up again: each jump one brick, each with its own delay.
+
+**Wrong turns**
+- Only $\dfrac{e^{-2s}}{s}$: that is the brick that takes away.
+- $e^{+2s}$: that would be a signal known two seconds before.
+
+**Two more for practice**
+- height 5 from 1 to 3 s: $\dfrac{5(e^{-s} - e^{-3s})}{s}$
+- up 1 at 0, up again at 1, down to 0 at 2: $\dfrac{1 + e^{-s} - 2e^{-2s}}{s}$
+
+**Repeated for ever** with period T: divide by $1 - e^{-sT}$: that is the rule for periodic signals.
+
+**No pole at 0?** At s = 0 the top is zero too: so F is finite there: a signal that ends has no poles at all.
 :::remember **Delay T → e^(−sT).**
 ```
 
@@ -817,6 +884,17 @@ $\dfrac{4s^2}{s^2} = 4$
 :::answer
 $f(0^+) = 0$, $\ans{f(\infty) = 2}$; $\ans{g(0^+) = 4}$.
 Sense check: $F = \frac{10}{s(s+5)} = \frac2s - \frac{2}{s+5}$, so $f = 2 - 2e^{-5t}$: starts at 0, ends at 2 ✓.
+:::more **For G also ask for the end:** $sG$ at s = 0: 0. Its poles $-1\pm j2$ are on the left ✓: so it dies away.
+
+**Wrong turns**
+- Exchanging the two limits. A help: *start* of time = **large** s: both ends are crossed: small ↔ large.
+- Using F instead of sF.
+
+**Why does it start at 4?** Degree of the bottom one more than the top: starts with a jump to the ratio of the leading numbers: 4. Two more (as in F): starts at 0. So look at the degrees: you know the start without any limit.
+
+**And the slope at the start?** For F: next step: $s\cdot sF = \dfrac{10s}{s + 5} \to 10$: slope 10 ✓ ($2\times5$).
+
+**In questions** these two theorems save the partial fractions: use them always when only the beginning or the end is asked.
 :::remember **Start: s → ∞. End: s → 0. Always of s·F.**
 ```
 
@@ -837,6 +915,21 @@ $f(t) = -2.5 + 2.5e^{2t}$
 :::answer
 $f(t)$ grows without limit; there is **no** final value. The answer "−2.5" is wrong.
 Lesson: check the poles **before** using the final value theorem.
+:::more **A map with one missing sign:** the theorem only calculates; it does not look. It is **your** job to look at the poles.
+
+**When is it allowed?** All poles of $sF$ strictly on the left.
+
+| F(s) | sF has poles | end value |
+|---|---|---|
+| $\frac{5}{s(s+2)}$ | −2 | 2.5 ✓ |
+| $\frac{5}{s(s-2)}$ | +2 | none: runs away |
+| $\frac{5}{s^2+4}$ | ±j2 | none: swings for ever |
+| $\frac{5}{s^2(s+2)}$ | 0 | none: grows as a ramp |
+
+**Wrong turns**
+- Taking 0 for the sine: $s\cdot\frac{5}{s^2 + 4}\to0$: but a sine has no end value.
+
+**In exams** the option "−2.5" stands there on purpose, next to "does not exist". If a question on the final value looks too easy, look at the poles.
 :::remember **Only if all poles of sF lie on the left.**
 ```
 
@@ -1040,6 +1133,17 @@ $s^2 + 4s + 3 = (s + 1)(s + 3)$
 :::answer
 $\ans{G(s) = \dfrac{s + 5}{(s + 1)(s + 3)}}$
 Sense check: the **input** side of the equation becomes the **top**, the **output** side becomes the **bottom**.
+:::more **The poles tell the nature:** −1 and −3: two dying exponentials, no swinging. The zero −5 only changes how much of each is mixed in.
+
+**Wrong turns**
+- Top and bottom exchanged: ask: what is divided by what? Output by input.
+- Leaving starting values in: a transfer function is always "from rest".
+
+**DC gain at a glance:** set all derivatives to zero: $3y = 5u$: 5/3 ✓ = G(0).
+
+**Backwards:** given $G = \dfrac{s + 5}{s^2 + 4s + 3}$: cross-multiply: $(s^2 + 4s + 3)Y = (s + 5)U$ and put d/dt for s: the equation is back. So both contain the same information.
+
+**Where not?** Terms such as $y^2$, $\sin y$ or $t\,y$: no transfer function exists: the system must be linear and time-invariant.
 :::remember **Input side on top, output side below.**
 ```
 
@@ -1065,6 +1169,15 @@ $G(s) = s\times\dfrac{2}{s(s + 2)} = \dfrac{2}{s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{s + 2}}$
 **Trap:** the transfer function is **not** the transform of the step response; that would be $\frac{2}{s(s+2)}$. Divide by $\frac1s$ first.
+:::more **Another way:** differentiate the step response: $\dfrac{d}{dt}(1 - e^{-2t}) = 2e^{-2t}$: this is the impulse response, and its transform is G ✓. "Impulse = slope of the step": so also for the outputs.
+
+**Wrong turns**
+- As above: forgetting the step.
+- $y(0)$ not zero? Here $1 - 1 = 0$ ✓.
+
+**Read it from the graph:** end value 1 → DC gain 1; $e^{-2t}$ → pole at −2; no jump at the start → degree of the bottom is larger. So $G = \dfrac{k}{s+2}$ with $k/2 = 1$: k = 2 ✓. In ten seconds.
+
+**In the laboratory** one finds the model of an unknown motor or oven just so: give a step, draw the curve, read the end value and the time constant (63%).
 :::remember **G = s × (step response).**
 ```
 
@@ -1082,6 +1195,17 @@ $G(s) = \dfrac{2s}{(s + 2)^2}$
 :::answer
 $\ans{G(s) = \dfrac{2s}{(s + 2)^2}}$
 Sense check: the output goes back to 0 although the input stays at 1. That needs DC gain $G(0) = 0$, and indeed the top has a factor $s$ ✓.
+:::more **What thing behaves so?** A capacitor in series: at first the step comes through, then the capacitor is full and nothing more passes. Such an output that "answers only to changes" is a **high-pass** or washout.
+
+**Wrong turns**
+- $\dfrac{2}{(s + 2)^2}$: forgot to multiply by s.
+- $te^{-2t} \to \dfrac{1}{s + 2}$: the t makes the pole double.
+
+**Where is the top of the hump?** $\dfrac{d}{dt}(te^{-2t}) = 0$: $t = \frac12$ s: height $2\times0.5\times e^{-1} = 0.37$.
+
+**Meaning of a double pole:** critically damped: fastest way without swinging.
+
+**A general rule:** each zero at the origin takes away the answer to a constant input; two zeros: also the answer to a ramp.
 :::remember **s on top: blocks DC.**
 ```
 
@@ -1124,6 +1248,18 @@ $2 + 1 + 2 = 5$
 2
 :::answer
 $\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
+:::more **Check your count:** the bottom multiplied out would begin with $s^5$: order 5 ✓. Poles minus zeros: 5 − 1 = 4: so four "zeros at infinity": in the root locus four branches go to infinity.
+
+**Wrong turns**
+- Counting the double pole at 0 once: order 4, type 1.
+- Type = order.
+- Taking the poles of GH for those of the closed loop: these are other numbers.
+
+**Why does the type matter?** It tells the steady error: type 2 follows a step and a ramp without error, and a parabola with a constant one.
+
+**Is it stable?** This is GH, the open loop. Closed: $s^2(s+5)(s^2+2s+2) + 10(s+2) = 0$: to be tested by Routh. With two poles at the origin that is never sure.
+
+**Complex pairs** always come together: $-1 + j$ never without $-1 - j$, as the equation has real numbers.
 :::remember **Type = number of 1/s.**
 ```
 
@@ -1167,6 +1303,17 @@ $s^2 = -9$
 $s = \pm\sqrt{-9} = \pm j3$
 :::answer
 $\ans{s = \pm j3}$: on the $j\omega$ axis, so marginally stable, a steady oscillation at 3 rad/s (no damping term $\frac{dy}{dt}$, so nothing removes energy).
+:::more **A mass on a spring without friction:** $y''''$ is the mass, $9y$ the spring; a damper ($y''$) is missing. Or an L-C circuit without R.
+
+**Wrong turns**
+- s = ±3: sign lost: that would be one pole on the right: running away.
+- ω = 9: the root is 3 rad/s: period $2\pi/3 = 2.1$ s.
+
+**Response to a unit step:** $y = \frac49(1 - \cos3t)$: swings between 0 and $\frac89$, around the DC value 4/9.
+
+**What if one drives it with sin 3t?** Exactly its own rhythm: the swing grows without end: resonance. So "marginally stable" is a dangerous neighbour: bounded input, unbounded output is possible: in the strict BIBO sense it counts as unstable.
+
+**With a little friction** ($0.6y''$): $\zeta = 0.1$: dies away slowly.
 :::remember **s² + ω² → ±jω.**
 ```
 
@@ -1186,6 +1333,24 @@ $(s + 2)(s + 4) = 0$
 :::answer
 $\ans{s = -2,\ -4}$: both left half, stable.
 Notice: the open-loop poles were $0$ and $-6$. Feedback **moved** them. Closing a loop changes the poles, and that is the whole game of control design.
+:::more **The gain is the steering wheel:** $s^2 + 6s + K = 0$:
+
+| K | poles |
+|---|---|
+| 0 | 0, −6 |
+| 8 | −2, −4 |
+| 9 | −3, −3 |
+| 25 | $-3\pm j4$ |
+
+They come together at −3 and then go apart up and down: this is already the root locus.
+
+**Wrong turns**
+- Taking the open-loop poles.
+- $1 + G$ → 1 forgotten: $s(s + 6) = 0$.
+
+**Can it get unstable?** Never here: the real part stays −3. With a third pole it could.
+
+**Quick test:** sum of the poles = −6 in all cases: the sum does not change if there are two more poles than zeros. A nice check for your numbers.
 :::remember **1 + G = 0: numerator + denominator = 0.**
 ```
 
@@ -1215,6 +1380,17 @@ $s = \dfrac{1 \pm \sqrt{1 - 16}}{2} = 0.5 \pm j1.94$
 :::answer
 Two poles at $+0.5 \pm j1.94$, in the right half: **unstable**, although every coefficient is positive.
 Sense check: the factor $s^2 - s + 4$ has a minus sign; it only "hid" when multiplied by $(s + 2)$.
+:::more **The quick test for a cubic** $s^3 + as^2 + bs + c$: all positive **and** $ab > c$. Here $1\times2 = 2$, not larger than 8: unstable. Done in three seconds.
+
+**Wrong turns**
+- "All signs positive, so stable": true only for first and second order.
+- Trying small roots and giving up when none fits.
+
+**How far away is it from stability?** With c = 2: just at the border: $s^3 + s^2 + 2s + 2 = (s + 1)(s^2 + 2)$: swings at √2 rad/s.
+
+**What does it do in time?** $e^{0.5t}\cos1.94t$: after 5 s already 12 times as large.
+
+**Without the test:** a missing or negative coefficient always means trouble; all positive means: look further. That is just what the Routh table is for.
 :::remember **s³ + as² + bs + c: also ab > c.** Here 2 < 8.
 ```
 
@@ -1253,6 +1429,18 @@ $G(0) = 10/8 = 1.25$
 $3\times1.25 = 3.75$ V
 :::answer
 $\ans{G(0) = 1.25,\ c(\infty) = 3.75\ \text{V}}$
+:::more **What does the 3 V step really do?** After some swinging (poles $-2\pm j2$) the output rests at 3.75 V.
+
+**Wrong turns**
+- $5\times3/8$ with s = 1.
+- 1.25 as the answer for a 3 V step.
+- Final value theorem with the 1/s forgotten: gives 0.
+
+**Why s = 0?** In the end nothing changes any more: all d/dt are zero: and s stands for d/dt.
+
+**For a sine input** one would put $s = j\omega$ instead of 0: DC is only the special case ω = 0. So this one idea, "put in the frequency", covers both.
+
+**In dB:** $20\log1.25 = 1.9$ dB: this is the height at which the Bode plot begins on the left.
 :::remember **DC gain = G(0); check stability first.**
 ```
 
@@ -1301,6 +1489,17 @@ $\dfrac{6\times1}{2\times3} = 1$
 :::answer
 Starts at 0 with slope $\ans{-6}$ (downwards), but ends at $+1$: it starts the wrong way.
 With $(1 + s)$ on top the slope would be $+6$: the right-half zero flips the start.
+:::more **Turning a lorry:** to go round a right corner the driver first swings out to the left. Such a system "begins by going wrong".
+
+**Real examples:** a hydro turbine: open the gate, and for a moment the power **falls**, since the water in the pipe must first be accelerated. The boost converter behaves alike.
+
+**Wrong turns**
+- Taking the slope from the end value: +.
+- Thinking it is unstable: the poles −2, −3 are on the left. Only the **zero** is on the right.
+
+**Why a problem?** A controller that reacts quickly sees "wrong direction" and presses harder: it makes things worse. So one must be slow and patient: such systems allow only little gain.
+
+**Quick sign test:** sign of the start = sign of the leading coefficients (−6); sign of the end = G(0) (+1). Different: non-minimum phase.
 :::remember **Non-minimum phase: first down, then up.**
 ```
 
@@ -1574,6 +1773,17 @@ $\dfrac{E}{R} = \dfrac{1}{G}\times\dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
 **Memory aid:** "forward over one plus loop". With positive feedback the summing point adds, $E = R + HC$, and the same steps give $\frac{G}{1 - GH}$.
+:::more **In plain words:** what goes in is weakened by its own echo. The stronger the echo (GH), the more the output is ruled by the feedback: for large GH: $\dfrac{G}{GH} = \dfrac1H$: G has disappeared!
+
+**Wrong turns**
+- $\dfrac{G}{1 - GH}$ for negative feedback: the sign is turned **once**: minus at the circle, plus below.
+- $\dfrac{GH}{1 + GH}$: this is C·H/R.
+
+**Try numbers:** G = 10, H = 1: 0.909; error 0.091: together 1 ✓ (for H = 1: C + E = R).
+
+**Positive feedback** with GH = 1: endless: that is an oscillator: output without input. With GH < 1 it only raises the gain.
+
+**This formula carries the whole subject:** put $1 + GH = 0$ and you have stability; put s = 0 and you have the error; put $s = j\omega$ and you have Nyquist.
 :::remember **G/(1 + GH), error 1/(1 + GH).**
 ```
 
@@ -1607,6 +1817,17 @@ $\dfrac{10}{6} = 1.67$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{10}{s + 6}}$, DC gain $\ans{1.67}$.
 Shortcut for the DC gain: $\dfrac{G(0)}{1 + G(0)H} = \dfrac{10}{1 + 5} = 1.67$ ✓. Notice the pole moved from $-1$ to $-6$: the closed loop is 6 times faster (topic 6).
+:::more **What has been paid, what has been gained?** Gain: from 10 to 1.67: 6 times less. Speed: from 1 s to 1/6 s: 6 times faster. The same factor $1 + GH = 6$.
+
+**Wrong turns**
+- $\dfrac{10}{s + 1 + 0.5}$: the 10 must be multiplied with H: 5.
+- $H$ put on top: $\dfrac{5}{s + 6}$.
+
+**Quick rule for first order:** $G = \dfrac{K}{s + a}$: closed: $\dfrac{K}{s + a + KH}$: the loop gain K·H is simply added to a. Learn this: it saves the fractions.
+
+**With H = 1:** pole −11, DC gain 0.91. **With H = 0.1:** pole −2, DC gain 5.
+
+**Sign error test:** if your pole goes to the right with negative feedback here, you have made a slip.
 :::remember **DC short cut: G(0)/(1 + G(0)H).**
 ```
 
@@ -1694,6 +1915,15 @@ $\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
 **Pattern to recognise:** forward product over (1 + sum of the loop gains) when every loop touches every other loop and the forward path. Mason''s formula (next topic) gives this in one line.
+:::more **Two ways, one result:** block by block (above) or Mason at once: one forward path, two loops, both touch each other and the path: $\dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}$. In an exam take Mason.
+
+**Wrong turns**
+- Moving a take-off point **past** $G_3$ without adding $\dfrac{1}{G_3}$.
+- Multiplying the two loop gains as well: only for loops that do **not** touch: here both contain $G_2$.
+
+**How do you remember the moves?** After the move the signal at the end of the branch must be the same as before: if it has gone through $G_3$ too much, divide by $G_3$.
+
+**Test with ones:** all blocks 1: $\dfrac{1}{1 + 1 + 1} = \frac13$. Directly from the picture: $E_1 = 1 - m$, $m = E_1 - C$, $C = m$: $2m = 1 - m$: ⅓ ✓. Such a test with ones shows any forgotten loop.
 :::remember **Touching loops: 1 + sum of the loop gains.**
 ```
 
@@ -1728,6 +1958,17 @@ $C(s + 1) = R(1 + 2s)$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{2s + 1}{s + 1}}$
 Sense checks: DC gain $= \frac11 = 1$ (the integrator inside the loop forces $C = R$ in steady state). At very high frequency $\frac{2s}{s} = 2$: only the feed-forward gain 2 gets through, since $\frac1s$ has died out ✓.
+:::more **Superposition view:** the way through the integrator and the direct way are added at the second circle. Closed loop of the first: $\dfrac{1}{s + 1}$; direct way through the loop: $\dfrac{2s}{s + 1}$; sum ✓.
+
+**Wrong turns**
+- $2 + \dfrac{1}{s + 1}$: the direct part also runs round the loop: it does not simply come out unchanged.
+- Loop gain 1/s and 2 mixed.
+
+**What does the direct path do?** It reacts at once: at the step the output jumps to 2 (too far), then falls to 1. So feed-forward gives speed; the feedback cares for exactness.
+
+**Where used:** power stations: the load change is told to the boiler before the pressure has fallen; in drives: "feed-forward of the load torque".
+
+**The zero** at −½ comes from the direct path: zeros are made by parallel ways, poles by loops.
 :::remember **A direct path adds on top.**
 ```
 
@@ -1748,6 +1989,17 @@ $\dfrac{5/(s + 3)}{1 + 5/(s + 3)}$
 $\dfrac{5}{s + 3 + 5} = \dfrac{5}{s + 8}$
 :::answer
 $\ans{\dfrac{C}{R} = \dfrac{5}{s + 8}}$. Close inner loops first; each loop just adds its loop gain into the denominator.
+:::more **An onion:** peel from the inside: the smallest ring first. Each ring becomes one block, and the next one is simple again.
+
+**Wrong turns**
+- Closing the outer loop first.
+- $\dfrac{5}{s + 3}\cdot\dfrac{1}{1 + 5}$: using only the number.
+
+**With the quick rule:** $\dfrac1s$ with 3: pole 0 → −3. Times 5, with 1: −3 → −8 ✓.
+
+**Compare without the inner loop:** $\dfrac{5}{s + 5}$: DC gain 1. With it: $\frac58$: a steady error, but faster. The inner loop has taken away the integrator (type 1 → type 0). Such trade-offs decide in practice.
+
+**Where you meet it:** a motor drive: inner loop current, middle loop speed, outer loop position. Each inner one must be clearly faster than the next.
 :::remember **Each loop adds its gain to the bottom.**
 ```
 
@@ -1781,6 +2033,15 @@ $\dfrac{1}{1 + 10\times1} = \dfrac{1}{11} = 0.091$
 :::answer
 Without feedback the disturbance moves the output by 1; with feedback only by $\ans{0.091}$.
 A larger $G_1$ (the part **before** the disturbance) shrinks it further: this is disturbance rejection (topic 6).
+:::more **Same bottom, other top:** all transfer functions of one circuit have the same $1 + G_1G_2$. On top stands only what lies on the direct way of **that** input.
+
+**Wrong turns**
+- $\dfrac{G_1G_2}{1 + G_1G_2} = 0.91$: this is the way from R, not from D.
+- $\dfrac{1}{1 + G_1}$ always: only since $G_2(0) = 1$ here.
+
+**Where should the gain be?** Put the same factor 10 into $G_2$ instead of $G_1$: $\dfrac{10}{11} = 0.91$: the disturbance passes nearly in full! So gain helps only **before** the place where the disturbance enters. That is a favourite trap.
+
+**With an integrator in $G_1$:** $G_1(0) = \infty$: the effect goes to zero: that is why nearly every controller has an I-part.
 :::remember **C/D = G₂/(1 + G₁G₂).** A strong controller presses it down.
 ```
 
@@ -2325,6 +2586,17 @@ $\Delta_1 = 1$
 $T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$
 :::answer
 $\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule ✓.
+:::more **Why test a formula on something known?** If it gives the old result, you have understood its signs. Note: in a flow graph there are no minus circles: the minus is written **into the branch** (−H). So Δ = 1 − (sum of loops), and with −GH this becomes 1 + GH.
+
+**Wrong turns**
+- Turning the sign twice: $1 - GH$.
+- Counting the input branch as a loop.
+
+**Words you need:** path: from R to C, no node twice. Loop: back to its start, no node twice. Touching: at least one node in common.
+
+**From a block diagram to a graph:** signals become dots, blocks become arrows. After each summing circle a dot, after each take-off a dot. With some practice you can apply Mason directly on the block diagram.
+
+**Positive feedback:** the branch is +H: $\dfrac{G}{1 - GH}$ ✓ by the same rule.
 :::remember **T = ΣP_kΔ_k/Δ, Δ = 1 − loops.**
 ```
 
@@ -2357,6 +2629,15 @@ $T = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
 :::answer
 $\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
 **Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop of gain $-1$ around the integrators forces $Y$ to follow $U$ in steady state ✓.
+:::more **Careful lists win:** two parallel branches double the ways. Between $n_2$ and $n_3$ one can add them at once: $\dfrac1s + 2$. Then there is only one path $\dfrac1s\left(\dfrac1s + 2\right)$ and two loops: $-3\left(\dfrac1s + 2\right)$ and $-\dfrac1s\left(\dfrac1s + 2\right)$. The same result with half the work ✓. So first simplify parallel branches.
+
+**Wrong turns**
+- Forgetting the loops through the second branch: the 6 is then missing.
+- Loops $L_1$ and $L_2$ taken as non-touching: both contain $n_2$.
+
+**High frequency:** $T\to\dfrac{2}{7s}$: check: way $\dfrac2s$, loop −6: $\dfrac{2/s}{7}$ ✓.
+
+**Poles:** $7s^2 + 5s + 1$: $\dfrac{-5\pm\sqrt{-3}}{14}$: on the left ✓.
 :::remember **All touching: Δ = 1 − sum.**
 ```
 
@@ -2381,6 +2662,17 @@ $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
 :::answer
 $\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
 Sense check: put $H_2 = 0$; the graph becomes two separate loops in series, and the answer becomes $\frac{G_1}{1 + G_1H_1}\cdot G_2\cdot\frac{G_3}{1 + G_3H_3}\cdot G_4$, which multiplies out to the same thing ✓.
+:::more **Why the product with plus?** Two separate loops in series: $(1 + a)(1 + b) = 1 + a + b + ab$: the last term is just this product. In Mason it is written in advance.
+
+**Wrong turns**
+- Minus before the pair: pairs: **plus**, triples: minus: the signs alternate.
+- Counting $L_1L_3$: they share a node.
+
+**How to find non-touching loops surely:** write the nodes of each loop: $L_1$: {1, 2}, $L_2$: {3, 4}, $L_3$: {2, 3}. Common number: touching. No common one: a pair.
+
+**Test with ones:** all G and H = 1: $\Delta = 1 + 1 + 1 + 1 + 1 = 5$: T = 0.2.
+
+**In exams** one of the options always lacks the last term: it is for those who forget non-touching loops.
 :::remember **+ product of non-touching pairs.**
 ```
 
@@ -2407,6 +2699,17 @@ $T = \dfrac{1 + 6/s}{1 + 2/s} = \dfrac{s + 6}{s + 2}$
 $\dfrac{4/s}{1 + 2/s} + 1 = \dfrac{4}{s + 2} + 1 = \dfrac{4 + s + 2}{s + 2} = \dfrac{s + 6}{s + 2}$ ✓
 :::answer
 $\ans{T = \dfrac{s + 6}{s + 2}}$. Forgetting $\Delta_2$ would give $\frac{s + 4}{s + 2}$, a classic wrong option.
+:::more **What does $\Delta_2$ mean?** The second way does not go through the loop. So its signal must come out unchanged: P₂·Δ₂/Δ = 1·1 ✓: the loop factor cancels. That is the reason for the rule: understand it once and you will never forget it.
+
+**Wrong turns**
+- $\Delta_2 = 1$: the classic: $\dfrac{s + 4}{s + 2}$.
+- Setting $\Delta_1 = \Delta$ too.
+
+**How to find $\Delta_k$:** cover all nodes of path k with your hand. The loops that you can still see whole stay in $\Delta_k$.
+
+**Check with limits:** s → ∞: only the direct way: 1 ✓. s → 0: $\frac62 = 3$: loop part $\frac{4}{2} = 2$ plus 1 ✓.
+
+**A zero is born:** at −6: again from two parallel ways.
 :::remember **Δ_k = Δ without the loops touched by path k.**
 ```
 
@@ -2825,6 +3128,17 @@ $50\,000\times0.01 = 500$
 $T = \dfrac{50\,000}{501} = 99.80$
 :::answer
 $G$ fell by 50 %, but $T$ only moved from 99.90 to 99.80, a 0.1 % change. Both are close to $\frac1H = 100$.
+:::more **From ten thousand to a hundred:** you give away 99.9% of the gain. What for? For a value that depends only on two resistors: exact, steady, cheap.
+
+**Wrong turns**
+- "Gain halves, so output halves."
+- H = 0.01 → gain 0.01: it is 1/H.
+
+**How exact is "100"?** The error is $\dfrac{1}{GH} = 0.1\%$. If you want 0.01%: ten times more loop gain.
+
+**The story:** in 1927 Harold Black sat on a ferry in New York and thought about amplifiers that distorted telephone calls. He wrote the idea on his newspaper: give a part of the output back to the input, in opposite sense. His patent took nine years, for nobody believed that throwing gain away could be useful. Today it is in every op-amp circuit.
+
+**At high frequency** G falls, and so does the exactness.
 :::remember **T ≈ 1/H.**
 ```
 
@@ -2880,6 +3194,17 @@ $0.1\times20\% = 2\%$
 :::answer
 $\ans{T = 20 \pm 2\%}$
 **Exact check** with $G = 240$: $GH = 10.8$, $T = 240/11.8 = 20.34$, about $+1.7\%$. With $G = 160$: $GH = 7.2$, $T = 160/8.2 = 19.51$, about $-2.4\%$. The sensitivity method gives the middle of these, quickly. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
+:::more **The bargain:** divide the gain by 10, and the tolerance is divided by 10 as well.
+
+**Wrong turns**
+- 20 ± 20%: the feedback forgotten.
+- $S = \dfrac{1}{GH} = 0.111$: near, but the 1 counts at such small loop gain.
+
+**Why are the exact values not even (+1.7, −2.4)?** The curve T(G) is bent: it flattens for larger G. The sensitivity is the slope at the middle. For small changes both agree; for ±20% there is a little difference.
+
+**Design backwards:** gain 20 wanted with at most 1%: S = 0.05: $1 + GH = 20$: so G must be 400, H = 0.0475. This is a typical exam question: from the tolerance to $1 + GH$, to G, to H.
+
+**What if H itself has 1% tolerance?** Then T has nearly 1% more: feedback does not help there.
 :::remember **S = 1/(1 + GH).**
 ```
 
@@ -2907,6 +3232,17 @@ $-0.9\times(+1\%) = -0.9\%$
 :::answer
 (a) $\ans{T = 5}$; (b) about $-2\%$; (c) about $-0.9\%$.
 A 20 % fault in $G$ hurts less than a 1 % fault in $H$ hurts per per cent. Spend money on the **sensor**, not on the amplifier.
+:::more **The scale and the hand:** if your kitchen scale is wrong, you will weigh wrong, however careful your hand is. The hand (G) is corrected by looking at the scale (H); the scale by nobody.
+
+**Wrong turns**
+- Sign: H up → T **down**: since more is fed back.
+- $S_H = -1$ exactly: only for very large loop gain; here −0.9.
+
+**Sum rule:** $S_G - S_H = 0.1 + 0.9 = 1$ ✓ always.
+
+**Per per cent:** 1% in G: 0.1%; 1% in H: 0.9%: nine times worse: = GH.
+
+**Where the money goes:** a drive: a cheap motor, but an exact tachometer or encoder. A voltage regulator: an ordinary transistor, but a precise reference diode. Exam papers ask it as: "the output is most sensitive to changes in the parameter of …": the **feedback** element.
 :::remember **S_G = 1/(1 + GH), S_H ≈ −1.** Spend money on the sensor.
 ```
 
@@ -2942,6 +3278,20 @@ $1 + K \ge 20$
 $K \ge 19$
 :::answer
 $\ans{K \ge 19}$. This is the bottom curve in the figure above.
+:::more **Think in "times weaker":** 5% means 20 times weaker: $1 + K = 20$. One subtraction, finished.
+
+**Wrong turns**
+- K = 20: the 1 forgotten.
+- $\dfrac{K}{1 + K}\le0.05$: that is the way of R.
+- Turning the inequality: larger K is better, so "at least 19".
+
+**Speed too:** pole at $-(1 + K) = -20$: the upset is not only small but also dies 20 times faster.
+
+**What if the plant had DC gain 2?** Without: 2; with: $\dfrac{2}{1 + 2K}$; ratio $\dfrac{1}{1 + 2K}$: K = 9.5.
+
+**To get exactly zero** no finite K is enough: put $\dfrac{K_i}{s}$ in the controller.
+
+**The price:** the controller must be able to give this much, and noise of the sensor is amplified by 19 as well.
 :::remember **1 + K ≥ 20.**
 ```
 
@@ -3006,6 +3356,19 @@ open loop $G(0) = 10$; closed loop $T(0) = \tfrac{10}{11} = 0.91$
 :::answer
 $\ans{\text{pole } -1 \to -11:\ 11 \text{ times faster; DC gain } 10 \to 0.91}$
 Check gain × bandwidth: $10\times1 = 10$ and $0.91\times11 = 10$ ✓.
+:::more **Two shops, one budget:** gain × bandwidth = 10 stays the same. You may choose: much gain and slow, or little gain and fast.
+
+**Wrong turns**
+- Time constant 11 s: it gets **shorter**.
+- DC gain $\frac{10}{1} = 10$ for the closed loop.
+
+**With the quick rule:** $a + K = 11$ ✓.
+
+**In op-amps** this is the "gain-bandwidth product": 1 MHz: gain 100 → 10 kHz, gain 10 → 100 kHz: the same law.
+
+**Settling:** open loop $4\tau = 4$ s; closed 0.36 s.
+
+**Is feedback the creator of speed?** The plant is not faster. At the start the error is large, so the controller pushes with ten times the final force and then eases off. If the actuator cannot give so much (saturation), the gain in speed is lost. Good to remember in practice.
 :::remember **Gain × bandwidth stays.**
 ```
 
@@ -3054,6 +3417,17 @@ $s = -2$: left half, stable
 $T(0) = \dfrac{3}{2} = 1.5$
 :::answer
 Pole at $\ans{-2}$; output settles at $\ans{1.5}$. With $K = 0.5$ the pole would be at $+0.5$: still unstable. Enough gain is needed.
+:::more **Balancing a stick on your hand:** left alone, it falls (pole on the right). With eyes and hand quick enough it stands. Too slow or too gentle a hand (small K): it falls all the same.
+
+**Wrong turns**
+- "Unstable plant, so the system is unstable": the closed loop decides.
+- K > −1 or K > 0: from $s = 1 - K < 0$: **K > 1**.
+
+**Here more gain is needed, not less:** usually too much gain makes a system unstable; with an unstable plant too little does. With more poles there is often a **window**: not too little, not too much.
+
+**Final value 1.5, not 1:** type 0 loop; $T(0) = \dfrac{K}{K - 1}$: larger than 1! For large K near to 1.
+
+**Real things:** rockets, magnetic levitation trains, modern fighter aircraft: all unstable by themselves, held only by feedback.
 :::remember **s − 1 + K = 0: K > 1.**
 ```
 
@@ -3271,6 +3645,17 @@ $s = -1 \pm j\sqrt{3}$
 :::answer
 $\ans{x(\infty) = 2\ \text{m}}$; poles $\ans{-1 \pm j1.73}$ (left half-plane: it settles, with some swinging).
 **Sense check:** once the mass stops, only the spring holds back the push: $Kx = F$, so $x = 16/8 = 2$ m. The FVT was allowed because both poles are in the left half.
+:::more **Who decides what?** The spring decides where it ends (2 m). Mass and damper decide how it gets there.
+
+**Wrong turns**
+- 16 N taken without the 1/s of the step.
+- $x = F/M = 8$: that is the first **acceleration** (m/s²): it starts so, since at first neither spring nor damper act.
+
+**The way in between:** $\omega_n = \sqrt{K/M} = 2$, $\zeta = \dfrac{B}{2\sqrt{KM}} = \dfrac{4}{8} = 0.5$: overshoot 16%: up to 2.33 m, then it settles in about 4 s.
+
+**Change one thing:** a stiffer damper (B = 8): ζ = 1: no overshoot. Without a damper: swings between 0 and 4 m for ever: twice the resting value.
+
+**As a circuit:** charge on a capacitor behind R and L at a dc source: the same curve.
 :::remember **x = F/K.** M and B only shape the way.
 ```
 
@@ -3326,6 +3711,19 @@ $J_{eq} = 0.01 + 0.04 = 0.05$ kg·m²
 :::answer
 $\ans{J_{eq} = 0.05\ \text{kg·m}^2}$.
 **Sense check:** without gears the motor would feel 1.01 kg·m², about 20 times more. Gearing down makes a heavy load feel light, at the cost of turning it slowly.
+:::more **A bicycle in low gear:** the hill feels easier, but you must pedal more often.
+
+**Wrong turns**
+- Ratio 5 instead of 1/5: 25 kg·m²: a load behind a reduction gear can never feel heavier.
+- Not squared: 0.2.
+
+**Why squared?** Once because the gear reduces the torque that is needed (÷5), once because the load is accelerated 5 times less (÷5).
+
+**Which way?** The faster shaft always sees the **smaller** inertia: like the transformer, where the side with less voltage sees the smaller impedance.
+
+**The best ratio:** quickest start when the reflected load equals the motor''s own inertia: $n^2J_2 = J_1$: n = 0.1: 1:10. With 1:5 the load still dominates (0.04 against 0.01).
+
+**Friction** of the load goes over with $n^2$ too, load **torque** with n.
 :::remember **J_eq = J₁ + (N₁/N₂)²J₂.**
 ```
 
@@ -3402,6 +3800,19 @@ $2s^2 + 4s + 8$ ✓
 :::answer
 F–V: $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$. F–I: $\ans{C = 2\ \text{F},\ R = 0.25\ \Omega,\ L = 0.125\ \text{H}}$.
 **Sense check:** the same equation means the same poles $-1 \pm j1.73$ as in Worked example 1, so both circuits swing and settle exactly like the mass.
+:::more **Two dictionaries for one story.** Force-voltage: what pushes ↔ what pushes; velocity ↔ current. Force-current: force ↔ what flows; velocity ↔ voltage.
+
+**Wrong turns**
+- C = 8 F: the spring gives **1/C**.
+- Mixing rows of both tables.
+
+**Which one is more natural?** In a mechanical drawing parts side by side have the same velocity. In F-I they become parallel elements with the same voltage: the picture keeps its form. In F-V parallel turns into series.
+
+**A help for F-V:** M and L both resist change (inertia), B and R both make heat, K and 1/C both store "elastic" energy.
+
+**Energies:** $\frac12Mv^2\leftrightarrow\frac12Li^2$; $\frac12Kx^2\leftrightarrow\dfrac{q^2}{2C}$ ✓.
+
+**Why does one do this?** Before computers a crane or a bridge was tested as a small circuit: changing a resistor is cheaper than changing a damper.
 :::remember **F–V: M→L, B→R, K→1/C. F–I: M→C, B→1/R, K→1/L.**
 ```
 
@@ -3447,6 +3858,26 @@ $h = 0.316$ m
 :::answer
 $\ans{\tau = 10\ \text{s},\ h(\infty) = 0.5\ \text{m},\ h(10\ \text{s}) \approx 0.32\ \text{m}}$.
 **Sense check:** at the end the level stops changing, so outflow = inflow: $h/5 = 0.1$, $h = 0.5$ m. A wider tank would take longer but reach the same level.
+:::more **Everyday picture:** a bath with an open drain: the level rises until as much runs out as comes in. Then it stays, although the tap is still open.
+
+**Wrong turns**
+- $h = \dfrac{q}{C}t$ for ever: that is without a drain (integrator).
+- $\tau = R/C$.
+
+**The dictionary**
+
+| tank | circuit |
+|---|---|
+| level h | voltage |
+| flow q | current |
+| floor area | C |
+| valve | R |
+
+A tank with a valve is an R-C parallel circuit with a current source: $v = IR(1 - e^{-t/RC})$ ✓.
+
+**Change one thing:** valve half closed (R = 10): twice the final rise (1 m), twice the time (20 s). Wider tank (4 m²): the same rise, 20 s.
+
+**After 5τ = 50 s** it is practically finished.
 :::remember **τ = RC, h = R·q.**
 ```
 
@@ -3490,6 +3921,17 @@ $h_2(\infty) = 1\times0.2 = 0.2$ m
 :::answer
 $\ans{H_2/Q = 1/(s^2 + 3s + 1)}$; poles $\ans{-0.38,\ -2.62}$ (both real); $\ans{h_2(\infty) = 0.2\ \text{m}}$.
 **Sense check:** in steady state all inflow leaves through $R_2$, so $h_2 = R_2q = 0.2$ m. Real poles mean the level rises smoothly with no overshoot.
+:::more **Why not simply $\dfrac{1}{(s + 1)^2}$?** This would be right if the second tank did not act back on the first (a waterfall in between). Here they are joined by a pipe: if tank 2 is high, tank 1 empties more slowly. This "loading" is the additional term $R_2C_1$.
+
+**Wrong turns**
+- Middle term 2 instead of 3: the trap of this question.
+- Looking for overshoot: with two real poles never.
+
+**The same with circuits:** two RC stages in a row: $\dfrac{1}{(RCs)^2 + 3RCs + 1}$ ✓. With a buffer (op-amp) in between: $\dfrac{1}{(RCs + 1)^2}$.
+
+**Slow and fast:** time constants $\dfrac{1}{0.38} = 2.6$ s and 0.38 s: the slow one rules: settling about 10 s.
+
+**Two water tanks can never swing**, for there is no inertia in the model: as RC circuits without L.
 :::remember **Middle term also has R₂C₁.** Never swings.
 ```
 

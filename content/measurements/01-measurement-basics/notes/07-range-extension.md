@@ -35,6 +35,20 @@ $m = 25/5 = 5$
 $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
 :::answer $\ans{0.05\ \Omega\ \text{in parallel}}$
 Check: at 25 A the shunt takes 20 A; $20 \times 0.05 = 1$ V $= 5 \times 0.2$ V across the meter. ✓
+:::more **A bypass road:** the town (meter) can take 5 cars a minute; 25 come: 20 must go round.
+
+**Wrong turns**
+- $\dfrac{0.2}{5} = 0.04$: 1 forgotten.
+- In series: that makes a voltmeter.
+- $0.2\times5 = 1\ \Omega$.
+
+**By voltage:** 5 × 0.2 = 1 V; 20 A: 1/20 = 0.05 ✓: often quicker than the formula.
+
+**Loss in the shunt:** 20 W: so shunts are built open, of manganin (resistance does not change with heat).
+
+**Temperature trouble:** the copper coil warms and changes, the manganin shunt not: the division shifts. Cure: a manganin resistor in series with the coil (swamping).
+
+**New total resistance:** 0.04 Ω: m times less than before: an ammeter should disturb as little as possible.
 :::remember **R_sh = R_m/(m − 1).**
 ```
 
@@ -51,6 +65,17 @@ $m = 500/50 = 10$
 $R_{sh} = 2/(10 - 1) = 2/9 \approx 0.222$ mΩ
 :::answer $\ans{\approx 0.22\ \text{m}\Omega}$
 Quick way: the shunt carries $500 - 50 = 450$ A at 0.1 V, so $R_{sh} = 0.1/450$.
+:::more **75 mV and 100 mV:** shunts are sold with a standard drop: "500 A / 75 mV": the instrument is then just a millivoltmeter. The question uses this language.
+
+**Wrong turns**
+- 0.1/500 = 0.2 mΩ: it carries 450, not 500: a small but typical slip.
+- mΩ and µΩ: 0.22 mΩ = 222 µΩ.
+
+**Power:** 450 × 0.1 = 45 W.
+
+**Why four terminals?** With 0.2 mΩ the contact of the bolts would count as much as the shunt itself. So the current goes in at the big outer bolts, the voltage is taken at two inner points.
+
+**On ac** one does not use shunts for large currents but current transformers: they separate from the high voltage and lose less.
 :::remember **R_sh = drop/(I − I_m).**
 ```
 
@@ -70,6 +95,17 @@ $15$ A
 :::step Total.
 $7.5 + 15 = 22.5$ A
 :::answer $\ans{22.5\ \text{A}}$
+:::more **Two buckets filled from one pipe:** both levels rise together; the lower one spills first.
+
+**Wrong turns**
+- 25 A: both full.
+- Limit from A: at 0.1 V B would carry 20 A: over its scale.
+
+**Without voltages:** currents in inverse ratio of the resistances: B : A = 2 : 1. B full at 15: A 7.5 ✓.
+
+**How could one use both fully?** They must have the same full-scale voltage: put 0.00167 Ω more in series with B: total 25 A.
+
+**The same with transformers in parallel:** the one with the smaller per-unit impedance is full first and sets the limit: exactly this calculation. And with cables, batteries, generators: a pattern worth keeping.
 :::remember **Take the smaller full-scale voltage.**
 ```
 
@@ -87,6 +123,17 @@ $L_m/R_m = 0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
 :::step Shunt resistance.
 $R_{sh} = 50/(10 - 1) = 50/9 \approx 5.55$ mΩ
 :::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+:::more **Why does the frequency matter?** At high frequency the coil's inductance blocks: more current takes the shunt: the meter reads low. If both have the same $L/R$, both block alike: the share stays 1 : 9.
+
+**Wrong turns**
+- Time constant "larger, since it is outside": must be **equal**.
+- L of the shunt: $5.55\times10^{-3}\times2\times10^{-3} = 11$ µH: also $L_m/9$ ✓.
+
+**Check at 50 Hz:** meter: $0.05 + j0.0314$; shunt: $0.00555 + j0.0035$: ratio 9 for both parts ✓.
+
+**The same trick** is found in the oscilloscope probe (equal RC), in the compensated divider, in meters for several frequencies: "equal time constants → the division does not depend on frequency."
+
+**In practice** MI ammeters are rather extended by current transformers.
 :::remember **Equal time constants.**
 ```
 
@@ -113,6 +160,17 @@ $100/0.01 = 10\,000\ \Omega$
 :::step Subtract the coil.
 $10\,000 - 10 = 9990\ \Omega$
 :::answer $\ans{9990\ \Omega}$
+:::more **From ammeter to voltmeter:** 10 mA is the only thing that the coil understands. A resistor turns 100 V into 10 mA.
+
+**Wrong turns**
+- 10 000: the coil's 10 Ω forgotten (0.1% error: unimportant here, important on low ranges: for 1 V: 90, not 100).
+- In parallel.
+
+**Several ranges:** 10 V: 990 Ω; 50 V: 4990; 100 V: 9990: or a chain: 990 + 4000 + 5000.
+
+**Sensitivity:** $\dfrac{1}{0.01} = 100\ \Omega$/V: poor: a good multimeter has 20 000 (50 µA movement).
+
+**Power taken:** 100 V × 10 mA = 1 W: from a weak circuit too much: the voltage would break down. So: the smaller the full-scale current, the better the voltmeter.
 :::remember **R_se = V/I_m − R_m.**
 ```
 
@@ -137,6 +195,17 @@ $1000 \times 100 = 100\,000\ \Omega$
 $50/100\,000 = 0.5 \times 10^{-3}$ A
 :::answer $\ans{0.5\ \text{mA}}$
 Full scale would be $1/1000$ A $= 1$ mA; half scale is half of it.
+:::more **What does "1000 Ω/V" say?** It is a disguise for the full-scale current: 1 V over 1000 Ω = 1 mA.
+
+**Wrong turns**
+- R = 1000 × 50: the resistance belongs to the **range**, not to the reading: it stays 100 kΩ wherever the needle stands.
+- 1 mA.
+
+**At a quarter of the scale:** 0.25 mA.
+
+**On the 10 V range:** 10 kΩ: it loads a circuit ten times more than on 100 V. So if you measure the same point on two ranges and get different values, the meter disturbs the circuit: a practical test.
+
+**Digital meters:** always about 10 MΩ on every range: therefore no Ω/V in their data.
 :::remember **Full-scale current = 1/(Ω/V).**
 ```
 
@@ -159,6 +228,17 @@ $900 \times 100/225 = 400$ V
 $900 \times 125/225 = 500$ V
 :::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
 $V_2$ is just at full scale. The largest safe total is when the higher-resistance meter reaches full scale.
+:::more **Both carry the same current:** each is full at $\dfrac{1}{S}$: V₁ at 5 µA, V₂ at 4 µA. So V₂ is full first: at 4 µA: 400 + 500 = 900 V ✓: just the question's number.
+
+**Wrong turns**
+- 450 V each.
+- 1000 V as the largest allowed voltage: at 1000 V, V₂ would have 556: off the scale.
+
+**The rule:** in series the meter with the **higher** Ω/V gets more voltage: it is the more delicate one.
+
+**Compare with capacitors** in series with different ratings: smallest charge decides; here the smallest full-scale current decides.
+
+**How to use both fully:** a resistor of 500 MΩ beside V₂: it then takes 1 µA: V₂ has 500 V at 5 µA in all: total 1000 V.
 :::remember **V₁ : V₂ = R₁ : R₂. Watch the full scale of each.**
 ```
 
@@ -181,6 +261,19 @@ $100 \times \dfrac{83.3}{100 + 83.3} = 100 \times \dfrac{83.3}{183.3}$
 $\approx 45.5$ V
 :::answer $\ans{45.5\ \text{V instead of 50 V (9 \% low)}}$
 A higher Ω/V meter (or an electronic voltmeter) loads the circuit less.
+:::more **The curious guest:** by looking he changes what he looks at: he takes a little current himself.
+
+**Thevenin makes it short:** seen from the measuring point: 50 V behind 50 kΩ (100 ∥ 100). Meter 500 kΩ: $50\times\dfrac{500}{550} = 45.45$ ✓: one line. Error = $-\dfrac{R_{th}}{R_{th} + R_m} = -\dfrac{1}{11} = -9\%$.
+
+**Wrong turns**
+- Resistance of the meter from the reading.
+- Forgetting that the upper resistor now carries more current.
+
+**With the 100 V range:** 1 MΩ: 47.6 V: better, although the needle moves less.
+
+**With 1 kΩ/V:** 50 kΩ: 25 V: half! With a digital meter (10 MΩ): 49.75.
+
+**Rule of thumb:** meter 100 times larger than $R_{th}$: error below 1%.
 :::remember **Loading: always reads low. The meter must be ≫ R.**
 ```
 

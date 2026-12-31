@@ -65,6 +65,19 @@ Cost per kWh at load factor 0.5 and at 0.8.
 1/0.5 + 3 = 2 + 3 = 5; 1/0.8 + 3 = 1.25 + 3 = 4.25
 :::answer
 **₹5 per kWh** at LF 0.5 and **₹4.25 per kWh** at LF 0.8: the higher load factor saves 75 paise on every unit. Tip: in the exam, write the energy as $P_m \times 8760 \times LF$ and look for such cancellations before multiplying.
+:::more **A taxi with fixed rent:** 500 rupees a day for the car plus 5 per km. With 100 km each km costs 10, with 50 km 15.
+
+**Wrong turns**
+- Fixed cost divided by the units at full load, without LF.
+- Crore: 87.6 × 10⁷ rupees.
+
+**At LF = 1:** 4 rupees: the lowest possible. At 0.25: 7 rupees.
+
+**The numbers are made to fit:** 100 MW × 8760 h = 87.6 crore units at LF 1: so 1 rupee: whenever you see 87.6 or 43.8, look for 8760.
+
+**Who pays for a bad load factor?** Everybody. That is why there are tariffs which make night power cheaper, and why pumped storage is built.
+
+**A quick formula:** cost = $\dfrac{A}{LF} + B$: a hyperbola: the first improvements help most: from 0.3 to 0.4 saves 83 paise, from 0.8 to 0.9 only 14.
 :::remember **Cost per unit = fixed/units + running.**
 ```
 
@@ -115,6 +128,17 @@ $(1.1)^{25} \approx 10.83$, so $(1.1)^{25} - 1 \approx 9.83$
 A = 45 × 0.1 / 9.83 ≈ 0.46 crore a year
 :::answer
 Straight line: **₹1.8 crore** a year. Sinking fund: about **₹0.46 crore** a year, because 25 years of compound interest make up the rest.
+:::more **A piggy bank with interest:** 0.46 crore each year for 25 years are only 11.5 crore of your own money; the other 33.5 are interest.
+
+**Wrong turns**
+- 50 instead of 45: the scrap value comes back.
+- 25 deposits without interest = straight line.
+
+**Value after 10 years:** straight line: 50 − 18 = 32. Sinking fund: saved: $0.46\times\dfrac{1.1^{10} - 1}{0.1} = 7.3$: value 42.7: in the early years the plant loses little on paper, later more.
+
+**A third way:** diminishing value: each year the same **percentage**: $1 - \left(\frac{5}{50}\right)^{1/25} = 8.8\%$: 4.4 crore in the first year, then less and less: near to reality for machines.
+
+**Comparison in exams:** first-year depreciation: diminishing > straight line > sinking fund.
 :::remember **A = (P − S)·i/((1 + i)ⁿ − 1).**
 ```
 
@@ -156,6 +180,19 @@ The bill and the average cost per unit; and the bill if the same units are used 
 200 × 5 + 5 × 1500 = 1000 + 7500 = 8500
 :::answer
 Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (higher load factor, MD 5 kW) cuts it to **₹8500**.
+:::more **Where does each part come from?** The first pays the station and the lines that are kept ready for your peak; the second the coal.
+
+**Wrong turns**
+- 200 × 1500: kW and kWh exchanged.
+- Yearly and monthly charge mixed: look at the words "per annum".
+
+**Load factor:** $\dfrac{1500}{10\times720} = 0.21$; with 5 kW: 0.42. Average price: 6.33 → 5.67: a better load factor = cheaper units: just the sense of this tariff.
+
+**When is a two-part tariff better than 7 rupees flat?** $2000 + 5x < 7x$: from 1000 units on.
+
+**Household trick:** do not run geyser, iron and pump at the same time.
+
+**The full family:** flat rate, block, two-part, maximum demand, power factor (kVA), time of day, three-part (a + b·kW + c·kWh).
 :::remember **Bill = a·kW + b·kWh.**
 ```
 
@@ -169,6 +206,17 @@ The kVA demand at pf 0.8 and at pf 1.0.
 80 / 0.8 = 100 kVA; 80 / 1.0 = 80 kVA
 :::answer
 Raising the pf from 0.8 to 1 cuts the demand part of the bill by **20 %**.
+:::more **The half-empty lorry:** you pay for the lorry (kVA), not for the goods (kW). At pf 0.8 a fifth of the lorry is filled with air.
+
+**Wrong turns**
+- 80 × 0.8 = 64.
+- "25% less": from 100 to 80 is 20%; from 80 to 100 would be 25%.
+
+**How is it done?** Capacitors: from pf 0.8 to 1: Q = 60 kVAr; to 0.95 only $80(0.75 - 0.329) = 33.7$ kVAr: kVA = 84.2. The last step from 0.95 to 1 needs 26 kVAr for a gain of only 4 kVA: not worth it: the **most economical** pf lies at about 0.95.
+
+**Formula for it:** $\cos\phi = \sqrt{1 - (y/x)^2}$, y = yearly cost per kVAr, x = demand charge per kVA: often asked in APSC-type papers.
+
+**Losses in the works' own cables** fall too: by $1 - 0.8^2 = 36\%$.
 :::remember **kVA = kW/pf.**
 ```
 

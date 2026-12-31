@@ -128,6 +128,18 @@ $= \sqrt{4 + 4 + 1} = 3$
 $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 :::answer $\ans{\vec a_{PQ} = \tfrac{2}{3}\vec a_x - \tfrac{2}{3}\vec a_y + \tfrac{1}{3}\vec a_z}$
 Check: $\tfrac49 + \tfrac49 + \tfrac19 = 1$, so its length is 1.
+:::more **Like giving directions:** "two steps east, two south, one up": that is $\vec R$. The unit vector keeps only the direction and throws away how far.
+
+**Wrong turns**
+- Start minus end: $(-2, 2, -1)$: the arrow from Q to P.
+- Dividing by $2 - 2 + 1 = 1$ or by the sum of sizes 5: the length needs squares.
+- Dividing only one part by 3.
+
+**What is it used for?** A force of 12 N from P towards Q: $12\,\vec a_{PQ} = 8\vec a_x - 8\vec a_y + 4\vec a_z$. Size × unit vector: this is how nearly every field problem begins.
+
+**Numbers that come out whole:** (1, 2, 2) → 3; (2, 3, 6) → 7; (1, 4, 8) → 9; (3, 4) → 5. Examiners love them; if your root is ugly, check the signs once.
+
+**Shortcut in Coulomb''s law:** $\dfrac{\vec R}{|\vec R|^3}$ already holds the unit vector and the square.
 :::remember **End − start, then ÷ length.**
 ```
 
@@ -192,6 +204,18 @@ $= 12 - 12 + 0 = 0$
 :::step $AB\cos\theta = 0$, and neither length is zero.
 $\cos\theta = 0$
 :::answer $\ans{\theta = 90°}$
+:::more **The sun at noon:** the dot product is the shadow of one arrow on the other, times the length of the other. A post standing straight up has no shadow on the vertical: zero.
+
+**Wrong turns**
+- "Zero, so no angle": it is 90°, not 0°. At 0° the product would be largest: $5\times7.07 = 35.4$.
+- Writing the dot product as a vector: it is a plain number.
+- Forgetting the minus of −3.
+
+**Change one thing:** $\vec B = (4, 3, 5)$: dot 24: $\cos\theta = \dfrac{24}{5\times7.07} = 0.679$: 47°.
+
+**The sign alone tells much:** positive: less than 90°; negative: more than 90°.
+
+**Where you meet it:** work $\vec F\cdot d\vec l$, flux $\vec D\cdot d\vec S$: always "only the part that goes along counts". And GATE asks: "find k so that the vectors are perpendicular": dot product = 0, one equation.
 :::remember **A·B = 0 means square to each other.**
 ```
 
@@ -210,6 +234,20 @@ $2 \times 1 - 1 \times 0 = 2$
 $\sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt6$
 :::answer $\ans{\dfrac{\vec a_x - 2\vec a_y + \vec a_z}{\sqrt6}}$ (or its opposite)
 Check with $\vec A$: $2 \times 1 + 1 \times (-2) = 0$. With $\vec B$: $-2 + 2 = 0$. Both square.
+:::more **A screw:** turn from the first arrow to the second: the screw moves along the product.
+
+**Wrong turns**
+- Middle part with the wrong sign: +4: the most frequent slip. The order is cyclic: x → y → z → x: for y start with z.
+- Stopping at (2, −4, 2): square to both, but its length is 4.9, not 1.
+- Taking the dot product: that gives a number.
+
+**Always test:** two dot products of ten seconds each: both must be zero. This finds every sign mistake.
+
+**What does the length 4.9 mean?** The area of the parallelogram between $\vec A$ and $\vec B$; the triangle has half: 2.45.
+
+**Turned round:** $\vec B\times\vec A = -\vec A\times\vec B$: the opposite arrow is also a correct answer to "a unit vector".
+
+**Where used?** Force on a wire $\vec I\times\vec B$, and $\vec E\times\vec H$, the direction in which a wave carries its power.
 :::remember **Need a normal? Cross product, then ÷ length.**
 ```
 
@@ -268,6 +306,24 @@ $Q = 20\pi\left[\dfrac{R^4}{4}\right]_0^2$
 :::step Put in the limits.
 $= 20\pi \times \dfrac{16}{4} = 80\pi$
 :::answer $\ans{Q = 80\pi\ \mu\text{C} \approx 251\ \mu\text{C}}$
+:::more **Why shells and not "density × volume"?** At the centre there is hardly any charge, near the skin much. One cannot multiply by one density. With the mean of 0 and 10 (5 µC/m³): $5\times33.5 = 168$: too small, since most of the volume lies outside, where it is dense.
+
+**Wrong turns**
+- $dv = R^2dR$: 4π forgotten: 20.
+- $\int R^3dR = \dfrac{R^3}{3}$.
+- $5R$ taken as constant 10: 335.
+
+**Check by a mean:** total ÷ volume = $\dfrac{80\pi}{\frac{32}{3}\pi} = 7.5$ µC/m³: between 0 and 10 and nearer to 10 ✓: it is ¾ of the skin''s value.
+
+**The three slices to know**
+
+| shape | thin slice |
+|---|---|
+| ball | $4\pi R^2\,dR$ |
+| cylinder, per metre | $2\pi r\,dr$ |
+| disc | $2\pi r\,dr$ (area) |
+
+**Next step in GATE:** the field at 2 m: put Q into Gauss.
 :::remember **Only R matters? dv = 4πR² dR.**
 ```
 
@@ -466,6 +522,18 @@ $\sqrt{4^2 + 1^2 + 1^2} = \sqrt{18} = 4.24$
 :::step Slope along $\vec a_x$ = shadow on $\vec a_x$.
 $\nabla V\cdot\vec a_x = 4$
 :::answer $\ans{\nabla V = 4\vec a_x + \vec a_y + \vec a_z}$, steepest slope $\ans{4.24}$; along $\vec a_x$ the slope is 4, less than 4.24 as it must be.
+:::more **On a hillside:** the gradient points straight uphill. Walk along the contour line and you do not climb at all; walk at an angle and you climb a part of it.
+
+**Wrong turns**
+- $\sqrt{4 + 1 + 1}$: the squares of the parts, not the parts.
+- Slope along (1, 1, 0) without making it a unit vector: 5 instead of $\dfrac{5}{\sqrt2} = 3.54$: the classic trap.
+- Putting in the point before differentiating: a number has slope zero.
+
+**Largest and smallest:** +4.24 along ∇V, −4.24 against it, 0 in all directions square to it.
+
+**Second use: the normal.** ∇V is square to the surface V = constant. Here V = 2: the surface $x^2y + z = 2$ has the unit normal $\dfrac{(4, 1, 1)}{\sqrt{18}}$ at this point. GATE asks for this in the maths part too.
+
+**In the field chapter:** $\vec E = -\nabla V$: a charge rolls downhill.
 :::remember **Slope along a direction = ∇V · unit vector.**
 ```
 
@@ -528,6 +596,23 @@ $n = -2$
 :::step It does not depend on $R$ when the power of $R$ is zero.
 $n - 1 = 0$, so $n = 1$ (then it is 3)
 :::answer $\ans{(n + 2)R^{n - 1}}$; zero for $\ans{n = -2}$; constant (not zero) for $\ans{n = 1}$
+:::more **Sprinkler in the middle of a lawn:** the same water passes a ring of 1 m and a ring of 2 m. No water is added on the grass: divergence zero there, although the arrows spread.
+
+**Wrong turns**
+- Differentiating $R^n$ alone: $nR^{n-1}$: gives n = 0, which would be a constant field; but a constant outward field needs new water at every step: $\dfrac2R$.
+- Using the cylinder formula: there it is $(n + 1)r^{n-1}$, zero for n = −1.
+
+**Keep as a pair**
+
+| field without sources | shape |
+|---|---|
+| 1/R² | point charge (ball) |
+| 1/r | line charge (cylinder) |
+| constant | sheet (plane) |
+
+**Test with $\vec A = \vec R$** (n = 1): $x\vec a_x + y\vec a_y + z\vec a_z$: 1 + 1 + 1 = 3 ✓: no formula needed.
+
+**Physically n = 1** is the field inside an evenly charged ball: charge everywhere alike.
 :::remember **1/R² has no divergence away from the centre.**
 ```
 
@@ -555,6 +640,18 @@ $\int (2x + 2y)\,dv = 0$
 :::step The constant 1 adds up to the volume.
 $\int 1\,dv = \pi r^2 h = \pi \times 1 \times 2 = 2\pi$
 :::answer $\ans{\oint \vec v \cdot d\vec S = 2\pi}$
+:::more **Count the taps, not the leaks:** what flows out through the skin was produced inside.
+
+**The long way as a check:** top: v = 2, area π: 2π. Bottom: z = 0: nothing. Round wall: $\oint(\cos^3\phi + \sin^3\phi)\,d\phi = 0$. Sum 2π ✓.
+
+**Wrong turns**
+- Putting x = 1, y = 1 into the divergence: 5 × 2π.
+- Volume $\pi r^2h$ with the surface $2\pi rh$: keep the two apart.
+- Using it for an **open** surface: then the missing lid must be subtracted.
+
+**When do odd terms cancel?** Only if the body lies evenly around zero in that letter. If the cylinder stood at x = 3, 2x would give $2\times3\times$ volume.
+
+**Change one thing:** $z$ replaced by $z^2$: divergence 2z: average of z is 1: result $2\times2\pi = 4\pi$ ✓: value at the middle × volume works for every linear term.
 :::remember **Closed surface? Use ∫ div dv. Odd terms cancel by symmetry.**
 ```
 
@@ -568,6 +665,18 @@ $\oint\vec f\cdot d\vec S$
 :::step On the wall $f = 1/R^2$ everywhere, and the area is $4\pi R^2$.
 $\dfrac{1}{R^2}\times 4\pi R^2 = 4\pi$
 :::answer $\ans{4\pi}$, whatever the radius
+:::more **A hole in the formula:** at r = 0 we would divide by zero. A question which says "divergence is zero, so the integral is zero" sets exactly this trap.
+
+**Wrong turns**
+- 0: the hidden tap overlooked.
+- $4\pi R^2$: divided by nothing.
+- $\frac43\pi R^3\times$ something: there is no spread-out source.
+
+**With a mathematician''s word:** $\nabla\cdot\dfrac{\vec a_r}{r^2} = 4\pi\,\delta(\vec r)$: all in one point.
+
+**If the ball does not contain the origin:** the answer is 0: what enters on one side leaves on the other.
+
+**Back to electricity:** $\vec D = \dfrac{Q}{4\pi}\dfrac{\vec a_r}{r^2}$: total $\dfrac{Q}{4\pi}\times4\pi = Q$ ✓: so this example **is** Gauss''s law. And the size of the ball does not matter, for the same reason as there.
 :::remember **A point source: divergence zero around it, but 4π in total.** This is exactly the field of a point charge.
 ```
 
@@ -616,6 +725,24 @@ $0,\ 0$
 :::step Divergence: $v_x$ does not change with $x$.
 $\dfrac{\partial(3y)}{\partial x} = 0$
 :::answer $\ans{\nabla\times\vec v = -3\vec a_z}$ (the wheel spins clockwise), $\ans{\nabla\cdot\vec v = 0}$
+:::more **Put a leaf wheel in:** its far blade is pushed harder than the near one: it turns. With the same speed everywhere it would only drift.
+
+**Which way round?** x to the right, y up: the upper blade is pushed to the right: clockwise: −z ✓.
+
+**Wrong turns**
+- "Straight lines have no curl": false, as here. And round lines may have none: $\vec v = \dfrac{1}{r}\vec a_\phi$ (field of a wire) has curl zero outside the wire.
+- Sign: $\dfrac{\partial v_x}{\partial y} - \dfrac{\partial v_y}{\partial x}$ turned round.
+
+**The four kinds**
+
+| | div | curl |
+|---|---|---|
+| charge at rest | not 0 at the charge | 0 |
+| magnetic field of a wire | 0 always | not 0 in the wire |
+| this river | 0 | −3 |
+| even stream | 0 | 0 |
+
+**Always true:** div of a curl = 0, curl of a gradient = 0.
 :::remember **Spin comes from change ACROSS the flow, sources from change ALONG it.**
 ```
 
@@ -664,6 +791,15 @@ $a - 4 = 0$, so $a = 4$
 $b - 2 = 0$, so $b = 2$
 :::answer $\ans{a = 4,\ b = 2}$
 Fast way: pair them up. The number at $y$ in $F_x$ must equal the number at $x$ in $F_y$, and so on for each pair.
+:::more **What does "conservative" promise?** Walk any closed loop and the work is zero: so a potential exists. Let us find it: $\vec F = \nabla\phi$ with a = 4, b = 2: $\phi = 2xy + 4xz + 3yz$. Its slopes: $2y + 4z$, $2x + 3z$, $4x + 3y$ ✓: this is the best proof.
+
+**Wrong turns**
+- Using the divergence: $0 + 0 + 0$: says nothing about it.
+- Pairing wrongly: a (at z in $F_x$) belongs to x in $F_z$.
+
+**Use of the potential:** the work from (0,0,0) to (1,1,1) is $\phi$ at the end: 2 + 4 + 3 = 9, by any road: GATE''s next question.
+
+**Memory by a table:** write the numbers as a matrix with rows $F_x, F_y, F_z$ and columns x, y, z: conservative = the matrix is **symmetric**. Here: (0, 2, 4), (2, 0, 3), (4, 3, 0) ✓.
 :::remember **Pair up: y in F_x = x in F_y.**
 ```
 
@@ -677,6 +813,19 @@ $3,\ 2,\ c$
 :::step Their sum is zero.
 $3 + 2 + c = 0$
 :::answer $\ans{c = -5}$
+:::more **Pipes without taps and drains:** what flows in must flow out. Two directions gain 3 and 2, so the third must lose 5.
+
+**Wrong turns**
+- Using the other numbers (y, −z, x): they lie across the flow and belong to the curl.
+- +5.
+
+**With the matrix:** (3, 1, 0), (0, 2, −1), (1, 0, c): **trace** (sum of the diagonal) = 0 → solenoidal; **symmetric** → conservative. Both questions from one small table: the quickest way in the exam.
+
+**Is this field also conservative?** 1 ≠ 0: no.
+
+**Which real field is always solenoidal?** The magnetic one: $\nabla\cdot\vec B = 0$: no single magnetic poles. So the question "which of these can be a magnetic field?" is answered by the trace alone.
+
+**And $\vec D$** is solenoidal where there is no charge.
 :::remember **Conservative: curl 0. Solenoidal: div 0.**
 ```
 
@@ -914,6 +1063,17 @@ $\vec F_Q + 2\vec F + 3\vec F = 0$
 :::step Solve.
 $\vec F_Q = -5\vec F$
 :::answer $\ans{\vec F_Q = -5\vec F}$. The sizes of the charges were not needed.
+:::more **Three people on ice pulling at each other:** as a group they go nowhere. Pull in = pull out, pair by pair (Newton''s third law).
+
+**Wrong turns**
+- $-\vec F$: "force in the ratio of the charge": then Q would have $\vec F$; the sum would be $6\vec F$, not zero.
+- Starting with Coulomb''s law and unknown distances: impossible and not needed.
+
+**Is it always so?** Yes, for forces **between** the three, for any number of bodies: also gravity, also magnets at rest. If an outer field acts, the sum equals its push on the whole charge.
+
+**The same thought elsewhere:** currents into a node sum to zero; torques inside a machine cancel. In GATE such questions look long and are solved in one line: ask first "is there anything from outside?"
+
+**Check:** $-5 + 2 + 3 = 0$ ✓.
 :::remember **Inner forces add to zero.**
 ```
 
@@ -929,6 +1089,17 @@ $F_e = F_p$
 :::step Acceleration = force ÷ mass.
 $\dfrac{a_e}{a_p} = \dfrac{m_p}{m_e} = 1836$
 :::answer $\ans{\text{The electron reaches the neutron first}}$; the proton has hardly moved.
+:::more **A feather and a stone on one rope:** the rope pulls both alike; the feather flies.
+
+**Numbers:** when they meet, the proton has moved 1/1837 of the way. With 1 m between them: about 0.5 mm: so the electron reaches the neutron (at 0.5 m) long before.
+
+**Wrong turns**
+- "The proton is heavier, so it is pulled more": that is gravity, not Coulomb. Gravity between them is $10^{39}$ times weaker.
+- "They meet in the middle": only if the masses were equal (electron and positron).
+
+**Where do they meet?** At the common centre of mass, which stays at rest: again since no outer force acts.
+
+**The same in a field:** force $qE$ is equal in size for both; the electron gets 1836 times the acceleration: that is why currents in gases and tubes are carried mostly by electrons.
 :::remember **Equal forces, but a = F/m.**
 ```
 
@@ -973,6 +1144,20 @@ $9\times10^9\times10^{-6} = 9000$
 $\dfrac{9000}{11.18}(2\vec a_x - \vec a_z) = 805(2\vec a_x - \vec a_z)$
 :::answer $\ans{\vec E = 1610\,\vec a_x - 805\,\vec a_z\ \text{V/m}}$
 Check the size: $kQ/R^2 = 9000/5 = 1800$, and $805\sqrt5 = 1800$.
+:::more **One formula, all three parts at once:** no angles, no drawing.
+
+**Wrong turns**
+- $|\vec R|^2$ with the full vector $\vec R$: 1800(2, −1): 2.2 times too large. Either $\dfrac{kQ}{R^2}\times$ unit vector **or** $\dfrac{kQ}{R^3}\times\vec R$.
+- Charge minus point: field towards a positive charge.
+- y-part: both have y = 1: zero ✓.
+
+**Direction check:** the point is to the right (+x) of the charge and below it (−z): so the field goes right and down ✓.
+
+**In a dielectric with $\varepsilon_r = 5$:** divide all by 5: (322, −161).
+
+**Several charges:** calculate one vector for each and add part by part: never add sizes.
+
+**A force on −2 µC there:** $\vec F = q\vec E = (-3.2, +1.6)$ mN: against the field.
 :::remember **E = kQ·R/|R|³. The cube, as R is not yet a unit vector.**
 ```
 
@@ -992,6 +1177,21 @@ $\dfrac{x + 0.5}{x} = \sqrt{2.5} = 1.581$
 :::step Solve.
 $1 + \dfrac{0.5}{x} = 1.581$, so $x = \dfrac{0.5}{0.581} = 0.86$ m
 :::answer $\ans{\text{0.86 m beyond the } +2Q \text{ charge}}$
+:::more **Look before you calculate:** draw the two arrows in each of the three regions:
+
+| region | arrows | sizes |
+|---|---|---|
+| beside −5Q | against each other | strong charge is also nearer: never equal |
+| between | same direction | no |
+| beside +2Q | against each other | possible ✓ |
+
+**Wrong turns**
+- Solving the quadratic and taking the other root $x = -0.19$: it lies between the charges, where both help each other: the squared equation does not know directions.
+- $\sqrt{2.5}$ forgotten: ratio 2.5: 0.33 m.
+
+**Check:** $\dfrac{2}{0.86^2} = 2.70$; $\dfrac{5}{1.36^2} = 2.70$ ✓.
+
+**Zero field is not zero potential:** V = 0 lies at other places: where $\dfrac{5}{r_1} = \dfrac{2}{r_2}$: for example 0.143 m from +2Q **between** them: a question that often follows.
 :::remember **Unlike: outside, beside the weaker. Like: between, nearer the weaker.**
 ```
 
@@ -1011,6 +1211,18 @@ $\dfrac{k\alpha Q}{1.5^2} = 0.444\,\alpha\,kQ$ upwards
 :::step The sum is zero.
 $0.716 + 0.444\alpha = 0$
 :::answer $\ans{\alpha = -1.61}$. Negative, as it must pull the test charge down.
+:::more **Half the work by looking:** the picture is the same on the left and on the right: so the field can only be up or down.
+
+**Wrong turns**
+- Taking the full field of each Q: $2\times\dfrac{1}{1.25} = 1.6$: only the upward share (0.447) counts.
+- Distance of αQ: 0.5 or 1 instead of 1.5.
+- $\alpha = +1.61$: then all three push up.
+
+**Exact:** $\alpha = -\dfrac{2\times0.5\times2.25}{1.25^{1.5}} = -\dfrac{2.25}{1.3975} = -1.61$ ✓.
+
+**Shortest form:** each charge gives $\dfrac{kq\,y}{R^3}$ upwards (y = height of the point above the charge): $2\times\dfrac{0.5}{1.25^{1.5}} + \alpha\dfrac{1.5}{1.5^3} = 0$: no angles at all.
+
+**A quick test:** at (0, 0, 0) the two Q cancel completely: there α would have to be 0.
 :::remember **Use symmetry first. Then only one direction is left.**
 ```
 
@@ -1046,6 +1258,19 @@ $a^2 + h^2 = 3h^2$
 :::step Solve.
 $h^2 = \dfrac{a^2}{2}$
 :::answer $\ans{h = a/\sqrt2 \approx 0.71a}$
+:::more **A walk along the axis:** in the centre all pieces pull equally in all directions: zero. A little way out they begin to push together. Very far away all is weak. So somewhere there is a top.
+
+**Wrong turns**
+- h = a: value 0.354 compared with 0.385 at the top (in units of $kQ/a^2$): near, but not the top.
+- h = 0: that is the top of the **potential**, not of the field.
+
+**The largest value:** $\dfrac{2}{3\sqrt3}\dfrac{kQ}{a^2} = 0.385\dfrac{kQ}{a^2}$.
+
+**A trick instead of the fraction rule:** make $\dfrac{h^2}{(a^2 + h^2)^3}$ largest: with $u = h^2$: $a^2 + u = 3u$ ✓ in one line.
+
+**Compare with a magnetic loop:** its field is largest **in** the centre, as there the parts along the axis add. Same ring, different answer: GATE uses both.
+
+**Near the centre** the field grows like h: a negative charge would swing to and fro.
 :::remember **Zero in the centre, top at a/√2, then like a point.**
 ```
 
@@ -1111,6 +1336,20 @@ along $-x$
 :::step Add.
 $180 - 56.5 = 123.5$
 :::answer $\ans{\vec E = 123.5\,\vec a_x\ \text{V/m}}$
+:::more **How do the three standard bodies thin out?** Point: 1/r², line: 1/r, sheet: not at all.
+
+**Wrong turns**
+- Adding: 236.5: directions not looked at.
+- Using 3 m for the sheet.
+- $\dfrac{\rho_s}{\varepsilon_0} = 113$: that is for a **metal** surface or between two sheets.
+
+**Beyond the sheet** (at x = 7): line: 51.4 V/m to the right, sheet 56.5 also to the right: 107.9.
+
+**Where is the field zero?** $\dfrac{360}{x} = 56.5$: x = 6.4 m: but there the sheet pushes right: no. For negative x: the line pushes left and the sheet also left. So here nowhere: with the signs one sees it before calculating.
+
+**Handy number:** $\dfrac{1}{2\varepsilon_0} = 56.5\times10^9$, $\dfrac{1}{2\pi\varepsilon_0} = 18\times10^9$.
+
+**In real life** "endless" means: the distance is small against the size.
 :::remember **Write each direction in words before you add.** The 3 m to the sheet was a trap: not needed.
 ```
 
@@ -1344,6 +1583,24 @@ $2\pi rh = 2\pi\times2\times5 = 20\pi$ m²
 :::step Multiply.
 $15\times20\pi = 300\pi$
 :::answer $\ans{\psi = 300\pi \approx 942\ \text{C}}$
+:::more **Rain on a wall:** only the part that hits it wets it; what falls along the wall does not.
+
+**Wrong turns**
+- Adding all three parts.
+- Area of the lids: $\pi r^2$.
+- "Total flux of the closed cylinder": then top and bottom count too: $D_z = -3rz$: bottom (z = 0): 0. Top (z = 5): $\int_0^2(-15r)\,2\pi r\,dr = -80\pi$. Total: 220π = 691 C.
+
+**Check with the divergence:** $\dfrac{1}{r}\dfrac{d(15r)}{dr} + 0 - 3r = \dfrac{15}{r} - 3r$; over the volume: $5\times2\pi\int_0^2(15 - 3r^2)\,dr = 10\pi(30 - 8) = 220\pi$ ✓.
+
+**Which area for which direction?**
+
+| face looks along | area piece |
+|---|---|
+| r | $r\,d\phi\,dz$ |
+| φ | $dr\,dz$ |
+| z | $r\,dr\,d\phi$ |
+
+The letter of the direction never appears in its own piece as a "d".
 :::remember **First ask which way the surface faces. Only that part of D counts.**
 ```
 
@@ -1383,6 +1640,16 @@ $0$
 :::step $\rho_v = \varepsilon_0\varepsilon_r\nabla\cdot\vec E$.
 $2\varepsilon_0\times6 = 12\varepsilon_0$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
+:::more **Why is the radial part 6 and not 3?** The wall of a cylinder also grows with r: more room to fill: so more charge is needed than the slope alone says.
+
+**Wrong turns**
+- $\dfrac{d(3r)}{dr} = 3$: 6ε₀ in the end: the plane formula.
+- $\varepsilon_r$ forgotten: 6ε₀.
+- $\dfrac5r$ differentiated by r: −5/r²: it belongs to φ.
+
+**Total charge in 1 m of a cylinder of radius 2 m:** density × volume: $12\varepsilon_0\times4\pi = 48\pi\varepsilon_0$. By the wall: $D_r = 2\varepsilon_0\times6 = 12\varepsilon_0$; area $4\pi$: the same ✓.
+
+**A hidden point:** the φ part $\dfrac5r$ goes in circles: curl? $\dfrac1r\dfrac{d(r\cdot5/r)}{dr} = 0$ ✓: so the field can be electrostatic except on the axis. With $5r$ it could not.
 :::remember **ρ = div D. Don''t forget ε_r.**
 ```
 
@@ -1398,6 +1665,24 @@ Charges of 10 μC at (1, 1, 0) and 20 μC at (−1, −1, 0). Find the total ele
 :::step Half of each.
 $\psi = \tfrac12(10 + 20)$
 :::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::more **A lamp under an endless ceiling:** half of its light goes up, half down, whether it hangs 1 m or 20 m below.
+
+**Wrong turns**
+- 30 µC: a closed surface.
+- Using 20 or the coordinates in a formula.
+- "Farther away, so less": the light is weaker at each place, but the plane is endless.
+
+**If one charge were above the plane** (say at z = 25): its flux goes through **downwards**: subtract: $\frac12(10 - 20) = -5$.
+
+**Other shares of a charge**
+
+| charge sits | share through |
+|---|---|
+| middle of a cube | one face: 1/6 |
+| corner of a cube | the whole cube: 1/8; each far face 1/24 |
+| middle of a face | the cube: 1/2 |
+
+**Flux of D or of E?** D: in coulomb, as here. E: divide by ε₀.
 :::remember **Endless plane: half the charge. All the coordinates are decoration.**
 ```
 
@@ -1450,6 +1735,20 @@ $\dfrac{36/8}{0.05^2} = \dfrac{4.5}{0.0025} = 1800$ V/m
 $\dfrac{36}{0.2^2} = \dfrac{36}{0.04} = 900$ V/m
 :::answer $\ans{1800\ \text{V/m inside},\ 900\ \text{V/m outside}}$
 Check with the surface: $36/0.01 = 3600$. Half the radius gives half of it, 1800. Double the radius gives a fourth, 900.
+:::more **Down a shaft into the ball:** with every step the shells above you no longer pull. In the centre: nothing left: field zero.
+
+**Wrong turns**
+- Inside with the full charge: $\dfrac{36}{0.0025} = 14\,400$.
+- Half the radius = half the charge.
+- "Inside E = 0": only for a **metal** ball: its charge sits on the skin.
+
+**The curve:** straight line up to 3600 V/m at the skin, then falling with 1/r²: draw it once: GATE shows four pictures and asks which belongs to the insulating ball, which to the metal one.
+
+**Same value inside and outside:** 900 V/m also at 2.5 cm.
+
+**Potential of the centre:** 1.5 times that of the skin: $1.5\times\dfrac{36}{0.1} = 540$ V.
+
+**For a long cylinder:** inside also ∝ r, outside ∝ 1/r.
 :::remember **Find the surface value first. Then: ×r/a inside, ×(a/r)² outside.**
 ```
 
@@ -1465,6 +1764,17 @@ $Q_{\text{in}} = \dfrac{4\pi\rho_0}{a}\times\dfrac{r^4}{4} = \dfrac{\pi\rho_0r^4
 :::step Gauss: divide by $\varepsilon_0\times4\pi r^2$.
 $E = \dfrac{\pi\rho_0r^4/a}{4\pi\varepsilon_0r^2}$
 :::answer $\ans{E = \dfrac{\rho_0r^2}{4\varepsilon_0a}}$
+:::more **The fruit with a hard rind:** little charge in the middle, much at the skin: so the field in the middle starts slowly: ∝ r² instead of r.
+
+**Wrong turns**
+- $\rho_v\times\frac43\pi r^3$: density not constant: gives $\dfrac{\rho_0r^2}{3\varepsilon_0a}$: a popular wrong option (3 instead of 4).
+- Integrating to a instead of r.
+
+**Rule for $\rho = Cr^n$:** $E = \dfrac{C\,r^{n+1}}{(n + 3)\varepsilon_0}$: n = 0: $\dfrac{\rho r}{3\varepsilon_0}$; n = 1: the 4 of this example ✓.
+
+**Test by going back:** $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{\rho_0r^2}{4a}\right) = \dfrac{\rho_0r}{a}$ ✓.
+
+**Outside:** the whole charge $\pi\rho_0a^3$: $E = \dfrac{\rho_0a^3}{4\varepsilon_0r^2}$. At r = a both give $\dfrac{\rho_0a}{4\varepsilon_0}$ ✓: they must meet at the skin.
 :::remember **Uneven charge: integrate the charge, then use Gauss as usual.**
 ```
 
@@ -1505,6 +1815,18 @@ $V = \dfrac{Q}{4\pi\varepsilon_0r}$
 :::step Solve for $Q$ with $V = 1$.
 $Q = 4\pi\varepsilon_0r$
 :::answer $\ans{\psi = 4\pi\varepsilon_0r}$ coulomb. $R$ does not appear.
+:::more **Two things in the question look alike:** r (the metal ball) and R (your imagined bag). Only the first makes the charge.
+
+**Wrong turns**
+- $4\pi\varepsilon_0R$: the bag''s size.
+- Flux of E instead of D: $4\pi r$ (without ε₀): read which one is asked.
+- Charge zero, "since it is hollow": the charge sits on the outer skin; hollow or solid does not matter.
+
+**Number:** r = 9 cm: $\dfrac{0.09}{9\times10^9} = 10$ pC: a very small charge for one volt.
+
+**The word for $4\pi\varepsilon_0r$:** capacitance of a ball: Q = CV: 9 cm ↔ 10 pF, 1 cm ↔ 1.1 pF, the whole earth ↔ 0.7 mF: astonishingly little.
+
+**With a dielectric around:** times $\varepsilon_r$.
 :::remember **Flux = charge inside. The size of the outer bag never matters.**
 ```
 
@@ -1724,6 +2046,20 @@ $V_Q = \dfrac{9}{0.02} = 450$ V
 :::step P minus Q.
 $225 - 450 = -225$ V
 :::answer $\ans{V_{PQ} = -225\ \text{V}}$
+:::more **Which one is the hill, which the valley?** Near the plus charge it is high: Q (450 V) lies above P (225 V). From P you look **up** to Q: P minus Q negative.
+
+**Wrong turns**
+- +225: the order turned round.
+- $\dfrac{9}{0.02}$ taken as the field: with 1/r²: 22 500 V/m.
+- Distance PQ = 20 mm used: works only for an even field.
+
+**Angle given in the question?** In GATE 2003 P and Q were not on one line: decoration: all points at 40 mm are at the same height.
+
+**What does it mean for a charge?** +1 µC rolls from Q to P and gains 225 µJ.
+
+**With $-1$ nC:** all signs turn: +225 V.
+
+**General:** $V_{AB} = kQ\left(\dfrac{1}{r_A} - \dfrac{1}{r_B}\right)$; for a long line instead: $\dfrac{\rho_L}{2\pi\varepsilon_0}\ln\dfrac{r_B}{r_A}$: ln, not 1/r.
 :::remember **V_PQ = V_P − V_Q. The angle between P and Q does not matter, only the two distances.**
 ```
 
@@ -1740,6 +2076,20 @@ $0.09\left(\dfrac13 - \dfrac16\right)$
 $\dfrac13 - \dfrac16 = \dfrac16$
 :::answer $\ans{W = 0.09/6 = 0.015\ \text{J} = 15\ \text{mJ}}$
 Positive: we pushed two like charges closer.
+:::more **Mountain hike:** you may take ten detours: the climb is top minus bottom.
+
+**Wrong turns**
+- Calculating two stretches: the stop (3, 3, 3): $\sqrt{27} = 5.2$ m: $0.09\left(\dfrac{1}{5.2} - \dfrac16\right) = 2.3$ mJ and then 12.7 mJ: sum 15 ✓: right, but twice the work.
+- Straight distance from start to end: 6.7 m: it plays no role.
+- $\dfrac{1}{r^2}$.
+
+**Who does the work?** We, from outside: +15 mJ; the field does −15 mJ. Read the question: "work done **by the field**" turns the sign.
+
+**If the moved charge were −5 µC:** −15 mJ: it falls in by itself.
+
+**Closed walk:** zero. This is what "conservative" means, and also Kirchhoff''s voltage law.
+
+**If all ended at 6 m again:** zero, wherever on that ball.
 :::remember **Only start and end. Closer to a like charge costs work.**
 ```
 
@@ -1779,6 +2129,20 @@ $2.88\times10^5\times\dfrac{1.5}{8} = 0.54\times10^5$ V
 :::step Add.
 $(0.864 + 0.54)\times10^5 = 1.404\times10^5$
 :::answer $\ans{\approx 140\ \text{kV}}$. Multiply by the moved charge to get the work.
+:::more **Two different roads:** outside the slope gets steeper as you come near; inside it gets flatter again, since fewer shells push.
+
+**Wrong turns**
+- $kQ\left(1 - \frac15\right) = 230$ kV: the outer formula used down to 1 m.
+- Treating the ball as metal: only 86.4 kV: inside no further climb.
+- $\sqrt{9 + 16} = 7$.
+
+**Inside formula to remember:** $V = \dfrac{kQ}{2a^3}(3a^2 - r^2)$. At 1 m: $\dfrac{2.88\times10^5}{16}\times11 = 1.98\times10^5$; at 5 m: $0.576\times10^5$; difference $1.404\times10^5$ ✓.
+
+**At the centre:** $\dfrac32\dfrac{kQ}{a} = 216$ kV.
+
+**Why are the numbers so nice?** $\rho = \dfrac3\pi$ was chosen so that π cancels: a sign that one should first find Q.
+
+**For the skin:** both formulas give 144 kV ✓: always test there.
 :::remember **Cross the skin? Split the road there.**
 ```
 
@@ -1811,6 +2175,18 @@ $-6y + 0 + 0 = -6$
 :::step $\rho_v = \varepsilon_0\nabla\cdot\vec E$.
 $-6\varepsilon_0$
 :::answer $\ans{\vec E = -6\vec a_x - \vec a_y + 2\vec a_z\ \text{V/m}},\ \ans{\rho_v = -6\varepsilon_0\ \text{C/m}^3}$
+:::more **From the map to the wind, from the wind to the source:** V → E → ρ: two derivatives, two different signs.
+
+**Wrong turns**
+- Minus forgotten: (6, 1, −2).
+- Divergence taken from the numbers at the point: numbers have no slope: first differentiate, then put in.
+- 3x² − 2z differentiated by x instead of y.
+
+**In one step (Poisson):** $\nabla^2V = 6y + 0 + 0 = 6$; $\rho = -\varepsilon_0\nabla^2V = -6\varepsilon_0$ ✓.
+
+**When is a potential possible without charge?** $\nabla^2V = 0$ (Laplace): for example $V = x^2 - y^2$ or 2yz. GATE: "which of these satisfies Laplace?": second derivatives, sum zero.
+
+**Size of the field:** $\sqrt{36 + 1 + 4} = 6.4$ V/m, square to the surface V = 1 through this point.
 :::remember **V → E: minus the slopes. E → ρ: ε times the divergence.**
 ```
 
@@ -1844,6 +2220,19 @@ $x^2 + y^2 + 4x = 12$
 $(x + 2)^2 + y^2 = 16$
 :::answer $\ans{(x + 2)^2 + y^2 = 16}$, a circle of radius 4 round $(-2, 0)$
 Check on the $x$-axis: at $x = 2$, distances 2 and 4. At $x = -6$, distances 6 and 12. Both are 1 : 2.
+:::more **A second look:** the zero places are not one point but a closed curve: around the weaker charge, as its hill is lower and is soon used up.
+
+**Find it with two points only:** on the axis: between: $r_1 = 2$ (2 : 4); on the other side: x = −6 (6 : 12). A circle with these two ends: middle −2, radius 4 ✓: no algebra: in the exam the quickest way.
+
+**Wrong turns**
+- $r_1 = 2r_2$: circle round the wrong charge.
+- $(x-6)^2 + y^2 = 2(\ldots)$: the 2 must be squared as well.
+
+**Is the field zero there?** No: at (2, 0) both push to the right: only the potential is zero.
+
+**Equal and opposite charges:** the circle becomes a straight line: the middle plane.
+
+**This is the image method:** a grounded metal ball of radius 4 would fit exactly on this circle.
 :::remember **V = 0 for unequal charges: distances in the ratio of the charges. It is a circle round the smaller one.**
 ```
 
@@ -1870,6 +2259,19 @@ $\dfrac{9\times10^9\times10^{-6}\times10^{-6}}{0.1} = 0.09$ J
 :::step Three pairs.
 $3\times0.09 = 0.27$ J
 :::answer $\ans{0.27\ \text{J}}$
+:::more **Bring them one after another:** the first: free. The second against one: 0.09 J. The third against two: 0.18 J. Sum 0.27 ✓.
+
+**Wrong turns**
+- For each charge the potential of the two others × q, added over all three: 0.54: each pair counted twice: so the formula has ½: $W = \frac12\sum QV$.
+- $r^2$: that is the force: 0.9 N each.
+
+**With a fourth charge** (tetrahedron): 6 pairs: 0.54 J. In a square: 4 sides and 2 diagonals: $4\times0.09 + 2\times\dfrac{0.09}{\sqrt2} = 0.487$ J.
+
+**If one is −1 µC:** pairs: +, −, −: −0.09 J: they hold together: energy must be **given** to part them.
+
+**Let go of one:** it flies away and takes its two pairs with it: 0.18 J as motion.
+
+**Where does the energy sit?** In the field: $\frac12\varepsilon E^2$ per m³.
 :::remember **n charges make n(n − 1)/2 pairs.**
 ```
 

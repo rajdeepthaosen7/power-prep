@@ -48,6 +48,17 @@ $\lambda^2 + 2\lambda - 35 = 0$
 :::step Factor: two numbers with product $-35$ and sum $2$.
 $(\lambda + 7)(\lambda - 5) = 0$
 :::answer $\ans{\lambda = -7 \text{ and } 5}$. Check: $-7 + 5 = -2$ and $(-7)(5) = -35$.
+:::more **A number riddle:** sum −2, product −35: one plus, one minus; 5 and 7.
+
+**Wrong turns**
+- 7 and −5: sum +2: sign: always test the **sum**.
+- $\lambda^2 - 2\lambda - 35$: minus trace: −(−2) = +2.
+
+**What can be read without solving?** Determinant negative: two real eigenvalues with different signs: in control: a saddle: unstable. Both plus: determinant > 0 and trace > 0. Both in the left half: trace < 0 and determinant > 0: the stability test for every 2 × 2 state matrix.
+
+**Discriminant:** $T^2 - 4D = 4 + 140 = 144$: root 12: $\dfrac{-2\pm12}{2}$ ✓. If negative: a pair of complex numbers.
+
+**Then all else follows:** A²: 49 and 25; A⁻¹: −1/7 and 1/5; A + 3I: −4 and 8.
 :::remember **Sum = trace, product = determinant.**
 ```
 
@@ -66,6 +77,20 @@ $x = [1, 1]^T$
 $x = [1, -2]^T$
 :::answer $\ans{\lambda = 5: [1, 1]^T}$ and $\ans{\lambda = 2: [1, -2]^T}$.
 Check: $A[1, 1]^T = [5, 5]^T = 5[1, 1]^T$.
+:::more **A sheet of rubber:** most arrows turn when it is stretched; two directions do not: along (1, 1) five times longer, along (1, −2) twice.
+
+**Quick look:** each row sums to 5: so (1, 1) belongs to λ = 5 at once. The other: trace − 5 = 2.
+
+**Wrong turns**
+- (1, 2) instead of (1, −2): put it back: $A(1, -2) = (2, -4)$ ✓.
+- The zero vector: never an eigenvector.
+- "The eigenvector is unique": any multiple is right: (2, −4), (−1, 2): compare **ratios** with the options.
+
+**The second row of A − λI** must say the same as the first: for λ = 5: (2, −2) ✓: a test that λ is right.
+
+**Are they square to each other?** 1 − 2 = −1: no: only a symmetric matrix promises this.
+
+**What for?** $e^{At}$, the natural movements of a circuit: each eigenvector is a pattern that dies or grows by itself with its own λ.
 :::remember **|A − λI| = 0, then (A − λI)x = 0.**
 ```
 
@@ -85,6 +110,18 @@ $\lambda^3 + 4\lambda^2 + 3\lambda = 0$
 :::step Factor.
 $\lambda(\lambda + 1)(\lambda + 3) = 0$
 :::answer $\ans{\lambda = 0, -1, -3}$
+:::more **A matrix with a visible equation:** the last row holds the coefficients with minus, from behind: $\lambda^3 + 4\lambda^2 + 3\lambda + 0$ ✓: no calculation: every companion matrix (state space, controllable form) can be read so.
+
+**Wrong turns**
+- Signs from the last row taken as they are: $\lambda^3 - 4\lambda^2 - 3\lambda$.
+- Eigenvalues from the diagonal: 0, 0, −4: only for triangular matrices.
+- Root 0 forgotten after dividing by λ.
+
+**Meaning:** the system $\dfrac{1}{s(s + 1)(s + 3)}$: an integrator and two time constants: not asymptotically stable because of the 0.
+
+**Eigenvectors too for free:** $[1, \lambda, \lambda^2]^T$: for −1: (1, −1, 1); test: $A(1, -1, 1) = (-1, 1, -1)$ ✓.
+
+**Zero as eigenvalue** ⟺ determinant 0 ⟺ rank below 3: here 2.
 :::remember **λ³ − (trace)λ² + (minors)λ − |A| = 0.**
 ```
 
@@ -144,6 +181,20 @@ $4 + 6 + 4 = 14$
 :::step A polynomial in $A$ keeps the eigenvectors.
 $x_1$ and $x_2$
 :::answer $\ans{2 \text{ and } 14}$, with the same eigenvectors $x_1$ and $x_2$.
+:::more **A one-way glass:** seen along x₁ the whole matrix is only the number 1: so B is only $1 - 3 + 4$.
+
+**Wrong turns**
+- 4I counted as nothing: −2 and 10.
+- New eigenvectors calculated: they stay.
+- $\lambda^2 - 3\lambda + 4$ mistaken for the characteristic equation of A: that is $\lambda^2 + \lambda - 2 = 0$.
+
+**So the determinant of B:** 28; trace 16. Without knowing one element of A!
+
+**Works for** powers, inverse, $e^A$: 1 → e, −2 → $e^{-2}$. The transposed matrix keeps the eigenvalues, but not the vectors.
+
+**Shorten with Cayley-Hamilton:** $A^2 = -A + 2I$: B = −4A + 6I: at 1: 2, at −2: 14 ✓.
+
+**A trap:** eigenvalues of A + C for two **different** matrices are not the sums: only if they share the eigenvectors.
 :::remember **f(A) has eigenvalues f(λ), same vectors.**
 ```
 
@@ -157,6 +208,19 @@ $16 = 5 + 2\lambda_1\lambda_2$
 :::step Solve.
 $\lambda_1\lambda_2 = 5.5$
 :::answer $\ans{|A| = 5.5}$
+:::more **The identity from school:** $(a + b)^2 = a^2 + 2ab + b^2$: knows sum and sum of squares: gives the product.
+
+**Wrong turns**
+- $\text{tr}(A^2) = (\text{tr}A)^2 = 16$: false: trace is no product rule.
+- $\frac{16 + 5}{2}$: sign.
+
+**What are the eigenvalues?** $\lambda^2 - 4\lambda + 5.5 = 0$: discriminant −6: $2\pm j1.22$: complex: and the sum of their squares is still 5 ✓: so do not be surprised.
+
+**By Cayley-Hamilton:** $A^2 = 4A - |A|I$; trace: $5 = 16 - 2|A|$ ✓: the same in one line, and the best way to remember it: $|A| = \dfrac{(\text{tr}A)^2 - \text{tr}(A^2)}{2}$.
+
+**For 3 × 3** the same expression gives the sum of the diagonal minors, not the determinant.
+
+**tr(AᵀA)** is something else: the sum of the squares of all elements.
 :::remember **tr(A²) = λ₁² + λ₂².**
 ```
 
@@ -174,6 +238,18 @@ $\begin{bmatrix} -1 & -2 \\ 1 & 4 \end{bmatrix}$
 :::step $(PD)P^{-1}$: row 1: $[-2 + 2, \; -1 + 2]$; row 2: $[2 - 4, \; 1 - 4]$.
 $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$
 :::answer $\ans{A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}}$. Quick check in an exam: trace $= -3 = (-1) + (-2)$ and determinant $= 2 = (-1)(-2)$. Then test one eigenvector.
+:::more **Two facts per eigenvector, four unknowns:** one can also solve directly: A = (a, b / c, d): $a - b = -1$, $a - 2b = -2$ → b = 1, a = 0; $c - d = 1$, $c - 2d = 4$ → d = −3, c = −2 ✓: without any inverse: often faster.
+
+**Wrong turns**
+- $P^{-1}DP$: wrong order.
+- Eigenvectors as rows.
+- Order in D not the same as in P.
+
+**Options:** trace −3, determinant 2: often two options pass: then test (1, −1): row 1: 0 − 1 = −1 ✓.
+
+**Again a companion matrix:** $\lambda^2 + 3\lambda + 2$: and its eigenvectors (1, λ) ✓: once you know this, you see the answer.
+
+**What is it for?** $A^{10} = PD^{10}P^{-1}$; $e^{At} = Pe^{Dt}P^{-1}$: the matrix is taken apart into independent single lanes: decoupled equations: the same thought as symmetrical components in power systems.
 :::remember **A = PDP⁻¹.** In the exam test the options by trace and determinant.
 ```
 
@@ -193,6 +269,18 @@ $(\lambda + 1)(\lambda^2 + 5\lambda + 6) = 0$
 :::step Factor the quadratic.
 $\lambda = -1, -2, -3$
 :::answer Sizes 1, 2, 3, so the ratio is $\ans{3}$.
+:::more **Coefficients 1, 6, 11, 6:** nearly a signature: (λ + 1)(λ + 2)(λ + 3): know it by sight: examiners use it often. With minus signs: 1, 2, 3.
+
+**Wrong turns**
+- "Largest" is −1 and "smallest" −3: ratio 1/3: the question asks by size.
+- Sign of the last term: $-|A| = +6$.
+- Minor of the middle: rows and columns 1 and 3: $0\cdot5 - (-1)(-6) = -6$ ✓.
+
+**Test for −1 without the equation:** A + I: rows (1, 1, −1), (−6, −10, 6), (−6, −11, 6): column 3 = −column 1: determinant 0 ✓.
+
+**What does the ratio tell?** How different the time constants are: 1 s, 0.5 s, 0.33 s. If it is very large (1000), the system is "stiff": simulation needs tiny steps: a point for numerical methods.
+
+**For symmetric positive matrices** the ratio is the condition number: how much errors grow.
 :::remember **Try ±1, ±2, ±3 first.**
 ```
 

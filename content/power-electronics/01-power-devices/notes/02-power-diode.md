@@ -89,6 +89,19 @@ $I^2r = 225 \times 0.016 = 3.6$ W
 $15 + 3.6 = 18.6$ W
 :::answer $\ans{18.6\ \text{W}}$
 Check: the drop at 15 A is $1 + 15 \times 0.016 = 1.24$ V, and $1.24 \times 15 = 18.6$ W. ✓
+:::more **Why two parts?** The battery part (1 V) takes its share of every ampere: loss ∝ I. The resistor part: loss ∝ I². At small current the first rules, at large current the second.
+
+**Wrong turns**
+- $r = \dfrac{1.8}{50} = 0.036$: this is V/I, not the slope.
+- Loss = $1.8\times15 = 27$ W: 1.8 V belongs to 50 A.
+
+**When are both equal?** $V_0I = I^2r$: I = 1/0.016 = 62.5 A.
+
+**At 50 A:** 50 + 40 = 90 W ✓ ($1.8\times50$).
+
+**How to read a graph in an exam:** lay a line along the steep part, find where it meets the voltage axis ($V_0$), take any second point for the slope. Not the curve's own start at 0.6 V.
+
+**Reverse loss** at blocking is tiny (mA × V) and is left out, unless the question mentions it.
 :::remember **P = V₀I_avg + I_rms²r.**
 ```
 
@@ -106,6 +119,19 @@ $0.8 \times 10 = 8$ W
 :::step Resistance part.
 $200 \times 0.02 = 4$ W
 :::answer $\ans{P = 12\ \text{W}}$. (Using $I_{avg}^2 = 100$ in the second part would wrongly give 2 W.)
+:::more **One device, two "ammeters":** the battery part behaves like charging a battery: average counts. The resistor like a heater: mean square counts.
+
+**Wrong turns**
+- As shown: 2 W.
+- $I_{rms} = 10$: it is $20/\sqrt2 = 14.1$.
+
+**Quick way for on-off currents:** loss while on: $20\times(0.8 + 0.4) = 24$ W; on for half the time: 12 W ✓. For square blocks this is the shortest way.
+
+**For a half sine of 20 A peak:** average $20/\pi = 6.37$; mean square $400/4 = 100$: loss $5.1 + 2 = 7.1$ W.
+
+**For a MOSFET** only the resistor part; for an IGBT or thyristor both parts, like the diode.
+
+**So keep ready for each waveform:** average and mean square: from the signals chapter: the same table.
 :::remember **Half the time: avg I/2, rms² I²/2.**
 ```
 
@@ -167,6 +193,17 @@ $I_{RR} = 3 \times 30 = 90$ A
 :::step Charge (A × μs = μC).
 $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 :::answer $\ans{I_{RR} = 90\ \text{A},\ Q_{RR} = 135\ \mu\text{C}}$
+:::more **What are these 135 µC?** While a power diode conducts, its middle layer is full of charge, like a sponge full of water. To block, the sponge must first be emptied: for 3 µs the diode conducts **backwards**.
+
+**Wrong turns**
+- $Q = I\,t = 270$: triangle: ½.
+- Adding the forward current.
+
+**Why bad?** In a chopper these 90 A run through the switch that is just turning on, on top of the load current: more heat, more disturbance. With faster turn-on (larger di/dt) $I_{RR}$ grows.
+
+**Cures:** fast-recovery diode ($t_{rr}$ < 1 µs), Schottky (no stored charge, but only up to about 100 V), SiC Schottky (up to 1200 V).
+
+**Soft or snappy?** If the second part of the triangle is steep, the current breaks off and stray inductance makes a voltage peak.
 :::remember **I_RR = t_rr·di/dt, Q = ½I_RR t_rr.**
 ```
 
@@ -182,6 +219,17 @@ $t_{rr} = 2\ \mu\text{s}$
 :::step $I_{RR} = t_{rr}\,di/dt$.
 $2 \times 25 = 50$ A
 :::answer $\ans{t_{rr} = 2\ \mu\text{s},\ I_{RR} = 50\ \text{A}}$. Check: $\tfrac12 \times 50 \times 2 = 50\ \mu$C. ✓
+:::more **One triangle, two sides:** height = slope × base; area = ½ × base × height. So area = ½ × slope × base²: two of the four things given, the other two follow.
+
+**Wrong turns**
+- Root forgotten: 4 µs.
+- µC and A/µs: C ÷ (A/µs): keep µ with µ: result in µs².
+
+**With twice the di/dt** (and the same Q): $t_{rr} = 1.41$ µs, $I_{RR} = 71$ A: time shorter by √2, peak higher by √2. This is the favourite exam form: "how do they change?" In reality Q also grows a little.
+
+**The other formula:** $I_{RR} = \sqrt{2Q\,\dfrac{di}{dt}} = \sqrt{100\times25} = 50$ ✓.
+
+**Assumption:** the whole triangle is counted as falling with di/dt, i.e. snappy recovery (tail part short): most questions do so.
 :::remember **t_rr = √(2Q/(di/dt)).**
 ```
 
@@ -222,6 +270,17 @@ $I_1 - I_2 = 0.2/0.05 = 4$ A
 :::step With $I_1 + I_2 = 100$:
 $I_1 = 52$ A, $I_2 = 48$ A
 :::answer $\ans{52\ \text{A and } 48\ \text{A}}$. Without the resistors, nearly all the current would go to diode 1.
+:::more **Why do equal-looking diodes not share?** Their curves are steep: 0.2 V difference in the drop means a large difference in current. The one that takes more gets hotter, its drop falls, and it takes still more: thermal runaway.
+
+**Wrong turns**
+- 50 A each.
+- $I_1 - I_2$ with the wrong sign: the diode with the **smaller** drop takes more.
+
+**The price:** 52² × 0.05 + 48² × 0.05 = 250 W in the resistors, more than in the diodes! So with large currents one uses coupled coils (current balancing reactors) on ac, or picks diodes with matched curves and mounts them on one sink.
+
+**With 0.01 Ω:** difference 20 A: 60 and 40.
+
+**In series** the problem is the voltage: there **parallel** resistors help. (Parallel devices: series resistors. Series devices: parallel resistors: easy to remember crosswise.)
 :::remember **V₁ + I₁R = V₂ + I₂R.**
 ```
 

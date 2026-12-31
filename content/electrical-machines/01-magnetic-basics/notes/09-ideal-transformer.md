@@ -77,6 +77,17 @@ $V_2 I_2 = 920 \times 2 = 1840\ \text{VA}$
 $P = 1840 \times 0.8 = 1472\ \text{W}$
 :::answer $\ans{V_2 = 920\ \text{V},\ I_1 = 8\ \text{A},\ P = 1472\ \text{W}}$
 **Sense check:** $V_1 I_1 = 230 \times 8 = 1840$ VA $= V_2 I_2$ ✓. Step-up in voltage, step-down in current.
+:::more **A gear box:** more speed, less torque, the same power. Here: more voltage, less current.
+
+**Wrong turns**
+- $I_1 = 2/4 = 0.5$ A: both down? Then power would be lost. Check always with VA: must be the same on both sides.
+- Power factor different on the two sides: the ideal transformer does not change the angle.
+
+**Ampere-turns:** $200\times8 = 1600$, $800\times2 = 1600$ ✓: the two windings hold each other in balance; the net push is zero (ideal core).
+
+**What does the source see?** $Z = 230/8 = 28.75\ \Omega$; the load is $920/2 = 460$: ÷ 16 ✓.
+
+**Real transformer:** a small no-load current is added, and the voltage at the load falls by a few per cent.
 :::remember **V with turns, I against turns.**
 ```
 
@@ -101,6 +112,17 @@ $I_2 = 25\,000 \div 240 = 104.2\ \text{A}$
 $I_1 = 25\,000 \div 2400 = 10.42\ \text{A}$
 :::answer $\ans{Z = 2.304\ \Omega;\ I_2 \approx 104\ \text{A};\ I_1 \approx 10.4\ \text{A}}$
 **Sense check:** $240 \div 2.304 = 104.2$ A, the rated current. ✓
+:::more **This number has a name:** $\dfrac{V^2}{S}$ is the **base impedance** of per unit: 2.304 Ω on the low side, 230.4 Ω on the high side (× 100 ✓). Once you know it, you can say "0.04 per unit" instead of 0.092 Ω or 9.2 Ω: the same on both sides.
+
+**Wrong turns**
+- 2400 V used with the secondary current.
+- kVA not changed: Z = 2304.
+
+**What if the load has only 1.15 Ω?** Twice the current: overloaded.
+
+**Fuses:** for this transformer about 16 A on the high side, 125 A on the low side: this is how the numbers are used in practice.
+
+**Does the power factor matter?** Not for Z's size and the current: the kVA sets the heat; the kW may be less.
 :::remember **Z = V²/S. I = S/V on each side.**
 ```
 
@@ -158,6 +180,16 @@ $Z' = \sqrt{192^2 + 256^2} = \sqrt{36\,864 + 65\,536} = \sqrt{102\,400} = 320\ \
 $I_1 = 2000 \div 320 = 6.25\ \text{A}$
 :::answer $\ans{R' = 192\ \Omega,\ X' = 256\ \Omega,\ I_1 = 6.25\ \text{A}}$
 **Sense check (other side):** $Z_2 = 5\ \Omega$, so $I_2 = 250 \div 5 = 50$ A, and $I_1 = 50 \div 8 = 6.25$ A. ✓ The power factor is $3/5 = 0.6$ on both sides.
+:::more **Carry the load over the bridge:** crossing from low to high voltage it grows by $a^2$. Which way does it grow? The high side has little current, so it must look like a **large** impedance. Never learn "multiply" or "divide": think of this.
+
+**Wrong turns**
+- × 8 instead of 64.
+- Only R referred, not X.
+- ÷ 64: 0.078 Ω: then 25 600 A would flow.
+
+**Power check:** $6.25^2\times192 = 7500$ W; secondary: $50^2\times3 = 7500$ ✓.
+
+**What may be carried over:** series impedance × $a^2$, voltage × a, current ÷ a, admittance ÷ $a^2$. The power stays as it is.
 :::remember **Z′ = a²Z.** 3-4-5 again.
 ```
 
@@ -172,6 +204,15 @@ $a^2 = (1/5)^2 = 1/25$
 $C' = 40 \div (1/25) = 40 \times 25 = 1000\ \mu\text{F}$
 :::answer $\ans{C' = 1000\ \mu\text{F}}$
 **Sense check:** seen from the low-voltage side, the load looks like a smaller impedance, and a smaller capacitive impedance means a **bigger** capacitor. ✓
+:::more **Read the letters carefully:** C stands **below** the line in $\dfrac{1}{\omega C}$: so all is turned round for C. R and L: × $a^2$. C: ÷ $a^2$.
+
+**Wrong turns**
+- $40/25 = 1.6\ \mu$F.
+- × 5 only.
+
+**By energy:** the capacitor at five times the voltage holds $\frac12\times40\times25V^2 = \frac12\times1000V^2$ ✓: seen from the low side it must be 1000 µF to hold the same.
+
+**What is it good for?** For power factor capacitors: at low voltage one needs many µF, at high voltage few: 25 times fewer at 5 times the voltage. So for 11 kV one buys small capacitors with thick insulation. The kVAr is the same.
 :::remember **Capacitor: C goes the other way.**
 ```
 
@@ -187,6 +228,17 @@ $a^2 = 800 \div 8 = 100$
 :::step Take the square root.
 $a = \sqrt{100} = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$
+:::more **Why does it matter?** Directly: $\left(\dfrac{V}{808}\right)^2\times8$: about 1% of the voltage reaches the speaker. With the transformer: half of the voltage goes to the "800 Ω": the most that is possible: 25 times more power.
+
+**Wrong turns**
+- a = 100: the root forgotten.
+- 1 : 10: which side has more turns? The one with the larger resistance.
+
+**No magic:** the transformer makes no power. It only lets the source work under the best condition.
+
+**Efficiency:** 50%, since half stays in the source. For sound or radio signals that is fine; for power supply not.
+
+**Today** amplifiers with transistors have a tiny inner resistance, so no transformer is needed; but in antennas and radio circuits this trick lives on.
 :::remember **a = √(R_s/R_L).**
 ```
 
@@ -203,6 +255,17 @@ $(N_2/N_1)^2 = 3^2 = 9$
 $R_{th} = 5 \times 9 = 45\ \Omega$
 :::answer $\ans{V_{th} = 30\ \text{V},\ R_{th} = 45\ \Omega}$
 **Sense check:** short-circuit current at the secondary $= 30 \div 45 = 0.667$ A. On the primary that is $0.667 \times 3 = 2$ A, which is exactly $10\ \text{V} \div 5\ \Omega$ with the primary shorted. ✓
+:::more **The bridge crossed from the other side:** now the **source** is carried over to the secondary: voltage × 3, resistance × 9, current ÷ 3.
+
+**Wrong turns**
+- $R_{th} = 5/9$: in the direction to higher voltage impedances grow.
+- $R_{th} = 15$: × 3.
+
+**Best load at the secondary:** 45 Ω; power $\dfrac{30^2}{4\times45} = 5$ W. On the primary: $\dfrac{10^2}{4\times5} = 5$ W ✓: the transformer neither adds nor takes.
+
+**With a load of 90 Ω:** $V = 30\times\dfrac{90}{135} = 20$ V.
+
+**Where you meet it:** GATE likes circuits with an ideal transformer in the middle. The first move is always: carry one side over, then the transformer has disappeared.
 :::remember **V × n, R × n².**
 ```
 
@@ -234,6 +297,15 @@ $230 + 110 = 340\ \text{V}$ (additive)
 $230 - 110 = 120\ \text{V}$ (subtractive)
 :::answer $\ans{340\ \text{V (additive)};\ 120\ \text{V (subtractive)}}$
 **Sense check:** this is the polarity test done on real transformers: a reading of $V_1 + V_2$ or $V_1 - V_2$ tells you which ends match. ✓
+:::more **Like two batteries:** nose to tail: they add. Nose to nose: they fight. The dots are the noses.
+
+**Wrong turns**
+- $\sqrt{230^2 + 110^2} = 255$: this would be for a shift of 90°: here both are in phase.
+- Trying on full voltage: 340 V may be more than the voltmeter bears: in the laboratory one tests with **low** voltage.
+
+**An old friend:** this connection **is** an autotransformer: 340 V output from a 230 V winding with 110 V on top. Its power is much larger than that of the two-winding transformer: for 1 kVA: $\dfrac{340}{110}\times1 = 3.1$ kVA.
+
+**In a three-phase bank** one coil joined the wrong way gives in an open delta twice the voltage instead of zero: test before closing!
 :::remember **Polarity test: additive or subtractive.**
 ```
 

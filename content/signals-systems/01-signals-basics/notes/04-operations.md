@@ -33,6 +33,19 @@ $y(0.5) = 3 - 2 \times 0.75 = 3 - 1.5 = 1.5$
 $y(3) = 3 - 2 \times 0 = 3$
 :::answer $\ans{y(0.5) = 1.5,\ y(3) = 3}$
 The graph of $y$ is $x$ flipped, doubled and lifted by 3; its corners are still at $t = 0$ and $t = 2$ ✓.
+:::more **Two kinds of changes:** those **outside** x(…) work on the height, those **inside** on the time. Never mix them.
+
+**Wrong turns**
+- "3 − 2x" read as a time shift by 3.
+- Where x is zero, y is **3**, not 0: also far away from the pulse: so y never ends: x had finite energy, y has not!
+
+**Order for heights:** first multiply (−2), then add (3): like in normal algebra.
+
+**Backwards:** given y, find x: $x = \dfrac{3 - y}{2}$: y = 1.5: 0.75 ✓.
+
+**An op-amp does just this:** inverting amplifier with gain −2 and an offset of 3 V.
+
+**Is this system linear?** No: because of the added 3: input 0 gives output 3. The straight line does not pass the origin: the same trap as with v = 5i + 2.
 :::remember **Outside: height. Inside: time.**
 ```
 
@@ -94,6 +107,18 @@ $0 \to 0$
 $9 \to 27$
 :::answer $\ans{x(3t): 0 < t < 3;\ \ x(t/3): 0 < t < 27}$
 Sense check: "times 3 inside" plays 3 times faster, so it lasts a third as long; "divided by 3" plays 3 times slower ✓.
+:::more **A film of 9 minutes:** with triple speed it is over after 3. At a third of the speed it lasts 27.
+
+**Wrong turns**
+- x(3t) → 27: the most common mistake of this chapter: larger number inside = **shorter**.
+
+**Test with a point:** at t = 3 the bracket of x(3t) is 9: the end ✓. If you are unsure, always test one point.
+
+**What about the height?** Unchanged. Area: one third. Energy: one third.
+
+**In frequency:** faster film: higher voices: the spectrum is stretched by 3. "Short in time, wide in frequency": this law decides how fast data can be sent.
+
+**For sequences:** x[3n] throws away two of three samples: they are lost for ever. x(3t) loses nothing.
 :::remember **x(at): divide the times by a.**
 ```
 
@@ -135,6 +160,17 @@ $\tfrac{t}{2} = 2.5$
 $t = 5$ ✓ (end of $g$)
 :::answer $\ans{g(t) = f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)}$
 **Trap:** $f\!\left(\tfrac{t}{2} - 3\right)$ is also stretched, but its bracket is 0 at $t = 6$, so it is on from 6 to 8.
+:::more **Set the bracket to the two ends** of the old pulse. This one method solves all such questions; no rules about "first shift or first scale" are needed.
+
+**Wrong turns**
+- f(2t − 3): on for 1.5 < t < 2: half a second long ✗.
+- "3 later, so −3": the shift is written **after** the stretch: $\dfrac{t - 3}{2} = \dfrac t2 - \dfrac32$ ✓: factor out and it is plain.
+
+**General form:** $f\left(\dfrac{t - t_1}{T}\right)$: starts at $t_1$, T times as long. Write it like this from the beginning: $t_1 = 3$, T = 2.
+
+**With options in an exam:** put in t = 3 and t = 5: the right one must give 0 and 1. No other work.
+
+**A third version:** turned round: $f\left(\dfrac{5 - t}{2}\right)$: for a symmetric pulse it is the same.
 :::remember **Set the bracket to start and end.**
 ```
 
@@ -153,6 +189,15 @@ $t = (6 - 1)/\tfrac12$
 $= 5 \times 2 = 10$
 :::answer $\ans{-6 < t < 10}$
 Sense check: $x$ lasts 8 s; stretched by 2 it should last 16 s, and $10 - (-6) = 16$ ✓.
+:::more **Length first, place second:** length 8 × 2 = 16. Then find one end: −6; the other is 16 later: 10 ✓.
+
+**Wrong turns**
+- Shift by 1 only: −5 to 11: the old "+1" is stretched too: in real time the shift is $\dfrac{b}{a} = 2$ to the left: −4 → −6 ✓.
+- Shift to the right because of the +.
+
+**Order of work with words:** x(t) → shift left by 1 (−3 to 5) → stretch by 2 (−6 to 10) ✓. Or stretch first (−4 to 12), then shift left by **2** ✓. Both are right if the shift fits to the order. This is where most mistakes happen.
+
+**The zero point:** the bracket is 0 at t = −2: there is the old x(0).
 :::remember **t = (t_x − b)/a.** Check the length.
 ```
 
@@ -173,6 +218,17 @@ $t = 3 - (-1) = 4$
 $t = 3 - 2 = 1$
 :::answer $\ans{1 < t < 4}$
 The start of $x$ became the **end** of $y$ (4) and the end became the start (1): that is the reversal. The jump at $t_x = -1$ now sits at $t = 4$, as in the picture ✓.
+:::more **Turned and pushed:** in convolution exactly this signal appears: $x(t - \tau)$ as a function of τ. So practise it now.
+
+**Wrong turns**
+- $-4$ to $-1$: only turned and shifted the wrong way.
+- Writing 4 < t < 1: after turning, order the ends again.
+
+**In two steps:** turn: −2 to 1. Then shift right by 3: 1 to 4 ✓. (x(−(t − 3)): factor out the minus: the shift is **to the right**.)
+
+**Where is the old x(0)?** At t = 3.
+
+**A mirror picture:** x(3 − t) is x mirrored at the line t = 1.5: a point as far left of it goes as far right: −1 ↔ 4 ✓, 2 ↔ 1 ✓. Mirror line = half of the number.
 :::remember **x(3 − t): t = 3 − t_x.**
 ```
 
@@ -210,6 +266,19 @@ $v_1[n] = x[4n]$, then $v_2[n] = v_1[-n] = x[-4n]$
 $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 :::answer $\ans{\text{(i): advance by 3, keep every 4th sample, then reverse}}$
 **Rule seen here:** each step replaces $n$ in the **current** signal; a later step acts on the whole bracket built so far.
+:::more **The rule in one sentence:** at each step only the letter **n** is replaced, by what the step says, inside the bracket that is there.
+
+**Wrong turns**
+- (ii): the later delay is multiplied by 4 as well: 12.
+- "Keep every 4th" read as stretching.
+
+**A correct version of (ii):** scale and turn first: x[−4n]; then a delay by $\frac34$ would be needed: impossible with samples: so with sequences one **must** shift first.
+
+**Test with one number:** n = 0: x[3]. n = 1: x[−1]. In (ii): n = 0: x[12] ✗: one test value is enough to reject.
+
+**In continuous time** both orders are possible, with different shifts (3 or 3/4).
+
+**What is lost?** Only x[3], x[−1], x[7] … survive: three of four samples are gone.
 :::remember **Shift first by the full number, then scale, then turn.**
 ```
 

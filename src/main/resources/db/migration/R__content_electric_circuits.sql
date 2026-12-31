@@ -183,6 +183,13 @@ $\dfrac{2}{300} \approx 0.007$, less than 1 % of a wavelength
 :::answer
 $\ans{\lambda = 300\ \text{m}}$, so a 2 m cable is still "small" and can be lumped.
 Sense check: at 50 Hz the wavelength is 6000 km; 1 MHz is 20 000 times higher, so the wavelength is 20 000 times shorter: $6000\ \text{km}\div20\,000 = 0.3$ km $= 300$ m ✓.
+:::more **Why does the size matter at all?** When you close a switch, the far end of a wire does not know it at once. The news travels at nearly the speed of light: about 1 m in 3 nanoseconds. If the voltage changes slowly, both ends have the same value long before anything new happens. If it changes very fast, one end may be at its top while the other is still at zero: then "the voltage of the wire" has no meaning.
+
+**Wrong turns**
+- $\lambda = f/c$: gives 0.0033. The larger the frequency, the **shorter** the wave.
+- Comparing 2 m with 300 and forgetting the rule of thumb "below one tenth".
+
+**Change one thing:** the same cable at 100 MHz (FM radio): $\lambda = 3$ m. Now 2 m is two thirds of a wave: no KCL and KVL any more, but line theory. And at 50 Hz? The wave is 6000 km long, so even a 100 km power line may be treated as lumped (a "short line"); a 500 km line may not. It is the same question as in Power Systems.
 :::remember **Under a tenth of a wavelength: treat it as "small".**
 ```
 
@@ -212,6 +219,15 @@ $\dfrac{1}{1.602} = 0.624$
 $n = 0.624\times10^{19} = 6.24\times10^{18}$
 :::answer
 $\ans{1\ \text{C} \approx 6.24\times10^{18}\ \text{electrons}}$: about six million million million electrons.
+:::more **What does this number tell you?** An electron''s charge is so small that we never count electrons. We count in coulombs, as one buys rice in kilograms and not in grains.
+
+**Wrong turns**
+- Multiplying instead of dividing: $1.6\times10^{-19}$: less than one electron in a coulomb: impossible. Many small things in a large one: the number must be huge.
+- Losing the minus sign of the power: $\dfrac{1}{10^{-19}} = 10^{+19}$.
+
+**Turn it round:** how many electrons pass each second in a wire with 1 A? One coulomb per second: again $6.24\times10^{18}$. In a lamp with 0.5 A: half of it.
+
+**A surprise:** in spite of these numbers each electron moves only a fraction of a millimetre per second. The lamp still lights at once, because the wire is already full of electrons: push at one end, and they move at the other, like water in a full pipe.
 :::remember **1 C = 6.24 · 10¹⁸ electrons.**
 ```
 
@@ -270,6 +286,15 @@ $q = 2\times10^{-3}\times30$
 $q = 60\times10^{-3} = 0.06$ C
 :::answer
 $\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directly, so $2\times30 = 60$ mC ✓.
+:::more **The bucket picture:** current is the flow of a tap, charge is the water in the bucket. A tap with 2 litres a minute, open for 30 minutes: 60 litres. Nobody would divide here.
+
+**Wrong turns**
+- $q = i/t$: the units show it: ampere ÷ second is nothing we know. Ampere × second = coulomb ✓.
+- Forgetting that mA stays in the answer: 60 **m**C, not 60 C. A charge of 60 C would be a thunderstorm.
+
+**Turn it round:** 60 mC passed in 30 s: what was the current? $60/30 = 2$ mA ✓.
+
+**Where you meet it:** the battery. "5000 mAh" is just current × time: 5000 mA for one hour, or 500 mA for ten hours. In coulombs: $5\times3600 = 18\,000$ C. So a mAh is a unit of **charge**, not of energy.
 :::remember **mA · s = mC. Area under the i graph = charge.**
 ```
 
@@ -287,6 +312,15 @@ $9$
 $10^{-9}$
 :::answer
 $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives nC, and $\tfrac12\times3\times6 = 9$ ✓.
+:::more **Why half?** At the start 0, at the end 6 mA, evenly rising: so on average 3 mA. Three milliamperes for 3 µs: $3\times3 = 9$ nC ✓. "Area of a triangle" and "average × time" are the same thought.
+
+**Wrong turns**
+- $6\times3 = 18$ nC: this would be the full current from the first moment on.
+- Taking µ × m = $10^{-3}$: the powers are added: $-6 - 3 = -9$: nano.
+
+**Change one thing:** the current starts at 2 mA instead of 0 and ends at 6: average 4 mA: 12 nC (a trapezium: rectangle $2\times3 = 6$ plus triangle $\frac12\times3\times4 = 6$ ✓).
+
+**Where you meet it:** the switching of a transistor: the charge that must be cleared out at turn-off (reverse recovery) is just such a small triangle under the current curve: $Q = \frac12 I_{RM}t_{rr}$. If you can do this example, you can do that GATE question.
 :::remember **Straight rise from 0: half of base × height.**
 ```
 
@@ -306,6 +340,17 @@ $-2\times3 = -6$ C
 $8 + (-6) = 2$ C
 :::answer
 $\ans{q = +2\ \text{C}}$. 8 C went one way, then 6 C came back, so 2 C is the net transfer.
+:::more **Net or total?** The question asks for the *net* charge: what is left. If it had asked "how much charge moved in all", the answer would be $8 + 6 = 14$ C: here nothing is cancelled. Read this word carefully.
+
+**Wrong turns**
+- Width of the second part taken as 5 s instead of $5 - 2 = 3$ s: gives $8 - 10 = -2$ C.
+- Forgetting the minus: 14 C.
+
+**The bank account:** paid in 4 a day for 2 days: 8. Taken out 2 a day for 3 days: 6. Left: 2 ✓. A graph below the axis means "taken out".
+
+**Change one thing:** when is the net charge just zero? 8 C must flow back at 2 A: 4 s: so at $t = 6$ s.
+
+**Where you meet it:** a capacitor: its voltage is this net charge divided by C. In steady state the areas above and below must be equal, or the voltage would climb for ever: this is the "charge balance" of choppers.
 :::remember **Below the axis: minus.**
 ```
 
@@ -351,6 +396,15 @@ $w = 6\times0.5$
 $w = 3$ J
 :::answer
 $\ans{w = 3\ \text{J}}$. Sense check: half a coulomb gets half of 6 J ✓.
+:::more **Volt in plain words:** 6 V means: "every coulomb that passes brings 6 joules". It is like the price per kilogram. Price × weight = what you pay.
+
+**Wrong turns**
+- $w = q/v$ or $v/q$: check with units: volt × coulomb = joule. A volt **is** a joule per coulomb, so the coulomb must cancel.
+- Adding a ½: this belongs to a capacitor ($\frac12QV$), where the voltage grows while it is filled. A battery keeps its 6 V from the first coulomb to the last: no ½.
+
+**Another way:** if the 0.5 C pass in 1 s, the current is 0.5 A, the power 3 W, and in 1 s: 3 J ✓.
+
+**Change one thing:** 0.5 C from a 230 V socket: 115 J. The same charge, but each coulomb carries much more. That is why high voltage lines need only little current for much power.
 :::remember **1 V = 1 J for each C.**
 ```
 
@@ -381,6 +435,15 @@ $3 - 0 = 3$ V
 $-5$ V
 :::answer
 $\ans{v_{ab} = 5,\ v_{ac} = 2,\ v_{cb} = 3,\ v_{ba} = -5}$ (all in volts). Check: going from $a$ to $c$ and then from $c$ to $b$ adds up: $v_{ac} + v_{cb} = 2 + 3 = 5 = v_{ab}$ ✓.
+:::more **Floors of a house:** a is on floor 5, c on floor 3, b on the ground. $v_{ac}$ asks: how many floors is a above c? Two. $v_{ca}$: minus two: c lies below a.
+
+**Wrong turns**
+- $v_{cb} = v_b - v_c = -3$: letters turned round. The **first** letter comes first in the subtraction.
+- Thinking that $v_{ba} = -5$ V is "less than nothing". It only says that b is 5 V lower than a.
+
+**What if the ground is chosen elsewhere?** Take c as zero: then a = 2, b = −3. All differences stay the same: $v_{ab} = 2 - (-3) = 5$ ✓. So only differences are real; the zero is our free choice, like sea level for mountains.
+
+**The chain rule for letters:** $v_{ab} = v_{ac} + v_{cb}$: the inner letters cancel. In three-phase circuits exactly this gives the line voltage: $V_{RY} = V_{RN} + V_{NY} = V_{RN} - V_{YN}$.
 :::remember **First letter minus second. Swap letters, swap sign.**
 ```
 
@@ -691,6 +754,17 @@ $p = +12\times3$
 $p = +36$ W
 :::answer
 $\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as chemical energy).
+:::more **The one question:** where does the current go in? At the + end: the element receives. This is called the **passive sign convention**: a plus sign means "takes".
+
+**Wrong turns**
+- "A battery is a source, so it delivers": the name of an element says nothing. A phone battery on the charger takes energy for two hours.
+- Writing −36 W because it is a battery.
+
+**Picture:** the charge comes in at the high side (+) and leaves at the low side (−). It has gone **downhill** inside, so it has left its energy there. The battery has kept it as chemical energy.
+
+**How far does it go?** 36 W for 5 hours: 180 Wh: with 12 V this is 15 Ah ✓ ($3\ \text{A}\times5\ \text{h}$).
+
+**Where you meet it:** in many GATE circuits with two batteries: the stronger one drives current backwards through the weaker one. Then exactly this case appears, and the question is: "power **absorbed** by the 6 V source?"
 :::remember **In at +: takes.**
 ```
 
@@ -708,6 +782,20 @@ $p_{\text{abs}} = -36$ W
 $p_{\text{del}} = +36$ W
 :::answer
 $\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery, same 12 V and 3 A: only the direction of the current changed the answer.
+:::more **Compare with the example before:** same 12 V, same 3 A. Only the arrow has turned, and with it the answer: +36 becomes −36.
+
+| current at the + end | absorbs | delivers |
+|---|---|---|
+| goes in | +36 W | −36 W |
+| comes out | −36 W | +36 W |
+
+So "absorbs −36 W" and "delivers 36 W" are two ways of saying one thing, as "a loss of −5 rupees" is a gain of 5.
+
+**Wrong turns**
+- Answering 36 W when the question says *absorbed*: the examiner wants the sign. Underline the word **absorbed** or **delivered** in the question.
+- Turning the sign twice.
+
+**Quick rule without a formula:** arrow out of the + end: a source at work. Arrow into the + end: a load.
 :::remember **Out at +: gives. Absorbs −36 W = gives 36 W.**
 ```
 
@@ -723,6 +811,15 @@ $p_{\text{abs}} = -8\times2$
 $p_{\text{abs}} = -16$ W
 :::answer
 $\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense check: inside it, the current is pushed from − (low) to + (high), i.e. uphill. Only a source can do that ✓.
+:::more **Why uphill needs a source:** charge runs by itself only from high to low, like water. If the current inside runs from − to +, somebody must lift it: a pump. In a circuit the pump is a battery, a generator or a solar cell.
+
+**Wrong turns**
+- "2 A flows upward, + is on top, so it goes to +: plus sign." What counts is where it **enters**: at the bottom, the − end.
+- Forgetting to answer both parts: what is it, **and** how much.
+
+**Check by turning the arrow:** 2 A upward is the same as −2 A downward. Now the arrow enters the + end: $p = 8\times(-2) = -16$ W ✓ the same.
+
+**Could it be a resistor?** Never: a resistor always takes. So if a resistor seems to deliver, you have made a sign mistake somewhere: a good alarm bell.
 :::remember **Uphill inside: source.**
 ```
 
@@ -738,6 +835,15 @@ $p = (-5)\times3$
 $p = -15$ W
 :::answer
 $\ans{p_{\text{abs}} = -15\ \text{W}}$: it delivers 15 W. The minus sign in $v$ means the bottom is really 5 V higher; the real current goes into the real − end. Use the rule with the **marked** signs and let the numbers carry their own signs.
+:::more **Do not repair the drawing.** Many students first turn the marks round (because −5 V looks ugly), then turn the arrow too, and then lose count. Leave everything as drawn and put in the numbers **with** their signs. The formula does the thinking.
+
+**Wrong turns**
+- "Voltage negative, so take 5": gives +15 W: absorbs. Wrong.
+- Turning mark **and** sign: that is turning twice: back at the start.
+
+**Check with the real picture:** −5 V with + on top means: the bottom is 5 V higher. The current enters on top: at the real low end, and climbs to the high end: uphill: it delivers 15 W ✓.
+
+**The four cases:** $v$ and $i$ both plus: takes. Both minus: $(-)(-) = +$: takes. One of them minus: gives. This is just the table of signs from school.
 :::remember **Never turn a mark and a sign at once.**
 ```
 
@@ -772,6 +878,17 @@ $+10\times2 = +20$ W
 $-20 + 20 = 0$
 :::answer
 $\ans{\sum p_{\text{abs}} = 0}$ ✓. The source delivers 20 W and the resistor turns 20 W into heat.
+:::more **Where does the energy go?** The source lifts each coulomb by 10 J. In the resistor it falls down the same 10 J and turns them into heat. After one round it is back with nothing left, ready for the next lift.
+
+**Use it as a free check:** after solving any circuit, add all powers. If the sum is not zero, there is a mistake. It costs half a minute and saves marks.
+
+**Wrong turns**
+- Adding sizes without signs: 40 W.
+- Leaving out an element, for example a current source with a voltage across it.
+
+**Change one thing:** put a second 5 Ω in series: the current falls to 1 A: source −10 W, resistors +5 and +5 ✓ zero again. In parallel instead: 4 A: −40, +20, +20 ✓.
+
+**The name:** this is **Tellegen''s theorem** in its simplest form. It holds for every circuit, even with diodes, because it needs only KCL and KVL.
 :::remember **Sum of all powers = 0: the best check of any circuit.**
 ```
 
@@ -793,6 +910,15 @@ $+20\times5 = +100$ W
 $250 - 150 + 100 = 200$ W
 :::answer
 $\ans{200\ \text{W absorbed}}$ by these three together. The total is not zero, and that is fine: the rest of the circuit supplies these 200 W.
+:::more **Why is the sum not zero here?** You look at only a part of a circuit, like at three rooms of a house. More may come in than goes out; the rest of the house makes up for it. Zero is guaranteed only for the **whole** circuit.
+
+**Another way:** first add the voltages along the chain, with sign: $50 - 30 + 20 = 40$ V, then $40\times5 = 200$ W ✓. One multiplication instead of three. This works because the current is the same everywhere in a chain.
+
+**Wrong turns**
+- $50 + 30 + 20 = 100$ V: 500 W: the 30 V element is entered at its − end.
+- Saying "one element is a source, so the total must be zero".
+
+**Read it like a road:** driving with the current, you meet + first: you go down (energy is left). You meet − first: you go up (energy is given).
 :::remember **Zero only for the whole circuit.**
 ```
 
@@ -825,6 +951,17 @@ $60\times20 = 1200$ J
 $300 + 1200 = 1500$ J
 :::answer
 $\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for the full 30 s we would get 1800 J; the slow start saves half of the first $60\times10 = 600$ J, i.e. 300 J, and $1800 - 300 = 1500$ ✓.
+:::more **Another way:** average power in the ramp is 30 W for 10 s: 300 J. Then 60 W for 20 s: 1200 J ✓.
+
+**Wrong turns**
+- Using 30 s for the flat part: $60\times30 = 1800$, plus 300 = 2100 J. The flat part begins only at 10 s.
+- $\frac12\times30\times60 = 900$ J: treating the whole as one triangle.
+
+**As a trapezium:** parallel sides 20 s (top) and 30 s (bottom), height 60: $\frac12(20 + 30)\times60 = 1500$ ✓: one line.
+
+**In units of your bill:** 1500 J is only 0.0004 kWh: one unit is 3.6 million joules. So a joule is a very small amount: lifting an apple by one metre.
+
+**Where you meet it:** daily load curves of a power station: energy = area under the MW curve, load factor = this area ÷ the full rectangle (here $1500/1800 = 0.83$).
 :::remember **Area under p = energy.**
 ```
 
@@ -840,6 +977,17 @@ $P = 1800\div20 = 90$ W
 $v = 90\div3 = 30$ V
 :::answer
 $\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
+:::more **One line instead of two:** $v = \dfrac{w}{i\,t} = \dfrac{1800}{3\times20} = 30$ V.
+
+**Wrong turns**
+- 1.8 instead of 1800: kilo-joule not changed: gives 0.03 V. Such a tiny voltage at a heater should wake you up.
+- Using $v = iR$: R is not given.
+
+**More from the same numbers:** the resistance: $30/3 = 10\ \Omega$; check $i^2Rt = 9\times10\times20 = 1800$ J ✓.
+
+**Change one thing:** heat the same 1.8 kJ in half the time with the same voltage: then 6 A are needed.
+
+**The chain to remember:** energy → (÷ time) → power → (÷ current) → voltage. Any question of this family is a walk along this chain, forwards or backwards. Write down the units at each step and you cannot get lost: J → W → V.
 :::remember **w = v · i · t.**
 ```
 
@@ -859,6 +1007,16 @@ $15$ kWh
 $15\times3.6\times10^6 = 54\times10^6$ J
 :::answer
 $\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
+:::more **What does it cost?** With, say, 7 rupees per unit: $15\times7 = 105$ rupees a month for one lamp. An LED lamp with the same light needs about 10 W: 1.5 units.
+
+**Wrong turns**
+- Leaving out the 30 days: 0.5 kWh is the use of **one** day.
+- $100\times150 = 15\,000$ kWh: forgot to divide by 1000: this would be a small factory.
+- Mixing kW and kWh: kW is the speed, kWh the distance.
+
+**Quick rule:** 100 W for 10 hours = 1 unit. Here 150 hours = 15 times 10 hours: 15 units ✓: no calculation needed.
+
+**Where you meet it:** energy meters: "600 revolutions per kWh": the 15 units would turn the disc 9000 times. And tariffs: so much per kW of demand, so much per kWh of energy.
 :::remember **100 W for 10 hours = 1 unit.**
 ```
 
@@ -876,6 +1034,16 @@ $p = 20\times3 = 60$ W
 $w = 90$ J
 :::answer
 $\ans{p(3) = 60\ \text{W},\ w = 90\ \text{J}}$. By integration: $\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90$ J ✓.
+:::more **Another way:** average power from 0 to 3 s is half of 60: 30 W. Times 3 s: 90 J ✓.
+
+**Wrong turns**
+- $w = 60\times3 = 180$ J: the end value was not there all the time.
+- $p = 10\times2 = 20$ W: forgot the t.
+- Energy with $\frac12$ of the wrong thing: the triangle has base 3 and height 60.
+
+**What kind of element is it?** The voltage is constant, the current grows: a coil on a battery: $L = v/(di/dt) = 10/2 = 5$ H. And its stored energy at 3 s: $\frac12\times5\times6^2 = 90$ J ✓ the same number. So the 90 J are not lost: they sit in the magnetic field.
+
+**Change one thing:** for how long until 1000 J? $10t^2 = 1000$: 10 s. Energy grows with the **square** of time, power only in a straight line.
 :::remember **At one moment: p = vi. Over time: area.**
 ```
 
@@ -1050,6 +1218,15 @@ $v_R = R\times0 = 0$
 $v = v_N + v_R = 0 + 0 = 0$
 :::answer
 Both $v = 0$ and $i = 0$: the combination is $\ans{\text{a nullator}}$. Not an open circuit (an open allows any voltage) and not a short (a short allows any current).
+:::more **What is a nullator good for?** It looks like a useless toy: no voltage and no current at the same time. But look at the input of an ideal op-amp: no voltage between + and − (virtual short) **and** no current into them. That is exactly a nullator. So you know it already.
+
+**Wrong turns**
+- "0 V, so it is a short": a short lets any current through. A nullator does not.
+- "0 A, so it is open": an open gap may have any voltage.
+
+**In parallel instead:** nullator beside R: the nullator makes $v = 0$; then the resistor has no current; and the nullator none: again $v = 0$, $i = 0$: a nullator. So it wins in both cases.
+
+**As points on the v-i graph:** short: the whole i axis. Open: the whole v axis. Nullator: only the **origin**, one single point.
 :::remember **Open: only i = 0. Short: only v = 0. Nullator: both.**
 ```
 
@@ -1087,6 +1264,15 @@ $v = 5\times2 + 2 = 12$ V
 $2\times7 = 14 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass through the origin ($v = 2$ V at $i = 0$).
+:::more **A straight line, and still not linear?** In school we call $y = 5x + 2$ a linear equation. In circuit theory the word is stricter: the line must pass through the **origin**. Reason: the test is "double the cause, double the effect", and the fixed 2 V does not double.
+
+**Wrong turns**
+- "It is straight, so linear." The favourite trap in objective papers.
+- Testing only with 0: always test with two values.
+
+**What is this element really?** A 5 Ω resistor in series with a 2 V battery. The resistor is linear, the battery is what spoils it. Such a thing is called *incrementally linear*: **changes** behave linearly: 1 A more gives 5 V more, always.
+
+**Superposition** also fails: $v(1) + v(2) = 7 + 12 = 19$, but $v(3) = 17$. The 2 V were counted twice.
 :::remember **Linear: a straight line through the origin.**
 ```
 
@@ -1108,6 +1294,15 @@ $v = 3\times4 = 12$ V
 $2\times3 = 6 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$: doubling the current makes the voltage four times, not two times.
+:::more **What does it mean in practice?** For such an element one cannot speak of "its resistance": at 1 A it is $3/1 = 3\ \Omega$, at 2 A it is $12/2 = 6\ \Omega$. It changes with the current: $v/i = 3i$.
+
+**Wrong turns**
+- "It passes through the origin, so it is linear": needed, but not enough. It must also be straight.
+- Checking with 0 and 1 only: both fit a line as well.
+
+**Two kinds of resistance here:** at 2 A the static one is $6\ \Omega$ and the slope (dynamic one) $dv/di = 6i = 12\ \Omega$. For a linear resistor both are the same; for a diode or this element they differ. GATE likes to ask exactly this difference.
+
+**Is it bilateral?** $v(-2) = +12$: not −12: so **no**: the direction matters.
 :::remember **Any square, root or product of i or v: non-linear.**
 ```
 
@@ -1166,6 +1361,22 @@ $v = (-2)^3 = -8$
 $v = +8$: same size, opposite sign
 :::answer
 $\ans{\text{non-linear and bilateral}}$. A lamp filament is another example: its resistance changes with heat, but it glows the same for either direction of current.
+:::more **Two tests, two answers.** Keep them apart in your head:
+- linear: *doubling*: $v(2i) = 2v(i)$?
+- bilateral: *turning round*: $v(-i) = -v(i)$?
+
+**Wrong turns**
+- "Not linear, therefore not bilateral." They are independent. A filament lamp is non-linear but does not mind the direction.
+- $(-2)^3 = +8$: an odd power keeps the minus sign; only even powers lose it.
+
+**Examples for all four boxes**
+
+| | bilateral | not bilateral |
+|---|---|---|
+| linear | resistor, coil, capacitor | (none) |
+| non-linear | lamp, varistor, $i^3$ | diode, $3i^2$ |
+
+A linear element is always bilateral: put the factor −1 into the linear test. So the right upper box stays empty: a small thing that is asked now and then.
 :::remember **Bilateral: v(−i) = −v(i).**
 ```
 
@@ -1200,6 +1411,15 @@ $p = -2i\times i = -2i^2$
 $p_B \le 0$: B delivers power whenever any current flows
 :::answer
 A is $\ans{\text{passive}}$ (a 4 Ω resistor). B is $\ans{\text{active}}$: a "negative resistance" keeps pushing out energy, which only an electronic circuit with its own power supply can do.
+:::more **How can a resistance be negative?** Not as a piece of wire. But an op-amp circuit, or a tunnel diode in a part of its curve, behaves so: more voltage, less current. It pushes energy into the outside, taken from its own supply.
+
+**Wrong turns**
+- Judging by one moment: a capacitor also gives power at times and is still **passive**, because it never gives more than it has taken. Passive or active is a question of the total energy.
+- "B is a source, so it must be a battery."
+
+**What is it good for?** A real LC circuit dies away because of its resistance R. Put −R beside it: the losses are made up, and it swings for ever: an **oscillator**. That is the idea behind every one of them.
+
+**On the graph:** passive: the curve stays in quadrants 1 and 3. Active: it enters quadrant 2 or 4.
 :::remember **Slope of the v-i line positive: takes. Negative: gives.**
 ```
 
@@ -1477,6 +1697,15 @@ $l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
 $l = 20\times0.1963 = 3.93$ m
 :::answer
 $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+:::more **Work with mm² instead:** nichrome: $\rho = 1\ \Omega\,\text{mm}^2/\text{m}$: a wire of 1 mm² has 1 Ω per metre. Ours has $0.196$ mm², so $1/0.196 = 5.1\ \Omega$ per metre. For 20 Ω: $20/5.1 = 3.9$ m ✓. No powers of ten at all. ($10^{-6}\ \Omega$m and $1\ \Omega\,$mm²/m are the same number.)
+
+**Wrong turns**
+- Diameter used as radius: area four times too large: 15.7 m.
+- $d$ not changed to metres.
+
+**Change one thing:** twice the diameter: four times the area: the wire must be 4 times as long for the same 20 Ω.
+
+**Why a coil in the heater?** 3.9 m of wire do not fit into a small stove, so they are wound up. And on 230 V: $230^2/20 = 2645$ W: a strong heater.
 :::remember **R = ρl/A. Diameter in metres first.**
 ```
 
@@ -1511,6 +1740,15 @@ $300 + 600 = 900$
 $R_{ins} = 180\,000\div900 = 200$ MΩ
 :::answer
 $\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+:::more **Why opposite?** Follow the two paths. The useful current goes **along** the copper: first through cable 1, then through cable 2: one after the other. The leak goes from the copper **outwards** through the insulation to the sheath: it can do so in cable 1 **or** in cable 2: side by side. Twice the length: twice as many places to leak: less resistance.
+
+**Wrong turns**
+- Adding the insulation: 900 MΩ. The main trap of this chapter in APSC-type papers.
+- Conductor in parallel: 0.24 Ω.
+
+**Per kilometre:** 1 km of cable has 400 MΩ insulation; what have 4 km? $400/4 = 100$ MΩ, not 1600. The unit is therefore "MΩ·km", not "MΩ per km".
+
+**A quick check of size:** the parallel value must lie below the smaller one (300) ✓ and above half of it (150) ✓.
 :::remember **Longer cable: conductor R up, insulation R down.**
 ```
 
@@ -1617,6 +1855,16 @@ $T - 20 = 11\times200 = 2200$
 $T = 2220$ °C
 :::answer
 $\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+:::more **What happens when you switch on?** The cold lamp has 80 Ω: $240/80 = 3$ A. When hot only $240/960 = 0.25$ A. So for a few milliseconds the current is 12 times as large. That is why old lamps mostly die at the moment of switching on.
+
+**Wrong turns**
+- Taking 80 Ω for the rating: $240^2/80 = 720$ W: no.
+- $T = 2200$ °C: that is the **rise**; add the 20 °C of the room.
+- Using $\alpha$ with 0 °C: this one is given for 20 °C, so count from 20.
+
+**In one line:** ratio 12, minus 1 = 11, divided by $\alpha$: $11/0.005 = 2200$, plus 20.
+
+**Is it reasonable?** Tungsten melts at about 3400 °C ✓, glows white at 2200 to 2700 ✓. Copper would have melted long ago (1085 °C).
 :::remember **Rated values are hot values.** That is why a lamp takes a rush of current when switched on.
 ```
 
@@ -1644,6 +1892,13 @@ $287.5 + 25 = 312.5$ ✓
 $\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
 Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
 Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+:::more **A straight line, two starting points.** Think of a plant that grows 2 cm a day. If it is 50 cm high, that is 4% a day; when it was 40 cm, it was 5% a day. The growth is the same; the **percentage** depends on the base. So it is with α.
+
+**Wrong turns**
+- $\alpha_0 = \dfrac{57.2 - 50}{57.2\times45}$: divided by the wrong end.
+- Thinking that α is a fixed number of the material: the temperature must be told: α₀ or α₂₀.
+
+**The fast way with ratios:** let the line run down until R = 0: that happens at $-287.5$ °C here. Then R is proportional to $(T + 287.5)$: $\dfrac{R_{70}}{R_{25}} = \dfrac{357.5}{312.5} = 1.144$ ✓ (57.2/50). For copper this number is **234.5**: used for the temperature rise of transformer windings.
 :::remember **Same ohms per degree, different base.**
 ```
 
@@ -1694,6 +1949,17 @@ $2\div10 = 0.2\ \Omega$
 $20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
 :::answer
 $\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+:::more **Why two forms of one law?** $V = IR$ speaks of a certain piece of wire. $J = \sigma E$ speaks of one **point** in the material. The physicist likes the second, the electrician the first; $R = \rho l/A$ is the bridge between them.
+
+**Wrong turns**
+- 1 mm² = $10^{-3}$ m²: no: $10^{-3}\times10^{-3} = 10^{-6}$.
+- $\sigma = E/J$: that is ρ.
+
+**Is it copper?** Copper: $1.7\times10^{-8}$. Ours $5\times10^{-8}$: about three times: more like tungsten or brass.
+
+**Is 10 A/mm² much?** House wires carry about 5 A/mm² or less; 10 A/mm² gets warm. A transformer winding: 2 to 3.
+
+**Change one thing:** twice the length at the same voltage: E halves, J halves, I halves; σ and ρ do not move: they belong to the material.
 :::remember **J = σE is Ohm''s law without length and area.**
 ```
 
@@ -1757,6 +2023,15 @@ $16$ W
 $4$ W
 :::answer
 $\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+:::more **A story to keep:** two porters carry on the same path (series = same current). The one with the narrower door (larger R) has more trouble: more heat. So the "weak" 25 W lamp shines, the "strong" 100 W lamp hardly glows.
+
+**The fast way:** in series the powers go like the resistances, and those go like 1/rating: $P_{25} : P_{100} = 100 : 25 = 4 : 1$. Total: $\dfrac{25\times100}{25 + 100} = 20$ W. So 16 and 4 ✓: ten seconds, no 230² at all.
+
+**Wrong turns**
+- "100 W is brighter, of course": true only in parallel.
+- Adding: 125 W.
+
+**A warning:** the 25 W lamp gets 184 V here, less than 230: fine. On a 400 V supply it would get 320 V and burn out. So lamps of different power in series on a higher voltage are dangerous for the small one.
 :::remember **Series: the weaker lamp is brighter. Parallel (at home): the stronger.**
 ```
 
@@ -1774,6 +2049,15 @@ $480\ \Omega$
 $n = 1440\div480 = 3$
 :::answer
 $\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+:::more **With powers alone:** n equal heaters in series take $\dfrac1n$ of the power of one: each additional one makes the current smaller. $\dfrac{120}{n} = 40$: n = 3 ✓. No resistance needed.
+
+**Wrong turns**
+- "More heaters, more heat": true in parallel (n × 120 W), wrong in series.
+- $n = 40/120$: a third of a heater.
+
+**Why only 1/9 for each?** Each gets a third of the voltage, and power goes with the **square**: $\frac19\times120 = 13.3$ W. Three of them: 40 ✓.
+
+**Switches of a room heater:** with two equal elements one gets three steps: series (½ P), one alone (P), both parallel (2P): ratio 1 : 2 : 4. Exactly this is behind the "low, medium, high" switch, and a favourite exam question.
 :::remember **At fixed V, P ∝ 1/R.**
 ```
 
@@ -1810,6 +2094,15 @@ $p = 12\times3\sin^2 100t = 36\sin^2100t$ W
 $P_{avg} = 36\times\tfrac12 = 18$ W
 :::answer
 $\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current''s 100 rad/s.
+:::more **Why twice the frequency?** $\sin^2x = \dfrac{1 - \cos2x}{2}$. In one full cycle the current has two humps: one forward, one backward. Both heat. So the power comes in 2 waves per cycle: $p = 18 - 18\cos200t$: around the average 18.
+
+**With RMS:** $I = \dfrac{3}{\sqrt2}$, so $I^2R = \dfrac92\times4 = 18$ W ✓.
+
+**Wrong turns**
+- $9\times4 = 36$ W: used the peak value as if it were DC: that is the **largest** power, not the average.
+- Average of the current is zero, so "no power": the heat does not ask for the direction.
+
+**A lamp at 50 Hz** flickers 100 times a second: too fast for the eye; but a turning fan may seem to stand still under a tube light: the stroboscopic effect.
 :::remember **Average of sin² is ½.**
 ```
 
@@ -1864,6 +2157,23 @@ $2\times2.25 = 4.5$ V
 $4.5\times1.5 = 6.75$ W
 :::answer
 $\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+:::more **Without the quadratic:** try values in both rules.
+
+| I | source: 6 − I | element: 2I² |
+|---|---|---|
+| 1 | 5 | 2 |
+| 2 | 4 | 8 |
+| 1.5 | **4.5** | **4.5** |
+
+With four options in an exam this is the quickest way.
+
+**Wrong turns**
+- Forgetting the inner 1 Ω: $2I^2 = 6$: 1.73 A.
+- Taking −2 A because "it also solves the equation". It would mean that the resistor pushes energy out: impossible.
+
+**Resistance at this point:** static $4.5/1.5 = 3\ \Omega$; dynamic $dV/dI = 4I = 6\ \Omega$: twice as much, as always for a square law.
+
+**Energy check:** source: $6\times1.5 = 9$ W; inside $1.5^2\times1 = 2.25$; element 6.75: sum 9 ✓.
 :::remember **Two roots? Keep the one where the passive part takes power.**
 ```
 
@@ -1885,6 +2195,15 @@ $I = 2$ A or $I = -12$ A
 $I = 2$ A
 :::answer
 $\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+:::more **Guess and check:** 24 = I × (10 + I). Try 2: $2\times12 = 24$ ✓. Finished in five seconds; always try small whole numbers before the formula.
+
+**What sort of resistor is it?** One whose resistance grows with the current: like a lamp filament, which gets hot.
+
+**Wrong turns**
+- $I = 24/10 = 2.4$ A: this treats R as fixed at 10 Ω.
+- Then "correcting" once: $24/12.4 = 1.94$, again: $24/11.94 = 2.01$ …: this comes nearer and nearer to 2. It is no mistake at all but a good method if no formula is at hand: calculate, correct, repeat (**iteration**). Load flow studies in power systems do nothing else, with thousands of unknowns.
+
+**Power:** $24\times2 = 48$ W.
 :::remember **A negative resistance: throw it away.**
 ```
 
@@ -2171,6 +2490,15 @@ $i = 0.025$ A $= 25$ mA
 $i = 0$
 :::answer
 $\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+:::more **Why no current at 20 V?** The tank is full to the level of the source: no reason for more water to flow. A capacitor on steady DC is like a cut wire.
+
+**Wrong turns**
+- $i = C\times v = 5\,\mu\times20$: that is the **charge** (100 µC), not the current.
+- 4 ms put in as 4: 1000 times too small.
+
+**Check by charge:** 25 mA for 4 ms: $25\times4 = 100\ \mu$C, and $q = Cv = 5\times20 = 100\ \mu$C ✓. The two views fit.
+
+**Change one thing:** the voltage falls back to 0 in 2 ms: slope −10 V/ms: $i = -50$ mA: twice as large, and backwards. The faster, the more current: that is why a sudden jump of the voltage would need an endless current, and why a capacitor''s voltage cannot jump.
 :::remember **µF · V/ms = mA.**
 ```
 
@@ -2201,6 +2529,15 @@ $0.06 + 0.04 = 0.1$ C
 $v = 0.1\div0.02 = 5$ V
 :::answer
 $\ans{v = 5\ \text{V}}$.
+:::more **In small units:** 3 mA × 20 s = 60 mC; 1 mA × 40 s = 40 mC; together 100 mC = 0.1 C ✓.
+
+**Wrong turns**
+- Average current $(3 + 1)/2 = 2$ mA × 60 s = 120 mC: wrong, since the times are not equal. The true average is $100/60 = 1.67$ mA.
+- $v = q\times C$: the larger the tank, the **lower** the level for the same water: so divide.
+
+**Step by step:** after 20 s: $0.06/0.02 = 3$ V. In the next 40 s: $+2$ V: 5 V ✓. The graph of v: two straight lines, the first three times as steep.
+
+**Change one thing:** if it had started with 1 V: 6 V. Always ask first: "was it empty?"
 :::remember **v = q/C, plus what was there before.**
 ```
 
@@ -2218,6 +2555,21 @@ $1\times10^{-4}$ C
 $v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
 :::answer
 $\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+:::more **The shape of v:** the current rises evenly, so the voltage rises slowly at first and then faster and faster: a parabola, $v \propto t^2$. After half the time (2 ms) it has only a quarter: 12.5 mV.
+
+**Wrong turns**
+- Full rectangle: 100 mV: forgot the ½.
+- 2 mF read as 2 µF: 50 V: a factor 1000. Small letters matter: **m** = $10^{-3}$, **µ** = $10^{-6}$.
+
+**The unit trick again:**
+
+| current × time | gives |
+|---|---|
+| A × s | C |
+| mA × ms | µC |
+| mA × s | mC |
+
+**What happens after 4 ms** if the current stops? The voltage stays at 50 mV: nothing leaks out of an ideal capacitor. Many students let it fall back to zero: wrong.
 :::remember **mA · ms = µC.**
 ```
 
@@ -2255,6 +2607,15 @@ $+5$ V/s
 $0.2\times5 = +1$ A
 :::answer
 $\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+:::more **Draw it:** triangle above, square below. Where the triangle has a sharp corner, the current jumps. The **current** of a capacitor may jump, its voltage not.
+
+**Wrong turns**
+- Slope $5/2 = 2.5$: from +5 to −5 it is a way of **10** V.
+- Current in phase with the voltage: at t = 1 s the voltage is 0, but the current is −1 A.
+
+**Back again:** a square current into a capacitor gives a triangular voltage: integration. That is how a function generator makes triangles: a constant current into a capacitor, turned round again and again.
+
+**The other element:** the same triangle as a **current** in a coil gives a square voltage. Capacitor and coil are mirror pictures: change v and i, C and L.
 :::remember **Triangle voltage → square current.**
 ```
 
@@ -2272,6 +2633,15 @@ $20\times10^{-6}\times1000\cos100t$
 $i = 0.02\cos100t$ A
 :::answer
 $\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+:::more **Read it as reactance:** $X_C = \dfrac{1}{\omega C} = \dfrac{1}{100\times20\times10^{-6}} = 500\ \Omega$. Peak current: $10/500 = 20$ mA ✓. This is the way you will use later, with phasors.
+
+**Wrong turns**
+- $i = 20\sin100t$ mA: size right, 90° forgotten.
+- Forgetting the 100 from the derivative: 0.2 mA.
+
+**Why does the current come first?** To raise the level, water must flow first. So in a capacitor current comes before voltage. (I before V in C: the word "**ICE**": in C: I then E.)
+
+**Change one thing:** 1000 rad/s: ten times the current for the same voltage. For high frequency a capacitor is nearly a short; for DC an open gap.
 :::remember **In C the current leads: ωCV_m.**
 ```
 
@@ -2330,6 +2700,17 @@ $100\times10^{-6}\times40\,000 = 4$
 $w = 2$ J
 :::answer
 $\ans{w = 2\ \text{J}}$.
+:::more **Where does the ½ come from?** The charge is $Q = CV = 0.02$ C. If all of it had moved through the full 200 V, the work would be 4 J. But the first charge moved through 0 V, the last through 200, on average 100: so 2 J.
+
+**Wrong turns**
+- 4 J: forgot the ½.
+- Forgot the square: $\frac12\times10^{-4}\times200 = 0.01$ J.
+
+**Three forms:** $\frac12CV^2 = \frac12QV = \dfrac{Q^2}{2C}$. Take the one whose letters you have.
+
+**Change one thing:** double voltage: **four** times the energy: 8 J.
+
+**Is 2 J dangerous?** Yes: at 200 V it gives a strong shock, although the energy would lift a kilogram only by 20 cm. So big capacitors get a discharge resistor.
 :::remember **½CV².**
 ```
 
@@ -2362,6 +2743,15 @@ $0.05$ J
 $0.1 - 0.05 = 0.05$ J
 :::answer
 $\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+:::more **Why is it always half?** The battery gives $QV$. The capacitor keeps $\frac12QV$. The rest must have become heat: with a small R much current for a short time, with a large R little current for a long time: the product is the same.
+
+**Wrong turns**
+- "With R = 0 nothing is lost": then the current would be endless; the energy goes away in the spark, the wires, as radiation.
+- Taking $\frac12CV^2$ as the energy **from** the battery.
+
+**Can one do better?** Charge in steps: first from 50 V, then from 100 V: the loss halves. Or through a coil: nearly no loss: that is what switch-mode chargers do.
+
+**Efficiency:** 50%: so a capacitor on DC through a resistor is a poor way to store energy, but simple.
 :::remember **Charging from DC: half is lost, whatever R is.**
 ```
 
@@ -2405,6 +2795,15 @@ $\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
 $5 - 4 = 1$ mJ
 :::answer
 $\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+:::more **Where did 1 mJ go?** When the two are joined, a large current rushes over: heat in the wire, a spark at the switch. With charge there is no loss: charge has nowhere to go; energy has.
+
+**Wrong turns**
+- Setting the energies equal: $\frac12\times4\times2500 = \frac12\times5V^2$: 44.7 V: the most common mistake in this chapter.
+- Average voltage 25 V.
+
+**In your head:** the charge of 4 µF spreads over 5 µF: the voltage falls to $\frac45$: 40 V. The energy also falls to $\frac45$: 4 of 5 mJ ✓.
+
+**Change one thing:** opposite poles joined, the second one charged to 50 V too: $200 - 50 = 150\ \mu$C on 5 µF: 30 V: here much more is lost. Always ask: + to +, or + to −?
 :::remember **Charge stays, energy falls.**
 ```
 
@@ -2441,6 +2840,19 @@ $180\div3 = 60$ V
 $180\div6 = 30$ V
 :::answer
 $\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+:::more **Why does the small one get more?** The same charge flows into both. In a narrow glass the same water stands higher than in a wide bowl.
+
+**The divider rule for capacitors** takes the **other** one: $V_{3} = 90\times\dfrac{6}{3 + 6} = 60$ V. For resistors one takes the own one.
+
+**Wrong turns**
+- Adding: 9 µF: that is parallel.
+- Using the resistor rule: 30 V on 3 µF.
+
+**Check of size:** in series the result is smaller than the smallest (2 < 3) ✓.
+
+**Energy:** $\frac12\times2\times90^2 = 8.1$ mJ; single: $\frac12\times3\times60^2 = 5.4$ and $\frac12\times6\times30^2 = 2.7$ ✓ together 8.1.
+
+**Where you meet it:** a string insulator: the unit with the largest voltage is the one through which most charge passes.
 :::remember **Small C, large voltage.**
 ```
 
@@ -2468,6 +2880,15 @@ $30\div2 = 15$ V
 $7.5 + 15 = 22.5$ V
 :::answer
 $\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+:::more **A chain breaks at its weakest link.** Here the "strength" is the charge it can hold: 80 and 30 µC. The string has the same charge everywhere: so stop at 30.
+
+**Wrong turns**
+- 35 V: adding the ratings. It would only be right if both reached their limit together, that is with equal $CV$.
+- "The one with the smaller voltage rating is the weak one": not always: take 4 µF/20 V and 10 µF/15 V: 80 and 150: now the **20 V** one decides.
+
+**How to repair it:** put 5.33 µF in the place of the 2 µF ($5.33\times15 = 80$): then 35 V is allowed. That is **grading**, as in cables: make all layers work equally hard.
+
+**In parallel?** Both have the same voltage: the smaller rating rules: 15 V.
 :::remember **Smallest Q = CV rules the string.**
 ```
 
@@ -2493,6 +2914,17 @@ $\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
 $v = 3 + 20\,000\,t$ V
 :::answer
 $\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+:::more **In handy units:** mA ÷ µF = V/ms: $10/0.5 = 20$ V per ms ✓. After 1 ms: $3 + 20 = 23$ V.
+
+**Wrong turns**
+- Forgetting the 3 V at the start.
+- Thinking that the voltage settles at some value: this happens only with a **resistor** in the way. An ideal current source never stops.
+
+**Where you meet it:** the ramp of a timer: charge a capacitor with constant current: the voltage is a clock hand. Dual-slope voltmeter, saw-tooth of an oscilloscope, the slew rate of an op-amp: $\dfrac{I}{C}$: always the same formula.
+
+**When does it reach 12 V?** $9/20 = 0.45$ ms.
+
+**Change one thing:** the source current leaves the + terminal: then $v = 3 - 20\,000t$: zero after 0.15 ms and negative afterwards.
 :::remember **v = v₀ + (I/C)t.**
 ```
 
@@ -2521,6 +2953,15 @@ $2 + (-1) = 1$ A
 $+1$ A; total $= 2 + 1 = 3$ A
 :::answer
 $\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+:::more **See it as two workers:** the capacitor worker is paid for speed: always 2 A during the rise. The resistor worker is paid for height: from −1 to +1 A. The source pays both: from 1 A to 3 A.
+
+**On the way down** the slope is −2 V/s: capacitor −2 A; resistor from +1 to −1: total from −1 to −3 A. So at the top corner the current jumps from +3 to −1: by 4 A, just the jump of the capacitor.
+
+**Wrong turns**
+- Joining both elements as if in series: adding voltages.
+- Slope $2/2 = 1$: the way is from −2 to +2: 4 V.
+
+**When is the source current zero?** On the way up never (1 to 3). In sine circuits the same sum is done with phasors: $I_R$ in phase, $I_C$ 90° ahead.
 :::remember **Parallel: same v, add currents.**
 ```
 
@@ -2800,6 +3241,15 @@ $v = 0.5\times2 = 1$ V
 $v = 0.5\times0 = 0$
 :::answer
 $\ans{1\ \text{V during the rise, 0 V after}}$.
+:::more **The heavy cart:** current is the speed, voltage the push. To make it faster you must push; to keep the speed (no friction) you need no push at all. 4 A flow, and yet 0 V.
+
+**Wrong turns**
+- $v = L\times i = 2$ V: that is the flux linkage (2 Wb), not a voltage.
+- "4 A flow, so there must be a voltage": that is Ohm''s law, for a resistor.
+
+**Check by area:** 1 V for 2 s: 2 V·s; $Li = 0.5\times4 = 2$ ✓.
+
+**Change one thing:** the current is stopped in 1 ms: $0.5\times\dfrac{4}{0.001} = 2000$ V, against the direction of before! That is the spark at the switch when a coil is opened: and the ignition of a petrol engine uses it on purpose.
 :::remember **v = L · slope of i. Flat current: 0 V.**
 ```
 
@@ -2828,6 +3278,16 @@ $i = \dfrac14\times2t^3$
 $i = 0.5\,t^3$ A
 :::answer
 $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 = 6t^2$ ✓.
+:::more **Two directions:** from i to v: slope. From v to i: area. As speed and distance.
+
+**Wrong turns**
+- Differentiating instead: $4\times12t$: this would be right if $6t^2$ were the **current**.
+- Forgetting $\frac1L$.
+- Forgetting the starting value: here 0; if $i(0) = 2$ A: $2 + 0.5t^3$.
+
+**Try a number:** at t = 2 s: $i = 4$ A; the voltage there: 24 V; slope of i: $1.5\times4 = 6$ A/s; $4\times6 = 24$ ✓.
+
+**General rule:** if v goes with $t^n$, then i goes with $t^{n+1}$: the current is always "one step smoother" than the voltage. That is why coils are used to smooth currents, and capacitors to smooth voltages.
 :::remember **i = i₀ + area/L.**
 ```
 
@@ -2847,6 +3307,15 @@ $15\div2 = 7.5$ A
 $i$ stays at $7.5$ A
 :::answer
 $\ans{i \text{ rises linearly to } 7.5\ \text{A and then STAYS at } 7.5\ \text{A}}$. It does **not** fall back to zero, and it is **not** a pulse.
+:::more **The favourite trap:** in objective papers four graphs are shown: a pulse, a triangle, an exponential, a ramp that stays flat. Most take the exponential, because they remember an L-R circuit. The word **lossless** decides: no R, no decay.
+
+**Wrong turns**
+- "Voltage gone, so current gone": this holds for a resistor.
+- $5\times3 = 15$ A: forgot L.
+
+**What would bring it back to zero?** A pulse of the opposite sign with the same area: −5 V for 3 s. So the "volt-seconds" must balance: this is the rule for every coil in a chopper, and for the flux in a transformer.
+
+**With a small resistance** the current would die away with $\tau = L/R$: with 0.01 Ω: 200 s: almost for ever. A superconducting magnet really keeps its current for years.
 :::remember **Lossless coil: current stays after the pulse.**
 ```
 
@@ -2882,6 +3351,17 @@ $v = 0.1\times100\cos50t$
 $v = 10\cos50t$ V
 :::answer
 $\ans{v = 10\cos50t\ \text{V}}$: the voltage leads the current by 90° (the opposite of a capacitor). Peak $= \omega LI_m = 50\times0.1\times2 = 10$ V ✓.
+:::more **With reactance:** $X_L = \omega L = 50\times0.1 = 5\ \Omega$; peak voltage $5\times2 = 10$ V ✓.
+
+**Wrong turns**
+- $v = 10\sin50t$: size right, 90° forgotten.
+- 0.2 V: the 50 of the derivative forgotten.
+
+**A word for both:** **ELI the ICE man**: in L: E before I. In C: I before E. (E = voltage.)
+
+**Look at two moments:** at t = 0 the current is 0 but climbs fastest: voltage at its top, 10 V. A quarter cycle later the current is at its top and stands still for a moment: voltage 0.
+
+**Change one thing:** 500 rad/s: 100 V for the same current. For high frequency a coil is nearly an open gap, for DC just a wire: the opposite of the capacitor.
 :::remember **In L the voltage leads: ωLI_m.**
 ```
 
@@ -2911,6 +3391,23 @@ consistent with $v = L\,di/dt$
 a capacitor would need $i = 0$
 :::answer
 $\ans{\text{an inductor, } L = 2\ \text{H}}$.
+:::more **A key for such graphs:** look at the flat parts.
+
+| in the flat part | element |
+|---|---|
+| i flat (not 0), v = 0 | coil |
+| v flat (not 0), i = 0 | capacitor |
+| both flat, both not 0 | resistor |
+
+Here after 4 s: i = 6, v = 0: coil. One look is enough.
+
+**Wrong turns**
+- $v/i = 3/6 = 0.5\ \Omega$ at the end of the rise: but at 2 s it would be $3/3 = 1$: not constant.
+- $L = $ slope ÷ v = 0.5: turned round. $L = v \div$ slope.
+
+**By area:** $3\times4 = 12$ V·s, final current 6 A: $L = 12/6 = 2$ H ✓.
+
+**Energy in it at the end:** $\frac12\times2\times36 = 36$ J.
 :::remember **V steady while i climbs: L. i steady while V climbs: C.**
 ```
 
@@ -2928,6 +3425,15 @@ $= 5$, constant ✓
 not constant ⇒ not C
 :::answer
 $\ans{\text{an inductor of } 5\ \text{H}}$.
+:::more **Look at the powers of t first:** $v \sim t$, $i \sim t^2$: the current has one power **more**: it is the integral: coil. If the voltage had one more: capacitor. Equal powers: resistor. That takes two seconds.
+
+**Wrong turns**
+- Stopping after the first test: "10/t, a resistance that changes with time": possible as a thing, but the question has a simpler answer.
+- $L = \dfrac{2t}{10t} = 0.2$: turned round.
+
+**Power:** $p = vi = 10t^3$; energy up to t = 2 s: $\dfrac{10\times16}{4} = 40$ J; stored: $\frac12\times5\times4^2 = 40$ ✓: all is stored, nothing lost: it **is** a coil.
+
+**With sines** the powers do not help; then look at the phase: v ahead: L; i ahead: C.
 :::remember **The constant ratio names the element.**
 ```
 
@@ -2971,6 +3477,15 @@ $0.2\times30 = 6$ V
 $20 + 6 = 26$ V
 :::answer
 $\ans{v = 26\ \text{V}}$. If the current were **falling** at 30 A/s, the inductive part would be $-6$ V and $v = 14$ V.
+:::more **Two bills to pay at once:** the wire wants $Ri$ for the current that flows now, the field wants $L\,di/dt$ for its growth. The first is lost as heat, the second is stored.
+
+**Wrong turns**
+- Only 20 V (forgot L), or adding as vectors $\sqrt{20^2 + 6^2} = 20.9$: this is for sines in RMS values, not for one instant.
+- With falling current still adding.
+
+**Power at this instant:** $26\times5 = 130$ W: of it $25\times4 = 100$ W heat and 30 W going into the field ✓.
+
+**When is the total voltage zero?** If the current falls at 100 A/s: $20 - 20 = 0$: the coil then drives itself through a short: the freewheeling time of a converter.
 :::remember **v = Ri + L di/dt.**
 ```
 
@@ -2999,6 +3514,15 @@ $5\times10^{-3}\times2000 = 10$ V
 $10\times2000t = 20\,000\,t$ W
 :::answer
 $\ans{v = 10\ \text{V (constant)},\ p = 20\,000\,t\ \text{W}}$: the power grows in a straight line, up to 20 W at 1 ms.
+:::more **Where does the power go?** Into the magnetic field. Energy at 1 ms: $\frac12\times5\times10^{-3}\times2^2 = 0.01$ J; from the power graph: $\frac12\times10^{-3}\times20 = 0.01$ J ✓.
+
+**Wrong turns**
+- $p = $ constant because v is constant: the current grows.
+- Taking 2000 as the current: it is the slope (A/s). At 1 ms the current is 2 A.
+
+**And afterwards?** If the current falls back evenly: v = −10 V, p negative: the coil gives everything back. Over a full cycle an ideal coil uses nothing. That is the meaning of **reactive power**: energy going to and fro.
+
+**Watch the sign rule:** current rising: takes energy. Current falling: gives. The direction of the current does not matter.
 :::remember **p = L · i · di/dt.**
 ```
 
@@ -3031,6 +3555,15 @@ $3\times4 = 12$ Wb-turn
 $144\div6 = 24$ J
 :::answer
 $\ans{w = 24\ \text{J}}$ both ways ✓.
+:::more **The cart again:** mass → L, speed → i: $\frac12mv^2$ → $\frac12Li^2$. A cart at twice the speed has four times the energy: with 8 A: 96 J.
+
+**Wrong turns**
+- $\frac12\times3\times4 = 6$: square forgotten.
+- 48: ½ forgotten.
+
+**Three forms:** $\frac12Li^2 = \frac12\lambda i = \dfrac{\lambda^2}{2L}$: $\frac12\times12\times4 = 24$ ✓. The last one is useful when the **flux** is kept constant: then a larger L means less energy. The first one when the **current** is constant. This difference comes back in Machines with forces of magnets.
+
+**Where is the energy?** Not in the wire, but in the space around it: mostly in the air gap, if there is one.
 :::remember **½Li² = λ²/2L.**
 ```
 
@@ -3061,6 +3594,15 @@ $4\times3\times2 = 24$ J
 $2 + 12 + 24 = 38$ J
 :::answer
 $\ans{w = 38\ \text{J}}$: 36 J became heat and 2 J is still stored in the field.
+:::more **Why a third?** Heat goes with $i^2$, and the average of $t^2$ over a straight rise from 0 is $\frac13$ of the final value. As the volume of a pyramid is a third of the box.
+
+**Wrong turns**
+- $\frac12$ instead of $\frac13$: 18 J: total 44.
+- Adding the stored energy twice (at 3 s and again at 5 s): it is stored only once.
+
+**Check through the voltage:** during the rise $v = 3i + \frac23$; $\int vi\,dt = 12 + \frac23\times\frac12\times2\times3 = 12 + 2$ ✓. Flat part: $6\times2\times2 = 24$ ✓. Sum 38.
+
+**Change one thing:** if the question said "until the current is back to zero", the 2 J would come out again and turn into heat too. This type of question has been asked in GATE with a graph of the current.
 :::remember **Ramp heat: a third of I²RT.**
 ```
 
@@ -3089,6 +3631,17 @@ $2 + 3 = 5$ H
 $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2$ H
 :::answer
 $\ans{5\ \text{H in series, } 1.2\ \text{H in parallel}}$.
+:::more **Why like resistors?** In series the same current changes in both, each needs its own voltage: add. In parallel the same voltage pushes two carts: together they gain speed faster: smaller L.
+
+**Wrong turns**
+- Mixing with capacitors: there the **parallel** case adds.
+- Forgetting the words "not coupled": if the fields reach each other, $\pm2M$ comes in.
+
+**Check of size:** 1.2 H is smaller than the smaller one (2) ✓ and larger than half of it ✓.
+
+**Equal ones:** n equal coils in parallel: L/n.
+
+**How does the current divide** between parallel coils (both at zero at the start)? In inverse ratio: the 2 H coil gets $\frac35$, the 3 H one $\frac25$: as with resistors.
 :::remember **L like R. Only C is the other way round.**
 ```
 
@@ -3114,6 +3667,20 @@ $1$ J
 $\tfrac12\times10^{-4}\times64 = 3.2\times10^{-3}$ J
 :::answer
 $\ans{i = 2\ \text{A},\ v_C = 8\ \text{V},\ w_L = 1\ \text{J},\ w_C = 3.2\ \text{mJ}}$.
+:::more **Redraw!** Take a pencil and really draw the picture for t → ∞: a wire in place of L, a gap in place of C. What is left is a circuit for class 10. Most mistakes come from trying to do it in the head.
+
+**Wrong turns**
+- C as a short: then all current would go there: this is the picture for the **first** moment (t = 0+), not for the end.
+- $v_C = 12$ V: only if no current flowed through the 2 Ω.
+
+**The table for life**
+
+| | t = 0+ (from rest) | t → ∞ (DC) |
+|---|---|---|
+| L | open | short |
+| C | short | open |
+
+**Compare the energies:** 1 J against 3.2 mJ: at low voltages coils hold far more than small capacitors. With $v_C$ and $i_L$ you also have the starting values for the next switching.
 :::remember **DC at the end: L short, C open.**
 ```
 
@@ -3383,6 +3950,17 @@ $v_2 = 0.2\times50 = 10$ V
 $v_2 = 0.2\times0 = 0$
 :::answer
 $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1 gives nothing in coil 2, which is exactly what the formula says: only change couples.
+:::more **Two neighbours:** coil 1 makes the field, coil 2 stands in it. Coil 2 does not feel how strong the field is, only whether it **changes**. So a transformer does not work on DC.
+
+**Wrong turns**
+- $v_2 = M\,i_1 = 1$ V: that is the flux linkage (1 Wb).
+- 10 V also after the rise.
+
+**Check by area:** $10\ \text{V}\times0.1\ \text{s} = 1$ V·s $= M\times5 = 1$ ✓.
+
+**Change one thing:** the 5 A are cut off in 1 ms: $0.2\times5000 = 1000$ V in coil 2, for a moment. This is the ignition coil of a car. And with current transformers: never open the secondary.
+
+**Which end is +?** The dots tell: current rising into the dot of coil 1: + at the dot of coil 2.
 :::remember **v₂ = M · slope of i₁.**
 ```
 
@@ -3400,6 +3978,16 @@ $v_2 = 0.05\times200\cos100t$
 $v_2 = 10\cos100t$ V
 :::answer
 $\ans{v_2 = 10\cos100t\ \text{V}}$, a sine of the same frequency, shifted by a quarter cycle. Check the size: $\omega M I_m = 100\times0.05\times2 = 10$ ✓.
+:::more **The same with reactance:** $X_M = \omega M = 100\times0.05 = 5\ \Omega$; $5\times2 = 10$ V ✓.
+
+**Wrong turns**
+- $10\sin100t$: the quarter turn forgotten.
+- 50 put in for M instead of 0.05: 10 000 V.
+- Adding a term with $L_2$: coil 2 is open, $i_2 = 0$, so it adds nothing.
+
+**With a load on coil 2** a current flows there, and two things happen: $v_2$ gets the term $L_2\,di_2/dt$, and coil 1 feels coil 2. That makes a transformer.
+
+**Change one thing:** ten times the frequency: 100 V. So high frequency transformers can be small: with the same coils they give more voltage: the reason why phone chargers became so light.
 :::remember **ωMI_m, a quarter turn ahead.**
 ```
 
@@ -3454,6 +4042,15 @@ $M_{max} = 4\times5 = 20$ mH
 $M = 0.6\times20 = 12$ mH
 :::answer
 $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20 mH lies between 16 and 25 mH, as a geometric mean must.
+:::more **Why the root of the product?** $L_1 \sim N_1^2$, $L_2 \sim N_2^2$, but $M \sim N_1N_2$. So $M^2$ belongs to $L_1L_2$ ✓.
+
+**Wrong turns**
+- Average: $(16 + 25)/2 = 20.5$ mH: near, but wrong. The geometric mean is always a little less than the average.
+- $k = 0.6$ under the root: $\sqrt{0.6}$.
+
+**The energy view:** if M were larger than 20 mH, one could choose currents so that the stored energy is negative: impossible. So this limit is a law of nature, not of the workshop.
+
+**Real values:** transformer with iron core: k = 0.98 to 0.998. Coils in air: 0.1 to 0.5. An induction motor lies between: the air gap costs coupling.
 :::remember **M = k√(L₁L₂). Take the roots singly.**
 ```
 
@@ -3471,6 +4068,17 @@ $\sqrt{36} = 6$
 $k = 3/6 = 0.5$
 :::answer
 $\ans{k = 0.5}$: half the possible coupling. $M = 3$ H is below $M_{max} = 6$ H, so it is possible.
+:::more **In percent:** k = 0.5 means: only half of the possible linking is there; the other half of the field is **leakage**: lines that close without meeting the second coil.
+
+**Wrong turns**
+- $k = \dfrac{M}{L_1L_2} = \dfrac{3}{36}$: root forgotten.
+- $k = \dfrac{3}{(4 + 9)/2}$: average.
+
+**A quick alarm:** if a calculation gives k > 1, there is a mistake: most often H and mH mixed.
+
+**How can k be raised?** Put the coils nearer, wind them over each other, give them an iron core. How can it be made zero? Place them at **right angles**: then no line of one passes through the other: this was used in old radios to keep coils apart.
+
+**Leakage** in this pair: $L_1(1 - k^2) = 4\times0.75 = 3$ H seen from coil 1 with coil 2 shorted.
 :::remember **k is between 0 and 1.**
 ```
 
@@ -3508,6 +4116,17 @@ $v_1 = 2\times4 - 1\times2 = 6$ V
 $v_2 = 3\times2 - 1\times4 = 2$ V
 :::answer
 $\ans{v_1 = 6\ \text{V},\ v_2 = 2\ \text{V}}$. With both currents entering dots, the answers would have been $8 + 2 = 10$ V and $6 + 4 = 10$ V. The dots change the answer, so always read them first.
+:::more **The dot rule in one sentence:** a rising current **into** a dot makes the **dotted** end of the other coil positive.
+
+**Apply it here:** $i_1$ goes into the dot of coil 1: so in coil 2 the dotted end becomes +. But $v_2$ is marked + at the undotted end (where $i_2$ enters): so $-M\,di_1/dt$ ✓.
+
+**Wrong turns**
+- Turning the sign of the L terms too: self terms are always + when the current enters the + mark.
+- One equation with +M, the other with −M: both always have the **same** sign.
+
+**Quick test:** both into dots, or both out of dots: +M. Mixed: −M.
+
+**Where you meet it:** in GATE nearly every coupled-coil question is decided by this sign. So mark dots and arrows with a coloured pen before you write anything.
 :::remember **Same: +M. Different: −M.**
 ```
 
@@ -3561,6 +4180,15 @@ $M = (500 - 300)/4 = 200/4 = 50$ mH
 $L_1 + L_2 = 800/2 = 400$ mH
 :::answer
 $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$ ✓ and $400 - 100 = 300$ ✓.
+:::more **Two measurements, two unknowns:** S = $L_1 + L_2$: 500 = S + 2M, 300 = S − 2M. Add: 2S = 800. Subtract: 4M = 200 ✓.
+
+**Wrong turns**
+- Dividing by 2: M = 100: then $400 + 200 = 600$ ✗.
+- Taking the average as one coil: 400 is the sum of both.
+
+**In a laboratory:** this is how M is really measured: with an L-meter, once in this way, once with one coil turned round. It also tells the dots: the connection with the **larger** reading has the dots "in the same direction".
+
+**What about k?** Not possible from these two readings alone: one needs $L_1$ and $L_2$ singly. If they are equal: 200 each: $k = 50/200 = 0.25$.
 :::remember **M = (big − small)/4.**
 ```
 
@@ -3578,6 +4206,15 @@ $L_{aid} = 4 + 9 + 2\times3 = 19$ H
 $L_{opp} = 4 + 9 - 2\times3 = 7$ H
 :::answer
 $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check with the two-reading formula: $(19 - 7)/4 = 3$ ✓.
+:::more **Why twice M?** Coil 1 gets a voltage from coil 2, and coil 2 gets one from coil 1: both $M\,di/dt$, as the current is the same: together 2M.
+
+**Wrong turns**
+- $\pm M$: 16 and 10.
+- $M = k(L_1 + L_2)$: no: root of the product.
+
+**The smallest possible value:** opposing with k = 1: $4 + 9 - 12 = 1 = (3 - 2)^2$: never negative ✓. With two **equal** coils and k = 1: zero: the fields wipe each other out: that is how a wire-wound resistor is made without inductance (bifilar winding).
+
+**Energy with 2 A:** aiding: $\frac12\times19\times4 = 38$ J; opposing: 14 J. The field really is stronger in the first case.
 :::remember **L₁ + L₂ ± 2M.**
 ```
 
@@ -3595,6 +4232,17 @@ $L_{eq} = 3 + 5 - 2\times1.5$
 $L_{eq} = 8 - 3 = 5$ H
 :::answer
 $\ans{L_{eq} = 5\ \text{H}}$. The two common slips: missing the dot gives 11 H (aiding); forgetting the 2 gives 6.5 H.
+:::more **Walk with the current and say aloud:** "in at a dot … in at a plain end". Different: opposing. "Dot, dot" or "plain, plain": aiding. No formula, just this sentence.
+
+**Wrong turns**
+- Looking at the drawing (left or right) and not at the current.
+- 11 H and 6.5 H, as said above.
+
+**Through voltages:** $v = 3i'' - 1.5i'' + 5i'' - 1.5i'' = 5i''$ ✓: each coil loses 1.5.
+
+**Change one thing:** turn the 5 H coil round: 11 H. The difference $11 - 5 = 6 = 4M$ ✓.
+
+**Is M possible at all?** Largest: $\sqrt{15} = 3.87$; 1.5 is below ✓: k = 0.39.
 :::remember **In at both dots or out at both: aiding.**
 ```
 
@@ -3616,6 +4264,23 @@ $+2\times0.5 - 2\times0.5 = 0$
 $+2\times0.2 = +0.4$ H
 :::answer
 $\ans{L_{eq} = 6.4\ \text{H}}$. Three pairs, three $2M$ terms, each with its own sign.
+:::more **A table keeps order:**
+
+| pair | sense | term |
+|---|---|---|
+| 1, 2 | aiding | +1.0 |
+| 2, 3 | opposing | −1.0 |
+| 1, 3 | aiding | +0.4 |
+
+Sum +0.4 ✓.
+
+**Wrong turns**
+- Three times M instead of 2M per pair.
+- Forgetting the pair 1 and 3, because they are not neighbours in the drawing.
+
+**How many pairs?** n coils: $\dfrac{n(n-1)}{2}$: three for 3, six for 4: like handshakes.
+
+**A closer look:** can it be that 1 helps 2, 1 helps 3, but 2 works against 3? With all coils on **one** core: no: then the signs would fit together. With several cores or odd positions: yes; the example is for practice of the signs. In a three-phase machine the pairs are all alike: $M = -\frac12$ of the self value.
 :::remember **Three coils: three pairs.**
 ```
 
@@ -3828,6 +4493,17 @@ $p = 12\times3 = 36$ W
 $i = 12/3 = 4$ A, $p = 12\times4 = 48$ W
 :::answer
 $\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current and power followed the load.
+:::more **The shop with a fixed price:** the price (12 V) is written on the door. How much you buy (current) is your decision.
+
+**Wrong turns**
+- "The source gives 3 A": it gives what the load asks for. With 1 Ω: 12 A; with 0.001 Ω: 12 000 A: an ideal source would even do this.
+- Smaller resistance, less power: just the opposite: at fixed V the power is $V^2/R$.
+
+**Where is the limit?** In reality the inner resistance: a car battery really gives hundreds of ampere, a small torch cell only a few.
+
+**Forbidden:** a short across an ideal voltage source: 0 V and 12 V at once. In questions such a circuit has "no solution".
+
+**On the graph:** a straight line at the height 12 V, for all currents.
 :::remember **V source: load decides I.**
 ```
 
@@ -3843,6 +4519,15 @@ $v = 2\times6 = 12$ V
 $v = 2\times15 = 30$ V
 :::answer
 $\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push harder.
+:::more **Strange at first**, because no shop sells a current source. But there are some: a solar cell in bright sun, a welding set (nearly), a transistor, a current transformer.
+
+**Wrong turns**
+- "Greater resistance, less current": true with a voltage source. Here the current is fixed and the **voltage** grows.
+- Leaving it open: with no path the voltage would grow without end: an ideal current source must never be open. (A voltage source must never be shorted.)
+
+**Power:** $2^2\times6 = 24$ W, then 60 W: a larger R takes **more** power here.
+
+**When it does nothing:** a current source is at rest when it is **shorted**: 0 V, no power. A voltage source is at rest when it is open. That is why "set to zero" means: V source → wire, I source → gap.
 :::remember **I source: load decides V.**
 ```
 
@@ -3885,6 +4570,15 @@ $i_5 = 10/5 = 2$ A
 $i_{source} = 5 + 2 = 7$ A
 :::answer
 $\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and the load still gets 5 A; only the source''s current changes.
+:::more **Two neighbours at the same tap:** if the pressure is really constant, your shower does not notice when the neighbour opens his tap.
+
+**What follows for GATE circuits:** a resistor directly across an ideal voltage source can be **deleted** if the rest of the circuit is asked. It makes the picture easier. But put it back if the current or power **of the source** is asked: 7 A, 70 W.
+
+**Wrong turns**
+- $5\parallel2 = 1.43$: then 7 A as load current: that is the source''s current.
+- Keeping the deletion too long.
+
+**At home:** all devices are in parallel at 230 V: each works as if it were alone. If the lights get dimmer when the motor starts, the source is not ideal: the wires have a resistance.
 :::remember **R beside a V source: forget it for the rest.**
 ```
 
@@ -3902,6 +4596,17 @@ $v_{source} = 2\times100 + 2\times3$
 $v_{source} = 206$ V
 :::answer
 $\ans{i_{load} = 2\ \text{A};\ v_{source} = 206\ \text{V}}$. The 100 Ω only makes the source push harder.
+:::more **Pushing through a narrow pipe:** the pump is told "2 litres per second, whatever it costs". A narrow pipe only makes it work harder.
+
+**What follows for GATE circuits:** a resistor in series with an ideal current source can be **replaced by a wire** if the rest is asked. For the Thevenin equivalent it has no influence at all. A trap: many students count it into $R_{th}$.
+
+**Wrong turns**
+- $2\times\dfrac{3}{103}$ or a divider: nothing divides in series.
+- Voltage of the source 6 V: only the load.
+
+**Power:** source $206\times2 = 412$ W; 400 in the 100 Ω, 12 in the load ✓.
+
+**The pair to remember:** V source: ignore what is **beside** it. I source: ignore what is **in line** with it.
 :::remember **R in series with an I source: forget it for the rest.**
 ```
 
@@ -3950,6 +4655,15 @@ $I = 12/(0.5 + 5.5) = 12/6 = 2$ A
 $V = 12 - 2\times0.5 = 11$ V
 :::answer
 $\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 = 11$ V ✓.
+:::more **Where is the lost volt?** Inside, as heat: $2^2\times0.5 = 2$ W. The load gets $2\times11 = 22$ W, together 24 = $12\times2$ ✓.
+
+**Wrong turns**
+- $V = 12$ V: that is the value without load (E).
+- $V = 12 + 1 = 13$: this is right when the battery is being **charged** with 2 A! Then the outside must push against E and r.
+
+**Efficiency:** $11/12 = 92\%$.
+
+**Starting a car:** 200 A at r = 0.01 Ω: 2 V are lost: 10 V left: so the lights get weak. An old battery has a larger r: at 0.03 Ω: 6 V lost: the engine does not turn, although a voltmeter shows 12 V without load. So test a battery **with** load.
 :::remember **V = E − Ir.**
 ```
 
@@ -3969,6 +4683,15 @@ $r = 60/30 = 2$ Ω
 $3i + 2i = 60 \Rightarrow i = 12$ A
 :::answer
 $\ans{V_{oc} = 60\ \text{V},\ I_{sc} = 30\ \text{A},\ r = 2\ \Omega,\ i = 12\ \text{A}}$. Check: $v = 36$ V and $36 + 24 = 60$ ✓.
+:::more **Two points and a ruler:** (0 A, 60 V) and (30 A, 0 V). Draw the line. The load $v = 3i$ starts at the origin. They cross at (12, 36).
+
+**Wrong turns**
+- r = 2 read from the equation as "−2" or as ½: write it as $v = 60 - 2i$ and compare with $v = E - ri$.
+- $i = 60/3 = 20$ A: forgot the 2 Ω.
+
+**More from the same line:** power in the load: $36\times12 = 432$ W. The most one could get: at $R = r = 2$: $\dfrac{60^2}{4\times2} = 450$ W: at half the open voltage and half the short current: (15 A, 30 V): the middle of the line ✓.
+
+**Where you meet it:** any source that you may only look at from outside: Thevenin.
 :::remember **Open: i = 0. Short: v = 0.**
 ```
 
@@ -4011,6 +4734,15 @@ $V_{oc} = 6\times4 = 24$ V ✓
 $I_{sc} = 24/4 = 6$ A ✓
 :::answer
 $\ans{6\ \text{A in parallel with}\ 4\ \Omega}$.
+:::more **What is the same, what is not?** For everything **outside** both are the same: same V, same I for each load. **Inside** they differ: without load the voltage source rests (0 W), but the current source heats its own 4 Ω: $6^2\times4 = 144$ W. So never use the changed circuit to ask for the power inside the source.
+
+**Wrong turns**
+- Putting the 4 Ω in series with the current source.
+- $6 = 24\times4$: multiplied.
+
+**The arrow:** the current source points to the end where the + was.
+
+**When is it useful?** If two such sources are in parallel: turn both into current sources: then simply add currents. In series: turn them into voltage sources: add voltages. So one can clear up many circuits without a single equation.
 :::remember **E in series with r ↔ E/r beside r.**
 ```
 
@@ -4043,6 +4775,17 @@ $V = 5\times\dfrac{10000}{10050}$
 $V \approx 5\times0.995 = 4.975$ V
 :::answer
 $\ans{V \approx 4.98\ \text{V}}$: $r$ is 200 times smaller than $R_L$, so the sensor acts as a **constant-voltage** source; the meter sees almost all of $E$.
+:::more **In plain numbers:** 50 of 10 050 ohms are inside: half a percent is lost: 5 V → 4.975 V.
+
+**Turn it round:** the same sensor read by a 5 Ω meter: $I = \dfrac{5}{55} = 91$ mA; with 1 Ω: 98 mA; short: 100 mA. The current hardly changes: now it behaves like a **current** source of 100 mA.
+
+So "voltage source" or "current source" is no property of the thing alone: it depends on the load.
+
+**Wrong turns**
+- Saying "50 Ω is large, so current source": large against what?
+- Loading the sensor with 50 Ω to get "maximum power": then only 2.5 V are read: for measuring one wants the full voltage, not the power.
+
+**The rule in instruments:** voltmeter: large resistance. Ammeter: small.
 :::remember **r ≪ R_L: V source. r ≫ R_L: I source.**
 ```
 
@@ -4085,6 +4828,15 @@ $P = 12\times2 = 24$ W
 $R_L = 12/2 = 6$ Ω
 :::answer
 $\ans{R_L = 6\ \Omega,\ P_{max} = 24\ \text{W}}$ at 12 V and 2 A. There is no internal $r$ here to "match".
+:::more **Look at the area:** the power is the rectangle under the working point. Within the box 12 V × 2 A the largest rectangle is the box itself: 24 W.
+
+**Wrong turns**
+- $\dfrac{E^2}{4r}$ with some invented r.
+- Half of 12 V and half of 2 A: 6 W: this belongs to a sloping line, not to a corner.
+
+**What happens at other loads?** 3 Ω: current limit: 2 A, 6 V: 12 W. 12 Ω: voltage limit: 12 V, 1 A: 12 W. Both sides lower ✓.
+
+**Where you meet it:** a solar panel has a rounded corner of this kind: the MPPT electronics looks for it all day. And the capability of a dc motor: constant torque up to the base speed, then constant power: again a corner.
 :::remember **Matching holds only for a real inner resistance.**
 ```
 
@@ -4115,6 +4867,17 @@ $I = 3$ mA
 $V/2\ \text{k}\Omega = -3$ mA $\Rightarrow V = -6$ V
 :::answer
 $\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\ \text{mA})$ and $(-6\ \text{V},\ 0)$, rising with slope 0.5 mA per volt.
+:::more **Read the sign with care:** here I **enters** the terminal. If V is negative enough (−6 V), the resistor takes the whole 3 mA in the other direction and nothing comes from outside.
+
+**Wrong turns**
+- +6 V: sign.
+- Slope 2 instead of 0.5: the graph is I over V: slope = 1/R.
+
+**With the usual arrow** (current coming out): $I_{out} = -I$: then the source current would point the other way.
+
+**Quick drawing:** mark the two crossings with the axes, use a ruler. Then each option of a "which graph" question can be tested with one point: V = 0.
+
+**Thevenin of the same thing:** 6 V behind 2 kΩ: the size of the crossing on the V axis is the open voltage ✓.
 :::remember **V = 0 gives the source current; I = 0 gives the open voltage.**
 ```
 
@@ -4134,6 +4897,15 @@ $R^2 = 32/8 = 4 \Rightarrow R = 2$ Ω
 $I^2 = 16 \Rightarrow I = 4$ A
 :::answer
 $\ans{R = 2\ \Omega,\ I = 4\ \text{A}}$. Check: $16/2 = 8$ W ✓.
+:::more **Why two different answers for the same resistor?** Pushing 4 A through 2 Ω costs 32 W. Laying 4 V across 2 Ω gives only 2 A: 8 W.
+
+**Quick rule:** the ratio is $R^2$. Ratio 1: R = 1 Ω: there both are equal. Ratio larger than 1: R larger than 1 Ω.
+
+**Wrong turns**
+- $R = 32/8 = 4$: the root forgotten.
+- Multiplying the two: $I^4 = 256$: I = 4 ✓: this is even a second way: $I^2R\times\dfrac{I^2}{R} = I^4$.
+
+**Change one thing:** put a second equal resistor in series: with the current source 64 W, with the voltage source 4 W. In parallel: 16 W and 16 W. So the kind of source decides whether "more resistance" means more heat or less.
 :::remember **Fixed I: P ∝ R. Fixed V: P ∝ 1/R.**
 ```
 
@@ -4442,6 +5214,22 @@ $i = 0.04\times0.2 = 0.008$ A $= 8$ mA
 $i = 100\times3 = 300$ mA
 :::answer
 $\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
+:::more **How to read the names:** the first pair tells **what comes out**, the last pair **what controls**: V-C-**V**-S: a voltage, controlled by a voltage. C-C-**V**-S: current controlled **voltage** source. Read it from the end: "voltage source, current controlled".
+
+**Wrong turns**
+- 2 kΩ × 3 mA = 6000: both prefixes must be used, or none: k × m = 1.
+- Reading β = 100 as 100 A.
+
+**Real things behind them**
+
+| type | example |
+|---|---|
+| VCVS | op-amp, voltage amplifier |
+| CCVS | dc generator (field current gives voltage) |
+| VCCS | MOSFET ($g_m$) |
+| CCCS | transistor (β) |
+
+**In drawings** they are diamonds, independent sources circles. When you set sources to zero (Thevenin, superposition), the circles go, the diamonds **stay**.
 :::remember **μ, β: plain numbers. r in Ω, g in S.**
 ```
 
@@ -4467,6 +5255,17 @@ $v_L = 10\times\dfrac{90}{10 + 90}$
 $v_L = 9$ V
 :::answer
 $\ans{v_L = 9\ \text{V}}$, an overall voltage gain of $9/0.05 = 180$. A small control voltage produced a large output, with the energy coming from the supply.
+:::more **A strong voice through a narrow door:** the amplifier makes 10 V, but a tenth stays at its own door (10 of 100 Ω).
+
+**Wrong turns**
+- 10 V: loss forgotten.
+- $10\times\dfrac{10}{100} = 1$ V: that is the part that is lost.
+
+**What makes a good voltage amplifier?** Large input resistance (it does not load the source) and small output resistance (it loses nothing at the door). An op-amp comes near to both.
+
+**Change one thing:** load 10 Ω instead of 90: 5 V: half. With 9990 Ω: 9.99 V.
+
+**Power:** out: $9^2/90 = 0.9$ W. In: nearly nothing. The energy comes from the supply, which is not drawn. That is meant when one says: an amplifier is **active**.
 :::remember **Gain first, then the loss at the output.**
 ```
 
@@ -4496,6 +5295,17 @@ $k = 1$
 $-k\times5 = 5 \Rightarrow k = -1$
 :::answer
 $\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sources disagree, and the circuit is impossible.
+:::more **Two bosses, one table:** both want to fix the same voltage. If they say the same, fine; if not, war: endless current in the ideal picture, a fire in the real one.
+
+**Wrong turns**
+- In (b) also k = 1: the sign of the drawing forgotten.
+- "Any k is allowed, as it depends on $V_s$": $V_s$ is fixed at 5 V.
+
+**What current does each give, if k = 1?** It cannot be said: any division fits: the circuit is allowed, but the answer is not unique.
+
+**Two real batteries in parallel** (12 V and 11 V): their inner resistances take up the difference: a balancing current flows: $\dfrac{1}{r_1 + r_2}$. So never put an old and a new battery side by side.
+
+**The partner rule:** current sources in **series** must be equal.
 :::remember **V sources in parallel: equal, with sign.**
 ```
 
@@ -4513,6 +5323,17 @@ $\beta I_s = -I_s \Rightarrow \beta = -1$
 $\beta I_s = I_s \Rightarrow \beta = +1$
 :::answer
 $\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparing arrows.
+:::more **Walk round once.** Two elements in a ring, one left, one right. The current goes up on the left and must come **down** on the right. So if both arrows point up, one of them is against the walk.
+
+**Wrong turns**
+- "Both point up, so they agree: β = +1": this is the trap. Up on both sides is not the same direction in a ring: like two people in a round dance who both look north.
+- Forgetting that 2 A is fixed.
+
+**Check (a):** β = −1: the CCCS gives −2 A up = 2 A down ✓: closes the ring.
+
+**The same with voltages in parallel:** there no walk is needed: top to top.
+
+**What about the voltage across them?** Not fixed: any value is possible: put a resistor across and it decides.
 :::remember **Trace the loop first, arrows afterwards.**
 ```
 
@@ -4528,6 +5349,24 @@ The VCCS has no voltage of its own to argue about
 KCL gives the voltage source''s current: it absorbs the difference
 :::answer
 $\ans{\text{any } g}$. A voltage source and a current source in parallel never clash. The same holds for a current source with a dependent voltage source across it.
+:::more **No quarrel:** one says "5 V", the other says "3 A": they speak about different things.
+
+**The four pairings**
+
+| | in series | in parallel |
+|---|---|---|
+| V and V | fine | must be equal |
+| I and I | must be equal | fine |
+| V and I | fine | fine |
+
+So only two boxes have a condition. Learn these two.
+
+**Wrong turns**
+- Thinking that a dependent source always gives a condition: only in the two boxes.
+
+**What does the pair look like from outside?** V beside I: only V counts (the current source is swallowed). V in series with I: only I counts. So such a pair can be simplified before anything else.
+
+**Current of the voltage source here:** with nothing else connected: exactly $gV_D$, for any g.
 :::remember **V beside I: always allowed.**
 ```
 
@@ -4560,6 +5399,15 @@ $p = 8\times2 = 16$ W absorbed
 $12\times2 = 24$ W delivered
 :::answer
 $\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just like a $4\ \Omega$ resistor would: a CCVS controlled by its **own** current acts as a resistance $r$.
+:::more **Why like a resistor?** For the loop it does not matter **what** makes the voltage $4i$. A 4 Ω resistor also has $v = 4i$. The two cannot be told apart from outside.
+
+**Wrong turns**
+- $12 = 2i - 4i$: gives −6 A: the mark of the CCVS read wrongly. The current enters its **+**: a drop.
+- If it really were the other way round (leaving at +): the CCVS acts as **−4 Ω**: $12 = -2i$: −6 A: it drives. So the sign of the mark decides between load and source.
+
+**Change one thing:** controlled by another current (not its own): then the trick does not work: write the equation in full.
+
+**For Thevenin:** in such a circuit $R_{th}$ is found with a test source, not by "killing" the CCVS.
 :::remember **CCVS with its own current = a resistor of r ohms.**
 ```
 
@@ -4579,6 +5427,15 @@ $p_R = 4^2/5 = 3.2$ W absorbed
 $p = 4\times1.2 = 4.8$ W absorbed
 :::answer
 $\ans{v = 4\ \text{V}}$; source delivers $2\times4 = 8$ W $= 3.2 + 4.8$ ✓. A VCCS controlled by its **own** voltage acts as a conductance $g$, here $1/0.3 \approx 3.33\ \Omega$.
+:::more **The conductance view:** 5 Ω = 0.2 S; VCCS = 0.3 S; together 0.5 S: $v = 2/0.5 = 4$ V ✓.
+
+**Wrong turns**
+- Killing the VCCS: $2\times5 = 10$ V.
+- Arrow up instead of down: $2 + 0.3v = 0.2v$: v = −20 V: then it feeds the node: a strange result, but correct for that drawing. With 0.2 it would even have no solution.
+
+**The transistor in disguise:** a MOSFET with gate joined to drain is just this: a current $g_mv$ through its own voltage: it acts as a resistor $\dfrac{1}{g_m}$. In amplifiers this "$1/g_m$" appears again and again: at the source of a common-gate stage, in the current mirror.
+
+**Units:** $\text{A} = \text{S}\times\text{V}$ ✓.
 :::remember **VCCS with its own voltage = a conductance g.**
 ```
 
@@ -4600,6 +5457,15 @@ the source is delivering
 $p = 6\times2 = 12$ W
 :::answer
 $\ans{\text{delivers } 12\ \text{W}}$ (absorbed power $= -12$ W).
+:::more **Two questions, one after the other:** (1) how large? The controller says: 0.25 × 8 = 2 A. (2) giving or taking? Look only at the source itself: arrow and its own + mark.
+
+**Wrong turns**
+- $6\times8 = 48$ W: used the controlling current.
+- "Dependent sources take power, since they are not real sources": they can do both. Here it gives.
+
+**Change one thing:** if $i_x$ turns round (−8 A): the source gives −2 A upward = 2 A downward: it goes in at +: takes 12 W. So the controller decides on the direction too.
+
+**In power balance** every dependent source must be counted, with its sign. If a sum of powers does not close, look first whether you left out a diamond.
 :::remember **Out at +: gives. The controller''s current is not its own.**
 ```
 
@@ -4843,6 +5709,15 @@ $2 + (-5) + i_3 = 0$
 $i_3 = 0 - 2 + 5$
 :::answer
 $\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+:::more **The money bag:** 2 rupees go out, 5 come in, so 3 more must go out, or the bag would fill up. Charge cannot collect in a box.
+
+**Wrong turns**
+- $2 + 5 = 7$: minus sign of wire 2 forgotten.
+- −3: sign when bringing it to the other side.
+
+**If there were only two wires** between A and B: the currents must be equal and opposite. If only **one** wire: it carries no current at all, whatever is in the boxes. A favourite trap: a drawing with two circuits joined by a single wire, or with one ground: current in it: **zero**.
+
+**Where you meet it:** the neutral wire: $I_N = I_R + I_Y + I_B$: a bag round the load. And differential protection: what goes in must come out; if not, there is a fault inside.
 :::remember **KCL holds for any closed bag, not only a point.**
 ```
 
@@ -4882,6 +5757,17 @@ $12 = 8 + v$
 $v = 4$ V
 :::answer
 $\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+:::more **Mountain walk:** climb 12, go down 8, and you must still go down 4 to be home.
+
+**Wrong turns**
+- $v = 12 + 8 = 20$: one drop counted as a climb.
+- Choosing a sign rule and changing it on the way.
+
+**A safe way:** use one rule for the whole loop, for example "the sign where I enter": −12 + 8 + v = 0 ✓ the same.
+
+**What if v comes out negative?** Then the real + is at the other end. No reason to start again: the size is right.
+
+**With the current known** (say 2 A): the resistors are 4 Ω and 2 Ω: the larger one has the larger voltage: 8 to 4 ✓.
 :::remember **Rises = drops.**
 ```
 
@@ -4922,6 +5808,15 @@ delivers $12\times2 = 24$ W
 absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
 :::answer
 $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+:::more **The most common mistake here:** "a current source has no voltage, for it only gives current." It has **some** voltage: whatever the loop needs. Here 12 V.
+
+**Heights as a method:** write 0 at the bottom wire, then go round and write each corner''s height. The voltage of the current source is then simply the difference of two numbers. Works also in large circuits.
+
+**Wrong turns**
+- $6 - 6 = 0$ V: the resistor''s drop taken with the wrong direction: the current flows to the **left**, so the right end is higher.
+- Believing that the 6 V source must deliver.
+
+**Change one thing:** turn the current source round: 2 A down on the right: the current flows out of the 6 V source: resistor drop to the right: $6 - 6 = 0$ V across the current source: it then gives nothing.
 :::remember **Never say 0 V across a current source.**
 ```
 
@@ -4939,6 +5834,16 @@ $1.5I = 9 \Rightarrow I = 6$ A
 $40\times6 = 240$ W
 :::answer
 $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+:::more **In words:** the 9 A that leave come from two streams: I and half of I. So one and a half I are 9.
+
+**Wrong turns**
+- I = 9: the CCCS forgotten.
+- $I - 0.5I = 9$: 18 A: direction of the arrow.
+- $40\times9 = 360$ W: the source carries only its own 6 A.
+
+**Is $R_1$ missing?** It is not needed for I here: the 9 A are given. If instead the outer resistor were given (say 2 Ω): $V = 1.5I\times2 = 3I$ and $40 = R_1I + 3I$.
+
+**Seen from the source:** the CCCS makes the outer resistor look 1.5 times as large. In a transistor the same effect gives $(\beta + 1)R_E$: a small emitter resistor looks huge from the base.
 :::remember **KCL first, control rule second.**
 ```
 
@@ -4956,6 +5861,17 @@ first term $= 0$; second term $= 10/2 = 5$ ✓
 $(10 - 10)/\alpha = 0$ A
 :::answer
 $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+:::more **Two lakes at the same height:** join them with a wide or a narrow canal: nothing flows. So α may be anything.
+
+**How do you spot it?** Ask: what would the node voltage be **without** the source branch? $5\times2 = 10$ V. And the source is 10 V as well: so it has nothing to push. If this is so, the branch is dead.
+
+**Wrong turns**
+- Giving up because α is unknown.
+- "10 V source, so it gives power": no current, no power.
+
+**Where you meet it:** the balanced **Wheatstone bridge**: both ends of the galvanometer are level: its resistance does not matter. The same in ladders of equal resistors: points of equal height may be joined or cut as you like.
+
+**Change one thing:** a source of 12 V: then it delivers, and α matters.
 :::remember **Level on both ends: no current, whatever the resistor.**
 ```
 
@@ -4975,6 +5891,16 @@ $i_L = 4 - 4\cos4t$ A
 $v_L = 1\times16\sin4t = 16\sin4t$ V
 :::answer
 $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+:::more **Order of work:** what is known completely? The capacitor: its voltage is given, so its current follows. Then KCL gives the coil''s current, and this gives its voltage. Always begin where nothing is missing.
+
+**Wrong turns**
+- $\frac{d}{dt}(2\sin4t) = 2\cos4t$: the 4 forgotten.
+- Sign at the end: the derivative of $-4\cos4t$ is $+16\sin4t$: two minus signs.
+- Giving the node the voltage of the capacitor for the coil as well: here they are marked separately; the branches have other parts in them.
+
+**Look at the size:** the coil''s current swings between 0 and 8 A around the steady 4 A ✓: the steady part makes no voltage in the coil.
+
+**In the average:** the capacitor carries no mean current, the coil has no mean voltage: a rule used in every chopper.
 :::remember **C: slope of v. L: slope of i. KCL at every instant.**
 ```
 
@@ -4994,6 +5920,17 @@ $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
 $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
 :::answer
 $\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+:::more **Read the second form in words:** "the current changes at a speed that is proportional to itself, and always downwards." Such a thing is an exponential: $i = I_0e^{-t/RC}$: like hot tea that cools: fast at first, then slower.
+
+**Wrong turns**
+- Differentiating E to something: a constant has slope 0.
+- $\tau = R/C$: the units: Ω × F = s ✓.
+
+**The starting value:** an empty capacitor is a wire at first: $I_0 = E/R$.
+
+**In the voltage of the capacitor** instead of the current: $RC\,\dfrac{dv}{dt} + v = E$: often more useful, since v cannot jump.
+
+**The coil''s version:** $\dfrac{di}{dt} + \dfrac RLi = \dfrac EL$: $\tau = L/R$.
 :::remember **RC loop: τ = RC.**
 ```
 
@@ -5017,6 +5954,21 @@ $-20\times4 = -80$ W
 $+10\times3 = 30$ W
 :::answer
 $\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+:::more **A table avoids sign mistakes:**
+
+| battery | current | enters at | power |
+|---|---|---|---|
+| 40 V | 7 A | + | +280 |
+| 20 V | 4 A | − | −80 |
+| 10 V | 3 A | + | +30 |
+
+**Wrong turns**
+- $280 + 80 + 30 = 390$: "all batteries absorb" or "all deliver".
+- Taking 7 A for all of them.
+
+**Which battery is working?** Only the 20 V one. The other two are being charged. So in one node a battery can be a load and its neighbour a source.
+
+**Must the sum be zero?** Only for a complete circuit. Here the wires go on to other parts, which send the 230 W.
 :::remember **Power sign by the entry end, never by the kind of element.**
 ```
 
@@ -5260,6 +6212,17 @@ $p = 6\times3 = 18$ W
 $w = \tfrac12\times4\times9 = 18$ J
 :::answer
 $\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in a straight line from 0 to 18 W over 2 s, so the area is $\tfrac12\times2\times18 = 18$ J ✓.
+:::more **Everything from one line:** slope $\frac32 = 1.5$ A/s.
+
+**Wrong turns**
+- $18\times2 = 36$ J: power taken as constant.
+- Power at the end with the average current.
+
+**See the pattern:** energy = ½ × final power × time, for every straight rise from zero.
+
+**Change one thing:** the same 3 A reached in 1 s: 12 V, 36 W at the end, but still **18 J**. The stored energy does not remember how fast it was filled: it depends only on L and i. The voltage and the power do.
+
+**And if it were a capacitor?** Say 4 F, voltage from 0 to 3 V in 2 s: current 6 A, power 18 W, energy 18 J: the same numbers with v and i exchanged. Learn one of the two and you have both.
 :::remember **v = L · slope, w = ½Li².**
 ```
 
@@ -5277,6 +6240,15 @@ $I = 24/(3 + 3) = 4$ A
 $P = 4^2\times3 = 48$ W
 :::answer
 $\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2/4r = 576/12 = 48$ W ✓.
+:::more **The middle of the line:** at $R_L = r$ the current is half of the short current (4 of 8) and the voltage half of the open one (12 of 24): $12\times4 = 48$ ✓: no formula needed.
+
+**Wrong turns**
+- $24\times8 = 192$ W: open voltage and short current never appear together. The true maximum is a **quarter** of it: 48.
+- $I = 24/3 = 8$: inner resistance forgotten.
+
+**Efficiency:** 50%: half of the energy stays inside. In communication one accepts this to get the most signal; in power supply never: there $R_L \gg r$.
+
+**Change one thing:** $R_L = 9\ \Omega$: 2 A, 36 W, efficiency 75%. Less power, but better used.
 :::remember **r = V_oc/I_sc. Load equal to r: most power.**
 ```
 
@@ -5292,6 +6264,17 @@ $v = 5\ \text{mA}\times2\ \text{k}\Omega = 10$ V
 $w = \tfrac12\times10\times10^{-6}\times100$
 :::answer
 $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
+:::more **Why does the capacitor take nothing?** Its voltage no longer changes. A flat voltage means no current: $i = C\,dv/dt = 0$.
+
+**Wrong turns**
+- Dividing the 5 mA between both.
+- Energy: $\frac12\times10\times10 = 50$: square forgotten; or µ forgotten: 500 J.
+
+**Unit trick:** µF × V² = µJ: $\frac12\times10\times100 = 500\ \mu$J = 0.5 mJ ✓.
+
+**How long is "long"?** $\tau = RC = 2000\times10^{-5} = 20$ ms: after five of them (0.1 s) it is over.
+
+**At the very first moment** it is the other way round: the empty capacitor takes all 5 mA, the resistor none. In between the current moves over from one to the other.
 :::remember **mA · kΩ = V.**
 ```
 
@@ -5319,6 +6302,13 @@ $V = 3 - 2 = 1$
 $V = 1^2 = 1$ ✓
 :::answer
 $\ans{I = 1\ \text{A}}$, found without solving the quadratic.
+:::more **When may one test options?** Always when the options are numbers and the test is short. Start with the easy ones (1, then 2).
+
+**What do the others give?** 0.5: source 2, element 0.25 ✗. 1.5: source 0, element 2.25 ✗. 3: source −3 ✗.
+
+**The full way:** $I^2 + 2I - 3 = 0$: $(I + 3)(I - 1) = 0$: 1 or −3. The −3 A solves the equation too: $V = 9$ both times! But the element with $V = I^2$ would then have V plus and I minus: it would give power. So a passive one: only 1 A.
+
+**Good to know:** the option 3 A is there for those who lose the sign. Options are often made from typical slips: knowing them helps you to find your own.
 :::remember **Two curves, one common point: test the options.**
 ```
 

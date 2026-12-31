@@ -95,6 +95,18 @@ $PC = 2002H$
 $PC = 2003H$
 :::answer $\ans{PC = 2003H}$, the address of the **next** instruction.
 Sense check: a 3-byte instruction moves PC by 3, from 2000H to 2003H.
+:::more **A finger in a recipe book:** as soon as you have read a line, the finger is on the next one, before you have even started to cook.
+
+**Wrong turns**
+- 2000H: where it began.
+- 2002H: the last byte read.
+- After the first byte only: 2001H: read whether "opcode fetch" or "whole instruction" is meant.
+
+**Why does this matter?** A CALL is 3 bytes: when it is carried out, PC already shows the instruction after it: exactly this address goes on the stack as the way back. A CALL at 2050H saves 2053H: asked very often.
+
+**With a jump** (JMP 3000H at 2000H): after reading, PC = 2003H for a moment, then 3000H is put in.
+
+**Lengths to know:** register work 1 byte (MOV, ADD, INR); with 8-bit data 2 bytes (MVI, ADI); with a 16-bit address or data 3 bytes (LXI, LDA, STA, JMP, CALL).
 :::remember **PC always shows the next byte.**
 ```
 
@@ -144,6 +156,24 @@ $t = 7 \times 0.333\ \mu\text{s}$
 $t = 2.33\ \mu\text{s}$
 :::answer $\ans{t \approx 2.33\ \mu\text{s}}$
 Sense check: a few T-states of a third of a microsecond each give a couple of microseconds.
+:::more **Where do the 7 come from?** Two walks to the memory: opcode fetch 4 T, reading the byte 32H 3 T. Count the bytes to be moved: each further byte 3 T.
+
+**Wrong turns**
+- Crystal and clock: a crystal of 6 MHz gives a clock of 3 MHz (the 8085 halves it). If "6 MHz crystal" is given: T is still 0.333 µs.
+- $\dfrac37$ or 7 × 3 = 21.
+
+**Useful T-states**
+
+| instruction | T |
+|---|---|
+| MOV A, B; ADD B | 4 |
+| MVI, ADI, MOV A, M | 7 |
+| LXI, JMP, INR M | 10 |
+| LDA, STA | 13 |
+| CALL | 18 |
+| JNZ | 10 jumps, 7 not |
+
+**From time to delay loops:** 1 ms at 3 MHz = 3000 T. A loop DCR C, JNZ takes 14 T: about 214 rounds: that is how one answers "which count gives 1 ms?"
 :::remember **time = T-states/f.**
 ```
 
@@ -330,6 +360,18 @@ P = 0
 S = 0, Z = 0
 :::answer $\ans{A = 49H}$, CY = 1, Z = 0, S = 0, P = 0, AC = 0.
 Sense check in decimal: 98H = 152 and B1H = 177; 152 + 177 = 329 = 256 + 73, and 73 = 49H.
+:::more **The odometer with two hex wheels:** it can show at most FF = 255. 329 runs over: CY tells of the lost 256.
+
+**Wrong turns**
+- Carry at 10 instead of 16.
+- P as "the result is odd": parity counts the **ones**: 49H has three: odd: P = 0.
+- S from the first number (98H has bit 7 = 1): only the result counts.
+
+**Seen as signed numbers:** 98H = −104, B1H = −79: sum −183: outside −128 to +127: result +73 is wrong: overflow. The 8085 has no official overflow flag: one must notice it: two negatives gave a positive.
+
+**Change one thing:** B = 68H: 98 + 68 = 100H: A = 00: Z = 1, CY = 1, P = 1 (zero ones: even), AC = 1 (8 + 8 = 16).
+
+**Order in the flag byte:** S Z − AC − P − CY: here 0000 0001 = 01H (unused bits taken as 0): asked with PUSH PSW.
 :::remember **CY: over 8 bits. P = 1: even number of ones. AC: carry from the low digit.**
 ```
 
@@ -387,6 +429,18 @@ $100H - F0H$
 $= 10H$
 :::answer $\ans{A = 10H}$, and CY = 1 because a borrow was needed.
 Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H.
+:::more **A clock with 256 hours:** 240 steps back from 0 is the same as 16 forward.
+
+**Wrong turns**
+- F0H: "0 minus F0 is F0".
+- −F0H: a register has no minus sign.
+- XRA A taken as "leaves A": it writes 0 and also clears CY (Z = 1).
+
+**How does the 8085 do it inside?** It adds the 2''s complement: F0 → 0F + 1 = 10H; 00 + 10 = 10H, no carry from the adder: and for subtraction the carry is turned round: CY = 1 = borrow.
+
+**All flags at the end:** S = 0, Z = 0, P = 0 (one 1), CY = 1.
+
+**Comparison uses the same idea:** CMP B subtracts without keeping the result: CY = 1 → A < B; Z = 1 → equal; both 0 → A > B. This sentence solves most program questions.
 :::remember **0 − x = 100H − x, CY = 1.**
 ```
 
@@ -431,6 +485,24 @@ $A = 1100\,0000$, CY = 0
 $A = 0110\,0000$, CY = 0
 :::answer $\ans{A = 60H}$
 Sense check: the two 1s walked right through the carry and came round to the top: 0110 0000.
+:::more **A round table with nine chairs:** eight bits and CY. After 9 turns all sit where they were. Four turns to the right is the same as five to the left.
+
+**Quick way:** write CY and A in one row: 0 | 0000 0011. Turn right by 4: the last four (0011) go to the front: 0011 | 0 0000 → nine bits: 0 0110 0000 ✓: CY = 0, A = 60H. One step instead of four.
+
+**Wrong turns**
+- 30H: turned without CY (that is RRC): the answer to a different question.
+- Zeros shifted in from the left: 00H.
+
+**Four commands, two pairs**
+
+| | through CY (9) | only 8 bits |
+|---|---|---|
+| left | RAL | RLC |
+| right | RAR | RRC |
+
+Letters: with "C" at the end the bit goes round and is only **copied** to CY.
+
+**Use:** RAR with CY = 0 halves an unsigned number.
 :::remember **RAR goes through CY; RRC does not.**
 ```
 
@@ -453,6 +525,19 @@ $0001\,0101$
 $1110\,1010 + 1 = 1110\,1011$
 :::answer $\ans{1110\,1011}$: shift right with the sign bit 1 copied into D7.
 Sense check: arithmetic shift right of 1101 0110 is 1 + 110 1011 = 1110 1011.
+:::more **Halving a debt:** owe 42 → owe 21. If you shift in a 0, the debt turns into a fortune: 0110 1011 = +107.
+
+**Wrong turns**
+- 0110 1011: logical shift.
+- Reading 1101 0110 as 214 and answering 107: right only for unsigned numbers.
+
+**How to do it on the 8085:** it has no arithmetic shift: MOV A, B; RLC (sign goes into CY); MOV A, B; RAR (CY comes in at the top): four instructions: GATE asked just for this sequence.
+
+**Odd negative numbers:** −5 = 1111 1011 → 1111 1101 = −3, not −2: it rounds **down**.
+
+**Doubling** is easier: shift left, add 0: valid as long as the sign bit does not change.
+
+**In Java** the same pair: `>>` repeats the sign, `>>>` brings zeros: the idea is the same.
 :::remember **Arithmetic shift: repeat the sign bit.**
 ```
 
@@ -551,6 +636,20 @@ $(1FFFH) = 32H$
 $(1FFEH) = 57H$
 :::answer $\ans{SP = 1FFEH}$, with 32H at 1FFFH and 57H at 1FFEH. B and C keep their values.
 Sense check: one PUSH always takes SP down by 2.
+:::more **Why downwards?** Program and data grow from below, the stack from the top: they share the free room in the middle and meet as late as possible.
+
+**Wrong turns**
+- C first: the order is **high byte first**; so the low byte lies at the lower address.
+- Storing at 2000H: first count down, then store. What was at 2000H stays.
+- SP = 2002H.
+
+**POP goes the other way:** first the low byte from 1FFEH, then the high byte from 1FFFH: SP = 2000H again.
+
+**A favourite trick:** PUSH B, then POP D: DE = 3257H: a copy of a pair in two bytes of program.
+
+**Order matters:** PUSH B, PUSH D, later POP D, POP B: last in, first out. Turned round, the contents change places: sometimes on purpose.
+
+**PSW** = A (high byte) and flags (low).
 :::remember **PUSH: SP − 2. POP: SP + 2.**
 ```
 
@@ -576,6 +675,23 @@ $9FFFH - 2 = 9FFDH$
 $9FFDH$
 :::answer $\ans{SP = 9FFDH}$
 Sense check: two PUSHes, so SP is 4 less than A001H.
+:::more **Counting table**
+
+| instruction | SP |
+|---|---|
+| PUSH, CALL, RST, interrupt | −2 |
+| POP, RET | +2 |
+| INX SP / DCX SP | ±1 |
+| LXI SP, SPHL | new value |
+| XTHL, JMP, PCHL, DAD SP | no change |
+
+**Wrong turns**
+- A001 − 2 = 9999: decimal borrow. In hex: A001 → A000 → 9FFF ✓.
+- XTHL counted as a PUSH: it swaps HL with the two top bytes: one lies down, one is taken up: height the same.
+
+**What does the target FC70H do?** Nothing for SP: put in to mislead.
+
+**A conditional CALL** (CNZ) that is not taken leaves SP alone: check the flag first. And at the end of a subroutine the number of PUSHes and POPs must agree: otherwise RET takes data as an address: the most common real mistake.
 :::remember **Count only what moves SP.**
 ```
 
@@ -617,6 +733,25 @@ $PC = 2700H$
 $SP = 2700H$
 :::answer $\ans{PC = 2700H}$, $\ans{SP = 2700H}$
 Sense check: the memory bytes around 2700H are never read; they are there to mislead.
+:::more **How do you read the stack pointer?** There is no "MOV H, SP". So: HL = 0, add SP: a copy. That is what LXI H, 0; DAD SP is for in real programs.
+
+**Wrong turns**
+- PC = 2102H: PCHL is a jump, although no address is written.
+- PCHL loads the **contents** of memory at HL: no, HL itself.
+- SP = 2702H: DAD only reads SP.
+
+**DAD touches only CY** (from bit 15), no other flag: asked too.
+
+**Why is PCHL useful?** Jump tables: calculate an address from a key number, put it into HL, jump: a "switch" in machine language.
+
+**Similar pairs**
+
+| | does |
+|---|---|
+| SPHL | SP ← HL |
+| PCHL | PC ← HL |
+| XCHG | HL ↔ DE |
+| XTHL | HL ↔ top of the stack |
 :::remember **PCHL = jump to the address in HL.**
 ```
 
@@ -641,6 +776,24 @@ $A0H + 10H = B0H = 1011\,0000$
 $A = 61H$, CY = 1, no jump
 :::answer NOP runs $\ans{3}$ times.
 Sense check: the loop stops at the first pass where bit D7 is 1 before RLC.
+:::more **Make a table, never do it in the head:**
+
+| round | after ADD | after RLC | CY |
+|---|---|---|---|
+| 1 | 20 | 40 | 0 |
+| 2 | 50 | A0 | 0 |
+| 3 | B0 | 61 | 1 |
+
+**Wrong turns**
+- Looking at the CY of ADD: RLC writes CY anew just before JNC.
+- 60H in the last round: with RLC the bit also comes in at the bottom: 61H.
+- Counting jumps (2) instead of rounds (3): the body runs once more than one jumps back.
+
+**RLC = times 2** as long as bit 7 is 0: 20 → 40 ✓. So each round: (A + 10H) × 2.
+
+**With B = 00H:** A = 10 → 20 → 40 → 80 → 01 with CY = 1: 4 rounds.
+
+**How many T-states?** Would need: 4 + 4 + 4 + 10 (or 7 the last time): 22 + 22 + 19 = 63.
 :::remember **JNC: goes back as long as CY = 0.**
 ```
 
@@ -659,6 +812,19 @@ $254 \times 256 = 65024$
 $255 + 65024$
 :::answer DCR L runs $\ans{65279}$ times.
 Sense check: it is not 255 × 255, because L is not reloaded inside the loop.
+:::more **The second lap is one step longer:** L stands at 0 when the next lap begins; the first DCR makes FF: 256 steps to come back to 0.
+
+**Wrong turns**
+- 255 × 255 = 65 025: L loaded anew each time.
+- 256 × 255 = 65 280: just 1 too many: the first lap has 255.
+
+**Test with small numbers:** H = 2, L = 3: first lap 3, then 256: 259. Formula: $L + (H - 1)\times256$ ✓. With H = L = 255: 65 279.
+
+**How to see it in the program:** to which label does the outer JNZ go? To LOOP (after the MVI): not loaded again. If it went to the line "MVI L", the answer would be 255 × 255.
+
+**Starting with 00H** gives the longest lap: 256, not zero: DCR comes before the test.
+
+**Why is DCR allowed here?** It sets Z. DCX does **not** set flags: a loop with DCX B; JNZ would be wrong: use MOV A, B; ORA C.
 :::remember **Not reloaded: 255 once, then 256.**
 ```
 
@@ -675,6 +841,25 @@ $L = 00H$
 $HL = 1F00H$
 :::answer The sum is stored at $\ans{1F00H}$, not at 2000H.
 Sense check: INX H would have given 2000H, because INX works on the whole 16-bit pair.
+:::more **A house with two counters** that do not know of each other: L jumps from FF to 00 and H is not told.
+
+**Wrong turns**
+- 2000H.
+- 1FFFH: only one INR counted.
+- The carry: INR does not even set CY: so nobody notices the overflow (only Z = 1).
+
+**What was added?** The bytes at 1FFEH and 1FFFH; the sum overwrites what stood at 1F00H, 255 places before: in a real program a mean mistake: something quite different is destroyed.
+
+**How is it done right?** INX H: 16 bits in one step, 6 T, no flags.
+
+**INR and INX side by side**
+
+| | bits | flags |
+|---|---|---|
+| INR r | 8 | all except CY |
+| INX rp | 16 | none |
+
+**The same trap with DCR L** at xx00H: gives FF, H unchanged.
 :::remember **INR L: 8 bits. INX H: 16 bits.**
 ```
 
@@ -780,6 +965,25 @@ A → RST 7.5
 B → RST 6.5, C → RST 5.5
 :::answer $\ans{A: RST 7.5,\ B: RST 6.5,\ C: RST 5.5}$
 Sense check: TRAP is left out because it cannot be masked.
+:::more **The emergency room:** all wait, but the ambulance goes first, whoever came earlier.
+
+**Wrong turns**
+- TRAP for A: highest, but not maskable: the question excludes it.
+- "Priority by address": it happens to fit (3CH > 34H > 2CH), but TRAP has 24H and is still first.
+
+**The table to learn**
+
+| pin | jumps to | reacts to |
+|---|---|---|
+| TRAP | 0024H | edge and level |
+| RST 7.5 | 003CH | edge |
+| RST 6.5 | 0034H | level |
+| RST 5.5 | 002CH | level |
+| INTR | given by the device | level |
+
+**Address = number × 8:** 7.5 × 8 = 60 = 3CH ✓; TRAP is "4.5": 36 = 24H ✓.
+
+**What does the program need?** SIM to unmask, EI to allow. After each interrupt all are blocked until EI comes again: otherwise the second one is never heard.
 :::remember **TRAP > 7.5 > 6.5 > 5.5 > INTR.** TRAP cannot be switched off.
 ```
 
@@ -832,6 +1036,18 @@ $0111 = 7$
 $000H$ to $FFFH$
 :::answer $\ans{7000H \text{ to } 7FFFH}$ (4 KB).
 Sense check: 12 free lines give $2^{12} = 4096$ addresses = 4 KB.
+:::more **A house number:** the first digit is the street (fixed by the gates), the last three the house (free).
+
+**Wrong turns**
+- F000H: the bubble overlooked: all four 1.
+- 7000H to 7FFH: one F lost.
+- NAND taken as AND: CS with a bar is active at 0: so NAND fits.
+
+**How large is the memory?** From the number of free lines: 10 → 1 KB, 11 → 2, 12 → 4, 13 → 8 KB. Backwards: 7FFF − 7000 + 1 = 1000H = 4096 ✓.
+
+**If A12 were not connected:** it could be 0 or 1: the chip would answer at 6000H and at 7000H: "foldback": two addresses for each cell: a frequent question.
+
+**Next 4 KB chip:** 8000H to 8FFFH: only A15 = 1, the other three through bubbles.
 :::remember **Fixed lines give the first digit, free lines 0…0 to F…F.**
 ```
 
@@ -854,6 +1070,27 @@ a memory-mapped port
 $1011\,0000\,0000\,0000$
 :::answer $\ans{B000H}$
 Sense check: IO/M-bar = 0 means it is used with memory instructions, so it has a 16-bit address.
+:::more **Two locks:** the enables open the door, the select lines choose the room.
+
+**Wrong turns**
+- 5000H: the output number written as the first digit: but the code sits in A15 to A13, not in A14 to A12.
+- A12 = 0: then the decoder sleeps: all outputs at 1.
+- Order of the select lines: I2 is the highest: 101 is the same backwards: for output 6 (110) or 3 (011) it matters.
+
+**All outputs of this decoder**
+
+| output | address |
+|---|---|
+| 0 | 1000H |
+| 1 | 3000H |
+| 5 | B000H |
+| 7 | F000H |
+
+Step 2000H ✓, since A13 is the lowest select line.
+
+**Each output has room for** A10 to A0: 2 KB: B000H to B7FFH: the port answers at all of them.
+
+**With E3-bar on the inverted signal** it would be an I/O port: 8-bit address, IN and OUT.
 :::remember **Output 5 = 101. Write the bits in fours.**
 ```
 

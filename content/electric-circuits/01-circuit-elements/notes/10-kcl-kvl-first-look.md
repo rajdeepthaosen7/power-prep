@@ -45,6 +45,15 @@ $2 + (-5) + i_3 = 0$
 $i_3 = 0 - 2 + 5$
 :::answer
 $\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+:::more **The money bag:** 2 rupees go out, 5 come in, so 3 more must go out, or the bag would fill up. Charge cannot collect in a box.
+
+**Wrong turns**
+- $2 + 5 = 7$: minus sign of wire 2 forgotten.
+- −3: sign when bringing it to the other side.
+
+**If there were only two wires** between A and B: the currents must be equal and opposite. If only **one** wire: it carries no current at all, whatever is in the boxes. A favourite trap: a drawing with two circuits joined by a single wire, or with one ground: current in it: **zero**.
+
+**Where you meet it:** the neutral wire: $I_N = I_R + I_Y + I_B$: a bag round the load. And differential protection: what goes in must come out; if not, there is a fault inside.
 :::remember **KCL holds for any closed bag, not only a point.**
 ```
 
@@ -84,6 +93,17 @@ $12 = 8 + v$
 $v = 4$ V
 :::answer
 $\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+:::more **Mountain walk:** climb 12, go down 8, and you must still go down 4 to be home.
+
+**Wrong turns**
+- $v = 12 + 8 = 20$: one drop counted as a climb.
+- Choosing a sign rule and changing it on the way.
+
+**A safe way:** use one rule for the whole loop, for example "the sign where I enter": −12 + 8 + v = 0 ✓ the same.
+
+**What if v comes out negative?** Then the real + is at the other end. No reason to start again: the size is right.
+
+**With the current known** (say 2 A): the resistors are 4 Ω and 2 Ω: the larger one has the larger voltage: 8 to 4 ✓.
 :::remember **Rises = drops.**
 ```
 
@@ -124,6 +144,15 @@ delivers $12\times2 = 24$ W
 absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
 :::answer
 $\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+:::more **The most common mistake here:** "a current source has no voltage, for it only gives current." It has **some** voltage: whatever the loop needs. Here 12 V.
+
+**Heights as a method:** write 0 at the bottom wire, then go round and write each corner's height. The voltage of the current source is then simply the difference of two numbers. Works also in large circuits.
+
+**Wrong turns**
+- $6 - 6 = 0$ V: the resistor's drop taken with the wrong direction: the current flows to the **left**, so the right end is higher.
+- Believing that the 6 V source must deliver.
+
+**Change one thing:** turn the current source round: 2 A down on the right: the current flows out of the 6 V source: resistor drop to the right: $6 - 6 = 0$ V across the current source: it then gives nothing.
 :::remember **Never say 0 V across a current source.**
 ```
 
@@ -141,6 +170,16 @@ $1.5I = 9 \Rightarrow I = 6$ A
 $40\times6 = 240$ W
 :::answer
 $\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+:::more **In words:** the 9 A that leave come from two streams: I and half of I. So one and a half I are 9.
+
+**Wrong turns**
+- I = 9: the CCCS forgotten.
+- $I - 0.5I = 9$: 18 A: direction of the arrow.
+- $40\times9 = 360$ W: the source carries only its own 6 A.
+
+**Is $R_1$ missing?** It is not needed for I here: the 9 A are given. If instead the outer resistor were given (say 2 Ω): $V = 1.5I\times2 = 3I$ and $40 = R_1I + 3I$.
+
+**Seen from the source:** the CCCS makes the outer resistor look 1.5 times as large. In a transistor the same effect gives $(\beta + 1)R_E$: a small emitter resistor looks huge from the base.
 :::remember **KCL first, control rule second.**
 ```
 
@@ -158,6 +197,17 @@ first term $= 0$; second term $= 10/2 = 5$ ✓
 $(10 - 10)/\alpha = 0$ A
 :::answer
 $\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+:::more **Two lakes at the same height:** join them with a wide or a narrow canal: nothing flows. So α may be anything.
+
+**How do you spot it?** Ask: what would the node voltage be **without** the source branch? $5\times2 = 10$ V. And the source is 10 V as well: so it has nothing to push. If this is so, the branch is dead.
+
+**Wrong turns**
+- Giving up because α is unknown.
+- "10 V source, so it gives power": no current, no power.
+
+**Where you meet it:** the balanced **Wheatstone bridge**: both ends of the galvanometer are level: its resistance does not matter. The same in ladders of equal resistors: points of equal height may be joined or cut as you like.
+
+**Change one thing:** a source of 12 V: then it delivers, and α matters.
 :::remember **Level on both ends: no current, whatever the resistor.**
 ```
 
@@ -177,6 +227,16 @@ $i_L = 4 - 4\cos4t$ A
 $v_L = 1\times16\sin4t = 16\sin4t$ V
 :::answer
 $\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+:::more **Order of work:** what is known completely? The capacitor: its voltage is given, so its current follows. Then KCL gives the coil's current, and this gives its voltage. Always begin where nothing is missing.
+
+**Wrong turns**
+- $\frac{d}{dt}(2\sin4t) = 2\cos4t$: the 4 forgotten.
+- Sign at the end: the derivative of $-4\cos4t$ is $+16\sin4t$: two minus signs.
+- Giving the node the voltage of the capacitor for the coil as well: here they are marked separately; the branches have other parts in them.
+
+**Look at the size:** the coil's current swings between 0 and 8 A around the steady 4 A ✓: the steady part makes no voltage in the coil.
+
+**In the average:** the capacitor carries no mean current, the coil has no mean voltage: a rule used in every chopper.
 :::remember **C: slope of v. L: slope of i. KCL at every instant.**
 ```
 
@@ -196,6 +256,17 @@ $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
 $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
 :::answer
 $\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+:::more **Read the second form in words:** "the current changes at a speed that is proportional to itself, and always downwards." Such a thing is an exponential: $i = I_0e^{-t/RC}$: like hot tea that cools: fast at first, then slower.
+
+**Wrong turns**
+- Differentiating E to something: a constant has slope 0.
+- $\tau = R/C$: the units: Ω × F = s ✓.
+
+**The starting value:** an empty capacitor is a wire at first: $I_0 = E/R$.
+
+**In the voltage of the capacitor** instead of the current: $RC\,\dfrac{dv}{dt} + v = E$: often more useful, since v cannot jump.
+
+**The coil's version:** $\dfrac{di}{dt} + \dfrac RLi = \dfrac EL$: $\tau = L/R$.
 :::remember **RC loop: τ = RC.**
 ```
 
@@ -219,6 +290,21 @@ $-20\times4 = -80$ W
 $+10\times3 = 30$ W
 :::answer
 $\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+:::more **A table avoids sign mistakes:**
+
+| battery | current | enters at | power |
+|---|---|---|---|
+| 40 V | 7 A | + | +280 |
+| 20 V | 4 A | − | −80 |
+| 10 V | 3 A | + | +30 |
+
+**Wrong turns**
+- $280 + 80 + 30 = 390$: "all batteries absorb" or "all deliver".
+- Taking 7 A for all of them.
+
+**Which battery is working?** Only the 20 V one. The other two are being charged. So in one node a battery can be a load and its neighbour a source.
+
+**Must the sum be zero?** Only for a complete circuit. Here the wires go on to other parts, which send the 230 W.
 :::remember **Power sign by the entry end, never by the kind of element.**
 ```
 

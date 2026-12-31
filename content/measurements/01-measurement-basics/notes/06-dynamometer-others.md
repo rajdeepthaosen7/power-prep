@@ -50,6 +50,15 @@ $1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
 $I = 1.6/0.5 = 3.2$ A
 :::answer $\ans{I = 3.2\ \text{A}}$
 Below 3.2 A the PMMC meter deflects more (linear beats square law at small current); above it, the dynamometer does.
+:::more **A line and a parabola** through the origin: below the crossing the line is higher, above it the parabola. At I = 0 they are equal too (both 0): this solution is thrown away.
+
+**Wrong turns**
+- Unit: "mH per degree" and radian: the example takes the same unit for both torques, as GATE did; strictly one would have to change degrees to radians: read the note.
+- Forgetting that the same current flows in both (series).
+
+**Why has the dynamometer I²?** It has no permanent magnet: the fixed coil makes the field with the same current: field ∝ I, force ∝ field × I.
+
+**Consequences:** works on ac and dc alike: a **transfer instrument**: calibrated with dc, used on ac. But weak torque, disturbed by outer fields, uneven scale. Its best job is the **wattmeter**: one coil for I, one for V: torque ∝ VI cos φ: even scale.
 :::remember **NBA·I = I²·dM/dθ.**
 ```
 

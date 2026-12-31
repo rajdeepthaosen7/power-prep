@@ -48,6 +48,15 @@ $v = 0.5\times2 = 1$ V
 $v = 0.5\times0 = 0$
 :::answer
 $\ans{1\ \text{V during the rise, 0 V after}}$.
+:::more **The heavy cart:** current is the speed, voltage the push. To make it faster you must push; to keep the speed (no friction) you need no push at all. 4 A flow, and yet 0 V.
+
+**Wrong turns**
+- $v = L\times i = 2$ V: that is the flux linkage (2 Wb), not a voltage.
+- "4 A flow, so there must be a voltage": that is Ohm's law, for a resistor.
+
+**Check by area:** 1 V for 2 s: 2 V·s; $Li = 0.5\times4 = 2$ ✓.
+
+**Change one thing:** the current is stopped in 1 ms: $0.5\times\dfrac{4}{0.001} = 2000$ V, against the direction of before! That is the spark at the switch when a coil is opened: and the ignition of a petrol engine uses it on purpose.
 :::remember **v = L · slope of i. Flat current: 0 V.**
 ```
 
@@ -76,6 +85,16 @@ $i = \dfrac14\times2t^3$
 $i = 0.5\,t^3$ A
 :::answer
 $\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 = 6t^2$ ✓.
+:::more **Two directions:** from i to v: slope. From v to i: area. As speed and distance.
+
+**Wrong turns**
+- Differentiating instead: $4\times12t$: this would be right if $6t^2$ were the **current**.
+- Forgetting $\frac1L$.
+- Forgetting the starting value: here 0; if $i(0) = 2$ A: $2 + 0.5t^3$.
+
+**Try a number:** at t = 2 s: $i = 4$ A; the voltage there: 24 V; slope of i: $1.5\times4 = 6$ A/s; $4\times6 = 24$ ✓.
+
+**General rule:** if v goes with $t^n$, then i goes with $t^{n+1}$: the current is always "one step smoother" than the voltage. That is why coils are used to smooth currents, and capacitors to smooth voltages.
 :::remember **i = i₀ + area/L.**
 ```
 
@@ -95,6 +114,15 @@ $15\div2 = 7.5$ A
 $i$ stays at $7.5$ A
 :::answer
 $\ans{i \text{ rises linearly to } 7.5\ \text{A and then STAYS at } 7.5\ \text{A}}$. It does **not** fall back to zero, and it is **not** a pulse.
+:::more **The favourite trap:** in objective papers four graphs are shown: a pulse, a triangle, an exponential, a ramp that stays flat. Most take the exponential, because they remember an L-R circuit. The word **lossless** decides: no R, no decay.
+
+**Wrong turns**
+- "Voltage gone, so current gone": this holds for a resistor.
+- $5\times3 = 15$ A: forgot L.
+
+**What would bring it back to zero?** A pulse of the opposite sign with the same area: −5 V for 3 s. So the "volt-seconds" must balance: this is the rule for every coil in a chopper, and for the flux in a transformer.
+
+**With a small resistance** the current would die away with $\tau = L/R$: with 0.01 Ω: 200 s: almost for ever. A superconducting magnet really keeps its current for years.
 :::remember **Lossless coil: current stays after the pulse.**
 ```
 
@@ -130,6 +158,17 @@ $v = 0.1\times100\cos50t$
 $v = 10\cos50t$ V
 :::answer
 $\ans{v = 10\cos50t\ \text{V}}$: the voltage leads the current by 90° (the opposite of a capacitor). Peak $= \omega LI_m = 50\times0.1\times2 = 10$ V ✓.
+:::more **With reactance:** $X_L = \omega L = 50\times0.1 = 5\ \Omega$; peak voltage $5\times2 = 10$ V ✓.
+
+**Wrong turns**
+- $v = 10\sin50t$: size right, 90° forgotten.
+- 0.2 V: the 50 of the derivative forgotten.
+
+**A word for both:** **ELI the ICE man**: in L: E before I. In C: I before E. (E = voltage.)
+
+**Look at two moments:** at t = 0 the current is 0 but climbs fastest: voltage at its top, 10 V. A quarter cycle later the current is at its top and stands still for a moment: voltage 0.
+
+**Change one thing:** 500 rad/s: 100 V for the same current. For high frequency a coil is nearly an open gap, for DC just a wire: the opposite of the capacitor.
 :::remember **In L the voltage leads: ωLI_m.**
 ```
 
@@ -159,6 +198,23 @@ consistent with $v = L\,di/dt$
 a capacitor would need $i = 0$
 :::answer
 $\ans{\text{an inductor, } L = 2\ \text{H}}$.
+:::more **A key for such graphs:** look at the flat parts.
+
+| in the flat part | element |
+|---|---|
+| i flat (not 0), v = 0 | coil |
+| v flat (not 0), i = 0 | capacitor |
+| both flat, both not 0 | resistor |
+
+Here after 4 s: i = 6, v = 0: coil. One look is enough.
+
+**Wrong turns**
+- $v/i = 3/6 = 0.5\ \Omega$ at the end of the rise: but at 2 s it would be $3/3 = 1$: not constant.
+- $L = $ slope ÷ v = 0.5: turned round. $L = v \div$ slope.
+
+**By area:** $3\times4 = 12$ V·s, final current 6 A: $L = 12/6 = 2$ H ✓.
+
+**Energy in it at the end:** $\frac12\times2\times36 = 36$ J.
 :::remember **V steady while i climbs: L. i steady while V climbs: C.**
 ```
 
@@ -176,6 +232,15 @@ $= 5$, constant ✓
 not constant ⇒ not C
 :::answer
 $\ans{\text{an inductor of } 5\ \text{H}}$.
+:::more **Look at the powers of t first:** $v \sim t$, $i \sim t^2$: the current has one power **more**: it is the integral: coil. If the voltage had one more: capacitor. Equal powers: resistor. That takes two seconds.
+
+**Wrong turns**
+- Stopping after the first test: "10/t, a resistance that changes with time": possible as a thing, but the question has a simpler answer.
+- $L = \dfrac{2t}{10t} = 0.2$: turned round.
+
+**Power:** $p = vi = 10t^3$; energy up to t = 2 s: $\dfrac{10\times16}{4} = 40$ J; stored: $\frac12\times5\times4^2 = 40$ ✓: all is stored, nothing lost: it **is** a coil.
+
+**With sines** the powers do not help; then look at the phase: v ahead: L; i ahead: C.
 :::remember **The constant ratio names the element.**
 ```
 
@@ -219,6 +284,15 @@ $0.2\times30 = 6$ V
 $20 + 6 = 26$ V
 :::answer
 $\ans{v = 26\ \text{V}}$. If the current were **falling** at 30 A/s, the inductive part would be $-6$ V and $v = 14$ V.
+:::more **Two bills to pay at once:** the wire wants $Ri$ for the current that flows now, the field wants $L\,di/dt$ for its growth. The first is lost as heat, the second is stored.
+
+**Wrong turns**
+- Only 20 V (forgot L), or adding as vectors $\sqrt{20^2 + 6^2} = 20.9$: this is for sines in RMS values, not for one instant.
+- With falling current still adding.
+
+**Power at this instant:** $26\times5 = 130$ W: of it $25\times4 = 100$ W heat and 30 W going into the field ✓.
+
+**When is the total voltage zero?** If the current falls at 100 A/s: $20 - 20 = 0$: the coil then drives itself through a short: the freewheeling time of a converter.
 :::remember **v = Ri + L di/dt.**
 ```
 
@@ -247,6 +321,15 @@ $5\times10^{-3}\times2000 = 10$ V
 $10\times2000t = 20\,000\,t$ W
 :::answer
 $\ans{v = 10\ \text{V (constant)},\ p = 20\,000\,t\ \text{W}}$: the power grows in a straight line, up to 20 W at 1 ms.
+:::more **Where does the power go?** Into the magnetic field. Energy at 1 ms: $\frac12\times5\times10^{-3}\times2^2 = 0.01$ J; from the power graph: $\frac12\times10^{-3}\times20 = 0.01$ J ✓.
+
+**Wrong turns**
+- $p = $ constant because v is constant: the current grows.
+- Taking 2000 as the current: it is the slope (A/s). At 1 ms the current is 2 A.
+
+**And afterwards?** If the current falls back evenly: v = −10 V, p negative: the coil gives everything back. Over a full cycle an ideal coil uses nothing. That is the meaning of **reactive power**: energy going to and fro.
+
+**Watch the sign rule:** current rising: takes energy. Current falling: gives. The direction of the current does not matter.
 :::remember **p = L · i · di/dt.**
 ```
 
@@ -279,6 +362,15 @@ $3\times4 = 12$ Wb-turn
 $144\div6 = 24$ J
 :::answer
 $\ans{w = 24\ \text{J}}$ both ways ✓.
+:::more **The cart again:** mass → L, speed → i: $\frac12mv^2$ → $\frac12Li^2$. A cart at twice the speed has four times the energy: with 8 A: 96 J.
+
+**Wrong turns**
+- $\frac12\times3\times4 = 6$: square forgotten.
+- 48: ½ forgotten.
+
+**Three forms:** $\frac12Li^2 = \frac12\lambda i = \dfrac{\lambda^2}{2L}$: $\frac12\times12\times4 = 24$ ✓. The last one is useful when the **flux** is kept constant: then a larger L means less energy. The first one when the **current** is constant. This difference comes back in Machines with forces of magnets.
+
+**Where is the energy?** Not in the wire, but in the space around it: mostly in the air gap, if there is one.
 :::remember **½Li² = λ²/2L.**
 ```
 
@@ -309,6 +401,15 @@ $4\times3\times2 = 24$ J
 $2 + 12 + 24 = 38$ J
 :::answer
 $\ans{w = 38\ \text{J}}$: 36 J became heat and 2 J is still stored in the field.
+:::more **Why a third?** Heat goes with $i^2$, and the average of $t^2$ over a straight rise from 0 is $\frac13$ of the final value. As the volume of a pyramid is a third of the box.
+
+**Wrong turns**
+- $\frac12$ instead of $\frac13$: 18 J: total 44.
+- Adding the stored energy twice (at 3 s and again at 5 s): it is stored only once.
+
+**Check through the voltage:** during the rise $v = 3i + \frac23$; $\int vi\,dt = 12 + \frac23\times\frac12\times2\times3 = 12 + 2$ ✓. Flat part: $6\times2\times2 = 24$ ✓. Sum 38.
+
+**Change one thing:** if the question said "until the current is back to zero", the 2 J would come out again and turn into heat too. This type of question has been asked in GATE with a graph of the current.
 :::remember **Ramp heat: a third of I²RT.**
 ```
 
@@ -337,6 +438,17 @@ $2 + 3 = 5$ H
 $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2$ H
 :::answer
 $\ans{5\ \text{H in series, } 1.2\ \text{H in parallel}}$.
+:::more **Why like resistors?** In series the same current changes in both, each needs its own voltage: add. In parallel the same voltage pushes two carts: together they gain speed faster: smaller L.
+
+**Wrong turns**
+- Mixing with capacitors: there the **parallel** case adds.
+- Forgetting the words "not coupled": if the fields reach each other, $\pm2M$ comes in.
+
+**Check of size:** 1.2 H is smaller than the smaller one (2) ✓ and larger than half of it ✓.
+
+**Equal ones:** n equal coils in parallel: L/n.
+
+**How does the current divide** between parallel coils (both at zero at the start)? In inverse ratio: the 2 H coil gets $\frac35$, the 3 H one $\frac25$: as with resistors.
 :::remember **L like R. Only C is the other way round.**
 ```
 
@@ -362,6 +474,20 @@ $1$ J
 $\tfrac12\times10^{-4}\times64 = 3.2\times10^{-3}$ J
 :::answer
 $\ans{i = 2\ \text{A},\ v_C = 8\ \text{V},\ w_L = 1\ \text{J},\ w_C = 3.2\ \text{mJ}}$.
+:::more **Redraw!** Take a pencil and really draw the picture for t → ∞: a wire in place of L, a gap in place of C. What is left is a circuit for class 10. Most mistakes come from trying to do it in the head.
+
+**Wrong turns**
+- C as a short: then all current would go there: this is the picture for the **first** moment (t = 0+), not for the end.
+- $v_C = 12$ V: only if no current flowed through the 2 Ω.
+
+**The table for life**
+
+| | t = 0+ (from rest) | t → ∞ (DC) |
+|---|---|---|
+| L | open | short |
+| C | short | open |
+
+**Compare the energies:** 1 J against 3.2 mJ: at low voltages coils hold far more than small capacitors. With $v_C$ and $i_L$ you also have the starting values for the next switching.
 :::remember **DC at the end: L short, C open.**
 ```
 

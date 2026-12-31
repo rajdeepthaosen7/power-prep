@@ -115,6 +115,26 @@ $a_{11} = 1 + 2 = 3$, $a_{12} = 1 + 4 = 5$
 :::step Row 2: $i = 2$.
 $a_{21} = 2 + 2 = 4$, $a_{22} = 2 + 4 = 6$
 :::answer $\ans{A = \begin{bmatrix} 3 & 5 \\ 4 & 6 \end{bmatrix}}$
+:::more **Cinema tickets:** "row 2, seat 1": first the row, then the seat. $a_{21}$ and $a_{12}$ are two different seats.
+
+**Wrong turns**
+- i and j exchanged: 3, 4 / 5, 6: the transpose.
+- Counting from 0, as in Java: in maths it begins with 1.
+
+**What does the rule tell without writing it out?** Going one step right adds 2, one step down adds 1. For a 100 × 100 matrix the last entry is 300.
+
+**Sum of all entries** (a favourite GATE form): each i appears twice, each j twice: $2(1 + 2) + 2\times2(1 + 2) = 6 + 12 = 18$ ✓ (3 + 5 + 4 + 6).
+
+**Types you see in the rule**
+
+| rule | type |
+|---|---|
+| i + j, i·j | symmetric |
+| i − j | skew-symmetric |
+| 0 for i > j | upper triangular |
+| i·j | also rank 1 |
+
+**Here** $i + 2j$: neither symmetric nor skew.
 :::remember **First row, then column.**
 ```
 
@@ -177,6 +197,17 @@ $3 \times 2 + 4 \times 1 = 10$
 $3 \times 0 + 4 \times 5 = 20$
 :::answer $\ans{AB = \begin{bmatrix} 4 & 10 \\ 10 & 20 \end{bmatrix}}$
 Check $BA$ yourself: it is $\begin{bmatrix} 2 & 4 \\ 16 & 22 \end{bmatrix}$, which is different. Order matters.
+:::more **Shopping lists:** rows of A: what two people buy (1 pen and 2 books; 3 pens and 4 books). Columns of B: the prices in two shops. The product: who pays how much in which shop.
+
+**Wrong turns**
+- Box times box: 2, 0 / 3, 20: this is not the matrix product.
+- Column times row: gives BA.
+
+**Quick tests without the full product:** $|AB| = |A||B| = (-2)(10) = -20$: and $4\times20 - 10\times10 = -20$ ✓. Trace of AB = trace of BA: 24 = 24 ✓. Both tests kill wrong options in seconds.
+
+**What stays true?** $(AB)C = A(BC)$, $A(B + C) = AB + AC$, $(AB)^T = B^TA^T$: the order turns round. $AB = 0$ does **not** mean that one of them is 0.
+
+**How many multiplications?** For (m×n)(n×p): m·n·p: here 8. GATE asks for the best order of brackets with three matrices.
 :::remember **Row × column. AB ≠ BA.**
 ```
 
@@ -191,6 +222,20 @@ $1 + 4 + 9 = 14$
 row 1: $[1 \;\; 2 \;\; 3]$, row 2: $[2 \;\; 4 \;\; 6]$, row 3: $[3 \;\; 6 \;\; 9]$
 :::answer $\ans{x^Tx = 14}$ (the square of the length of $x$); $\ans{xx^T}$ is a $3 \times 3$ matrix whose rows are all multiples of one row.
 This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank topic.
+:::more **Two ways to multiply an arrow with itself:** one squeezes it to its length, the other spreads it out to a table.
+
+**Wrong turns**
+- Both 3 × 3, or both numbers.
+- $x\,x$: not possible: (3×1)(3×1).
+- "Rank 3, as it is 3 × 3".
+
+**The matrix $xx^T$ in a nutshell:** rank 1, determinant 0, symmetric, trace = 14 = $x^Tx$ ✓. Its eigenvalues: 14, 0, 0; the eigenvector to 14 is x itself: $xx^Tx = x(x^Tx) = 14x$. GATE has asked every one of these.
+
+**Two different vectors:** $xy^T$: also rank 1, trace = $y^Tx$.
+
+**With $I + xx^T$:** eigenvalues 15, 1, 1: determinant 15: one more favourite.
+
+**Backwards:** if you see a matrix whose rows are multiples of one row, write it as column × row: then all questions are done in the head.
 :::remember **(m×n)(n×p) = m×p. xᵀx is a number, xxᵀ a matrix of rank 1.**
 ```
 
@@ -233,6 +278,21 @@ $a_{ii} = 0^3 = 0$
 :::step Swap $i$ and $j$.
 $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$
 :::answer $\ans{A^T = -A}$: $A$ is **skew-symmetric**. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$.
+:::more **A tug of war table:** what i wins against j, j loses against i; against himself nobody wins: zeros on the diagonal.
+
+**Wrong turns**
+- Symmetric: true for $(i - j)^2$: even power.
+- Diagonal overlooked: a skew matrix must have zeros there.
+
+**What follows at once?** Order 3 is odd: $|A^T| = |-A| = (-1)^3|A|$: so |A| = −|A| = 0: singular. No calculation. (For even order the determinant is a perfect square.)
+
+**Eigenvalues:** zero or purely imaginary: here $0, \pm j\sqrt{1 + 64 + 1} = \pm j8.12$.
+
+**Every matrix is a sum of both:** $\frac12(A + A^T)$ symmetric, $\frac12(A - A^T)$ skew.
+
+**And $x^TAx = 0$** for every x, if A is skew: another line in GATE.
+
+**In our field:** the cross product $\vec\omega\times\vec r$ is just such a matrix.
 :::remember **a_ji = −a_ij and zeros on the diagonal → skew-symmetric.**
 ```
 
@@ -363,6 +423,26 @@ $3 \times (-4) = -12$
 :::step Add.
 $-4 + 1 - 12 = -15$
 :::answer $\ans{|A| = -15}$
+:::more **What is this number?** The volume of the box spanned by the three rows; minus: it is a mirror image.
+
+**Shorter way:** column 1 has a zero: $2(0 - 2) + 1(1\cdot1 - 3\cdot4) = -4 - 11 = -15$ ✓: only two small ones.
+
+**Wrong turns**
+- Middle sign forgotten: −17.
+- Small determinant turned: bc − ad.
+- Sarrus rule used for 4 × 4: works only for 3 × 3.
+
+**What changes the value?**
+
+| do | value |
+|---|---|
+| exchange two rows | sign turns |
+| row × k | × k |
+| whole matrix × k (3 × 3) | × k³ |
+| add a multiple of another row | nothing |
+| transpose | nothing |
+
+**So** $|2A| = 8\times(-15) = -120$; $|A^{-1}| = -\dfrac{1}{15}$; $|\text{adj}A| = |A|^2 = 225$: three questions from one number: the most frequent traps in this chapter.
 :::remember **Signs + − +.** Take the row with the most zeros.
 ```
 
@@ -396,6 +476,17 @@ Find $\begin{vmatrix} 1 & 0 & 0 & 0 \\ 100 & 1 & 0 & 0 \\ 100 & 200 & 1 & 0 \\ 1
 :::step Triangular: multiply the diagonal. $\fx{|A| = a_{11}a_{22}a_{33}a_{44}}$
 $1 \times 1 \times 1 \times 1$
 :::answer $\ans{|A| = 1}$. The big numbers below the diagonal do not matter.
+:::more **The big numbers are only make-up:** as soon as one looks for a product without a zero, only the diagonal is left.
+
+**Wrong turns**
+- 0: "so many zeros".
+- Calculating with 100 × 200 × 300: the examiner hopes you do.
+
+**This works for** upper triangular, lower triangular and diagonal, any size. And the eigenvalues of such a matrix are also just the diagonal entries: here 1, 1, 1, 1.
+
+**How is it used?** To find any large determinant: make zeros below the diagonal by adding rows (value unchanged), then multiply: this is what a computer does. Example: rows (1, 2), (3, 4): R₂ − 3R₁: (0, −2): 1 × (−2) = −2 ✓.
+
+**Block form:** $\begin{vmatrix} A & 0 \\ C & D \end{vmatrix} = |A||D|$: the same thought with blocks: worth looking for in 4 × 4 questions.
 :::remember **Triangular: only multiply the diagonal.**
 ```
 
@@ -409,6 +500,19 @@ $2 \times 6 - 3x = 0$
 :::step Solve.
 $12 = 3x$, $x = 4$
 :::answer $\ans{x = 4}$. Then row 1 is $\tfrac23$ of row 2.
+:::more **Same road, other scale:** (3, 6) and (2, 4): both say "the second is twice the first".
+
+**Without a determinant:** 6 is 2 × 3, so x = 2 × 2 = 4 ✓.
+
+**Wrong turns**
+- $2\times3 - 6x$: wrong diagonal.
+- x = −4: sign.
+
+**What does singular mean elsewhere?** No inverse; rank below 2; one eigenvalue is zero; $Ax = 0$ has solutions other than 0; $Ax = b$ has none or endless many. Five sentences for the same fact: GATE changes the words.
+
+**With a parameter in the diagonal:** $\begin{vmatrix} 2 - x & 3 \\ 1 & 4 - x \end{vmatrix} = 0$: $x^2 - 6x + 5 = 0$: x = 1, 5: these are just the eigenvalues.
+
+**In networks:** a singular matrix means: one equation was written twice, or a loop of ideal voltage sources.
 :::remember **|A| = 0.**
 ```
 
@@ -450,6 +554,20 @@ $\begin{bmatrix} 6 & -7 \\ -2 & 4 \end{bmatrix}$
 $\begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}$
 :::answer $\ans{A^{-1} = \begin{bmatrix} 0.6 & -0.7 \\ -0.2 & 0.4 \end{bmatrix}}$
 Check: row 1 of $A$ times column 1 of $A^{-1}$: $4(0.6) + 7(-0.2) = 2.4 - 1.4 = 1$.
+:::more **Undo:** A maps (1, 0) to (4, 2). The inverse must bring (4, 2) back: $0.6\times4 - 0.7\times2 = 1$, $-0.2\times4 + 0.4\times2 = 0$ ✓.
+
+**Wrong turns**
+- Swapping the wrong pair or changing the wrong signs: remember: **diagonal changes places, the others change signs**.
+- Forgetting to divide by 10.
+- Taking 1/4, 1/7 and so on, box by box.
+
+**Check by determinant:** $0.6\times0.4 - 0.7\times0.2 = 0.1 = \dfrac{1}{10}$ ✓.
+
+**Use:** $4x + 7y = 1$, $2x + 6y = 3$: $x = 0.6 - 2.1 = -1.5$, $y = -0.2 + 1.2 = 1$.
+
+**In control and networks** this 2 × 2 rule is needed daily: $(sI - A)^{-1}$, Z from Y parameters: $z_{11} = \dfrac{y_{22}}{\Delta y}$: exactly the exchanged diagonal!
+
+**Rules:** $(AB)^{-1} = B^{-1}A^{-1}$, $(A^T)^{-1} = (A^{-1})^T$.
 :::remember **Swap the diagonal, change the two signs, divide by |A|.**
 ```
 
@@ -472,6 +590,18 @@ $\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}$
 $\begin{bmatrix} 0.5 & 0.5 & -0.5 \\ -0.5 & 0.5 & -0.5 \\ 0 & 0 & 1 \end{bmatrix}$
 :::answer $\ans{S^{-1} = \tfrac12\begin{bmatrix} 1 & 1 & -1 \\ -1 & 1 & -1 \\ 0 & 0 & 2 \end{bmatrix}}$
 Check row 1 of $S$ times column 3 of $S^{-1}$: $1(-0.5) + (-1)(-0.5) + 0(1) = 0$, as it should be (off-diagonal of $I$).
+:::more **Two shorter ways**
+- **Equations:** $x - y = p$, $x + y + z = q$, $z = r$: so $x + y = q - r$: $x = \frac12(p + q - r)$, $y = \frac12(-p + q - r)$ ✓: rows of the inverse can be read off. With so many zeros this is fastest.
+- **Options:** multiply one row of S with one column of each option: usually one check decides.
+
+**Wrong turns**
+- Transpose forgotten: (1, −1, 0) as first row.
+- Signs of the chessboard: + − + / − + − / + − +.
+- |S| from the wrong row: always the one with most zeros.
+
+**What if only one element is asked?** $(A^{-1})_{ij} = \dfrac{C_{ji}}{|A|}$: for row 1, column 3 one needs only $C_{31} = -1$: −0.5 ✓: one small determinant instead of nine. GATE often asks just this.
+
+**Check by determinant:** $|S^{-1}| = \frac12$ ✓.
 :::remember **A⁻¹ = (cofactors)ᵀ/|A|.** Don''t forget the transpose.
 ```
 
@@ -485,6 +615,20 @@ $|A| = 0$, no inverse
 :::step (B): expand along column 1: $1(4 \cdot 4 - 2 \cdot 2) + 1(4 \cdot 2 - 8 \cdot 4)$.
 $12 + (8 - 32) = -12$
 :::answer $\ans{\text{(B) has an inverse}}$ ($|B| = -12 \ne 0$). Look for a row that is a multiple of another before you expand.
+:::more **Twins in the class:** if two rows say the same, the class knows less than it seems.
+
+**Wrong turns**
+- Row 3 of (B) = (1, 2, 4) and row 1 = (1, 4, 8): "half": true for the last two, but not for the first: look at **all** entries.
+- Only looking at rows: columns count too: in (A) and (B) column 3 is not a multiple of column 2: (4, 4, 2) and (8, 2, 4) ✓.
+
+**Signs of singularity to see at a glance**
+- a row or column of zeros
+- one row a multiple of another
+- one row = sum of two others (as in 1 2 3 / 4 5 6 / 7 8 9: middle = mean)
+- each row sums to zero: then $A\,[1, 1, 1]^T = 0$
+- skew-symmetric of odd order
+
+**The last but one** is the case for every nodal matrix before earthing one node: that is why the Y-bus without a reference has no inverse.
 :::remember **|A| ≠ 0 ⇔ inverse exists.**
 ```
 
@@ -598,6 +742,23 @@ $[0 \;\; 0 \;\; 0]$
 :::step Count the non-zero rows: $[1 \;\; 2 \;\; 3]$ and $[0 \;\; 0 \;\; 1]$.
 2
 :::answer $\ans{r(A) = 2}$. So $|A| = 0$ too.
+:::more **Witnesses in court:** three speak, but the third only repeats what the first two said: two real statements.
+
+**Wrong turns**
+- "(2, 4) is twice (1, 2), so rank 1": the third column breaks it: 7 ≠ 6.
+- Counting rows before the clearing is finished.
+
+**See it at once:** row 3 = row 1 + row 2: (3, 6, 10) ✓: so at most 2; rows 1 and 2 are not multiples: exactly 2.
+
+**Column view:** column 2 = 2 × column 1: also one lost ✓: row rank = column rank, always.
+
+**What is lost?** Nullity = 3 − 2 = 1: one direction is pressed to zero: $x = [-2, 1, 0]^T$: test: −2 + 2 = 0 ✓ in every row.
+
+**Rules for GATE**
+- $r(AB) \le$ the smaller of both
+- $r(A^TA) = r(A)$
+- $r(A + B) \le r(A) + r(B)$
+- m × n matrix: at most the smaller of m, n.
 :::remember **Rank = rows not all zero after the clearing.**
 ```
 
@@ -611,6 +772,17 @@ $|M| = 1 + 1 = 2$
 :::step $|M| \ne 0$, so the matrix is full rank.
 $r = 3$
 :::answer $\ans{r(M) = 3}$
+:::more **Two at a time:** each row says "the sum of the two others": no one repeats another.
+
+**A clever look:** M = J − I with J = all ones. J has eigenvalues 3, 0, 0; so M has 2, −1, −1: product 2 ✓: rank 3. The same for any size n: eigenvalues n − 1 and −1.
+
+**Wrong turns**
+- "Zeros on the diagonal, so singular": no: true for skew-symmetric ones of odd order: here the matrix is symmetric.
+- If the determinant is 0, answering 0 or 1: then look for a 2 × 2 piece that is not 0: rank 2.
+
+**Order of work:** square matrix: determinant first. Not square: rows clearing. With a parameter: determinant = 0 gives the special values; then test each of them.
+
+**Change one thing:** 1 instead of the first 0: rows (1, 1, 1), (1, 0, 1), (1, 1, 0): determinant 1: still 3.
 :::remember **|A| ≠ 0 → full rank.**
 ```
 
@@ -669,6 +841,19 @@ $r(A) = 2$, $r(A|b) = 3$: none
 :::step If $\lambda = 3$ and $\mu = 14$: last row is all zero.
 $r = 2 < 3$: infinite
 :::answer Unique when $\ans{\lambda \ne 3}$; no solution when $\lambda = 3, \mu \ne 14$; infinitely many when $\lambda = 3, \mu = 14$.
+:::more **Three planes in a room:** they meet in one point (unique), or like the pages of a book in one line (endless), or like a tent without a common point (none).
+
+**Wrong turns**
+- λ = 3 → "infinite" at once: the right side decides.
+- μ = 14 alone: with λ ≠ 3 still unique.
+
+**See it directly:** for λ = 3 the third equation has the same left side as the second: then the right sides must agree too: 14 ✓. So look for equal left sides first.
+
+**The endless solutions:** z = t, y = 8 − 2t, x = t − 2: a line: one free number. Test t = 3: 1 + 2 + 3 = 6 ✓, 1 + 4 + 9 = 14 ✓.
+
+**With b = 0 (homogeneous):** never "none": x = 0 is always there. Other solutions exist only if |A| = 0.
+
+**In power systems:** more measurements than unknowns: usually no exact solution: least squares: state estimation.
 :::remember **0 = 0: endless. 0 = number: none. Else: one.**
 ```
 
@@ -684,6 +869,17 @@ $r(A|b) = 2$
 :::step Equal ranks, but $2 < 3$.
 $3 - 2 = 1$ free variable
 :::answer $\ans{\text{Infinitely many solutions for any } b_1, b_2}$.
+:::more **Two planes in a room** that are not parallel: they meet in a line: endless many points.
+
+**Wrong turns**
+- "2 equations, 3 unknowns: always endless": not if the planes are parallel: (1, 2, 2 | 1) and (2, 4, 4 | 5): none.
+- "It depends on b₁ and b₂": only if the rank of A were less than 2.
+
+**What can one say in general?** Fewer equations than unknowns: **never** unique: none or endless. More equations: anything is possible. Rank of A = number of rows: always solvable, for every b.
+
+**A solution to try:** z = 0: x + 2y = b₁, 5x + y = b₂: $x = \dfrac{2b_2 - b_1}{9}$, $y = \dfrac{5b_1 - b_2}{9}$. Then add t × (4, 7, −9) (cross product of the rows): all solutions.
+
+**Check of the direction:** 4 + 14 − 18 = 0 ✓, 20 + 7 − 27 = 0 ✓.
 :::remember **Free variables = n − rank.**
 ```
 
@@ -699,6 +895,25 @@ $[0 \;\; 0 \,|\, 1]$
 :::step This row says $0 = 1$.
 $r(A) = 1$, $r(A|b) = 2$
 :::answer $\ans{\text{No solution}}$ (two parallel lines). If the second right-hand side were 6, the lines would be the same and there would be infinitely many solutions.
+:::more **Two receipts:** 1 tea and 2 samosas: 3 coins; 2 teas and 4 samosas: 7 coins. One of them is wrong: no price fits.
+
+**Wrong turns**
+- "|A| = 0: endless": |A| = 0 only excludes "unique".
+- Subtracting only the left side.
+
+**Proportions tell all for 2 × 2:**
+
+| $\dfrac{a_1}{a_2}, \dfrac{b_1}{b_2}, \dfrac{c_1}{c_2}$ | |
+|---|---|
+| first two differ | one point |
+| first two equal, third differs | none |
+| all equal | endless |
+
+Here $\frac12, \frac12, \frac37$: none ✓.
+
+**What does the computer say?** With rounding |A| is perhaps $10^{-16}$: it gives huge numbers instead of an error: "ill-conditioned". A practical person looks at the lines: nearly parallel: do not trust the result.
+
+**Best compromise** (least squares) exists: x + 2y = 3.4: both slightly wrong.
 :::remember **r(A) < r(A|b) → no solution.**
 ```
 
@@ -802,6 +1017,17 @@ $\lambda^2 + 2\lambda - 35 = 0$
 :::step Factor: two numbers with product $-35$ and sum $2$.
 $(\lambda + 7)(\lambda - 5) = 0$
 :::answer $\ans{\lambda = -7 \text{ and } 5}$. Check: $-7 + 5 = -2$ and $(-7)(5) = -35$.
+:::more **A number riddle:** sum −2, product −35: one plus, one minus; 5 and 7.
+
+**Wrong turns**
+- 7 and −5: sum +2: sign: always test the **sum**.
+- $\lambda^2 - 2\lambda - 35$: minus trace: −(−2) = +2.
+
+**What can be read without solving?** Determinant negative: two real eigenvalues with different signs: in control: a saddle: unstable. Both plus: determinant > 0 and trace > 0. Both in the left half: trace < 0 and determinant > 0: the stability test for every 2 × 2 state matrix.
+
+**Discriminant:** $T^2 - 4D = 4 + 140 = 144$: root 12: $\dfrac{-2\pm12}{2}$ ✓. If negative: a pair of complex numbers.
+
+**Then all else follows:** A²: 49 and 25; A⁻¹: −1/7 and 1/5; A + 3I: −4 and 8.
 :::remember **Sum = trace, product = determinant.**
 ```
 
@@ -820,6 +1046,20 @@ $x = [1, 1]^T$
 $x = [1, -2]^T$
 :::answer $\ans{\lambda = 5: [1, 1]^T}$ and $\ans{\lambda = 2: [1, -2]^T}$.
 Check: $A[1, 1]^T = [5, 5]^T = 5[1, 1]^T$.
+:::more **A sheet of rubber:** most arrows turn when it is stretched; two directions do not: along (1, 1) five times longer, along (1, −2) twice.
+
+**Quick look:** each row sums to 5: so (1, 1) belongs to λ = 5 at once. The other: trace − 5 = 2.
+
+**Wrong turns**
+- (1, 2) instead of (1, −2): put it back: $A(1, -2) = (2, -4)$ ✓.
+- The zero vector: never an eigenvector.
+- "The eigenvector is unique": any multiple is right: (2, −4), (−1, 2): compare **ratios** with the options.
+
+**The second row of A − λI** must say the same as the first: for λ = 5: (2, −2) ✓: a test that λ is right.
+
+**Are they square to each other?** 1 − 2 = −1: no: only a symmetric matrix promises this.
+
+**What for?** $e^{At}$, the natural movements of a circuit: each eigenvector is a pattern that dies or grows by itself with its own λ.
 :::remember **|A − λI| = 0, then (A − λI)x = 0.**
 ```
 
@@ -839,6 +1079,18 @@ $\lambda^3 + 4\lambda^2 + 3\lambda = 0$
 :::step Factor.
 $\lambda(\lambda + 1)(\lambda + 3) = 0$
 :::answer $\ans{\lambda = 0, -1, -3}$
+:::more **A matrix with a visible equation:** the last row holds the coefficients with minus, from behind: $\lambda^3 + 4\lambda^2 + 3\lambda + 0$ ✓: no calculation: every companion matrix (state space, controllable form) can be read so.
+
+**Wrong turns**
+- Signs from the last row taken as they are: $\lambda^3 - 4\lambda^2 - 3\lambda$.
+- Eigenvalues from the diagonal: 0, 0, −4: only for triangular matrices.
+- Root 0 forgotten after dividing by λ.
+
+**Meaning:** the system $\dfrac{1}{s(s + 1)(s + 3)}$: an integrator and two time constants: not asymptotically stable because of the 0.
+
+**Eigenvectors too for free:** $[1, \lambda, \lambda^2]^T$: for −1: (1, −1, 1); test: $A(1, -1, 1) = (-1, 1, -1)$ ✓.
+
+**Zero as eigenvalue** ⟺ determinant 0 ⟺ rank below 3: here 2.
 :::remember **λ³ − (trace)λ² + (minors)λ − |A| = 0.**
 ```
 
@@ -898,6 +1150,20 @@ $4 + 6 + 4 = 14$
 :::step A polynomial in $A$ keeps the eigenvectors.
 $x_1$ and $x_2$
 :::answer $\ans{2 \text{ and } 14}$, with the same eigenvectors $x_1$ and $x_2$.
+:::more **A one-way glass:** seen along x₁ the whole matrix is only the number 1: so B is only $1 - 3 + 4$.
+
+**Wrong turns**
+- 4I counted as nothing: −2 and 10.
+- New eigenvectors calculated: they stay.
+- $\lambda^2 - 3\lambda + 4$ mistaken for the characteristic equation of A: that is $\lambda^2 + \lambda - 2 = 0$.
+
+**So the determinant of B:** 28; trace 16. Without knowing one element of A!
+
+**Works for** powers, inverse, $e^A$: 1 → e, −2 → $e^{-2}$. The transposed matrix keeps the eigenvalues, but not the vectors.
+
+**Shorten with Cayley-Hamilton:** $A^2 = -A + 2I$: B = −4A + 6I: at 1: 2, at −2: 14 ✓.
+
+**A trap:** eigenvalues of A + C for two **different** matrices are not the sums: only if they share the eigenvectors.
 :::remember **f(A) has eigenvalues f(λ), same vectors.**
 ```
 
@@ -911,6 +1177,19 @@ $16 = 5 + 2\lambda_1\lambda_2$
 :::step Solve.
 $\lambda_1\lambda_2 = 5.5$
 :::answer $\ans{|A| = 5.5}$
+:::more **The identity from school:** $(a + b)^2 = a^2 + 2ab + b^2$: knows sum and sum of squares: gives the product.
+
+**Wrong turns**
+- $\text{tr}(A^2) = (\text{tr}A)^2 = 16$: false: trace is no product rule.
+- $\frac{16 + 5}{2}$: sign.
+
+**What are the eigenvalues?** $\lambda^2 - 4\lambda + 5.5 = 0$: discriminant −6: $2\pm j1.22$: complex: and the sum of their squares is still 5 ✓: so do not be surprised.
+
+**By Cayley-Hamilton:** $A^2 = 4A - |A|I$; trace: $5 = 16 - 2|A|$ ✓: the same in one line, and the best way to remember it: $|A| = \dfrac{(\text{tr}A)^2 - \text{tr}(A^2)}{2}$.
+
+**For 3 × 3** the same expression gives the sum of the diagonal minors, not the determinant.
+
+**tr(AᵀA)** is something else: the sum of the squares of all elements.
 :::remember **tr(A²) = λ₁² + λ₂².**
 ```
 
@@ -928,6 +1207,18 @@ $\begin{bmatrix} -1 & -2 \\ 1 & 4 \end{bmatrix}$
 :::step $(PD)P^{-1}$: row 1: $[-2 + 2, \; -1 + 2]$; row 2: $[2 - 4, \; 1 - 4]$.
 $\begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}$
 :::answer $\ans{A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}}$. Quick check in an exam: trace $= -3 = (-1) + (-2)$ and determinant $= 2 = (-1)(-2)$. Then test one eigenvector.
+:::more **Two facts per eigenvector, four unknowns:** one can also solve directly: A = (a, b / c, d): $a - b = -1$, $a - 2b = -2$ → b = 1, a = 0; $c - d = 1$, $c - 2d = 4$ → d = −3, c = −2 ✓: without any inverse: often faster.
+
+**Wrong turns**
+- $P^{-1}DP$: wrong order.
+- Eigenvectors as rows.
+- Order in D not the same as in P.
+
+**Options:** trace −3, determinant 2: often two options pass: then test (1, −1): row 1: 0 − 1 = −1 ✓.
+
+**Again a companion matrix:** $\lambda^2 + 3\lambda + 2$: and its eigenvectors (1, λ) ✓: once you know this, you see the answer.
+
+**What is it for?** $A^{10} = PD^{10}P^{-1}$; $e^{At} = Pe^{Dt}P^{-1}$: the matrix is taken apart into independent single lanes: decoupled equations: the same thought as symmetrical components in power systems.
 :::remember **A = PDP⁻¹.** In the exam test the options by trace and determinant.
 ```
 
@@ -947,6 +1238,18 @@ $(\lambda + 1)(\lambda^2 + 5\lambda + 6) = 0$
 :::step Factor the quadratic.
 $\lambda = -1, -2, -3$
 :::answer Sizes 1, 2, 3, so the ratio is $\ans{3}$.
+:::more **Coefficients 1, 6, 11, 6:** nearly a signature: (λ + 1)(λ + 2)(λ + 3): know it by sight: examiners use it often. With minus signs: 1, 2, 3.
+
+**Wrong turns**
+- "Largest" is −1 and "smallest" −3: ratio 1/3: the question asks by size.
+- Sign of the last term: $-|A| = +6$.
+- Minor of the middle: rows and columns 1 and 3: $0\cdot5 - (-1)(-6) = -6$ ✓.
+
+**Test for −1 without the equation:** A + I: rows (1, 1, −1), (−6, −10, 6), (−6, −11, 6): column 3 = −column 1: determinant 0 ✓.
+
+**What does the ratio tell?** How different the time constants are: 1 s, 0.5 s, 0.33 s. If it is very large (1000), the system is "stiff": simulation needs tiny steps: a point for numerical methods.
+
+**For symmetric positive matrices** the ratio is the condition number: how much errors grow.
 :::remember **Try ±1, ±2, ±3 first.**
 ```
 
@@ -1039,6 +1342,19 @@ $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \
 :::step $\fx{A^2 = (\text{tr}A)A - |A|I}$
 $A^2 = 5A + 2I$
 :::answer $\ans{A^2 = 5A + 2I}$. Check one element: $(A^2)_{11} = 1 + 6 = 7$ and $5 \cdot 1 + 2 = 7$.
+:::more **A matrix knows its own law:** A² never brings anything new: it is made of A and I. Like $j^2 = -1$: all powers of j fall back to 1 and j.
+
+**Wrong turns**
+- $A^2 = 5A - 2I$: $-|A| = +2$.
+- Writing "+2" without I: a number cannot be added to a matrix.
+
+**Full check:** A² = (7, 10 / 15, 22); 5A + 2I = (7, 10 / 15, 22) ✓.
+
+**Inverse as a gift:** $A^2 - 5A - 2I = 0$ → times $A^{-1}$: $A^{-1} = \frac12(A - 5I)$ = (−2, 1 / 1.5, −0.5) ✓.
+
+**When is it worth it?** For A² itself direct multiplying is as quick. From A³ on, or if only α and β are asked, or if the matrix is not given at all, this is the way.
+
+**For which matrices?** Every square one, also with complex or equal eigenvalues.
 :::remember **A² = (tr)A − |A|I.**
 ```
 
@@ -1056,6 +1372,17 @@ $A^3 = -5A^2 - 6A$
 :::step Put in $A^2$.
 $A^3 = -5(-5A - 6I) - 6A = 25A + 30I - 6A$
 :::answer $\ans{A^3 = 19A + 30I}$
+:::more **A staircase down:** each A² is changed for A and I; so the powers never grow.
+
+**Wrong turns**
+- $-5\times-6I$ = +30I, not −30.
+- $-6A$ forgotten: 25A.
+
+**Second way as a check** (eigenvalues −2, −3): $\lambda^3 = \alpha\lambda + \beta$: $-8 = -2\alpha + \beta$, $-27 = -3\alpha + \beta$: α = 19, β = 30 ✓: often even quicker.
+
+**A table of steps:** if $A^n = pA + qI$, then $A^{n+1} = (pT + q)A - pD\,I$ with trace T and determinant D: here: (−5, −6) → ((−5)(−5) − 6, 5 × 6) = (19, 30) ✓ → next (−65, −114). Simple to do in the head.
+
+**Check one element:** $A^3_{22}$: 19 × 0 + 30 = 30. Directly: A² = (19, 15 / −10, −6); row 2 of A² times column 2 of A: (−10)(−3) + (−6)(0) = 30 ✓.
 :::remember **Powers fall down to A and I.**
 ```
 
@@ -1075,6 +1402,19 @@ $-511 = -\alpha$, so $\alpha = 511$
 :::step Back into the first.
 $\beta = -1 + 511 = 510$
 :::answer $\ans{A^9 = 511A + 510I}$. This trick works for any power when the eigenvalues are distinct.
+:::more **Two photos fix a straight line:** $\lambda^9$ is a wild curve, but the matrix looks at it only in two places, −1 and −2. A line through these two points does the same.
+
+**Wrong turns**
+- $(-2)^9 = +512$: odd power: minus.
+- $(-1)^9 = -1$ ✓.
+
+**Test with λ = −2:** $511\times(-2) + 510 = -512$ ✓.
+
+**If both eigenvalues are equal** (say 2, 2): only one point: take also the slope: $n\lambda^{n-1} = \alpha$.
+
+**The same with e:** $e^{At} = \alpha A + \beta I$, with $e^{-t} = -\alpha + \beta$, $e^{-2t} = -2\alpha + \beta$: $\alpha = e^{-t} - e^{-2t}$, $\beta = 2e^{-t} - e^{-2t}$: the state transition matrix in three lines, without Laplace: strongly recommended for control.
+
+**For 3 × 3:** $\alpha A^2 + \beta A + \gamma I$ and three equations.
 :::remember **λⁿ = αλ + β for each λ.**
 ```
 
@@ -1090,6 +1430,21 @@ $P(P^2 + P + 2I) = -I$
 :::step Multiply both sides by $P^{-1}$ on the left.
 $P^2 + P + 2I = -P^{-1}$
 :::answer $\ans{P^{-1} = -(P^2 + P + 2I)}$
+:::more **Take away one A from each term:** $P^3 \to P^2$, $P \to I$, $I \to P^{-1}$: that is all "multiply by $P^{-1}$" means.
+
+**Wrong turns**
+- Minus lost: $P^2 + P + 2I$: always in the options.
+- $2P \to 2$: without I.
+
+**When does it not work?** If the constant term is 0: then |P| = 0: no inverse ✓ fits.
+
+**Determinant from the equation:** for 3 × 3: constant = −|P|: |P| = −1. And trace = −1, sum of minors 2.
+
+**Test with a number:** for each eigenvalue: $\dfrac1\lambda = -(\lambda^2 + \lambda + 2)$: multiply by λ: the equation itself ✓.
+
+**Higher:** $P^{-2} = -(P + I + 2P^{-1})$: again one step down.
+
+**This saves** the whole calculation of cofactors: in GATE the matrix itself is not even given.
 :::remember **Multiply by P⁻¹.**
 ```
 
@@ -1111,6 +1466,15 @@ $6A^{-1} = A^2 - 6A + 11I$
 :::step So $c = -6$, $d = 11$.
 $c + d = 5$
 :::answer $\ans{c + d = 5}$
+:::more **Hidden Cayley-Hamilton:** whenever A⁻¹ stands beside A² and A, it is the characteristic equation divided by A.
+
+**Wrong turns**
+- c = +6: moved across with the wrong sign: $A^3 - 6A^2 + 11A = 6I$; times $A^{-1}$: $A^2 - 6A + 11I = 6A^{-1}$ ✓: nothing crosses.
+- Determinant 6 checked with the 6 in the question ✓: a sign that one is on the right way.
+
+**Block look:** first row and column stand alone: eigenvalue 1; the block (4, −2 / 1, 1): trace 5, determinant 6: 2 and 3. So 1, 2, 3: sum 6, pairs 2 + 3 + 6 = 11, product 6 ✓: all three numbers in ten seconds.
+
+**Quickest of all:** put in an eigenvalue: λ = 1: $6 = 1 + c + d$: c + d = 5 at once! The question asks just for this sum.
 :::remember **c = −trace, d = minors.**
 ```
 
@@ -1170,6 +1534,17 @@ $0$
 :::step Lengths: $\|u\| = \sqrt3$, not 1.
 not orthonormal
 :::answer $\ans{\text{Orthogonal (but not orthonormal)}}$
+:::more **Three equal forces at 120°:** they cancel: $1 + a + a^2 = 0$: just the balanced three-phase system! u is the zero sequence, v a rotating sequence: they are orthogonal: that is why symmetrical components can be calculated separately.
+
+**Wrong turns**
+- Without conjugate for complex vectors: $v^Tv = 1 + a^2 + a^4 = 1 + a^2 + a = 0$: a vector with length 0? With conjugate: $1 + 1 + 1 = 3$ ✓: so the bar is necessary.
+- Orthonormal: both lengths are √3.
+
+**Make it orthonormal:** divide by √3: with this factor the transformation keeps the power: $V^{abc}I^{abc*}$ = the same in sequences.
+
+**Rules for a:** $a^3 = 1$, $a^4 = a$, $1/a = a^2 = a^*$, $a - a^2 = j\sqrt3$.
+
+**Real orthogonal matrix:** $Q^TQ = I$: length and angle stay, |Q| = ±1, |λ| = 1.
 :::remember **1 + a + a² = 0.** Orthonormal also needs length 1.
 ```
 
@@ -1183,6 +1558,21 @@ $w = [1, 2, 3]^T$
 :::step Any non-zero multiple also works, for example $[2, 4, 6]^T$.
 same direction
 :::answer $\ans{[1, 2, 3]^T}$ (or any multiple of it).
+:::more **A table top and its leg:** the leg is the normal: it stands square to every line on the top.
+
+**Why?** Two points in the plane: $w^Tx_1 = 1$, $w^Tx_2 = 1$: subtract: $w^T(x_1 - x_2) = 0$: w is square to every direction in the plane ✓.
+
+**Wrong turns**
+- [1, 1, 1] or [1, ½, ⅓]: the latter are the points where the axes are cut.
+- "It depends on the 1": the right side only moves the plane.
+
+**Next question: distance from the origin:** $\dfrac{1}{|w|} = \dfrac{1}{\sqrt{14}} = 0.267$. For a point p: $\dfrac{|w^Tp - 1|}{|w|}$.
+
+**Angle between two planes** = angle between their normals.
+
+**Compare with the gradient:** $f = x + 2y + 3z$: ∇f = (1, 2, 3) ✓: the same rule as for curved surfaces in vector calculus.
+
+**In machine learning** w is the weight vector of a dividing plane.
 :::remember **wᵀx = c: normal is w.**
 ```
 
@@ -1223,6 +1613,20 @@ $\begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}$
 :::step Check: row 1 times $u$: $\tfrac{16}{5} + \tfrac{9}{5}$; row 2: $-\tfrac{12}{5} + \tfrac{12}{5}$.
 $[5, 0]^T$
 :::answer $\ans{A = \begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}}$
+:::more **A compass needle** from 36.9° to 0°: turned clockwise by 36.9°.
+
+**Wrong turns**
+- Counter-clockwise matrix: gives (7/5, 24/5): turned to 73.7°.
+- $\sin = \frac45$.
+- Another matrix also gives (5, 0): the mirror $\begin{bmatrix} 4/5 & 3/5 \\ 3/5 & -4/5 \end{bmatrix}$: determinant −1: not a rotation: test the determinant: +1 ✓.
+
+**Which sign where?** Test with (1, 0): counter-clockwise by a small angle must give (cos, plus sin): so the plus stands at the bottom left. Clockwise: minus there ✓.
+
+**Back:** transpose = inverse.
+
+**Eigenvalues:** $\cos\theta \pm j\sin\theta = e^{\pm j\theta}$: complex: no real direction stays: clear for a rotation.
+
+**Where you meet it:** Park transformation of machines: a, b axes turned into d, q: this very matrix with θ = ωt.
 :::remember **Clockwise: [cos sin; −sin cos].**
 ```
 
@@ -1244,6 +1648,20 @@ two perpendicular directions
 :::step Along $[1, 1]$ distances are stretched 4 times, so $x$ needs length $\tfrac14$; along $[1, -1]$, length $\tfrac12$.
 semi-axes $\tfrac14$ and $\tfrac12$
 :::answer $\ans{\text{An ellipse with its minor axis along } (1, 1)}$ and its major axis along $(1, -1)$.
+:::more **Looking for the cookie before baking:** along (1, 1) the dough grows four times: so there the start is only ¼ long.
+
+**Wrong turns**
+- Major axis along (1, 1): true for the picture of the circle **under** P (axes 4 and 2), not for the starting points.
+- Half axes 4 and 2.
+- Axes along x and y: only if P is diagonal.
+
+**Written out:** $x^TP^TPx = 1$: $10x^2 + 12xy + 10y^2 = 1$. Test on (1, 1)/√2 · ¼: x = y = 0.1768: $32\times0.03125 = 1$ ✓.
+
+**Area:** $\pi\times\frac14\times\frac12 = \dfrac\pi8 = \dfrac{\pi}{|P|}$ ✓: the determinant is the factor of the area.
+
+**If P is not symmetric** take the eigenvalues of $P^TP$ (singular values): the same picture.
+
+**In control** such ellipses are the lines of equal Lyapunov function.
 :::remember **Half axis = 1/λ along each eigenvector.**
 ```
 
@@ -1266,6 +1684,26 @@ $[2, \; 1]$
 :::step Row 2: $[4 \cdot 1 + (-3) \cdot 0, \;\; 4 \cdot 0.5 + (-3) \cdot 1]$.
 $[4, \; -1]$
 :::answer $\ans{LU = A}$: yes (this is the Crout form). In an exam, multiply each option out; only the right one gives back $A$.
+:::more **Two easy jobs instead of a hard one:** $Ax = b$: first $Ly = b$ from above, then $Ux = y$ from below. For each new b only this: that is why load-flow programs use LU.
+
+**Wrong turns**
+- Comparing only the first row: both kinds agree there or not: multiply all.
+- UL instead of LU: order.
+
+**Two customs**
+
+| | ones on the diagonal of |
+|---|---|
+| Crout | U (as here) |
+| Doolittle | L |
+
+Doolittle for this A: L = (1, 0 / 2, 1), U = (2, 1 / 0, −3) ✓: from R₂ − 2R₁.
+
+**Determinant for free:** 2 × (−3) = −6 ✓ (−2 − 4).
+
+**When does it fail?** If a zero comes to the diagonal: exchange rows first (pivoting).
+
+**For symmetric positive matrices:** $A = LL^T$ (Cholesky): half the work.
 :::remember **L lower, U upper, LU = A.**
 ```
 

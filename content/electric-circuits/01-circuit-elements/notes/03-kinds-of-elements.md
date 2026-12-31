@@ -46,6 +46,15 @@ $v_R = R\times0 = 0$
 $v = v_N + v_R = 0 + 0 = 0$
 :::answer
 Both $v = 0$ and $i = 0$: the combination is $\ans{\text{a nullator}}$. Not an open circuit (an open allows any voltage) and not a short (a short allows any current).
+:::more **What is a nullator good for?** It looks like a useless toy: no voltage and no current at the same time. But look at the input of an ideal op-amp: no voltage between + and − (virtual short) **and** no current into them. That is exactly a nullator. So you know it already.
+
+**Wrong turns**
+- "0 V, so it is a short": a short lets any current through. A nullator does not.
+- "0 A, so it is open": an open gap may have any voltage.
+
+**In parallel instead:** nullator beside R: the nullator makes $v = 0$; then the resistor has no current; and the nullator none: again $v = 0$, $i = 0$: a nullator. So it wins in both cases.
+
+**As points on the v-i graph:** short: the whole i axis. Open: the whole v axis. Nullator: only the **origin**, one single point.
 :::remember **Open: only i = 0. Short: only v = 0. Nullator: both.**
 ```
 
@@ -83,6 +92,15 @@ $v = 5\times2 + 2 = 12$ V
 $2\times7 = 14 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass through the origin ($v = 2$ V at $i = 0$).
+:::more **A straight line, and still not linear?** In school we call $y = 5x + 2$ a linear equation. In circuit theory the word is stricter: the line must pass through the **origin**. Reason: the test is "double the cause, double the effect", and the fixed 2 V does not double.
+
+**Wrong turns**
+- "It is straight, so linear." The favourite trap in objective papers.
+- Testing only with 0: always test with two values.
+
+**What is this element really?** A 5 Ω resistor in series with a 2 V battery. The resistor is linear, the battery is what spoils it. Such a thing is called *incrementally linear*: **changes** behave linearly: 1 A more gives 5 V more, always.
+
+**Superposition** also fails: $v(1) + v(2) = 7 + 12 = 19$, but $v(3) = 17$. The 2 V were counted twice.
 :::remember **Linear: a straight line through the origin.**
 ```
 
@@ -104,6 +122,15 @@ $v = 3\times4 = 12$ V
 $2\times3 = 6 \ne 12$
 :::answer
 $\ans{\text{Not linear}}$: doubling the current makes the voltage four times, not two times.
+:::more **What does it mean in practice?** For such an element one cannot speak of "its resistance": at 1 A it is $3/1 = 3\ \Omega$, at 2 A it is $12/2 = 6\ \Omega$. It changes with the current: $v/i = 3i$.
+
+**Wrong turns**
+- "It passes through the origin, so it is linear": needed, but not enough. It must also be straight.
+- Checking with 0 and 1 only: both fit a line as well.
+
+**Two kinds of resistance here:** at 2 A the static one is $6\ \Omega$ and the slope (dynamic one) $dv/di = 6i = 12\ \Omega$. For a linear resistor both are the same; for a diode or this element they differ. GATE likes to ask exactly this difference.
+
+**Is it bilateral?** $v(-2) = +12$: not −12: so **no**: the direction matters.
 :::remember **Any square, root or product of i or v: non-linear.**
 ```
 
@@ -162,6 +189,22 @@ $v = (-2)^3 = -8$
 $v = +8$: same size, opposite sign
 :::answer
 $\ans{\text{non-linear and bilateral}}$. A lamp filament is another example: its resistance changes with heat, but it glows the same for either direction of current.
+:::more **Two tests, two answers.** Keep them apart in your head:
+- linear: *doubling*: $v(2i) = 2v(i)$?
+- bilateral: *turning round*: $v(-i) = -v(i)$?
+
+**Wrong turns**
+- "Not linear, therefore not bilateral." They are independent. A filament lamp is non-linear but does not mind the direction.
+- $(-2)^3 = +8$: an odd power keeps the minus sign; only even powers lose it.
+
+**Examples for all four boxes**
+
+| | bilateral | not bilateral |
+|---|---|---|
+| linear | resistor, coil, capacitor | (none) |
+| non-linear | lamp, varistor, $i^3$ | diode, $3i^2$ |
+
+A linear element is always bilateral: put the factor −1 into the linear test. So the right upper box stays empty: a small thing that is asked now and then.
 :::remember **Bilateral: v(−i) = −v(i).**
 ```
 
@@ -196,6 +239,15 @@ $p = -2i\times i = -2i^2$
 $p_B \le 0$: B delivers power whenever any current flows
 :::answer
 A is $\ans{\text{passive}}$ (a 4 Ω resistor). B is $\ans{\text{active}}$: a "negative resistance" keeps pushing out energy, which only an electronic circuit with its own power supply can do.
+:::more **How can a resistance be negative?** Not as a piece of wire. But an op-amp circuit, or a tunnel diode in a part of its curve, behaves so: more voltage, less current. It pushes energy into the outside, taken from its own supply.
+
+**Wrong turns**
+- Judging by one moment: a capacitor also gives power at times and is still **passive**, because it never gives more than it has taken. Passive or active is a question of the total energy.
+- "B is a source, so it must be a battery."
+
+**What is it good for?** A real LC circuit dies away because of its resistance R. Put −R beside it: the losses are made up, and it swings for ever: an **oscillator**. That is the idea behind every one of them.
+
+**On the graph:** passive: the curve stays in quadrants 1 and 3. Active: it enters quadrant 2 or 4.
 :::remember **Slope of the v-i line positive: takes. Negative: gives.**
 ```
 

@@ -70,6 +70,17 @@ $v_2 = 0.2\times50 = 10$ V
 $v_2 = 0.2\times0 = 0$
 :::answer
 $\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1 gives nothing in coil 2, which is exactly what the formula says: only change couples.
+:::more **Two neighbours:** coil 1 makes the field, coil 2 stands in it. Coil 2 does not feel how strong the field is, only whether it **changes**. So a transformer does not work on DC.
+
+**Wrong turns**
+- $v_2 = M\,i_1 = 1$ V: that is the flux linkage (1 Wb).
+- 10 V also after the rise.
+
+**Check by area:** $10\ \text{V}\times0.1\ \text{s} = 1$ V·s $= M\times5 = 1$ ✓.
+
+**Change one thing:** the 5 A are cut off in 1 ms: $0.2\times5000 = 1000$ V in coil 2, for a moment. This is the ignition coil of a car. And with current transformers: never open the secondary.
+
+**Which end is +?** The dots tell: current rising into the dot of coil 1: + at the dot of coil 2.
 :::remember **v₂ = M · slope of i₁.**
 ```
 
@@ -87,6 +98,16 @@ $v_2 = 0.05\times200\cos100t$
 $v_2 = 10\cos100t$ V
 :::answer
 $\ans{v_2 = 10\cos100t\ \text{V}}$, a sine of the same frequency, shifted by a quarter cycle. Check the size: $\omega M I_m = 100\times0.05\times2 = 10$ ✓.
+:::more **The same with reactance:** $X_M = \omega M = 100\times0.05 = 5\ \Omega$; $5\times2 = 10$ V ✓.
+
+**Wrong turns**
+- $10\sin100t$: the quarter turn forgotten.
+- 50 put in for M instead of 0.05: 10 000 V.
+- Adding a term with $L_2$: coil 2 is open, $i_2 = 0$, so it adds nothing.
+
+**With a load on coil 2** a current flows there, and two things happen: $v_2$ gets the term $L_2\,di_2/dt$, and coil 1 feels coil 2. That makes a transformer.
+
+**Change one thing:** ten times the frequency: 100 V. So high frequency transformers can be small: with the same coils they give more voltage: the reason why phone chargers became so light.
 :::remember **ωMI_m, a quarter turn ahead.**
 ```
 
@@ -141,6 +162,15 @@ $M_{max} = 4\times5 = 20$ mH
 $M = 0.6\times20 = 12$ mH
 :::answer
 $\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20 mH lies between 16 and 25 mH, as a geometric mean must.
+:::more **Why the root of the product?** $L_1 \sim N_1^2$, $L_2 \sim N_2^2$, but $M \sim N_1N_2$. So $M^2$ belongs to $L_1L_2$ ✓.
+
+**Wrong turns**
+- Average: $(16 + 25)/2 = 20.5$ mH: near, but wrong. The geometric mean is always a little less than the average.
+- $k = 0.6$ under the root: $\sqrt{0.6}$.
+
+**The energy view:** if M were larger than 20 mH, one could choose currents so that the stored energy is negative: impossible. So this limit is a law of nature, not of the workshop.
+
+**Real values:** transformer with iron core: k = 0.98 to 0.998. Coils in air: 0.1 to 0.5. An induction motor lies between: the air gap costs coupling.
 :::remember **M = k√(L₁L₂). Take the roots singly.**
 ```
 
@@ -158,6 +188,17 @@ $\sqrt{36} = 6$
 $k = 3/6 = 0.5$
 :::answer
 $\ans{k = 0.5}$: half the possible coupling. $M = 3$ H is below $M_{max} = 6$ H, so it is possible.
+:::more **In percent:** k = 0.5 means: only half of the possible linking is there; the other half of the field is **leakage**: lines that close without meeting the second coil.
+
+**Wrong turns**
+- $k = \dfrac{M}{L_1L_2} = \dfrac{3}{36}$: root forgotten.
+- $k = \dfrac{3}{(4 + 9)/2}$: average.
+
+**A quick alarm:** if a calculation gives k > 1, there is a mistake: most often H and mH mixed.
+
+**How can k be raised?** Put the coils nearer, wind them over each other, give them an iron core. How can it be made zero? Place them at **right angles**: then no line of one passes through the other: this was used in old radios to keep coils apart.
+
+**Leakage** in this pair: $L_1(1 - k^2) = 4\times0.75 = 3$ H seen from coil 1 with coil 2 shorted.
 :::remember **k is between 0 and 1.**
 ```
 
@@ -195,6 +236,17 @@ $v_1 = 2\times4 - 1\times2 = 6$ V
 $v_2 = 3\times2 - 1\times4 = 2$ V
 :::answer
 $\ans{v_1 = 6\ \text{V},\ v_2 = 2\ \text{V}}$. With both currents entering dots, the answers would have been $8 + 2 = 10$ V and $6 + 4 = 10$ V. The dots change the answer, so always read them first.
+:::more **The dot rule in one sentence:** a rising current **into** a dot makes the **dotted** end of the other coil positive.
+
+**Apply it here:** $i_1$ goes into the dot of coil 1: so in coil 2 the dotted end becomes +. But $v_2$ is marked + at the undotted end (where $i_2$ enters): so $-M\,di_1/dt$ ✓.
+
+**Wrong turns**
+- Turning the sign of the L terms too: self terms are always + when the current enters the + mark.
+- One equation with +M, the other with −M: both always have the **same** sign.
+
+**Quick test:** both into dots, or both out of dots: +M. Mixed: −M.
+
+**Where you meet it:** in GATE nearly every coupled-coil question is decided by this sign. So mark dots and arrows with a coloured pen before you write anything.
 :::remember **Same: +M. Different: −M.**
 ```
 
@@ -248,6 +300,15 @@ $M = (500 - 300)/4 = 200/4 = 50$ mH
 $L_1 + L_2 = 800/2 = 400$ mH
 :::answer
 $\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$ ✓ and $400 - 100 = 300$ ✓.
+:::more **Two measurements, two unknowns:** S = $L_1 + L_2$: 500 = S + 2M, 300 = S − 2M. Add: 2S = 800. Subtract: 4M = 200 ✓.
+
+**Wrong turns**
+- Dividing by 2: M = 100: then $400 + 200 = 600$ ✗.
+- Taking the average as one coil: 400 is the sum of both.
+
+**In a laboratory:** this is how M is really measured: with an L-meter, once in this way, once with one coil turned round. It also tells the dots: the connection with the **larger** reading has the dots "in the same direction".
+
+**What about k?** Not possible from these two readings alone: one needs $L_1$ and $L_2$ singly. If they are equal: 200 each: $k = 50/200 = 0.25$.
 :::remember **M = (big − small)/4.**
 ```
 
@@ -265,6 +326,15 @@ $L_{aid} = 4 + 9 + 2\times3 = 19$ H
 $L_{opp} = 4 + 9 - 2\times3 = 7$ H
 :::answer
 $\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check with the two-reading formula: $(19 - 7)/4 = 3$ ✓.
+:::more **Why twice M?** Coil 1 gets a voltage from coil 2, and coil 2 gets one from coil 1: both $M\,di/dt$, as the current is the same: together 2M.
+
+**Wrong turns**
+- $\pm M$: 16 and 10.
+- $M = k(L_1 + L_2)$: no: root of the product.
+
+**The smallest possible value:** opposing with k = 1: $4 + 9 - 12 = 1 = (3 - 2)^2$: never negative ✓. With two **equal** coils and k = 1: zero: the fields wipe each other out: that is how a wire-wound resistor is made without inductance (bifilar winding).
+
+**Energy with 2 A:** aiding: $\frac12\times19\times4 = 38$ J; opposing: 14 J. The field really is stronger in the first case.
 :::remember **L₁ + L₂ ± 2M.**
 ```
 
@@ -282,6 +352,17 @@ $L_{eq} = 3 + 5 - 2\times1.5$
 $L_{eq} = 8 - 3 = 5$ H
 :::answer
 $\ans{L_{eq} = 5\ \text{H}}$. The two common slips: missing the dot gives 11 H (aiding); forgetting the 2 gives 6.5 H.
+:::more **Walk with the current and say aloud:** "in at a dot … in at a plain end". Different: opposing. "Dot, dot" or "plain, plain": aiding. No formula, just this sentence.
+
+**Wrong turns**
+- Looking at the drawing (left or right) and not at the current.
+- 11 H and 6.5 H, as said above.
+
+**Through voltages:** $v = 3i' - 1.5i' + 5i' - 1.5i' = 5i'$ ✓: each coil loses 1.5.
+
+**Change one thing:** turn the 5 H coil round: 11 H. The difference $11 - 5 = 6 = 4M$ ✓.
+
+**Is M possible at all?** Largest: $\sqrt{15} = 3.87$; 1.5 is below ✓: k = 0.39.
 :::remember **In at both dots or out at both: aiding.**
 ```
 
@@ -303,6 +384,23 @@ $+2\times0.5 - 2\times0.5 = 0$
 $+2\times0.2 = +0.4$ H
 :::answer
 $\ans{L_{eq} = 6.4\ \text{H}}$. Three pairs, three $2M$ terms, each with its own sign.
+:::more **A table keeps order:**
+
+| pair | sense | term |
+|---|---|---|
+| 1, 2 | aiding | +1.0 |
+| 2, 3 | opposing | −1.0 |
+| 1, 3 | aiding | +0.4 |
+
+Sum +0.4 ✓.
+
+**Wrong turns**
+- Three times M instead of 2M per pair.
+- Forgetting the pair 1 and 3, because they are not neighbours in the drawing.
+
+**How many pairs?** n coils: $\dfrac{n(n-1)}{2}$: three for 3, six for 4: like handshakes.
+
+**A closer look:** can it be that 1 helps 2, 1 helps 3, but 2 works against 3? With all coils on **one** core: no: then the signs would fit together. With several cores or odd positions: yes; the example is for practice of the signs. In a three-phase machine the pairs are all alike: $M = -\frac12$ of the self value.
 :::remember **Three coils: three pairs.**
 ```
 

@@ -57,6 +57,26 @@ $0.40/5.00 \times 100 = 8\%$
 largest − smallest $= 5.41 - 5.39 = 0.02$ V
 :::answer $\ans{\text{precise (spread only 0.02 V) but not accurate (8 \% high)}}$
 Precision can be good while accuracy is poor. Calibration (comparing with a standard and correcting) removes such a constant error and improves **accuracy**; it cannot improve **precision**.
+:::more **Four dartboards:**
+
+| | near each other | near the middle |
+|---|---|---|
+| precise and accurate | yes | yes |
+| precise only | yes | no |
+| accurate on average only | no | yes |
+| neither | no | no |
+
+Our meter is the second one.
+
+**Wrong turns**
+- "Same reading five times, so it must be right": a watch that is 10 minutes fast is also very steady.
+- Dividing the error by the **reading** (7.4%): the per cent error refers to the true value.
+
+**What is the correction?** −0.40 V: opposite sign of the error.
+
+**Which fault is worse?** The systematic one is easy to repair if one knows it, but dangerous if not: averaging does not help. Scattered readings get better by averaging: with n readings the error falls with √n.
+
+**Precision is needed for accuracy**, but is not enough.
 :::remember **Precise = repeats well. Accurate = near the truth.**
 ```
 
@@ -71,6 +91,21 @@ $50/100 = 0.5$ kN/m² per division
 $0.5/5 = 0.1$ kN/m²
 :::answer $\ans{\text{resolution} = 0.1\ \text{kN/m}^2}$
 Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
+:::more **Words that are mixed up**
+- **resolution**: smallest step that can be read
+- **sensitivity**: movement of the needle per unit: 2 divisions per kN/m² here
+- **threshold**: smallest input from zero that moves it at all
+- **accuracy**: how near to the truth
+
+**Wrong turns**
+- 0.5: value of a whole division.
+- Good resolution = good accuracy: a cheap digital meter may show four digits and still be wrong in the second.
+
+**In per cent of full scale:** 0.1/50 = 0.2%.
+
+**Digital instruments:** resolution = one step of the last digit: 3½ digits on 20 V: 10 mV. For an N-bit converter: range ÷ $2^N$: 10 bits on 5 V: 4.9 mV: the same thought.
+
+**A finer scale** is useless if friction or noise are larger than the step.
 :::remember **Resolution = range/divisions × readable part.**
 ```
 

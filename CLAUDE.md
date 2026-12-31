@@ -174,7 +174,9 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   ```example <title> = worked example: question text, then `:::given ...`, `:::find ...`, `:::step <words>` followed by one
   rough-work line per line (hidden behind "Show working"; "Show all rough work" is remembered), `:::answer ...` (each line a
   paragraph, put the sense check here). Every example also has `:::idea <text>` before the first step (the picture and why this
-  way) and `:::remember <one line>` last (owner, 25 Dec 2026: explain examples like the mock analysis). One operation per rough-work line, no jumps. Maths colours: `\given{}` blue,
+  way) and `:::remember <one line>` last (owner, 25 Dec 2026: explain examples like the mock analysis), and
+  `:::more <text>` just before `:::remember` (box "Look closer", owner, 31 Dec 2026: write the examples in full): about 100 to 150
+  words with a picture or a second way, **Wrong turns** with their wrong numbers, one thing changed, and where it is met. One operation per rough-work line, no jumps. Maths colours: `\given{}` blue,
   `\find{}` orange, `\fx{}` purple, `\ans{}` green. Colours keep these meanings everywhere; labels carry the meaning too.
 - Never use a symbol before defining it (name, meaning in plain words, unit, one small number example). Owner, 26 Nov 2026:
   "you use J but never mention J as current density".

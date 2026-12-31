@@ -45,6 +45,25 @@ A → RST 7.5
 B → RST 6.5, C → RST 5.5
 :::answer $\ans{A: RST 7.5,\ B: RST 6.5,\ C: RST 5.5}$
 Sense check: TRAP is left out because it cannot be masked.
+:::more **The emergency room:** all wait, but the ambulance goes first, whoever came earlier.
+
+**Wrong turns**
+- TRAP for A: highest, but not maskable: the question excludes it.
+- "Priority by address": it happens to fit (3CH > 34H > 2CH), but TRAP has 24H and is still first.
+
+**The table to learn**
+
+| pin | jumps to | reacts to |
+|---|---|---|
+| TRAP | 0024H | edge and level |
+| RST 7.5 | 003CH | edge |
+| RST 6.5 | 0034H | level |
+| RST 5.5 | 002CH | level |
+| INTR | given by the device | level |
+
+**Address = number × 8:** 7.5 × 8 = 60 = 3CH ✓; TRAP is "4.5": 36 = 24H ✓.
+
+**What does the program need?** SIM to unmask, EI to allow. After each interrupt all are blocked until EI comes again: otherwise the second one is never heard.
 :::remember **TRAP > 7.5 > 6.5 > 5.5 > INTR.** TRAP cannot be switched off.
 ```
 
@@ -97,6 +116,18 @@ $0111 = 7$
 $000H$ to $FFFH$
 :::answer $\ans{7000H \text{ to } 7FFFH}$ (4 KB).
 Sense check: 12 free lines give $2^{12} = 4096$ addresses = 4 KB.
+:::more **A house number:** the first digit is the street (fixed by the gates), the last three the house (free).
+
+**Wrong turns**
+- F000H: the bubble overlooked: all four 1.
+- 7000H to 7FFH: one F lost.
+- NAND taken as AND: CS with a bar is active at 0: so NAND fits.
+
+**How large is the memory?** From the number of free lines: 10 → 1 KB, 11 → 2, 12 → 4, 13 → 8 KB. Backwards: 7FFF − 7000 + 1 = 1000H = 4096 ✓.
+
+**If A12 were not connected:** it could be 0 or 1: the chip would answer at 6000H and at 7000H: "foldback": two addresses for each cell: a frequent question.
+
+**Next 4 KB chip:** 8000H to 8FFFH: only A15 = 1, the other three through bubbles.
 :::remember **Fixed lines give the first digit, free lines 0…0 to F…F.**
 ```
 
@@ -119,6 +150,27 @@ a memory-mapped port
 $1011\,0000\,0000\,0000$
 :::answer $\ans{B000H}$
 Sense check: IO/M-bar = 0 means it is used with memory instructions, so it has a 16-bit address.
+:::more **Two locks:** the enables open the door, the select lines choose the room.
+
+**Wrong turns**
+- 5000H: the output number written as the first digit: but the code sits in A15 to A13, not in A14 to A12.
+- A12 = 0: then the decoder sleeps: all outputs at 1.
+- Order of the select lines: I2 is the highest: 101 is the same backwards: for output 6 (110) or 3 (011) it matters.
+
+**All outputs of this decoder**
+
+| output | address |
+|---|---|
+| 0 | 1000H |
+| 1 | 3000H |
+| 5 | B000H |
+| 7 | F000H |
+
+Step 2000H ✓, since A13 is the lowest select line.
+
+**Each output has room for** A10 to A0: 2 KB: B000H to B7FFH: the port answers at all of them.
+
+**With E3-bar on the inverted signal** it would be an I/O port: 8-bit address, IN and OUT.
 :::remember **Output 5 = 101. Write the bits in fours.**
 ```
 

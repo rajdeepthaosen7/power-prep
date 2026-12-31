@@ -23,6 +23,17 @@ $379^2 = 1.435 \times 10^{5}$
 $P_{loss} = 1.435 \times 10^{5} \times 2 = 0.287 \times 10^{6}\ \text{W} = 0.287\ \text{MW}$
 :::answer $\ans{(a)\ 4.59\ \text{MW}\ (\text{about}\ 9\ \%);\ (b)\ 0.29\ \text{MW}\ (\text{about}\ 0.6\ \%)}$
 **Sense check:** 4 times the voltage gives one-quarter of the current and $4^2 = 16$ times less loss: $4.59 \div 16 = 0.287$. ✓
+:::more **Money:** the difference of 4.3 MW, day and night: 37 million units a year. That pays for the transformers.
+
+**Wrong turns**
+- $P_{loss} = V^2/R$ with V = 33 kV: that is not the voltage **on the line**, but between the wires. The line itself loses only $IR = 3$ kV.
+- "Higher voltage, more loss."
+
+**The other way to use it:** same loss, same length: at 4 times the voltage the wire may be 16 times thinner. So copper goes with $\dfrac{1}{V^2}$.
+
+**Why not 10 000 kV then?** Insulation, taller towers, corona and larger switches cost more and more. Each distance and power has its best voltage.
+
+**With power factor 0.8:** current ÷ 0.8, loss × 1.56. So a bad power factor costs like a lower voltage.
 :::remember **Loss ∝ 1/V².**
 ```
 
@@ -72,6 +83,17 @@ $230 \div 460 = 0.5\ \text{V per turn}$
 $N_2 = 12 \div 0.5 = 24\ \text{turns}$
 :::answer $\ans{N_2 = 24\ \text{turns}}$
 **Sense check:** $230 \div 12 = 19.2$ and $460 \div 24 = 19.2$: the voltage ratio equals the turns ratio. ✓
+:::more **Buying by the turn:** each turn "costs" half a volt. 12 V need 24 turns.
+
+**Wrong turns**
+- $460\times\dfrac{230}{12}$: 8817: a step-**down** needs fewer turns.
+- Rounding 24.4 to 24 in small transformers is allowed; with few turns the error grows: 2.4 turns are not possible: then one changes the primary.
+
+**In practice** one winds a few turns more on the secondary (about 5%), to make up for the drop under load.
+
+**Which wire is thicker?** The secondary: 19 times more current. So one can tell by looking which winding is the low-voltage one.
+
+**Turn per volt of large machines:** 100 V per turn and more; a mobile charger at 100 kHz: some volts with a tiny core: frequency replaces iron.
 :::remember **Turns = V ÷ volts per turn.**
 ```
 
@@ -96,6 +118,17 @@ $I = 230 \div 0.4 = 575\ \text{A}$
 $575 \div 0.5 = 1150$ times larger
 :::answer $\ans{I = 575\ \text{A}}$: the winding burns out in seconds (or the fuse blows).
 **Sense check:** the heating $I^2R = 575^2 \times 0.4 \approx 132$ kW in a winding meant for a few watts. ✓
+:::more **Two brakes:** on AC the coil itself pushes back with nearly 230 V; only a small rest drives 0.5 A. On DC this brake is missing.
+
+**Wrong turns**
+- "0 A, because a transformer does not work on DC": it does not **transform**, but the winding is still a wire.
+- Using the reactance at DC: zero.
+
+**How large is the brake?** $230/0.5 = 460\ \Omega$ impedance on AC against 0.4 Ω.
+
+**And the secondary?** A short kick at switching on, then nothing.
+
+**A related danger:** a little DC on top of AC (from solar inverters or railways) pushes the flux to one side: the core saturates in every second half cycle: noise and heat. So even a few volts of DC harm.
 :::remember **Never DC on a transformer: I = V/R.**
 ```
 
@@ -185,6 +218,24 @@ $\pi \times 0.1795 = 0.564\ \text{m}$
 $0.564 \div 0.628 = 0.898$, so each turn is about $10\ \%$ shorter
 :::answer $\ans{(a)\ d = 0.2\ \text{m},\ 0.628\ \text{m per turn};\ (b)\ d \approx 0.18\ \text{m},\ 0.564\ \text{m per turn}}$
 **Sense check:** 10 % less copper for the same turns also means 10 % less winding resistance and copper loss. More steps save more, but each step adds cost to cut and stack. ✓
+:::more **Pizza in a box, turned round:** here the square (iron) sits in a round box (coil). The corners touch, the four sides leave empty space. With steps one fills this space.
+
+**How good can it be?**
+
+| steps | iron in the circle |
+|---|---|
+| 1 (square) | 64% |
+| 2 (cruciform) | 79% |
+| 3 | 84% |
+| 4 | 88% |
+
+Each step brings less than the one before: so one stops somewhere.
+
+**Wrong turns**
+- Saving of 10% in the diameter = 10% in the **area** of the circle: that is nearly 20%.
+- Mixing gross and net area.
+
+**Why round coils at all?** In a short circuit huge forces push the winding outwards: a ring stands this best; a square coil would be bent round.
 :::remember **More steps, less copper.**
 ```
 

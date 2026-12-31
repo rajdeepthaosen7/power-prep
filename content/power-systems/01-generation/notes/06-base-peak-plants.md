@@ -46,6 +46,17 @@ coal = 6000 + 0.5h; gas = 2000 + 1.8h
 6000 + 0.5h = 2000 + 1.8h → 4000 = 1.3h
 :::answer
 $h \approx$ **3100 hours** a year. Load needed for more than about 3100 hours a year (about 8.5 hours a day) is cheaper from coal; peaks needed for less than that are cheaper from the gas turbine.
+:::more **Season ticket or single tickets?** The season ticket (coal) costs much at once, but each ride is cheap. It pays from a certain number of rides.
+
+**Wrong turns**
+- $\dfrac{4000}{2.3}$: running costs added instead of subtracted.
+- Reading the result the wrong way: test with extremes: h = 0: gas is cheaper (2000); h = 8760: coal 10 380, gas 17 768: coal ✓.
+
+**Exactly:** $4000/1.3 = 3077$ h.
+
+**How does one use it?** Mark 3077 h on the load **duration** curve: the load that lasts longer is given to coal, the peak above to gas. If the load at 3077 h is 700 MW of a peak of 1000: build 700 MW coal, 300 MW gas.
+
+**At this point both cost** 7540 rupees per kW and year.
 :::remember **h = difference in fixed cost/difference in running cost.**
 ```
 
@@ -91,6 +102,17 @@ Which are base load plants?
 Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be stored, use it as it comes, yes. Pumped storage: buys night power to sell at the peak, no. Diesel: costly fuel, no.
 :::answer
 **(i) and (ii).**
+:::more **Two questions:** is its fuel (nearly) free? Can it be regulated quickly? Free and slow: base. Dear and quick: peak.
+
+**Wrong turns**
+- Pumped storage: "hydro is cheap": but it **uses** more energy than it gives back (75%): it is a store, no source.
+- Run-of-river as peak plant: without a lake one cannot save the water.
+
+**Why does nuclear like steady work?** Fuel cheap, plant dear; and xenon poisoning and heat stress make quick changes unpleasant.
+
+**Storage hydro** can do both; it is mostly kept for the peak, since its water is limited, and starts in a minute or two.
+
+**And sun and wind?** They come when they come: "must run": all others have to follow. So the old division into base and peak changes: today one asks for **flexible** plants and batteries.
 :::remember **Nuclear, run-of-river, large coal. Peak: gas, diesel, storage.**
 ```
 
@@ -104,6 +126,17 @@ The plant most suitable for supplying peak loads.
 Nuclear and steam start slowly. Hydro starts fast but costs a lot to build. The gas turbine is cheapest to build and starts in minutes.
 :::answer
 The **gas turbine** is the textbook answer. (Storage hydro is also good, but among these, gas turbine fits best.)
+:::more **The fire brigade:** it waits most of the time, but must be there in minutes. So: cheap to keep, quick to start; how much it burns is not so important, as it runs only some hundred hours a year.
+
+**Wrong turns**
+- "Hydro", because it starts quickly: right in life, but if both stand in the options, look at the wording: "low capital cost" → gas; "with reservoir" or "pumped storage" → hydro.
+- Steam: from cold it needs 8 hours and more.
+
+**Start times:** hydro 1 to 5 min, gas 5 to 20 min, diesel some minutes, steam hot 1 to 3 h, cold 8 to 12 h, nuclear a day.
+
+**Economy:** at 500 h a year a gas turbine is cheapest although its unit costs twice as much as coal.
+
+**Batteries** answer in milliseconds and begin to take over this work.
 :::remember **Peak load: gas turbine.**
 ```
 

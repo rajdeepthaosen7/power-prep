@@ -19,6 +19,26 @@ $a_{11} = 1 + 2 = 3$, $a_{12} = 1 + 4 = 5$
 :::step Row 2: $i = 2$.
 $a_{21} = 2 + 2 = 4$, $a_{22} = 2 + 4 = 6$
 :::answer $\ans{A = \begin{bmatrix} 3 & 5 \\ 4 & 6 \end{bmatrix}}$
+:::more **Cinema tickets:** "row 2, seat 1": first the row, then the seat. $a_{21}$ and $a_{12}$ are two different seats.
+
+**Wrong turns**
+- i and j exchanged: 3, 4 / 5, 6: the transpose.
+- Counting from 0, as in Java: in maths it begins with 1.
+
+**What does the rule tell without writing it out?** Going one step right adds 2, one step down adds 1. For a 100 × 100 matrix the last entry is 300.
+
+**Sum of all entries** (a favourite GATE form): each i appears twice, each j twice: $2(1 + 2) + 2\times2(1 + 2) = 6 + 12 = 18$ ✓ (3 + 5 + 4 + 6).
+
+**Types you see in the rule**
+
+| rule | type |
+|---|---|
+| i + j, i·j | symmetric |
+| i − j | skew-symmetric |
+| 0 for i > j | upper triangular |
+| i·j | also rank 1 |
+
+**Here** $i + 2j$: neither symmetric nor skew.
 :::remember **First row, then column.**
 ```
 
@@ -81,6 +101,17 @@ $3 \times 2 + 4 \times 1 = 10$
 $3 \times 0 + 4 \times 5 = 20$
 :::answer $\ans{AB = \begin{bmatrix} 4 & 10 \\ 10 & 20 \end{bmatrix}}$
 Check $BA$ yourself: it is $\begin{bmatrix} 2 & 4 \\ 16 & 22 \end{bmatrix}$, which is different. Order matters.
+:::more **Shopping lists:** rows of A: what two people buy (1 pen and 2 books; 3 pens and 4 books). Columns of B: the prices in two shops. The product: who pays how much in which shop.
+
+**Wrong turns**
+- Box times box: 2, 0 / 3, 20: this is not the matrix product.
+- Column times row: gives BA.
+
+**Quick tests without the full product:** $|AB| = |A||B| = (-2)(10) = -20$: and $4\times20 - 10\times10 = -20$ ✓. Trace of AB = trace of BA: 24 = 24 ✓. Both tests kill wrong options in seconds.
+
+**What stays true?** $(AB)C = A(BC)$, $A(B + C) = AB + AC$, $(AB)^T = B^TA^T$: the order turns round. $AB = 0$ does **not** mean that one of them is 0.
+
+**How many multiplications?** For (m×n)(n×p): m·n·p: here 8. GATE asks for the best order of brackets with three matrices.
 :::remember **Row × column. AB ≠ BA.**
 ```
 
@@ -95,6 +126,20 @@ $1 + 4 + 9 = 14$
 row 1: $[1 \;\; 2 \;\; 3]$, row 2: $[2 \;\; 4 \;\; 6]$, row 3: $[3 \;\; 6 \;\; 9]$
 :::answer $\ans{x^Tx = 14}$ (the square of the length of $x$); $\ans{xx^T}$ is a $3 \times 3$ matrix whose rows are all multiples of one row.
 This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank topic.
+:::more **Two ways to multiply an arrow with itself:** one squeezes it to its length, the other spreads it out to a table.
+
+**Wrong turns**
+- Both 3 × 3, or both numbers.
+- $x\,x$: not possible: (3×1)(3×1).
+- "Rank 3, as it is 3 × 3".
+
+**The matrix $xx^T$ in a nutshell:** rank 1, determinant 0, symmetric, trace = 14 = $x^Tx$ ✓. Its eigenvalues: 14, 0, 0; the eigenvector to 14 is x itself: $xx^Tx = x(x^Tx) = 14x$. GATE has asked every one of these.
+
+**Two different vectors:** $xy^T$: also rank 1, trace = $y^Tx$.
+
+**With $I + xx^T$:** eigenvalues 15, 1, 1: determinant 15: one more favourite.
+
+**Backwards:** if you see a matrix whose rows are multiples of one row, write it as column × row: then all questions are done in the head.
 :::remember **(m×n)(n×p) = m×p. xᵀx is a number, xxᵀ a matrix of rank 1.**
 ```
 
@@ -137,6 +182,21 @@ $a_{ii} = 0^3 = 0$
 :::step Swap $i$ and $j$.
 $a_{ji} = (j - i)^3 = -(i - j)^3 = -a_{ij}$
 :::answer $\ans{A^T = -A}$: $A$ is **skew-symmetric**. The matrix is $\begin{bmatrix} 0 & -1 & -8 \\ 1 & 0 & -1 \\ 8 & 1 & 0 \end{bmatrix}$.
+:::more **A tug of war table:** what i wins against j, j loses against i; against himself nobody wins: zeros on the diagonal.
+
+**Wrong turns**
+- Symmetric: true for $(i - j)^2$: even power.
+- Diagonal overlooked: a skew matrix must have zeros there.
+
+**What follows at once?** Order 3 is odd: $|A^T| = |-A| = (-1)^3|A|$: so |A| = −|A| = 0: singular. No calculation. (For even order the determinant is a perfect square.)
+
+**Eigenvalues:** zero or purely imaginary: here $0, \pm j\sqrt{1 + 64 + 1} = \pm j8.12$.
+
+**Every matrix is a sum of both:** $\frac12(A + A^T)$ symmetric, $\frac12(A - A^T)$ skew.
+
+**And $x^TAx = 0$** for every x, if A is skew: another line in GATE.
+
+**In our field:** the cross product $\vec\omega\times\vec r$ is just such a matrix.
 :::remember **a_ji = −a_ij and zeros on the diagonal → skew-symmetric.**
 ```
 

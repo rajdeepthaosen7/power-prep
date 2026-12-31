@@ -163,6 +163,17 @@ $x[2] = 2 \times 1 = 2$
 $x[3] = 2 \times 1.5 = 3$
 :::answer $\ans{x[n] = \{0, 1, 2, 3, \dots\}}$, that is $x[n] = n$ for $n \ge 0$.
 **Check:** the samples rise by $2 \times 0.5 = 1$ each step, as a line of slope 2 sampled every 0.5 s should.
+:::more **Round and square brackets:** $x(t)$: any moment. $x[n]$: only numbered moments. Between $x[1]$ and $x[2]$ there is not "zero", there is **nothing**: no picture was taken.
+
+**Wrong turns**
+- $x[3] = 2\times3 = 6$: n used as time.
+- Starting to count at 1: the first sample is number 0.
+
+**Change one thing:** T = 0.1 s: $x[n] = 0.2n$: more points, smaller steps. The same line, seen more finely.
+
+**Can one get x(t) back from the samples?** For this line yes. In general only if one samples fast enough: more than twice per period of the highest frequency: the sampling theorem of Chapter 6.
+
+**Where you meet it:** a CD takes 44 100 samples a second; a digital energy meter some thousands; your phone when you speak: 8000.
 :::remember **x[n] = x(nT_s).**
 ```
 
@@ -181,6 +192,17 @@ $100\pi \times 0.0025 = 0.25\pi = \pi/4$ rad (that is 45°)
 $x[1] = 10\sin(45°) = 10 \times 0.707 = 7.07$
 :::answer $\ans{x[0] = 0,\ x[1] \approx 7.07}$
 **Sense check:** one cycle of 50 Hz lasts 20 ms; 2.5 ms is one eighth of it, so the angle has moved one eighth of 360°, which is 45° ✓.
+:::more **The short way:** what part of a period is 2.5 ms? $\dfrac{2.5}{20} = \frac18$ → 45°.
+
+**Wrong turns**
+- Calculator in degrees with π in it: sin(0.785°) = 0.0137: the angle in this formula is in **radian**.
+- ms not changed.
+
+**Go on:** x[2]: 90°: 10; x[3]: 7.07; x[4]: 0; x[5]: −7.07 … after 8 samples all starts again: $N = 8$. As $\Omega = \dfrac{\pi}{4}$: $\dfrac{\Omega}{2\pi} = \frac18$ ✓ N = 8.
+
+**The trap for later:** sampled every 20 ms one always gets 0: the samples say "there is no voltage": this is aliasing: too slow a camera sees a turning wheel standing still.
+
+**Peak and rms:** 10 V is the peak; rms 7.07 V.
 :::remember **2.5 ms of 20 ms = 45°.**
 ```
 
@@ -248,6 +270,17 @@ $y[2] = x[2] - x[1] = 9 - 5 = 4$
 $y[3] = x[3] - x[2] = 0 - 9 = -9$
 :::answer $\ans{y = \{2, 3, 4, -9\}}$
 This system gives the **change** from one sample to the next (a discrete "slope"). Sense check: the input rose by 3 then by 4, and the output shows exactly 3 and 4 ✓.
+:::more **A diary of changes:** the bank account shows x; this system tells you what was paid in or out each day.
+
+**Wrong turns**
+- Stopping at y[2]: the last −9 comes, because x falls back to zero.
+- $x[n-1]$ read as "minus one": it means the sample **before**.
+
+**Check by the sum:** $2 + 3 + 4 - 9 = 0$: the sum of all changes is zero if it begins and ends at zero ✓. A useful test.
+
+**The opposite system:** adding up (accumulator): fed with {2, 3, 4, −9} it gives back {2, 5, 9, 0} ✓. Difference and sum undo each other, like slope and area.
+
+**In signal language:** impulse response $h = \{1, -1\}$: a high-pass: it stops the constant parts. In picture processing it finds edges.
 :::remember **x[n] − x[n − 1]: the change.** One output more at the end.
 ```
 
@@ -261,6 +294,15 @@ $y(-3) = x(-3) = 3$, $y(-2) = 2$, $y(-1) = 1$, $y(0) = 0$
 $y(1) = 1$, $y(2) = 2$, $y(3) = 3$
 :::answer $\ans{y(n) = \{3, 2, 1, 0, 1, 2, 3\}}$, exactly the input: no delay, no lead.
 A delay would be $y(n) = x(n - 1)$ (output one sample late); a lead would be $y(n) = x(n + 1)$. This "do nothing" system is called the **identity** system, like a plain piece of wire.
+:::more **Watch the zero mark:** in a list the arrow (or bold print) under one number shows where n = 0 is. Here the 0 in the middle. Without it, {3, 2, 1, 0, 1, 2, 3} could begin anywhere.
+
+**Wrong turns**
+- "As n is negative, |n| is negative": the bars make it positive.
+- Delay and advance exchanged: $x(n - 1)$ is **later**: ask when the value x(0) comes out: at n = 1.
+
+**What about memory?** None: y(n) needs only x(n). Causal, linear, time-invariant, stable: the simplest of all systems, but it has all good properties: a good test case for rules.
+
+**In the z domain:** H(z) = 1. In the frequency domain: gain 1, phase 0. Impulse response δ(n). Convolution with δ changes nothing ✓.
 :::remember **Identity: no delay.**
 ```
 
@@ -610,6 +652,17 @@ $t > 0$: $(1 - 0)/2 = +1/2$
 $t < 0$: $(0 - 1)/2 = -1/2$
 :::answer $\ans{x_e(t) = \tfrac12}$ for all $t$, and $\ans{x_o(t) = \tfrac12\,\text{sgn}(t)}$ (+½ for $t > 0$, −½ for $t < 0$).
 **Check:** $x_e + x_o = \tfrac12 + \tfrac12 = 1$ for $t > 0$ and $\tfrac12 - \tfrac12 = 0$ for $t < 0$, which is $u(t)$ again.
+:::more **Paper test:** draw the step on thin paper, turn the paper round the vertical axis: that is u(−t). Put both on each other: the sum is 1 everywhere: half of it: ½.
+
+**Wrong turns**
+- "The step is neither even nor odd, so it has no such parts": **every** signal has both.
+- Forgetting the ½ in front.
+
+**Why useful?** $u(t) = \frac12 + \frac12\text{sgn}(t)$: so its Fourier transform is $\pi\delta(\omega) + \dfrac{1}{j\omega}$: at once from the two parts. That is how this strange-looking result is found and remembered.
+
+**Energy and power:** power of u: ½; of the parts: ¼ and ¼: together ½ ✓: even and odd parts share the power without a mixed term.
+
+**At t = 0** the odd part is 0, always.
 :::remember **x_e = (x(t) + x(−t))/2.**
 ```
 
@@ -636,6 +689,17 @@ $x_e(t) = 2e^{-3|t|}$
 $t > 0$: $+2e^{-3t}$; $t < 0$: $-2e^{3t}$
 :::answer $\ans{x_e = 2e^{-3|t|},\ x_o = 2\,\text{sgn}(t)\,e^{-3|t|}}$
 **Check at $t = 0.1$:** $x_e + x_o = 2e^{-0.3} + 2e^{-0.3} = 4e^{-0.3} = x(0.1)$ ✓. At $t = -0.1$: $2e^{-0.3} - 2e^{-0.3} = 0 = x(-0.1)$ ✓.
+:::more **A picture:** the even part looks like a tent with its top at 0; the odd part like the same tent with the left half hanging down.
+
+**Wrong turns**
+- $x_e = 4e^{-3|t|}$: the half forgotten.
+- $e^{-3t}$ also for negative t: it would grow there without end: that is why |t| is needed.
+
+**With areas:** area of x: $\frac43$; of $x_e$: $2\times\frac23 = \frac43$ ✓: all the area sits in the even part; the odd part has none.
+
+**In the frequency domain:** the even part gives the **real** part of the spectrum, the odd one the imaginary part: $\dfrac{4}{3 + j\omega}$: real part $\dfrac{12}{9 + \omega^2}$: this is the transform of $2e^{-3|t|}$ ✓.
+
+**Jump:** x jumps by 4 at 0; the even part does not jump at all; the whole jump is in the odd part.
 :::remember **e^(−a|t|).** Even + odd = the signal.
 ```
 
@@ -675,6 +739,25 @@ $0$
 $6 \times (3 - (-3)) = 6 \times 6 = 36$
 :::answer $\ans{36}$
 No integration was needed for the first two terms. Sense check: only the flat part 6 can leave any net area ✓.
+:::more **Like minus and minus of school:**
+
+| × | even | odd |
+|---|---|---|
+| even | even | **odd** |
+| odd | **odd** | even |
+
+(even = +, odd = −.)
+
+**Wrong turns**
+- Limits not symmetric: from 0 to 3 nothing vanishes.
+- $t\sin t$: odd × odd = **even**: does not vanish!
+- Integrating t cos t by parts: right, but five lines for nothing.
+
+**For even functions:** twice the half: $\int_{-3}^{3}t^2dt = 2\int_0^3t^2dt = 18$.
+
+**Where you save most time:** Fourier series: an even signal has no sine terms, an odd one no cosines and no average. One look at the picture, and half of all coefficients are zero.
+
+**GATE** likes integrals that look terrible and are zero for this reason.
 :::remember **∫ of odd over −a to a = 0. Odd × even = odd.**
 ```
 
@@ -747,6 +830,18 @@ $\omega_0 = 1$ rad/s
 $T_0 = 2\pi/1 = 2\pi$ s
 :::answer $\ans{\text{periodic},\ T_0 = 2\pi\ \text{s}}$
 **Check with periods:** $T_1 = \pi$, $T_2 = 2\pi/3$, $T_3 = 2\pi/5$. In $2\pi$ seconds they complete 2, 3 and 5 whole cycles. ✓
+:::more **Three runners** on a track do 2, 3 and 5 rounds in the same time. When are all at the start together? After just this time.
+
+**Wrong turns**
+- Adding: ω = 10.
+- LCM of the ω (30): T = 2π/30: a time in which the slowest has hardly moved.
+- Taking the period of the slowest (π): then cos 3t has done 1.5 turns ✗.
+
+**With fractions:** HCF of $\frac23$ and $\frac45$: (HCF of tops)/(LCM of bottoms) = $\frac{2}{15}$.
+
+**With a constant added:** no change of the period.
+
+**Remember that ω₀ itself need not appear:** there is no cos 1t in this signal, and still 1 is the fundamental frequency: "missing fundamental": our ear even hears it! In small loudspeakers one uses this trick for bass.
 :::remember **ω₀ = HCF, T = 2π/ω₀.**
 ```
 
@@ -766,6 +861,17 @@ $2 \times \pi/3 = 2\pi/3$ and $3 \times 2\pi/9 = 2\pi/3$, equal
 $\text{HCF}(6, 9) = 3$, so $T_0 = 2\pi/3$
 :::answer $\ans{T_0 = 2\pi/3\ \text{s}}$
 Sense check: in $2\pi/3$ s the sine turns $6 \times 2\pi/3 = 4\pi$ (2 cycles) and the cosine $9 \times 2\pi/3 = 6\pi$ (3 cycles) ✓. Note that "sin" or "cos" makes no difference to the period.
+:::more **Two ways:** by the periods (LCM) or by the frequencies (HCF). The second is nearly always faster: HCF(6, 9) = 3 → $\dfrac{2\pi}{3}$.
+
+**Wrong turns**
+- LCM of 6 and 9 = 18.
+- Thinking that sin and cos are different: a cosine is a sine that started earlier.
+
+**A product instead of a sum:** $\sin6t\cos9t = \frac12[\sin15t - \sin3t]$: ω = 15 and 3: HCF 3: here the same, but not in general: always change products into sums first.
+
+**A square:** $\sin^26t$: contains cos 12t: period π/6: half of π/3. A favourite trap: squaring halves the period.
+
+**With π:** $\sin6\pi t + \cos9\pi t$: $\omega_0 = 3\pi$: $T = \frac23$ s: then the period is a plain number.
 :::remember **LCM of the periods = 2π/HCF of ω.**
 ```
 
@@ -779,6 +885,17 @@ $\omega_2/\omega_1 = \sqrt{2} = 1.41421...$
 $\sqrt{2}$ cannot be written as a ratio of two whole numbers (it is irrational)
 :::answer $\ans{\text{not periodic}}$
 The two cosines never come back into step at the same time.
+:::more **Nearly, but never:** after 2π·5 seconds the first has made 5 turns, the second 7.07: nearly together, but not quite. After 12: 16.97: nearer. It never becomes exact.
+
+**Wrong turns**
+- Taking √2 ≈ 1.4 = 7/5 and answering 10π: a rounded number changes the nature of the signal.
+- "Both are periodic, so the sum is": not in continuous time.
+
+**In discrete time it is different:** there the sum of two periodic sequences is **always** periodic, as both periods are whole numbers: LCM.
+
+**Mixed case:** cos t + cos πt: ratio π: not periodic. $\cos2t + \sin\pi$: sin π is a constant (0): periodic! Read carefully.
+
+**What is such a signal called?** Almost periodic. It still has a spectrum of sharp lines, only not at multiples of one frequency.
 :::remember **Irrational ratio → not periodic.**
 ```
 
@@ -823,6 +940,17 @@ $\dfrac{3\pi/8}{2\pi} = \dfrac{3}{8 \times 2} = \dfrac{3}{16}$
 $N_0 = 16$
 :::answer $\ans{N_0 = 16\ \text{samples}}$
 **Check:** after 16 samples the angle grows by $16 \times 3\pi/8 = 6\pi$, which is 3 whole turns. ✓
+:::more **A clock hand** that moves 67.5° per tick: it stands at the top again only after 16 ticks, having gone round 3 times.
+
+**Wrong turns**
+- $\dfrac{2\pi}{\Omega} = \dfrac{16}{3} = 5.33$: a period must be a whole number: multiply until it is: × 3: 16 ✓.
+- Forgetting to cancel: $\frac{6}{32}$ → 32: that is a period, but not the smallest.
+
+**No π in the angle:** cos(3n/8): Ω/2π is irrational: **not** periodic, though it looks like a cosine. This is the big difference to continuous time.
+
+**Another surprise:** cos(3πn/8) and cos(19πn/8) are the same sequence, as 2π more per tick cannot be seen. So in discrete time the highest speed is Ω = π.
+
+**m tells** how many turns of the envelope lie in one period: 3.
 :::remember **Ω/2π = m/N in lowest terms → N.**
 ```
 
@@ -1325,6 +1453,16 @@ Find $\displaystyle\int_{-\infty}^{\infty} (t^2 + 3)\,\delta(t - 2)\,dt$.
 $x(2) = 2^2 + 3$
 $= 4 + 3 = 7$
 :::answer $\ans{7}$
+:::more **What is an impulse?** A very short, very strong stroke with area 1. During the stroke $t^2 + 3$ has no time to change: it is 7. So 7 × area 1 = 7.
+
+**Wrong turns**
+- $x(0) = 3$: the impulse stands at 2, not at 0.
+- Limits that do not contain the impulse: $\int_3^5$ gives **0**. Always look first whether it lies inside.
+- Without the integral: $x(t)\delta(t - 2) = 7\delta(t - 2)$: still an impulse, not a number.
+
+**The cousin δ′:** picks out minus the **slope**: $\int(t^2 + 3)\delta''(t - 2)dt = -4$.
+
+**In use:** a hammer blow on a bell, lightning on a line, and mathematically: every signal is a sum of such impulses: that leads to convolution.
 :::remember **∫x(t)δ(t − t₀)dt = x(t₀).**
 ```
 
@@ -1342,6 +1480,15 @@ $\delta(2(t - 2)) = \tfrac12\,\delta(t - 2)$
 integral $= \tfrac12 \times e^{-2}$
 :::answer $\ans{\dfrac{1}{2e^{2}}}$
 **Trap:** forgetting the $\tfrac12$ gives $e^{-2}$; putting the impulse at $t = 4$ instead of $t = 2$ gives $e^{-4}$.
+:::more **Why ½?** Squeezing the time by 2 makes the stroke half as long at the same height: half the area.
+
+**Wrong turns** are named above; they are the wrong options of most papers. A safe way: put $u = 2t - 4$, $du = 2dt$: $\frac12\int e^{-(u+4)/2}\delta(u)du = \frac12e^{-2}$ ✓: the substitution does all by itself.
+
+**Minus sign:** δ(−2t + 4): the same as δ(2t − 4): the impulse is even: **|a|**, never a negative area.
+
+**Compare with the step:** u(2t − 4) = u(t − 2): no factor: the step does not care for squeezing.
+
+**Two impulses:** $\delta(t^2 - 4)$: zeros at ±2, each with $\dfrac{1}{|2t|} = \frac14$: $\frac14[\delta(t - 2) + \delta(t + 2)]$.
 :::remember **δ(at) = δ(t)/|a|. First take out the factor.**
 ```
 
@@ -1367,6 +1514,18 @@ $x(-1) = (-1)^2 + 1 = 2$
 integral $= \tfrac13 \times 2$
 :::answer $\ans{2/3}$
 Sense check: without the scaling the answer would be 2; squeezing time by 3 shrinks the impulse''s area to one third ✓.
+:::more **Three steps, always the same:** (1) where? bracket = 0. (2) how much? $\dfrac{1}{|a|}$. (3) value of the rest there.
+
+**Wrong turns**
+- t = −3: the 3 inside not divided.
+- $x(-1) = 0$: $(-1)^2 = +1$.
+- Factor 3 instead of ⅓.
+
+**What if the limits were 0 to ∞?** Then −1 is outside: 0. Look at the limits before anything else: the examiner loves this.
+
+**In discrete time there is no such factor:** δ[3n + 3] is simply 1 at n = −1, else 0: a discrete impulse has a height, not an area. So δ[2n] = δ[n].
+
+**A unit:** the impulse δ(t) has the unit 1/s: that is why time scaling changes it.
 :::remember **3t + 3 = 0 → t = −1, factor ⅓.**
 ```
 
@@ -1414,6 +1573,17 @@ $g[n] = a^n\delta[n]$
 $a^n\delta[n] = a^0\delta[n] = \delta[n]$
 :::answer $\ans{g[n] = \delta[n]}$
 **Check by numbers** ($a = 2$): $x = 1, 2, 4, 8, \dots$; $g[0] = 1 - 0 = 1$, $g[1] = 2 - 2 \times 1 = 0$, $g[2] = 4 - 2 \times 2 = 0$. ✓
+:::more **Every sample is twice the one before** (a = 2). Take away "twice the one before": nothing is left, except for the first, which has none before it.
+
+**Wrong turns**
+- $u[n] - u[n - 1] = 0$: at n = 0 the second one has not begun.
+- Forgetting that $a^0 = 1$, also for a = 0.5.
+
+**With z:** $X = \dfrac{1}{1 - az^{-1}}$; times $(1 - az^{-1})$: 1 → δ[n] ✓. This is the whole trick in one line: the system **undoes** the exponential: an inverse filter.
+
+**In continuous time:** $\left(\dfrac{d}{dt} + a\right)e^{-at}u(t) = \delta(t)$ ✓ the same idea.
+
+**Where used:** in hearing aids and telephones to remove echoes: if the echo is known, one takes it away.
 :::remember **u[n] − u[n − 1] = δ[n].**
 ```
 
@@ -1491,6 +1661,15 @@ $r(1.5) - r(0.5) - 0 + 0 = 1.5 - 0.5 = 1$ ✓
 $r(2.5) - r(1.5) - r(0.5) + 0 = 2.5 - 1.5 - 0.5 = 0.5$ ✓ (half way down)
 :::answer $\ans{x(t) = r(t - 1) - r(t - 2) - r(t - 3) + r(t - 4)}$
 This is the signal of GATE 2018 Q39 ($(t - 1)u(t - 1) - (t - 2)u(t - 2) - \dots$).
+:::more **Drive along the road:** at each bend note how the slope changes: up by 1, down by 1, down by 1, up by 1. These four numbers **are** the answer.
+
+**Wrong turns**
+- Writing the slope instead of its change: at 2 "0" instead of −1.
+- Forgetting the last ramp: the signal would fall for ever below zero.
+
+**Check at the end:** the sum of all coefficients must be 0 (flat end): $1 - 1 - 1 + 1$ ✓. And $\sum c\,a = 1 - 2 - 3 + 4 = 0$: height zero ✓. Two free tests.
+
+**Differentiate:** u(t−1) − u(t−2) − u(t−3) + u(t−4): two pulses, one up, one down: slope picture ✓. Twice: four impulses. Transform then at once: $\dfrac{e^{-s} - e^{-2s} - e^{-3s} + e^{-4s}}{s^2}$.
 :::remember **Coefficient = new slope − old slope.**
 ```
 
@@ -1516,6 +1695,15 @@ at $2T$: $-\dfrac{1}{T}(t - 2T)u(t - 2T)$
 $1 - 1 + \dfrac{0.5T}{T} - 0 = 0.5$ ✓
 :::answer $\ans{u(t) - u(t - T) + \dfrac{t - T}{T}u(t - T) - \dfrac{t - 2T}{T}u(t - 2T)}$
 **Trap:** writing $\dfrac{t - T}{T}u(t)$ would start the ramp at $t = 0$ (below zero before $T$). The step that multiplies a ramp must switch on at the **same** time as the ramp''s bracket.
+:::more **A list in two columns:** jumps (where, how much), bends (where, by how much). Then write it down without thinking.
+
+**Wrong turns** as named above; and forgetting that at T there are **both**: a jump down and a bend.
+
+**Check at t = 3T:** $1 - 1 + 2 - 1 = 1$: the signal stays at 1 for ever ✓ (slope 0 after 2T at height 1).
+
+**Transform with it:** $\dfrac1s - \dfrac{e^{-sT}}{s} + \dfrac{e^{-sT} - e^{-2sT}}{Ts^2}$: each term has one well-known partner.
+
+**Why do we not write "for 0 < t < T: 1, for …"?** One may; but with steps and ramps the signal is one formula: easy to transform, shift and feed into a system by superposition: the answer to each brick is known (step response, ramp response).
 :::remember **Jumps: u. Bends: r.**
 ```
 
@@ -1533,6 +1721,19 @@ $2 \times 1.5 - 4 \times 0.5 + 2 \times 0$
 $= 3 - 2 + 0 = 1$
 :::answer $\ans{x(1.5) = 1}$
 This is a triangle: slope +2 from 0 to 1 (up to height 2), then slope $2 - 4 = -2$ back to 0 at $t = 2$. At 1.5 it is half way down, at 1 ✓.
+:::more **Cross out what is still asleep:** at 1.5 the ramp from 2 has not started. Two terms are left.
+
+**Wrong turns**
+- $r(-0.5) = -0.5$: a ramp never goes below zero: this would give 0.
+- r(1.5) with the weight forgotten.
+
+**Other times:** t = 1: 2; t = 2: $4 - 4 = 0$ ✓; t = 5: $10 - 16 + 6 = 0$ ✓: it stays zero.
+
+**See the triangle from the numbers 2, −4, 2:** up with 2, then $2 - 4 = -2$, then 0. The pattern (1, −2, 1) always means a triangle.
+
+**Energy:** two ramps of height 2 and length 1: $2\times\frac43 = \frac83$.
+
+**The triangle is born** from two equal rectangles by convolution: a fact that you will use in Chapter 2.
 :::remember **r(negative) = 0.**
 ```
 
@@ -2005,6 +2206,19 @@ $y(0.5) = 3 - 2 \times 0.75 = 3 - 1.5 = 1.5$
 $y(3) = 3 - 2 \times 0 = 3$
 :::answer $\ans{y(0.5) = 1.5,\ y(3) = 3}$
 The graph of $y$ is $x$ flipped, doubled and lifted by 3; its corners are still at $t = 0$ and $t = 2$ ✓.
+:::more **Two kinds of changes:** those **outside** x(…) work on the height, those **inside** on the time. Never mix them.
+
+**Wrong turns**
+- "3 − 2x" read as a time shift by 3.
+- Where x is zero, y is **3**, not 0: also far away from the pulse: so y never ends: x had finite energy, y has not!
+
+**Order for heights:** first multiply (−2), then add (3): like in normal algebra.
+
+**Backwards:** given y, find x: $x = \dfrac{3 - y}{2}$: y = 1.5: 0.75 ✓.
+
+**An op-amp does just this:** inverting amplifier with gain −2 and an offset of 3 V.
+
+**Is this system linear?** No: because of the added 3: input 0 gives output 3. The straight line does not pass the origin: the same trap as with v = 5i + 2.
 :::remember **Outside: height. Inside: time.**
 ```
 
@@ -2066,6 +2280,18 @@ $0 \to 0$
 $9 \to 27$
 :::answer $\ans{x(3t): 0 < t < 3;\ \ x(t/3): 0 < t < 27}$
 Sense check: "times 3 inside" plays 3 times faster, so it lasts a third as long; "divided by 3" plays 3 times slower ✓.
+:::more **A film of 9 minutes:** with triple speed it is over after 3. At a third of the speed it lasts 27.
+
+**Wrong turns**
+- x(3t) → 27: the most common mistake of this chapter: larger number inside = **shorter**.
+
+**Test with a point:** at t = 3 the bracket of x(3t) is 9: the end ✓. If you are unsure, always test one point.
+
+**What about the height?** Unchanged. Area: one third. Energy: one third.
+
+**In frequency:** faster film: higher voices: the spectrum is stretched by 3. "Short in time, wide in frequency": this law decides how fast data can be sent.
+
+**For sequences:** x[3n] throws away two of three samples: they are lost for ever. x(3t) loses nothing.
 :::remember **x(at): divide the times by a.**
 ```
 
@@ -2107,6 +2333,17 @@ $\tfrac{t}{2} = 2.5$
 $t = 5$ ✓ (end of $g$)
 :::answer $\ans{g(t) = f\!\left(\tfrac{t}{2} - \tfrac{3}{2}\right)}$
 **Trap:** $f\!\left(\tfrac{t}{2} - 3\right)$ is also stretched, but its bracket is 0 at $t = 6$, so it is on from 6 to 8.
+:::more **Set the bracket to the two ends** of the old pulse. This one method solves all such questions; no rules about "first shift or first scale" are needed.
+
+**Wrong turns**
+- f(2t − 3): on for 1.5 < t < 2: half a second long ✗.
+- "3 later, so −3": the shift is written **after** the stretch: $\dfrac{t - 3}{2} = \dfrac t2 - \dfrac32$ ✓: factor out and it is plain.
+
+**General form:** $f\left(\dfrac{t - t_1}{T}\right)$: starts at $t_1$, T times as long. Write it like this from the beginning: $t_1 = 3$, T = 2.
+
+**With options in an exam:** put in t = 3 and t = 5: the right one must give 0 and 1. No other work.
+
+**A third version:** turned round: $f\left(\dfrac{5 - t}{2}\right)$: for a symmetric pulse it is the same.
 :::remember **Set the bracket to start and end.**
 ```
 
@@ -2125,6 +2362,15 @@ $t = (6 - 1)/\tfrac12$
 $= 5 \times 2 = 10$
 :::answer $\ans{-6 < t < 10}$
 Sense check: $x$ lasts 8 s; stretched by 2 it should last 16 s, and $10 - (-6) = 16$ ✓.
+:::more **Length first, place second:** length 8 × 2 = 16. Then find one end: −6; the other is 16 later: 10 ✓.
+
+**Wrong turns**
+- Shift by 1 only: −5 to 11: the old "+1" is stretched too: in real time the shift is $\dfrac{b}{a} = 2$ to the left: −4 → −6 ✓.
+- Shift to the right because of the +.
+
+**Order of work with words:** x(t) → shift left by 1 (−3 to 5) → stretch by 2 (−6 to 10) ✓. Or stretch first (−4 to 12), then shift left by **2** ✓. Both are right if the shift fits to the order. This is where most mistakes happen.
+
+**The zero point:** the bracket is 0 at t = −2: there is the old x(0).
 :::remember **t = (t_x − b)/a.** Check the length.
 ```
 
@@ -2145,6 +2391,17 @@ $t = 3 - (-1) = 4$
 $t = 3 - 2 = 1$
 :::answer $\ans{1 < t < 4}$
 The start of $x$ became the **end** of $y$ (4) and the end became the start (1): that is the reversal. The jump at $t_x = -1$ now sits at $t = 4$, as in the picture ✓.
+:::more **Turned and pushed:** in convolution exactly this signal appears: $x(t - \tau)$ as a function of τ. So practise it now.
+
+**Wrong turns**
+- $-4$ to $-1$: only turned and shifted the wrong way.
+- Writing 4 < t < 1: after turning, order the ends again.
+
+**In two steps:** turn: −2 to 1. Then shift right by 3: 1 to 4 ✓. (x(−(t − 3)): factor out the minus: the shift is **to the right**.)
+
+**Where is the old x(0)?** At t = 3.
+
+**A mirror picture:** x(3 − t) is x mirrored at the line t = 1.5: a point as far left of it goes as far right: −1 ↔ 4 ✓, 2 ↔ 1 ✓. Mirror line = half of the number.
 :::remember **x(3 − t): t = 3 − t_x.**
 ```
 
@@ -2182,6 +2439,19 @@ $v_1[n] = x[4n]$, then $v_2[n] = v_1[-n] = x[-4n]$
 $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 :::answer $\ans{\text{(i): advance by 3, keep every 4th sample, then reverse}}$
 **Rule seen here:** each step replaces $n$ in the **current** signal; a later step acts on the whole bracket built so far.
+:::more **The rule in one sentence:** at each step only the letter **n** is replaced, by what the step says, inside the bracket that is there.
+
+**Wrong turns**
+- (ii): the later delay is multiplied by 4 as well: 12.
+- "Keep every 4th" read as stretching.
+
+**A correct version of (ii):** scale and turn first: x[−4n]; then a delay by $\frac34$ would be needed: impossible with samples: so with sequences one **must** shift first.
+
+**Test with one number:** n = 0: x[3]. n = 1: x[−1]. In (ii): n = 0: x[12] ✗: one test value is enough to reject.
+
+**In continuous time** both orders are possible, with different shifts (3 or 3/4).
+
+**What is lost?** Only x[3], x[−1], x[7] … survive: three of four samples are gone.
 :::remember **Shift first by the full number, then scale, then turn.**
 ```
 
@@ -2700,6 +2970,18 @@ $P = 8^2/2$
 $= 64/2 = 32$
 :::answer $\ans{P = 32\ \text{W}}$
 Sense check: the peak power is $8^2 = 64$ W (at the crests) and the lowest is 0 (at the zero crossings); the average sits half way ✓.
+:::more **Not needed:** 30 rad/s and 45°. The examiner gives them to see whether you know that.
+
+**Wrong turns**
+- 64: peak power.
+- $\dfrac{8}{\sqrt2} = 5.66$: this is the rms; its square is 32 ✓.
+- "Power = energy ÷ time, and the energy is infinite": right, but the time too: the quotient is finite: a **power signal**.
+
+**In a resistor of 4 Ω** with 8 V peak: $32/4 = 8$ W.
+
+**Complex exponential:** $8e^{j30t}$: size always 8: power 64: twice as much, for it consists of two parts (cos and j sin) with 32 each.
+
+**Sum of two sines** of different frequency: add the powers. Same frequency: first add as phasors, then square.
 :::remember **P = A²/2.** Frequency and phase do not matter.
 ```
 
@@ -2724,6 +3006,19 @@ at ∞: $e^{-\infty} = 0$; at 0: $e^{0} = 1$
 $E = 0 - \left(\dfrac{1}{-4}\right) = \dfrac14$
 :::answer $\ans{E = \tfrac14\ \text{J}}$ (an energy signal, so $P = 0$)
 **Remember the pattern:** $e^{-at}u(t)$ has $E = \dfrac{1}{2a}$ for $a > 0$. With $a = 2$: $1/4$. ✓
+:::more **Why 2a below?** Squaring doubles the speed of dying: $e^{-2t}$ → $e^{-4t}$; the area of a dying exponential is 1 over its speed: ¼.
+
+**Wrong turns**
+- $\frac12$: forgot to square.
+- $\left(\frac12\right)^2 = \frac14$: right by luck here (a = 2)! With a = 3: $\frac16$, not $\frac19$: so do not trust this way.
+
+**How fast is it there?** After 1 s: $1 - e^{-4} = 98\%$ of the energy has come.
+
+**With height A:** $\dfrac{A^2}{2a}$. Two-sided $e^{-a|t|}$: double: $\dfrac1a$.
+
+**Without u(t)** ($e^{-2t}$ for all time): for negative times it grows without end: neither energy nor power signal: both infinite.
+
+**As a circuit:** a capacitor that discharges through R: energy $\frac12CV^2$ ✓ the same integral.
 :::remember **e^(−at)u(t): E = 1/2a.**
 ```
 
@@ -2738,6 +3033,20 @@ $x^2 = 3^2 = 9$
 $E = 9 \times 2 = 18$
 :::answer $\ans{E = 18\ \text{J}}$
 **Rule:** a pulse of height $A$ and width $T$ has $E = A^2T$.
+:::more **In units:** 3 V on 1 Ω: 9 W for 2 s: 18 J ✓: nothing else than power × time.
+
+**Wrong turns**
+- $3\times2 = 6$: that is the area.
+- $\frac12$ in front: no capacitor here.
+
+**Change one thing**
+- twice as long: 36
+- twice as high: 72
+- moved, turned round, upside down: still 18
+
+**Is its power zero?** Energy ÷ endless time = 0: an **energy signal**. A pulse that repeats every 5 s has the average power $18/5 = 3.6$ W: then it is a power signal.
+
+**Spectrum:** the same 18 J (times 2π) are in the frequency domain: Parseval: often the only easy way to find $\int\text{sinc}^2$.
 :::remember **E = A²T.**
 ```
 
@@ -2762,6 +3071,17 @@ $\dfrac13$
 $E = 1 + \dfrac13 + \dfrac13 = \dfrac53$
 :::answer $\ans{E = \tfrac53}$
 **Useful fact:** a ramp from 0 to height $A$ over time $T$ has energy $A^2T/3$ (one third of the rectangle).
+:::more **Three pieces, three small sums.** Each piece may be moved to 0 and turned round, as this does not change energy.
+
+**Wrong turns**
+- Ramp with ½: that is its area. Energy: ⅓.
+- Putting the four ramps in one bracket, squaring and multiplying out: a page of work and many chances for mistakes.
+
+**Compare:** full rectangle of 3 s: 3; trapezium $\frac53$: a little more than half ✓ plausible.
+
+**General ramp from a to b:** $\dfrac{a^2 + ab + b^2}{3}T$. With a = 0: $\dfrac{b^2T}{3}$ ✓. This formula also gives the rms of all straight-line currents in converters: learn it once for both subjects.
+
+**With height 2:** 4 times: $\frac{20}{3}$.
 :::remember **Ramp: A²T/3.**
 ```
 
@@ -2776,6 +3096,17 @@ $4^2 \times 2/3 = 16 \times 2/3 = 32/3$
 $2 \times 32/3 = 64/3$
 :::answer $\ans{E = 64/3 \approx 21.3\ \text{J}}$
 Sense check: a full rectangle of height 4 and width 4 s would have $16 \times 4 = 64$ J; the triangle has one third of that ✓.
+:::more **The third of the box:** a cone has a third of the volume of the cylinder: the same ∫x².
+
+**Wrong turns**
+- Area: $\frac12\times4\times4 = 8$; squared 64: no.
+- Only one ramp: 32/3.
+
+**Does the place of the top matter?** No: rise in 1 s and fall in 3 s: $\frac{16}{3}(1 + 3) = 21.3$ ✓ the same.
+
+**As a voltage between −4 and +4** (going through zero): also a third of the peak square: so mean square is $\frac{16}{3}$ for every triangle that touches zero or is symmetric to it.
+
+**Rms over the 4 s:** $\sqrt{21.3/4} = 2.31 = \dfrac{4}{\sqrt3}$ ✓.
 :::remember **Triangle: a third of the rectangle.**
 ```
 
@@ -2812,6 +3143,20 @@ $E/2$
 $4 \times E/2 = 2E$
 :::answer $\ans{E_y = 2E}$, so $c = 2.0$ (GATE 2024 Q53)
 **Check with a pulse:** take $x$ = 1 on $(0, 1)$, $E = 1$. Then $2x(2t - 1)$ = 2 on $(0.5, 1)$: energy $2^2 \times 0.5 = 2$. ✓
+:::more **Three questions, three factors:** moved? (1). Squeezed by a? (÷|a|). Higher by A? (×A²).
+
+**Wrong turns**
+- $2E\times2$: squeezing makes shorter: **less** energy.
+- Height only × 2.
+- Letting the −1 play a role.
+
+**Test with a simple pulse,** as above: always possible, and safer than memory.
+
+**When does the energy stay the same?** If $A^2 = |a|$: √2·x(2t): in wavelets one uses just this.
+
+**For power signals** squeezing changes nothing: cos 2t has the same power as cos t: the average does not ask how fast. So first decide: energy or power?
+
+**Turned round** (a = −2): the same: |a|.
 :::remember **A²E/|a|.**
 ```
 
@@ -2826,6 +3171,17 @@ $6 \div \tfrac14 = 6 \times 4 = 24$
 $24 \times 4 = 96$
 :::answer $\ans{E_y = 96\ \text{J}}$
 Sense check with a pulse of height 1, width 6 ($E = 6$): $y$ is height 2, width 24, energy $4 \times 24 = 96$ ✓.
+:::more **Careful with ¼:** a = ¼ means **longer**: dividing by a quarter is multiplying by 4.
+
+**Wrong turns**
+- $6\times4\div4 = 6$: treated as squeezed.
+- $6\times2\times4 = 48$: height not squared.
+
+**In a sentence:** "four times as long, twice as high: four times the time, four times the power: sixteen times the energy": $6\times16 = 96$ ✓: no formula.
+
+**Turn it round:** which A keeps 6 J with x(t/4)? $A^2\times4 = 1$: A = ½.
+
+**Practical meaning:** radar: a long weak pulse can carry as much energy as a short strong one: the transmitter need not be so powerful. What counts for the range is the energy.
 :::remember **A²E/|a| with a = ¼.**
 ```
 
@@ -2842,6 +3198,24 @@ $\int_{-T}^{T} u^2(t)\,dt = \int_0^{T} 1\,dt = T$
 $P = \dfrac{T}{2T} = \dfrac12$
 :::answer $\ans{P = \tfrac12\ \text{W}}$; $u(t)$ is a power signal (its energy is infinite).
 The step is "on" for half of all time, so it has half the power of the constant 1.
+:::more **Half of eternity:** the step was off for all the past, on for all the future.
+
+**Wrong turns**
+- P = 1: only the time from 0 on: the average must go over **all** time.
+- E = ½.
+
+**Compare**
+
+| signal | power |
+|---|---|
+| constant 1 | 1 |
+| u(t) | ½ |
+| sin t | ½ |
+| sin t · u(t) | ¼ |
+
+**And r(t)?** Energy infinite, power infinite: neither nor. $e^{-t}u(t)$: energy ½.
+
+**The three boxes:** ends or dies → energy signal. Goes on with limited size → power signal. Grows without limit → neither. With this sentence you can sort any signal in some seconds.
 :::remember **P = ½; E infinite.**
 ```
 
@@ -2864,6 +3238,17 @@ $2^2 = 4$, $(-1)^2 = 1$, $3^2 = 9$
 $4 + 1 + 9 = 14$
 :::answer $\ans{E = 14}$
 The negative sample adds energy too; squaring removes its sign.
+:::more **Like adding up small bills:** 4 + 1 + 9.
+
+**Wrong turns**
+- $(2 - 1 + 3)^2 = 16$: first square, then add.
+- $-1$ as −1.
+
+**Moving the list** or reading it backwards: still 14. Putting zeros between the samples: still 14 (while stretching a continuous signal changes its energy!).
+
+**With the sum:** $X(0) = \sum x[n] = 4$ is the DC value of its spectrum; energy is something else.
+
+**Parseval for the DFT:** $\dfrac13\sum|X[k]|^2 = 14$ ✓: $X[0] = 4$, $X[1] = 2 - e^{-j120°} + 3e^{-j240°} = 1 + j3.46$ (size² 13), $X[2]$ the same size: $\dfrac{16 + 13 + 13}{3} = 14$.
 :::remember **E = Σx²[n].**
 ```
 
@@ -2886,6 +3271,17 @@ $E = 1/(1 - 0.36) = 1/0.64$
 $1/0.64 = 1.5625$
 :::answer $\ans{E = 1.5625}$
 Sense check: the first sample alone gives 1, the next $0.36$, then $0.13$; the total is a little more than $1 + 0.36 + 0.13 = 1.49$ ✓.
+:::more **Each new sample brings 36% of the energy before:** 1 + 0.36 + 0.13 + 0.05 + … = 1.56.
+
+**Wrong turns**
+- $\dfrac{1}{1 - 0.6} = 2.5$: this is the **sum**, not the energy.
+- $\dfrac{1}{2a}$: belongs to continuous time.
+
+**When is it finite?** |a| < 1. For a = 1 it is the step: endless energy, power ½. For a = −0.6: also 1.5625: signs do not matter.
+
+**How many samples have 99%?** $0.36^N = 0.01$: N ≈ 4.5: five samples: so a computer needs to keep only five numbers.
+
+**Starting at n = 2:** $0.36^2\times1.5625 = 0.2025$: the tail alone: a small variation that is often asked.
 :::remember **E = 1/(1 − a²).**
 ```
 
@@ -2907,6 +3303,15 @@ $0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0$
 $1 + 2 \times (0.5625 + 0.25 + 0.0625) = 1 + 2 \times 0.875 = 2.75$
 :::answer $\ans{E_1 = 3.75 > E_2 = 2.75}$
 The continuous signals have equal energy ($2/3$ each), but the samples do not: $x_1$ has two samples at the full height 1, $x_2$ only one.
+:::more **Where does the difference come from?** At the edges ±1 the first signal has full height, the second zero; in the middle just reversed. But the middle is **one** sample, the edges are two.
+
+**Wrong turns**
+- "The energies are equal, since the curves have equal energy."
+- Counting 8 samples instead of 9: from −1 to 1 in steps of 0.25: $\dfrac{2}{0.25} + 1 = 9$: fence posts!
+
+**With finer sampling** the difference gets smaller: energy × T: $3.75\times0.25 = 0.94$ and $2.75\times0.25 = 0.69$: both go to 0.667.
+
+**As an integral:** $T\sum x^2\approx\int x^2dt$: the sample sum is a rough integral: with ends counted half it would be the trapezoidal rule: then both give 0.6875 ✓ the same.
 :::remember **Samples need not have the energy ratio of the curves.**
 ```
 
@@ -3288,6 +3693,18 @@ $\tfrac12 \times \tfrac{16}{3} + \tfrac12 \times 16 = \tfrac{8}{3} + 8 = \tfrac{
 $I_{\text{rms}} = \sqrt{32/3} = 4\sqrt{2/3} \approx 4 \times 0.816 = 3.27$ A
 :::answer $\ans{I_{\text{avg}} = -1\ \text{A},\ I_{\text{rms}} = 4\sqrt{2/3} \approx 3.27\ \text{A}}$
 **Sense check:** the RMS lies between the RMS of the ramp alone ($4/\sqrt3 = 2.31$) and the flat part (4). ✓ (With height $A$ in place of 4 the RMS is $\sqrt{2/3}\,A$: GATE 1995 asked this.)
+:::more **Average and rms answer different questions.** Average: how much charge gets through (−1 A: more backward than forward). Rms: how hot does the wire get (as with 3.27 A dc).
+
+**Wrong turns**
+- Adding rms values: $\dfrac{2.31 + 4}{2} = 3.15$: near, but wrong: add the **squares**.
+- Taking the root of each piece.
+- Mean square of the ramp $\dfrac{16}{2}$: ⅓, not ½.
+
+**The recipe for every waveform:** cut → square of each piece → times its share → add → root.
+
+**Order of size:** |average| ≤ rms ≤ peak: 1 < 3.27 < 4 ✓: a free test.
+
+**AC part alone:** $\sqrt{10.67 - 1} = 3.1$ A: what an ac ammeter with a transformer would show.
 :::remember **Ramp 0→A: average A/2, mean square A²/3.** Root at the very end.
 ```
 
@@ -3304,6 +3721,24 @@ $36 \times \tfrac14 + 4 \times \tfrac12 + 0 = 9 + 2 = 11$
 $\sqrt{11} \approx 3.32$ V
 :::answer $\ans{V_{\text{avg}} = 0.5\ \text{V},\ \text{mean square} = 11,\ V_{\text{rms}} \approx 3.32\ \text{V}}$
 Notice the −2 V level **lowers** the average but **raises** the mean square: squaring removes the sign.
+:::more **A table is safe:**
+
+| level | share | × | ² × |
+|---|---|---|---|
+| 6 | ¼ | 1.5 | 9 |
+| −2 | ½ | −1 | 2 |
+| 0 | ¼ | 0 | 0 |
+| | 1 | **0.5** | **11** |
+
+The shares must add up to 1: the zero time counts too!
+
+**Wrong turns**
+- Dividing by 3 ms (the zero part forgotten).
+- $(-2)^2 = -4$.
+
+**Heat in 5 Ω:** 11/5 = 2.2 W.
+
+**Form of question:** GATE often gives the picture and asks "what does a moving-iron meter show?" (rms: 3.32) and "a PMMC?" (average: 0.5). So the same two numbers with other names.
 :::remember **Mean square = Σ level² × share of time.**
 ```
 
@@ -3320,6 +3755,17 @@ $10^2 \times 0.25 = 100 \times 0.25 = 25$
 $\sqrt{25} = 5$ V
 :::answer $\ans{V_{\text{avg}} = 2.5\ \text{V},\ V_{\text{rms}} = 5\ \text{V}}$
 **Rule:** pulse of height $A$, duty cycle $D$: average $AD$, RMS $A\sqrt{D}$. A "half-wave rectified square wave" of 2 A ($D = \tfrac12$) has RMS $2\sqrt{1/2} = \sqrt2$ A.
+:::more **Why the root of D?** The heat is a quarter: $25$ instead of 100; to make this heat, a steady voltage of 5 V is enough, as heat goes with the square.
+
+**Wrong turns**
+- rms = 2.5: only for the average.
+- $\sqrt{10}\times0.25$.
+
+**In converters:** switch current $I\sqrt D$, diode current $I\sqrt{1 - D}$, output voltage DV: these three lines answer half of all chopper questions.
+
+**Example:** 20 A with D = 0.25: MOSFET rms 10 A, average 5 A: losses with $R_{on}$ use 10, losses with a fixed drop (diode, IGBT) use 5. That difference is asked again and again.
+
+**Dimming an LED:** at D = 0.25 it gives a quarter of the light.
 :::remember **avg = AD, rms = A√D.**
 ```
 
@@ -3340,6 +3786,16 @@ $36 \times \tfrac14 + 4 \times \tfrac34 = 9 + 3 = 12$
 $\sqrt{12} = 2\sqrt3 \approx 3.46$ A
 :::answer $\ans{I_{\text{avg}} = 0,\ I_{\text{rms}} = 2\sqrt3 \approx 3.46\ \text{A}}$
 A zero average does not mean zero heating ✓.
+:::more **Why average zero?** Large and short on one side, small and long on the other: equal areas: $6\times1 = 2\times3$.
+
+**Wrong turns**
+- "Average 0, so no heating."
+- $\sqrt{6^2 + 2^2}$ without shares.
+- $\frac{6 + 2}{2} = 4$.
+
+**Where does it occur?** In the capacitor of a chopper: its average current must be zero in steady state, but its rms heats it: electrolytic capacitors die of this **ripple current**. And in transformer windings: no dc allowed, but much rms.
+
+**Shortcut for two levels with average zero:** rms = $\sqrt{a\,b}$ with the two sizes: $\sqrt{6\times2} = \sqrt{12}$ ✓: a pretty rule (try it with ±a: gives a ✓).
 :::remember **Rms is never zero for a live signal.**
 ```
 
@@ -3375,6 +3831,22 @@ mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
 $V_{\text{rms}} = V_m/2$
 :::answer $\ans{V_{\text{rms}} = V_m/2}$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+:::more **Three relatives**
+
+| | average | rms |
+|---|---|---|
+| sine | 0 | 0.707 Vm |
+| half wave | Vm/π = 0.318 | **0.5** |
+| full wave | 2Vm/π = 0.637 | 0.707 |
+
+**Wrong turns**
+- $\dfrac{0.707}{2} = 0.354$: half the time means half the **square**: divide by √2.
+
+**Form factor:** $\dfrac{0.5}{0.318} = 1.57$: a cheap multimeter with one diode and a scale for sines uses the factor 2.22: so it shows wrong values for other waveforms.
+
+**Diode heating:** its rms current decides the wire, its average the drop loss.
+
+**A lamp behind a diode:** half the power: $230\times0.707 = 163$ V rms: glows weakly, lives very long.
 :::remember **Half wave: V_m/2.**
 ```
 
@@ -3393,6 +3865,17 @@ $V_m^2 \times \tfrac{\pi}{4} \div 2\pi = \tfrac{V_m^2}{8}$
 $V_{\text{rms}} = \tfrac{V_m}{\sqrt8} = \tfrac{V_m}{2\sqrt2} \approx 0.354V_m$
 :::answer $\ans{V_{\text{rms}} = V_m/(2\sqrt2) \approx 0.354V_m}$
 Sense check: this is exactly half of each half-wave hump, so its mean square is half of $V_m^2/4$, that is $V_m^2/8$ ✓.
+:::more **Symmetry instead of integrals:** the hump of sin² has equal halves left and right of 90°: so firing at 90° takes away exactly half: mean square ÷ 2.
+
+**Wrong turns**
+- Voltage half: $0.25V_m$.
+- Average and rms mixed: average: $\dfrac{V_m}{2\pi}(1 + \cos90°) = 0.159V_m$: also half of the half-wave average ✓ (0.318).
+
+**In general:** $V_{rms} = \dfrac{V_m}{2}\sqrt{1 - \dfrac\alpha\pi + \dfrac{\sin2\alpha}{2\pi}}$: α = 90°: $\sqrt{\frac12}$ ✓.
+
+**A light dimmer** with a TRIAC does this in both half cycles: mean square $\dfrac{V_m^2}{4}$: rms 0.5 Vm: half the power of the lamp at 90°.
+
+**Special angles:** 90° always gives the half: learn it.
 :::remember **V_m/2 ÷ √2.**
 ```
 
@@ -3419,6 +3902,15 @@ $(81 - 81 + 81)/3 = 27$
 $\sqrt{27} = 3\sqrt3 \approx 5.20$ V
 :::answer $\ans{(a)\ 4\sqrt3 \approx 6.93\ \text{V};\ (b)\ 3\sqrt3 \approx 5.20\ \text{V}}$
 Both are "peak ÷ √3" ✓.
+:::more **Why always the same √3?** A straight line spends its time evenly over all heights. The mean of x² over 0 … 1 is ⅓. Whether it goes up, down, or through zero is all the same.
+
+**Wrong turns**
+- peak/√2: that is for sines.
+- (b) with 18 V (peak to peak).
+
+**Sizes in order for the same peak:** square 1, sine 0.707, triangle 0.577 ✓: the "fuller" the shape, the larger the rms.
+
+**(a) AC part alone:** average 6 V, rms 6.93: $\sqrt{48 - 36} = 3.46 = \dfrac{12}{2\sqrt3}$ ✓: ripple of a sawtooth: **peak to peak ÷ 2√3**: this formula gives the ripple rms in converters: $\Delta I/\sqrt{12}$.
 :::remember **Sawtooth and triangle: peak/√3.**
 ```
 
@@ -3482,6 +3974,19 @@ $I_{\text{rms}}^2 = 36 + 32 = 68$
 $I_{\text{rms}} = \sqrt{68} \approx 8.25$ A
 :::answer $\ans{I_{\text{rms}} = \sqrt{68} \approx 8.25\ \text{A}}$
 **Trap:** $6 + 8/\sqrt2 = 11.66$ A is wrong (RMS values do not add). **Estimate without a calculator:** $\sqrt{64} = 8$ and $\sqrt{81} = 9$, so $\sqrt{68}$ is a little above 8.
+:::more **At right angles:** 6 and 5.66 add like the sides of a right-angled triangle: $\sqrt{6^2 + 5.66^2} = 8.25$ ✓.
+
+**Wrong turns**
+- $\sqrt{36 + 64} = 10$: the peak of the sine squared without the half.
+- 11.66.
+
+**Which instrument shows what?** PMMC: 6 A. Moving iron, thermal: 8.25 A. With a clamp meter for ac only: 5.66 A.
+
+**What is the peak current?** 14 A; the lowest: −2 A.
+
+**When does the mixed term vanish?** $2\times6\times8\cos\omega t$ has the average zero. For two sines of the **same** frequency it does not vanish: then use phasors.
+
+**In dc link capacitors and chokes** this sum is done every day.
 :::remember **√(A₀² + A₁²/2). Never add the rms values.**
 ```
 
@@ -3501,6 +4006,16 @@ $4 + 4.5 + 8 = 16.5$
 $\sqrt{16.5} \approx 4.06$
 :::answer $\ans{X_{\text{rms}} = \sqrt{16.5} \approx 4.06}$
 The mean square 16.5 is also the **power** of this signal in 1 Ω (Topic 5).
+:::more **A receipt:** DC: whole square. Each sine: half. Then add, root last.
+
+**Wrong turns**
+- $\sqrt{4 + 9 + 16} = 5.4$.
+- 2² halved as well.
+- Different phases (sine, cosine) taken into account: unimportant at different frequencies.
+
+**Same frequency instead:** $2 + 3\cos t + 4\sin t$: first $\sqrt{9 + 16} = 5$: $4 + 12.5 = 16.5$: here by chance the same, because sine and cosine are at right angles. With $3\cos t + 4\cos t = 7\cos t$: $4 + 24.5$: different. So check the frequency **and** the phase.
+
+**Harmonic distortion:** if 3 is the fundamental and 4 the second harmonic: THD = 133%. For the mains one wants less than 5%.
 :::remember **DC full square, each sine half its square.** Different frequencies only.
 ```
 
@@ -3537,6 +4052,15 @@ $-3 \times 1.5 = -4.5$ V
 $|-3| \times 4 = 3 \times 4 = 12$ V
 :::answer $\ans{Y_{\text{avg}} = -4.5\ \text{V},\ Y_{\text{rms}} = 12\ \text{V}}$
 Sense check: turning a waveform upside down flips its average but not its heating ✓.
+:::more **Heat has no sign, charge has.** Turning the plug round changes the direction of the average; the heater does not notice.
+
+**Wrong turns**
+- rms = −12: never negative.
+- Shift counted in the average.
+
+**With an added constant:** $y = -3x + 2$: average $-4.5 + 2 = -2.5$; the rms cannot simply be added: use the ac part: $x_{ac}^2 = 16 - 2.25 = 13.75$; $\times9 = 123.75$; $+(-2.5)^2 = 130$: rms 11.4. A good exercise: the ac part is what stays when you shift the height.
+
+**Time scaling** x(2t): average and rms unchanged: only the period is halved.
 :::remember **Average × k, rms × |k|.**
 ```
 
@@ -3877,6 +4401,17 @@ $y(-1)$ needs $x$ up to time 2
 $2 > -1$: input from the future is needed
 :::answer $\ans{\text{non-causal}}$
 **Tip:** for integrals, check the upper limit against $t$ at a negative time and at a positive time.
+:::more **One bad moment is enough:** for positive t all looks fine (t = 1: up to −2: long past). Only negative times show the trouble. That is why one tests with t = −1.
+
+**Wrong turns**
+- Testing only t = 1.
+- "Upper limit is negative, so past": −2t is not negative for negative t.
+
+**More limits to try:** to t: causal. To t − 3: causal. To t/2: t = −1: −0.5: future ✗. To 2t: t = 1: 2 ✗. Only limits that are never later than t are allowed.
+
+**Is it time-invariant?** No: the 2t in the limit. Linear: yes. Stable: no: a constant input gives an endless integral.
+
+**In real time** nothing non-causal can be built; on a recording (music, pictures) it can: there the "future" lies already on the disk.
 :::remember **Test t = −1: −2t is +2.**
 ```
 
@@ -3892,6 +4427,15 @@ $n + 3 > n$ for every $n$: future
 yes, $n - 1$ and $n + 3$
 :::answer $\ans{\text{non-causal, with memory}}$
 One bad term spoils causality, however harmless the others are.
+:::more **Read it as a rule for a clerk:** "take today''s number, twice yesterday''s, and the number that will come in three days": he cannot do it today.
+
+**Wrong turns**
+- Memory only for the past: also the future counts as "another moment".
+- "It has only one future term, so nearly causal."
+
+**How to save it:** wait three days: y[n − 3] = x[n − 3] − 2x[n − 4] + x[n]: causal: the same result, only later. That is how picture and sound filters are built: a small delay buys the look into the "future".
+
+**Impulse response:** h[0] = 1, h[1] = −2, h[−3] = 1: a value at negative n: not causal ✓: for LTI systems this is the quickest test.
 :::remember **n + 3 → future → not causal.**
 ```
 
@@ -3943,6 +4487,17 @@ $-x = -1$ gives $\max(0, -1) = 0$
 $0 \ne -1$
 :::answer $\ans{\text{non-linear}}$
 **One counter-example is enough** to prove a system non-linear.
+:::more **Turn round and look:** a diode does not turn its output when the input is turned: it blocks. So not linear.
+
+**Wrong turns**
+- Testing with 2 instead of −1: max(0, 2) = 2·max(0, 1): seems linear! Positive factors do not find the fault. So always test also with **−1**.
+- "It is made of straight lines": but with a bend at zero.
+
+**The same trap:** y = |x|: passes the test with 2, fails with −1. y = Re{x}: fails with j.
+
+**Other properties:** no memory, causal, time-invariant, stable: only the linearity is missing.
+
+**What follows?** New frequencies appear: a sine in, half waves out: with dc and harmonics: that is just why a diode can rectify. A linear system can never create new frequencies.
 :::remember **One counter-example is enough.**
 ```
 
@@ -3960,6 +4515,17 @@ $= a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 $a y_1 + b y_2 = a\,t\,x_1(t - 1) + b\,t\,x_2(t - 1)$
 :::answer $\ans{y_3 = a y_1 + b y_2:\ \text{linear}}$
 The factor $t$ and the shift came along unchanged in both routes.
+:::more **Two routes to the same house:** mix first, then process; or process first, then mix. If both arrive at the same place **for all** a, b and all inputs: linear.
+
+**Wrong turns**
+- Proving with one example: examples can only **disprove**.
+- "The factor t makes it non-linear": it does not depend on x.
+
+**A quick look:** x stands only to the first power, and no term without x: linear. Not linear: x², |x|, x·x(t−1), sin x, x + 3.
+
+**Time-invariant?** No: the outer t. So: linear, time-varying, causal, with memory; stable? No: t grows without limit.
+
+**The system in practice:** a volume knob that is turned up evenly: a modulator: $x(t)\cos\omega t$ is of the same kind: linear, but time-varying: that is why new frequencies can appear there.
 :::remember **A factor t does no harm to linearity.**
 ```
 
@@ -4005,6 +4571,16 @@ $y(t - t_0) = x(2(t - t_0)) = x(2t - 2t_0)$
 $x(2t - t_0) \ne x(2t - 2t_0)$
 :::answer $\ans{\text{time-varying}}$
 The system squeezes time about $t = 0$, so it cares where "zero" is.
+:::more **Where is the fixed point?** The squeezing has its centre at t = 0. An event at 10 s comes at 5 s; one at 12 s at 6 s: a delay of 2 s became 1 s. So the system treats events differently, depending on the clock.
+
+**Wrong turns**
+- Writing $x(2(t - t_0))$ for both ways: the key is to put t₀ into x''s **own** time.
+
+**A test with a pulse:** x on (0, 2): y on (0, 1). Delay the input by 2: (2, 4): output (1, 2): moved by only 1 ✗.
+
+**Causal?** No: t = 1 needs x(2).
+
+**The rule of thumb:** time-invariant only if t stands alone inside x (factor exactly 1) and nowhere outside. x(−t) and x(t/2), x[2n]: all time-varying.
 :::remember **x(2t): time-varying. Put t₀ only into x''s own t.**
 ```
 
@@ -4023,6 +4599,16 @@ $y[n - n_0] = (n - n_0)\,x[n - n_0]$
 route 1: $5\,x[4]$; route 2: $4\,x[4]$
 :::answer $\ans{\text{time-varying}}$
 The multiplier is a clock reading, and the clock does not get delayed with the input.
+:::more **A lazy teacher and a clock:** the marks are multiplied by the hour of the day: who comes later gets more. That is unfair to time: not invariant.
+
+**Wrong turns**
+- $y[n - n_0] = n\,x[n - n_0]$: forgot to replace the outer n.
+
+**A test in ten seconds:** x = δ[n]: y = 0·δ = 0. x = δ[n − 1]: y = δ[n − 1]. The same impulse, one step later, gives another answer: time-varying ✓. The impulse is a good test tool.
+
+**Linear?** Yes. **Stable?** No: n grows. **Memory?** None. **Causal?** Yes.
+
+**In z:** n·x[n] ↔ −z dX/dz: not a multiplication by an H(z): for time-varying systems there is no transfer function.
 :::remember **n or t outside of x → time-varying.**
 ```
 
@@ -4041,6 +4627,17 @@ the weight depends only on the gap $t - \tau$ ("how long ago"), not on clock tim
 so a delayed input gives the same output delayed: time-invariant
 :::answer $\ans{\text{linear, time-invariant and causal}}$
 **Lesson:** a factor of $t$ outside an integral does not always mean time-varying; combine it with the inside first. (This is an RC low-pass filter with $RC = 1$ s.)
+:::more **The clock is fooled by itself:** $e^{-t}$ outside and $e^{\tau}$ inside work together: what remains is only **how long ago** something happened.
+
+**Wrong turns**
+- Seeing an outer function of t and calling it time-varying at once.
+- Calling it unstable because of $e^{\tau}$.
+
+**What does it do?** Fresh inputs count fully, old ones less and less: "forgetting memory". $h(t) = e^{-t}u(t)$: area 1: stable, DC gain 1.
+
+**Change one thing:** $e^{-2t}$ outside, $e^{\tau}$ inside: $e^{-2t + \tau} = e^{-(t - \tau)}e^{-t}$: a rest $e^{-t}$ is left: time-varying. So both exponents must fit.
+
+**As a circuit:** the output voltage of an R-C low-pass: $RC = 1$ s: its differential equation: $y'' + y = x$ ✓.
 :::remember **Depends on t − τ only → LTI.**
 ```
 
@@ -4059,6 +4656,22 @@ linear
 time-varying
 :::answer $\ans{(a)\ \text{LTI};\ (b)\ \text{linear, time-varying}}$
 A circuit whose R, L and C values are fixed gives constant coefficients; that is why ordinary circuits are LTI.
+:::more **Look only at two things:** (1) do y and x appear to the first power, without products? (2) are the coefficients numbers?
+
+**Wrong turns**
+- Calling ty non-linear: t is not the output.
+- Forgetting "at rest": with a stored starting value the output is not zero for zero input: then strictly not linear.
+
+**More to practise**
+
+| equation | linear | time-invariant |
+|---|---|---|
+| $y'' + 2y = x + 3$ | no | yes |
+| $y'' + y^2 = x$ | no | yes |
+| $y'' + e^{-t}y = x$ | yes | no |
+| $y\,y'' = x$ | no | yes |
+
+**In life:** a rocket gets lighter while it burns fuel: m(t): time-varying. A pendulum with large swings: sin θ: non-linear. For small swings sin θ ≈ θ: linear: that is why engineers love small signals.
 :::remember **Fixed: time-invariant. With t: varying. y², sin y: non-linear.**
 ```
 
@@ -4106,6 +4719,17 @@ $1 + \tfrac12 + \tfrac14 + \dots < 2$
 $|y[n]| < 2M$
 :::answer $\ans{\text{BIBO stable}}$
 Without the halving weights ($y[n] = x[0] + \dots + x[n]$), the input $x = 1$ gives $y[n] = n + 1 \to \infty$: unstable.
+:::more **A cake:** eat half, then half of the rest, and so on: you never eat more than the whole. The sum of the weights stays below 2.
+
+**Wrong turns**
+- "Infinitely many terms, so infinite."
+- Testing with one input only.
+
+**The general test for sums:** add the sizes of all weights. Finite: stable. For LTI systems the weights are h[n]: $\sum|h[n]| < \infty$.
+
+**Is it LTI here?** No! The weight belongs to the number k of the input, not to n − k: x[0] always has weight 1. So it is linear but time-varying. (With weights $\frac{1}{2^{n-k}}$ it would be LTI: the usual forgetting filter.)
+
+**Signs do not help:** weights 1, −1, 1, −1 … : the input 1, −1, 1 … makes it grow: unstable.
 :::remember **Bounded: Σ|weights| finite.**
 ```
 
@@ -4123,6 +4747,17 @@ non-linear
 :::step Time invariance: no $n$ outside $x$, and only constant shifts inside.
 time-invariant
 :::answer $\ans{\text{stable, non-linear, time-invariant}}$
+:::more **Three questions, each with its own trick:** stable: put in the largest value M. Linear: double it. Time-invariant: is there an n outside x?
+
+**Wrong turns**
+- "Not linear, so not stable": they have nothing to do with each other.
+- $4y$ read as "still proportional".
+
+**Causal?** Yes, n and n − 2. Memory? Yes, two samples.
+
+**Where is a product used?** In measuring: the average of x[n]x[n − 2] tells how similar the signal is to itself two samples later: **autocorrelation**: so one finds the period of a noisy signal, or the pitch of a voice.
+
+**Compare with** $x[n]\cdot c[n]$ with a fixed known c: that is linear: only the product of the input **with itself** is not.
 :::remember **Stable, but not linear.**
 ```
 
@@ -4194,6 +4829,20 @@ time-invariant
 :::step Stable: $|y| \le 4M + M$.
 $|y| \le 5M$: stable
 :::answer $\ans{\text{memory, causal, linear, time-invariant, stable}}$
+:::more **A checklist for the exam** (30 seconds):
+1. other times than t? → memory
+2. later times? → not causal
+3. powers, products, constants? → not linear
+4. t outside, or t with a factor? → time-varying
+5. can it grow without limit for a limited input? → unstable
+
+**Wrong turns**
+- Memory and causality mixed.
+- "+ x(t)" is no added constant.
+
+**What does this system do?** The sound and, 3 seconds later, an echo four times as loud. $h(t) = \delta(t) + 4\delta(t - 3)$; $\int|h| = 5$ ✓ stable.
+
+**H(s)** = $1 + 4e^{-3s}$: zeros, but no poles: such "finite" systems are always stable. In digital form: FIR filters.
 :::remember **Memory, future, factor, clock, bound.**
 ```
 

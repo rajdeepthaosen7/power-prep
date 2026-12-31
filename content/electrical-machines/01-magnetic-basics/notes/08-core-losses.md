@@ -61,6 +61,17 @@ $200 \times 0.005 = 1\ \text{J per cycle}$
 :::step Power: cycles per second × energy per cycle.
 $P_h = 1 \times 50 = 50\ \text{W}$
 :::answer $\ans{P_h = 50\ \text{W}}$
+:::more **As on a map:** 1 cm² on the paper is so many km² in nature: first find this value, then count the squares.
+
+**Wrong turns**
+- Volume forgotten: 10 000 W.
+- Multiplying the 40 by 0.1 or by 50 only.
+
+**Units tell the way:** T × A/m = J/m³ → × m³ → J → × 1/s → W. If a unit is left over, a factor is missing.
+
+**Change one thing:** the same steel at 25 Hz with the same B: 25 W: per cycle the same, half as many cycles. At higher B: a larger **area** as well.
+
+**How is the area measured?** Counting squares, a planimeter, or today by an oscilloscope: H from the current, B from the integrated voltage.
 :::remember **B-H loop: J per m³ and cycle.**
 ```
 
@@ -77,6 +88,17 @@ $4 \times 0.1 = 0.4\ \text{J per cycle}$
 :::step Power.
 $P_h = 0.4 \times 50 = 20\ \text{W}$
 :::answer $\ans{P_h = 20\ \text{W}}$
+:::more **How do you see which case you have?** Look at the axes: A/m and T: per m³. AT and Wb: whole core. The words "volume" or "mass" in the question are then missing (or a trap!).
+
+**Wrong turns**
+- Looking for the volume or asking for it.
+- 20 mWb read as 20 Wb: 20 000 W.
+
+**Why does the volume disappear?** AT = H × length, Wb = B × area: length × area = volume: already inside ✓.
+
+**Compare:** 20 W for a small core. With 0.4 J each cycle, 50 times a second.
+
+**A third kind of graph:** flux **linkage** against current (Wb-turn and A): also joules directly: the turns are only moved from one axis to the other. This is what the oscilloscope shows.
 :::remember **Φ-mmf loop: J per cycle for the whole core. No volume.**
 ```
 
@@ -95,6 +117,16 @@ $50 \times 3600 = 180\,000\ \text{cycles}$
 :::step Energy per hour.
 $2.4 \times 180\,000 = 432\,000\ \text{J}$
 :::answer $\ans{4.32 \times 10^{5}\ \text{J}}$ per hour (that is 120 W).
+:::more **In kWh:** 120 W for an hour: 0.12 kWh = $0.12\times3.6\times10^6 = 4.32\times10^5$ J ✓. A quick check from the other side.
+
+**Wrong turns**
+- Volume = 60 × 7500.
+- Hour = 60 s, or minutes taken for hours.
+- Giving 120 W, though the energy is asked: "energy in one hour": joules.
+
+**Per kilogram:** $120/60 = 2$ W/kg. Good modern steel: about 1 W/kg at 1.5 T (hysteresis and eddy together). Steel makers give this number: then loss = mass × W/kg, and no loop is needed.
+
+**Change one thing:** density 7500 is typical for silicon steel (pure iron 7870): silicon makes it lighter, and a worse conductor: less eddy loss.
 :::remember **50 Hz: 180 000 cycles in an hour.**
 ```
 
@@ -129,6 +161,15 @@ $1.1667^{1.6} = 1.280$
 $P_h = 120.5 \times 1.28 = 154\ \text{W}$
 :::answer $\ans{P_h \approx 120\ \text{W at 1.2 T};\ \approx 154\ \text{W at 1.4 T}}$
 **Sense check:** 17 % more flux density gives 28 % more hysteresis loss: more than in proportion, less than the square. ✓
+:::more **Without a calculator:** $1.2^{1.6}$: between 1.2 and 1.44, nearer to the second: about 1.34 ✓. For small changes: 1% more B gives 1.6% more loss: 17% more: roughly 27% ✓.
+
+**Wrong turns**
+- $1.2\times1.6$ instead of the power.
+- $B^2$: that is for eddy loss.
+
+**The exponent** is no law of nature: Charles Steinmetz found it by measuring in 1892. For modern steel near saturation it is rather 2 or more. If a question gives another exponent, use that one.
+
+**Three letters, three rules:** V × 2: loss × 2. f × 2: × 2. B × 2: × 3.03. So for the same power one rather takes more iron at lower B if the machine is on all day.
 :::remember **P_h = ηB^1.6 f V.**
 ```
 
@@ -200,6 +241,15 @@ $(0.5 \div 0.35)^2 = 1.4286^2 = 2.04$
 $1451 \times 2.04 = 2961\ \text{W/m}^3$
 :::answer $\ans{\text{about}\ 1450\ \text{W/m}^3\ \text{at 0.35 mm};\ \text{about}\ 2960\ \text{W/m}^3\ \text{at 0.5 mm}}$
 **Sense check:** steel has a density of about 7650 kg/m³, so 1450 W/m³ is about 0.19 W/kg, a fraction of the total loss figure (around 1 W/kg) quoted for transformer steel. Real cores also lose more than this simple theory gives. ✓
+:::more **Why the square of the thickness?** A thicker sheet has more voltage round its small loop and a longer way: so twice the thickness gives four times the loss per m³, half the thickness a quarter.
+
+**Wrong turns**
+- $\rho$ in the numerator: a better conductor has **more** eddy loss.
+- mm² → m²: $10^{-6}$ ✓.
+
+**So why not 0.05 mm?** Every sheet has a thin layer of varnish: then one buys more varnish than iron; and cutting becomes dear. 0.23 to 0.5 mm is the usual range at 50 Hz, 0.1 mm for 400 Hz; at 50 kHz: ferrite, a kind of ceramic with a million times more resistivity.
+
+**Direction:** the sheets must lie **along** the flux. If they were cut across it, they would not stop anything.
 :::remember **P_e ∝ B²f²t²/ρ.**
 ```
 
@@ -255,6 +305,17 @@ $1.25^2 = 1.5625$
 :::step Multiply the old loss.
 $P_{e2} = 80 \times 1.5625 = 125\ \text{W}$
 :::answer $\ans{P_{e2} = 125\ \text{W}}$
+:::more **Squares in the head:** $\left(\frac54\right)^2 = \frac{25}{16}$; $80\times\frac{25}{16} = 125$ ✓.
+
+**Wrong turns**
+- 100 W: in proportion only.
+- Correcting for the frequency: it is unchanged.
+
+**Does V² hold when f changes too?** Yes: eddy loss goes with $(B f)^2$, and $Bf\propto V$: so it depends **only** on the voltage. At 200 V and 60 Hz: still 80 W. This is worth more than many formulas.
+
+**And hysteresis?** At 250 V: $1.25^{1.6} = 1.43$ times. So the total core loss lies between 1.43 and 1.56 times.
+
+**In a test:** the open-circuit test must be done at rated **voltage**: a test at 90% would show only about 81% of the eddy loss.
 :::remember **P_e ∝ V².**
 ```
 
@@ -270,6 +331,20 @@ $P_h$ becomes $1.2$ times: a rise of 20 %
 :::step Eddy loss at fixed $B_m$ goes as $f^2$.
 $1.2^2 = 1.44$: a rise of 44 %
 :::answer $\ans{P_h\ \text{up}\ 20\,\%,\ P_e\ \text{up}\ 44\,\%}$
+:::more **Two questions before you calculate:** does B change? (Look at V/f.) How do the losses go with f?
+
+| | B fixed (V/f const.) | V fixed |
+|---|---|---|
+| hysteresis | ∝ f | ∝ f to the −0.6 |
+| eddy | ∝ f² | constant |
+
+This small table solves all such questions.
+
+**Wrong turns**
+- 44% for both, or 20% for both.
+- $1.2^{1.6}$ for hysteresis: that needs a change of B.
+
+**Total:** if both were 100 W before: $120 + 144 = 264$: +32%. The output may also rise by 20% (more voltage, same current), so the efficiency stays nearly the same: machines at 60 Hz are a little smaller than at 50 Hz for the same power.
 :::remember **Fixed B: hysteresis f, eddy f².**
 ```
 
@@ -288,6 +363,15 @@ $P_h = 200 \times 1.143 = 228.7\ \text{W}$
 $228.7 + 100 = 328.7\ \text{W}$
 :::answer $\ans{P_h \approx 229\ \text{W},\ P_e = 100\ \text{W},\ P_i \approx 329\ \text{W}}$
 **Sense check:** lower frequency at full voltage means more flux density (25 % more), so the loss goes up, and the core runs closer to saturation. ✓
+:::more **Is it allowed at all?** B rises by 25%: from, say, 1.4 to 1.75 T: hardly possible: the magnetising current would explode. So in practice one lowers the voltage too, to 320 V. The calculation is only for the losses.
+
+**Wrong turns**
+- Hysteresis falls with f: $200\times0.8 = 160$: forgot that B rises: $1.25^{1.6}\times0.8 = 1.143$ ✓.
+- Eddy: × 0.64: only for fixed B.
+
+**Estimate without a calculator:** exponent −0.6, change −20%: about +12 to +14% ✓.
+
+**Compare the two ways of slowing down:** at 320 V, 40 Hz (V/f fixed): hysteresis 160, eddy 64: 224 W: less than before. That is why drives always lower both together.
 :::remember **Fixed V: eddy constant, hysteresis f^−0.6.**
 ```
 
@@ -322,6 +406,17 @@ $P_h = A f = 8 \times 50 = 400\ \text{W}$
 $P_e = B f^2 = 0.24 \times 2500 = 600\ \text{W}$
 :::answer $\ans{P_h = 400\ \text{W},\ P_e = 600\ \text{W}}$ at 50 Hz.
 **Sense check:** $400 + 600 = 1000$ W ✓. At 25 Hz: $8 \times 25 + 0.24 \times 625 = 200 + 150 = 350$ W ✓.
+:::more **As two unknown prices:** each cycle costs A (hysteresis) and something that grows with speed (eddy). With two bills one finds both.
+
+**Wrong turns**
+- Dividing by f forgotten.
+- Mixing A and B: A belongs to **hysteresis** (∝ f), B to eddy (∝ f²).
+
+**Quick solution for half frequency:** at 25 Hz: h/2 + e/4 = 350; at 50: h + e = 1000. Four times the first: 2h + e = 1400: subtract: h = 400 ✓.
+
+**Condition:** V/f constant in both tests, or this way is not allowed. If the question gives 220 V, 50 Hz and 110 V, 25 Hz: V/f = 4.4 both ✓.
+
+**At 60 Hz?** $480 + 864 = 1344$ W.
 :::remember **P/f = A + Bf.**
 ```
 

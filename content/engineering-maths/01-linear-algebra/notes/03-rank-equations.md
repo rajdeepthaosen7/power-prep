@@ -59,6 +59,23 @@ $[0 \;\; 0 \;\; 0]$
 :::step Count the non-zero rows: $[1 \;\; 2 \;\; 3]$ and $[0 \;\; 0 \;\; 1]$.
 2
 :::answer $\ans{r(A) = 2}$. So $|A| = 0$ too.
+:::more **Witnesses in court:** three speak, but the third only repeats what the first two said: two real statements.
+
+**Wrong turns**
+- "(2, 4) is twice (1, 2), so rank 1": the third column breaks it: 7 ≠ 6.
+- Counting rows before the clearing is finished.
+
+**See it at once:** row 3 = row 1 + row 2: (3, 6, 10) ✓: so at most 2; rows 1 and 2 are not multiples: exactly 2.
+
+**Column view:** column 2 = 2 × column 1: also one lost ✓: row rank = column rank, always.
+
+**What is lost?** Nullity = 3 − 2 = 1: one direction is pressed to zero: $x = [-2, 1, 0]^T$: test: −2 + 2 = 0 ✓ in every row.
+
+**Rules for GATE**
+- $r(AB) \le$ the smaller of both
+- $r(A^TA) = r(A)$
+- $r(A + B) \le r(A) + r(B)$
+- m × n matrix: at most the smaller of m, n.
 :::remember **Rank = rows not all zero after the clearing.**
 ```
 
@@ -72,6 +89,17 @@ $|M| = 1 + 1 = 2$
 :::step $|M| \ne 0$, so the matrix is full rank.
 $r = 3$
 :::answer $\ans{r(M) = 3}$
+:::more **Two at a time:** each row says "the sum of the two others": no one repeats another.
+
+**A clever look:** M = J − I with J = all ones. J has eigenvalues 3, 0, 0; so M has 2, −1, −1: product 2 ✓: rank 3. The same for any size n: eigenvalues n − 1 and −1.
+
+**Wrong turns**
+- "Zeros on the diagonal, so singular": no: true for skew-symmetric ones of odd order: here the matrix is symmetric.
+- If the determinant is 0, answering 0 or 1: then look for a 2 × 2 piece that is not 0: rank 2.
+
+**Order of work:** square matrix: determinant first. Not square: rows clearing. With a parameter: determinant = 0 gives the special values; then test each of them.
+
+**Change one thing:** 1 instead of the first 0: rows (1, 1, 1), (1, 0, 1), (1, 1, 0): determinant 1: still 3.
 :::remember **|A| ≠ 0 → full rank.**
 ```
 
@@ -130,6 +158,19 @@ $r(A) = 2$, $r(A|b) = 3$: none
 :::step If $\lambda = 3$ and $\mu = 14$: last row is all zero.
 $r = 2 < 3$: infinite
 :::answer Unique when $\ans{\lambda \ne 3}$; no solution when $\lambda = 3, \mu \ne 14$; infinitely many when $\lambda = 3, \mu = 14$.
+:::more **Three planes in a room:** they meet in one point (unique), or like the pages of a book in one line (endless), or like a tent without a common point (none).
+
+**Wrong turns**
+- λ = 3 → "infinite" at once: the right side decides.
+- μ = 14 alone: with λ ≠ 3 still unique.
+
+**See it directly:** for λ = 3 the third equation has the same left side as the second: then the right sides must agree too: 14 ✓. So look for equal left sides first.
+
+**The endless solutions:** z = t, y = 8 − 2t, x = t − 2: a line: one free number. Test t = 3: 1 + 2 + 3 = 6 ✓, 1 + 4 + 9 = 14 ✓.
+
+**With b = 0 (homogeneous):** never "none": x = 0 is always there. Other solutions exist only if |A| = 0.
+
+**In power systems:** more measurements than unknowns: usually no exact solution: least squares: state estimation.
 :::remember **0 = 0: endless. 0 = number: none. Else: one.**
 ```
 
@@ -145,6 +186,17 @@ $r(A|b) = 2$
 :::step Equal ranks, but $2 < 3$.
 $3 - 2 = 1$ free variable
 :::answer $\ans{\text{Infinitely many solutions for any } b_1, b_2}$.
+:::more **Two planes in a room** that are not parallel: they meet in a line: endless many points.
+
+**Wrong turns**
+- "2 equations, 3 unknowns: always endless": not if the planes are parallel: (1, 2, 2 | 1) and (2, 4, 4 | 5): none.
+- "It depends on b₁ and b₂": only if the rank of A were less than 2.
+
+**What can one say in general?** Fewer equations than unknowns: **never** unique: none or endless. More equations: anything is possible. Rank of A = number of rows: always solvable, for every b.
+
+**A solution to try:** z = 0: x + 2y = b₁, 5x + y = b₂: $x = \dfrac{2b_2 - b_1}{9}$, $y = \dfrac{5b_1 - b_2}{9}$. Then add t × (4, 7, −9) (cross product of the rows): all solutions.
+
+**Check of the direction:** 4 + 14 − 18 = 0 ✓, 20 + 7 − 27 = 0 ✓.
 :::remember **Free variables = n − rank.**
 ```
 
@@ -160,6 +212,25 @@ $[0 \;\; 0 \,|\, 1]$
 :::step This row says $0 = 1$.
 $r(A) = 1$, $r(A|b) = 2$
 :::answer $\ans{\text{No solution}}$ (two parallel lines). If the second right-hand side were 6, the lines would be the same and there would be infinitely many solutions.
+:::more **Two receipts:** 1 tea and 2 samosas: 3 coins; 2 teas and 4 samosas: 7 coins. One of them is wrong: no price fits.
+
+**Wrong turns**
+- "|A| = 0: endless": |A| = 0 only excludes "unique".
+- Subtracting only the left side.
+
+**Proportions tell all for 2 × 2:**
+
+| $\dfrac{a_1}{a_2}, \dfrac{b_1}{b_2}, \dfrac{c_1}{c_2}$ | |
+|---|---|
+| first two differ | one point |
+| first two equal, third differs | none |
+| all equal | endless |
+
+Here $\frac12, \frac12, \frac37$: none ✓.
+
+**What does the computer say?** With rounding |A| is perhaps $10^{-16}$: it gives huge numbers instead of an error: "ill-conditioned". A practical person looks at the lines: nearly parallel: do not trust the result.
+
+**Best compromise** (least squares) exists: x + 2y = 3.4: both slightly wrong.
 :::remember **r(A) < r(A|b) → no solution.**
 ```
 

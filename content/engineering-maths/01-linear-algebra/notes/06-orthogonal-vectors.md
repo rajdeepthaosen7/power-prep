@@ -31,6 +31,17 @@ $0$
 :::step Lengths: $\|u\| = \sqrt3$, not 1.
 not orthonormal
 :::answer $\ans{\text{Orthogonal (but not orthonormal)}}$
+:::more **Three equal forces at 120°:** they cancel: $1 + a + a^2 = 0$: just the balanced three-phase system! u is the zero sequence, v a rotating sequence: they are orthogonal: that is why symmetrical components can be calculated separately.
+
+**Wrong turns**
+- Without conjugate for complex vectors: $v^Tv = 1 + a^2 + a^4 = 1 + a^2 + a = 0$: a vector with length 0? With conjugate: $1 + 1 + 1 = 3$ ✓: so the bar is necessary.
+- Orthonormal: both lengths are √3.
+
+**Make it orthonormal:** divide by √3: with this factor the transformation keeps the power: $V^{abc}I^{abc*}$ = the same in sequences.
+
+**Rules for a:** $a^3 = 1$, $a^4 = a$, $1/a = a^2 = a^*$, $a - a^2 = j\sqrt3$.
+
+**Real orthogonal matrix:** $Q^TQ = I$: length and angle stay, |Q| = ±1, |λ| = 1.
 :::remember **1 + a + a² = 0.** Orthonormal also needs length 1.
 ```
 
@@ -44,6 +55,21 @@ $w = [1, 2, 3]^T$
 :::step Any non-zero multiple also works, for example $[2, 4, 6]^T$.
 same direction
 :::answer $\ans{[1, 2, 3]^T}$ (or any multiple of it).
+:::more **A table top and its leg:** the leg is the normal: it stands square to every line on the top.
+
+**Why?** Two points in the plane: $w^Tx_1 = 1$, $w^Tx_2 = 1$: subtract: $w^T(x_1 - x_2) = 0$: w is square to every direction in the plane ✓.
+
+**Wrong turns**
+- [1, 1, 1] or [1, ½, ⅓]: the latter are the points where the axes are cut.
+- "It depends on the 1": the right side only moves the plane.
+
+**Next question: distance from the origin:** $\dfrac{1}{|w|} = \dfrac{1}{\sqrt{14}} = 0.267$. For a point p: $\dfrac{|w^Tp - 1|}{|w|}$.
+
+**Angle between two planes** = angle between their normals.
+
+**Compare with the gradient:** $f = x + 2y + 3z$: ∇f = (1, 2, 3) ✓: the same rule as for curved surfaces in vector calculus.
+
+**In machine learning** w is the weight vector of a dividing plane.
 :::remember **wᵀx = c: normal is w.**
 ```
 
@@ -84,6 +110,20 @@ $\begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}$
 :::step Check: row 1 times $u$: $\tfrac{16}{5} + \tfrac{9}{5}$; row 2: $-\tfrac{12}{5} + \tfrac{12}{5}$.
 $[5, 0]^T$
 :::answer $\ans{A = \begin{bmatrix} 4/5 & 3/5 \\ -3/5 & 4/5 \end{bmatrix}}$
+:::more **A compass needle** from 36.9° to 0°: turned clockwise by 36.9°.
+
+**Wrong turns**
+- Counter-clockwise matrix: gives (7/5, 24/5): turned to 73.7°.
+- $\sin = \frac45$.
+- Another matrix also gives (5, 0): the mirror $\begin{bmatrix} 4/5 & 3/5 \\ 3/5 & -4/5 \end{bmatrix}$: determinant −1: not a rotation: test the determinant: +1 ✓.
+
+**Which sign where?** Test with (1, 0): counter-clockwise by a small angle must give (cos, plus sin): so the plus stands at the bottom left. Clockwise: minus there ✓.
+
+**Back:** transpose = inverse.
+
+**Eigenvalues:** $\cos\theta \pm j\sin\theta = e^{\pm j\theta}$: complex: no real direction stays: clear for a rotation.
+
+**Where you meet it:** Park transformation of machines: a, b axes turned into d, q: this very matrix with θ = ωt.
 :::remember **Clockwise: [cos sin; −sin cos].**
 ```
 
@@ -105,6 +145,20 @@ two perpendicular directions
 :::step Along $[1, 1]$ distances are stretched 4 times, so $x$ needs length $\tfrac14$; along $[1, -1]$, length $\tfrac12$.
 semi-axes $\tfrac14$ and $\tfrac12$
 :::answer $\ans{\text{An ellipse with its minor axis along } (1, 1)}$ and its major axis along $(1, -1)$.
+:::more **Looking for the cookie before baking:** along (1, 1) the dough grows four times: so there the start is only ¼ long.
+
+**Wrong turns**
+- Major axis along (1, 1): true for the picture of the circle **under** P (axes 4 and 2), not for the starting points.
+- Half axes 4 and 2.
+- Axes along x and y: only if P is diagonal.
+
+**Written out:** $x^TP^TPx = 1$: $10x^2 + 12xy + 10y^2 = 1$. Test on (1, 1)/√2 · ¼: x = y = 0.1768: $32\times0.03125 = 1$ ✓.
+
+**Area:** $\pi\times\frac14\times\frac12 = \dfrac\pi8 = \dfrac{\pi}{|P|}$ ✓: the determinant is the factor of the area.
+
+**If P is not symmetric** take the eigenvalues of $P^TP$ (singular values): the same picture.
+
+**In control** such ellipses are the lines of equal Lyapunov function.
 :::remember **Half axis = 1/λ along each eigenvector.**
 ```
 
@@ -127,6 +181,26 @@ $[2, \; 1]$
 :::step Row 2: $[4 \cdot 1 + (-3) \cdot 0, \;\; 4 \cdot 0.5 + (-3) \cdot 1]$.
 $[4, \; -1]$
 :::answer $\ans{LU = A}$: yes (this is the Crout form). In an exam, multiply each option out; only the right one gives back $A$.
+:::more **Two easy jobs instead of a hard one:** $Ax = b$: first $Ly = b$ from above, then $Ux = y$ from below. For each new b only this: that is why load-flow programs use LU.
+
+**Wrong turns**
+- Comparing only the first row: both kinds agree there or not: multiply all.
+- UL instead of LU: order.
+
+**Two customs**
+
+| | ones on the diagonal of |
+|---|---|
+| Crout | U (as here) |
+| Doolittle | L |
+
+Doolittle for this A: L = (1, 0 / 2, 1), U = (2, 1 / 0, −3) ✓: from R₂ − 2R₁.
+
+**Determinant for free:** 2 × (−3) = −6 ✓ (−2 − 4).
+
+**When does it fail?** If a zero comes to the diagonal: exchange rows first (pivoting).
+
+**For symmetric positive matrices:** $A = LL^T$ (Cholesky): half the work.
 :::remember **L lower, U upper, LU = A.**
 ```
 

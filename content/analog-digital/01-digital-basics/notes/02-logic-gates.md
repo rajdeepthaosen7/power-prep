@@ -51,6 +51,24 @@ $Y(11) = 0$
 :::step Compare with the table.
 0, 1, 1, 0
 :::answer $\ans{\text{XOR}}$. If the lamp is on for 00, you get XNOR. AND and OR fail: in AND, with $B = 0$, moving $A$ does nothing.
+:::more **The real wiring at home:** two-way switches with two wires between them: the lamp burns when both levers point the same way or, depending on the wiring, opposite ways: XNOR or XOR: both are right for the user.
+
+**Wrong turns**
+- OR: with A = 1, B does nothing.
+- AND: with A = 0, B does nothing.
+
+**The general sentence:** XOR changes its output with **every** change of one input. With three switches: $A\oplus B\oplus C$: lamp on for an odd number of ones: a corridor with three doors: two two-way switches and one intermediate switch.
+
+**Other faces of XOR**
+
+| sentence | function |
+|---|---|
+| different or not? | XOR |
+| odd number of ones | XOR (parity) |
+| sum bit of a half adder | XOR |
+| turn round on command | XOR with 1 |
+
+**Equal?** XNOR: the heart of a comparator.
 :::remember **"Either switch changes it" = XOR.**
 ```
 
@@ -116,6 +134,19 @@ $Z = \bar Q + QR$
 :::step If $Q = 0$ it is 1; if $Q = 1$ it is $R$.
 $Z = \bar Q + R$
 :::answer $\ans{Z = \bar Q + R}$
+:::more **From behind:** a NAND is lazy: as soon as one input is 0 it says 1 and looks no further.
+
+**The normal way as a check:** $Z = \overline{(\bar P + Q)\,Q\,(\bar Q + \bar R)}$. Inside: $(\bar P + Q)Q = Q$ (absorption); $Q(\bar Q + \bar R) = Q\bar R$. Bar: $\bar Q + R$ ✓.
+
+**Wrong turns**
+- $\overline{P\bar Q} = \bar P\bar Q$: the sign between must change too.
+- Stopping at $\bar Q + QR$: right, but not simplest: options show $\bar Q + R$.
+
+**Test with one row:** P = 0, Q = 1, R = 1: n₁ = 1, n₂ = 0: Z = 1; formula: 0 + 1 = 1 ✓. Q = 1, R = 0: n₁ = 1, n₂ = 1: Z = 0 ✓.
+
+**P has vanished:** in a big plant this saves a whole gate and a wire.
+
+**Rule for two levels:** NAND-NAND = AND-OR: read the first level as AND, the last as OR.
 :::remember **NAND at the end: "when is each input 0?", joined with OR.**
 ```
 
@@ -145,6 +176,24 @@ $Y = 1$
 :::step $X = 1$: inputs 1 and 0.
 $Y = 1$
 :::answer $\ans{Y = 1 \text{ always}}$
+:::more **The contrary friend:** whatever X says, he says the opposite: so "do you differ?" is always yes.
+
+**Wrong turns**
+- X or $\bar X$: "it must depend on X".
+- 0: that is XNOR.
+
+**The small table that solves such questions**
+
+| | result |
+|---|---|
+| X ⊕ 0 | X |
+| X ⊕ 1 | $\bar X$ |
+| X ⊕ X | 0 |
+| X ⊕ $\bar X$ | 1 |
+
+**Chains:** X ⊕ X ⊕ X = X: an odd number of the same leaves X, an even number 0. GATE: "a chain of n XOR gates": just count.
+
+**In real life not quite always 1:** the NOT gate is some nanoseconds late: during this time both inputs are equal and the output dips to 0 for a moment: a needle: "hazard". The next example makes a useful pulse of just this.
 :::remember **X ⊕ X̄ = 1, X ⊕ X = 0.**
 ```
 
@@ -167,6 +216,20 @@ two windows of 20 ns
 :::step The XOR gate shows them 10 ns later.
 10 to 30 ns, and 110 to 130 ns
 :::answer $\ans{Y \text{ is high from 10 to 30 ns and from 110 to 130 ns}}$
+:::more **An echo:** X speaks, 20 ns later its echo. XOR hears only the difference: at every start and every end a short bark.
+
+**Wrong turns**
+- Pulse from 0 to 20 ns: XOR's own delay forgotten.
+- Only at the rising edge: both edges make one.
+- Using three inverters in the head: then the second input is also turned round: XOR would be 1 all the time except at the needles.
+
+**What is it good for?** Doubling the frequency: two pulses for each period: a clock doubler. And with an AND gate and an odd number of inverters: a pulse only at the **rising** edge: the inside of an edge-triggered flip-flop.
+
+**Width of the pulse** = delay of the chain (20 ns), not of the XOR.
+
+**Shorter than 20 ns input pulse?** Then the two windows overlap: draw it.
+
+**Method:** one line per wire, same time axis, shift, compare: no formula.
 :::remember **Draw each wire under the other, shifted by its delay. Then compare.**
 ```
 

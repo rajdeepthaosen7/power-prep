@@ -47,6 +47,18 @@ $= \sqrt{4 + 4 + 1} = 3$
 $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 :::answer $\ans{\vec a_{PQ} = \tfrac{2}{3}\vec a_x - \tfrac{2}{3}\vec a_y + \tfrac{1}{3}\vec a_z}$
 Check: $\tfrac49 + \tfrac49 + \tfrac19 = 1$, so its length is 1.
+:::more **Like giving directions:** "two steps east, two south, one up": that is $\vec R$. The unit vector keeps only the direction and throws away how far.
+
+**Wrong turns**
+- Start minus end: $(-2, 2, -1)$: the arrow from Q to P.
+- Dividing by $2 - 2 + 1 = 1$ or by the sum of sizes 5: the length needs squares.
+- Dividing only one part by 3.
+
+**What is it used for?** A force of 12 N from P towards Q: $12\,\vec a_{PQ} = 8\vec a_x - 8\vec a_y + 4\vec a_z$. Size × unit vector: this is how nearly every field problem begins.
+
+**Numbers that come out whole:** (1, 2, 2) → 3; (2, 3, 6) → 7; (1, 4, 8) → 9; (3, 4) → 5. Examiners love them; if your root is ugly, check the signs once.
+
+**Shortcut in Coulomb's law:** $\dfrac{\vec R}{|\vec R|^3}$ already holds the unit vector and the square.
 :::remember **End − start, then ÷ length.**
 ```
 
@@ -111,6 +123,18 @@ $= 12 - 12 + 0 = 0$
 :::step $AB\cos\theta = 0$, and neither length is zero.
 $\cos\theta = 0$
 :::answer $\ans{\theta = 90°}$
+:::more **The sun at noon:** the dot product is the shadow of one arrow on the other, times the length of the other. A post standing straight up has no shadow on the vertical: zero.
+
+**Wrong turns**
+- "Zero, so no angle": it is 90°, not 0°. At 0° the product would be largest: $5\times7.07 = 35.4$.
+- Writing the dot product as a vector: it is a plain number.
+- Forgetting the minus of −3.
+
+**Change one thing:** $\vec B = (4, 3, 5)$: dot 24: $\cos\theta = \dfrac{24}{5\times7.07} = 0.679$: 47°.
+
+**The sign alone tells much:** positive: less than 90°; negative: more than 90°.
+
+**Where you meet it:** work $\vec F\cdot d\vec l$, flux $\vec D\cdot d\vec S$: always "only the part that goes along counts". And GATE asks: "find k so that the vectors are perpendicular": dot product = 0, one equation.
 :::remember **A·B = 0 means square to each other.**
 ```
 
@@ -129,6 +153,20 @@ $2 \times 1 - 1 \times 0 = 2$
 $\sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt6$
 :::answer $\ans{\dfrac{\vec a_x - 2\vec a_y + \vec a_z}{\sqrt6}}$ (or its opposite)
 Check with $\vec A$: $2 \times 1 + 1 \times (-2) = 0$. With $\vec B$: $-2 + 2 = 0$. Both square.
+:::more **A screw:** turn from the first arrow to the second: the screw moves along the product.
+
+**Wrong turns**
+- Middle part with the wrong sign: +4: the most frequent slip. The order is cyclic: x → y → z → x: for y start with z.
+- Stopping at (2, −4, 2): square to both, but its length is 4.9, not 1.
+- Taking the dot product: that gives a number.
+
+**Always test:** two dot products of ten seconds each: both must be zero. This finds every sign mistake.
+
+**What does the length 4.9 mean?** The area of the parallelogram between $\vec A$ and $\vec B$; the triangle has half: 2.45.
+
+**Turned round:** $\vec B\times\vec A = -\vec A\times\vec B$: the opposite arrow is also a correct answer to "a unit vector".
+
+**Where used?** Force on a wire $\vec I\times\vec B$, and $\vec E\times\vec H$, the direction in which a wave carries its power.
 :::remember **Need a normal? Cross product, then ÷ length.**
 ```
 
@@ -187,6 +225,24 @@ $Q = 20\pi\left[\dfrac{R^4}{4}\right]_0^2$
 :::step Put in the limits.
 $= 20\pi \times \dfrac{16}{4} = 80\pi$
 :::answer $\ans{Q = 80\pi\ \mu\text{C} \approx 251\ \mu\text{C}}$
+:::more **Why shells and not "density × volume"?** At the centre there is hardly any charge, near the skin much. One cannot multiply by one density. With the mean of 0 and 10 (5 µC/m³): $5\times33.5 = 168$: too small, since most of the volume lies outside, where it is dense.
+
+**Wrong turns**
+- $dv = R^2dR$: 4π forgotten: 20.
+- $\int R^3dR = \dfrac{R^3}{3}$.
+- $5R$ taken as constant 10: 335.
+
+**Check by a mean:** total ÷ volume = $\dfrac{80\pi}{\frac{32}{3}\pi} = 7.5$ µC/m³: between 0 and 10 and nearer to 10 ✓: it is ¾ of the skin's value.
+
+**The three slices to know**
+
+| shape | thin slice |
+|---|---|
+| ball | $4\pi R^2\,dR$ |
+| cylinder, per metre | $2\pi r\,dr$ |
+| disc | $2\pi r\,dr$ (area) |
+
+**Next step in GATE:** the field at 2 m: put Q into Gauss.
 :::remember **Only R matters? dv = 4πR² dR.**
 ```
 

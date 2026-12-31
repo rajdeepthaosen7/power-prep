@@ -89,6 +89,18 @@ $4\mu_0 = 50.27 \times 10^{-7}$
 $F = 1.0 \times 25 \times 10^{-4} \div (50.27 \times 10^{-7}) = 497\ \text{N}$
 :::answer $\ans{N \approx 414,\ I \approx 1.09\ \text{A},\ L \approx 0.67\ \text{H},\ F \approx 500\ \text{N}}$
 **Sense check:** the reactance is $2\pi \times 50 \times 0.673 \approx 211\ \Omega$, and $230 \div 211 \approx 1.09$ A, the same current found from the ampere-turns. ✓
+:::more **What decides what?**
+- voltage, frequency and area → turns
+- gap and B → ampere-turns → current
+- so a **larger gap** gives more current, not less flux
+
+**Wrong turns**
+- Thinking that a larger gap weakens the flux: that is so on DC (current fixed). On AC the voltage fixes the flux, and the current follows.
+- Leaving out √2 between peak and rms.
+
+**Short check through energy:** peak energy in the gap: $\dfrac{B^2}{2\mu_0}\times$ volume $= 3.98\times10^5\times2\times10^{-6} = 0.80$ J; $\frac12LI_m^2 = \frac12\times0.673\times1.54^2 = 0.80$ ✓. Both ways of thinking agree.
+
+**Change one thing:** 0.4 mm gap: half the current, twice the inductance, the same flux and the same pull. So with the gap one tunes a choke: tube-light makers did it with a strip of paper.
 :::remember **Voltage fixes the flux; the gap fixes the current.**
 ```
 

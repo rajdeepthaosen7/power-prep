@@ -150,6 +150,26 @@ $0.40/5.00 \times 100 = 8\%$
 largest − smallest $= 5.41 - 5.39 = 0.02$ V
 :::answer $\ans{\text{precise (spread only 0.02 V) but not accurate (8 \% high)}}$
 Precision can be good while accuracy is poor. Calibration (comparing with a standard and correcting) removes such a constant error and improves **accuracy**; it cannot improve **precision**.
+:::more **Four dartboards:**
+
+| | near each other | near the middle |
+|---|---|---|
+| precise and accurate | yes | yes |
+| precise only | yes | no |
+| accurate on average only | no | yes |
+| neither | no | no |
+
+Our meter is the second one.
+
+**Wrong turns**
+- "Same reading five times, so it must be right": a watch that is 10 minutes fast is also very steady.
+- Dividing the error by the **reading** (7.4%): the per cent error refers to the true value.
+
+**What is the correction?** −0.40 V: opposite sign of the error.
+
+**Which fault is worse?** The systematic one is easy to repair if one knows it, but dangerous if not: averaging does not help. Scattered readings get better by averaging: with n readings the error falls with √n.
+
+**Precision is needed for accuracy**, but is not enough.
 :::remember **Precise = repeats well. Accurate = near the truth.**
 ```
 
@@ -164,6 +184,21 @@ $50/100 = 0.5$ kN/m² per division
 $0.5/5 = 0.1$ kN/m²
 :::answer $\ans{\text{resolution} = 0.1\ \text{kN/m}^2}$
 Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
+:::more **Words that are mixed up**
+- **resolution**: smallest step that can be read
+- **sensitivity**: movement of the needle per unit: 2 divisions per kN/m² here
+- **threshold**: smallest input from zero that moves it at all
+- **accuracy**: how near to the truth
+
+**Wrong turns**
+- 0.5: value of a whole division.
+- Good resolution = good accuracy: a cheap digital meter may show four digits and still be wrong in the second.
+
+**In per cent of full scale:** 0.1/50 = 0.2%.
+
+**Digital instruments:** resolution = one step of the last digit: 3½ digits on 20 V: 10 mV. For an N-bit converter: range ÷ $2^N$: 10 bits on 5 V: 4.9 mV: the same thought.
+
+**A finer scale** is useless if friction or noise are larger than the step.
 :::remember **Resolution = range/divisions × readable part.**
 ```
 
@@ -293,6 +328,19 @@ $1.5/75 = 0.02$
 $0.02 \times 100 = 2\%$
 :::answer $\ans{\pm 2\%}$
 Half scale gives double the percentage error. At 83 V it would be $1.5/83 \approx 1.8\%$.
+:::more **A tailor with a tape that is 1.5 cm wrong:** on a coat of 150 cm one does not see it, on a sleeve of 75 cm it is 2%, on a collar of 15 cm it is 10%.
+
+**Wrong turns**
+- 1%: only at full scale.
+- 0.75 V: 1% of the **reading**.
+
+**Quick rule:** % error at a reading = accuracy × (full scale ÷ reading): half scale: double, a tenth: ten times.
+
+**What follows for the choice of range?** Choose the range so that the needle stands in the upper third. For 75 V: better the 100 V range: 1.33%.
+
+**Class of an instrument:** "class 1.0" means just this: 1% of full scale. Class 0.2: laboratory; 1.5: panel.
+
+**Digital meters** give both: "±(0.5% of reading + 2 digits)".
 :::remember **% error = accuracy × full scale/reading.** Read in the upper part.
 ```
 
@@ -309,6 +357,17 @@ $30 - 6 = 24$ V
 $30 + 6 = 36$ V
 :::answer $\ans{24\ \text{V to}\ 36\ \text{V}}$
 That is ±20 % of the 30 V reading: a big range on a small reading, as the watch-out said.
+:::more **Same 6 V, different meaning:** at 300 V: 2%, at 150: 4%, at 30: 20%. At 5 V the meter could even show less than nothing.
+
+**Wrong turns**
+- 2% of 30: 29.4 to 30.6.
+- Only upwards.
+
+**Turned round:** the meter shows 30 V: what is the true voltage? Also between 24 and 36.
+
+**Which range should have been used?** 0 to 50 V: ±1 V: 29 to 31.
+
+**An exam form:** two voltmeters measure 100 V: A: 0 to 100 V, class 1.5; B: 0 to 300 V, class 1.0. Which is better? A: ±1.5 V; B: ±3 V: the "worse" class with the right range wins. Always change the class into **volts** before you compare.
 :::remember **± % of full scale, in volts, on both sides.**
 ```
 
@@ -340,6 +399,17 @@ $2\% + 1\% + 1\%$
 $4\%$
 :::answer $\ans{\pm 4.0\%}$
 Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add.
+:::more **Why do they not cancel in a fraction?** In the worst case W is read too high while V and I are read too low: all three push the result up.
+
+**Wrong turns**
+- 2 − 1 − 1 = 0%.
+- $\sqrt{4 + 1 + 1} = 2.4\%$: this is for independent **standard deviations**, not for limits.
+
+**The value itself:** $\dfrac{555}{1100} = 0.5045$; ±4%: ±0.02: so 0.48 to 0.52.
+
+**Powers count several times:** $P = I^2R$: 2 × error of I + error of R. $\rho = \dfrac{R\pi d^2}{4l}$: the diameter counts double: measure it most carefully.
+
+**The angle:** cos φ = 0.5045 → 59.7°; ±0.02 → about ±1.3°. Near pf 1 a small error in cos φ would mean a large one in φ.
 :::remember **× and ÷: add % errors.** Sums: add the absolute errors.
 ```
 
@@ -371,6 +441,17 @@ $94.5 - 90 = 4.5\ \Omega$
 $4.5/90 \times 100 = 5\%$
 :::answer $\ans{5\%}$
 Both are 5 %, so the result is 5 %: the rule in the box.
+:::more **Try it with the general formula** (unequal errors): $\dfrac{\Delta R}{R} = \dfrac{R_2}{R_1 + R_2}\varepsilon_1 + \dfrac{R_1}{R_1 + R_2}\varepsilon_2 = 0.9\times5 + 0.1\times5 = 5$ ✓.
+
+**What does it show?** The **smaller** resistor (100 Ω) counts 90%: if it were ±1% and the large one ±5%: only 1.4%. In parallel most current goes through the small one, so it decides. In series the larger one decides.
+
+**Wrong turns**
+- 10%: adding as in a product: the formula $\dfrac{R_1R_2}{R_1 + R_2}$ contains three times the same letters: the errors are not independent.
+- 2.5%.
+
+**The short proof:** if both are multiplied by 1.05, the result is too: every formula of resistors only gives something with the unit Ω.
+
+**Downwards:** both −5%: 85.5: also −5% ✓.
 :::remember **Same % in all parts → same % in the result.**
 ```
 
@@ -407,6 +488,19 @@ $2^2 + 3^2 + 5^2 = 4 + 9 + 25 = 38$
 $\sqrt{38} \approx 6.16$
 :::answer $\ans{350 \pm 6.16\ \text{A}}$
 Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
+:::more **Why squares?** One error is up, another down: they partly cancel. Like walking: 3 steps east and 4 north: only 5 away from home.
+
+**Wrong turns**
+- 10 A: for guaranteed limits.
+- Adding relative errors: 4% + 3% + 2.5%: currents are **added**: use amperes.
+
+**What counts most?** The largest: 25 of 38. Halving the 2 A error brings only 6.16 → 5.9; halving the 5 A error: → 4.4. So improve the worst part first.
+
+**For products** the same with per cent: P = VI with 1% and 2%: $\sqrt5 = 2.2\%$.
+
+**Meaning of σ:** 68% of the results lie within ±6.16, 95% within ±12.3.
+
+**How do I see which rule is meant?** Words: "limiting, guaranteed, worst case": plain sum. "Standard deviation, probable error, uncertainty": squares.
 :::remember **σ = √(σ₁² + σ₂² + …).** Limits: plain sum.
 ```
 
@@ -621,6 +715,19 @@ $1 \times 2 \times 10^{-4} = 2 \times 10^{-4}\ \text{N m}$
 :::step In micro-newton metres ($10^{-6}$).
 $2 \times 10^{-4} = 200 \times 10^{-6}$
 :::answer $\ans{T_d = 200\ \mu\text{N m}}$
+:::more **Where does the coil stop?** With a spring of 2 µN·m per degree: $200/2 = 100°$. So torque alone does not say anything about the reading: the spring is the other half of the instrument.
+
+**Wrong turns**
+- mm² → m² with $10^{-3}$.
+- × 2 for two sides: is already inside: $2\times\dfrac d2$.
+
+**Sensitivity:** 100° for 50 mA: 2° per mA. For a microammeter: more turns of thinner wire, a stronger magnet, a weaker spring.
+
+**The three torques:** deflecting (here), controlling (spring, also leads the current in), damping (eddy currents in the aluminium frame: it comes for free).
+
+**Why radial field?** So that the torque does not depend on the angle: scale with equal steps.
+
+**Even 200 µN·m** is little: the weight of a postage stamp on a lever of 5 cm: hence jewelled bearings.
 :::remember **T = NBIA, with A = l·d in m².**
 ```
 
@@ -657,6 +764,16 @@ $50 - 10 + 40 = 80$ V ms
 :::step Divide by the period.
 $80/20 = 4$ V
 :::answer $\ans{\text{PMMC reads } 4\ \text{V}}$
+:::more **Draw and shade:** three simple areas. Down is minus.
+
+**Wrong turns**
+- Average of the three averages: $(5 - 5 + 5)/3$: the times are different.
+- rms: what a **moving-iron** meter shows: $\sqrt{\frac{1}{20}\left(\frac{100}{3}\times10 + 25\times2 + 25\times8\right)} = \sqrt{29.2} = 5.4$ V: this is the usual second half of the question.
+- Rectified average (with the −5 turned up): 5 V: for a rectifier instrument.
+
+**So one waveform, three meters, three readings:** 4, 5.4 and 5 (× 1.11 = 5.55 if the scale is made for sines).
+
+**At low frequency** (say 0.2 Hz) the needle would really follow and swing to and fro.
 :::remember **PMMC = average.**
 ```
 
@@ -715,6 +832,20 @@ $V_m = \sqrt2 \times 20 = 28.28$ V
 $28.28/3.14 = 9.0$ V
 :::answer $\ans{9\ \text{V}}$
 Quick way: $0.45 \times 20 = 9$ V.
+:::more **The numbers to know**
+
+| | average |
+|---|---|
+| half wave | 0.318 Vm = 0.45 Vrms |
+| full wave | 0.637 Vm = 0.9 Vrms |
+
+**Wrong turns**
+- $20/\pi = 6.37$: peak forgotten.
+- 18 V: full wave.
+
+**What follows for the voltmeter?** With the same meter movement the half-wave type needs a smaller series resistor on ac: sensitivity on ac = 0.45 × that on dc. A meter of 1000 Ω/V dc has only 450 Ω/V on ac: 10 V range: 4.5 kΩ in all instead of 10 kΩ. This is the exam question that uses this example.
+
+**The scale** is marked in rms: average × 2.22: right only for sines. With a square wave of 20 V: average 10 V, shown 22.2: 11% too high.
 :::remember **Half wave: V_m/π = 0.45 V_rms. Full wave: 0.9.**
 ```
 
@@ -731,6 +862,21 @@ $V_m = 20$ V
 $20/\sqrt3 \approx 11.5$ V
 :::answer $\ans{20/\sqrt3\ \text{V}}$
 Form factor of a triangle $= (V_m/\sqrt3)/(V_m/2) = 2/\sqrt3 = 1.155$, a bit more than a sine''s 1.11.
+:::more **Two bridges:** average → peak → rms. Each bridge depends on the shape:
+
+| wave | average/peak | rms/peak |
+|---|---|---|
+| sine | 0.637 | 0.707 |
+| triangle | 0.5 | 0.577 |
+| square | 1 | 1 |
+
+**Wrong turns**
+- × 1.11: 11.1 V: for sines.
+- Reading 10 V taken as already multiplied by 1.11: some books do it: then the true average is 9.0 and rms 10.4. The exam says "average-reading": take 10 as average.
+
+**Error of an ordinary rectifier meter** (scale for sines) on this wave: it would show 11.1 instead of 11.55: −3.8%.
+
+**Why does it matter?** Magnetising currents, dimmer voltages, inverter outputs: none is a sine. "True rms" on a multimeter costs more, but tells the truth.
 :::remember **Triangle: average V_m/2, rms V_m/√3.**
 ```
 
@@ -877,6 +1023,19 @@ $480 \times 10^{-6}$
 $4.8 \times 10^{-6}$ H/rad
 :::answer $\ans{4.8\ \mu\text{H/rad}}$
 The 120° is not needed: the torque already gives it.
+:::more **Look at the size:** 4.8 µH per radian: tiny: the coil has perhaps 100 µH, and it changes only by some µH from zero to full scale.
+
+**Wrong turns**
+- $\dfrac{T}{I^2}$ without the 2.
+- Dividing by 120°.
+
+**Per degree:** 0.084 µH.
+
+**What follows for the scale?** $\theta = \dfrac{I^2}{2k}\dfrac{dL}{d\theta}$: if dL/dθ were constant, the scale would be quadratic: crowded at the beginning. By shaping the iron one makes it nearly even in the upper part.
+
+**Why ac and dc?** I²: the direction does not matter: average torque ∝ average of i²: true rms ✓.
+
+**Errors of this type:** hysteresis (reads differently going up and down on dc), stray fields, frequency (the coil''s own inductance in a voltmeter), heating.
 :::remember **T = ½I² dL/dθ.** The angle is only there to confuse.
 ```
 
@@ -896,6 +1055,16 @@ $37.5 = 25\theta + 6.25\theta = 31.25\theta$
 :::step Divide.
 $\theta = 37.5/31.25 = 1.2$ rad
 :::answer $\ans{\theta = 1.2\ \text{rad}}$
+:::more **In micro-units everything stays small and whole:** µH/rad × A² = µN·m ✓. So write "all in µ" and forget the powers of ten.
+
+**Wrong turns**
+- Derivative of $\frac14\theta^2$: $\frac12\theta$ ✓, not $\frac14\theta$.
+- Dropping the θ on the left: 37.5/25 = 1.5 rad: the usual wrong option.
+- Degrees: 1.2 rad = 69°.
+
+**Check:** left: $12.5\times(3 - 0.6) = 30$; right: $25\times1.2 = 30$ ✓. Always put the result back: ten seconds.
+
+**At 10 A:** $50(3 - 0.5\theta) = 25\theta$: θ = 3 rad? $150 = 50\theta$ ✓: four times the torque, but only 2.5 times the deflection: the scale is less than quadratic: that is what the −θ²/4 is for.
 :::remember **½I² dL/dθ = kθ.**
 ```
 
@@ -930,6 +1099,18 @@ $324 + 50 + 24.5 = 398.5$
 $\sqrt{398.5} \approx 19.96 \approx 20$ A
 :::answer $\ans{\text{PMMC } 18\ \text{A},\ \text{MI } 20\ \text{A}}$
 The MI meter always reads at least as much as the PMMC meter (rms ≥ average).
+:::more **Two eyes:** the PMMC eye sees only the calm level of the sea; the moving-iron eye sees the waves too.
+
+**Wrong turns**
+- $18 + 10 + 7$.
+- $18^2 + 10^2 + 7^2$ without halves: 21.8.
+- rms of the parts first: 18, 7.07, 4.95, then plain sum: 30.
+
+**Other instruments in the same circuit:** hot wire and electrodynamic: 20 A (rms). Rectifier type: average of |i|: since i never gets negative (18 > 17): 18 × 1.11 = 20 (by chance!).
+
+**Without dc:** PMMC zero, MI 8.6 A. A popular trap: "a PMMC in an ac circuit shows zero", though it may burn.
+
+**The ac part alone:** $\sqrt{398.5 - 324} = 8.63$ ✓.
 :::remember **MI: √(I₀² + I₁²/2 + I₂²/2).**
 ```
 
@@ -945,6 +1126,24 @@ $\dfrac{100}{\sqrt3}$
 :::step $\sqrt3 \approx 1.732$.
 $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
+:::more **Compare the readings on this voltage**
+
+| instrument | shows |
+|---|---|
+| moving iron | 57.7 |
+| PMMC | 50 |
+| rectifier type (scale for sines) | 55.5 |
+| peak meter | 100 |
+
+**Wrong turns**
+- 70.7: for a sine.
+- Period and frequency (50 Hz) used: not needed.
+
+**Where does the third come from?** $\int_0^1x^2dx = \frac13$. The place where it is needed again and again: ripple of choppers, magnetising current, triangle generator.
+
+**A saw-tooth from −50 to +50:** rms $50/\sqrt3 = 28.9$; PMMC 0.
+
+**A small doubt:** the coil of a real MI voltmeter has inductance: for the sharp edges of a saw-tooth it reads a little too low. In the exam: ideal.
 :::remember **Saw-tooth and triangle: V_m/√3.**
 ```
 
@@ -996,6 +1195,19 @@ reading $= 250 \times \dfrac{2500}{2549}$
 :::step Ratio ($2549 - 2500 = 49$, and $49/2549 \approx 0.0192$).
 $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
+:::more **The large resistor protects:** the coil alone changes by 15%; but it is only an eighth of the whole: so 2% remain.
+
+**Wrong turns**
+- $\dfrac{49}{320} = 15\%$.
+- Sign: more resistance → less current → reads **low**.
+
+**What is meant by "zero temperature coefficient"?** Manganin: does not change: called swamping resistance. The larger its share, the better: on the 500 V range only 1% error, on 50 V (500 Ω in all) nearly 10%: low ranges suffer most.
+
+**Short time measurement:** cold: no error. So press the button, read, release.
+
+**Quick estimate:** ΔR/R = 49/2500 = 1.96% ✓.
+
+**Is the deflection proportional to the current?** In an MI meter to I², but its scale is marked for this: so the **reading** goes with I ✓.
 :::remember **Error ≈ ΔR/R_total.**
 ```
 
@@ -1117,6 +1329,15 @@ $1.6 \times 10^{-3}\,I = 0.5 \times 10^{-3}\,I^2$
 $I = 1.6/0.5 = 3.2$ A
 :::answer $\ans{I = 3.2\ \text{A}}$
 Below 3.2 A the PMMC meter deflects more (linear beats square law at small current); above it, the dynamometer does.
+:::more **A line and a parabola** through the origin: below the crossing the line is higher, above it the parabola. At I = 0 they are equal too (both 0): this solution is thrown away.
+
+**Wrong turns**
+- Unit: "mH per degree" and radian: the example takes the same unit for both torques, as GATE did; strictly one would have to change degrees to radians: read the note.
+- Forgetting that the same current flows in both (series).
+
+**Why has the dynamometer I²?** It has no permanent magnet: the fixed coil makes the field with the same current: field ∝ I, force ∝ field × I.
+
+**Consequences:** works on ac and dc alike: a **transfer instrument**: calibrated with dc, used on ac. But weak torque, disturbed by outer fields, uneven scale. Its best job is the **wattmeter**: one coil for I, one for V: torque ∝ VI cos φ: even scale.
 :::remember **NBA·I = I²·dM/dθ.**
 ```
 
@@ -1287,6 +1508,20 @@ $m = 25/5 = 5$
 $0.2/(5 - 1) = 0.2/4 = 0.05\ \Omega$
 :::answer $\ans{0.05\ \Omega\ \text{in parallel}}$
 Check: at 25 A the shunt takes 20 A; $20 \times 0.05 = 1$ V $= 5 \times 0.2$ V across the meter. ✓
+:::more **A bypass road:** the town (meter) can take 5 cars a minute; 25 come: 20 must go round.
+
+**Wrong turns**
+- $\dfrac{0.2}{5} = 0.04$: 1 forgotten.
+- In series: that makes a voltmeter.
+- $0.2\times5 = 1\ \Omega$.
+
+**By voltage:** 5 × 0.2 = 1 V; 20 A: 1/20 = 0.05 ✓: often quicker than the formula.
+
+**Loss in the shunt:** 20 W: so shunts are built open, of manganin (resistance does not change with heat).
+
+**Temperature trouble:** the copper coil warms and changes, the manganin shunt not: the division shifts. Cure: a manganin resistor in series with the coil (swamping).
+
+**New total resistance:** 0.04 Ω: m times less than before: an ammeter should disturb as little as possible.
 :::remember **R_sh = R_m/(m − 1).**
 ```
 
@@ -1303,6 +1538,17 @@ $m = 500/50 = 10$
 $R_{sh} = 2/(10 - 1) = 2/9 \approx 0.222$ mΩ
 :::answer $\ans{\approx 0.22\ \text{m}\Omega}$
 Quick way: the shunt carries $500 - 50 = 450$ A at 0.1 V, so $R_{sh} = 0.1/450$.
+:::more **75 mV and 100 mV:** shunts are sold with a standard drop: "500 A / 75 mV": the instrument is then just a millivoltmeter. The question uses this language.
+
+**Wrong turns**
+- 0.1/500 = 0.2 mΩ: it carries 450, not 500: a small but typical slip.
+- mΩ and µΩ: 0.22 mΩ = 222 µΩ.
+
+**Power:** 450 × 0.1 = 45 W.
+
+**Why four terminals?** With 0.2 mΩ the contact of the bolts would count as much as the shunt itself. So the current goes in at the big outer bolts, the voltage is taken at two inner points.
+
+**On ac** one does not use shunts for large currents but current transformers: they separate from the high voltage and lose less.
 :::remember **R_sh = drop/(I − I_m).**
 ```
 
@@ -1322,6 +1568,17 @@ $15$ A
 :::step Total.
 $7.5 + 15 = 22.5$ A
 :::answer $\ans{22.5\ \text{A}}$
+:::more **Two buckets filled from one pipe:** both levels rise together; the lower one spills first.
+
+**Wrong turns**
+- 25 A: both full.
+- Limit from A: at 0.1 V B would carry 20 A: over its scale.
+
+**Without voltages:** currents in inverse ratio of the resistances: B : A = 2 : 1. B full at 15: A 7.5 ✓.
+
+**How could one use both fully?** They must have the same full-scale voltage: put 0.00167 Ω more in series with B: total 25 A.
+
+**The same with transformers in parallel:** the one with the smaller per-unit impedance is full first and sets the limit: exactly this calculation. And with cables, batteries, generators: a pattern worth keeping.
 :::remember **Take the smaller full-scale voltage.**
 ```
 
@@ -1339,6 +1596,17 @@ $L_m/R_m = 0.1 \times 10^{-3}/0.05 = 2 \times 10^{-3}$ s $= 2$ ms
 :::step Shunt resistance.
 $R_{sh} = 50/(10 - 1) = 50/9 \approx 5.55$ mΩ
 :::answer $\ans{2\ \text{ms},\ 5.55\ \text{m}\Omega}$
+:::more **Why does the frequency matter?** At high frequency the coil''s inductance blocks: more current takes the shunt: the meter reads low. If both have the same $L/R$, both block alike: the share stays 1 : 9.
+
+**Wrong turns**
+- Time constant "larger, since it is outside": must be **equal**.
+- L of the shunt: $5.55\times10^{-3}\times2\times10^{-3} = 11$ µH: also $L_m/9$ ✓.
+
+**Check at 50 Hz:** meter: $0.05 + j0.0314$; shunt: $0.00555 + j0.0035$: ratio 9 for both parts ✓.
+
+**The same trick** is found in the oscilloscope probe (equal RC), in the compensated divider, in meters for several frequencies: "equal time constants → the division does not depend on frequency."
+
+**In practice** MI ammeters are rather extended by current transformers.
 :::remember **Equal time constants.**
 ```
 
@@ -1365,6 +1633,17 @@ $100/0.01 = 10\,000\ \Omega$
 :::step Subtract the coil.
 $10\,000 - 10 = 9990\ \Omega$
 :::answer $\ans{9990\ \Omega}$
+:::more **From ammeter to voltmeter:** 10 mA is the only thing that the coil understands. A resistor turns 100 V into 10 mA.
+
+**Wrong turns**
+- 10 000: the coil''s 10 Ω forgotten (0.1% error: unimportant here, important on low ranges: for 1 V: 90, not 100).
+- In parallel.
+
+**Several ranges:** 10 V: 990 Ω; 50 V: 4990; 100 V: 9990: or a chain: 990 + 4000 + 5000.
+
+**Sensitivity:** $\dfrac{1}{0.01} = 100\ \Omega$/V: poor: a good multimeter has 20 000 (50 µA movement).
+
+**Power taken:** 100 V × 10 mA = 1 W: from a weak circuit too much: the voltage would break down. So: the smaller the full-scale current, the better the voltmeter.
 :::remember **R_se = V/I_m − R_m.**
 ```
 
@@ -1389,6 +1668,17 @@ $1000 \times 100 = 100\,000\ \Omega$
 $50/100\,000 = 0.5 \times 10^{-3}$ A
 :::answer $\ans{0.5\ \text{mA}}$
 Full scale would be $1/1000$ A $= 1$ mA; half scale is half of it.
+:::more **What does "1000 Ω/V" say?** It is a disguise for the full-scale current: 1 V over 1000 Ω = 1 mA.
+
+**Wrong turns**
+- R = 1000 × 50: the resistance belongs to the **range**, not to the reading: it stays 100 kΩ wherever the needle stands.
+- 1 mA.
+
+**At a quarter of the scale:** 0.25 mA.
+
+**On the 10 V range:** 10 kΩ: it loads a circuit ten times more than on 100 V. So if you measure the same point on two ranges and get different values, the meter disturbs the circuit: a practical test.
+
+**Digital meters:** always about 10 MΩ on every range: therefore no Ω/V in their data.
 :::remember **Full-scale current = 1/(Ω/V).**
 ```
 
@@ -1411,6 +1701,17 @@ $900 \times 100/225 = 400$ V
 $900 \times 125/225 = 500$ V
 :::answer $\ans{V_1 = 400\ \text{V},\ V_2 = 500\ \text{V}}$
 $V_2$ is just at full scale. The largest safe total is when the higher-resistance meter reaches full scale.
+:::more **Both carry the same current:** each is full at $\dfrac{1}{S}$: V₁ at 5 µA, V₂ at 4 µA. So V₂ is full first: at 4 µA: 400 + 500 = 900 V ✓: just the question''s number.
+
+**Wrong turns**
+- 450 V each.
+- 1000 V as the largest allowed voltage: at 1000 V, V₂ would have 556: off the scale.
+
+**The rule:** in series the meter with the **higher** Ω/V gets more voltage: it is the more delicate one.
+
+**Compare with capacitors** in series with different ratings: smallest charge decides; here the smallest full-scale current decides.
+
+**How to use both fully:** a resistor of 500 MΩ beside V₂: it then takes 1 µA: V₂ has 500 V at 5 µA in all: total 1000 V.
 :::remember **V₁ : V₂ = R₁ : R₂. Watch the full scale of each.**
 ```
 
@@ -1433,6 +1734,19 @@ $100 \times \dfrac{83.3}{100 + 83.3} = 100 \times \dfrac{83.3}{183.3}$
 $\approx 45.5$ V
 :::answer $\ans{45.5\ \text{V instead of 50 V (9 \% low)}}$
 A higher Ω/V meter (or an electronic voltmeter) loads the circuit less.
+:::more **The curious guest:** by looking he changes what he looks at: he takes a little current himself.
+
+**Thevenin makes it short:** seen from the measuring point: 50 V behind 50 kΩ (100 ∥ 100). Meter 500 kΩ: $50\times\dfrac{500}{550} = 45.45$ ✓: one line. Error = $-\dfrac{R_{th}}{R_{th} + R_m} = -\dfrac{1}{11} = -9\%$.
+
+**Wrong turns**
+- Resistance of the meter from the reading.
+- Forgetting that the upper resistor now carries more current.
+
+**With the 100 V range:** 1 MΩ: 47.6 V: better, although the needle moves less.
+
+**With 1 kΩ/V:** 50 kΩ: 25 V: half! With a digital meter (10 MΩ): 49.75.
+
+**Rule of thumb:** meter 100 times larger than $R_{th}$: error below 1%.
 :::remember **Loading: always reads low. The meter must be ≫ R.**
 ```
 

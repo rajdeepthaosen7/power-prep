@@ -71,6 +71,17 @@ $x[2] = 2 \times 1 = 2$
 $x[3] = 2 \times 1.5 = 3$
 :::answer $\ans{x[n] = \{0, 1, 2, 3, \dots\}}$, that is $x[n] = n$ for $n \ge 0$.
 **Check:** the samples rise by $2 \times 0.5 = 1$ each step, as a line of slope 2 sampled every 0.5 s should.
+:::more **Round and square brackets:** $x(t)$: any moment. $x[n]$: only numbered moments. Between $x[1]$ and $x[2]$ there is not "zero", there is **nothing**: no picture was taken.
+
+**Wrong turns**
+- $x[3] = 2\times3 = 6$: n used as time.
+- Starting to count at 1: the first sample is number 0.
+
+**Change one thing:** T = 0.1 s: $x[n] = 0.2n$: more points, smaller steps. The same line, seen more finely.
+
+**Can one get x(t) back from the samples?** For this line yes. In general only if one samples fast enough: more than twice per period of the highest frequency: the sampling theorem of Chapter 6.
+
+**Where you meet it:** a CD takes 44 100 samples a second; a digital energy meter some thousands; your phone when you speak: 8000.
 :::remember **x[n] = x(nT_s).**
 ```
 
@@ -89,6 +100,17 @@ $100\pi \times 0.0025 = 0.25\pi = \pi/4$ rad (that is 45°)
 $x[1] = 10\sin(45°) = 10 \times 0.707 = 7.07$
 :::answer $\ans{x[0] = 0,\ x[1] \approx 7.07}$
 **Sense check:** one cycle of 50 Hz lasts 20 ms; 2.5 ms is one eighth of it, so the angle has moved one eighth of 360°, which is 45° ✓.
+:::more **The short way:** what part of a period is 2.5 ms? $\dfrac{2.5}{20} = \frac18$ → 45°.
+
+**Wrong turns**
+- Calculator in degrees with π in it: sin(0.785°) = 0.0137: the angle in this formula is in **radian**.
+- ms not changed.
+
+**Go on:** x[2]: 90°: 10; x[3]: 7.07; x[4]: 0; x[5]: −7.07 … after 8 samples all starts again: $N = 8$. As $\Omega = \dfrac{\pi}{4}$: $\dfrac{\Omega}{2\pi} = \frac18$ ✓ N = 8.
+
+**The trap for later:** sampled every 20 ms one always gets 0: the samples say "there is no voltage": this is aliasing: too slow a camera sees a turning wheel standing still.
+
+**Peak and rms:** 10 V is the peak; rms 7.07 V.
 :::remember **2.5 ms of 20 ms = 45°.**
 ```
 
@@ -156,6 +178,17 @@ $y[2] = x[2] - x[1] = 9 - 5 = 4$
 $y[3] = x[3] - x[2] = 0 - 9 = -9$
 :::answer $\ans{y = \{2, 3, 4, -9\}}$
 This system gives the **change** from one sample to the next (a discrete "slope"). Sense check: the input rose by 3 then by 4, and the output shows exactly 3 and 4 ✓.
+:::more **A diary of changes:** the bank account shows x; this system tells you what was paid in or out each day.
+
+**Wrong turns**
+- Stopping at y[2]: the last −9 comes, because x falls back to zero.
+- $x[n-1]$ read as "minus one": it means the sample **before**.
+
+**Check by the sum:** $2 + 3 + 4 - 9 = 0$: the sum of all changes is zero if it begins and ends at zero ✓. A useful test.
+
+**The opposite system:** adding up (accumulator): fed with {2, 3, 4, −9} it gives back {2, 5, 9, 0} ✓. Difference and sum undo each other, like slope and area.
+
+**In signal language:** impulse response $h = \{1, -1\}$: a high-pass: it stops the constant parts. In picture processing it finds edges.
 :::remember **x[n] − x[n − 1]: the change.** One output more at the end.
 ```
 
@@ -169,6 +202,15 @@ $y(-3) = x(-3) = 3$, $y(-2) = 2$, $y(-1) = 1$, $y(0) = 0$
 $y(1) = 1$, $y(2) = 2$, $y(3) = 3$
 :::answer $\ans{y(n) = \{3, 2, 1, 0, 1, 2, 3\}}$, exactly the input: no delay, no lead.
 A delay would be $y(n) = x(n - 1)$ (output one sample late); a lead would be $y(n) = x(n + 1)$. This "do nothing" system is called the **identity** system, like a plain piece of wire.
+:::more **Watch the zero mark:** in a list the arrow (or bold print) under one number shows where n = 0 is. Here the 0 in the middle. Without it, {3, 2, 1, 0, 1, 2, 3} could begin anywhere.
+
+**Wrong turns**
+- "As n is negative, |n| is negative": the bars make it positive.
+- Delay and advance exchanged: $x(n - 1)$ is **later**: ask when the value x(0) comes out: at n = 1.
+
+**What about memory?** None: y(n) needs only x(n). Causal, linear, time-invariant, stable: the simplest of all systems, but it has all good properties: a good test case for rules.
+
+**In the z domain:** H(z) = 1. In the frequency domain: gain 1, phase 0. Impulse response δ(n). Convolution with δ changes nothing ✓.
 :::remember **Identity: no delay.**
 ```
 

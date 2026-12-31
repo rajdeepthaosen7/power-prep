@@ -78,6 +78,18 @@ $\tfrac12 \times \tfrac{16}{3} + \tfrac12 \times 16 = \tfrac{8}{3} + 8 = \tfrac{
 $I_{\text{rms}} = \sqrt{32/3} = 4\sqrt{2/3} \approx 4 \times 0.816 = 3.27$ A
 :::answer $\ans{I_{\text{avg}} = -1\ \text{A},\ I_{\text{rms}} = 4\sqrt{2/3} \approx 3.27\ \text{A}}$
 **Sense check:** the RMS lies between the RMS of the ramp alone ($4/\sqrt3 = 2.31$) and the flat part (4). ✓ (With height $A$ in place of 4 the RMS is $\sqrt{2/3}\,A$: GATE 1995 asked this.)
+:::more **Average and rms answer different questions.** Average: how much charge gets through (−1 A: more backward than forward). Rms: how hot does the wire get (as with 3.27 A dc).
+
+**Wrong turns**
+- Adding rms values: $\dfrac{2.31 + 4}{2} = 3.15$: near, but wrong: add the **squares**.
+- Taking the root of each piece.
+- Mean square of the ramp $\dfrac{16}{2}$: ⅓, not ½.
+
+**The recipe for every waveform:** cut → square of each piece → times its share → add → root.
+
+**Order of size:** |average| ≤ rms ≤ peak: 1 < 3.27 < 4 ✓: a free test.
+
+**AC part alone:** $\sqrt{10.67 - 1} = 3.1$ A: what an ac ammeter with a transformer would show.
 :::remember **Ramp 0→A: average A/2, mean square A²/3.** Root at the very end.
 ```
 
@@ -94,6 +106,24 @@ $36 \times \tfrac14 + 4 \times \tfrac12 + 0 = 9 + 2 = 11$
 $\sqrt{11} \approx 3.32$ V
 :::answer $\ans{V_{\text{avg}} = 0.5\ \text{V},\ \text{mean square} = 11,\ V_{\text{rms}} \approx 3.32\ \text{V}}$
 Notice the −2 V level **lowers** the average but **raises** the mean square: squaring removes the sign.
+:::more **A table is safe:**
+
+| level | share | × | ² × |
+|---|---|---|---|
+| 6 | ¼ | 1.5 | 9 |
+| −2 | ½ | −1 | 2 |
+| 0 | ¼ | 0 | 0 |
+| | 1 | **0.5** | **11** |
+
+The shares must add up to 1: the zero time counts too!
+
+**Wrong turns**
+- Dividing by 3 ms (the zero part forgotten).
+- $(-2)^2 = -4$.
+
+**Heat in 5 Ω:** 11/5 = 2.2 W.
+
+**Form of question:** GATE often gives the picture and asks "what does a moving-iron meter show?" (rms: 3.32) and "a PMMC?" (average: 0.5). So the same two numbers with other names.
 :::remember **Mean square = Σ level² × share of time.**
 ```
 
@@ -110,6 +140,17 @@ $10^2 \times 0.25 = 100 \times 0.25 = 25$
 $\sqrt{25} = 5$ V
 :::answer $\ans{V_{\text{avg}} = 2.5\ \text{V},\ V_{\text{rms}} = 5\ \text{V}}$
 **Rule:** pulse of height $A$, duty cycle $D$: average $AD$, RMS $A\sqrt{D}$. A "half-wave rectified square wave" of 2 A ($D = \tfrac12$) has RMS $2\sqrt{1/2} = \sqrt2$ A.
+:::more **Why the root of D?** The heat is a quarter: $25$ instead of 100; to make this heat, a steady voltage of 5 V is enough, as heat goes with the square.
+
+**Wrong turns**
+- rms = 2.5: only for the average.
+- $\sqrt{10}\times0.25$.
+
+**In converters:** switch current $I\sqrt D$, diode current $I\sqrt{1 - D}$, output voltage DV: these three lines answer half of all chopper questions.
+
+**Example:** 20 A with D = 0.25: MOSFET rms 10 A, average 5 A: losses with $R_{on}$ use 10, losses with a fixed drop (diode, IGBT) use 5. That difference is asked again and again.
+
+**Dimming an LED:** at D = 0.25 it gives a quarter of the light.
 :::remember **avg = AD, rms = A√D.**
 ```
 
@@ -130,6 +171,16 @@ $36 \times \tfrac14 + 4 \times \tfrac34 = 9 + 3 = 12$
 $\sqrt{12} = 2\sqrt3 \approx 3.46$ A
 :::answer $\ans{I_{\text{avg}} = 0,\ I_{\text{rms}} = 2\sqrt3 \approx 3.46\ \text{A}}$
 A zero average does not mean zero heating ✓.
+:::more **Why average zero?** Large and short on one side, small and long on the other: equal areas: $6\times1 = 2\times3$.
+
+**Wrong turns**
+- "Average 0, so no heating."
+- $\sqrt{6^2 + 2^2}$ without shares.
+- $\frac{6 + 2}{2} = 4$.
+
+**Where does it occur?** In the capacitor of a chopper: its average current must be zero in steady state, but its rms heats it: electrolytic capacitors die of this **ripple current**. And in transformer windings: no dc allowed, but much rms.
+
+**Shortcut for two levels with average zero:** rms = $\sqrt{a\,b}$ with the two sizes: $\sqrt{6\times2} = \sqrt{12}$ ✓: a pretty rule (try it with ±a: gives a ✓).
 :::remember **Rms is never zero for a live signal.**
 ```
 
@@ -165,6 +216,22 @@ mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
 $V_{\text{rms}} = V_m/2$
 :::answer $\ans{V_{\text{rms}} = V_m/2}$
 **Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+:::more **Three relatives**
+
+| | average | rms |
+|---|---|---|
+| sine | 0 | 0.707 Vm |
+| half wave | Vm/π = 0.318 | **0.5** |
+| full wave | 2Vm/π = 0.637 | 0.707 |
+
+**Wrong turns**
+- $\dfrac{0.707}{2} = 0.354$: half the time means half the **square**: divide by √2.
+
+**Form factor:** $\dfrac{0.5}{0.318} = 1.57$: a cheap multimeter with one diode and a scale for sines uses the factor 2.22: so it shows wrong values for other waveforms.
+
+**Diode heating:** its rms current decides the wire, its average the drop loss.
+
+**A lamp behind a diode:** half the power: $230\times0.707 = 163$ V rms: glows weakly, lives very long.
 :::remember **Half wave: V_m/2.**
 ```
 
@@ -183,6 +250,17 @@ $V_m^2 \times \tfrac{\pi}{4} \div 2\pi = \tfrac{V_m^2}{8}$
 $V_{\text{rms}} = \tfrac{V_m}{\sqrt8} = \tfrac{V_m}{2\sqrt2} \approx 0.354V_m$
 :::answer $\ans{V_{\text{rms}} = V_m/(2\sqrt2) \approx 0.354V_m}$
 Sense check: this is exactly half of each half-wave hump, so its mean square is half of $V_m^2/4$, that is $V_m^2/8$ ✓.
+:::more **Symmetry instead of integrals:** the hump of sin² has equal halves left and right of 90°: so firing at 90° takes away exactly half: mean square ÷ 2.
+
+**Wrong turns**
+- Voltage half: $0.25V_m$.
+- Average and rms mixed: average: $\dfrac{V_m}{2\pi}(1 + \cos90°) = 0.159V_m$: also half of the half-wave average ✓ (0.318).
+
+**In general:** $V_{rms} = \dfrac{V_m}{2}\sqrt{1 - \dfrac\alpha\pi + \dfrac{\sin2\alpha}{2\pi}}$: α = 90°: $\sqrt{\frac12}$ ✓.
+
+**A light dimmer** with a TRIAC does this in both half cycles: mean square $\dfrac{V_m^2}{4}$: rms 0.5 Vm: half the power of the lamp at 90°.
+
+**Special angles:** 90° always gives the half: learn it.
 :::remember **V_m/2 ÷ √2.**
 ```
 
@@ -209,6 +287,15 @@ $(81 - 81 + 81)/3 = 27$
 $\sqrt{27} = 3\sqrt3 \approx 5.20$ V
 :::answer $\ans{(a)\ 4\sqrt3 \approx 6.93\ \text{V};\ (b)\ 3\sqrt3 \approx 5.20\ \text{V}}$
 Both are "peak ÷ √3" ✓.
+:::more **Why always the same √3?** A straight line spends its time evenly over all heights. The mean of x² over 0 … 1 is ⅓. Whether it goes up, down, or through zero is all the same.
+
+**Wrong turns**
+- peak/√2: that is for sines.
+- (b) with 18 V (peak to peak).
+
+**Sizes in order for the same peak:** square 1, sine 0.707, triangle 0.577 ✓: the "fuller" the shape, the larger the rms.
+
+**(a) AC part alone:** average 6 V, rms 6.93: $\sqrt{48 - 36} = 3.46 = \dfrac{12}{2\sqrt3}$ ✓: ripple of a sawtooth: **peak to peak ÷ 2√3**: this formula gives the ripple rms in converters: $\Delta I/\sqrt{12}$.
 :::remember **Sawtooth and triangle: peak/√3.**
 ```
 
@@ -272,6 +359,19 @@ $I_{\text{rms}}^2 = 36 + 32 = 68$
 $I_{\text{rms}} = \sqrt{68} \approx 8.25$ A
 :::answer $\ans{I_{\text{rms}} = \sqrt{68} \approx 8.25\ \text{A}}$
 **Trap:** $6 + 8/\sqrt2 = 11.66$ A is wrong (RMS values do not add). **Estimate without a calculator:** $\sqrt{64} = 8$ and $\sqrt{81} = 9$, so $\sqrt{68}$ is a little above 8.
+:::more **At right angles:** 6 and 5.66 add like the sides of a right-angled triangle: $\sqrt{6^2 + 5.66^2} = 8.25$ ✓.
+
+**Wrong turns**
+- $\sqrt{36 + 64} = 10$: the peak of the sine squared without the half.
+- 11.66.
+
+**Which instrument shows what?** PMMC: 6 A. Moving iron, thermal: 8.25 A. With a clamp meter for ac only: 5.66 A.
+
+**What is the peak current?** 14 A; the lowest: −2 A.
+
+**When does the mixed term vanish?** $2\times6\times8\cos\omega t$ has the average zero. For two sines of the **same** frequency it does not vanish: then use phasors.
+
+**In dc link capacitors and chokes** this sum is done every day.
 :::remember **√(A₀² + A₁²/2). Never add the rms values.**
 ```
 
@@ -291,6 +391,16 @@ $4 + 4.5 + 8 = 16.5$
 $\sqrt{16.5} \approx 4.06$
 :::answer $\ans{X_{\text{rms}} = \sqrt{16.5} \approx 4.06}$
 The mean square 16.5 is also the **power** of this signal in 1 Ω (Topic 5).
+:::more **A receipt:** DC: whole square. Each sine: half. Then add, root last.
+
+**Wrong turns**
+- $\sqrt{4 + 9 + 16} = 5.4$.
+- 2² halved as well.
+- Different phases (sine, cosine) taken into account: unimportant at different frequencies.
+
+**Same frequency instead:** $2 + 3\cos t + 4\sin t$: first $\sqrt{9 + 16} = 5$: $4 + 12.5 = 16.5$: here by chance the same, because sine and cosine are at right angles. With $3\cos t + 4\cos t = 7\cos t$: $4 + 24.5$: different. So check the frequency **and** the phase.
+
+**Harmonic distortion:** if 3 is the fundamental and 4 the second harmonic: THD = 133%. For the mains one wants less than 5%.
 :::remember **DC full square, each sine half its square.** Different frequencies only.
 ```
 
@@ -327,6 +437,15 @@ $-3 \times 1.5 = -4.5$ V
 $|-3| \times 4 = 3 \times 4 = 12$ V
 :::answer $\ans{Y_{\text{avg}} = -4.5\ \text{V},\ Y_{\text{rms}} = 12\ \text{V}}$
 Sense check: turning a waveform upside down flips its average but not its heating ✓.
+:::more **Heat has no sign, charge has.** Turning the plug round changes the direction of the average; the heater does not notice.
+
+**Wrong turns**
+- rms = −12: never negative.
+- Shift counted in the average.
+
+**With an added constant:** $y = -3x + 2$: average $-4.5 + 2 = -2.5$; the rms cannot simply be added: use the ac part: $x_{ac}^2 = 16 - 2.25 = 13.75$; $\times9 = 123.75$; $+(-2.5)^2 = 130$: rms 11.4. A good exercise: the ac part is what stays when you shift the height.
+
+**Time scaling** x(2t): average and rms unchanged: only the period is halved.
 :::remember **Average × k, rms × |k|.**
 ```
 

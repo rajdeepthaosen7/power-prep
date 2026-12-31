@@ -47,6 +47,19 @@ $1.5/75 = 0.02$
 $0.02 \times 100 = 2\%$
 :::answer $\ans{\pm 2\%}$
 Half scale gives double the percentage error. At 83 V it would be $1.5/83 \approx 1.8\%$.
+:::more **A tailor with a tape that is 1.5 cm wrong:** on a coat of 150 cm one does not see it, on a sleeve of 75 cm it is 2%, on a collar of 15 cm it is 10%.
+
+**Wrong turns**
+- 1%: only at full scale.
+- 0.75 V: 1% of the **reading**.
+
+**Quick rule:** % error at a reading = accuracy × (full scale ÷ reading): half scale: double, a tenth: ten times.
+
+**What follows for the choice of range?** Choose the range so that the needle stands in the upper third. For 75 V: better the 100 V range: 1.33%.
+
+**Class of an instrument:** "class 1.0" means just this: 1% of full scale. Class 0.2: laboratory; 1.5: panel.
+
+**Digital meters** give both: "±(0.5% of reading + 2 digits)".
 :::remember **% error = accuracy × full scale/reading.** Read in the upper part.
 ```
 
@@ -63,6 +76,17 @@ $30 - 6 = 24$ V
 $30 + 6 = 36$ V
 :::answer $\ans{24\ \text{V to}\ 36\ \text{V}}$
 That is ±20 % of the 30 V reading: a big range on a small reading, as the watch-out said.
+:::more **Same 6 V, different meaning:** at 300 V: 2%, at 150: 4%, at 30: 20%. At 5 V the meter could even show less than nothing.
+
+**Wrong turns**
+- 2% of 30: 29.4 to 30.6.
+- Only upwards.
+
+**Turned round:** the meter shows 30 V: what is the true voltage? Also between 24 and 36.
+
+**Which range should have been used?** 0 to 50 V: ±1 V: 29 to 31.
+
+**An exam form:** two voltmeters measure 100 V: A: 0 to 100 V, class 1.5; B: 0 to 300 V, class 1.0. Which is better? A: ±1.5 V; B: ±3 V: the "worse" class with the right range wins. Always change the class into **volts** before you compare.
 :::remember **± % of full scale, in volts, on both sides.**
 ```
 
@@ -94,6 +118,17 @@ $2\% + 1\% + 1\%$
 $4\%$
 :::answer $\ans{\pm 4.0\%}$
 Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add.
+:::more **Why do they not cancel in a fraction?** In the worst case W is read too high while V and I are read too low: all three push the result up.
+
+**Wrong turns**
+- 2 − 1 − 1 = 0%.
+- $\sqrt{4 + 1 + 1} = 2.4\%$: this is for independent **standard deviations**, not for limits.
+
+**The value itself:** $\dfrac{555}{1100} = 0.5045$; ±4%: ±0.02: so 0.48 to 0.52.
+
+**Powers count several times:** $P = I^2R$: 2 × error of I + error of R. $\rho = \dfrac{R\pi d^2}{4l}$: the diameter counts double: measure it most carefully.
+
+**The angle:** cos φ = 0.5045 → 59.7°; ±0.02 → about ±1.3°. Near pf 1 a small error in cos φ would mean a large one in φ.
 :::remember **× and ÷: add % errors.** Sums: add the absolute errors.
 ```
 
@@ -125,6 +160,17 @@ $94.5 - 90 = 4.5\ \Omega$
 $4.5/90 \times 100 = 5\%$
 :::answer $\ans{5\%}$
 Both are 5 %, so the result is 5 %: the rule in the box.
+:::more **Try it with the general formula** (unequal errors): $\dfrac{\Delta R}{R} = \dfrac{R_2}{R_1 + R_2}\varepsilon_1 + \dfrac{R_1}{R_1 + R_2}\varepsilon_2 = 0.9\times5 + 0.1\times5 = 5$ ✓.
+
+**What does it show?** The **smaller** resistor (100 Ω) counts 90%: if it were ±1% and the large one ±5%: only 1.4%. In parallel most current goes through the small one, so it decides. In series the larger one decides.
+
+**Wrong turns**
+- 10%: adding as in a product: the formula $\dfrac{R_1R_2}{R_1 + R_2}$ contains three times the same letters: the errors are not independent.
+- 2.5%.
+
+**The short proof:** if both are multiplied by 1.05, the result is too: every formula of resistors only gives something with the unit Ω.
+
+**Downwards:** both −5%: 85.5: also −5% ✓.
 :::remember **Same % in all parts → same % in the result.**
 ```
 
@@ -161,6 +207,19 @@ $2^2 + 3^2 + 5^2 = 4 + 9 + 25 = 38$
 $\sqrt{38} \approx 6.16$
 :::answer $\ans{350 \pm 6.16\ \text{A}}$
 Worst-case (limiting) addition would have given $\pm 10$ A; standard deviations add as squares, so the result is smaller.
+:::more **Why squares?** One error is up, another down: they partly cancel. Like walking: 3 steps east and 4 north: only 5 away from home.
+
+**Wrong turns**
+- 10 A: for guaranteed limits.
+- Adding relative errors: 4% + 3% + 2.5%: currents are **added**: use amperes.
+
+**What counts most?** The largest: 25 of 38. Halving the 2 A error brings only 6.16 → 5.9; halving the 5 A error: → 4.4. So improve the worst part first.
+
+**For products** the same with per cent: P = VI with 1% and 2%: $\sqrt5 = 2.2\%$.
+
+**Meaning of σ:** 68% of the results lie within ±6.16, 95% within ±12.3.
+
+**How do I see which rule is meant?** Words: "limiting, guaranteed, worst case": plain sum. "Standard deviation, probable error, uncertainty": squares.
 :::remember **σ = √(σ₁² + σ₂² + …).** Limits: plain sum.
 ```
 

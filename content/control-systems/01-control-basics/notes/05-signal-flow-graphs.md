@@ -131,6 +131,17 @@ $\Delta_1 = 1$
 $T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$
 :::answer
 $\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule ✓.
+:::more **Why test a formula on something known?** If it gives the old result, you have understood its signs. Note: in a flow graph there are no minus circles: the minus is written **into the branch** (−H). So Δ = 1 − (sum of loops), and with −GH this becomes 1 + GH.
+
+**Wrong turns**
+- Turning the sign twice: $1 - GH$.
+- Counting the input branch as a loop.
+
+**Words you need:** path: from R to C, no node twice. Loop: back to its start, no node twice. Touching: at least one node in common.
+
+**From a block diagram to a graph:** signals become dots, blocks become arrows. After each summing circle a dot, after each take-off a dot. With some practice you can apply Mason directly on the block diagram.
+
+**Positive feedback:** the branch is +H: $\dfrac{G}{1 - GH}$ ✓ by the same rule.
 :::remember **T = ΣP_kΔ_k/Δ, Δ = 1 − loops.**
 ```
 
@@ -163,6 +174,15 @@ $T = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
 :::answer
 $\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
 **Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop of gain $-1$ around the integrators forces $Y$ to follow $U$ in steady state ✓.
+:::more **Careful lists win:** two parallel branches double the ways. Between $n_2$ and $n_3$ one can add them at once: $\dfrac1s + 2$. Then there is only one path $\dfrac1s\left(\dfrac1s + 2\right)$ and two loops: $-3\left(\dfrac1s + 2\right)$ and $-\dfrac1s\left(\dfrac1s + 2\right)$. The same result with half the work ✓. So first simplify parallel branches.
+
+**Wrong turns**
+- Forgetting the loops through the second branch: the 6 is then missing.
+- Loops $L_1$ and $L_2$ taken as non-touching: both contain $n_2$.
+
+**High frequency:** $T\to\dfrac{2}{7s}$: check: way $\dfrac2s$, loop −6: $\dfrac{2/s}{7}$ ✓.
+
+**Poles:** $7s^2 + 5s + 1$: $\dfrac{-5\pm\sqrt{-3}}{14}$: on the left ✓.
 :::remember **All touching: Δ = 1 − sum.**
 ```
 
@@ -187,6 +207,17 @@ $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
 :::answer
 $\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
 Sense check: put $H_2 = 0$; the graph becomes two separate loops in series, and the answer becomes $\frac{G_1}{1 + G_1H_1}\cdot G_2\cdot\frac{G_3}{1 + G_3H_3}\cdot G_4$, which multiplies out to the same thing ✓.
+:::more **Why the product with plus?** Two separate loops in series: $(1 + a)(1 + b) = 1 + a + b + ab$: the last term is just this product. In Mason it is written in advance.
+
+**Wrong turns**
+- Minus before the pair: pairs: **plus**, triples: minus: the signs alternate.
+- Counting $L_1L_3$: they share a node.
+
+**How to find non-touching loops surely:** write the nodes of each loop: $L_1$: {1, 2}, $L_2$: {3, 4}, $L_3$: {2, 3}. Common number: touching. No common one: a pair.
+
+**Test with ones:** all G and H = 1: $\Delta = 1 + 1 + 1 + 1 + 1 = 5$: T = 0.2.
+
+**In exams** one of the options always lacks the last term: it is for those who forget non-touching loops.
 :::remember **+ product of non-touching pairs.**
 ```
 
@@ -213,6 +244,17 @@ $T = \dfrac{1 + 6/s}{1 + 2/s} = \dfrac{s + 6}{s + 2}$
 $\dfrac{4/s}{1 + 2/s} + 1 = \dfrac{4}{s + 2} + 1 = \dfrac{4 + s + 2}{s + 2} = \dfrac{s + 6}{s + 2}$ ✓
 :::answer
 $\ans{T = \dfrac{s + 6}{s + 2}}$. Forgetting $\Delta_2$ would give $\frac{s + 4}{s + 2}$, a classic wrong option.
+:::more **What does $\Delta_2$ mean?** The second way does not go through the loop. So its signal must come out unchanged: P₂·Δ₂/Δ = 1·1 ✓: the loop factor cancels. That is the reason for the rule: understand it once and you will never forget it.
+
+**Wrong turns**
+- $\Delta_2 = 1$: the classic: $\dfrac{s + 4}{s + 2}$.
+- Setting $\Delta_1 = \Delta$ too.
+
+**How to find $\Delta_k$:** cover all nodes of path k with your hand. The loops that you can still see whole stay in $\Delta_k$.
+
+**Check with limits:** s → ∞: only the direct way: 1 ✓. s → 0: $\frac62 = 3$: loop part $\frac{4}{2} = 2$ plus 1 ✓.
+
+**A zero is born:** at −6: again from two parallel ways.
 :::remember **Δ_k = Δ without the loops touched by path k.**
 ```
 

@@ -54,6 +54,18 @@ P = 0
 S = 0, Z = 0
 :::answer $\ans{A = 49H}$, CY = 1, Z = 0, S = 0, P = 0, AC = 0.
 Sense check in decimal: 98H = 152 and B1H = 177; 152 + 177 = 329 = 256 + 73, and 73 = 49H.
+:::more **The odometer with two hex wheels:** it can show at most FF = 255. 329 runs over: CY tells of the lost 256.
+
+**Wrong turns**
+- Carry at 10 instead of 16.
+- P as "the result is odd": parity counts the **ones**: 49H has three: odd: P = 0.
+- S from the first number (98H has bit 7 = 1): only the result counts.
+
+**Seen as signed numbers:** 98H = −104, B1H = −79: sum −183: outside −128 to +127: result +73 is wrong: overflow. The 8085 has no official overflow flag: one must notice it: two negatives gave a positive.
+
+**Change one thing:** B = 68H: 98 + 68 = 100H: A = 00: Z = 1, CY = 1, P = 1 (zero ones: even), AC = 1 (8 + 8 = 16).
+
+**Order in the flag byte:** S Z − AC − P − CY: here 0000 0001 = 01H (unused bits taken as 0): asked with PUSH PSW.
 :::remember **CY: over 8 bits. P = 1: even number of ones. AC: carry from the low digit.**
 ```
 
@@ -111,6 +123,18 @@ $100H - F0H$
 $= 10H$
 :::answer $\ans{A = 10H}$, and CY = 1 because a borrow was needed.
 Sense check: $F0H + 10H = 100H$, which is 00H with a carry, so 00H − F0H = 10H.
+:::more **A clock with 256 hours:** 240 steps back from 0 is the same as 16 forward.
+
+**Wrong turns**
+- F0H: "0 minus F0 is F0".
+- −F0H: a register has no minus sign.
+- XRA A taken as "leaves A": it writes 0 and also clears CY (Z = 1).
+
+**How does the 8085 do it inside?** It adds the 2's complement: F0 → 0F + 1 = 10H; 00 + 10 = 10H, no carry from the adder: and for subtraction the carry is turned round: CY = 1 = borrow.
+
+**All flags at the end:** S = 0, Z = 0, P = 0 (one 1), CY = 1.
+
+**Comparison uses the same idea:** CMP B subtracts without keeping the result: CY = 1 → A < B; Z = 1 → equal; both 0 → A > B. This sentence solves most program questions.
 :::remember **0 − x = 100H − x, CY = 1.**
 ```
 
@@ -155,6 +179,24 @@ $A = 1100\,0000$, CY = 0
 $A = 0110\,0000$, CY = 0
 :::answer $\ans{A = 60H}$
 Sense check: the two 1s walked right through the carry and came round to the top: 0110 0000.
+:::more **A round table with nine chairs:** eight bits and CY. After 9 turns all sit where they were. Four turns to the right is the same as five to the left.
+
+**Quick way:** write CY and A in one row: 0 | 0000 0011. Turn right by 4: the last four (0011) go to the front: 0011 | 0 0000 → nine bits: 0 0110 0000 ✓: CY = 0, A = 60H. One step instead of four.
+
+**Wrong turns**
+- 30H: turned without CY (that is RRC): the answer to a different question.
+- Zeros shifted in from the left: 00H.
+
+**Four commands, two pairs**
+
+| | through CY (9) | only 8 bits |
+|---|---|---|
+| left | RAL | RLC |
+| right | RAR | RRC |
+
+Letters: with "C" at the end the bit goes round and is only **copied** to CY.
+
+**Use:** RAR with CY = 0 halves an unsigned number.
 :::remember **RAR goes through CY; RRC does not.**
 ```
 
@@ -177,6 +219,19 @@ $0001\,0101$
 $1110\,1010 + 1 = 1110\,1011$
 :::answer $\ans{1110\,1011}$: shift right with the sign bit 1 copied into D7.
 Sense check: arithmetic shift right of 1101 0110 is 1 + 110 1011 = 1110 1011.
+:::more **Halving a debt:** owe 42 → owe 21. If you shift in a 0, the debt turns into a fortune: 0110 1011 = +107.
+
+**Wrong turns**
+- 0110 1011: logical shift.
+- Reading 1101 0110 as 214 and answering 107: right only for unsigned numbers.
+
+**How to do it on the 8085:** it has no arithmetic shift: MOV A, B; RLC (sign goes into CY); MOV A, B; RAR (CY comes in at the top): four instructions: GATE asked just for this sequence.
+
+**Odd negative numbers:** −5 = 1111 1011 → 1111 1101 = −3, not −2: it rounds **down**.
+
+**Doubling** is easier: shift left, add 0: valid as long as the sign bit does not change.
+
+**In Java** the same pair: `>>` repeats the sign, `>>>` brings zeros: the idea is the same.
 :::remember **Arithmetic shift: repeat the sign bit.**
 ```
 

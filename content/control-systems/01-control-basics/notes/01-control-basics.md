@@ -99,6 +99,19 @@ closed loop
 :::answer
 (a) open, (b) closed, (c) open, (d) closed.
 Sense check: the float valve has no electronics, yet it is closed loop. Feedback means "the output affects the action", not "it has a computer".
+:::more **Two questions that settle every case:**
+1. What is the output that we care about? (temperature, level, speed)
+2. Is **this** measured and used?
+
+A timer measures time, not temperature: so the geyser is open loop, however modern its display is.
+
+**Wrong turns**
+- "Automatic, so closed loop": a washing machine with a fixed programme is automatic and open loop. One that measures the dirt in the water is closed.
+- "A person is not a control system": you driving a car **are** a closed loop: eye, brain, hand.
+
+**More for practice:** traffic light with fixed times: open. Fridge, iron with thermostat: closed. Toaster: open. Cruise control: closed. Your body's 37 °C: closed.
+
+**Which is better?** Open loop is cheap, simple and can never swing. Closed loop is exact, but can become unstable. That is the price which the rest of this subject deals with.
 :::remember **Output is looked at → closed loop.** Electronics are not needed.
 ```
 
@@ -144,6 +157,15 @@ $c = 5008/501 = 9.996$
 :::answer
 Open loop: 10 → 8 (20 % fall). Closed loop: 10 → 9.996 (0.04 % fall).
 Sense check: in the closed loop the disturbance was divided by 501, which is $1 + 10\times50$, "one plus the loop gain". You will meet this $1 + GH$ again and again in this chapter.
+:::more **What happens inside, in slow motion?** The load presses the output down a little. The error grows from 0.020 to 0.024; the controller multiplies it by 50 and gives $u = 1.2$ instead of 1.0: just the 0.2 that the plant needs against d = 2 ($10\times0.2$) ✓. So a tiny error remains: it is needed, for without error the controller would give nothing more.
+
+**Wrong turns**
+- Expecting exactly 10: a plain gain always leaves a small error. Only an **integrator** removes it fully.
+- $\frac{2}{500}$ instead of $\frac{2}{501}$: harmless here, but with small gain wrong: $1 + GK$.
+
+**Change one thing:** K = 5: 1 + 50 = 51: the fall is 0.039: still 50 times better than open loop.
+
+**So why not K = 1 000 000?** Real plants answer with delay: too much gain makes them swing. Chapter 3 and 5 tell how much is allowed.
 :::remember **Disturbance ÷ (1 + GK).**
 ```
 
@@ -167,6 +189,17 @@ $c = 4509/451 = 9.998$
 :::answer
 Open loop: 10 % change. Closed loop: 0.02 % change.
 Sense check: the closed loop cares about the plant gain only weakly, because the loop keeps correcting until the error is tiny. This is "reduced sensitivity" (topic 6 makes it exact).
+:::more **Why so little?** If the plant gives less, the error grows, and the controller presses harder: u rises from 1.0 to 1.11: exactly what is missing ($9\times1.11 = 10$).
+
+**With the formula:** sensitivity $\dfrac{1}{1 + GK} = \dfrac{1}{501}$: 10% ÷ 501 = 0.02% ✓.
+
+**Wrong turns**
+- Thinking that feedback makes the plant better: the plant is still tired; the loop only works around it.
+- Changing r along with it.
+
+**What if the sensor were wrong by 10%?** Then the loop would trust it, and the output would be wrong by nearly 10%. A captain with a false compass steers perfectly to the wrong place. So: cheap plant, good sensor.
+
+**In practice** this is why amplifiers with transistors that differ by a factor of three still have a gain that is exact to 1%.
 :::remember **Feedback: the plant hardly matters, H does.**
 ```
 

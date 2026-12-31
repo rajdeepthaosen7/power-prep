@@ -45,6 +45,17 @@ $s^2 + 4s + 3 = (s + 1)(s + 3)$
 :::answer
 $\ans{G(s) = \dfrac{s + 5}{(s + 1)(s + 3)}}$
 Sense check: the **input** side of the equation becomes the **top**, the **output** side becomes the **bottom**.
+:::more **The poles tell the nature:** −1 and −3: two dying exponentials, no swinging. The zero −5 only changes how much of each is mixed in.
+
+**Wrong turns**
+- Top and bottom exchanged: ask: what is divided by what? Output by input.
+- Leaving starting values in: a transfer function is always "from rest".
+
+**DC gain at a glance:** set all derivatives to zero: $3y = 5u$: 5/3 ✓ = G(0).
+
+**Backwards:** given $G = \dfrac{s + 5}{s^2 + 4s + 3}$: cross-multiply: $(s^2 + 4s + 3)Y = (s + 5)U$ and put d/dt for s: the equation is back. So both contain the same information.
+
+**Where not?** Terms such as $y^2$, $\sin y$ or $t\,y$: no transfer function exists: the system must be linear and time-invariant.
 :::remember **Input side on top, output side below.**
 ```
 
@@ -70,6 +81,15 @@ $G(s) = s\times\dfrac{2}{s(s + 2)} = \dfrac{2}{s + 2}$
 :::answer
 $\ans{G(s) = \dfrac{2}{s + 2}}$
 **Trap:** the transfer function is **not** the transform of the step response; that would be $\frac{2}{s(s+2)}$. Divide by $\frac1s$ first.
+:::more **Another way:** differentiate the step response: $\dfrac{d}{dt}(1 - e^{-2t}) = 2e^{-2t}$: this is the impulse response, and its transform is G ✓. "Impulse = slope of the step": so also for the outputs.
+
+**Wrong turns**
+- As above: forgetting the step.
+- $y(0)$ not zero? Here $1 - 1 = 0$ ✓.
+
+**Read it from the graph:** end value 1 → DC gain 1; $e^{-2t}$ → pole at −2; no jump at the start → degree of the bottom is larger. So $G = \dfrac{k}{s+2}$ with $k/2 = 1$: k = 2 ✓. In ten seconds.
+
+**In the laboratory** one finds the model of an unknown motor or oven just so: give a step, draw the curve, read the end value and the time constant (63%).
 :::remember **G = s × (step response).**
 ```
 
@@ -87,6 +107,17 @@ $G(s) = \dfrac{2s}{(s + 2)^2}$
 :::answer
 $\ans{G(s) = \dfrac{2s}{(s + 2)^2}}$
 Sense check: the output goes back to 0 although the input stays at 1. That needs DC gain $G(0) = 0$, and indeed the top has a factor $s$ ✓.
+:::more **What thing behaves so?** A capacitor in series: at first the step comes through, then the capacitor is full and nothing more passes. Such an output that "answers only to changes" is a **high-pass** or washout.
+
+**Wrong turns**
+- $\dfrac{2}{(s + 2)^2}$: forgot to multiply by s.
+- $te^{-2t} \to \dfrac{1}{s + 2}$: the t makes the pole double.
+
+**Where is the top of the hump?** $\dfrac{d}{dt}(te^{-2t}) = 0$: $t = \frac12$ s: height $2\times0.5\times e^{-1} = 0.37$.
+
+**Meaning of a double pole:** critically damped: fastest way without swinging.
+
+**A general rule:** each zero at the origin takes away the answer to a constant input; two zeros: also the answer to a ramp.
 :::remember **s on top: blocks DC.**
 ```
 
@@ -129,6 +160,18 @@ $2 + 1 + 2 = 5$
 2
 :::answer
 $\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
+:::more **Check your count:** the bottom multiplied out would begin with $s^5$: order 5 ✓. Poles minus zeros: 5 − 1 = 4: so four "zeros at infinity": in the root locus four branches go to infinity.
+
+**Wrong turns**
+- Counting the double pole at 0 once: order 4, type 1.
+- Type = order.
+- Taking the poles of GH for those of the closed loop: these are other numbers.
+
+**Why does the type matter?** It tells the steady error: type 2 follows a step and a ramp without error, and a parabola with a constant one.
+
+**Is it stable?** This is GH, the open loop. Closed: $s^2(s+5)(s^2+2s+2) + 10(s+2) = 0$: to be tested by Routh. With two poles at the origin that is never sure.
+
+**Complex pairs** always come together: $-1 + j$ never without $-1 - j$, as the equation has real numbers.
 :::remember **Type = number of 1/s.**
 ```
 
@@ -172,6 +215,17 @@ $s^2 = -9$
 $s = \pm\sqrt{-9} = \pm j3$
 :::answer
 $\ans{s = \pm j3}$: on the $j\omega$ axis, so marginally stable, a steady oscillation at 3 rad/s (no damping term $\frac{dy}{dt}$, so nothing removes energy).
+:::more **A mass on a spring without friction:** $y''$ is the mass, $9y$ the spring; a damper ($y'$) is missing. Or an L-C circuit without R.
+
+**Wrong turns**
+- s = ±3: sign lost: that would be one pole on the right: running away.
+- ω = 9: the root is 3 rad/s: period $2\pi/3 = 2.1$ s.
+
+**Response to a unit step:** $y = \frac49(1 - \cos3t)$: swings between 0 and $\frac89$, around the DC value 4/9.
+
+**What if one drives it with sin 3t?** Exactly its own rhythm: the swing grows without end: resonance. So "marginally stable" is a dangerous neighbour: bounded input, unbounded output is possible: in the strict BIBO sense it counts as unstable.
+
+**With a little friction** ($0.6y'$): $\zeta = 0.1$: dies away slowly.
 :::remember **s² + ω² → ±jω.**
 ```
 
@@ -191,6 +245,24 @@ $(s + 2)(s + 4) = 0$
 :::answer
 $\ans{s = -2,\ -4}$: both left half, stable.
 Notice: the open-loop poles were $0$ and $-6$. Feedback **moved** them. Closing a loop changes the poles, and that is the whole game of control design.
+:::more **The gain is the steering wheel:** $s^2 + 6s + K = 0$:
+
+| K | poles |
+|---|---|
+| 0 | 0, −6 |
+| 8 | −2, −4 |
+| 9 | −3, −3 |
+| 25 | $-3\pm j4$ |
+
+They come together at −3 and then go apart up and down: this is already the root locus.
+
+**Wrong turns**
+- Taking the open-loop poles.
+- $1 + G$ → 1 forgotten: $s(s + 6) = 0$.
+
+**Can it get unstable?** Never here: the real part stays −3. With a third pole it could.
+
+**Quick test:** sum of the poles = −6 in all cases: the sum does not change if there are two more poles than zeros. A nice check for your numbers.
 :::remember **1 + G = 0: numerator + denominator = 0.**
 ```
 
@@ -220,6 +292,17 @@ $s = \dfrac{1 \pm \sqrt{1 - 16}}{2} = 0.5 \pm j1.94$
 :::answer
 Two poles at $+0.5 \pm j1.94$, in the right half: **unstable**, although every coefficient is positive.
 Sense check: the factor $s^2 - s + 4$ has a minus sign; it only "hid" when multiplied by $(s + 2)$.
+:::more **The quick test for a cubic** $s^3 + as^2 + bs + c$: all positive **and** $ab > c$. Here $1\times2 = 2$, not larger than 8: unstable. Done in three seconds.
+
+**Wrong turns**
+- "All signs positive, so stable": true only for first and second order.
+- Trying small roots and giving up when none fits.
+
+**How far away is it from stability?** With c = 2: just at the border: $s^3 + s^2 + 2s + 2 = (s + 1)(s^2 + 2)$: swings at √2 rad/s.
+
+**What does it do in time?** $e^{0.5t}\cos1.94t$: after 5 s already 12 times as large.
+
+**Without the test:** a missing or negative coefficient always means trouble; all positive means: look further. That is just what the Routh table is for.
 :::remember **s³ + as² + bs + c: also ab > c.** Here 2 < 8.
 ```
 
@@ -258,6 +341,18 @@ $G(0) = 10/8 = 1.25$
 $3\times1.25 = 3.75$ V
 :::answer
 $\ans{G(0) = 1.25,\ c(\infty) = 3.75\ \text{V}}$
+:::more **What does the 3 V step really do?** After some swinging (poles $-2\pm j2$) the output rests at 3.75 V.
+
+**Wrong turns**
+- $5\times3/8$ with s = 1.
+- 1.25 as the answer for a 3 V step.
+- Final value theorem with the 1/s forgotten: gives 0.
+
+**Why s = 0?** In the end nothing changes any more: all d/dt are zero: and s stands for d/dt.
+
+**For a sine input** one would put $s = j\omega$ instead of 0: DC is only the special case ω = 0. So this one idea, "put in the frequency", covers both.
+
+**In dB:** $20\log1.25 = 1.9$ dB: this is the height at which the Bode plot begins on the left.
 :::remember **DC gain = G(0); check stability first.**
 ```
 
@@ -306,6 +401,17 @@ $\dfrac{6\times1}{2\times3} = 1$
 :::answer
 Starts at 0 with slope $\ans{-6}$ (downwards), but ends at $+1$: it starts the wrong way.
 With $(1 + s)$ on top the slope would be $+6$: the right-half zero flips the start.
+:::more **Turning a lorry:** to go round a right corner the driver first swings out to the left. Such a system "begins by going wrong".
+
+**Real examples:** a hydro turbine: open the gate, and for a moment the power **falls**, since the water in the pipe must first be accelerated. The boost converter behaves alike.
+
+**Wrong turns**
+- Taking the slope from the end value: +.
+- Thinking it is unstable: the poles −2, −3 are on the left. Only the **zero** is on the right.
+
+**Why a problem?** A controller that reacts quickly sees "wrong direction" and presses harder: it makes things worse. So one must be slow and patient: such systems allow only little gain.
+
+**Quick sign test:** sign of the start = sign of the leading coefficients (−6); sign of the end = G(0) (+1). Different: non-minimum phase.
 :::remember **Non-minimum phase: first down, then up.**
 ```
 
