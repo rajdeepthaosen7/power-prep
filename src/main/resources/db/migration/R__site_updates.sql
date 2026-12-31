@@ -1288,6 +1288,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-fields-ch3-full', 1, 'chapter', 'Ch 3. Magnetostatics', 'Electromagnetic Fields', '/study/electromagnetic-fields/c/magnetostatics'),
   ('2026-12-31-fields-ch4-full', 1, 'chapter', 'Ch 4. Time-varying fields and Maxwell''s equations', 'Electromagnetic Fields', '/study/electromagnetic-fields/c/time-varying-fields'),
   ('2026-12-31-gate-2022-whole-paper', 1, 'page', 'GATE plan', '', '/gate'),
+  ('2026-12-31-gate-2022-whole-paper', 2, 'pr', 'Content PR #254', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/254'),
   ('2026-12-31-gate-full-1', 1, 'page', 'Practise', '', '/practise'),
   ('2026-12-31-gate-full-1', 2, 'pr', 'Content PR #201', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/201'),
   ('2026-12-31-gate-full-2', 1, 'page', 'Practise', '', '/practise'),
