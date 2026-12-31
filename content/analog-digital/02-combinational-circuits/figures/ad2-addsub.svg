@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 230">
+<rect x="60.0" y="130.0" width="360.0" height="56.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="240.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">4-bit adder</text>
+<rect x="354.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="371.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="364.0" y1="36.0" x2="364.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="364.0,64.0 360.4,56.0 367.6,56.0" fill="currentColor"/>
+<text x="364.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="371.0" y1="95.0" x2="371.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="371.0,128.0 367.4,120.0 374.6,120.0" fill="currentColor"/>
+<line x1="380.0" y1="48.0" x2="380.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="380.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="336.0" y1="106.0" x2="336.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="336.0,128.0 332.4,120.0 339.6,120.0" fill="currentColor"/>
+<text x="336.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">0</tspan></text>
+<rect x="270.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="287.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="280.0" y1="36.0" x2="280.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,64.0 276.4,56.0 283.6,56.0" fill="currentColor"/>
+<text x="280.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="287.0" y1="95.0" x2="287.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="287.0,128.0 283.4,120.0 290.6,120.0" fill="currentColor"/>
+<line x1="296.0" y1="48.0" x2="296.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="296.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="252.0" y1="106.0" x2="252.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="252.0,128.0 248.4,120.0 255.6,120.0" fill="currentColor"/>
+<text x="252.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="186.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="203.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="196.0" y1="36.0" x2="196.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="196.0,64.0 192.4,56.0 199.6,56.0" fill="currentColor"/>
+<text x="196.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="203.0" y1="95.0" x2="203.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="203.0,128.0 199.4,120.0 206.6,120.0" fill="currentColor"/>
+<line x1="212.0" y1="48.0" x2="212.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="212.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="168.0" y1="106.0" x2="168.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="168.0,128.0 164.4,120.0 171.6,120.0" fill="currentColor"/>
+<text x="168.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">2</tspan></text>
+<rect x="102.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="119.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="112.0" y1="36.0" x2="112.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="112.0,64.0 108.4,56.0 115.6,56.0" fill="currentColor"/>
+<text x="112.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="119.0" y1="95.0" x2="119.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="119.0,128.0 115.4,120.0 122.6,120.0" fill="currentColor"/>
+<line x1="128.0" y1="48.0" x2="128.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="128.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="84.0" y1="106.0" x2="84.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="84.0,128.0 80.4,120.0 87.6,120.0" fill="currentColor"/>
+<text x="84.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="128.0" y1="48.0" x2="448.0" y2="48.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="448.0" y1="48.0" x2="448.0" y2="158.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="448.0" y1="158.0" x2="430.0" y2="158.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="422.0,158.0 430.0,154.4 430.0,161.6" fill="#e5484d"/>
+<text x="448.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">M</text>
+<text x="448.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">first carry</text>
+<line x1="240.0" y1="187.0" x2="240.0" y2="198.0" stroke="currentColor" stroke-width="1.8"/><polygon points="240.0,206.0 236.4,198.0 243.6,198.0" fill="currentColor"/>
+<text x="100.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">M = 0: A + B</text>
+<text x="350.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">M = 1: A + NOT B + 1 = A − B</text>
+</svg>
