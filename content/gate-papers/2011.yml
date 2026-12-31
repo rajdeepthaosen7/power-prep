@@ -4,6 +4,7 @@
 paper: {source: GATE-2011, q_prefix: "", key_prefix: gate2011, title: "GATE EE 2011"}
 questions:
   - n: 3
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     status: UNVERIFIED

@@ -259,38 +259,6 @@
     **Idea:** the common-collector stage is the emitter follower: the emitter follows the base.
 
     **Steps:** its voltage gain is just under 1, so "high voltage gain" is wrong **(C)**. It does have high input impedance, low output impedance and high current gain ($\beta + 1$).
-- key: eiped-2024-67
-  topic: ad6-bjt
-  sources:
-  - code: EIPED-2024
-    q: '67'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 2
-  status: UNVERIFIED
-  stem: |
-    In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is
-
-    *(Figure in words: the collector goes through 10 kΩ to +20 V; the base goes through 47 kΩ to +10 V; the emitter goes to ground.)*
-  options:
-  - label: A
-    md: collector-emitter terminal shorted
-  - label: B
-    md: emitter to ground connection open
-    correct: true
-  - label: C
-    md: 10 kΩ resistor open
-  - label: D
-    md: collector-based terminal shorted
-  solution: |
-    **Idea:** the collector sits at the full +20 V only if no current flows through the 10 kΩ resistor.
-
-    **Steps:**
-    1. With the base drive from +10 V the transistor should conduct, so something has stopped the collector current.
-    2. An open emitter lead breaks the current path: $I_C = 0$ and $V_C = 20$ V **(B)**.
-    3. A shorted C-E would give 0 V; an open 10 kΩ would leave the collector with no supply (about 0 V); a C-B short would pull the collector down towards the base.
 - key: eiped-2024-73
   topic: ad6-bjt
   sources:

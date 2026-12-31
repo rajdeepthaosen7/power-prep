@@ -126,9 +126,10 @@ questions:
       **Answer: (A).**
   - n: "1.6"
     marks: 1
+    also: [{code: UTO-2025, q: "26", marks: 1}]
     type: MCQ
     difficulty: 1
-    topic: em6-equivalent-torque
+    topic: em6-rotating-field
     status: REVIEWED
     stem: |
       Skew is used in induction motors in order to reduce torque due to
@@ -533,26 +534,6 @@ questions:
       **Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
 
       1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
-
-      **Answer: (C).**
-  - n: "4.18"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: pe6-cycloconverter
-    status: REVIEWED
-    stem: |
-      Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
-      ______ (the paper gave no options; these four are ours)
-    options:
-      - {label: A, md: 'inverters'}
-      - {label: B, md: 'choppers'}
-      - {label: C, md: 'cycloconverters', correct: true}
-      - {label: D, md: 'ac voltage controllers'}
-    solution: |
-      **Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question: "direct" means ac to ac with no dc link in between.
-
-      1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
 
       **Answer: (C).**
   - n: "1.15"

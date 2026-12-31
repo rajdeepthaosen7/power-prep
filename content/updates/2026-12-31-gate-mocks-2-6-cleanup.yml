@@ -1,0 +1,9 @@
+title: "Chapters of GATE mocks 2 to 6: each question once, and a lesson on stepper motors"
+lines:
+  - 28 more extra copies are gone from Circuits, Measurements, Signals, Control, Machines, Power electronics, Analog-digital and Fields. The one that stays shows every exam and year, and your answers to a copy count for it.
+  - 28 questions moved to the topic that teaches them, among them the phasor questions of GATE 2011 to 2021 and the diode rectifier ones that sat under thyristor rectifiers.
+  - "New lesson: stepper, servo and brushless motors, with pictures and two worked examples. The 8 GATE questions on them had no lesson before."
+links:
+  - lesson: electrical-machines/induction-motor-control/em7-stepper
+  - lesson: electric-circuits/sinusoidal-steady-state/ec6-phasors
+prs: [203]

@@ -4,7 +4,9 @@
 
 - key: aephe-2024-45
   topic: pe6-cycloconverter
-  sources: [{code: AEPHE-2024, q: "45", marks: 1, primary: true}]
+  sources:
+    - {code: AEPHE-2024, q: "45", marks: 1, primary: true}
+    - {code: GATE-1994, q: "4.18", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

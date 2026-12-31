@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
@@ -1259,18 +1260,39 @@ for the same field current.
 ', '**Answer: (B) 15.28.**
 
 ### The idea
-First $K$ from the run at 20 A. The torque then goes simply with the current.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The first state is only there to find $K\phi$. For the second we need no speed at all, because the torque depends only on the current.
 
 ### This question, step by step
-1. $E = 250-10 = 240$ V, $\omega = 157$ rad/s: $K = 1.528$
-2. $1.528\cdot10 = 15.28$ Nm. Option **(B)**.
+1. At 20 A: $E = 250 - 20\times0.5 = 240$ V.
+2. $\omega = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s.
+3. $K\phi = \dfrac{240}{157.1} = 1.528$.
+4. At 10 A: $T = 1.528\times10 = $ **15.28 N·m**, option **(B)**.
 
 ### Why not the others
-- **(A) 15.92** with 250 V: forgets the drop. The great trap.
-- **(C) 30.56** at 20 A. **(D)** half.
+- **(A) 15.92** uses 250 V instead of the back emf 240 V. This is the main trap.
+- **(C) 30.56** is the torque at 20 A.
+- **(D) 7.64** is half of the right value.
+
+The speed at 10 A will be a little higher than 1500 rpm. That does not matter for the torque.
+
+```watchout
+In our scan the first digit of "20 A" lies under a watermark. 20 A is the value with which this well-known question is always given, and it fits the answer.
+```
 
 ```remember
-**Torque: from E, not from V.**
+Same field: torque is **proportional to the current**, at any speed.
 ```
 ', 'READY', 'NAT', 15.2, 15.4, 2, 'REVIEWED', 'gate1992-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1280,18 +1302,39 @@ for the same field current.
 ', solution_md = '**Answer: (B) 15.28.**
 
 ### The idea
-First $K$ from the run at 20 A. The torque then goes simply with the current.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The first state is only there to find $K\phi$. For the second we need no speed at all, because the torque depends only on the current.
 
 ### This question, step by step
-1. $E = 250-10 = 240$ V, $\omega = 157$ rad/s: $K = 1.528$
-2. $1.528\cdot10 = 15.28$ Nm. Option **(B)**.
+1. At 20 A: $E = 250 - 20\times0.5 = 240$ V.
+2. $\omega = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s.
+3. $K\phi = \dfrac{240}{157.1} = 1.528$.
+4. At 10 A: $T = 1.528\times10 = $ **15.28 N·m**, option **(B)**.
 
 ### Why not the others
-- **(A) 15.92** with 250 V: forgets the drop. The great trap.
-- **(C) 30.56** at 20 A. **(D)** half.
+- **(A) 15.92** uses 250 V instead of the back emf 240 V. This is the main trap.
+- **(C) 30.56** is the torque at 20 A.
+- **(D) 7.64** is half of the right value.
+
+The speed at 10 A will be a little higher than 1500 rpm. That does not matter for the torque.
+
+```watchout
+In our scan the first digit of "20 A" lies under a watermark. 20 A is the value with which this well-known question is always given, and it fits the answer.
+```
 
 ```remember
-**Torque: from E, not from V.**
+Same field: torque is **proportional to the current**, at any speed.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15.2, nat_max = 15.4, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -1830,18 +1873,31 @@ Zeros: none. Pole on the right: one ($s = 1$). So one turn (anticlockwise). Opti
 ', '**Answer: (B) $a = 0$.**
 
 ### The idea
-A step leaves no error only if there is an **integrator** in the loop: a pole at $s = 0$. The bottom $s^2+5s+a$ has one just when $a = 0$.
+For a step the error at the end is the part that the loop does not reach:
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p} \qquad K_p = G(0)H(0)$$
+```
+
+If the loop contains an **integrator** ($1/s$), then $K_p$ is infinite and the error is zero. Why? An integrator goes on adding as long as there is any error. It rests only when the error is exactly 0. This holds only if the loop is **stable**.
+
+So the question is: for which $a$ does an integrator appear? The forward block is $\dfrac{s + 1}{s^2 + 5s + a}$. If $a = 0$, an $s$ can be taken out below.
 
 ### This question, step by step
-1. $a = 0$: $s(s+5)$ ✓
-2. Stable? $s^3+9s^2+21s+1$: $9\cdot21>1$ ✓. Option **(B)**.
+1. $G(0) = \dfrac1a$ and $H(0) = \dfrac14$.
+2. $\varepsilon = \dfrac{1}{1 + \frac{1}{4a}} = \dfrac{4a}{4a + 1}$.
+3. This is zero only for $a = 0$. Option **(B)**.
+4. Is the loop stable then? $s(s + 5)(s + 4) + (s + 1) = s^3 + 9s^2 + 21s + 1$. All are positive and $9\times21 > 1$: stable ✓.
 
 ### Why not the others
-- **(A)**, **(C)** any $a>0$ leaves $\dfrac{4a}{4a+1}$. The trap: *more must be better*.
-- **(D)** no.
+- **(A)** $a > 0$ is the condition one knows from stability. This is the main trap. The loop is stable there, but an error is left, for example $a = 1$: $\varepsilon = 4/5$.
+- **(C)** $a \ge 4$ gives an even larger error, nearly 1.
+- **(D)** falls, since $a = 0$ works.
+
+Always do step 4. The formula for the final value gives a number even for an unstable loop, but then it is worthless.
 
 ```remember
-**No error to a step ⇔ integrator in the loop (type 1) and stable.**
+Zero error to a step = **integrator** in the loop + **stable**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1851,18 +1907,31 @@ A step leaves no error only if there is an **integrator** in the loop: a pole at
 ', solution_md = '**Answer: (B) $a = 0$.**
 
 ### The idea
-A step leaves no error only if there is an **integrator** in the loop: a pole at $s = 0$. The bottom $s^2+5s+a$ has one just when $a = 0$.
+For a step the error at the end is the part that the loop does not reach:
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p} \qquad K_p = G(0)H(0)$$
+```
+
+If the loop contains an **integrator** ($1/s$), then $K_p$ is infinite and the error is zero. Why? An integrator goes on adding as long as there is any error. It rests only when the error is exactly 0. This holds only if the loop is **stable**.
+
+So the question is: for which $a$ does an integrator appear? The forward block is $\dfrac{s + 1}{s^2 + 5s + a}$. If $a = 0$, an $s$ can be taken out below.
 
 ### This question, step by step
-1. $a = 0$: $s(s+5)$ ✓
-2. Stable? $s^3+9s^2+21s+1$: $9\cdot21>1$ ✓. Option **(B)**.
+1. $G(0) = \dfrac1a$ and $H(0) = \dfrac14$.
+2. $\varepsilon = \dfrac{1}{1 + \frac{1}{4a}} = \dfrac{4a}{4a + 1}$.
+3. This is zero only for $a = 0$. Option **(B)**.
+4. Is the loop stable then? $s(s + 5)(s + 4) + (s + 1) = s^3 + 9s^2 + 21s + 1$. All are positive and $9\times21 > 1$: stable ✓.
 
 ### Why not the others
-- **(A)**, **(C)** any $a>0$ leaves $\dfrac{4a}{4a+1}$. The trap: *more must be better*.
-- **(D)** no.
+- **(A)** $a > 0$ is the condition one knows from stability. This is the main trap. The loop is stable there, but an error is left, for example $a = 1$: $\varepsilon = 4/5$.
+- **(C)** $a \ge 4$ gives an even larger error, nearly 1.
+- **(D)** falls, since $a = 0$ works.
+
+Always do step 4. The formula for the final value gives a number even for an unstable loop, but then it is worthless.
 
 ```remember
-**No error to a step ⇔ integrator in the loop (type 1) and stable.**
+Zero error to a step = **integrator** in the loop + **stable**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2666,157 +2735,6 @@ Kalman''s test: $\;\text{rank}[B\ \ AB] = 2$. If $x_1 = x_2$ always, both column
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.4';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg2-convolution' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.4: unknown topic sg2-convolution'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.4: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$ is given by', '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
-is given by
-', '**Answer: (A) $\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$.**
-
-### The idea
-Two experiments tell everything about a linear system:
-
-- a short kick: the answer is the **impulse response** $h(t)$,
-- a constant switched on: the answer is the **step response** $s(t)$.
-
-A kick is the slope of a step. So $h$ is the slope of $s$:
-
-```formula
-$$h(t) = \frac{ds(t)}{dt}, \qquad y(t) = \int_0^t h(t - \tau)\,u(\tau)\,d\tau$$
-```
-
-![Any input is a row of thin strips; each strip starts its own copy of the response](fig:sol-gate1993-q6-4)
-
-### This question, step by step
-We are given $s$, but the formula wants $h$. In Laplace language it is easy:
-
-1. $S(s) = \dfrac{H(s)}{s}$, so $H = s \cdot S$.
-2. $Y = H \cdot U = s \cdot (S \cdot U)$.
-3. $S \cdot U$ is the convolution $\int s(t - \tau)u(\tau)d\tau$. The $s$ in front means: **differentiate**.
-
-So convolve first, then take the slope. Option **(A)**.
-
-### Why not the others
-- **(B)** is the convolution with $s$ without the derivative. That is the answer to the **integral** of the input. This is the main trap.
-- **(C)** integrates twice.
-- **(D)** starts from $h$, which is already right, and then differentiates once too often.
-
-**A test:** let the input be a step. Then $y$ must be $s(t)$ itself. (A): $\dfrac{d}{dt}\int_0^t s(t - \tau)d\tau = s(t)$ ✓
-
-```remember
-With $h$: no derivative. With $s$: one derivative. The name is Duhamel''s integral.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.4', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$ is given by'), stem_md = '$s(t)$ is the step response and $h(t)$ is the impulse response of a system. Its response $y(t)$ for any input $u(t)$
-is given by
-', solution_md = '**Answer: (A) $\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$.**
-
-### The idea
-Two experiments tell everything about a linear system:
-
-- a short kick: the answer is the **impulse response** $h(t)$,
-- a constant switched on: the answer is the **step response** $s(t)$.
-
-A kick is the slope of a step. So $h$ is the slope of $s$:
-
-```formula
-$$h(t) = \frac{ds(t)}{dt}, \qquad y(t) = \int_0^t h(t - \tau)\,u(\tau)\,d\tau$$
-```
-
-![Any input is a row of thin strips; each strip starts its own copy of the response](fig:sol-gate1993-q6-4)
-
-### This question, step by step
-We are given $s$, but the formula wants $h$. In Laplace language it is easy:
-
-1. $S(s) = \dfrac{H(s)}{s}$, so $H = s \cdot S$.
-2. $Y = H \cdot U = s \cdot (S \cdot U)$.
-3. $S \cdot U$ is the convolution $\int s(t - \tau)u(\tau)d\tau$. The $s$ in front means: **differentiate**.
-
-So convolve first, then take the slope. Option **(A)**.
-
-### Why not the others
-- **(B)** is the convolution with $s$ without the derivative. That is the answer to the **integral** of the input. This is the main trap.
-- **(C)** integrates twice.
-- **(D)** starts from $h$, which is already right, and then differentiates once too often.
-
-**A test:** let the input be a step. Then $y$ must be $s(t)$ itself. (A): $\dfrac{d}{dt}\int_0^t s(t - \tau)d\tau = s(t)$ ✓
-
-```remember
-With $h$: no derivative. With $s$: one derivative. The name is Duhamel''s integral.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{d}{dt}\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\displaystyle\int_0^t\int_0^t s(t - \tau_1)u(\tau_1)\,d\tau_1\,dt$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{d}{dt}\displaystyle\int_0^t h(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1993-q6-4', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 214">
-<line x1="40.0" y1="160.0" x2="350.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="352.0,160.0 346.0,157.0 346.0,163.0" fill="currentColor"/>
-<line x1="63.1" y1="160.0" x2="63.1" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="63.1,20.0 60.1,26.0 66.1,26.0" fill="currentColor"/>
-<text x="356.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
-<text x="70.1" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(τ)</text>
-<text x="56.1" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<rect x="63.1" y="136.7" width="15.4" height="23.3" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="78.5" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="93.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="109.2" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="124.6" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="140.0" y="78.1" width="15.4" height="81.9" rx="0" stroke="#e5484d" stroke-width="1.8" fill="#e5484d" fill-opacity="0.45"/>
-<rect x="155.4" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="170.8" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="186.2" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="201.5" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="216.9" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="232.3" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="247.7" y="78.1" width="15.4" height="81.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="263.1" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="278.5" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="293.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<rect x="309.2" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
-<polyline points="63.1,136.7 64.7,135.2 66.3,133.8 68.0,132.3 69.6,130.9 71.2,129.5 72.9,128.0 74.5,126.6 76.2,125.2 77.8,123.8 79.4,122.4 81.1,121.0 82.7,119.5 84.3,118.2 86.0,116.8 87.6,115.4 89.2,114.0 90.9,112.6 92.5,111.3 94.1,109.9 95.8,108.6 97.4,107.3 99.0,106.0 100.7,104.7 102.3,103.4 103.9,102.1 105.6,100.8 107.2,99.6 108.8,98.4 110.5,97.1 112.1,95.9 113.8,94.7 115.4,93.6 117.0,92.4 118.7,91.3 120.3,90.1 121.9,89.0 123.6,88.0 125.2,86.9 126.8,85.8 128.5,84.8 130.1,83.8 131.7,82.8 133.4,81.8 135.0,80.9 136.6,80.0 138.3,79.1 139.9,78.2 141.5,77.3 143.2,76.5 144.8,75.7 146.4,74.9 148.1,74.1 149.7,73.4 151.3,72.7 153.0,72.0 154.6,71.3 156.2,70.7 157.9,70.1 159.5,69.5 161.2,68.9 162.8,68.4 164.4,67.9 166.1,67.4 167.7,66.9 169.3,66.5 171.0,66.1 172.6,65.7 174.2,65.4 175.9,65.0 177.5,64.7 179.1,64.5 180.8,64.2 182.4,64.0 184.0,63.8 185.7,63.7 187.3,63.6 188.9,63.5 190.6,63.4 192.2,63.3 193.8,63.3 195.5,63.3 197.1,63.4 198.7,63.5 200.4,63.6 202.0,63.7 203.7,63.8 205.3,64.0 206.9,64.2 208.6,64.5 210.2,64.7 211.8,65.0 213.5,65.4 215.1,65.7 216.7,66.1 218.4,66.5 220.0,66.9 221.6,67.4 223.3,67.9 224.9,68.4 226.5,68.9 228.2,69.5 229.8,70.1 231.4,70.7 233.1,71.3 234.7,72.0 236.3,72.7 238.0,73.4 239.6,74.1 241.2,74.9 242.9,75.7 244.5,76.5 246.2,77.3 247.8,78.2 249.4,79.1 251.1,80.0 252.7,80.9 254.3,81.8 256.0,82.8 257.6,83.8 259.2,84.8 260.9,85.8 262.5,86.9 264.1,88.0 265.8,89.0 267.4,90.1 269.0,91.3 270.7,92.4 272.3,93.6 273.9,94.7 275.6,95.9 277.2,97.1 278.8,98.4 280.5,99.6 282.1,100.8 283.8,102.1 285.4,103.4 287.0,104.7 288.7,106.0 290.3,107.3 291.9,108.6 293.6,109.9 295.2,111.3 296.8,112.6 298.5,114.0 300.1,115.4 301.7,116.8 303.4,118.2 305.0,119.5 306.6,121.0 308.3,122.4 309.9,123.8 311.5,125.2 313.2,126.6 314.8,128.0 316.4,129.5 318.1,130.9 319.7,132.3 321.3,133.8 323.0,135.2 324.6,136.7" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
-<line x1="147.7" y1="43.3" x2="147.7" y2="67.1" stroke="#e5484d" stroke-width="1.4"/><polygon points="147.7,74.1 144.5,67.1 150.8,67.1" fill="#e5484d"/>
-<text x="136.2" y="38.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">one strip: width Δ, height x(kΔ)</text>
-<line x1="140.0" y1="157.0" x2="140.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="140.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
-<line x1="352.0" y1="95.0" x2="393.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><polygon points="402.0,95.0 393.0,99.0 393.0,91.0" fill="currentColor"/>
-<text x="377.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">acts like</text>
-<text x="377.0" y="112.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(kΔ)Δ·δ(τ − kΔ)</text>
-<line x1="440.0" y1="160.0" x2="710.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="712.0,160.0 706.0,157.0 706.0,163.0" fill="currentColor"/>
-<line x1="455.9" y1="160.0" x2="455.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="455.9,20.0 452.9,26.0 458.9,26.0" fill="currentColor"/>
-<text x="716.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
-<text x="462.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">its response</text>
-<text x="448.9" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<polyline points="477.1,126.6 478.5,127.7 479.9,128.8 481.3,129.9 482.7,130.9 484.1,131.8 485.5,132.8 486.9,133.7 488.3,134.6 489.7,135.4 491.1,136.3 492.5,137.1 493.9,137.8 495.2,138.6 496.6,139.3 498.0,140.0 499.4,140.7 500.8,141.3 502.2,141.9 503.6,142.5 505.0,143.1 506.4,143.7 507.8,144.2 509.2,144.8 510.6,145.3 512.0,145.8 513.4,146.2 514.8,146.7 516.1,147.2 517.5,147.6 518.9,148.0 520.3,148.4 521.7,148.8 523.1,149.2 524.5,149.5 525.9,149.9 527.3,150.2 528.7,150.6 530.1,150.9 531.5,151.2 532.9,151.5 534.2,151.8 535.6,152.0 537.0,152.3 538.4,152.6 539.8,152.8 541.2,153.0 542.6,153.3 544.0,153.5 545.4,153.7 546.8,153.9 548.2,154.1 549.6,154.3 551.0,154.5 552.4,154.7 553.8,154.9 555.1,155.1 556.5,155.2 557.9,155.4 559.3,155.5 560.7,155.7 562.1,155.8 563.5,156.0 564.9,156.1 566.3,156.2 567.7,156.4 569.1,156.5 570.5,156.6 571.9,156.7 573.2,156.8 574.6,156.9 576.0,157.0 577.4,157.1 578.8,157.2 580.2,157.3 581.6,157.4 583.0,157.5 584.4,157.6 585.8,157.7 587.2,157.7 588.6,157.8 590.0,157.9 591.4,158.0 592.8,158.0 594.1,158.1 595.5,158.2 596.9,158.2 598.3,158.3 599.7,158.3 601.1,158.4 602.5,158.5 603.9,158.5 605.3,158.6 606.7,158.6 608.1,158.6 609.5,158.7 610.9,158.7 612.2,158.8 613.6,158.8 615.0,158.9 616.4,158.9 617.8,158.9 619.2,159.0 620.6,159.0 622.0,159.0 623.4,159.1 624.8,159.1 626.2,159.1 627.6,159.2 629.0,159.2 630.4,159.2 631.8,159.2 633.1,159.3 634.5,159.3 635.9,159.3 637.3,159.3 638.7,159.4 640.1,159.4 641.5,159.4 642.9,159.4 644.3,159.4 645.7,159.5 647.1,159.5 648.5,159.5 649.9,159.5 651.2,159.5 652.6,159.5 654.0,159.6 655.4,159.6 656.8,159.6 658.2,159.6 659.6,159.6 661.0,159.6 662.4,159.6 663.8,159.7 665.2,159.7 666.6,159.7 668.0,159.7 669.4,159.7 670.8,159.7 672.1,159.7 673.5,159.7 674.9,159.7 676.3,159.7 677.7,159.8 679.1,159.8 680.5,159.8 681.9,159.8 683.3,159.8 684.7,159.8 686.1,159.8 687.5,159.8 688.9,159.8 690.2,159.8 691.6,159.8 693.0,159.8 694.4,159.8 695.8,159.8 697.2,159.8 698.6,159.9 700.0,159.9" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="477.1" y1="160.0" x2="477.1" y2="126.6" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="540.8,95.4 541.8,97.0 542.8,98.5 543.8,100.0 544.8,101.4 545.8,102.8 546.8,104.2 547.8,105.5 548.8,106.9 549.8,108.1 550.8,109.4 551.8,110.6 552.8,111.8 553.8,113.0 554.7,114.1 555.7,115.2 556.7,116.3 557.7,117.3 558.7,118.4 559.7,119.4 560.7,120.3 561.7,121.3 562.7,122.2 563.7,123.1 564.7,124.0 565.7,124.9 566.7,125.7 567.7,126.6 568.7,127.4 569.7,128.1 570.7,128.9 571.7,129.7 572.7,130.4 573.6,131.1 574.6,131.8 575.6,132.5 576.6,133.1 577.6,133.8 578.6,134.4 579.6,135.0 580.6,135.6 581.6,136.2 582.6,136.8 583.6,137.4 584.6,137.9 585.6,138.4 586.6,139.0 587.6,139.5 588.6,140.0 589.6,140.4 590.6,140.9 591.6,141.4 592.6,141.8 593.5,142.3 594.5,142.7 595.5,143.1 596.5,143.5 597.5,143.9 598.5,144.3 599.5,144.7 600.5,145.0 601.5,145.4 602.5,145.7 603.5,146.1 604.5,146.4 605.5,146.8 606.5,147.1 607.5,147.4 608.5,147.7 609.5,148.0 610.5,148.3 611.5,148.6 612.4,148.8 613.4,149.1 614.4,149.4 615.4,149.6 616.4,149.9 617.4,150.1 618.4,150.4 619.4,150.6 620.4,150.8 621.4,151.0 622.4,151.2 623.4,151.5 624.4,151.7 625.4,151.9 626.4,152.1 627.4,152.3 628.4,152.4 629.4,152.6 630.4,152.8 631.4,153.0 632.3,153.1 633.3,153.3 634.3,153.5 635.3,153.6 636.3,153.8 637.3,153.9 638.3,154.1 639.3,154.2 640.3,154.4 641.3,154.5 642.3,154.6 643.3,154.8 644.3,154.9 645.3,155.0 646.3,155.1 647.3,155.2 648.3,155.4 649.3,155.5 650.3,155.6 651.2,155.7 652.2,155.8 653.2,155.9 654.2,156.0 655.2,156.1 656.2,156.2 657.2,156.3 658.2,156.4 659.2,156.4 660.2,156.5 661.2,156.6 662.2,156.7 663.2,156.8 664.2,156.9 665.2,156.9 666.2,157.0 667.2,157.1 668.2,157.1 669.2,157.2 670.2,157.3 671.1,157.3 672.1,157.4 673.1,157.5 674.1,157.5 675.1,157.6 676.1,157.7 677.1,157.7 678.1,157.8 679.1,157.8 680.1,157.9 681.1,157.9 682.1,158.0 683.1,158.0 684.1,158.1 685.1,158.1 686.1,158.2 687.1,158.2 688.1,158.2 689.1,158.3 690.1,158.3 691.0,158.4 692.0,158.4 693.0,158.4 694.0,158.5 695.0,158.5 696.0,158.6 697.0,158.6 698.0,158.6 699.0,158.7 700.0,158.7" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="540.8" y1="160.0" x2="540.8" y2="95.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="572.7,100.4 573.4,101.5 574.2,102.6 575.0,103.7 575.8,104.8 576.6,105.9 577.4,106.9 578.2,108.0 579.0,109.0 579.8,110.0 580.6,110.9 581.4,111.9 582.2,112.8 583.0,113.7 583.8,114.6 584.6,115.5 585.4,116.3 586.2,117.2 587.0,118.0 587.8,118.8 588.6,119.6 589.4,120.4 590.2,121.2 591.0,121.9 591.8,122.6 592.6,123.4 593.3,124.1 594.1,124.8 594.9,125.5 595.7,126.1 596.5,126.8 597.3,127.4 598.1,128.0 598.9,128.7 599.7,129.3 600.5,129.9 601.3,130.4 602.1,131.0 602.9,131.6 603.7,132.1 604.5,132.7 605.3,133.2 606.1,133.7 606.9,134.2 607.7,134.7 608.5,135.2 609.3,135.7 610.1,136.1 610.9,136.6 611.7,137.1 612.4,137.5 613.2,137.9 614.0,138.4 614.8,138.8 615.6,139.2 616.4,139.6 617.2,140.0 618.0,140.4 618.8,140.8 619.6,141.1 620.4,141.5 621.2,141.8 622.0,142.2 622.8,142.5 623.6,142.9 624.4,143.2 625.2,143.5 626.0,143.9 626.8,144.2 627.6,144.5 628.4,144.8 629.2,145.1 630.0,145.4 630.8,145.6 631.6,145.9 632.3,146.2 633.1,146.5 633.9,146.7 634.7,147.0 635.5,147.2 636.3,147.5 637.1,147.7 637.9,147.9 638.7,148.2 639.5,148.4 640.3,148.6 641.1,148.9 641.9,149.1 642.7,149.3 643.5,149.5 644.3,149.7 645.1,149.9 645.9,150.1 646.7,150.3 647.5,150.5 648.3,150.6 649.1,150.8 649.9,151.0 650.7,151.2 651.4,151.3 652.2,151.5 653.0,151.7 653.8,151.8 654.6,152.0 655.4,152.2 656.2,152.3 657.0,152.5 657.8,152.6 658.6,152.7 659.4,152.9 660.2,153.0 661.0,153.2 661.8,153.3 662.6,153.4 663.4,153.5 664.2,153.7 665.0,153.8 665.8,153.9 666.6,154.0 667.4,154.1 668.2,154.3 669.0,154.4 669.8,154.5 670.6,154.6 671.3,154.7 672.1,154.8 672.9,154.9 673.7,155.0 674.5,155.1 675.3,155.2 676.1,155.3 676.9,155.4 677.7,155.5 678.5,155.5 679.3,155.6 680.1,155.7 680.9,155.8 681.7,155.9 682.5,156.0 683.3,156.0 684.1,156.1 684.9,156.2 685.7,156.3 686.5,156.3 687.3,156.4 688.1,156.5 688.9,156.5 689.7,156.6 690.4,156.7 691.2,156.7 692.0,156.8 692.8,156.9 693.6,156.9 694.4,157.0 695.2,157.0 696.0,157.1 696.8,157.2 697.6,157.2 698.4,157.3 699.2,157.3 700.0,157.4" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="572.7" y1="160.0" x2="572.7" y2="100.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
-<polyline points="509.0,105.1 510.2,106.7 511.4,108.2 512.6,109.7 513.8,111.2 514.9,112.6 516.1,114.0 517.3,115.3 518.5,116.6 519.7,117.8 520.9,119.0 522.1,120.2 523.3,121.4 524.5,122.5 525.7,123.6 526.9,124.6 528.1,125.6 529.3,126.6 530.5,127.6 531.7,128.5 532.9,129.4 534.1,130.3 535.2,131.2 536.4,132.0 537.6,132.8 538.8,133.6 540.0,134.4 541.2,135.1 542.4,135.8 543.6,136.5 544.8,137.2 546.0,137.8 547.2,138.5 548.4,139.1 549.6,139.7 550.8,140.3 552.0,140.9 553.2,141.4 554.3,141.9 555.5,142.5 556.7,143.0 557.9,143.5 559.1,143.9 560.3,144.4 561.5,144.9 562.7,145.3 563.9,145.7 565.1,146.1 566.3,146.5 567.5,146.9 568.7,147.3 569.9,147.7 571.1,148.0 572.3,148.4 573.4,148.7 574.6,149.0 575.8,149.3 577.0,149.6 578.2,149.9 579.4,150.2 580.6,150.5 581.8,150.8 583.0,151.1 584.2,151.3 585.4,151.6 586.6,151.8 587.8,152.0 589.0,152.3 590.2,152.5 591.4,152.7 592.6,152.9 593.7,153.1 594.9,153.3 596.1,153.5 597.3,153.7 598.5,153.9 599.7,154.1 600.9,154.2 602.1,154.4 603.3,154.6 604.5,154.7 605.7,154.9 606.9,155.0 608.1,155.2 609.3,155.3 610.5,155.4 611.7,155.6 612.8,155.7 614.0,155.8 615.2,155.9 616.4,156.1 617.6,156.2 618.8,156.3 620.0,156.4 621.2,156.5 622.4,156.6 623.6,156.7 624.8,156.8 626.0,156.9 627.2,157.0 628.4,157.1 629.6,157.1 630.8,157.2 631.9,157.3 633.1,157.4 634.3,157.5 635.5,157.5 636.7,157.6 637.9,157.7 639.1,157.7 640.3,157.8 641.5,157.9 642.7,157.9 643.9,158.0 645.1,158.0 646.3,158.1 647.5,158.2 648.7,158.2 649.9,158.3 651.1,158.3 652.2,158.4 653.4,158.4 654.6,158.5 655.8,158.5 657.0,158.5 658.2,158.6 659.4,158.6 660.6,158.7 661.8,158.7 663.0,158.7 664.2,158.8 665.4,158.8 666.6,158.8 667.8,158.9 669.0,158.9 670.2,158.9 671.3,159.0 672.5,159.0 673.7,159.0 674.9,159.1 676.1,159.1 677.3,159.1 678.5,159.1 679.7,159.2 680.9,159.2 682.1,159.2 683.3,159.2 684.5,159.3 685.7,159.3 686.9,159.3 688.1,159.3 689.3,159.3 690.4,159.4 691.6,159.4 692.8,159.4 694.0,159.4 695.2,159.4 696.4,159.4 697.6,159.5 698.8,159.5 700.0,159.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
-<line x1="509.0" y1="160.0" x2="509.0" y2="105.1" stroke="#e5484d" stroke-width="2.4"/>
-<line x1="509.0" y1="157.0" x2="509.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="509.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
-<text x="522.2" y="78.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">x(kΔ)Δ · h(t − kΔ)</text>
-<text x="522.2" y="58.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">copy of h, started at kΔ</text>
-<text x="370.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every strip starts its own copy (grey); the output is the sum of all copies. Let Δ → 0: the sum becomes an integral</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -3130,7 +3048,7 @@ Both products are of this kind and add up. Option **(C)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1993', '6.11'), ('APDCL-2023', '6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-cro' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1993-q6.11: unknown topic me5-cro'; END IF;
@@ -3191,6 +3109,7 @@ $$\text{cycles} = \frac{\text{divisions}\times\text{time per division}}{T},\qqua
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1993-q6.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '6', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5 cycles', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5 cycles', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4258,10 +4177,10 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.6'), ('UTO-2025', '26')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-equivalent-torque' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: unknown topic em6-equivalent-torque'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-rotating-field' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: unknown topic em6-rotating-field'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -4270,45 +4189,85 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
 ', '**Answer: (C) slot harmonics.**
 
 ### The idea
-Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
+Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+
+The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+
+![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
+
+**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
 
 ### This question
-Option **(C)**.
+Skewing works against the **slot harmonics**. Option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
-- **(A)** from the supply. **(D)** no.
+- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
+- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
+- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
 
 ```remember
-**Skew by about one slot:** less humming, no sticking.
+**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
 ```
+
+**Asked before (APSC):** UTO 2025 Q26.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Skew is used in induction motors in order to reduce torque due to'), stem_md = 'Skew is used in induction motors in order to reduce torque due to
 ', solution_md = '**Answer: (C) slot harmonics.**
 
 ### The idea
-Teeth and slots make the field bumpy. If rotor bars lie parallel to the slots, all of a bar feels the bump at once. Lay it slanting and the bumps even out along it.
+Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+
+The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+
+![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
+
+**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
 
 ### This question
-Option **(C)**.
+Skewing works against the **slot harmonics**. Option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** as a whole: fought by shortened and spread windings. The great trap.
-- **(A)** from the supply. **(D)** no.
+- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
+- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
+- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
 
 ```remember
-**Skew by about one slot:** less humming, no sticking.
+**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
 ```
+
+**Asked before (APSC):** UTO 2025 Q26.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '26', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'time harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'space harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'slot harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reverse rotating fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-26', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<rect x="40" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="66" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="92" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="118" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="144" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="170" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<line x1="72.0" y1="25.0" x2="72.0" y2="125.0" stroke="#e5484d" stroke-width="5"/>
+<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bar straight: locks</text>
+<rect x="240" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="266" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="292" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="318" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="344" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<rect x="370" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
+<line x1="292.0" y1="25.0" x2="318.0" y2="125.0" stroke="#1f9d55" stroke-width="5"/>
+<text x="310.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">bar slanted: smooth</text>
+<text x="110.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator teeth and slots</text>
+<text x="310.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one slot pitch across</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.7';
   IF qid IS NULL THEN
@@ -5917,113 +5876,6 @@ Triac: **both** directions, **both** gate polarities, one gate.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the same as the supply, only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q4.18';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe6-cycloconverter' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: unknown topic pe6-cycloconverter'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...', 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
-______ (the paper gave no options; these four are ours)
-', '**Answer: (C) cycloconverters.**
-
-### The idea
-Sort the converters by a simple question: **what goes in, what comes out?**
-
-| Converter | In | Out |
-|---|---|---|
-| Rectifier | ac | dc |
-| Inverter | dc | ac |
-| Chopper | dc | dc |
-| Ac voltage controller | ac | ac, **same** frequency |
-| **Cycloconverter** | ac | ac, **other** frequency |
-
-![A slow wave built out of pieces of the fast 50 Hz wave](fig:sol-gate1994-q4-18)
-
-### How does a cycloconverter make a slow wave?
-It takes pieces of the fast 50 Hz supply and puts them together so that their tops follow a slow wave, for example 10 Hz. It does this **directly**. There is no dc in between.
-
-```formula
-Output frequency: from 0 up to about $\frac13$ of the supply frequency.
-```
-
-The question says "directly convert ac from one frequency to another": cycloconverter. Option **(C)**.
-
-### Why not the others
-- **(A) inverters** can also give another frequency, but they start from **dc**. A modern drive goes ac → dc → ac: not direct. This is the main trap.
-- **(B) choppers** work only with dc.
-- **(D)** changes the voltage, not the frequency. Example: a fan regulator.
-
-The original paper gave no options. These four are ours.
-
-```remember
-Cycloconverters drive very big, slow machines: cement mills, ship propellers. They need many thyristors (36 for three phases with bridges).
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.18', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...'), stem_md = 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
-______ (the paper gave no options; these four are ours)
-', solution_md = '**Answer: (C) cycloconverters.**
-
-### The idea
-Sort the converters by a simple question: **what goes in, what comes out?**
-
-| Converter | In | Out |
-|---|---|---|
-| Rectifier | ac | dc |
-| Inverter | dc | ac |
-| Chopper | dc | dc |
-| Ac voltage controller | ac | ac, **same** frequency |
-| **Cycloconverter** | ac | ac, **other** frequency |
-
-![A slow wave built out of pieces of the fast 50 Hz wave](fig:sol-gate1994-q4-18)
-
-### How does a cycloconverter make a slow wave?
-It takes pieces of the fast 50 Hz supply and puts them together so that their tops follow a slow wave, for example 10 Hz. It does this **directly**. There is no dc in between.
-
-```formula
-Output frequency: from 0 up to about $\frac13$ of the supply frequency.
-```
-
-The question says "directly convert ac from one frequency to another": cycloconverter. Option **(C)**.
-
-### Why not the others
-- **(A) inverters** can also give another frequency, but they start from **dc**. A modern drive goes ac → dc → ac: not direct. This is the main trap.
-- **(B) choppers** work only with dc.
-- **(D)** changes the voltage, not the frequency. Example: a fan regulator.
-
-The original paper gave no options. These four are ours.
-
-```remember
-Cycloconverters drive very big, slow machines: cement mills, ship propellers. They need many thyristors (36 for three phases with bridges).
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'inverters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'choppers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cycloconverters', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ac voltage controllers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q4-18', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
-<line x1="30.0" y1="87.5" x2="400.0" y2="87.5" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="402.0,87.5 396.0,84.5 396.0,90.5" fill="currentColor"/>
-<line x1="30.0" y1="160.0" x2="30.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="30.0,5.0 27.0,11.0 33.0,11.0" fill="currentColor"/>
-<polyline points="30.0,87.5 31.0,84.3 32.0,81.0 33.0,77.7 34.0,74.3 35.0,71.0 36.0,67.9 37.0,65.1 38.0,62.5 39.0,60.4 40.0,58.8 41.0,57.6 42.0,57.1 43.0,57.1 44.0,57.8 45.0,59.2 46.0,61.2 47.0,63.8 48.0,67.1 49.0,70.9 50.0,75.2 51.0,79.9 52.0,84.9 53.0,84.8 54.0,79.4 55.0,74.0 56.0,68.7 57.0,63.6 58.0,58.8 59.0,54.5 60.0,50.6 61.0,47.5 62.0,45.0 63.0,43.4 64.0,42.5 65.0,42.6 66.0,43.6 67.0,45.5 68.0,48.3 69.0,51.9 70.0,56.4 71.0,61.6 72.0,67.4 73.0,73.7 74.0,80.5 75.0,87.5 76.0,80.3 77.0,73.2 78.0,66.1 79.0,59.4 80.0,53.1 81.0,47.4 82.0,42.4 83.0,38.3 84.0,35.0 85.0,32.7 86.0,31.5 87.0,31.4 88.0,32.4 89.0,34.5 90.0,37.7 91.0,41.9 92.0,47.0 93.0,53.1 94.0,59.8 95.0,67.3 96.0,75.1 97.0,83.3 98.0,83.3 99.0,75.0 100.0,66.8 101.0,59.0 102.0,51.6 103.0,45.0 104.0,39.1 105.0,34.1 106.0,30.2 107.0,27.3 108.0,25.7 109.0,25.2 110.0,26.0 111.0,28.0 112.0,31.2 113.0,35.5 114.0,40.8 115.0,47.1 116.0,54.1 117.0,61.9 118.0,70.1 119.0,78.7 120.0,87.5 121.0,78.7 122.0,70.1 123.0,61.9 124.0,54.1 125.0,47.1 126.0,40.8 127.0,35.5 128.0,31.2 129.0,28.0 130.0,26.0 131.0,25.2 132.0,25.7 133.0,27.3 134.0,30.2 135.0,34.1 136.0,39.1 137.0,45.0 138.0,51.6 139.0,59.0 140.0,66.8 141.0,75.0 142.0,83.3 143.0,83.3 144.0,75.1 145.0,67.3 146.0,59.8 147.0,53.1 148.0,47.0 149.0,41.9 150.0,37.7 151.0,34.5 152.0,32.4 153.0,31.4 154.0,31.5 155.0,32.7 156.0,35.0 157.0,38.3 158.0,42.4 159.0,47.4 160.0,53.1 161.0,59.4 162.0,66.1 163.0,73.2 164.0,80.3 165.0,87.5 166.0,80.5 167.0,73.7 168.0,67.4 169.0,61.6 170.0,56.4 171.0,51.9 172.0,48.3 173.0,45.5 174.0,43.6 175.0,42.6 176.0,42.5 177.0,43.4 178.0,45.0 179.0,47.5 180.0,50.6 181.0,54.5 182.0,58.8 183.0,63.6 184.0,68.7 185.0,74.0 186.0,79.4 187.0,84.8 188.0,84.9 189.0,79.9 190.0,75.2 191.0,70.9 192.0,67.1 193.0,63.8 194.0,61.2 195.0,59.2 196.0,57.8 197.0,57.1 198.0,57.1 199.0,57.6 200.0,58.8 201.0,60.4 202.0,62.5 203.0,65.1 204.0,67.9 205.0,71.0 206.0,74.3 207.0,77.7 208.0,81.0 209.0,84.3 210.0,87.5 211.0,90.7 212.0,94.0 213.0,97.3 214.0,100.7 215.0,104.0 216.0,107.1 217.0,109.9 218.0,112.5 219.0,114.6 220.0,116.2 221.0,117.4 222.0,117.9 223.0,117.9 224.0,117.2 225.0,115.8 226.0,113.8 227.0,111.2 228.0,107.9 229.0,104.1 230.0,99.8 231.0,95.1 232.0,90.1 233.0,90.2 234.0,95.6 235.0,101.0 236.0,106.3 237.0,111.4 238.0,116.2 239.0,120.5 240.0,124.4 241.0,127.5 242.0,130.0 243.0,131.6 244.0,132.5 245.0,132.4 246.0,131.4 247.0,129.5 248.0,126.7 249.0,123.1 250.0,118.6 251.0,113.4 252.0,107.6 253.0,101.3 254.0,94.5 255.0,87.5 256.0,94.7 257.0,101.8 258.0,108.9 259.0,115.6 260.0,121.9 261.0,127.6 262.0,132.6 263.0,136.7 264.0,140.0 265.0,142.3 266.0,143.5 267.0,143.6 268.0,142.6 269.0,140.5 270.0,137.3 271.0,133.1 272.0,128.0 273.0,121.9 274.0,115.2 275.0,107.7 276.0,99.9 277.0,91.7 278.0,91.7 279.0,100.0 280.0,108.2 281.0,116.0 282.0,123.4 283.0,130.0 284.0,135.9 285.0,140.9 286.0,144.8 287.0,147.7 288.0,149.3 289.0,149.8 290.0,149.0 291.0,147.0 292.0,143.8 293.0,139.5 294.0,134.2 295.0,127.9 296.0,120.9 297.0,113.1 298.0,104.9 299.0,96.3 300.0,87.5 301.0,96.3 302.0,104.9 303.0,113.1 304.0,120.9 305.0,127.9 306.0,134.2 307.0,139.5 308.0,143.8 309.0,147.0 310.0,149.0 311.0,149.8 312.0,149.3 313.0,147.7 314.0,144.8 315.0,140.9 316.0,135.9 317.0,130.0 318.0,123.4 319.0,116.0 320.0,108.2 321.0,100.0 322.0,91.7 323.0,91.7 324.0,99.9 325.0,107.7 326.0,115.2 327.0,121.9 328.0,128.0 329.0,133.1 330.0,137.3 331.0,140.5 332.0,142.6 333.0,143.6 334.0,143.5 335.0,142.3 336.0,140.0 337.0,136.7 338.0,132.6 339.0,127.6 340.0,121.9 341.0,115.6 342.0,108.9 343.0,101.8 344.0,94.7 345.0,87.5 346.0,94.5 347.0,101.3 348.0,107.6 349.0,113.4 350.0,118.6 351.0,123.1 352.0,126.7 353.0,129.5 354.0,131.4 355.0,132.4 356.0,132.5 357.0,131.6 358.0,130.0 359.0,127.5 360.0,124.4 361.0,120.5 362.0,116.2 363.0,111.4 364.0,106.3 365.0,101.0 366.0,95.6 367.0,90.2 368.0,90.1 369.0,95.1 370.0,99.8 371.0,104.1 372.0,107.9 373.0,111.2 374.0,113.8 375.0,115.8 376.0,117.2 377.0,117.9 378.0,117.9 379.0,117.4 380.0,116.2 381.0,114.6 382.0,112.5 383.0,109.9 384.0,107.1 385.0,104.0 386.0,100.7 387.0,97.3 388.0,94.0 389.0,90.7 390.0,87.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="30.0,87.5 32.2,85.1 34.5,82.7 36.8,80.2 39.0,77.8 41.2,75.4 43.5,73.1 45.8,70.7 48.0,68.4 50.2,66.1 52.5,63.9 54.8,61.6 57.0,59.5 59.2,57.3 61.5,55.2 63.8,53.2 66.0,51.2 68.2,49.3 70.5,47.4 72.8,45.6 75.0,43.8 77.2,42.1 79.5,40.5 81.8,39.0 84.0,37.5 86.2,36.1 88.5,34.8 90.8,33.6 93.0,32.5 95.2,31.4 97.5,30.4 99.8,29.5 102.0,28.7 104.2,28.0 106.5,27.4 108.8,26.9 111.0,26.5 113.2,26.1 115.5,25.9 117.8,25.8 120.0,25.7 122.2,25.8 124.5,25.9 126.8,26.1 129.0,26.5 131.2,26.9 133.5,27.4 135.8,28.0 138.0,28.7 140.2,29.5 142.5,30.4 144.8,31.4 147.0,32.5 149.2,33.6 151.5,34.8 153.8,36.1 156.0,37.5 158.2,39.0 160.5,40.5 162.8,42.1 165.0,43.8 167.2,45.6 169.5,47.4 171.8,49.3 174.0,51.2 176.2,53.2 178.5,55.2 180.8,57.3 183.0,59.5 185.2,61.6 187.5,63.9 189.8,66.1 192.0,68.4 194.2,70.7 196.5,73.1 198.8,75.4 201.0,77.8 203.2,80.2 205.5,82.7 207.8,85.1 210.0,87.5 212.2,89.9 214.5,92.3 216.8,94.8 219.0,97.2 221.2,99.6 223.5,101.9 225.7,104.3 228.0,106.6 230.2,108.9 232.5,111.1 234.8,113.4 237.0,115.5 239.3,117.7 241.5,119.8 243.8,121.8 246.0,123.8 248.2,125.7 250.5,127.6 252.8,129.4 255.0,131.2 257.2,132.9 259.5,134.5 261.8,136.0 264.0,137.5 266.2,138.9 268.5,140.2 270.8,141.4 273.0,142.5 275.2,143.6 277.5,144.6 279.8,145.5 282.0,146.3 284.2,147.0 286.5,147.6 288.8,148.1 291.0,148.5 293.2,148.9 295.5,149.1 297.8,149.2 300.0,149.3 302.2,149.2 304.5,149.1 306.8,148.9 309.0,148.5 311.2,148.1 313.5,147.6 315.8,147.0 318.0,146.3 320.2,145.5 322.5,144.6 324.8,143.6 327.0,142.5 329.2,141.4 331.5,140.2 333.8,138.9 336.0,137.5 338.2,136.0 340.5,134.5 342.8,132.9 345.0,131.2 347.2,129.4 349.5,127.6 351.8,125.7 354.0,123.8 356.2,121.8 358.5,119.8 360.8,117.7 363.0,115.5 365.2,113.4 367.5,111.1 369.8,108.9 372.0,106.6 374.2,104.3 376.5,101.9 378.8,99.6 381.0,97.2 383.2,94.8 385.5,92.3 387.8,89.9 390.0,87.5" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
-<text x="150.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">slow wave wanted</text>
-<text x="300.0" y="52.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">pieces of the fast 50 Hz wave</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -6111,17 +5963,24 @@ Count how often the curve touches the **top** (that is how often it goes up: $f_
 ', '**Answer: (C) dc motor.**
 
 ### The idea
-Look at the time when nothing conducts. Then the load shows only what it has **of its own**. A turning motor has a back EMF.
+Look at the curve where the thyristor is **off**. No current flows then. So the voltage over the load is only what the load makes **by itself**. Which loads have a voltage of their own?
 
-### This question
-A constant positive level remains: motor. Option **(C)**.
+- Resistor: no current, no voltage. Zero.
+- Coil: current over, no voltage. Zero.
+- Running dc motor: its **back emf**, almost constant, since the heavy rotor hardly changes its speed.
+
+### This question, step by step
+1. In the figure the voltage in the off time is a constant **positive** level.
+2. So the load has a voltage of its own, and a steady one.
+3. This is a **dc motor**, option **(C)**.
+4. During conduction the voltage follows the sine and dips a little below the level. The inductance of the armature keeps the current going for a moment. This fits, too.
 
 ### Why not the others
-- **(B)**, **(A)** zero in the pause.
-- **(D) capacitor** would sink slowly. The great trap.
+- **(D) capacitive** is the main trap. A charged capacitor also keeps a voltage. But it would sink slowly, and it does not let the voltage dip below its level while the thyristor is on.
+- **(A)** and **(B)** give zero in the off time.
 
 ```remember
-**Voltage in the pause = back EMF.** So one can even measure speed there.
+Voltage in the **off time** shows the load: zero → R or L, constant → **back emf**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6131,17 +5990,24 @@ A constant positive level remains: motor. Option **(C)**.
 ', solution_md = '**Answer: (C) dc motor.**
 
 ### The idea
-Look at the time when nothing conducts. Then the load shows only what it has **of its own**. A turning motor has a back EMF.
+Look at the curve where the thyristor is **off**. No current flows then. So the voltage over the load is only what the load makes **by itself**. Which loads have a voltage of their own?
 
-### This question
-A constant positive level remains: motor. Option **(C)**.
+- Resistor: no current, no voltage. Zero.
+- Coil: current over, no voltage. Zero.
+- Running dc motor: its **back emf**, almost constant, since the heavy rotor hardly changes its speed.
+
+### This question, step by step
+1. In the figure the voltage in the off time is a constant **positive** level.
+2. So the load has a voltage of its own, and a steady one.
+3. This is a **dc motor**, option **(C)**.
+4. During conduction the voltage follows the sine and dips a little below the level. The inductance of the armature keeps the current going for a moment. This fits, too.
 
 ### Why not the others
-- **(B)**, **(A)** zero in the pause.
-- **(D) capacitor** would sink slowly. The great trap.
+- **(D) capacitive** is the main trap. A charged capacitor also keeps a voltage. But it would sink slowly, and it does not let the voltage dip below its level while the thyristor is on.
+- **(A)** and **(B)** give zero in the off time.
 
 ```remember
-**Voltage in the pause = back EMF.** So one can even measure speed there.
+Voltage in the **off time** shows the load: zero → R or L, constant → **back emf**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7009,16 +6875,27 @@ The charging current of a 400 kV transmission line is more than that of a 220 kV
 ', '**Answer: (A) True.**
 
 ### The idea
-A line is a long capacitor. Its charging current goes with the voltage.
+A line and the earth form a long capacitor. When a voltage is on it, a charging current flows, even with no load.
 
-### This question
-Capacitance about the same (a bit more with bundles), voltage nearly double: more current. True: option **(A)**.
+```formula
+$$I_c = \omega\,C\,V_{ph} \qquad Q_c = \omega\,C\,V^2$$
+```
+
+More voltage means more current. Now check whether something else could turn this round: the capacitance.
+
+### This question, step by step
+1. ω is the same.
+2. $C$ per km depends on the ratio of distance to radius, inside a logarithm. A 400 kV line has larger distances, which makes $C$ smaller. But it uses **bundled** conductors, which act like a thick wire and make $C$ larger. All in all $C$ is even a little larger.
+3. So the current grows at least with the voltage: about $\dfrac{400}{220} = 1.8$ times.
+4. The statement is **true**, option **(A)**.
 
 ### Why not the others
-**(B)** thinks: higher voltage, less current. True for the **load** current. The great trap.
+- **(B) False** is the answer of those who think: "at high voltage the current is small". That is right for the **load** current, at the same power. The charging current behaves the other way round. This is the main trap.
+
+What follows from it? The charging MVAr grow with $V^2$, 3.3 times here. At night, with little load, they push the voltage up. So long 400 kV lines need **shunt reactors**.
 
 ```remember
-**Charging current ∝ V, charging MVAR ∝ V².**
+Load current: falls with V. Charging current: **grows** with V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7028,16 +6905,27 @@ The charging current of a 400 kV transmission line is more than that of a 220 kV
 ', solution_md = '**Answer: (A) True.**
 
 ### The idea
-A line is a long capacitor. Its charging current goes with the voltage.
+A line and the earth form a long capacitor. When a voltage is on it, a charging current flows, even with no load.
 
-### This question
-Capacitance about the same (a bit more with bundles), voltage nearly double: more current. True: option **(A)**.
+```formula
+$$I_c = \omega\,C\,V_{ph} \qquad Q_c = \omega\,C\,V^2$$
+```
+
+More voltage means more current. Now check whether something else could turn this round: the capacitance.
+
+### This question, step by step
+1. ω is the same.
+2. $C$ per km depends on the ratio of distance to radius, inside a logarithm. A 400 kV line has larger distances, which makes $C$ smaller. But it uses **bundled** conductors, which act like a thick wire and make $C$ larger. All in all $C$ is even a little larger.
+3. So the current grows at least with the voltage: about $\dfrac{400}{220} = 1.8$ times.
+4. The statement is **true**, option **(A)**.
 
 ### Why not the others
-**(B)** thinks: higher voltage, less current. True for the **load** current. The great trap.
+- **(B) False** is the answer of those who think: "at high voltage the current is small". That is right for the **load** current, at the same power. The charging current behaves the other way round. This is the main trap.
+
+What follows from it? The charging MVAr grow with $V^2$, 3.3 times here. At night, with little load, they push the voltage up. So long 400 kV lines need **shunt reactors**.
 
 ```remember
-**Charging current ∝ V, charging MVAR ∝ V².**
+Load current: falls with V. Charging current: **grows** with V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7067,16 +6955,25 @@ The closed loop system of the figure is stable if the transfer function $T(s) = 
 ', '**Answer: (B) False.**
 
 ### The idea
-$T(s)$ shows only what one sees from outside. If a bad pole of $H$ is cancelled by a zero of $G$, it does not appear in $T$, but inside something still grows without end.
+$T(s)$ describes only what one sees from outside: input to output. But inside the loop there may be a part that runs away, unseen from the outside. That happens when a pole and a zero in the right half plane **cancel** each other in the calculation.
 
-### This question
-Example: $G = \dfrac{s-2}{s+1}$, $H = \dfrac1{s-2}$: $T = \dfrac{s-2}{s+2}$ looks healthy, yet the output of $H$ explodes. So: false. Option **(B)**.
+Think of a house whose front looks fine, while the pipes inside are bursting.
+
+### This question, step by step
+An example shows it:
+
+1. $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+2. $T = \dfrac{G}{1 + GH} = \dfrac{s - 2}{s + 2}$. Its only pole is −2. It looks stable.
+3. Without cancelling: $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$. The root **+2** is still there, in $H$.
+4. So the signal behind $H$ grows without limit. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** holds in all ordinary cases, without cancellation. The trap.
+**(A) True** is the main trap, because in almost every exercise it works: when nothing cancels, $T(s)$ shows all poles. But the statement does not say so. "Is always true" and "is usually true" are not the same.
+
+For the whole loop to be stable, **all** roots of $1 + GH = 0$, taken before any cancelling, must lie on the left.
 
 ```remember
-**Check the roots of $1+GH$ before cancelling anything.**
+Never cancel a factor of the **right half plane**. It is still there in the real circuit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7088,16 +6985,25 @@ The closed loop system of the figure is stable if the transfer function $T(s) = 
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-$T(s)$ shows only what one sees from outside. If a bad pole of $H$ is cancelled by a zero of $G$, it does not appear in $T$, but inside something still grows without end.
+$T(s)$ describes only what one sees from outside: input to output. But inside the loop there may be a part that runs away, unseen from the outside. That happens when a pole and a zero in the right half plane **cancel** each other in the calculation.
 
-### This question
-Example: $G = \dfrac{s-2}{s+1}$, $H = \dfrac1{s-2}$: $T = \dfrac{s-2}{s+2}$ looks healthy, yet the output of $H$ explodes. So: false. Option **(B)**.
+Think of a house whose front looks fine, while the pipes inside are bursting.
+
+### This question, step by step
+An example shows it:
+
+1. $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+2. $T = \dfrac{G}{1 + GH} = \dfrac{s - 2}{s + 2}$. Its only pole is −2. It looks stable.
+3. Without cancelling: $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$. The root **+2** is still there, in $H$.
+4. So the signal behind $H$ grows without limit. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** holds in all ordinary cases, without cancellation. The trap.
+**(A) True** is the main trap, because in almost every exercise it works: when nothing cancels, $T(s)$ shows all poles. But the statement does not say so. "Is always true" and "is usually true" are not the same.
+
+For the whole loop to be stable, **all** roots of $1 + GH = 0$, taken before any cancelling, must lie on the left.
 
 ```remember
-**Check the roots of $1+GH$ before cancelling anything.**
+Never cancel a factor of the **right half plane**. It is still there in the real circuit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7699,17 +7605,27 @@ Assuming magnetic circuit symmetry, voltages on the secondary side (phase windin
 ', '**Answer: (B) 230, 115, 115.**
 
 ### The idea
-One line gone. The winding between the two healthy lines still has full voltage. The other two lie in series between the same two lines: each gets half.
+The primary is a **delta**. One of the three supply lines breaks. Between the two healthy lines the full voltage is still there. Which windings see it?
 
-### This question
-230, 115, 115: option **(B)**.
+- One winding lies **directly** between the two healthy lines: full voltage.
+- The other two lie **one after the other** between the same two lines: they share the voltage.
+
+### This question, step by step
+1. First winding: full voltage. Its secondary gives **230 V**.
+2. The other two share equally (the magnetic circuit is symmetrical): half each. Their secondaries give **115 V** each.
+3. 230, 115, 115: option **(B)**.
+
+### Check
+Signs: walking round the delta the sum must be zero: $230 - 115 - 115 = 0$ ✓.
 
 ### Why not the others
-- **(A)** only one halved. The great trap.
-- **(C)**, **(D)** 345: more than normal: from where?
+- **(A) 230, 230, 115** has only one weak phase. This is the main trap: "one line fails, one phase fails". In a **star** primary with neutral this would be different.
+- **(C)** and **(D)** have 345 V, more than normal. Where should it come from?
+
+In a house one would notice it: lamps on two phases burn dimly, on one phase normally. Motors would hum and get hot.
 
 ```remember
-**Delta, one line open: 1, ½, ½.** The flux agrees: up in one limb, back by halves in the other two.
+Delta with a broken line: one winding **full**, two windings **half**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1995-q1.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7718,17 +7634,27 @@ Assuming magnetic circuit symmetry, voltages on the secondary side (phase windin
 ', solution_md = '**Answer: (B) 230, 115, 115.**
 
 ### The idea
-One line gone. The winding between the two healthy lines still has full voltage. The other two lie in series between the same two lines: each gets half.
+The primary is a **delta**. One of the three supply lines breaks. Between the two healthy lines the full voltage is still there. Which windings see it?
 
-### This question
-230, 115, 115: option **(B)**.
+- One winding lies **directly** between the two healthy lines: full voltage.
+- The other two lie **one after the other** between the same two lines: they share the voltage.
+
+### This question, step by step
+1. First winding: full voltage. Its secondary gives **230 V**.
+2. The other two share equally (the magnetic circuit is symmetrical): half each. Their secondaries give **115 V** each.
+3. 230, 115, 115: option **(B)**.
+
+### Check
+Signs: walking round the delta the sum must be zero: $230 - 115 - 115 = 0$ ✓.
 
 ### Why not the others
-- **(A)** only one halved. The great trap.
-- **(C)**, **(D)** 345: more than normal: from where?
+- **(A) 230, 230, 115** has only one weak phase. This is the main trap: "one line fails, one phase fails". In a **star** primary with neutral this would be different.
+- **(C)** and **(D)** have 345 V, more than normal. Where should it come from?
+
+In a house one would notice it: lamps on two phases burn dimly, on one phase normally. Motors would hum and get hot.
 
 ```remember
-**Delta, one line open: 1, ½, ½.** The flux agrees: up in one limb, back by halves in the other two.
+Delta with a broken line: one winding **full**, two windings **half**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1995-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8481,17 +8407,25 @@ no options; these four are ours.)
 ', '**Answer: (B) zeros.**
 
 ### The idea
-$1+GH$ is a fraction. Its **zeros** (top) are the closed-loop poles. Its **poles** (bottom) are just the open-loop poles.
+The closed loop is $T = \dfrac{G}{1 + GH}$. It runs away where its denominator becomes zero. So the **poles** of the closed loop are the places where $1 + GH = 0$. And places where a function is zero are its **zeros**.
 
-### This question
-Closed loop stable: the zeros of $1+GH$ must lie left. Option **(B)**.
+### This question, step by step
+1. Stable means: all closed-loop poles are in the left half plane.
+2. The closed-loop poles are the zeros of $1 + GH$.
+3. So $1 + GH$ must have only **zeros** in the left half. Option **(B)**.
+
+### Check
+Example: $GH = \dfrac{1}{s - 1}$ is unstable by itself. With gain 3: $1 + \dfrac{3}{s - 1} = \dfrac{s + 2}{s - 1}$. The zero is at −2: the closed loop is stable ✓. The pole at +1 does not matter.
 
 ### Why not the others
-- **(A)** poles: the great trap. They may even lie right: feedback can save an unstable plant.
-- **(C)** too much. **(D)** limit case.
+- **(A) poles** is the main trap. The poles of $1 + GH$ are the same as those of $GH$: the poles of the **open** loop. They may lie anywhere.
+- **(C)** asks too much, for the same reason.
+- **(D)** zeros on the axis would mean swinging for ever.
+
+This is the idea behind the **Nyquist** test. It counts the zeros of $1 + GH$ on the right side from a drawing.
 
 ```remember
-**Zeros of 1+GH = closed poles. Poles of 1+GH = open poles.** The basis of Nyquist. (The paper gave no options; these are ours.)
+$1 + GH$: its **zeros** = closed-loop poles, its **poles** = open-loop poles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8500,17 +8434,25 @@ no options; these four are ours.)
 ', solution_md = '**Answer: (B) zeros.**
 
 ### The idea
-$1+GH$ is a fraction. Its **zeros** (top) are the closed-loop poles. Its **poles** (bottom) are just the open-loop poles.
+The closed loop is $T = \dfrac{G}{1 + GH}$. It runs away where its denominator becomes zero. So the **poles** of the closed loop are the places where $1 + GH = 0$. And places where a function is zero are its **zeros**.
 
-### This question
-Closed loop stable: the zeros of $1+GH$ must lie left. Option **(B)**.
+### This question, step by step
+1. Stable means: all closed-loop poles are in the left half plane.
+2. The closed-loop poles are the zeros of $1 + GH$.
+3. So $1 + GH$ must have only **zeros** in the left half. Option **(B)**.
+
+### Check
+Example: $GH = \dfrac{1}{s - 1}$ is unstable by itself. With gain 3: $1 + \dfrac{3}{s - 1} = \dfrac{s + 2}{s - 1}$. The zero is at −2: the closed loop is stable ✓. The pole at +1 does not matter.
 
 ### Why not the others
-- **(A)** poles: the great trap. They may even lie right: feedback can save an unstable plant.
-- **(C)** too much. **(D)** limit case.
+- **(A) poles** is the main trap. The poles of $1 + GH$ are the same as those of $GH$: the poles of the **open** loop. They may lie anywhere.
+- **(C)** asks too much, for the same reason.
+- **(D)** zeros on the axis would mean swinging for ever.
+
+This is the idea behind the **Nyquist** test. It counts the zeros of $1 + GH$ on the right side from a drawing.
 
 ```remember
-**Zeros of 1+GH = closed poles. Poles of 1+GH = open poles.** The basis of Nyquist. (The paper gave no options; these are ours.)
+$1 + GH$: its **zeros** = closed-loop poles, its **poles** = open-loop poles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8961,17 +8903,29 @@ on the high voltage side will be ______
 ', '**Answer: (B) 247.5.**
 
 ### The idea
-4.5% impedance says: with 4.5% of the rated voltage the full current flows through the shorted transformer.
+**Percent impedance** answers one simple question: if I short the secondary, how many percent of the rated voltage do I need on the primary to drive the full rated current? The smaller this number, the larger the current in a real short circuit.
 
-### This question
-$0.045\cdot11\,000 = 495$ V; half the current: 247.5 V. Option **(B)**.
+```formula
+$$I_{sc} = \frac{I_{rated}}{Z_{pu}}$$
+```
+
+In the short-circuit test the current grows in a straight line with the voltage, because the impedance stays the same. Half of the current needs half of the voltage.
+
+### This question, step by step
+1. Full current: 4.5% of 11 kV $= 0.045\times11\,000 = 495$ V.
+2. Half of the current: $495/2 = $ **247.5 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 495** at full current. The great trap: *half*.
-- **(C)** divides by √3 too. **(D)** from the 400 V side.
+- **(A) 495** is for the full current. This is the main trap: the word "half" in the middle of a long sentence.
+- **(C) 143** divides 247.5 by √3. The high-voltage side is **delta**, so the winding has the full line voltage. No √3 is needed, as the line voltage is asked.
+- **(D) 9** is half of 4.5% of 400 V: the wrong side. The voltage is put on the **high**-voltage side.
+
+The 100 kVA are not needed.
+
+Why does one short the low-voltage side? Because then a small current flows on the side of the supply, and the meters are cheap.
 
 ```remember
-**% impedance = short-circuit voltage in %.** Line voltage in, line voltage out: no √3.
+Short-circuit test: voltage = **% impedance × rated voltage × share of the current**.
 ```
 ', 'READY', 'NAT', 247, 248, 1, 'REVIEWED', 'gate1995-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8981,17 +8935,29 @@ on the high voltage side will be ______
 ', solution_md = '**Answer: (B) 247.5.**
 
 ### The idea
-4.5% impedance says: with 4.5% of the rated voltage the full current flows through the shorted transformer.
+**Percent impedance** answers one simple question: if I short the secondary, how many percent of the rated voltage do I need on the primary to drive the full rated current? The smaller this number, the larger the current in a real short circuit.
 
-### This question
-$0.045\cdot11\,000 = 495$ V; half the current: 247.5 V. Option **(B)**.
+```formula
+$$I_{sc} = \frac{I_{rated}}{Z_{pu}}$$
+```
+
+In the short-circuit test the current grows in a straight line with the voltage, because the impedance stays the same. Half of the current needs half of the voltage.
+
+### This question, step by step
+1. Full current: 4.5% of 11 kV $= 0.045\times11\,000 = 495$ V.
+2. Half of the current: $495/2 = $ **247.5 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 495** at full current. The great trap: *half*.
-- **(C)** divides by √3 too. **(D)** from the 400 V side.
+- **(A) 495** is for the full current. This is the main trap: the word "half" in the middle of a long sentence.
+- **(C) 143** divides 247.5 by √3. The high-voltage side is **delta**, so the winding has the full line voltage. No √3 is needed, as the line voltage is asked.
+- **(D) 9** is half of 4.5% of 400 V: the wrong side. The voltage is put on the **high**-voltage side.
+
+The 100 kVA are not needed.
+
+Why does one short the low-voltage side? Because then a small current flows on the side of the supply, and the meters are cheap.
 
 ```remember
-**% impedance = short-circuit voltage in %.** Line voltage in, line voltage out: no √3.
+Short-circuit test: voltage = **% impedance × rated voltage × share of the current**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 247, nat_max = 248, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9086,16 +9052,29 @@ A cable always works below SIL, so it always **makes** VAR, day and night. The c
 ', '**Answer: (C) reactive power limit is violated.**
 
 ### The idea
-A generator holds its voltage by giving more or less Q. When it is at its limit, it can no longer hold: Q is fixed, the voltage gives way. That is a load bus.
+A voltage-controlled bus (PV bus) has a generator that holds the voltage. With what does it hold it? With its **reactive power**, through the field current. More field, more Q, higher voltage.
 
-### This question
-Option **(C)**.
+But a generator cannot give any amount of Q. The field winding would become too hot. So there is an upper limit, and also a lower one.
+
+### This question, step by step
+1. In each iteration the program calculates how much Q is needed to hold the voltage.
+2. If this is more than the limit, the generator gives only the maximum. Then Q is fixed, and the voltage falls to what it will.
+3. Now P and Q are known, V and δ unknown. That is just a **load bus** (PQ).
+4. So the cause is the **reactive power limit**: option **(C)**.
+
+```watchout
+The paper gave no options here. These four are ours. The end of the question is jumbled in our copy.
+```
 
 ### Why not the others
-**(A)** the voltage is held: the consequence, not the cause. The trap. **(B)**, **(D)** no.
+- **(A)** is the main trap. The voltage of a PV bus is fixed. It cannot leave its limits by itself.
+- **(B)** The active power is given beforehand.
+- **(D)** The angle is a result.
+
+If in a later iteration the needed Q is within the limits again, the bus becomes a PV bus again.
 
 ```remember
-**PV → PQ at the Q limit, and back when it is free again.** (The options are ours.)
+PV bus at its **Q limit** → PQ bus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9104,16 +9083,29 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) reactive power limit is violated.**
 
 ### The idea
-A generator holds its voltage by giving more or less Q. When it is at its limit, it can no longer hold: Q is fixed, the voltage gives way. That is a load bus.
+A voltage-controlled bus (PV bus) has a generator that holds the voltage. With what does it hold it? With its **reactive power**, through the field current. More field, more Q, higher voltage.
 
-### This question
-Option **(C)**.
+But a generator cannot give any amount of Q. The field winding would become too hot. So there is an upper limit, and also a lower one.
+
+### This question, step by step
+1. In each iteration the program calculates how much Q is needed to hold the voltage.
+2. If this is more than the limit, the generator gives only the maximum. Then Q is fixed, and the voltage falls to what it will.
+3. Now P and Q are known, V and δ unknown. That is just a **load bus** (PQ).
+4. So the cause is the **reactive power limit**: option **(C)**.
+
+```watchout
+The paper gave no options here. These four are ours. The end of the question is jumbled in our copy.
+```
 
 ### Why not the others
-**(A)** the voltage is held: the consequence, not the cause. The trap. **(B)**, **(D)** no.
+- **(A)** is the main trap. The voltage of a PV bus is fixed. It cannot leave its limits by itself.
+- **(B)** The active power is given beforehand.
+- **(D)** The angle is a result.
+
+If in a later iteration the needed Q is within the limits again, the bus becomes a PV bus again.
 
 ```remember
-**PV → PQ at the Q limit, and back when it is free again.** (The options are ours.)
+PV bus at its **Q limit** → PQ bus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9350,18 +9342,33 @@ $$R_{critical} = \frac12\sqrt{\frac LC}$$
 ', '**Answer: (C) 15.**
 
 ### The idea
-The resistor''s current goes with the voltage, the coil''s comes a quarter cycle later. Two walks at a right angle: 12 east, 9 south. Pythagoras.
+Alternating voltages and currents do not reach their peaks at the same time. So their sizes cannot simply be added. They are arrows, **phasors**, and must be put together with their directions, like two steps in different directions on a field.
 
-### This question
-$\sqrt{144+81} = \sqrt{225} = 15$ A. Option **(C)**.
+At a resistor the current is in step with the voltage. At a coil it comes a quarter of a period later. So the two arrows stand at a **right angle**. Then Pythagoras adds them:
+
+```formula
+$$I = \sqrt{I_R^2 + I_L^2}$$
+```
+
+### This question, step by step
+1. Resistor: 12 A, in phase.
+2. Coil: 9 A, 90° behind.
+3. $I = \sqrt{144 + 81} = \sqrt{225} = $ **15 A**, option **(C)**.
+
+### Check
+The 3-4-5 triangle, times 3: 9, 12, 15 ✓.
 
 ### Why not the others
-- **(A) 21** added as in DC. The great trap.
-- **(B) 3** subtracted: right for coil with **capacitor**.
-- **(D) 10.5** the average.
+- **(A) 21** is the plain sum $12 + 9$. This is the main trap. It would be right for two resistors, or two coils.
+- **(B) 3** is the difference. It would be right for a coil and a **capacitor**, whose currents are opposite.
+- **(D) 10.5** is the average.
+
+The total must lie between the larger current (12) and the sum (21). That already leaves only (C).
+
+The power factor: $\cos\phi = 12/15 = 0.8$.
 
 ```remember
-**9-12-15 is 3-4-5 times three.** Power factor $\frac{12}{15} = 0.8$ lagging.
+R and L in parallel: **root of the squares**. L and C: subtract.
 ```
 ', 'READY', 'NAT', 15, 15, 1, 'REVIEWED', 'gate1995-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9371,18 +9378,33 @@ $\sqrt{144+81} = \sqrt{225} = 15$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 15.**
 
 ### The idea
-The resistor''s current goes with the voltage, the coil''s comes a quarter cycle later. Two walks at a right angle: 12 east, 9 south. Pythagoras.
+Alternating voltages and currents do not reach their peaks at the same time. So their sizes cannot simply be added. They are arrows, **phasors**, and must be put together with their directions, like two steps in different directions on a field.
 
-### This question
-$\sqrt{144+81} = \sqrt{225} = 15$ A. Option **(C)**.
+At a resistor the current is in step with the voltage. At a coil it comes a quarter of a period later. So the two arrows stand at a **right angle**. Then Pythagoras adds them:
+
+```formula
+$$I = \sqrt{I_R^2 + I_L^2}$$
+```
+
+### This question, step by step
+1. Resistor: 12 A, in phase.
+2. Coil: 9 A, 90° behind.
+3. $I = \sqrt{144 + 81} = \sqrt{225} = $ **15 A**, option **(C)**.
+
+### Check
+The 3-4-5 triangle, times 3: 9, 12, 15 ✓.
 
 ### Why not the others
-- **(A) 21** added as in DC. The great trap.
-- **(B) 3** subtracted: right for coil with **capacitor**.
-- **(D) 10.5** the average.
+- **(A) 21** is the plain sum $12 + 9$. This is the main trap. It would be right for two resistors, or two coils.
+- **(B) 3** is the difference. It would be right for a coil and a **capacitor**, whose currents are opposite.
+- **(D) 10.5** is the average.
+
+The total must lie between the larger current (12) and the sum (21). That already leaves only (C).
+
+The power factor: $\cos\phi = 12/15 = 0.8$.
 
 ```remember
-**9-12-15 is 3-4-5 times three.** Power factor $\frac{12}{15} = 0.8$ lagging.
+R and L in parallel: **root of the squares**. L and C: subtract.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 15, nat_max = 15, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9606,17 +9628,35 @@ output. If the flip-flop is fed with a clock of frequency 1 MHz, its $Q$ output 
 ', '**Answer: (B) 0.5.**
 
 ### The idea
-J = $\bar Q$, K = Q: it is always told to become the opposite. So it toggles at every clock.
+A **JK flip-flop** obeys four orders at the clock edge:
 
-### This question
-Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
+
+J gets $\bar Q$ and K gets $Q$. So the flip-flop always receives the order to become what it is **not**.
+
+### This question, step by step
+1. If Q = 0: J = 1, K = 0. Order: become 1.
+2. If Q = 1: J = 0, K = 1. Order: become 0.
+3. So it turns over at each clock pulse.
+4. One full wave of Q (up and down) needs **two** pulses. The frequency is halved: $\dfrac{1}{2} = $ **0.5 MHz**, option **(B)**.
+
+```watchout
+In our copy of the paper the bars over Q are lost. Only this way round makes sense. With J = Q and K = $\bar Q$ the flip-flop would never change, option (D).
+```
 
 ### Why not the others
-- **(D)** the great trap: "Q to its own input keeps it". That holds for J = Q.
-- **(A)**, **(C)** no.
+- **(A) 1** forgets that one wave has two halves. This is the main trap.
+- **(C) 2** doubles instead of halving. A flip-flop can never make a clock faster.
+
+This is the simplest frequency divider. Several of them in a row divide by 4, 8, 16. A quartz watch divides 32 768 Hz in this way, 15 times, down to one tick per second.
 
 ```remember
-**Toggle = halve the frequency.**
+Turns over at each pulse: frequency **÷ 2**.
 ```
 ', 'READY', 'NAT', 0.5, 0.5, 1, 'REVIEWED', 'gate1995-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9625,17 +9665,35 @@ output. If the flip-flop is fed with a clock of frequency 1 MHz, its $Q$ output 
 ', solution_md = '**Answer: (B) 0.5.**
 
 ### The idea
-J = $\bar Q$, K = Q: it is always told to become the opposite. So it toggles at every clock.
+A **JK flip-flop** obeys four orders at the clock edge:
 
-### This question
-Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
+
+J gets $\bar Q$ and K gets $Q$. So the flip-flop always receives the order to become what it is **not**.
+
+### This question, step by step
+1. If Q = 0: J = 1, K = 0. Order: become 1.
+2. If Q = 1: J = 0, K = 1. Order: become 0.
+3. So it turns over at each clock pulse.
+4. One full wave of Q (up and down) needs **two** pulses. The frequency is halved: $\dfrac{1}{2} = $ **0.5 MHz**, option **(B)**.
+
+```watchout
+In our copy of the paper the bars over Q are lost. Only this way round makes sense. With J = Q and K = $\bar Q$ the flip-flop would never change, option (D).
+```
 
 ### Why not the others
-- **(D)** the great trap: "Q to its own input keeps it". That holds for J = Q.
-- **(A)**, **(C)** no.
+- **(A) 1** forgets that one wave has two halves. This is the main trap.
+- **(C) 2** doubles instead of halving. A flip-flop can never make a clock faster.
+
+This is the simplest frequency divider. Several of them in a row divide by 4, 8, 16. A quartz watch divides 32 768 Hz in this way, 15 times, down to one tick per second.
 
 ```remember
-**Toggle = halve the frequency.**
+Turns over at each pulse: frequency **÷ 2**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.5, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9653,8 +9711,8 @@ Two clocks for one full cycle: 0.5 MHz. Option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1995', '2.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-three-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: unknown topic pe3-three-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-three-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: unknown topic pe2-three-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q2.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -9664,17 +9722,30 @@ purely resistive load. The average dc voltage across the load will be ______ V.
 ', '**Answer: (C) 594.**
 
 ### The idea
-A three-phase bridge always shows the highest line voltage. Its mean is nearly the peak.
+The output of a three-phase diode bridge follows the tops of the line voltages. Six humps in each period, always near the peak. So the average is only a little below the peak of the line voltage:
 
-### This question
-$1.35\cdot440 = 594$ V. Option **(C)**.
+```formula
+$$V_{dc} = \frac{3\sqrt2}{\pi}V_L = 1.35\,V_L$$
+```
+
+### This question, step by step
+1. 440 V is the line voltage, rms.
+2. $1.35\times440 = $ **594 V**, option **(C)**.
+
+### Check
+The peak is $440\sqrt2 = 622$ V. The average must be a little less: 95.5% of it ✓.
 
 ### Why not the others
-- **(D) 622** the peak. **(A) 297** half wave. The great traps.
-- **(B)** single-phase: 0.9.
+- **(D) 622** is the peak. This is the main trap.
+- **(A) 297** is just half: the three-phase **half-wave** rectifier.
+- **(B) 396** is $0.9\times440$: the formula for a **single-phase** bridge.
+
+Three numbers to know by heart: 0.9 for the single-phase bridge, 1.35 for the three-phase bridge (with line voltage), and half of these for half-wave.
+
+"Purely resistive" changes nothing: the output is never near zero, so the current never stops.
 
 ```remember
-**1.35 three-phase bridge, 0.9 single-phase bridge.**
+Three-phase bridge: **1.35 × line voltage**.
 ```
 ', 'READY', 'NAT', 590, 596, 1, 'REVIEWED', 'gate1995-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9683,17 +9754,30 @@ purely resistive load. The average dc voltage across the load will be ______ V.
 ', solution_md = '**Answer: (C) 594.**
 
 ### The idea
-A three-phase bridge always shows the highest line voltage. Its mean is nearly the peak.
+The output of a three-phase diode bridge follows the tops of the line voltages. Six humps in each period, always near the peak. So the average is only a little below the peak of the line voltage:
 
-### This question
-$1.35\cdot440 = 594$ V. Option **(C)**.
+```formula
+$$V_{dc} = \frac{3\sqrt2}{\pi}V_L = 1.35\,V_L$$
+```
+
+### This question, step by step
+1. 440 V is the line voltage, rms.
+2. $1.35\times440 = $ **594 V**, option **(C)**.
+
+### Check
+The peak is $440\sqrt2 = 622$ V. The average must be a little less: 95.5% of it ✓.
 
 ### Why not the others
-- **(D) 622** the peak. **(A) 297** half wave. The great traps.
-- **(B)** single-phase: 0.9.
+- **(D) 622** is the peak. This is the main trap.
+- **(A) 297** is just half: the three-phase **half-wave** rectifier.
+- **(B) 396** is $0.9\times440$: the formula for a **single-phase** bridge.
+
+Three numbers to know by heart: 0.9 for the single-phase bridge, 1.35 for the three-phase bridge (with line voltage), and half of these for half-wave.
+
+"Purely resistive" changes nothing: the output is never near zero, so the current never stops.
 
 ```remember
-**1.35 three-phase bridge, 0.9 single-phase bridge.**
+Three-phase bridge: **1.35 × line voltage**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 590, nat_max = 596, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10042,8 +10126,8 @@ Option **(A)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1995', '1.10')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'synchronous-machines-salient-pole-two-reaction-296' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: unknown topic synchronous-machines-salient-pole-two-reaction-296'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: unknown topic em8-regulation'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1995-q1.10: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -10584,18 +10668,26 @@ its spectrum is
 ', '**Answer: (D) 1250 Hz.**
 
 ### The idea
-The period is until **everything repeats**: high part and low part together.
+A periodic wave is made of a fundamental and its multiples. The fundamental has the same period as the wave itself. The fifth harmonic is five times as fast.
+
+```formula
+$$f_0 = \frac1T \qquad f_n = n\,f_0$$
+```
 
 ### This question, step by step
-1. $T = 4$ ms: 250 Hz
-2. Fifth: $5\times250 = 1250$ Hz. Option **(D)**.
+1. From the figure: high for 2 ms, low for 2 ms. Then it repeats: $T = 4$ ms.
+2. $f_0 = \dfrac{1}{0.004} = 250$ Hz.
+3. $f_5 = 5\times250 = $ **1250 Hz**, option **(D)**.
+
+A square wave with equal halves has only odd harmonics. So the fifth is really there, with a fifth of the height of the fundamental.
 
 ### Why not the others
-- 2500 (with $T = 2$ ms) is the great trap, not offered.
-- **(C)** the fundamental. **(A)**, **(B)** no.
+- **(C) 250 Hz** is the fundamental. This is the main trap, one stops too early.
+- **(B) 200 Hz** and **(A) 40 Hz** come from slips with the period.
+- Another usual slip is to take $T = 2$ ms, only the high part. That gives 500 Hz and 2500 Hz. A period always contains **both** parts, high and low.
 
 ```remember
-**The square has the 5th** (only odd ones, size $\frac15$).
+Period = until the pattern **begins again**. Then n times 1/T.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10606,18 +10698,26 @@ its spectrum is
 ', solution_md = '**Answer: (D) 1250 Hz.**
 
 ### The idea
-The period is until **everything repeats**: high part and low part together.
+A periodic wave is made of a fundamental and its multiples. The fundamental has the same period as the wave itself. The fifth harmonic is five times as fast.
+
+```formula
+$$f_0 = \frac1T \qquad f_n = n\,f_0$$
+```
 
 ### This question, step by step
-1. $T = 4$ ms: 250 Hz
-2. Fifth: $5\times250 = 1250$ Hz. Option **(D)**.
+1. From the figure: high for 2 ms, low for 2 ms. Then it repeats: $T = 4$ ms.
+2. $f_0 = \dfrac{1}{0.004} = 250$ Hz.
+3. $f_5 = 5\times250 = $ **1250 Hz**, option **(D)**.
+
+A square wave with equal halves has only odd harmonics. So the fifth is really there, with a fifth of the height of the fundamental.
 
 ### Why not the others
-- 2500 (with $T = 2$ ms) is the great trap, not offered.
-- **(C)** the fundamental. **(A)**, **(B)** no.
+- **(C) 250 Hz** is the fundamental. This is the main trap, one stops too early.
+- **(B) 200 Hz** and **(A) 40 Hz** come from slips with the period.
+- Another usual slip is to take $T = 2$ ms, only the high part. That gives 500 Hz and 2500 Hz. A period always contains **both** parts, high and low.
 
 ```remember
-**The square has the 5th** (only odd ones, size $\frac15$).
+Period = until the pattern **begins again**. Then n times 1/T.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10725,140 +10825,6 @@ We do not know X, but we know the rest: the cell and the 1 Ω. They leave $6-i$ 
 <path d="M 125 95 A 28 28 0 0 1 175 95" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="171.0" y1="89.0" x2="176.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="176.0,96.0 170.8,93.0 174.8,90.1" fill="currentColor"/>
 <text x="150.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.7';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.7'), ('AEPHE-2024', '93')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.7: unknown topic ec6-power'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.7: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of instantaneous power consumed by the boiler is', 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of
-instantaneous power consumed by the boiler is
-', '**Answer: (C) 100 Hz.**
-
-### The idea
-A heater does not ask in which direction the current flows. In the positive half wave it gets hot, in the negative half wave it gets hot, too. So in one cycle of the mains it is heated **twice**.
-
-50 cycles → 100 bursts of heat in a second.
-
-![In a resistor the power swings with double the frequency and is never negative](fig:sol-gate1996-q1-7)
-
-```formula
-$$p = \frac{V_m^2}{R}\sin^2\omega t = \frac{V_m^2}{2R}\,(1 - \cos2\omega t)$$
-```
-
-There it stands: $2\omega$.
-
-### This question
-Frequency of the instantaneous power: 2 × 50 = **100 Hz**. Option **(C)**.
-
-### Why not the others
-- **(B) 50 Hz** is the main trap: the frequency of voltage and current.
-- **(A) 0 Hz**: the **average** power is constant, yes. But the question is about the instantaneous one.
-- **(D) 150 Hz** is the third harmonic. It has nothing to do with it.
-
-### Where can one see or hear it?
-- a tube light or a cheap LED lamp flickers 100 times a second (in a video made with a phone you see stripes)
-- a transformer hums with 100 Hz
-
-And in a balanced **three-phase** motor? There the three swings even out, and the total power is quite constant. That is why such motors run so smoothly.
-
-```remember
-Power = **double frequency**, always, also with L and C. Three-phase balanced: constant.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q93.
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.7', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of instantaneous power consumed by the boiler is'), stem_md = 'A water boiler at home is switched on to the a.c. mains supplying power at 230 V/50 Hz. The frequency of
-instantaneous power consumed by the boiler is
-', solution_md = '**Answer: (C) 100 Hz.**
-
-### The idea
-A heater does not ask in which direction the current flows. In the positive half wave it gets hot, in the negative half wave it gets hot, too. So in one cycle of the mains it is heated **twice**.
-
-50 cycles → 100 bursts of heat in a second.
-
-![In a resistor the power swings with double the frequency and is never negative](fig:sol-gate1996-q1-7)
-
-```formula
-$$p = \frac{V_m^2}{R}\sin^2\omega t = \frac{V_m^2}{2R}\,(1 - \cos2\omega t)$$
-```
-
-There it stands: $2\omega$.
-
-### This question
-Frequency of the instantaneous power: 2 × 50 = **100 Hz**. Option **(C)**.
-
-### Why not the others
-- **(B) 50 Hz** is the main trap: the frequency of voltage and current.
-- **(A) 0 Hz**: the **average** power is constant, yes. But the question is about the instantaneous one.
-- **(D) 150 Hz** is the third harmonic. It has nothing to do with it.
-
-### Where can one see or hear it?
-- a tube light or a cheap LED lamp flickers 100 times a second (in a video made with a phone you see stripes)
-- a transformer hums with 100 Hz
-
-And in a balanced **three-phase** motor? There the three swings even out, and the total power is quite constant. That is why such motors run so smoothly.
-
-```remember
-Power = **double frequency**, always, also with L and C. Three-phase balanced: constant.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q93.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '93', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-7', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 252">
-<text x="120.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure R (φ = 0)</text>
-<line x1="25.0" y1="111.0" x2="225.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="227.0,111.0 221.0,108.0 221.0,114.0" fill="currentColor"/>
-<line x1="25.0" y1="186.0" x2="25.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="25.0,26.0 22.0,32.0 28.0,32.0" fill="currentColor"/>
-<text x="225.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="25.0,42.8 26.6,42.9 28.2,43.2 29.8,43.7 31.3,44.3 32.9,45.1 34.5,46.2 36.1,47.3 37.7,48.7 39.2,50.2 40.8,52.0 42.4,53.8 44.0,55.8 45.6,58.0 47.2,60.3 48.8,62.8 50.3,65.4 51.9,68.1 53.5,70.9 55.1,73.9 56.7,76.9 58.2,80.0 59.8,83.3 61.4,86.6 63.0,89.9 64.6,93.4 66.2,96.8 67.8,100.3 69.3,103.9 70.9,107.4 72.5,111.0 74.1,114.6 75.7,118.1 77.2,121.7 78.8,125.2 80.4,128.6 82.0,132.1 83.6,135.4 85.2,138.7 86.8,142.0 88.3,145.1 89.9,148.1 91.5,151.1 93.1,153.9 94.7,156.6 96.2,159.2 97.8,161.7 99.4,164.0 101.0,166.2 102.6,168.2 104.2,170.0 105.8,171.8 107.3,173.3 108.9,174.7 110.5,175.8 112.1,176.9 113.7,177.7 115.2,178.3 116.8,178.8 118.4,179.1 120.0,179.2 121.6,179.1 123.2,178.8 124.8,178.3 126.3,177.7 127.9,176.9 129.5,175.8 131.1,174.7 132.7,173.3 134.2,171.8 135.8,170.0 137.4,168.2 139.0,166.2 140.6,164.0 142.2,161.7 143.8,159.2 145.3,156.6 146.9,153.9 148.5,151.1 150.1,148.1 151.7,145.1 153.2,142.0 154.8,138.7 156.4,135.4 158.0,132.1 159.6,128.6 161.2,125.2 162.8,121.7 164.3,118.1 165.9,114.6 167.5,111.0 169.1,107.4 170.7,103.9 172.2,100.3 173.8,96.8 175.4,93.4 177.0,89.9 178.6,86.6 180.2,83.3 181.8,80.0 183.3,76.9 184.9,73.9 186.5,70.9 188.1,68.1 189.7,65.4 191.2,62.8 192.8,60.3 194.4,58.0 196.0,55.8 197.6,53.8 199.2,52.0 200.8,50.2 202.3,48.7 203.9,47.3 205.5,46.2 207.1,45.1 208.7,44.3 210.2,43.7 211.8,43.2 213.4,42.9 215.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="25.0,59.9 26.6,59.9 28.2,60.1 29.8,60.5 31.3,61.0 32.9,61.6 34.5,62.4 36.1,63.3 37.7,64.3 39.2,65.4 40.8,66.7 42.4,68.1 44.0,69.6 45.6,71.3 47.2,73.0 48.8,74.8 50.3,76.8 51.9,78.8 53.5,80.9 55.1,83.1 56.7,85.4 58.2,87.8 59.8,90.2 61.4,92.7 63.0,95.2 64.6,97.8 66.2,100.4 67.8,103.0 69.3,105.7 70.9,108.3 72.5,111.0 74.1,113.7 75.7,116.3 77.2,119.0 78.8,121.6 80.4,124.2 82.0,126.8 83.6,129.3 85.2,131.8 86.8,134.2 88.3,136.6 89.9,138.9 91.5,141.1 93.1,143.2 94.7,145.2 96.2,147.2 97.8,149.0 99.4,150.7 101.0,152.4 102.6,153.9 104.2,155.3 105.8,156.6 107.3,157.7 108.9,158.7 110.5,159.6 112.1,160.4 113.7,161.0 115.2,161.5 116.8,161.9 118.4,162.1 120.0,162.1 121.6,162.1 123.2,161.9 124.8,161.5 126.3,161.0 127.9,160.4 129.5,159.6 131.1,158.7 132.7,157.7 134.2,156.6 135.8,155.3 137.4,153.9 139.0,152.4 140.6,150.7 142.2,149.0 143.8,147.2 145.3,145.2 146.9,143.2 148.5,141.1 150.1,138.9 151.7,136.6 153.2,134.2 154.8,131.8 156.4,129.3 158.0,126.8 159.6,124.2 161.2,121.6 162.8,119.0 164.3,116.3 165.9,113.7 167.5,111.0 169.1,108.3 170.7,105.7 172.2,103.0 173.8,100.4 175.4,97.8 177.0,95.2 178.6,92.7 180.2,90.2 181.8,87.8 183.3,85.4 184.9,83.1 186.5,80.9 188.1,78.8 189.7,76.8 191.2,74.8 192.8,73.0 194.4,71.3 196.0,69.6 197.6,68.1 199.2,66.7 200.8,65.4 202.3,64.3 203.9,63.3 205.5,62.4 207.1,61.6 208.7,61.0 210.2,60.5 211.8,60.1 213.4,59.9 215.0,59.9" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="25.0,59.9 26.6,60.0 28.2,60.4 29.8,61.1 31.3,62.1 32.9,63.3 34.5,64.7 36.1,66.4 37.7,68.3 39.2,70.4 40.8,72.6 42.4,75.0 44.0,77.5 45.6,80.1 47.2,82.8 48.8,85.4 50.3,88.1 51.9,90.7 53.5,93.3 55.1,95.8 56.7,98.2 58.2,100.5 59.8,102.5 61.4,104.4 63.0,106.1 64.6,107.6 66.2,108.8 67.8,109.7 69.3,110.4 70.9,110.9 72.5,111.0 74.1,110.9 75.7,110.4 77.2,109.7 78.8,108.8 80.4,107.6 82.0,106.1 83.6,104.4 85.2,102.5 86.8,100.5 88.3,98.2 89.9,95.8 91.5,93.3 93.1,90.7 94.7,88.1 96.2,85.4 97.8,82.8 99.4,80.1 101.0,77.5 102.6,75.0 104.2,72.6 105.8,70.4 107.3,68.3 108.9,66.4 110.5,64.7 112.1,63.3 113.7,62.1 115.2,61.1 116.8,60.4 118.4,60.0 120.0,59.9 121.6,60.0 123.2,60.4 124.8,61.1 126.3,62.1 127.9,63.3 129.5,64.7 131.1,66.4 132.7,68.3 134.2,70.4 135.8,72.6 137.4,75.0 139.0,77.5 140.6,80.1 142.2,82.8 143.8,85.4 145.3,88.1 146.9,90.7 148.5,93.3 150.1,95.8 151.7,98.2 153.2,100.5 154.8,102.5 156.4,104.4 158.0,106.1 159.6,107.6 161.2,108.8 162.8,109.7 164.3,110.4 165.9,110.9 167.5,111.0 169.1,110.9 170.7,110.4 172.2,109.7 173.8,108.8 175.4,107.6 177.0,106.1 178.6,104.4 180.2,102.5 181.8,100.5 183.3,98.2 184.9,95.8 186.5,93.3 188.1,90.7 189.7,88.1 191.2,85.4 192.8,82.8 194.4,80.1 196.0,77.5 197.6,75.0 199.2,72.6 200.8,70.4 202.3,68.3 203.9,66.4 205.5,64.7 207.1,63.3 208.7,62.1 210.2,61.1 211.8,60.4 213.4,60.0 215.0,59.9" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="25.0" y1="85.4" x2="215.0" y2="85.4" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="120.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = VI</text>
-<text x="355.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure L (φ = 90°, i lags)</text>
-<line x1="260.0" y1="111.0" x2="460.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="462.0,111.0 456.0,108.0 456.0,114.0" fill="currentColor"/>
-<line x1="260.0" y1="186.0" x2="260.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="260.0,26.0 257.0,32.0 263.0,32.0" fill="currentColor"/>
-<text x="460.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="260.0,42.8 261.6,42.9 263.2,43.2 264.8,43.7 266.3,44.3 267.9,45.1 269.5,46.2 271.1,47.3 272.7,48.7 274.2,50.2 275.8,52.0 277.4,53.8 279.0,55.8 280.6,58.0 282.2,60.3 283.8,62.8 285.3,65.4 286.9,68.1 288.5,70.9 290.1,73.9 291.7,76.9 293.2,80.0 294.8,83.3 296.4,86.6 298.0,89.9 299.6,93.4 301.2,96.8 302.8,100.3 304.3,103.9 305.9,107.4 307.5,111.0 309.1,114.6 310.7,118.1 312.2,121.7 313.8,125.2 315.4,128.6 317.0,132.1 318.6,135.4 320.2,138.7 321.8,142.0 323.3,145.1 324.9,148.1 326.5,151.1 328.1,153.9 329.7,156.6 331.2,159.2 332.8,161.7 334.4,164.0 336.0,166.2 337.6,168.2 339.2,170.0 340.8,171.8 342.3,173.3 343.9,174.7 345.5,175.8 347.1,176.9 348.7,177.7 350.2,178.3 351.8,178.8 353.4,179.1 355.0,179.2 356.6,179.1 358.2,178.8 359.8,178.3 361.3,177.7 362.9,176.9 364.5,175.8 366.1,174.7 367.7,173.3 369.2,171.8 370.8,170.0 372.4,168.2 374.0,166.2 375.6,164.0 377.2,161.7 378.8,159.2 380.3,156.6 381.9,153.9 383.5,151.1 385.1,148.1 386.7,145.1 388.2,142.0 389.8,138.7 391.4,135.4 393.0,132.1 394.6,128.6 396.2,125.2 397.8,121.7 399.3,118.1 400.9,114.6 402.5,111.0 404.1,107.4 405.7,103.9 407.2,100.3 408.8,96.8 410.4,93.4 412.0,89.9 413.6,86.6 415.2,83.3 416.8,80.0 418.3,76.9 419.9,73.9 421.5,70.9 423.1,68.1 424.7,65.4 426.2,62.8 427.8,60.3 429.4,58.0 431.0,55.8 432.6,53.8 434.2,52.0 435.8,50.2 437.3,48.7 438.9,47.3 440.5,46.2 442.1,45.1 443.7,44.3 445.2,43.7 446.8,43.2 448.4,42.9 450.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.0 266.3,100.4 267.9,97.8 269.5,95.2 271.1,92.7 272.7,90.2 274.2,87.8 275.8,85.4 277.4,83.1 279.0,80.9 280.6,78.8 282.2,76.8 283.8,74.8 285.3,73.0 286.9,71.3 288.5,69.6 290.1,68.1 291.7,66.7 293.2,65.4 294.8,64.3 296.4,63.3 298.0,62.4 299.6,61.6 301.2,61.0 302.8,60.5 304.3,60.1 305.9,59.9 307.5,59.9 309.1,59.9 310.7,60.1 312.2,60.5 313.8,61.0 315.4,61.6 317.0,62.4 318.6,63.3 320.2,64.3 321.8,65.4 323.3,66.7 324.9,68.1 326.5,69.6 328.1,71.3 329.7,73.0 331.2,74.8 332.8,76.8 334.4,78.8 336.0,80.9 337.6,83.1 339.2,85.4 340.8,87.8 342.3,90.2 343.9,92.7 345.5,95.2 347.1,97.8 348.7,100.4 350.2,103.0 351.8,105.7 353.4,108.3 355.0,111.0 356.6,113.7 358.2,116.3 359.8,119.0 361.3,121.6 362.9,124.2 364.5,126.8 366.1,129.3 367.7,131.8 369.2,134.2 370.8,136.6 372.4,138.9 374.0,141.1 375.6,143.2 377.2,145.2 378.8,147.2 380.3,149.0 381.9,150.7 383.5,152.4 385.1,153.9 386.7,155.3 388.2,156.6 389.8,157.7 391.4,158.7 393.0,159.6 394.6,160.4 396.2,161.0 397.8,161.5 399.3,161.9 400.9,162.1 402.5,162.1 404.1,162.1 405.7,161.9 407.2,161.5 408.8,161.0 410.4,160.4 412.0,159.6 413.6,158.7 415.2,157.7 416.8,156.6 418.3,155.3 419.9,153.9 421.5,152.4 423.1,150.7 424.7,149.0 426.2,147.2 427.8,145.2 429.4,143.2 431.0,141.1 432.6,138.9 434.2,136.6 435.8,134.2 437.3,131.8 438.9,129.3 440.5,126.8 442.1,124.2 443.7,121.6 445.2,119.0 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.1 266.3,100.6 267.9,98.2 269.5,96.0 271.1,93.9 272.7,92.0 274.2,90.3 275.8,88.9 277.4,87.6 279.0,86.7 280.6,86.0 282.2,85.6 283.8,85.4 285.3,85.6 286.9,86.0 288.5,86.7 290.1,87.6 291.7,88.9 293.2,90.3 294.8,92.0 296.4,93.9 298.0,96.0 299.6,98.2 301.2,100.6 302.8,103.1 304.3,105.7 305.9,108.3 307.5,111.0 309.1,113.7 310.7,116.3 312.2,118.9 313.8,121.4 315.4,123.8 317.0,126.0 318.6,128.1 320.2,130.0 321.8,131.7 323.3,133.1 324.9,134.4 326.5,135.3 328.1,136.0 329.7,136.4 331.2,136.6 332.8,136.4 334.4,136.0 336.0,135.3 337.6,134.4 339.2,133.1 340.8,131.7 342.3,130.0 343.9,128.1 345.5,126.0 347.1,123.8 348.7,121.4 350.2,118.9 351.8,116.3 353.4,113.7 355.0,111.0 356.6,108.3 358.2,105.7 359.8,103.1 361.3,100.6 362.9,98.2 364.5,96.0 366.1,93.9 367.7,92.0 369.2,90.3 370.8,88.9 372.4,87.6 374.0,86.7 375.6,86.0 377.2,85.6 378.8,85.4 380.3,85.6 381.9,86.0 383.5,86.7 385.1,87.6 386.7,88.9 388.2,90.3 389.8,92.0 391.4,93.9 393.0,96.0 394.6,98.2 396.2,100.6 397.8,103.1 399.3,105.7 400.9,108.3 402.5,111.0 404.1,113.7 405.7,116.3 407.2,118.9 408.8,121.4 410.4,123.8 412.0,126.0 413.6,128.1 415.2,130.0 416.8,131.7 418.3,133.1 419.9,134.4 421.5,135.3 423.1,136.0 424.7,136.4 426.2,136.6 427.8,136.4 429.4,136.0 431.0,135.3 432.6,134.4 434.2,133.1 435.8,131.7 437.3,130.0 438.9,128.1 440.5,126.0 442.1,123.8 443.7,121.4 445.2,118.9 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="260.0" y1="111.0" x2="450.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="355.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
-<text x="590.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure C (φ = −90°, i leads)</text>
-<line x1="495.0" y1="111.0" x2="695.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="697.0,111.0 691.0,108.0 691.0,114.0" fill="currentColor"/>
-<line x1="495.0" y1="186.0" x2="495.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="495.0,26.0 492.0,32.0 498.0,32.0" fill="currentColor"/>
-<text x="695.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
-<polyline points="495.0,42.8 496.6,42.9 498.2,43.2 499.8,43.7 501.3,44.3 502.9,45.1 504.5,46.2 506.1,47.3 507.7,48.7 509.2,50.2 510.8,52.0 512.4,53.8 514.0,55.8 515.6,58.0 517.2,60.3 518.8,62.8 520.3,65.4 521.9,68.1 523.5,70.9 525.1,73.9 526.7,76.9 528.2,80.0 529.8,83.3 531.4,86.6 533.0,89.9 534.6,93.4 536.2,96.8 537.8,100.3 539.3,103.9 540.9,107.4 542.5,111.0 544.1,114.6 545.7,118.1 547.2,121.7 548.8,125.2 550.4,128.6 552.0,132.1 553.6,135.4 555.2,138.7 556.8,142.0 558.3,145.1 559.9,148.1 561.5,151.1 563.1,153.9 564.7,156.6 566.2,159.2 567.8,161.7 569.4,164.0 571.0,166.2 572.6,168.2 574.2,170.0 575.8,171.8 577.3,173.3 578.9,174.7 580.5,175.8 582.1,176.9 583.7,177.7 585.2,178.3 586.8,178.8 588.4,179.1 590.0,179.2 591.6,179.1 593.2,178.8 594.8,178.3 596.3,177.7 597.9,176.9 599.5,175.8 601.1,174.7 602.7,173.3 604.2,171.8 605.8,170.0 607.4,168.2 609.0,166.2 610.6,164.0 612.2,161.7 613.8,159.2 615.3,156.6 616.9,153.9 618.5,151.1 620.1,148.1 621.7,145.1 623.2,142.0 624.8,138.7 626.4,135.4 628.0,132.1 629.6,128.6 631.2,125.2 632.8,121.7 634.3,118.1 635.9,114.6 637.5,111.0 639.1,107.4 640.7,103.9 642.2,100.3 643.8,96.8 645.4,93.4 647.0,89.9 648.6,86.6 650.2,83.3 651.8,80.0 653.3,76.9 654.9,73.9 656.5,70.9 658.1,68.1 659.7,65.4 661.2,62.8 662.8,60.3 664.4,58.0 666.0,55.8 667.6,53.8 669.2,52.0 670.8,50.2 672.3,48.7 673.9,47.3 675.5,46.2 677.1,45.1 678.7,44.3 680.2,43.7 681.8,43.2 683.4,42.9 685.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,119.0 501.3,121.6 502.9,124.2 504.5,126.8 506.1,129.3 507.7,131.8 509.2,134.2 510.8,136.6 512.4,138.9 514.0,141.1 515.6,143.2 517.2,145.2 518.8,147.2 520.3,149.0 521.9,150.7 523.5,152.4 525.1,153.9 526.7,155.3 528.2,156.6 529.8,157.7 531.4,158.7 533.0,159.6 534.6,160.4 536.2,161.0 537.8,161.5 539.3,161.9 540.9,162.1 542.5,162.1 544.1,162.1 545.7,161.9 547.2,161.5 548.8,161.0 550.4,160.4 552.0,159.6 553.6,158.7 555.2,157.7 556.8,156.6 558.3,155.3 559.9,153.9 561.5,152.4 563.1,150.7 564.7,149.0 566.2,147.2 567.8,145.2 569.4,143.2 571.0,141.1 572.6,138.9 574.2,136.6 575.8,134.2 577.3,131.8 578.9,129.3 580.5,126.8 582.1,124.2 583.7,121.6 585.2,119.0 586.8,116.3 588.4,113.7 590.0,111.0 591.6,108.3 593.2,105.7 594.8,103.0 596.3,100.4 597.9,97.8 599.5,95.2 601.1,92.7 602.7,90.2 604.2,87.8 605.8,85.4 607.4,83.1 609.0,80.9 610.6,78.8 612.2,76.8 613.8,74.8 615.3,73.0 616.9,71.3 618.5,69.6 620.1,68.1 621.7,66.7 623.2,65.4 624.8,64.3 626.4,63.3 628.0,62.4 629.6,61.6 631.2,61.0 632.8,60.5 634.3,60.1 635.9,59.9 637.5,59.9 639.1,59.9 640.7,60.1 642.2,60.5 643.8,61.0 645.4,61.6 647.0,62.4 648.6,63.3 650.2,64.3 651.8,65.4 653.3,66.7 654.9,68.1 656.5,69.6 658.1,71.3 659.7,73.0 661.2,74.8 662.8,76.8 664.4,78.8 666.0,80.9 667.6,83.1 669.2,85.4 670.8,87.8 672.3,90.2 673.9,92.7 675.5,95.2 677.1,97.8 678.7,100.4 680.2,103.0 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
-<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,118.9 501.3,121.4 502.9,123.8 504.5,126.0 506.1,128.1 507.7,130.0 509.2,131.7 510.8,133.1 512.4,134.4 514.0,135.3 515.6,136.0 517.2,136.4 518.8,136.6 520.3,136.4 521.9,136.0 523.5,135.3 525.1,134.4 526.7,133.1 528.2,131.7 529.8,130.0 531.4,128.1 533.0,126.0 534.6,123.8 536.2,121.4 537.8,118.9 539.3,116.3 540.9,113.7 542.5,111.0 544.1,108.3 545.7,105.7 547.2,103.1 548.8,100.6 550.4,98.2 552.0,96.0 553.6,93.9 555.2,92.0 556.8,90.3 558.3,88.9 559.9,87.6 561.5,86.7 563.1,86.0 564.7,85.6 566.2,85.4 567.8,85.6 569.4,86.0 571.0,86.7 572.6,87.6 574.2,88.9 575.8,90.3 577.3,92.0 578.9,93.9 580.5,96.0 582.1,98.2 583.7,100.6 585.2,103.1 586.8,105.7 588.4,108.3 590.0,111.0 591.6,113.7 593.2,116.3 594.8,118.9 596.3,121.4 597.9,123.8 599.5,126.0 601.1,128.1 602.7,130.0 604.2,131.7 605.8,133.1 607.4,134.4 609.0,135.3 610.6,136.0 612.2,136.4 613.8,136.6 615.3,136.4 616.9,136.0 618.5,135.3 620.1,134.4 621.7,133.1 623.2,131.7 624.8,130.0 626.4,128.1 628.0,126.0 629.6,123.8 631.2,121.4 632.8,118.9 634.3,116.3 635.9,113.7 637.5,111.0 639.1,108.3 640.7,105.7 642.2,103.1 643.8,100.6 645.4,98.2 647.0,96.0 648.6,93.9 650.2,92.0 651.8,90.3 653.3,88.9 654.9,87.6 656.5,86.7 658.1,86.0 659.7,85.6 661.2,85.4 662.8,85.6 664.4,86.0 666.0,86.7 667.6,87.6 669.2,88.9 670.8,90.3 672.3,92.0 673.9,93.9 675.5,96.0 677.1,98.2 678.7,100.6 680.2,103.1 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
-<line x1="495.0" y1="111.0" x2="685.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="590.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
-<text x="352.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blue v, orange i, purple p = v·i; dashed green = average power</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
@@ -11811,8 +11777,8 @@ Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.25')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'special-machines-stepper-motor-189' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: unknown topic special-machines-stepper-motor-189'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.25: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -12345,39 +12311,51 @@ Overlap grows with $L_s$ and with $I_d$. The loss acts like a resistance $\dfrac
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the reference bus in the first run is taken as the...', 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the
 reference bus in the first run is taken as the specified P and Q in the latter run,
-', '**Answer: (A) losses unchanged, but complex bus voltages will change.**
+', '**Answer: (A) the system losses will be unchanged but complex bus voltages will change.**
 
 ### The idea
-The network really does the same as before: same flows, same losses. Only the clock is set to another bus: every **angle** shifts by the same amount.
+Think of heights on a map. You can measure them from sea level or from the market place. All the numbers change, but no hill becomes higher. The angle of the reference bus is such a zero level.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. In the second run each bus has the same P and Q as before. So the physical state is the same: the same currents, the same flows, the same **losses**.
+2. But now another bus has the angle zero. So all angles shift by one common value.
+3. The **complex** voltages (size and angle) are therefore written with other numbers. Their sizes remain.
+4. Option **(A)**: losses unchanged, complex voltages change.
 
 ### Why not the others
-- **(D)** nothing changes. The great trap: *complex* voltage includes the angle.
-- **(B)**, **(C)** new losses: from where?
+- **(D)** "both unchanged" is the main trap. The sizes and all differences stay, but the word **complex** includes the angle.
+- **(B)** has it just the wrong way round.
+- **(C)** Changed losses would mean other currents.
+
+Note the condition in the text: the P and Q that came out for the old reference bus are now put in as given values. Without this, the losses would be covered by another generator, and the state really would change.
 
 ```remember
-**Slack = zero point of the angles.** Like measuring heights from another town.
+Angles have no absolute zero. Only **differences** drive power.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1996-q1.34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the reference bus in the first run is taken as the...'), stem_md = 'If the reference bus is changed in two load flow runs with same system data, and the power obtained for the
 reference bus in the first run is taken as the specified P and Q in the latter run,
-', solution_md = '**Answer: (A) losses unchanged, but complex bus voltages will change.**
+', solution_md = '**Answer: (A) the system losses will be unchanged but complex bus voltages will change.**
 
 ### The idea
-The network really does the same as before: same flows, same losses. Only the clock is set to another bus: every **angle** shifts by the same amount.
+Think of heights on a map. You can measure them from sea level or from the market place. All the numbers change, but no hill becomes higher. The angle of the reference bus is such a zero level.
 
-### This question
-Option **(A)**.
+### This question, step by step
+1. In the second run each bus has the same P and Q as before. So the physical state is the same: the same currents, the same flows, the same **losses**.
+2. But now another bus has the angle zero. So all angles shift by one common value.
+3. The **complex** voltages (size and angle) are therefore written with other numbers. Their sizes remain.
+4. Option **(A)**: losses unchanged, complex voltages change.
 
 ### Why not the others
-- **(D)** nothing changes. The great trap: *complex* voltage includes the angle.
-- **(B)**, **(C)** new losses: from where?
+- **(D)** "both unchanged" is the main trap. The sizes and all differences stay, but the word **complex** includes the angle.
+- **(B)** has it just the wrong way round.
+- **(C)** Changed losses would mean other currents.
+
+Note the condition in the text: the P and Q that came out for the old reference bus are now put in as given values. Without this, the losses would be covered by another generator, and the state really would change.
 
 ```remember
-**Slack = zero point of the angles.** Like measuring heights from another town.
+Angles have no absolute zero. Only **differences** drive power.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1996-q1.34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13869,17 +13847,29 @@ Option **(C)**.
 ', '**Answer: (B) a-P, b-S, c-T.**
 
 ### The idea
-Machine 1 is ahead in angle: gives P. It is lower in voltage: takes Q.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-P positive, Q negative; a generator taking Q runs **leading**. Option **(B)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+The two flows are independent. A machine can give one kind and take the other. That is the case here.
+
+### This question, step by step
+1. **Active**: machine 1 has the angle +10°, machine 2 has 0°. So machine 1 **gives** active power: P.
+2. **Reactive**: machine 1 has the lower voltage: $0.95 - 1.0\times\cos10^\circ = 0.95 - 0.985 = -0.035$. Negative: machine 1 **takes** reactive power: S.
+3. **Power factor**: a generator that gives P and takes Q works at a **leading** power factor: T.
+4. a-P, b-S, c-T: option **(B)**.
 
 ### Why not the others
-- **(A)** Q positive: only with the higher voltage. The great trap.
-- **(C)**, **(D)** wrong direction of P.
+- **(D)** and **(C)** say that the active power is negative. That would need the smaller angle.
+- **(A)** gives positive Q and lagging. This is what an ordinary, well excited generator does. It is the main trap. Here the excitation is weak (0.95), so the machine must borrow its magnetism from the network.
+
+Take care with the words: for a **motor**, taking Q means **lagging**. For a generator it means leading. The current is seen from the other side.
+
+(The combined options are ours.)
 
 ```remember
-**P: from larger angle. Q: from higher voltage.** (The combined options are ours.)
+Weak excitation: takes Q. Generator then **leading**, motor then **lagging**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q3.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13905,17 +13895,29 @@ P positive, Q negative; a generator taking Q runs **leading**. Option **(B)**.
 ', solution_md = '**Answer: (B) a-P, b-S, c-T.**
 
 ### The idea
-Machine 1 is ahead in angle: gives P. It is lower in voltage: takes Q.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-P positive, Q negative; a generator taking Q runs **leading**. Option **(B)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+The two flows are independent. A machine can give one kind and take the other. That is the case here.
+
+### This question, step by step
+1. **Active**: machine 1 has the angle +10°, machine 2 has 0°. So machine 1 **gives** active power: P.
+2. **Reactive**: machine 1 has the lower voltage: $0.95 - 1.0\times\cos10^\circ = 0.95 - 0.985 = -0.035$. Negative: machine 1 **takes** reactive power: S.
+3. **Power factor**: a generator that gives P and takes Q works at a **leading** power factor: T.
+4. a-P, b-S, c-T: option **(B)**.
 
 ### Why not the others
-- **(A)** Q positive: only with the higher voltage. The great trap.
-- **(C)**, **(D)** wrong direction of P.
+- **(D)** and **(C)** say that the active power is negative. That would need the smaller angle.
+- **(A)** gives positive Q and lagging. This is what an ordinary, well excited generator does. It is the main trap. Here the excitation is weak (0.95), so the machine must borrow its magnetism from the network.
+
+Take care with the words: for a **motor**, taking Q means **lagging**. For a generator it means leading. The current is seen from the other side.
+
+(The combined options are ours.)
 
 ```remember
-**P: from larger angle. Q: from higher voltage.** (The combined options are ours.)
+Weak excitation: takes Q. Generator then **leading**, motor then **lagging**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q3.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14231,8 +14233,8 @@ So option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me2-ac-bridges' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: unknown topic me2-ac-bridges'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me2-potentiometer' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: unknown topic me2-potentiometer'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1997-q1.6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -15364,17 +15366,31 @@ ours.)
 ', '**Answer: (A) 2 : 1 and 1 : 2.**
 
 ### The idea
-In series both halves carry the whole current: full field. In parallel each carries half: half the field. Torque goes with the field, speed against it.
+In a **series** motor the field coil carries the motor current. It has two halves. How strongly they magnetise depends on the ampere-turns.
 
-### This question
-Torque 2 : 1, speed 1 : 2. Option **(A)**.
+- Halves in series: the full current goes through both.
+- Halves in parallel: the current divides, so each half has only half of it.
+
+```formula
+$$\phi \propto \text{ampere-turns} \qquad T \propto \phi I \qquad N \propto \frac E\phi$$
+```
+
+### This question, step by step
+1. Let each half have $N$ turns. (i) Series: $2N\times I = 2NI$.
+2. (ii) Parallel: $2\times N\times\dfrac I2 = NI$.
+3. So the flux ratio is 2 : 1.
+4. Same current: the torque is also **2 : 1**.
+5. The back emf is nearly the same. So the speed goes the other way: **1 : 2**. Option **(A)**.
 
 ### Why not the others
-- **(C) 4 : 1** thinks of $T\propto I^2$; but the current is the same here. The great trap.
-- **(B)** turned. **(D)** no.
+- **(B)** has both ratios upside down. This is the main trap: "parallel means more".
+- **(C)** 4 : 1 would be right if the current also doubled, since $T \propto I^2$ in a series motor. But the text says the same rated current in both.
+- **(D)** forgets that the current divides.
+
+This was used in trams: series for starting (much torque), parallel for driving fast. (The options are ours.)
 
 ```remember
-**Weaker field → faster, less torque.** (The paper gave no options; these are ours.)
+Same current, half the flux: **half** the torque, **twice** the speed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1997-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15386,17 +15402,31 @@ ours.)
 ', solution_md = '**Answer: (A) 2 : 1 and 1 : 2.**
 
 ### The idea
-In series both halves carry the whole current: full field. In parallel each carries half: half the field. Torque goes with the field, speed against it.
+In a **series** motor the field coil carries the motor current. It has two halves. How strongly they magnetise depends on the ampere-turns.
 
-### This question
-Torque 2 : 1, speed 1 : 2. Option **(A)**.
+- Halves in series: the full current goes through both.
+- Halves in parallel: the current divides, so each half has only half of it.
+
+```formula
+$$\phi \propto \text{ampere-turns} \qquad T \propto \phi I \qquad N \propto \frac E\phi$$
+```
+
+### This question, step by step
+1. Let each half have $N$ turns. (i) Series: $2N\times I = 2NI$.
+2. (ii) Parallel: $2\times N\times\dfrac I2 = NI$.
+3. So the flux ratio is 2 : 1.
+4. Same current: the torque is also **2 : 1**.
+5. The back emf is nearly the same. So the speed goes the other way: **1 : 2**. Option **(A)**.
 
 ### Why not the others
-- **(C) 4 : 1** thinks of $T\propto I^2$; but the current is the same here. The great trap.
-- **(B)** turned. **(D)** no.
+- **(B)** has both ratios upside down. This is the main trap: "parallel means more".
+- **(C)** 4 : 1 would be right if the current also doubled, since $T \propto I^2$ in a series motor. But the text says the same rated current in both.
+- **(D)** forgets that the current divides.
+
+This was used in trams: series for starting (much torque), parallel for driving fast. (The options are ours.)
 
 ```remember
-**Weaker field → faster, less torque.** (The paper gave no options; these are ours.)
+Same current, half the flux: **half** the torque, **twice** the speed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1997-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15483,16 +15513,32 @@ reactance at 100 MVA, 20 kV base will be ______
 ', '**Answer: (A) 0.125.**
 
 ### The idea
-Smaller power base: smaller number. Higher voltage base: smaller too, with the square.
+A per-unit reactance only makes sense together with its base. With another base the number changes, though the machine is the same.
 
-### This question
-$1\cdot\dfrac{100}{200}\cdot\left(\dfrac{10}{20}\right)^2 = 0.125$. Option **(A)**.
+- **Larger MVA base**: the number grows in the same proportion.
+- **Larger voltage base**: the number falls with the **square**.
+
+```formula
+$$X_{new} = X_{old}\times\frac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+### This question, step by step
+1. MVA: from 200 to 100. Factor $\dfrac{100}{200} = 0.5$.
+2. Voltage: from 10 to 20 kV. Factor $\left(\dfrac{10}{20}\right)^2 = 0.25$.
+3. $X = 1.0\times0.5\times0.25 = $ **0.125 pu**, option **(A)**.
+
+### Check
+With real ohms: $\dfrac{10^2}{200} = 0.5$ Ω. New base impedance: $\dfrac{20^2}{100} = 4$ Ω. Ratio $\dfrac{0.5}{4} = 0.125$ ✓. The ohms do not change, only the measuring rod.
 
 ### Why not the others
-- **(B) 0.25** forgets a factor. **(C) 0.5** forgets the voltage. **(D)** wrong way round. The traps.
+- **(B) 0.25** forgets the square: $0.5\times0.5$. This is the main trap.
+- **(C) 0.5** changes only the MVA.
+- **(D) 2.0** has the voltage factor upside down: $0.5\times4$.
+
+If you are not sure which way round a factor goes, use the check with ohms. It cannot go wrong.
 
 ```remember
-$Z_{new} = Z\cdot\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$. **New power on top, new voltage below.**
+MVA: **new over old**. kV: **old over new, squared**.
 ```
 ', 'READY', 'NAT', 0.125, 0.125, 1, 'REVIEWED', 'gate1997-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15501,16 +15547,32 @@ reactance at 100 MVA, 20 kV base will be ______
 ', solution_md = '**Answer: (A) 0.125.**
 
 ### The idea
-Smaller power base: smaller number. Higher voltage base: smaller too, with the square.
+A per-unit reactance only makes sense together with its base. With another base the number changes, though the machine is the same.
 
-### This question
-$1\cdot\dfrac{100}{200}\cdot\left(\dfrac{10}{20}\right)^2 = 0.125$. Option **(A)**.
+- **Larger MVA base**: the number grows in the same proportion.
+- **Larger voltage base**: the number falls with the **square**.
+
+```formula
+$$X_{new} = X_{old}\times\frac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+### This question, step by step
+1. MVA: from 200 to 100. Factor $\dfrac{100}{200} = 0.5$.
+2. Voltage: from 10 to 20 kV. Factor $\left(\dfrac{10}{20}\right)^2 = 0.25$.
+3. $X = 1.0\times0.5\times0.25 = $ **0.125 pu**, option **(A)**.
+
+### Check
+With real ohms: $\dfrac{10^2}{200} = 0.5$ Ω. New base impedance: $\dfrac{20^2}{100} = 4$ Ω. Ratio $\dfrac{0.5}{4} = 0.125$ ✓. The ohms do not change, only the measuring rod.
 
 ### Why not the others
-- **(B) 0.25** forgets a factor. **(C) 0.5** forgets the voltage. **(D)** wrong way round. The traps.
+- **(B) 0.25** forgets the square: $0.5\times0.5$. This is the main trap.
+- **(C) 0.5** changes only the MVA.
+- **(D) 2.0** has the voltage factor upside down: $0.5\times4$.
+
+If you are not sure which way round a factor goes, use the check with ohms. It cannot go wrong.
 
 ```remember
-$Z_{new} = Z\cdot\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$. **New power on top, new voltage below.**
+MVA: **new over old**. kV: **old over new, squared**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.125, nat_max = 0.125, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15600,17 +15662,29 @@ fault, and is removed, the load carried by each of the two transformers now oper
 ', '**Answer: (B) 11.55.**
 
 ### The idea
-Two transformers instead of three (open delta). Each now carries the **line** current at full voltage. So each has $\dfrac{S}{\sqrt3}$.
+Three single transformers in delta. One is taken out, and the other two go on: this is the **open delta** or V connection. The three-phase system still works. But each winding now carries the full **line current**, not the smaller delta current.
 
-### This question
-$\dfrac{20}{1.732} = 11.55$ kVA, below 15 ✓. Option **(B)**.
+```formula
+$$S_{each} = V_L\,I_L = \frac{S_{load}}{\sqrt3}$$
+```
+
+### This question, step by step
+1. Load: 20 kVA $= \sqrt3\,V_LI_L$.
+2. Each of the two transformers has the voltage $V_L$ and the current $I_L$.
+3. $S_{each} = \dfrac{20}{\sqrt3} = $ **11.55 kVA**, option **(B)**.
+
+### Check
+It is below 15 kVA: the two can carry it ✓.
 
 ### Why not the others
-- **(A) 10** simply half. The great trap: the two work at a bad angle, so together 23.1 kVA for 20.
-- **(D)** as with three. **(C)** the rating.
+- **(A) 10** is $20/2$. This is the main trap. In the two transformers the current is not in phase with the voltage, one leads by 30° and one lags. So their kVA do not simply add: $11.55 + 11.55 = 23.1$, more than 20.
+- **(D) 6.67** is $20/3$, the value **before** the fault.
+- **(C) 15** is the rating.
+
+How much can the pair carry? $\sqrt3\times15 = 26$ kVA. That is 57.7% of the 45 kVA of all three.
 
 ```remember
-**Open delta can carry 57.7% of the full bank.**
+Open delta: each takes **S/√3**. The bank keeps only **57.7%**.
 ```
 ', 'READY', 'NAT', 11.5, 11.6, 2, 'REVIEWED', 'gate1997-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15620,17 +15694,29 @@ fault, and is removed, the load carried by each of the two transformers now oper
 ', solution_md = '**Answer: (B) 11.55.**
 
 ### The idea
-Two transformers instead of three (open delta). Each now carries the **line** current at full voltage. So each has $\dfrac{S}{\sqrt3}$.
+Three single transformers in delta. One is taken out, and the other two go on: this is the **open delta** or V connection. The three-phase system still works. But each winding now carries the full **line current**, not the smaller delta current.
 
-### This question
-$\dfrac{20}{1.732} = 11.55$ kVA, below 15 ✓. Option **(B)**.
+```formula
+$$S_{each} = V_L\,I_L = \frac{S_{load}}{\sqrt3}$$
+```
+
+### This question, step by step
+1. Load: 20 kVA $= \sqrt3\,V_LI_L$.
+2. Each of the two transformers has the voltage $V_L$ and the current $I_L$.
+3. $S_{each} = \dfrac{20}{\sqrt3} = $ **11.55 kVA**, option **(B)**.
+
+### Check
+It is below 15 kVA: the two can carry it ✓.
 
 ### Why not the others
-- **(A) 10** simply half. The great trap: the two work at a bad angle, so together 23.1 kVA for 20.
-- **(D)** as with three. **(C)** the rating.
+- **(A) 10** is $20/2$. This is the main trap. In the two transformers the current is not in phase with the voltage, one leads by 30° and one lags. So their kVA do not simply add: $11.55 + 11.55 = 23.1$, more than 20.
+- **(D) 6.67** is $20/3$, the value **before** the fault.
+- **(C) 15** is the rating.
+
+How much can the pair carry? $\sqrt3\times15 = 26$ kVA. That is 57.7% of the 45 kVA of all three.
 
 ```remember
-**Open delta can carry 57.7% of the full bank.**
+Open delta: each takes **S/√3**. The bank keeps only **57.7%**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 11.6, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16747,17 +16833,25 @@ this system
 ', '**Answer: (B) could be unbounded.**
 
 ### The idea
-*Not in the right half* still allows poles **on the fence**, the vertical axis. An integrator is such a one: a steady small input fills it without end.
+"None in the right half" is not the same as "all in the left half". There is a border between them: the **imaginary axis**. Poles may sit on it, and the sentence is still true. What happens then?
 
-### This question
-$\dfrac1s$ with a step: ramp. So: could be unbounded. Option **(B)**.
+### This question, step by step
+1. Example: $\dfrac{1}{s^2 + 1}$, poles at $\pm j$, on the axis.
+2. Give it $\sin t$, a bounded input with just the same frequency.
+3. The output contains $t\cos t$. It swings higher and higher: **resonance**, like a child on a swing who is pushed each time at the right moment.
+4. So the output **could be unbounded**. Option **(B)**.
+
+Another example: an integrator, pole at 0. A constant input makes it climb for ever.
 
 ### Why not the others
-- **(A)** *always bounded*: only if all poles are truly **left**. The great trap.
-- **(C)** no. **(D)** (B) fits.
+- **(A) always bounded** is the main trap. It would need all poles strictly in the **left** half.
+- **(C)** always to zero: even a stable system with a step input goes to a constant, not to zero.
+- **(D)** falls, since (B) is right.
+
+"Could be" does not say "is always". For another input, such as $\sin3t$, the same system stays bounded.
 
 ```remember
-**Stable = truly left. On the axis = marginal:** a bounded input that hits the pole makes it grow.
+On the axis = not safe. BIBO needs all poles **strictly left**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q1.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16766,17 +16860,25 @@ this system
 ', solution_md = '**Answer: (B) could be unbounded.**
 
 ### The idea
-*Not in the right half* still allows poles **on the fence**, the vertical axis. An integrator is such a one: a steady small input fills it without end.
+"None in the right half" is not the same as "all in the left half". There is a border between them: the **imaginary axis**. Poles may sit on it, and the sentence is still true. What happens then?
 
-### This question
-$\dfrac1s$ with a step: ramp. So: could be unbounded. Option **(B)**.
+### This question, step by step
+1. Example: $\dfrac{1}{s^2 + 1}$, poles at $\pm j$, on the axis.
+2. Give it $\sin t$, a bounded input with just the same frequency.
+3. The output contains $t\cos t$. It swings higher and higher: **resonance**, like a child on a swing who is pushed each time at the right moment.
+4. So the output **could be unbounded**. Option **(B)**.
+
+Another example: an integrator, pole at 0. A constant input makes it climb for ever.
 
 ### Why not the others
-- **(A)** *always bounded*: only if all poles are truly **left**. The great trap.
-- **(C)** no. **(D)** (B) fits.
+- **(A) always bounded** is the main trap. It would need all poles strictly in the **left** half.
+- **(C)** always to zero: even a stable system with a step input goes to a constant, not to zero.
+- **(D)** falls, since (B) is right.
+
+"Could be" does not say "is always". For another input, such as $\sin3t$, the same system stays bounded.
 
 ```remember
-**Stable = truly left. On the axis = marginal:** a bounded input that hits the pole makes it grow.
+On the axis = not safe. BIBO needs all poles **strictly left**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q1.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17763,16 +17865,30 @@ Per volt: divide by $V_D$. Option **(A)**.
 ', '**Answer: (D) $\dfrac{\sqrt3}{2}$.**
 
 ### The idea
-*Displacement* asks only how late the fundamental is. In a fully controlled bridge: just α.
+When a thyristor is fired α later, the whole current block moves α to the right. The voltage stays where it is. So the fundamental of the current also lags by α. The cosine of this angle is the **displacement factor**.
 
-### This question
-cos 30°. Option **(D)**.
+```formula
+full converter: displacement factor $= \cos\alpha$
+```
+
+### This question, step by step
+1. α = 30°.
+2. $\cos30^\circ = \dfrac{\sqrt3}{2} = 0.866$, option **(D)**.
 
 ### Why not the others
-0.78 (whole power factor) would be the great trap. **(A)**, **(B)**, **(C)** no.
+- **(B) 0.5** is $\sin30^\circ$ or $\cos60^\circ$. This is the main trap, a mix-up of the two special angles.
+- **(A) 1** would be right for α = 0, a diode bridge.
+- **(C)** $\dfrac{1}{\sqrt3} = 0.577$ is $\tan30^\circ$.
+
+Do not mix up two names:
+
+- **Displacement** power factor: only the angle, $\cos\alpha = 0.866$.
+- **Power factor**: with the distortion, too, $0.9\cos\alpha = 0.78$.
+
+The question asks for the first. For a semi-converter the angle would be $\alpha/2$ and the answer $\cos15^\circ = 0.966$.
 
 ```remember
-**Displacement: cos α. Power factor: 0.9 cos α.**
+Full: **cos α**. Semi: cos(α/2). "Displacement" = without harmonics.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17781,16 +17897,30 @@ cos 30°. Option **(D)**.
 ', solution_md = '**Answer: (D) $\dfrac{\sqrt3}{2}$.**
 
 ### The idea
-*Displacement* asks only how late the fundamental is. In a fully controlled bridge: just α.
+When a thyristor is fired α later, the whole current block moves α to the right. The voltage stays where it is. So the fundamental of the current also lags by α. The cosine of this angle is the **displacement factor**.
 
-### This question
-cos 30°. Option **(D)**.
+```formula
+full converter: displacement factor $= \cos\alpha$
+```
+
+### This question, step by step
+1. α = 30°.
+2. $\cos30^\circ = \dfrac{\sqrt3}{2} = 0.866$, option **(D)**.
 
 ### Why not the others
-0.78 (whole power factor) would be the great trap. **(A)**, **(B)**, **(C)** no.
+- **(B) 0.5** is $\sin30^\circ$ or $\cos60^\circ$. This is the main trap, a mix-up of the two special angles.
+- **(A) 1** would be right for α = 0, a diode bridge.
+- **(C)** $\dfrac{1}{\sqrt3} = 0.577$ is $\tan30^\circ$.
+
+Do not mix up two names:
+
+- **Displacement** power factor: only the angle, $\cos\alpha = 0.866$.
+- **Power factor**: with the distortion, too, $0.9\cos\alpha = 0.78$.
+
+The question asks for the first. For a semi-converter the angle would be $\alpha/2$ and the answer $\cos15^\circ = 0.966$.
 
 ```remember
-**Displacement: cos α. Power factor: 0.9 cos α.**
+Full: **cos α**. Semi: cos(α/2). "Displacement" = without harmonics.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17819,17 +17949,26 @@ current through each thyristor of the converter is
 ', '**Answer: (D) $\dfrac{150}{\sqrt3}$ A.**
 
 ### The idea
-Each thyristor works a third of the time with full current.
+Six thyristors share the work. The three upper ones take turns, and so do the three lower ones. So each conducts for a **third** of the time, always with the full current of 150 A.
 
-### This question
-rms: $\sqrt{\tfrac13}\cdot150 = 86.6$ A. Option **(D)**.
+```formula
+$$I_{avg} = \frac{I_d}{3} \qquad I_{rms} = \frac{I_d}{\sqrt3}$$
+```
+
+### This question, step by step
+1. Square of the current: $150^2$ for a third of the time.
+2. Average of it: $\dfrac{150^2}{3}$.
+3. Root: $\dfrac{150}{\sqrt3} = $ 86.6 A, option **(D)**.
 
 ### Why not the others
-- **(A) 50** the mean. **(C)** the line. The great traps.
-- **(B)** no.
+- **(A) 50 A** is the **average**, $150/3$. This is the main trap. Read the letters "rms".
+- **(C)** $\dfrac{150\sqrt2}{\sqrt3} = 122$ A is the rms of the **line** current. A line serves two thyristors.
+- **(B) 100 A** is two thirds of 150.
+
+What is each value good for? The data sheet of a thyristor gives a limit for the average current (heat from the constant drop) and one for the rms current (heat in the leads and in the resistance). Both must be kept.
 
 ```remember
-**Mean: ⅓. rms: √⅓.**
+A third of the time: average **÷3**, rms **÷√3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17838,17 +17977,26 @@ current through each thyristor of the converter is
 ', solution_md = '**Answer: (D) $\dfrac{150}{\sqrt3}$ A.**
 
 ### The idea
-Each thyristor works a third of the time with full current.
+Six thyristors share the work. The three upper ones take turns, and so do the three lower ones. So each conducts for a **third** of the time, always with the full current of 150 A.
 
-### This question
-rms: $\sqrt{\tfrac13}\cdot150 = 86.6$ A. Option **(D)**.
+```formula
+$$I_{avg} = \frac{I_d}{3} \qquad I_{rms} = \frac{I_d}{\sqrt3}$$
+```
+
+### This question, step by step
+1. Square of the current: $150^2$ for a third of the time.
+2. Average of it: $\dfrac{150^2}{3}$.
+3. Root: $\dfrac{150}{\sqrt3} = $ 86.6 A, option **(D)**.
 
 ### Why not the others
-- **(A) 50** the mean. **(C)** the line. The great traps.
-- **(B)** no.
+- **(A) 50 A** is the **average**, $150/3$. This is the main trap. Read the letters "rms".
+- **(C)** $\dfrac{150\sqrt2}{\sqrt3} = 122$ A is the rms of the **line** current. A line serves two thyristors.
+- **(B) 100 A** is two thirds of 150.
+
+What is each value good for? The data sheet of a thyristor gives a limit for the average current (heat from the constant drop) and one for the rms current (heat in the leads and in the resistance). Both must be kept.
 
 ```remember
-**Mean: ⅓. rms: √⅓.**
+A third of the time: average **÷3**, rms **÷√3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18302,17 +18450,27 @@ Function: (P) Sum; (Q) NAND; (R) Carry; (S) NOR.
 ', '**Answer: (A) A-Q, B-R, C-S.**
 
 ### The idea
-De Morgan: break the bar, change the sign.
+Two tools are needed. First De Morgan''s rule: a bar over the whole can be broken, but then the sign changes.
 
-### This question
-$\bar X+\bar Y$ = NAND. $XY$ = carry of a half adder. $\bar X\bar Y$ = NOR. Option **(A)**.
+```formula
+$$\overline{XY} = \bar X + \bar Y \qquad \overline{X + Y} = \bar X\,\bar Y$$
+```
+
+Second: what a **half adder** does. It adds two bits. $1 + 1 = 10$ in binary: the sum is 0 and the carry is 1.
+
+### This question, step by step
+1. $\bar X + \bar Y = \overline{XY}$: this is **NAND**, Q.
+2. $XY$ is 1 only when both are 1. Just then a **carry** appears: R.
+3. $\bar X\,\bar Y = \overline{X + Y}$: this is **NOR**, S.
+4. A-Q, B-R, C-S: option **(A)**.
 
 ### Why not the others
-- **(B)** NAND and NOR mixed. The great trap.
-- **(C)**, **(D)** the sum is an XOR.
+- **(B)** exchanges NAND and NOR. This is the main trap: one breaks the bar but forgets to change the sign.
+- **(C)** takes $XY$ as the sum. The sum of a half adder is **XOR**: $X\bar Y + \bar XY$. It is not in the list. So the function P stays without a partner.
+- **(D)** also uses P.
 
 ```remember
-**1 + 1 = 10: carry AND, sum XOR.**
+Break the bar, **change the sign**. Half adder: sum = XOR, carry = AND.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18324,17 +18482,27 @@ Function: (P) Sum; (Q) NAND; (R) Carry; (S) NOR.
 ', solution_md = '**Answer: (A) A-Q, B-R, C-S.**
 
 ### The idea
-De Morgan: break the bar, change the sign.
+Two tools are needed. First De Morgan''s rule: a bar over the whole can be broken, but then the sign changes.
 
-### This question
-$\bar X+\bar Y$ = NAND. $XY$ = carry of a half adder. $\bar X\bar Y$ = NOR. Option **(A)**.
+```formula
+$$\overline{XY} = \bar X + \bar Y \qquad \overline{X + Y} = \bar X\,\bar Y$$
+```
+
+Second: what a **half adder** does. It adds two bits. $1 + 1 = 10$ in binary: the sum is 0 and the carry is 1.
+
+### This question, step by step
+1. $\bar X + \bar Y = \overline{XY}$: this is **NAND**, Q.
+2. $XY$ is 1 only when both are 1. Just then a **carry** appears: R.
+3. $\bar X\,\bar Y = \overline{X + Y}$: this is **NOR**, S.
+4. A-Q, B-R, C-S: option **(A)**.
 
 ### Why not the others
-- **(B)** NAND and NOR mixed. The great trap.
-- **(C)**, **(D)** the sum is an XOR.
+- **(B)** exchanges NAND and NOR. This is the main trap: one breaks the bar but forgets to change the sign.
+- **(C)** takes $XY$ as the sum. The sum of a half adder is **XOR**: $X\bar Y + \bar XY$. It is not in the list. So the function P stays without a partner.
+- **(D)** also uses P.
 
 ```remember
-**1 + 1 = 10: carry AND, sum XOR.**
+Break the bar, **change the sign**. Half adder: sum = XOR, carry = AND.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19849,7 +20017,7 @@ CB5 just before the fault: first. Option **(D)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1999', '1.20'), ('AEPHE-2024', '62')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1999-q1.20: unknown topic em2-windings-emf'; END IF;
@@ -19912,6 +20080,7 @@ Lap: brushes = poles, paths = poles. **Remove a pair: voltage stays, power halve
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q1.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.20', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '62', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'E, P', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'E/2, P/2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -20377,17 +20546,26 @@ state corresponds to
 ', '**Answer: (A) X = 0, Y = 0.**
 
 ### The idea
-A NAND with one 0 gives 1. Both at 0: both outputs 1: Q and its opposite are equal. Nonsense.
+A NAND gate gives 1 as soon as **one** of its inputs is 0. In a latch two such gates hold each other. The two outputs should always be opposite, Q and $\bar Q$.
 
-### This question
-Option **(A)**.
+What spoils this? If **both** outer inputs are 0, both gates are forced to 1.
+
+### This question, step by step
+1. X = 0, Y = 0: both outputs become 1. Q and $\bar Q$ are equal, a contradiction in itself.
+2. And worse: when both inputs go back to 1 at the same time, both gates want to change. Which one wins is a matter of luck.
+3. So this state is **unusable**: option **(A)**.
 
 ### Why not the others
-- **(D)** 1, 1: the memory state. The great trap: that is forbidden in the **NOR** latch.
-- **(B)**, **(C)** set, reset.
+- **(D)** X = 1, Y = 1 is the main trap. It is the forbidden input of a **NOR** latch. For the NAND latch it is the resting state: the latch keeps what it has.
+- **(B)** and **(C)** are the two normal orders, set and reset.
+
+| | keeps | forbidden |
+|---|---|---|
+| NAND latch | 1, 1 | **0, 0** |
+| NOR latch | 0, 0 | **1, 1** |
 
 ```remember
-**NAND latch: 00 forbidden. NOR latch: 11 forbidden.**
+NAND reacts to **0**. So two zeros are the forbidden order.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20396,17 +20574,26 @@ state corresponds to
 ', solution_md = '**Answer: (A) X = 0, Y = 0.**
 
 ### The idea
-A NAND with one 0 gives 1. Both at 0: both outputs 1: Q and its opposite are equal. Nonsense.
+A NAND gate gives 1 as soon as **one** of its inputs is 0. In a latch two such gates hold each other. The two outputs should always be opposite, Q and $\bar Q$.
 
-### This question
-Option **(A)**.
+What spoils this? If **both** outer inputs are 0, both gates are forced to 1.
+
+### This question, step by step
+1. X = 0, Y = 0: both outputs become 1. Q and $\bar Q$ are equal, a contradiction in itself.
+2. And worse: when both inputs go back to 1 at the same time, both gates want to change. Which one wins is a matter of luck.
+3. So this state is **unusable**: option **(A)**.
 
 ### Why not the others
-- **(D)** 1, 1: the memory state. The great trap: that is forbidden in the **NOR** latch.
-- **(B)**, **(C)** set, reset.
+- **(D)** X = 1, Y = 1 is the main trap. It is the forbidden input of a **NOR** latch. For the NAND latch it is the resting state: the latch keeps what it has.
+- **(B)** and **(C)** are the two normal orders, set and reset.
+
+| | keeps | forbidden |
+|---|---|---|
+| NAND latch | 1, 1 | **0, 0** |
+| NOR latch | 0, 0 | **1, 1** |
 
 ```remember
-**NAND latch: 00 forbidden. NOR latch: 11 forbidden.**
+NAND reacts to **0**. So two zeros are the forbidden order.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20745,16 +20932,28 @@ Full correction: the capacitors give **all** reactive power of the load. In delt
 ', '**Answer: (C) 250 A.**
 
 ### The idea
-10% impedance: at full voltage ten times the rated current.
+**Percent impedance** answers one simple question: if I short the secondary, how many percent of the rated voltage do I need on the primary to drive the full rated current? The smaller this number, the larger the current in a real short circuit.
 
-### This question
-Rated $\dfrac{10\,000}{400} = 25$ A; $\cdot10 = 250$ A. Option **(C)**.
+```formula
+$$I_{sc} = \frac{I_{rated}}{Z_{pu}}$$
+```
+
+### This question, step by step
+1. Rated current on the 400 V side: $\dfrac{10\,000}{400} = 25$ A.
+2. 10% impedance: full voltage drives $\dfrac{1}{0.1} = 10$ times the rated current.
+3. $I_{sc} = 10\times25 = $ **250 A**, option **(C)**.
+
+### Check
+In ohms: $Z = 0.1\times\dfrac{400}{25} = 1.6$ Ω, and $\dfrac{400}{1.6} = 250$ A ✓.
 
 ### Why not the others
-500 A would be the low side: the trap (not offered). **(A)**, **(B)**, **(D)** no.
+- **(A) 50 A** is the rated current of the **other** side, $10\,000/200$. This is the main trap. If one goes on with it, one gets 500 A, the short-circuit current on the 200 V side.
+- **(B) 150 A** and **(D) 350 A** have no base.
+
+A 5% transformer would give 20 times the rated current. So designers have a choice: small impedance means little voltage drop in normal service, but very large currents in a fault. Breakers must be built for them.
 
 ```remember
-**I_sc = I_rated ÷ Z_pu.** 5% → 20 times.
+Short-circuit current = rated current ÷ **per-unit impedance**. 10% → 10 times.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20763,16 +20962,28 @@ Rated $\dfrac{10\,000}{400} = 25$ A; $\cdot10 = 250$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 250 A.**
 
 ### The idea
-10% impedance: at full voltage ten times the rated current.
+**Percent impedance** answers one simple question: if I short the secondary, how many percent of the rated voltage do I need on the primary to drive the full rated current? The smaller this number, the larger the current in a real short circuit.
 
-### This question
-Rated $\dfrac{10\,000}{400} = 25$ A; $\cdot10 = 250$ A. Option **(C)**.
+```formula
+$$I_{sc} = \frac{I_{rated}}{Z_{pu}}$$
+```
+
+### This question, step by step
+1. Rated current on the 400 V side: $\dfrac{10\,000}{400} = 25$ A.
+2. 10% impedance: full voltage drives $\dfrac{1}{0.1} = 10$ times the rated current.
+3. $I_{sc} = 10\times25 = $ **250 A**, option **(C)**.
+
+### Check
+In ohms: $Z = 0.1\times\dfrac{400}{25} = 1.6$ Ω, and $\dfrac{400}{1.6} = 250$ A ✓.
 
 ### Why not the others
-500 A would be the low side: the trap (not offered). **(A)**, **(B)**, **(D)** no.
+- **(A) 50 A** is the rated current of the **other** side, $10\,000/200$. This is the main trap. If one goes on with it, one gets 500 A, the short-circuit current on the 200 V side.
+- **(B) 150 A** and **(D) 350 A** have no base.
+
+A 5% transformer would give 20 times the rated current. So designers have a choice: small impedance means little voltage drop in normal service, but very large currents in a fault. Breakers must be built for them.
 
 ```remember
-**I_sc = I_rated ÷ Z_pu.** 5% → 20 times.
+Short-circuit current = rated current ÷ **per-unit impedance**. 10% → 10 times.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20802,18 +21013,32 @@ transformer is
 ', '**Answer: (B) 97.25.**
 
 ### The idea
-% resistance = full-load copper loss in %. Best point: copper = iron = 1%.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+A useful fact: the **percent resistance** is at the same time the full-load copper loss in percent of the rating. So here the copper loss is 2%.
 
 ### This question, step by step
-1. $x = \sqrt{\tfrac12} = 0.707$
-2. $\dfrac{70.7}{70.7+2} = 97.25\%$. Option **(B)**.
+1. Iron (constant) loss 1%, copper loss at full load 2%.
+2. Best load: $x = \sqrt{\dfrac12} = 0.707$.
+3. There both losses are 1%, together 2%.
+4. Output: 70.7% (at unity power factor).
+5. $\eta = \dfrac{70.7}{70.7 + 2} = $ **97.25%**, option **(B)**.
+
+### Check
+At full load: $\dfrac{100}{103} = 97.09\%$, a little less ✓.
 
 ### Why not the others
-- 98 (2% off 100) would be the trap: the losses are set against 70.7, not 100.
-- **(A)**, **(C)**, **(D)** no.
+- **(D) 96.12** and **(C) 96.85** are less than the efficiency at full load. The maximum cannot be below it. This is a quick test.
+- **(A) 98.32** counts the loss only once: $\dfrac{70.7}{71.9}$ or so. This is the main trap. At the best point **both** losses are there.
+
+The reactance of 10% makes no loss. It is given only to distract.
 
 ```remember
-**The reactance causes no loss:** the 10% are not needed.
+R% = copper loss in %. Best efficiency: **twice the iron loss**, at load x.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20823,18 +21048,32 @@ transformer is
 ', solution_md = '**Answer: (B) 97.25.**
 
 ### The idea
-% resistance = full-load copper loss in %. Best point: copper = iron = 1%.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+A useful fact: the **percent resistance** is at the same time the full-load copper loss in percent of the rating. So here the copper loss is 2%.
 
 ### This question, step by step
-1. $x = \sqrt{\tfrac12} = 0.707$
-2. $\dfrac{70.7}{70.7+2} = 97.25\%$. Option **(B)**.
+1. Iron (constant) loss 1%, copper loss at full load 2%.
+2. Best load: $x = \sqrt{\dfrac12} = 0.707$.
+3. There both losses are 1%, together 2%.
+4. Output: 70.7% (at unity power factor).
+5. $\eta = \dfrac{70.7}{70.7 + 2} = $ **97.25%**, option **(B)**.
+
+### Check
+At full load: $\dfrac{100}{103} = 97.09\%$, a little less ✓.
 
 ### Why not the others
-- 98 (2% off 100) would be the trap: the losses are set against 70.7, not 100.
-- **(A)**, **(C)**, **(D)** no.
+- **(D) 96.12** and **(C) 96.85** are less than the efficiency at full load. The maximum cannot be below it. This is a quick test.
+- **(A) 98.32** counts the loss only once: $\dfrac{70.7}{71.9}$ or so. This is the main trap. At the best point **both** losses are there.
+
+The reactance of 10% makes no loss. It is given only to distract.
 
 ```remember
-**The reactance causes no loss:** the 10% are not needed.
+R% = copper loss in %. Best efficiency: **twice the iron loss**, at load x.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21114,17 +21353,33 @@ supplying a current of 50 A to a resistive load. The value of the load voltage i
 ', '**Answer: (A) 194 V.**
 
 ### The idea
-50 A is full load on the 200 V side. With a resistor as load the reactance stands crosswise and hardly counts: only the 3% resistance.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-3% of 200 = 6 V: 194 V (exactly 193.6). Option **(A)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+First check how large the load is. Percent values belong to **full load**.
+
+### This question, step by step
+1. Rated current on the 200 V side: $\dfrac{10\,000}{200} = 50$ A. So it is just full load ✓.
+2. Resistive load: $\cos\phi = 1$, $\sin\phi = 0$. Regulation: about 3%.
+3. $200\times0.03 = 6$ V are lost.
+4. Voltage at the load: $200 - 6 = $ **194 V**, option **(A)**.
+
+### Check
+A little more exactly: the reactance also takes a tiny bit, $\dfrac{6^2}{200} = 0.18\%$. Together 3.18%: 193.6 V ✓, rounded 194.
 
 ### Why not the others
-- **(C) 192** or 188 take the 6% too. The great trap.
-- **(B)** the 400 V side: 50 A would be double load. **(D)** no.
+- **(D) 196 V** would be 2%.
+- **(C) 192 V** would be 4%.
+- **(B) 390 V** is for the other side: a load on 400 V.
+- The main trap is to use 6%, or $3 + 6 = 9\%$: with a resistive load the reactance plays nearly no part.
 
 ```remember
-**Unity pf: regulation ≈ % R.**
+Unity power factor: only **R%** counts. First check: is it full load?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1999-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21133,17 +21388,33 @@ supplying a current of 50 A to a resistive load. The value of the load voltage i
 ', solution_md = '**Answer: (A) 194 V.**
 
 ### The idea
-50 A is full load on the 200 V side. With a resistor as load the reactance stands crosswise and hardly counts: only the 3% resistance.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-3% of 200 = 6 V: 194 V (exactly 193.6). Option **(A)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+First check how large the load is. Percent values belong to **full load**.
+
+### This question, step by step
+1. Rated current on the 200 V side: $\dfrac{10\,000}{200} = 50$ A. So it is just full load ✓.
+2. Resistive load: $\cos\phi = 1$, $\sin\phi = 0$. Regulation: about 3%.
+3. $200\times0.03 = 6$ V are lost.
+4. Voltage at the load: $200 - 6 = $ **194 V**, option **(A)**.
+
+### Check
+A little more exactly: the reactance also takes a tiny bit, $\dfrac{6^2}{200} = 0.18\%$. Together 3.18%: 193.6 V ✓, rounded 194.
 
 ### Why not the others
-- **(C) 192** or 188 take the 6% too. The great trap.
-- **(B)** the 400 V side: 50 A would be double load. **(D)** no.
+- **(D) 196 V** would be 2%.
+- **(C) 192 V** would be 4%.
+- **(B) 390 V** is for the other side: a load on 400 V.
+- The main trap is to use 6%, or $3 + 6 = 9\%$: with a resistive load the reactance plays nearly no part.
 
 ```remember
-**Unity pf: regulation ≈ % R.**
+Unity power factor: only **R%** counts. First check: is it full load?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1999-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22163,8 +22434,8 @@ To reverse the sequence of an alternator: turn it the other way (or change two t
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.11: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -22512,8 +22783,8 @@ A bigger RC → less ripple in the reading, but slower. A smaller RC → quicker
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q1.22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -23146,19 +23417,30 @@ drops for the transformer are 1% and 5% respectively. The turns ratio of the tra
 ', '**Answer: (B) 24.**
 
 ### The idea
-Turns ratio = **phase** voltage ÷ phase voltage, and at **no load**. So first find how much higher the secondary would be without load.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+The 415 V are measured under **load**. But the turns ratio belongs to the voltage **without** load. So first go back: add the voltage drop.
 
 ### This question, step by step
-1. Regulation: $0.8+3 = 3.8\%$
-2. No load: $\dfrac{415}{\sqrt3}\cdot1.038 = 249$ V
-3. $\dfrac{6000}{249} = 24$. Option **(B)**.
+1. Regulation: $1\times0.8 + 5\times0.6 = 3.8\%$.
+2. Line voltage without load: $415\times1.038 = 430.8$ V.
+3. Secondary is star: winding voltage $\dfrac{430.8}{\sqrt3} = 248.7$ V.
+4. Primary is delta: winding voltage 6000 V.
+5. Ratio: $\dfrac{6000}{248.7} = $ **24**, option **(B)**.
 
 ### Why not the others
-- **(A) 14** $= \dfrac{6000}{415}$: line to line. The great trap.
-- **(C)** √3 the wrong way. **(D)** no.
+- **(A) 14** is $\dfrac{6000}{430.8}$: the √3 of the star was forgotten. This is the main trap.
+- Without the drop one gets $\dfrac{6000}{239.6} = 25$. It is not offered, but near.
+- **(C) 42** is about $14\times3$, or $24\times\sqrt3$: the √3 on the wrong side.
+- **(D) 20** has no base.
 
 ```remember
-**Delta: line = phase. Star: ÷ √3.**
+Loaded voltage → add the **drop** → winding voltage → ratio.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23168,19 +23450,30 @@ drops for the transformer are 1% and 5% respectively. The turns ratio of the tra
 ', solution_md = '**Answer: (B) 24.**
 
 ### The idea
-Turns ratio = **phase** voltage ÷ phase voltage, and at **no load**. So first find how much higher the secondary would be without load.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+The 415 V are measured under **load**. But the turns ratio belongs to the voltage **without** load. So first go back: add the voltage drop.
 
 ### This question, step by step
-1. Regulation: $0.8+3 = 3.8\%$
-2. No load: $\dfrac{415}{\sqrt3}\cdot1.038 = 249$ V
-3. $\dfrac{6000}{249} = 24$. Option **(B)**.
+1. Regulation: $1\times0.8 + 5\times0.6 = 3.8\%$.
+2. Line voltage without load: $415\times1.038 = 430.8$ V.
+3. Secondary is star: winding voltage $\dfrac{430.8}{\sqrt3} = 248.7$ V.
+4. Primary is delta: winding voltage 6000 V.
+5. Ratio: $\dfrac{6000}{248.7} = $ **24**, option **(B)**.
 
 ### Why not the others
-- **(A) 14** $= \dfrac{6000}{415}$: line to line. The great trap.
-- **(C)** √3 the wrong way. **(D)** no.
+- **(A) 14** is $\dfrac{6000}{430.8}$: the √3 of the star was forgotten. This is the main trap.
+- Without the drop one gets $\dfrac{6000}{239.6} = 25$. It is not offered, but near.
+- **(C) 42** is about $14\times3$, or $24\times\sqrt3$: the √3 on the wrong side.
+- **(D) 20** has no base.
 
 ```remember
-**Delta: line = phase. Star: ÷ √3.**
+Loaded voltage → add the **drop** → winding voltage → ratio.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23209,19 +23502,30 @@ resistance which must be added to obtain rated torque at 1000 rpm is
 ', '**Answer: (D) 1.9 ohms.**
 
 ### The idea
-Same torque in a series motor means same current. Then the back EMF goes with speed, and the resistor must take the rest.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+"The same torque" therefore means the same current, and also the same flux. Then the back emf depends only on the speed.
 
 ### This question, step by step
-1. $E = 228$ V; at 1000 rpm: 152 V
-2. $\dfrac{240-152}{40} = 2.2\ \Omega$
-3. Minus own 0.3: 1.9. Option **(D)**.
+1. At 1500 rpm: $E = 240 - 40\times0.3 = 228$ V.
+2. At 1000 rpm, same current: $E = 228\times\dfrac{1000}{1500} = 152$ V.
+3. All resistances together must take the rest: $240 - 152 = 88$ V.
+4. Total: $\dfrac{88}{40} = 2.2$ Ω. The motor itself has 0.3 Ω.
+5. To add: $2.2 - 0.3 = $ **1.9 Ω**, option **(D)**.
 
 ### Why not the others
-- **(C) 2.2** the whole resistance. The great trap: *added* is asked.
-- **(A)**, **(B)** at standstill.
+- **(C) 2.2 Ω** is the total. This is the main trap. The question says "which must be **added**".
+- **(A) 6 Ω** is $240/40$: the total at standstill.
+- **(B) 5.7 Ω** is this minus 0.3: what one needs at **starting**, when there is no back emf.
+
+So all four options have a meaning, and three of them answer other questions.
 
 ```remember
-**Heat in it: 40² × 1.9 = 3 kW.** Simple, but wasteful.
+Lower speed: the lost back emf must fall on a **resistor**. Subtract the motor''s own.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23230,19 +23534,30 @@ resistance which must be added to obtain rated torque at 1000 rpm is
 ', solution_md = '**Answer: (D) 1.9 ohms.**
 
 ### The idea
-Same torque in a series motor means same current. Then the back EMF goes with speed, and the resistor must take the rest.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+"The same torque" therefore means the same current, and also the same flux. Then the back emf depends only on the speed.
 
 ### This question, step by step
-1. $E = 228$ V; at 1000 rpm: 152 V
-2. $\dfrac{240-152}{40} = 2.2\ \Omega$
-3. Minus own 0.3: 1.9. Option **(D)**.
+1. At 1500 rpm: $E = 240 - 40\times0.3 = 228$ V.
+2. At 1000 rpm, same current: $E = 228\times\dfrac{1000}{1500} = 152$ V.
+3. All resistances together must take the rest: $240 - 152 = 88$ V.
+4. Total: $\dfrac{88}{40} = 2.2$ Ω. The motor itself has 0.3 Ω.
+5. To add: $2.2 - 0.3 = $ **1.9 Ω**, option **(D)**.
 
 ### Why not the others
-- **(C) 2.2** the whole resistance. The great trap: *added* is asked.
-- **(A)**, **(B)** at standstill.
+- **(C) 2.2 Ω** is the total. This is the main trap. The question says "which must be **added**".
+- **(A) 6 Ω** is $240/40$: the total at standstill.
+- **(B) 5.7 Ω** is this minus 0.3: what one needs at **starting**, when there is no back emf.
+
+So all four options have a meaning, and three of them answer other questions.
 
 ```remember
-**Heat in it: 40² × 1.9 = 3 kW.** Simple, but wasteful.
+Lower speed: the lost back emf must fall on a **resistor**. Subtract the motor''s own.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23396,19 +23711,36 @@ armature resistance is 2.5 ohms and other losses may be neglected. The speed of 
 ', '**Answer: (B) 2673 rpm.**
 
 ### The idea
-$K$ from no load, current from the torque, then take off the drop.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+A permanent magnet has a constant flux. So $K$ is a fixed number of this motor, at every voltage.
 
 ### This question, step by step
-1. $K = \dfrac{120}{628.3} = 0.191$
-2. $I = \dfrac{0.5}{0.191} = 2.62$ A, drop 6.5 V
-3. $E = 53.5$ V: $6000\cdot\dfrac{53.5}{120} = 2673$. Option **(B)**.
+1. No load, no losses: no current. So $E = 120$ V at 6000 rpm.
+2. $\omega = 6000\times\dfrac{2\pi}{60} = 628.3$ rad/s. $K = \dfrac{120}{628.3} = 0.191$.
+3. Torque 0.5 N·m needs $I = \dfrac{0.5}{0.191} = 2.62$ A.
+4. At 60 V: $E = 60 - 2.62\times2.5 = 53.45$ V.
+5. $N = 6000\times\dfrac{53.45}{120} = $ **2673 rpm**, option **(B)**.
 
 ### Why not the others
-- **(A) 3000** forgets the load. The great trap.
-- **(D)** at 120 V nearly. **(C)** half the drop.
+- **(A) 3000** takes half of the voltage, half of the speed. This is the main trap. It forgets that the load needs current, and the current costs 6.5 V.
+- **(C) 2836** has only half of this drop, 3.3 V.
+- **(D) 5346** is twice the right value: as if the no-load voltage were 60 V.
+
+At 120 V the same torque would cost the same 6.5 V. The speed would fall by the same 327 rpm. So a dc motor has parallel lines for different voltages.
 
 ```remember
-**50 rpm per volt here.** So 53.45 V: 2673.
+Torque → current → drop → **E** → speed. Always in this order.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23418,19 +23750,36 @@ armature resistance is 2.5 ohms and other losses may be neglected. The speed of 
 ', solution_md = '**Answer: (B) 2673 rpm.**
 
 ### The idea
-$K$ from no load, current from the torque, then take off the drop.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+A permanent magnet has a constant flux. So $K$ is a fixed number of this motor, at every voltage.
 
 ### This question, step by step
-1. $K = \dfrac{120}{628.3} = 0.191$
-2. $I = \dfrac{0.5}{0.191} = 2.62$ A, drop 6.5 V
-3. $E = 53.5$ V: $6000\cdot\dfrac{53.5}{120} = 2673$. Option **(B)**.
+1. No load, no losses: no current. So $E = 120$ V at 6000 rpm.
+2. $\omega = 6000\times\dfrac{2\pi}{60} = 628.3$ rad/s. $K = \dfrac{120}{628.3} = 0.191$.
+3. Torque 0.5 N·m needs $I = \dfrac{0.5}{0.191} = 2.62$ A.
+4. At 60 V: $E = 60 - 2.62\times2.5 = 53.45$ V.
+5. $N = 6000\times\dfrac{53.45}{120} = $ **2673 rpm**, option **(B)**.
 
 ### Why not the others
-- **(A) 3000** forgets the load. The great trap.
-- **(D)** at 120 V nearly. **(C)** half the drop.
+- **(A) 3000** takes half of the voltage, half of the speed. This is the main trap. It forgets that the load needs current, and the current costs 6.5 V.
+- **(C) 2836** has only half of this drop, 3.3 V.
+- **(D) 5346** is twice the right value: as if the no-load voltage were 60 V.
+
+At 120 V the same torque would cost the same 6.5 V. The speed would fall by the same 327 rpm. So a dc motor has parallel lines for different voltages.
 
 ```remember
-**50 rpm per volt here.** So 53.45 V: 2673.
+Torque → current → drop → **E** → speed. Always in this order.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26028,16 +26377,27 @@ transformer reactance (in ohms) referred to each phase of the L.V. delta-connect
 ', '**Answer: (B) 19.6.**
 
 ### The idea
-In the delta each winding has the full 33 kV and a third of the power. So its base impedance is three times $\dfrac{33^2}{20}$.
+A per-unit value is a share of the **base impedance**. In a **delta** each winding has the full line voltage across it, but only a third of the total MVA.
 
-### This question
-$\dfrac{33^2}{20/3} = 163.4\ \Omega$; $\cdot0.12 = 19.6$. Option **(B)**.
+```formula
+base impedance of one delta winding: $\dfrac{\text{kV}_{line}^2}{\text{MVA}/3} = \dfrac{3\,\text{kV}_{line}^2}{\text{MVA}}$
+```
+
+### This question, step by step
+1. Base impedance of one delta winding: $\dfrac{3\times33^2}{20} = \dfrac{3267}{20} = 163.35$ Ω.
+2. $X = 0.12\times163.35 = $ **19.6 Ω**, option **(B)**.
+
+### Check
+The equal star: $\dfrac{33^2}{20} = 54.45$ Ω, and 12% of it is 6.53 Ω. A delta has three times the impedance of its equal star: $3\times6.53 = 19.6$ ✓.
 
 ### Why not the others
-6.53 (as a star) would be the great trap. **(A)**, **(C)**, **(D)** no.
+- The star value 6.5 is not among the options. So the word "each phase of the delta-connected side" decides. In another paper 6.5 could be there, as the main trap.
+- **(C) 18.5** and **(D) 8.7** come from no clear step. (D) is near to 163.35 × 0.12 with a slip.
+
+The star side has no such problem: there the winding gets $\dfrac{220}{\sqrt3}$ kV and a third of the MVA. The threes cancel, and $\dfrac{220^2}{20}$ is right directly.
 
 ```remember
-**Delta winding: 3 × star value.** Read: *phase of the delta side*.
+Ohms **per delta winding**: 3 × kV²/MVA. Per star phase: kV²/MVA.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26046,16 +26406,27 @@ transformer reactance (in ohms) referred to each phase of the L.V. delta-connect
 ', solution_md = '**Answer: (B) 19.6.**
 
 ### The idea
-In the delta each winding has the full 33 kV and a third of the power. So its base impedance is three times $\dfrac{33^2}{20}$.
+A per-unit value is a share of the **base impedance**. In a **delta** each winding has the full line voltage across it, but only a third of the total MVA.
 
-### This question
-$\dfrac{33^2}{20/3} = 163.4\ \Omega$; $\cdot0.12 = 19.6$. Option **(B)**.
+```formula
+base impedance of one delta winding: $\dfrac{\text{kV}_{line}^2}{\text{MVA}/3} = \dfrac{3\,\text{kV}_{line}^2}{\text{MVA}}$
+```
+
+### This question, step by step
+1. Base impedance of one delta winding: $\dfrac{3\times33^2}{20} = \dfrac{3267}{20} = 163.35$ Ω.
+2. $X = 0.12\times163.35 = $ **19.6 Ω**, option **(B)**.
+
+### Check
+The equal star: $\dfrac{33^2}{20} = 54.45$ Ω, and 12% of it is 6.53 Ω. A delta has three times the impedance of its equal star: $3\times6.53 = 19.6$ ✓.
 
 ### Why not the others
-6.53 (as a star) would be the great trap. **(A)**, **(C)**, **(D)** no.
+- The star value 6.5 is not among the options. So the word "each phase of the delta-connected side" decides. In another paper 6.5 could be there, as the main trap.
+- **(C) 18.5** and **(D) 8.7** come from no clear step. (D) is near to 163.35 × 0.12 with a slip.
+
+The star side has no such problem: there the winding gets $\dfrac{220}{\sqrt3}$ kV and a third of the MVA. The threes cancel, and $\dfrac{220^2}{20}$ is right directly.
 
 ```remember
-**Delta winding: 3 × star value.** Read: *phase of the delta side*.
+Ohms **per delta winding**: 3 × kV²/MVA. Per star phase: kV²/MVA.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26812,17 +27183,29 @@ thyristor is 120°, the extinction angle will be
 ', '**Answer: (A) 240°.**
 
 ### The idea
-In a pure coil the current is gone when the negative area is as large as the positive one was. The sine is a mirror about 180°.
+In a pure coil the current grows as long as the voltage is positive. When the voltage turns negative, the current goes down again. It is zero when the negative area is as large as the positive one was.
 
-### This question
-60° before 180, so 60° after: 240°. Option **(A)**.
+```formula
+$$i = \frac{V_m}{\omega L}(\cos\alpha - \cos\omega t)$$
+```
+
+### This question, step by step
+1. Firing at 120°. From 120° to 180° the voltage is positive: the current grows.
+2. From 180° on it falls. By symmetry it needs just as long: another 60°.
+3. $180^\circ + 60^\circ = $ **240°**, option **(A)**.
+
+### Check
+$\cos240^\circ = -0.5 = \cos120^\circ$ ✓, so $i = 0$.
+
+In general: extinction at $360^\circ - \alpha$.
 
 ### Why not the others
-- **(B) 180** a resistor. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 180°** is right for a **resistor**. This is the main trap: "when the voltage is zero, the current is zero". In a coil the current is just at its highest then.
+- **(D) 120°** is the firing angle.
+- **(C) 200°** would be possible with a mixture of R and L.
 
 ```remember
-**Pure L: β = 360° − α.**
+Pure coil: the current is **symmetrical about 180°**. It stops at 360° − α.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26831,17 +27214,29 @@ thyristor is 120°, the extinction angle will be
 ', solution_md = '**Answer: (A) 240°.**
 
 ### The idea
-In a pure coil the current is gone when the negative area is as large as the positive one was. The sine is a mirror about 180°.
+In a pure coil the current grows as long as the voltage is positive. When the voltage turns negative, the current goes down again. It is zero when the negative area is as large as the positive one was.
 
-### This question
-60° before 180, so 60° after: 240°. Option **(A)**.
+```formula
+$$i = \frac{V_m}{\omega L}(\cos\alpha - \cos\omega t)$$
+```
+
+### This question, step by step
+1. Firing at 120°. From 120° to 180° the voltage is positive: the current grows.
+2. From 180° on it falls. By symmetry it needs just as long: another 60°.
+3. $180^\circ + 60^\circ = $ **240°**, option **(A)**.
+
+### Check
+$\cos240^\circ = -0.5 = \cos120^\circ$ ✓, so $i = 0$.
+
+In general: extinction at $360^\circ - \alpha$.
 
 ### Why not the others
-- **(B) 180** a resistor. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 180°** is right for a **resistor**. This is the main trap: "when the voltage is zero, the current is zero". In a coil the current is just at its highest then.
+- **(D) 120°** is the firing angle.
+- **(C) 200°** would be possible with a mixture of R and L.
 
 ```remember
-**Pure L: β = 360° − α.**
+Pure coil: the current is **symmetrical about 180°**. It stops at 360° − α.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27068,38 +27463,66 @@ $v = \dfrac QC = \dfrac5Cu(t)$. Option **(D)**.
     VALUES (subj, tid, 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is', 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is
 
 ![A triangular wave f(t): it is +1 at t = 0 and t = 2, and -1 at t = -1, 1 and 3, with straight lines in between (period 2)](fig:q-gate2002-1-2)
-', '**Answer: (C) cosines only: $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
+', '**Answer: (C) $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
 
 ### The idea
-Look into the mirror at $t = 0$: left looks like right. Even. Such a function can only be built from even bricks: cosines.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
 
-### This question
-A, B, D all contain sines. Only **(C)** is left.
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+So no integral is needed. Look at the figure: the wave has its peak at $t = 0$, and left and right look the same.
+
+### This question, step by step
+1. Mirror image about the vertical axis: **even**. Only cosines.
+2. Options (A), (B) and (D) contain sines. They fall.
+3. **(C)** is left.
+
+### Check
+At $t = 0$ all cosines are 1: $\dfrac{8}{\pi^2}\left(1 + \frac19 + \frac{1}{25} + \dots\right) = \dfrac{8}{\pi^2}\times\dfrac{\pi^2}{8} = 1$ ✓, just the peak in the figure.
 
 ### Why not the others
-**(A)** is the same triangle shifted by a quarter (then odd). The trap: right numbers, wrong bricks.
+- **(A)** only sines: that is the same triangle, but beginning at zero. It is the main trap: the numbers $1, \frac19, \frac{1}{25}$ are right, only the starting point is different.
+- **(B)** and **(D)** mix sines and cosines. A wave with a clean symmetry never does that.
+
+Two more things to know: the harmonics of a **triangle** fall with $\dfrac{1}{n^2}$, very quickly. Those of a **square** wave only with $\dfrac1n$, because of its jumps.
 
 ```remember
-**Check at $t=0$:** $\dfrac{8}{\pi^2}\left(1+\dfrac19+\dfrac1{25}+\ldots\right) = 1$ ✓. Triangle: $\dfrac1{n^2}$. Square: $\dfrac1n$.
+Peak at zero, mirror image: **cosines**. Triangle 1/n², square 1/n.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is'), stem_md = 'Fourier Series for the waveform, f(t) shown in Fig.1.2 is
 
 ![A triangular wave f(t): it is +1 at t = 0 and t = 2, and -1 at t = -1, 1 and 3, with straight lines in between (period 2)](fig:q-gate2002-1-2)
-', solution_md = '**Answer: (C) cosines only: $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
+', solution_md = '**Answer: (C) $\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$.**
 
 ### The idea
-Look into the mirror at $t = 0$: left looks like right. Even. Such a function can only be built from even bricks: cosines.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
 
-### This question
-A, B, D all contain sines. Only **(C)** is left.
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+So no integral is needed. Look at the figure: the wave has its peak at $t = 0$, and left and right look the same.
+
+### This question, step by step
+1. Mirror image about the vertical axis: **even**. Only cosines.
+2. Options (A), (B) and (D) contain sines. They fall.
+3. **(C)** is left.
+
+### Check
+At $t = 0$ all cosines are 1: $\dfrac{8}{\pi^2}\left(1 + \frac19 + \frac{1}{25} + \dots\right) = \dfrac{8}{\pi^2}\times\dfrac{\pi^2}{8} = 1$ ✓, just the peak in the figure.
 
 ### Why not the others
-**(A)** is the same triangle shifted by a quarter (then odd). The trap: right numbers, wrong bricks.
+- **(A)** only sines: that is the same triangle, but beginning at zero. It is the main trap: the numbers $1, \frac19, \frac{1}{25}$ are right, only the starting point is different.
+- **(B)** and **(D)** mix sines and cosines. A wave with a clean symmetry never does that.
+
+Two more things to know: the harmonics of a **triangle** fall with $\dfrac{1}{n^2}$, very quickly. Those of a **square** wave only with $\dfrac1n$, because of its jumps.
 
 ```remember
-**Check at $t=0$:** $\dfrac{8}{\pi^2}\left(1+\dfrac19+\dfrac1{25}+\ldots\right) = 1$ ✓. Triangle: $\dfrac1{n^2}$. Square: $\dfrac1n$.
+Peak at zero, mirror image: **cosines**. Triangle 1/n², square 1/n.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27150,17 +27573,23 @@ characteristic of this motor will be approximately represented by which curve of
 ', '**Answer: (B) Curve B.**
 
 ### The idea
-Overloaded: much current, iron is full. Then the flux no longer grows: the series motor behaves like a **shunt** motor.
+A series motor is known for its steep falling curve. Where does the curve come from? With more load the current rises, and with it the **flux**. A stronger flux makes the motor slower.
 
-### This question
-Speed falls only slightly, in a straight line: option **(B)**.
+But the iron can carry only so much flux. When it is **saturated**, more current no longer brings more flux. Then the flux is nearly constant. And a motor with constant flux is just like a **shunt** motor.
+
+### This question, step by step
+1. Overloaded: a large current. The iron is full, φ is constant.
+2. $T = K\phi I$: the torque grows in proportion to the current.
+3. $N = \dfrac{V - IR}{K\phi}$: only the small drop $IR$ makes the speed fall.
+4. So: a **straight line, falling slightly**. This is curve B, option **(B)**.
 
 ### Why not the others
-- **(C)** the usual series curve, unsaturated. The great trap: read *saturated*.
-- **(A)**, **(D)** nonsense.
+- **(C)** the falling **curve** is the series motor at normal load, unsaturated. This is the main trap. The word "saturated" in the question changes the answer.
+- **(A)** speed rising with torque would be a very unstable motor.
+- **(D)** constant torque at any speed fits no simple dc motor on a fixed voltage.
 
 ```remember
-**Series: small load → $N\propto\dfrac{1}{\sqrt T}$; large load → straight line.**
+Unsaturated series motor: **curve**. Saturated: like a **shunt** motor, a line.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27171,17 +27600,23 @@ characteristic of this motor will be approximately represented by which curve of
 ', solution_md = '**Answer: (B) Curve B.**
 
 ### The idea
-Overloaded: much current, iron is full. Then the flux no longer grows: the series motor behaves like a **shunt** motor.
+A series motor is known for its steep falling curve. Where does the curve come from? With more load the current rises, and with it the **flux**. A stronger flux makes the motor slower.
 
-### This question
-Speed falls only slightly, in a straight line: option **(B)**.
+But the iron can carry only so much flux. When it is **saturated**, more current no longer brings more flux. Then the flux is nearly constant. And a motor with constant flux is just like a **shunt** motor.
+
+### This question, step by step
+1. Overloaded: a large current. The iron is full, φ is constant.
+2. $T = K\phi I$: the torque grows in proportion to the current.
+3. $N = \dfrac{V - IR}{K\phi}$: only the small drop $IR$ makes the speed fall.
+4. So: a **straight line, falling slightly**. This is curve B, option **(B)**.
 
 ### Why not the others
-- **(C)** the usual series curve, unsaturated. The great trap: read *saturated*.
-- **(A)**, **(D)** nonsense.
+- **(C)** the falling **curve** is the series motor at normal load, unsaturated. This is the main trap. The word "saturated" in the question changes the answer.
+- **(A)** speed rising with torque would be a very unstable motor.
+- **(D)** constant torque at any speed fits no simple dc motor on a fixed voltage.
 
 ```remember
-**Series: small load → $N\propto\dfrac{1}{\sqrt T}$; large load → straight line.**
+Unsaturated series motor: **curve**. Saturated: like a **shunt** motor, a line.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27229,20 +27664,26 @@ will be
 ', '**Answer: (B) 400 V.**
 
 ### The idea
-Walk round the loop with your finger and add each winding with its sign.
+Three windings on one core, all wound in the same direction. So their upper ends are all positive at the same moment. Now walk along the wires from one end of the voltmeter to the other. Going **up** through a winding adds its voltage, going **down** subtracts it.
 
 ### This question, step by step
-1. Up the 400 V winding: +400
-2. Down the first 200 V winding: −200
-3. Up the second: +200
-4. 400 V. Option **(B)**.
+1. Start at the bottom of the 400 V winding. Up through it: +400 V.
+2. The wire leads to the top of the first 200 V winding. Down through it: −200 V.
+3. The two bottoms are joined. Up through the second 200 V winding: +200 V.
+4. Voltmeter: $400 - 200 + 200 = $ **400 V**, option **(B)**.
+
+### Check
+The two 200 V windings are joined bottom to bottom. So they work against each other and cancel ✓.
 
 ### Why not the others
-- **(D) 800** adds all. The great trap.
-- **(C)**, **(A)** one or both with the wrong sign.
+- **(D) 800 V** adds all three. This is the main trap. It would be right if the bottom of the first were joined to the **top** of the second, and so on.
+- **(C) 600 V** adds one of them.
+- **(A) 0 V** subtracts both.
+
+(The figure has no dots. So we take the windings as they are drawn, all in the same direction.)
 
 ```remember
-**Wound the same way: all tops are plus together.** Down = minus.
+Walk the loop: **up +, down −**. Bottom to bottom: they cancel.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q1.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27253,20 +27694,26 @@ will be
 ', solution_md = '**Answer: (B) 400 V.**
 
 ### The idea
-Walk round the loop with your finger and add each winding with its sign.
+Three windings on one core, all wound in the same direction. So their upper ends are all positive at the same moment. Now walk along the wires from one end of the voltmeter to the other. Going **up** through a winding adds its voltage, going **down** subtracts it.
 
 ### This question, step by step
-1. Up the 400 V winding: +400
-2. Down the first 200 V winding: −200
-3. Up the second: +200
-4. 400 V. Option **(B)**.
+1. Start at the bottom of the 400 V winding. Up through it: +400 V.
+2. The wire leads to the top of the first 200 V winding. Down through it: −200 V.
+3. The two bottoms are joined. Up through the second 200 V winding: +200 V.
+4. Voltmeter: $400 - 200 + 200 = $ **400 V**, option **(B)**.
+
+### Check
+The two 200 V windings are joined bottom to bottom. So they work against each other and cancel ✓.
 
 ### Why not the others
-- **(D) 800** adds all. The great trap.
-- **(C)**, **(A)** one or both with the wrong sign.
+- **(D) 800 V** adds all three. This is the main trap. It would be right if the bottom of the first were joined to the **top** of the second, and so on.
+- **(C) 600 V** adds one of them.
+- **(A) 0 V** subtracts both.
+
+(The figure has no dots. So we take the windings as they are drawn, all in the same direction.)
 
 ```remember
-**Wound the same way: all tops are plus together.** Down = minus.
+Walk the loop: **up +, down −**. Bottom to bottom: they cancel.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27992,7 +28439,7 @@ R1 longer than R2: only option **(A)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '1.19'), ('GATE-1993', '6.4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg2-convolution' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q1.19: unknown topic sg2-convolution'; END IF;
@@ -28067,6 +28514,7 @@ Read carefully what is given: **impulse** response → just convolve. **Step** r
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.4', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{d}{dt}\left[\displaystyle\int_0^t s(t - \tau)u(\tau)\,d\tau\right]$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -29107,38 +29555,54 @@ $Q\propto\sin\alpha$: largest at the largest α: 30°. Option **(B)**.
     VALUES (subj, tid, 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a load flow study on this system. While...', 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a
 load flow study on this system. While entering the network data, the tie-line data (connectivity and parameters) is
 inadvertently left out. If the load flow program is run with this incomplete data
-', '**Answer: (D) will not converge if only one slack bus is specified.**
+', '**Answer: (D) the load-flow will not converge if only one slack bus is specified.**
 
 ### The idea
-Without the tie line there are two islands. Each island needs its own balance and its own zero for the angle. One slack can serve only one.
+A slack bus has two jobs. It gives the angle zero, and it covers what is missing, the losses. It can do both only for buses that are **connected** with it.
 
-### This question
-Option **(D)**.
+Without the tie line the network falls into two islands.
+
+### This question, step by step
+1. The island with the slack bus can be calculated.
+2. The other island has no slack. Its given powers do not balance: the losses are missing. And no angle is fixed. All angles could be shifted together, there is no definite solution.
+3. In the program this shows as a matrix that cannot be inverted. The calculation **does not converge**, wherever the single slack bus lies.
+4. Option **(D)**.
 
 ### Why not the others
-**(C)** the great trap: one area works, but the **whole** run does not. **(A)**, **(B)** no.
+- **(C)** "either area" is the main trap. It would be right if the tie line were there.
+- **(A)** and **(B)** prefer one area. But the problem is the same on both sides.
+
+In practice this is a useful hint: if a load flow does not converge, first check whether some bus or some part hangs in the air, because of a forgotten line or an open switch.
 
 ```remember
-**One slack per island.**
+Each island needs its **own** slack bus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a load flow study on this system. While...'), stem_md = 'A power system consists of 2 areas (Area 1 and Area 2) connected by a single tie line. It is required to carry out a
 load flow study on this system. While entering the network data, the tie-line data (connectivity and parameters) is
 inadvertently left out. If the load flow program is run with this incomplete data
-', solution_md = '**Answer: (D) will not converge if only one slack bus is specified.**
+', solution_md = '**Answer: (D) the load-flow will not converge if only one slack bus is specified.**
 
 ### The idea
-Without the tie line there are two islands. Each island needs its own balance and its own zero for the angle. One slack can serve only one.
+A slack bus has two jobs. It gives the angle zero, and it covers what is missing, the losses. It can do both only for buses that are **connected** with it.
 
-### This question
-Option **(D)**.
+Without the tie line the network falls into two islands.
+
+### This question, step by step
+1. The island with the slack bus can be calculated.
+2. The other island has no slack. Its given powers do not balance: the losses are missing. And no angle is fixed. All angles could be shifted together, there is no definite solution.
+3. In the program this shows as a matrix that cannot be inverted. The calculation **does not converge**, wherever the single slack bus lies.
+4. Option **(D)**.
 
 ### Why not the others
-**(C)** the great trap: one area works, but the **whole** run does not. **(A)**, **(B)** no.
+- **(C)** "either area" is the main trap. It would be right if the tie line were there.
+- **(A)** and **(B)** prefer one area. But the problem is the same on both sides.
+
+In practice this is a useful hint: if a load flow does not converge, first check whether some bus or some part hangs in the air, because of a forgotten line or an open switch.
 
 ```remember
-**One slack per island.**
+Each island needs its **own** slack bus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29169,17 +29633,26 @@ transmission line is
 ', '**Answer: (A) 9.8 pu.**
 
 ### The idea
-Holding the middle fast cuts the line into two halves, each with half the reactance and its own 90°.
+The longer the line, the less power it can carry, because $P_{max} = V^2/X$. If the voltage is held up in the **middle**, the line works like two short lines one after the other. Each has only half of the reactance.
 
-### This question
-$\dfrac{1\cdot0.98}{0.1} = 9.8$. Option **(A)**.
+```formula
+$$P_{max} = \frac{V_1\,V_m}{X/2}$$
+```
+
+### This question, step by step
+1. Each half has $\dfrac{0.2}{2} = 0.1$ per unit.
+2. First half: from 1.0 to 0.98: $P_{max} = \dfrac{1.0\times0.98}{0.1} = 9.8$.
+3. The second half is the same. The same power flows through both. So the limit is **9.8 per unit**, option **(A)**.
 
 ### Why not the others
-- **(D) 5** without the middle support. **(B) 4.9** with 0.98 on the whole line. The great traps.
-- **(C)** adds the halves: they lie in a row.
+- **(D) 5** is $\dfrac{1\times1}{0.2}$: the line without help in the middle. This is the main trap.
+- **(B) 4.9** uses 0.98, but the full reactance.
+- **(C) 19.6** adds the two halves. But they are in **series**: the same power passes through both, one after the other.
+
+So the support in the middle nearly doubles the limit. Between the two ends the angle can now be up to 180°, 90° for each half. The device in the middle is an SVC or a synchronous condenser. It gives only reactive power, no active.
 
 ```remember
-**Support in the middle: twice the power.** That is what a STATCOM is for.
+Voltage held in the middle: **half the X, twice the power**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29190,17 +29663,26 @@ transmission line is
 ', solution_md = '**Answer: (A) 9.8 pu.**
 
 ### The idea
-Holding the middle fast cuts the line into two halves, each with half the reactance and its own 90°.
+The longer the line, the less power it can carry, because $P_{max} = V^2/X$. If the voltage is held up in the **middle**, the line works like two short lines one after the other. Each has only half of the reactance.
 
-### This question
-$\dfrac{1\cdot0.98}{0.1} = 9.8$. Option **(A)**.
+```formula
+$$P_{max} = \frac{V_1\,V_m}{X/2}$$
+```
+
+### This question, step by step
+1. Each half has $\dfrac{0.2}{2} = 0.1$ per unit.
+2. First half: from 1.0 to 0.98: $P_{max} = \dfrac{1.0\times0.98}{0.1} = 9.8$.
+3. The second half is the same. The same power flows through both. So the limit is **9.8 per unit**, option **(A)**.
 
 ### Why not the others
-- **(D) 5** without the middle support. **(B) 4.9** with 0.98 on the whole line. The great traps.
-- **(C)** adds the halves: they lie in a row.
+- **(D) 5** is $\dfrac{1\times1}{0.2}$: the line without help in the middle. This is the main trap.
+- **(B) 4.9** uses 0.98, but the full reactance.
+- **(C) 19.6** adds the two halves. But they are in **series**: the same power passes through both, one after the other.
+
+So the support in the middle nearly doubles the limit. Between the two ends the angle can now be up to 180°, 90° for each half. The device in the middle is an SVC or a synchronous condenser. It gives only reactive power, no active.
 
 ```remember
-**Support in the middle: twice the power.** That is what a STATCOM is for.
+Voltage held in the middle: **half the X, twice the power**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29211,121 +29693,6 @@ $\dfrac{1\cdot0.98}{0.1} = 9.8$. Option **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '19.6 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.17';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct7-model' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.17: unknown topic ct7-model'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.17: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the following statements is true?', 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
-following statements is true?
-', '**Answer: (B) The system is uncontrollable but unstable.**
-
-### The idea
-Two questions, and they have nothing to do with each other:
-
-**1. Stable?** Does the system calm down by itself? Look at the **eigenvalues** of A: all must be negative.
-
-**2. Controllable?** Can the input **reach** every state, directly or by way of another?
-
-Write the two equations out:
-- $\dot x_1 = 2x_1 + 3x_2 + u$
-- $\dot x_2 = 5x_2$
-
-![The input reaches x₁, but no road leads to x₂](fig:sol-gate2002-q2-17)
-
-### This question, step by step
-1. A has a zero below the diagonal → the eigenvalues stand on the diagonal: **2 and 5**. Both positive → **unstable**.
-2. In the second equation there is no $u$ and no $x_1$. $x_2$ does what it wants → **uncontrollable**.
-
-By the formula:
-
-```formula
-$$[B\;\;AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix} \quad\text{rank } 1 < 2$$
-```
-
-Option **(B)**.
-
-### Why not the others
-- **(A) controllable but unstable** is the main trap: $x_2$ acts on $x_1$ (the 3), and so one thinks they are joined. But the road goes only **from** $x_2$ **to** $x_1$, not back.
-- **(C)** and **(D)** "stable": the signs 2 and 5 are positive.
-
-This is the worst case: a state that runs away, and nobody can catch it.
-
-```remember
-Triangular A → eigenvalues on the **diagonal**. Controllable: rank of $[B\;AB]$ = n. A row of zeros → uncontrollable.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q2.17', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the following statements is true?'), stem_md = 'For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
-following statements is true?
-', solution_md = '**Answer: (B) The system is uncontrollable but unstable.**
-
-### The idea
-Two questions, and they have nothing to do with each other:
-
-**1. Stable?** Does the system calm down by itself? Look at the **eigenvalues** of A: all must be negative.
-
-**2. Controllable?** Can the input **reach** every state, directly or by way of another?
-
-Write the two equations out:
-- $\dot x_1 = 2x_1 + 3x_2 + u$
-- $\dot x_2 = 5x_2$
-
-![The input reaches x₁, but no road leads to x₂](fig:sol-gate2002-q2-17)
-
-### This question, step by step
-1. A has a zero below the diagonal → the eigenvalues stand on the diagonal: **2 and 5**. Both positive → **unstable**.
-2. In the second equation there is no $u$ and no $x_1$. $x_2$ does what it wants → **uncontrollable**.
-
-By the formula:
-
-```formula
-$$[B\;\;AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix} \quad\text{rank } 1 < 2$$
-```
-
-Option **(B)**.
-
-### Why not the others
-- **(A) controllable but unstable** is the main trap: $x_2$ acts on $x_1$ (the 3), and so one thinks they are joined. But the road goes only **from** $x_2$ **to** $x_1$, not back.
-- **(C)** and **(D)** "stable": the signs 2 and 5 are positive.
-
-This is the worst case: a state that runs away, and nobody can catch it.
-
-```remember
-Triangular A → eigenvalues on the **diagonal**. Controllable: rank of $[B\;AB]$ = n. A row of zeros → uncontrollable.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.17', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The system is controllable but unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The system is uncontrollable but unstable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The system is controllable but stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The system is uncontrollable but stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2002-q2-17', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
-<text x="30.0" y="40.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">u</text>
-<line x1="42.0" y1="40.0" x2="91.0" y2="40.0" stroke="#e5484d" stroke-width="3"/><polygon points="100.0,40.0 91.0,44.0 91.0,36.0" fill="#e5484d"/>
-<rect x="102.0" y="20.0" width="96.0" height="40.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="150.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₁: grows, 2</text>
-<rect x="102.0" y="90.0" width="96.0" height="40.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
-<text x="150.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₂: grows, 5</text>
-<line x1="150.0" y1="90.0" x2="150.0" y2="71.0" stroke="currentColor" stroke-width="2.6"/><polygon points="150.0,62.0 154.1,71.0 145.9,71.0" fill="currentColor"/>
-<text x="162.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
-<line x1="61.0" y1="101.0" x2="79.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/><line x1="61.0" y1="119.0" x2="79.0" y2="101.0" stroke="#e5484d" stroke-width="2.4"/>
-<line x1="42.0" y1="48.0" x2="98.0" y2="104.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="225.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">the input reaches x₁</text>
-<text x="225.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">no way from u to x₂</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q2.20';
   IF qid IS NULL THEN
@@ -29417,7 +29784,7 @@ $$x(t) = b\,e^{at}$$
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.21')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.21'), ('EIPED-2024', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct7-model' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2002-q2.21: unknown topic ct7-model'; END IF;
@@ -29506,6 +29873,7 @@ Triangular (or diagonal) matrix: read the diagonal. And always: sum of eigenvalu
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '52', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0, 0, 0, 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1, 1, 1, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -29530,17 +29898,28 @@ where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor
 ', '**Answer: (C) 400 W.**
 
 ### The idea
-200 is the **peak** here. Heat goes with the rms.
+A bridge rectifier only turns the negative half-waves upwards. Squaring removes the sign anyway, so the **rms** value stays the same as that of the ac supply. For the heat in a resistor only the rms value counts:
 
-### This question
-$\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
+```formula
+$$P = \frac{V_{rms}^2}{R}$$
+```
+
+Here take care: $200\sin\omega t$ gives the **peak** value.
+
+### This question, step by step
+1. $V_{rms} = \dfrac{200}{\sqrt2} = 141.4$ V.
+2. $V_{rms}^2 = \dfrac{200^2}{2} = 20\,000$. (No root needed!)
+3. $P = \dfrac{20\,000}{50} = $ **400 W**, option **(C)**.
 
 ### Why not the others
-- **(D) 800** takes 200 as rms. The great trap.
-- **(A)**, **(B)** with means.
+- **(D) 800 W** takes 200 V as rms. This is the main trap. Compare: "a 200 V supply" is rms, "$200\sin\omega t$" is a peak.
+- **(A)** $\dfrac{3200}{\pi}$ W comes from the average value $\dfrac{400}{\pi}$, with a slip: correctly squared it would be $\dfrac{3200}{\pi^2} = 324$ W, only the dc part.
+- **(B)** $\dfrac{400}{\pi}$ is the average voltage in volts, not a power.
+
+The dc part is 324 W, the ripple 76 W. Together 400 ✓.
 
 ```remember
-**200 sin ωt: peak. 200 V AC: rms.**
+A formula with **sin** shows the peak. Then $P = \dfrac{V_m^2}{2R}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29549,17 +29928,28 @@ where $\omega = 2\pi \times 50$ rad/s. The power dissipated in the load resistor
 ', solution_md = '**Answer: (C) 400 W.**
 
 ### The idea
-200 is the **peak** here. Heat goes with the rms.
+A bridge rectifier only turns the negative half-waves upwards. Squaring removes the sign anyway, so the **rms** value stays the same as that of the ac supply. For the heat in a resistor only the rms value counts:
 
-### This question
-$\dfrac{(200/\sqrt2)^2}{50} = 400$ W. Option **(C)**.
+```formula
+$$P = \frac{V_{rms}^2}{R}$$
+```
+
+Here take care: $200\sin\omega t$ gives the **peak** value.
+
+### This question, step by step
+1. $V_{rms} = \dfrac{200}{\sqrt2} = 141.4$ V.
+2. $V_{rms}^2 = \dfrac{200^2}{2} = 20\,000$. (No root needed!)
+3. $P = \dfrac{20\,000}{50} = $ **400 W**, option **(C)**.
 
 ### Why not the others
-- **(D) 800** takes 200 as rms. The great trap.
-- **(A)**, **(B)** with means.
+- **(D) 800 W** takes 200 V as rms. This is the main trap. Compare: "a 200 V supply" is rms, "$200\sin\omega t$" is a peak.
+- **(A)** $\dfrac{3200}{\pi}$ W comes from the average value $\dfrac{400}{\pi}$, with a slip: correctly squared it would be $\dfrac{3200}{\pi^2} = 324$ W, only the dc part.
+- **(B)** $\dfrac{400}{\pi}$ is the average voltage in volts, not a power.
+
+The dc part is 324 W, the ripple 76 W. Together 400 ✓.
 
 ```remember
-**200 sin ωt: peak. 200 V AC: rms.**
+A formula with **sin** shows the peak. Then $P = \dfrac{V_m^2}{2R}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30659,17 +31049,41 @@ Newton-Raphson Jacobian matrix is
 ', '**Answer: (D) 554 × 554.**
 
 ### The idea
-Two per bus, except: slack none, voltage-held buses only one. Who holds the voltage? Generators and buses with **adjustable** Q. Fixed capacitors hold nothing.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-PV: $19+25 = 44$; $2\cdot299-44 = 554$. Option **(D)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+First sort the 300 buses. The question hides the kinds a little.
+
+- **Reactive power support** (for example a synchronous condenser): the bus can hold its voltage. So PV.
+- **Fixed shunt capacitor**: it cannot be controlled. It gives what it gives. So the bus stays PQ.
+
+### This question, step by step
+1. One of the 20 generator buses is the slack. The other 19 are PV.
+2. The 25 buses with support are PV, too. PV together: 44.
+3. PQ: $300 - 1 - 44 = 255$.
+4. Size: $2\times255 + 44 = $ **554**, option **(D)**.
+
+### Check
+Or: $2\times299 - 44 = 598 - 44 = 554$ ✓.
 
 ### Why not the others
-- **(A) 553** forgets that one generator is the slack. The great trap.
-- **(B) 540** counts the fixed capacitors too nearly. **(C)** no.
+- **(A) 553** counts all 20 generator buses as PV and still removes a slack: 45 PV. This is the main trap.
+- **(C) 555** removes one too few.
+- **(B) 540** also takes the 15 capacitor buses as PV, about $554 - 15 = 539$, with a further slip of one.
+
+The four options lie so close together that each bus must be counted right.
 
 ```remember
-**Fixed capacitor = PQ. Controlled = PV.**
+"Support" = controllable = **PV**. "Fixed" = **PQ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30680,17 +31094,41 @@ Newton-Raphson Jacobian matrix is
 ', solution_md = '**Answer: (D) 554 × 554.**
 
 ### The idea
-Two per bus, except: slack none, voltage-held buses only one. Who holds the voltage? Generators and buses with **adjustable** Q. Fixed capacitors hold nothing.
+In the Newton-Raphson load flow each unknown needs one equation. Look at each kind of bus:
 
-### This question
-PV: $19+25 = 44$; $2\cdot299-44 = 554$. Option **(D)**.
+| Bus | Unknown | Equations |
+|---|---|---|
+| slack | nothing (V and δ given) | 0 |
+| PV (holds its voltage) | δ | 1 |
+| PQ (load) | δ and V | 2 |
+
+```formula
+size $= (N - 1) + N_{PQ} = 2N_{PQ} + N_{PV}$
+```
+
+First sort the 300 buses. The question hides the kinds a little.
+
+- **Reactive power support** (for example a synchronous condenser): the bus can hold its voltage. So PV.
+- **Fixed shunt capacitor**: it cannot be controlled. It gives what it gives. So the bus stays PQ.
+
+### This question, step by step
+1. One of the 20 generator buses is the slack. The other 19 are PV.
+2. The 25 buses with support are PV, too. PV together: 44.
+3. PQ: $300 - 1 - 44 = 255$.
+4. Size: $2\times255 + 44 = $ **554**, option **(D)**.
+
+### Check
+Or: $2\times299 - 44 = 598 - 44 = 554$ ✓.
 
 ### Why not the others
-- **(A) 553** forgets that one generator is the slack. The great trap.
-- **(B) 540** counts the fixed capacitors too nearly. **(C)** no.
+- **(A) 553** counts all 20 generator buses as PV and still removes a slack: 45 PV. This is the main trap.
+- **(C) 555** removes one too few.
+- **(B) 540** also takes the 15 capacitor buses as PV, about $554 - 15 = 539$, with a further slip of one.
+
+The four options lie so close together that each bus must be counted right.
 
 ```remember
-**Fixed capacitor = PQ. Controlled = PV.**
+"Support" = controllable = **PV**. "Fixed" = **PQ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31125,17 +31563,28 @@ realize the sum S?
 ', '**Answer: (C) $I_0 = I_3 = C_{in}$; $I_1 = I_2 = \overline{C_{in}}$.**
 
 ### The idea
-The sum is 1 for an odd number of ones. P and Q choose the input; what is left depends on the carry.
+A **multiplexer** (MUX) is a switch with many inputs and one output. The select bits say which input is connected. So it can also work as a truth table: give the select lines to the variables, and put at each input the value that the function should have there.
 
-### This question
-P = Q: the carry itself. P ≠ Q: its opposite. Option **(C)**.
+A full adder has three inputs, but a 4-to-1 MUX has only two select lines. So the third variable, $C_{in}$, goes to the inputs. For each pair P, Q ask: does the sum follow $C_{in}$, or is it the opposite?
+
+### This question, step by step
+The sum is 1 when the number of 1s is **odd**: $S = P\oplus Q\oplus C_{in}$.
+
+1. PQ = 00: only $C_{in}$ counts. $S = C_{in}$, so $I_0 = C_{in}$.
+2. PQ = 01: there is already one 1. $S = \overline{C_{in}}$, so $I_1 = \overline{C_{in}}$.
+3. PQ = 10: the same, $I_2 = \overline{C_{in}}$.
+4. PQ = 11: two 1s, even. $S = C_{in}$, so $I_3 = C_{in}$.
+5. Option **(C)**.
+
+### Check
+P = Q = C = 1: $1 + 1 + 1 = 3 = 11$ in binary, sum bit 1. $I_3 = C_{in} = 1$ ✓.
 
 ### Why not the others
-- **(D)** just the other way round. The great trap.
-- **(A)**, **(B)** depend on P only.
+- **(D)** is (C) with everything inverted. This is the main trap. Test 000: the sum must be 0, but (D) gives 1.
+- **(A)** and **(B)** would give $P\oplus C_{in}$ or its opposite: Q would play no part.
 
 ```remember
-**Any function of n + 1 variables fits a MUX with n select lines.**
+Inputs of the MUX for an XOR: C, C̄, C̄, C. **Outer equal, inner inverted.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31147,17 +31596,28 @@ realize the sum S?
 ', solution_md = '**Answer: (C) $I_0 = I_3 = C_{in}$; $I_1 = I_2 = \overline{C_{in}}$.**
 
 ### The idea
-The sum is 1 for an odd number of ones. P and Q choose the input; what is left depends on the carry.
+A **multiplexer** (MUX) is a switch with many inputs and one output. The select bits say which input is connected. So it can also work as a truth table: give the select lines to the variables, and put at each input the value that the function should have there.
 
-### This question
-P = Q: the carry itself. P ≠ Q: its opposite. Option **(C)**.
+A full adder has three inputs, but a 4-to-1 MUX has only two select lines. So the third variable, $C_{in}$, goes to the inputs. For each pair P, Q ask: does the sum follow $C_{in}$, or is it the opposite?
+
+### This question, step by step
+The sum is 1 when the number of 1s is **odd**: $S = P\oplus Q\oplus C_{in}$.
+
+1. PQ = 00: only $C_{in}$ counts. $S = C_{in}$, so $I_0 = C_{in}$.
+2. PQ = 01: there is already one 1. $S = \overline{C_{in}}$, so $I_1 = \overline{C_{in}}$.
+3. PQ = 10: the same, $I_2 = \overline{C_{in}}$.
+4. PQ = 11: two 1s, even. $S = C_{in}$, so $I_3 = C_{in}$.
+5. Option **(C)**.
+
+### Check
+P = Q = C = 1: $1 + 1 + 1 = 3 = 11$ in binary, sum bit 1. $I_3 = C_{in} = 1$ ✓.
 
 ### Why not the others
-- **(D)** just the other way round. The great trap.
-- **(A)**, **(B)** depend on P only.
+- **(D)** is (C) with everything inverted. This is the main trap. Test 000: the sum must be 0, but (D) gives 1.
+- **(A)** and **(B)** would give $P\oplus C_{in}$ or its opposite: Q would play no part.
 
 ```remember
-**Any function of n + 1 variables fits a MUX with n select lines.**
+Inputs of the MUX for an XOR: C, C̄, C̄, C. **Outer equal, inner inverted.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31657,17 +32117,29 @@ load resistance is
 ', '**Answer: (C) 0.96.**
 
 ### The idea
-Same field, same shaft: both machines have the **same** EMF. The motor loses 0.02 on the way in, the generator another 0.02 on the way out.
+Two identical machines sit on one shaft. The motor drives, the generator loads it. They have the same speed and the same field, so they have the **same emf** $E$.
 
-### This question
-$1-0.02 = 0.98$; $0.98-0.02 = 0.96$; at current 1: $R = 0.96$. Option **(C)**.
+In the motor the current flows **into** the machine, so the voltage is higher than $E$. In the generator it flows **out**, so the voltage is lower than $E$:
+
+```formula
+motor: $V = E + I_aR_a$  ·  generator: $V = E - I_aR_a$
+```
+
+### This question, step by step
+1. Work in per unit. Motor: $V = 1$, $I_a = 1$. $E = 1 - 1\times0.02 = 0.98$.
+2. The generator has the same $E = 0.98$.
+3. Its terminal voltage: $0.98 - 0.02 = 0.96$.
+4. It gives rated current, 1 per unit. $R_L = \dfrac{0.96}{1} = $ **0.96**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.98** forgets the generator''s own drop. The great trap.
-- **(A)**, **(D)** no or three drops.
+- **(B) 0.98** forgets the drop in the second machine. This is the main trap. The current passes an armature resistance **twice**, once in each machine.
+- **(A) 1.0** forgets both drops.
+- **(D) 0.94** subtracts three times.
+
+The mechanical losses are neglected. But both have the same torque anyway, because the current and the field are the same.
 
 ```remember
-**Back-to-back: line → −IR → EMF → −IR → load.**
+Motor and generator on one shaft: same $E$. Drop **down** to $E$, drop **down** again to the load.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31679,17 +32151,29 @@ load resistance is
 ', solution_md = '**Answer: (C) 0.96.**
 
 ### The idea
-Same field, same shaft: both machines have the **same** EMF. The motor loses 0.02 on the way in, the generator another 0.02 on the way out.
+Two identical machines sit on one shaft. The motor drives, the generator loads it. They have the same speed and the same field, so they have the **same emf** $E$.
 
-### This question
-$1-0.02 = 0.98$; $0.98-0.02 = 0.96$; at current 1: $R = 0.96$. Option **(C)**.
+In the motor the current flows **into** the machine, so the voltage is higher than $E$. In the generator it flows **out**, so the voltage is lower than $E$:
+
+```formula
+motor: $V = E + I_aR_a$  ·  generator: $V = E - I_aR_a$
+```
+
+### This question, step by step
+1. Work in per unit. Motor: $V = 1$, $I_a = 1$. $E = 1 - 1\times0.02 = 0.98$.
+2. The generator has the same $E = 0.98$.
+3. Its terminal voltage: $0.98 - 0.02 = 0.96$.
+4. It gives rated current, 1 per unit. $R_L = \dfrac{0.96}{1} = $ **0.96**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.98** forgets the generator''s own drop. The great trap.
-- **(A)**, **(D)** no or three drops.
+- **(B) 0.98** forgets the drop in the second machine. This is the main trap. The current passes an armature resistance **twice**, once in each machine.
+- **(A) 1.0** forgets both drops.
+- **(D) 0.94** subtracts three times.
+
+The mechanical losses are neglected. But both have the same torque anyway, because the current and the field are the same.
 
 ```remember
-**Back-to-back: line → −IR → EMF → −IR → load.**
+Motor and generator on one shaft: same $E$. Drop **down** to $E$, drop **down** again to the load.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31722,19 +32206,31 @@ supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is g
 ', '**Answer: (C) $(10 + j10)$ A.**
 
 ### The idea
-The primary must cancel the ampere-turns of **both** other windings. Each with its own angle.
+All windings sit on one core. The iron needs almost no ampere-turns itself. So what the secondary windings take, the primary must give:
+
+```formula
+$$N_1I_1 = N_2I_2 + N_3I_3$$
+```
+
+The currents are phasors: add them with their angles.
 
 ### This question, step by step
-1. $I_2 = \dfrac{200}{10} = 20$ A; carried over ÷ 2: 10
-2. $I_3 = \dfrac{100}{-j2.5} = j40$; carried over ÷ 4: $j10$
-3. $10+j10$. Option **(C)**.
+1. The voltages follow the turns: $V_2 = 400\times\frac24 = 200$ V, $V_3 = 400\times\frac14 = 100$ V.
+2. $I_2 = \dfrac{200}{10} = 20$ A, in phase.
+3. $I_3 = \dfrac{100}{-j2.5} = +j40$ A. A capacitor current comes first (leading).
+4. $4I_1 = 2\times20 + 1\times j40$, so $I_1 = $ **10 + j10 A**, option **(C)**.
+
+### Check
+Power: input $400\times10 = 4000$ W. The resistor: $200^2/10 = 4000$ W ✓.
 
 ### Why not the others
-- **(D)** minus j: takes the capacitor for a coil. The great trap.
-- **(A)**, **(B)** minus 10: would give power back.
+- **(D) 10 − j10** has the wrong sign for the capacitor. This is the main trap: $\dfrac{1}{-j} = +j$. Minus would be a coil.
+- **(A)** and **(B)** have a negative active part. Then the transformer would send power back into the supply. A resistor and a capacitor cannot do that.
+
+Another way: bring the loads to the primary side. The resistor becomes $10\times2^2 = 40$ Ω, the capacitor $2.5\times4^2 = 40$ Ω. Then 400 V gives 10 A in each ✓.
 
 ```remember
-$\dfrac{1}{-j} = +j$. **Capacitor: current ahead.**
+First voltages by turns, then currents, then **ampere-turns** back.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31747,19 +32243,31 @@ supply voltage phasor $V_1 = 400\angle0°$, the supply current phasor $I_1$ is g
 ', solution_md = '**Answer: (C) $(10 + j10)$ A.**
 
 ### The idea
-The primary must cancel the ampere-turns of **both** other windings. Each with its own angle.
+All windings sit on one core. The iron needs almost no ampere-turns itself. So what the secondary windings take, the primary must give:
+
+```formula
+$$N_1I_1 = N_2I_2 + N_3I_3$$
+```
+
+The currents are phasors: add them with their angles.
 
 ### This question, step by step
-1. $I_2 = \dfrac{200}{10} = 20$ A; carried over ÷ 2: 10
-2. $I_3 = \dfrac{100}{-j2.5} = j40$; carried over ÷ 4: $j10$
-3. $10+j10$. Option **(C)**.
+1. The voltages follow the turns: $V_2 = 400\times\frac24 = 200$ V, $V_3 = 400\times\frac14 = 100$ V.
+2. $I_2 = \dfrac{200}{10} = 20$ A, in phase.
+3. $I_3 = \dfrac{100}{-j2.5} = +j40$ A. A capacitor current comes first (leading).
+4. $4I_1 = 2\times20 + 1\times j40$, so $I_1 = $ **10 + j10 A**, option **(C)**.
+
+### Check
+Power: input $400\times10 = 4000$ W. The resistor: $200^2/10 = 4000$ W ✓.
 
 ### Why not the others
-- **(D)** minus j: takes the capacitor for a coil. The great trap.
-- **(A)**, **(B)** minus 10: would give power back.
+- **(D) 10 − j10** has the wrong sign for the capacitor. This is the main trap: $\dfrac{1}{-j} = +j$. Minus would be a coil.
+- **(A)** and **(B)** have a negative active part. Then the transformer would send power back into the supply. A resistor and a capacitor cannot do that.
+
+Another way: bring the loads to the primary side. The resistor becomes $10\times2^2 = 40$ Ω, the capacitor $2.5\times4^2 = 40$ Ω. Then 400 V gives 10 A in each ✓.
 
 ```remember
-$\dfrac{1}{-j} = +j$. **Capacitor: current ahead.**
+First voltages by turns, then currents, then **ampere-turns** back.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32066,17 +32574,31 @@ voltage. If the speed has to be brought down to 0.25 p.u., the supply voltage ha
 ', '**Answer: (B) 0.5 p.u.**
 
 ### The idea
-Constant power: a quarter of the speed means four times the torque. In a series motor that means twice the current. And back EMF = current × speed.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
 
-### This question
-$2\times\dfrac14 = 0.5$. Option **(B)**.
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+The load takes constant power: torque times speed stays the same. So at low speed the train needs **more** torque, and more current.
+
+### This question, step by step
+1. Constant power: $T\omega = $ constant. With $T \propto I^2$: $I^2\omega = $ constant.
+2. So $I \propto \dfrac{1}{\sqrt\omega}$. At ω = 0.25: $I = 2$ per unit.
+3. Voltage (small drop neglected): $V \approx E \propto I\,\omega = 2\times0.25 = $ **0.5 per unit**, option **(B)**.
+
+### Check
+Power: $V\times I = 0.5\times2 = 1$ ✓, unchanged.
 
 ### Why not the others
-- **(C) 0.25** voltage ∝ speed: true for constant current. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 0.25** takes the voltage in proportion to the speed. This is the main trap. It is right for a motor with constant **flux**. But here the flux doubles together with the current.
+- **(A) 0.75** is $1 - 0.25$.
+- **(D) 0.125** is $0.25\times0.5$: the current was taken as going **down**.
+
+The check with the power is the quickest way: if the current is twice, the voltage must be one half.
 
 ```remember
-**Constant power, series motor: V ∝ √speed.** Current then 2 p.u. ✓ (V·I = 1).
+Constant power: $V\times I$ stays. Series motor: $V \propto \sqrt{\omega}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32085,17 +32607,31 @@ voltage. If the speed has to be brought down to 0.25 p.u., the supply voltage ha
 ', solution_md = '**Answer: (B) 0.5 p.u.**
 
 ### The idea
-Constant power: a quarter of the speed means four times the torque. In a series motor that means twice the current. And back EMF = current × speed.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
 
-### This question
-$2\times\dfrac14 = 0.5$. Option **(B)**.
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+The load takes constant power: torque times speed stays the same. So at low speed the train needs **more** torque, and more current.
+
+### This question, step by step
+1. Constant power: $T\omega = $ constant. With $T \propto I^2$: $I^2\omega = $ constant.
+2. So $I \propto \dfrac{1}{\sqrt\omega}$. At ω = 0.25: $I = 2$ per unit.
+3. Voltage (small drop neglected): $V \approx E \propto I\,\omega = 2\times0.25 = $ **0.5 per unit**, option **(B)**.
+
+### Check
+Power: $V\times I = 0.5\times2 = 1$ ✓, unchanged.
 
 ### Why not the others
-- **(C) 0.25** voltage ∝ speed: true for constant current. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 0.25** takes the voltage in proportion to the speed. This is the main trap. It is right for a motor with constant **flux**. But here the flux doubles together with the current.
+- **(A) 0.75** is $1 - 0.25$.
+- **(D) 0.125** is $0.25\times0.5$: the current was taken as going **down**.
+
+The check with the power is the quickest way: if the current is twice, the voltage must be one half.
 
 ```remember
-**Constant power, series motor: V ∝ √speed.** Current then 2 p.u. ✓ (V·I = 1).
+Constant power: $V\times I$ stays. Series motor: $V \propto \sqrt{\omega}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32125,17 +32661,34 @@ to limit the receiving end voltage to be equal to the sending end voltage. The o
 ', '**Answer: (B) 2000 Ω.**
 
 ### The idea
-An unloaded line raises the far voltage. A reactor there draws lagging current and pulls it down again, just as far as wanted.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
 
-### This question
-$1 = 0.9+\dfrac{200}{X}$: $X = 2000\ \Omega$. Option **(B)**.
+Against it one connects a coil to earth at the end, a **shunt reactor**. It takes just the current that the capacitance gives.
+
+Every line can be seen as a box with two ends. Four constants join the ends:
+
+```formula
+$$V_S = A\,V_R + B\,I_R$$
+```
+
+$A$ tells what happens with no load, $B$ (in ohms) what the load current does.
+
+### This question, step by step
+1. The only load is the reactor: $I_R = \dfrac{V_R}{jX}$.
+2. $V_S = 0.9\,V_R + j200\times\dfrac{V_R}{jX} = V_R\left(0.9 + \dfrac{200}{X}\right)$.
+3. Both voltages are to be equal: $0.9 + \dfrac{200}{X} = 1$.
+4. $\dfrac{200}{X} = 0.1$, so $X = $ **2000 Ω**, option **(B)**.
+
+### Check
+Without the reactor: $V_R = V_S/0.9 = 1.11\,V_S$, 11% too high. The reactor takes away just this ✓.
 
 ### Why not the others
-- **(D) 1052** $= \dfrac1C$: swallows the whole charging current. The great trap.
-- **(A)** no reactor. **(C)** no.
+- **(A) ∞** means no reactor at all.
+- **(D) 1052.6** is $1/C = 1/(0.95\times10^{-3})$. This is the main trap: "take away the whole capacitance". But half of the charging is already fed from the sending end.
+- **(C) 105.26** is a tenth of this.
 
 ```remember
-**$V_S = AV_R+BI_R$ with $I_R = \dfrac{V_R}{jX}$.** Both j''s cancel.
+At the no-load end: $X = \dfrac{|B|}{1 - |A|}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32145,17 +32698,34 @@ to limit the receiving end voltage to be equal to the sending end voltage. The o
 ', solution_md = '**Answer: (B) 2000 Ω.**
 
 ### The idea
-An unloaded line raises the far voltage. A reactor there draws lagging current and pulls it down again, just as far as wanted.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
 
-### This question
-$1 = 0.9+\dfrac{200}{X}$: $X = 2000\ \Omega$. Option **(B)**.
+Against it one connects a coil to earth at the end, a **shunt reactor**. It takes just the current that the capacitance gives.
+
+Every line can be seen as a box with two ends. Four constants join the ends:
+
+```formula
+$$V_S = A\,V_R + B\,I_R$$
+```
+
+$A$ tells what happens with no load, $B$ (in ohms) what the load current does.
+
+### This question, step by step
+1. The only load is the reactor: $I_R = \dfrac{V_R}{jX}$.
+2. $V_S = 0.9\,V_R + j200\times\dfrac{V_R}{jX} = V_R\left(0.9 + \dfrac{200}{X}\right)$.
+3. Both voltages are to be equal: $0.9 + \dfrac{200}{X} = 1$.
+4. $\dfrac{200}{X} = 0.1$, so $X = $ **2000 Ω**, option **(B)**.
+
+### Check
+Without the reactor: $V_R = V_S/0.9 = 1.11\,V_S$, 11% too high. The reactor takes away just this ✓.
 
 ### Why not the others
-- **(D) 1052** $= \dfrac1C$: swallows the whole charging current. The great trap.
-- **(A)** no reactor. **(C)** no.
+- **(A) ∞** means no reactor at all.
+- **(D) 1052.6** is $1/C = 1/(0.95\times10^{-3})$. This is the main trap: "take away the whole capacitance". But half of the charging is already fed from the sending end.
+- **(C) 105.26** is a tenth of this.
 
 ```remember
-**$V_S = AV_R+BI_R$ with $I_R = \dfrac{V_R}{jX}$.** Both j''s cancel.
+At the no-load end: $X = \dfrac{|B|}{1 - |A|}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32371,18 +32941,26 @@ load terminals to raise the load voltage to 11 kV is
 ', '**Answer: (B) 10.1 MVAR.**
 
 ### The idea
-The line itself needs reactive power. With equal voltages both ends give half each. The load needs none, so the part at the load end must be injected.
+The line itself needs reactive power, because it is a coil. If both ends have the same voltage, each end must give half of it. The load is at unity power factor, it gives nothing. So someone at the load end must deliver this half: the compensator.
+
+```formula
+$$Q = \frac{V^2}{X}\,(1 - \cos\delta) \qquad P = \frac{V^2}{X}\sin\delta$$
+```
 
 ### This question, step by step
-1. $\sin\delta = 1\cdot0.2$; $\cos\delta = 0.9798$
-2. $\dfrac{1-0.9798}{0.2} = 0.101$ pu = 10.1 MVAR. Option **(B)**.
+1. Base 100 MVA: $P = 1$ per unit, both voltages 1.
+2. $\sin\delta = P X = 0.2$, so $\cos\delta = 0.9798$.
+3. $Q = \dfrac{1 - 0.9798}{0.2} = 0.101$ per unit.
+4. $0.101\times100 = $ **10.1 MVAr** to be injected, option **(B)**.
 
 ### Why not the others
-- **(D)** minus: takes instead of giving. The great trap: the voltage should go **up**.
-- **(A)**, **(C)** no.
+- **(D) −10.1** has the right size, but the wrong sign. This is the main trap. Minus would mean to **take** reactive power there. That would push the voltage down even further. The text says that it is too low already.
+- **(A)** and **(C)** 100 mix up the reactive with the active power.
+
+Without a calculator: $1 - \cos\delta \approx \dfrac{\sin^2\delta}{2} = 0.02$, and $0.02/0.2 = 0.1$ ✓.
 
 ```remember
-**Voltage too low → inject Q (capacitor).**
+Voltage too **low**: inject $+Q$ (capacitor). Too high: take Q (reactor).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32393,18 +32971,26 @@ load terminals to raise the load voltage to 11 kV is
 ', solution_md = '**Answer: (B) 10.1 MVAR.**
 
 ### The idea
-The line itself needs reactive power. With equal voltages both ends give half each. The load needs none, so the part at the load end must be injected.
+The line itself needs reactive power, because it is a coil. If both ends have the same voltage, each end must give half of it. The load is at unity power factor, it gives nothing. So someone at the load end must deliver this half: the compensator.
+
+```formula
+$$Q = \frac{V^2}{X}\,(1 - \cos\delta) \qquad P = \frac{V^2}{X}\sin\delta$$
+```
 
 ### This question, step by step
-1. $\sin\delta = 1\cdot0.2$; $\cos\delta = 0.9798$
-2. $\dfrac{1-0.9798}{0.2} = 0.101$ pu = 10.1 MVAR. Option **(B)**.
+1. Base 100 MVA: $P = 1$ per unit, both voltages 1.
+2. $\sin\delta = P X = 0.2$, so $\cos\delta = 0.9798$.
+3. $Q = \dfrac{1 - 0.9798}{0.2} = 0.101$ per unit.
+4. $0.101\times100 = $ **10.1 MVAr** to be injected, option **(B)**.
 
 ### Why not the others
-- **(D)** minus: takes instead of giving. The great trap: the voltage should go **up**.
-- **(A)**, **(C)** no.
+- **(D) −10.1** has the right size, but the wrong sign. This is the main trap. Minus would mean to **take** reactive power there. That would push the voltage down even further. The text says that it is too low already.
+- **(A)** and **(C)** 100 mix up the reactive with the active power.
+
+Without a calculator: $1 - \cos\delta \approx \dfrac{\sin^2\delta}{2} = 0.02$, and $0.02/0.2 = 0.1$ ✓.
 
 ```remember
-**Voltage too low → inject Q (capacitor).**
+Voltage too **low**: inject $+Q$ (capacitor). Too high: take Q (reactor).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32562,18 +33148,32 @@ economic dispatch of a total demand of 700 MW, the power generated by each unit 
 ', '**Answer: (A) $P_1 = 242.86$, $P_2 = 157.14$, $P_3 = 300$ MW.**
 
 ### The idea
-Unit 3 always costs 30, however much it gives. The others soon cost far more. So unit 3 full.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Unit 3 is special: its price is always 30, no matter how much it gives. The others become dearer and dearer. So first use unit 3 as much as possible.
 
 ### This question, step by step
-1. $P_3 = 300$, left 400
-2. $20+0.3P_1 = 30+0.4(400-P_1)$: $P_1 = 242.86$. Option **(A)**.
+1. For 700 MW the common price will be far above 30. So $P_3 = $ **300 MW**, its maximum.
+2. The other two share 400 MW: $20 + 0.3P_1 = 30 + 0.4P_2$ with $P_2 = 400 - P_1$.
+3. $20 + 0.3P_1 = 190 - 0.4P_1$, so $0.7P_1 = 170$.
+4. $P_1 = $ **242.86**, $P_2 = $ **157.14** MW. Option **(A)**.
+
+### Check
+$20 + 0.3\times242.86 = 92.9$. $30 + 0.4\times157.14 = 92.9$ ✓. Much above 30, so unit 3 at full load was right.
 
 ### Why not the others
-- **(B)** exchanged: the dearer unit would give more. The great trap.
-- **(D)** equal shares. **(C)** no.
+- **(B)** has P₁ and P₂ exchanged. This is the main trap. Quick test: unit 1 is cheaper at the start **and** rises more slowly. So it must get more.
+- **(C)** gives the least to the cheapest unit.
+- **(D)** equal parts, no thought of the cost.
 
 ```remember
-**Flat cost → full first.** Common price: about 93.
+A **flat** cost line below λ: go to the maximum first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32583,18 +33183,32 @@ economic dispatch of a total demand of 700 MW, the power generated by each unit 
 ', solution_md = '**Answer: (A) $P_1 = 242.86$, $P_2 = 157.14$, $P_3 = 300$ MW.**
 
 ### The idea
-Unit 3 always costs 30, however much it gives. The others soon cost far more. So unit 3 full.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Unit 3 is special: its price is always 30, no matter how much it gives. The others become dearer and dearer. So first use unit 3 as much as possible.
 
 ### This question, step by step
-1. $P_3 = 300$, left 400
-2. $20+0.3P_1 = 30+0.4(400-P_1)$: $P_1 = 242.86$. Option **(A)**.
+1. For 700 MW the common price will be far above 30. So $P_3 = $ **300 MW**, its maximum.
+2. The other two share 400 MW: $20 + 0.3P_1 = 30 + 0.4P_2$ with $P_2 = 400 - P_1$.
+3. $20 + 0.3P_1 = 190 - 0.4P_1$, so $0.7P_1 = 170$.
+4. $P_1 = $ **242.86**, $P_2 = $ **157.14** MW. Option **(A)**.
+
+### Check
+$20 + 0.3\times242.86 = 92.9$. $30 + 0.4\times157.14 = 92.9$ ✓. Much above 30, so unit 3 at full load was right.
 
 ### Why not the others
-- **(B)** exchanged: the dearer unit would give more. The great trap.
-- **(D)** equal shares. **(C)** no.
+- **(B)** has P₁ and P₂ exchanged. This is the main trap. Quick test: unit 1 is cheaper at the start **and** rises more slowly. So it must get more.
+- **(C)** gives the least to the cheapest unit.
+- **(D)** equal parts, no thought of the cost.
 
 ```remember
-**Flat cost → full first.** Common price: about 93.
+A **flat** cost line below λ: go to the maximum first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35344,17 +35958,30 @@ In "simplify" questions **test a zero** instead of calculating: choose a number 
 ', '**Answer: (B) 7.**
 
 ### The idea
-Just walk. New left bit = odd number of ones among the last three.
+A shift register moves all bits one place to the right. The bit that comes in on the left is made from the old bits: here (2nd) XOR (3rd) XOR (4th). An XOR of three bits is 1 when the number of 1s is **odd**. There is no formula. Write the states down, one after the other.
 
-### This question
-1010 → 1101 → 0110 → 0011 → 0001 → 1000 → 0100 → 1010: 7. Option **(B)**.
+### This question, step by step
+| Pulse | Bits 2, 3, 4 | New bit | Register |
+|---|---|---|---|
+| start | | | 1010 |
+| 1 | 0, 1, 0 | 1 | 1101 |
+| 2 | 1, 0, 1 | 0 | 0110 |
+| 3 | 1, 1, 0 | 0 | 0011 |
+| 4 | 0, 1, 1 | 0 | 0001 |
+| 5 | 0, 0, 1 | 1 | 1000 |
+| 6 | 0, 0, 0 | 0 | 0100 |
+| 7 | 1, 0, 0 | 1 | **1010** |
+
+After **7** pulses the pattern is back. Option **(B)**.
 
 ### Why not the others
-- **(D) 15** the longest a 4-bit register can run. The great trap: not with every connection.
-- **(A)**, **(C)** no.
+- **(D) 15** is the main trap. Four bits have 16 patterns, and the best such register runs through 15 of them. But only certain connections do so. This one does not.
+- **(A) 3** and **(C) 11** come from slips in the table.
+
+Such registers make sequences that look like chance. They are used for testing circuits and in mobile phones.
 
 ```remember
-**Few states: write them out. Safer than thinking.**
+Do not guess: **write the table**. New bit first, then shift.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35364,17 +35991,30 @@ Just walk. New left bit = odd number of ones among the last three.
 ', solution_md = '**Answer: (B) 7.**
 
 ### The idea
-Just walk. New left bit = odd number of ones among the last three.
+A shift register moves all bits one place to the right. The bit that comes in on the left is made from the old bits: here (2nd) XOR (3rd) XOR (4th). An XOR of three bits is 1 when the number of 1s is **odd**. There is no formula. Write the states down, one after the other.
 
-### This question
-1010 → 1101 → 0110 → 0011 → 0001 → 1000 → 0100 → 1010: 7. Option **(B)**.
+### This question, step by step
+| Pulse | Bits 2, 3, 4 | New bit | Register |
+|---|---|---|---|
+| start | | | 1010 |
+| 1 | 0, 1, 0 | 1 | 1101 |
+| 2 | 1, 0, 1 | 0 | 0110 |
+| 3 | 1, 1, 0 | 0 | 0011 |
+| 4 | 0, 1, 1 | 0 | 0001 |
+| 5 | 0, 0, 1 | 1 | 1000 |
+| 6 | 0, 0, 0 | 0 | 0100 |
+| 7 | 1, 0, 0 | 1 | **1010** |
+
+After **7** pulses the pattern is back. Option **(B)**.
 
 ### Why not the others
-- **(D) 15** the longest a 4-bit register can run. The great trap: not with every connection.
-- **(A)**, **(C)** no.
+- **(D) 15** is the main trap. Four bits have 16 patterns, and the best such register runs through 15 of them. But only certain connections do so. This one does not.
+- **(A) 3** and **(C) 11** come from slips in the table.
+
+Such registers make sequences that look like chance. They are used for testing circuits and in mobile phones.
 
 ```remember
-**Few states: write them out. Safer than thinking.**
+Do not guess: **write the table**. New bit first, then shift.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35623,7 +36263,7 @@ Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2003', '73')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '73'), ('EIPED-2024', '54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-stability' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2003-q73: unknown topic ct3-stability'; END IF;
@@ -35635,18 +36275,33 @@ Address lines → **how many places** ($2^{10} = 1$K, $2^{12} = 4$K, $2^{13} = 8
 ', '**Answer: (D) −6 and −10.**
 
 ### The idea
-Characteristic equation: bottom + top = 0.
+The poles move when the loop is closed. The new ones are the roots of
+
+```formula
+$$1 + G(s) = 0$$
+```
+
+For a fraction this means simply: denominator + numerator = 0.
 
 ### This question, step by step
-1. $(s+15)(s+1)+45 = s^2+16s+60$
-2. $(s+6)(s+10)$. Option **(D)**.
+1. $G = \dfrac{45}{(s + 15)(s + 1)}$.
+2. $(s + 15)(s + 1) + 45 = 0$.
+3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
+4. Two numbers with the sum 16 and the product 60: 6 and 10.
+5. Roots: **−6 and −10**, option **(D)**.
+
+### Check
+Sum of the roots −16 ✓, product 60 ✓.
 
 ### Why not the others
-- **(A)** the open-loop poles. The great trap: feedback moves them.
-- **(B)** signs forgotten: would be unstable. **(C)** product is right, sum is not (19).
+- **(A) −1 and −15** are the poles of the **open** loop. This is the main trap. They have the same sum, but the product is 15.
+- **(B) 6 and 10** forgets the minus sign. With positive roots the system would run away.
+- **(C) −4 and −15** has the product 60, but the sum −19.
+
+See how the poles moved: from −1 and −15 towards each other. With more gain they would meet at −8 and then leave the axis: the system begins to swing. This is the root locus.
 
 ```remember
-**The sum of the roots stays (−16),** since the top has a much lower power. (A) also has it, (C) not.
+Closed loop: **denominator + numerator = 0**. Test with sum and product.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35654,22 +36309,38 @@ Characteristic equation: bottom + top = 0.
 ', solution_md = '**Answer: (D) −6 and −10.**
 
 ### The idea
-Characteristic equation: bottom + top = 0.
+The poles move when the loop is closed. The new ones are the roots of
+
+```formula
+$$1 + G(s) = 0$$
+```
+
+For a fraction this means simply: denominator + numerator = 0.
 
 ### This question, step by step
-1. $(s+15)(s+1)+45 = s^2+16s+60$
-2. $(s+6)(s+10)$. Option **(D)**.
+1. $G = \dfrac{45}{(s + 15)(s + 1)}$.
+2. $(s + 15)(s + 1) + 45 = 0$.
+3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
+4. Two numbers with the sum 16 and the product 60: 6 and 10.
+5. Roots: **−6 and −10**, option **(D)**.
+
+### Check
+Sum of the roots −16 ✓, product 60 ✓.
 
 ### Why not the others
-- **(A)** the open-loop poles. The great trap: feedback moves them.
-- **(B)** signs forgotten: would be unstable. **(C)** product is right, sum is not (19).
+- **(A) −1 and −15** are the poles of the **open** loop. This is the main trap. They have the same sum, but the product is 15.
+- **(B) 6 and 10** forgets the minus sign. With positive roots the system would run away.
+- **(C) −4 and −15** has the product 60, but the sum −19.
+
+See how the poles moved: from −1 and −15 towards each other. With more gain they would meet at −8 and then leave the axis: the system begins to swing. This is the root locus.
 
 ```remember
-**The sum of the roots stays (−16),** since the top has a much lower power. (A) also has it, (C) not.
+Closed loop: **denominator + numerator = 0**. Test with sum and product.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '73', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '54', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−1 and −15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 and 10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -36221,8 +36892,8 @@ Iron on top, copper below, take the root. If the full-load copper loss is bigger
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q6: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -36309,8 +36980,8 @@ Highest value: **holding torque**. Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q7: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -37157,18 +37828,28 @@ $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$
 ', '**Answer: (D) $5 - j12$.**
 
 ### The idea
-Admittance = how willingly it conducts. Side by side the willingness simply **adds**. Then $I = YE$.
+**Admittance** $Y$ is the opposite of impedance: it says how easily current flows. For elements in parallel all have the same voltage, and their currents add. So the admittances simply **add**. That is why one uses them here.
+
+```formula
+$$I = Y\,E \qquad Y_L = -j\ \text{(coil)} \qquad Y_C = +j\ \text{(capacitor)}$$
+```
 
 ### This question, step by step
-1. $Y = 0.5-j1.5+j0.3 = 0.5-j1.2$
-2. × 10: $5-j12$ A. Option **(D)**.
+1. $Y = 0.5 - j1.5 + j0.3 = 0.5 - j1.2$ S.
+2. $I = 10\times(0.5 - j1.2) = $ **5 − j12 A**, option **(D)**.
+
+### Check
+The minus sign: the coil wins, so the current lags ✓. The size is 13 A: the 5-12-13 triangle.
 
 ### Why not the others
-- **(B) $5-j18$** adds 1.5 and 0.3. The great trap: coil and capacitor work against each other.
-- **(A)**, **(C)** no.
+- **(B) 5 − j18** adds 1.5 and 0.3. This is the main trap. A coil and a capacitor work **against** each other.
+- **(C) 0.5 + j1.8** is this sum without the 10 V, and with the wrong sign.
+- **(A) 1.5 + j0.5** has the parts exchanged.
+
+Mind the signs: for impedances the coil is $+j$, for admittances it is $-j$. Turning a number over turns the sign of $j$.
 
 ```remember
-**In admittance the signs are turned:** coil $-j$, capacitor $+j$. 5-12-13: the current is 13 A.
+Parallel: add **Y**. Coil −j, capacitor +j. Then times the voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37179,18 +37860,28 @@ $Y_C = 0 + j0.3$ respectively. The value of $I$ as a phasor when the voltage $E$
 ', solution_md = '**Answer: (D) $5 - j12$.**
 
 ### The idea
-Admittance = how willingly it conducts. Side by side the willingness simply **adds**. Then $I = YE$.
+**Admittance** $Y$ is the opposite of impedance: it says how easily current flows. For elements in parallel all have the same voltage, and their currents add. So the admittances simply **add**. That is why one uses them here.
+
+```formula
+$$I = Y\,E \qquad Y_L = -j\ \text{(coil)} \qquad Y_C = +j\ \text{(capacitor)}$$
+```
 
 ### This question, step by step
-1. $Y = 0.5-j1.5+j0.3 = 0.5-j1.2$
-2. × 10: $5-j12$ A. Option **(D)**.
+1. $Y = 0.5 - j1.5 + j0.3 = 0.5 - j1.2$ S.
+2. $I = 10\times(0.5 - j1.2) = $ **5 − j12 A**, option **(D)**.
+
+### Check
+The minus sign: the coil wins, so the current lags ✓. The size is 13 A: the 5-12-13 triangle.
 
 ### Why not the others
-- **(B) $5-j18$** adds 1.5 and 0.3. The great trap: coil and capacitor work against each other.
-- **(A)**, **(C)** no.
+- **(B) 5 − j18** adds 1.5 and 0.3. This is the main trap. A coil and a capacitor work **against** each other.
+- **(C) 0.5 + j1.8** is this sum without the 10 V, and with the wrong sign.
+- **(A) 1.5 + j0.5** has the parts exchanged.
+
+Mind the signs: for impedances the coil is $+j$, for admittances it is $-j$. Turning a number over turns the sign of $j$.
 
 ```remember
-**In admittance the signs are turned:** coil $-j$, capacitor $+j$. 5-12-13: the current is 13 A.
+Parallel: add **Y**. Coil −j, capacitor +j. Then times the voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37406,19 +38097,30 @@ current of 3.5 A from the same source will be
 ', '**Answer: (A) 48.0%.**
 
 ### The idea
-From no load get the friction loss. It stays the same at the same speed.
+Where does the input power go? Three ways:
+
+- **copper loss** $I^2R$ in the armature: grows with the current,
+- **rotational loss**, friction and iron: depends only on the speed and the field,
+- the rest is output.
+
+At no load there is no output. So the input there shows the rotational loss.
 
 ### This question, step by step
-1. No load: $37.5-1.5^2\cdot0.8 = 35.7$ W
-2. Load: in 87.5 W, copper $3.5^2\cdot0.8 = 9.8$ W
-3. Out $87.5-9.8-35.7 = 42$ W: 48%. Option **(A)**.
+1. No load: input $25\times1.5 = 37.5$ W, copper $1.5^2\times0.8 = 1.8$ W. Rotational: $35.7$ W.
+2. On load: input $25\times3.5 = 87.5$ W, copper $3.5^2\times0.8 = 9.8$ W.
+3. Same speed, so the same rotational loss.
+4. Output: $87.5 - 9.8 - 35.7 = 42.0$ W.
+5. $\eta = \dfrac{42}{87.5} = $ **48.0%**, option **(A)**.
 
 ### Why not the others
-- **(D) 88.8** only copper. **(C) 59.2** only friction. The great traps.
-- **(B) 57.1** $= \dfrac{2}{3.5}$.
+- **(D) 88.8%** forgets the rotational loss: $\dfrac{87.5 - 9.8}{87.5}$. This is the main trap.
+- **(C) 59.2%** forgets the copper loss: $\dfrac{87.5 - 35.7}{87.5}$.
+- **(B) 57.1%** is $\dfrac{87.5 - 37.5}{87.5}$: the whole no-load input was taken as the only loss.
+
+(Strictly, with more current the speed would fall a little at the same voltage. The paper asks us to take it as equal.)
 
 ```remember
-**Small motors have poor efficiency: friction eats 41%.**
+No-load test: input − small copper loss = **rotational loss**. It stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37428,19 +38130,30 @@ current of 3.5 A from the same source will be
 ', solution_md = '**Answer: (A) 48.0%.**
 
 ### The idea
-From no load get the friction loss. It stays the same at the same speed.
+Where does the input power go? Three ways:
+
+- **copper loss** $I^2R$ in the armature: grows with the current,
+- **rotational loss**, friction and iron: depends only on the speed and the field,
+- the rest is output.
+
+At no load there is no output. So the input there shows the rotational loss.
 
 ### This question, step by step
-1. No load: $37.5-1.5^2\cdot0.8 = 35.7$ W
-2. Load: in 87.5 W, copper $3.5^2\cdot0.8 = 9.8$ W
-3. Out $87.5-9.8-35.7 = 42$ W: 48%. Option **(A)**.
+1. No load: input $25\times1.5 = 37.5$ W, copper $1.5^2\times0.8 = 1.8$ W. Rotational: $35.7$ W.
+2. On load: input $25\times3.5 = 87.5$ W, copper $3.5^2\times0.8 = 9.8$ W.
+3. Same speed, so the same rotational loss.
+4. Output: $87.5 - 9.8 - 35.7 = 42.0$ W.
+5. $\eta = \dfrac{42}{87.5} = $ **48.0%**, option **(A)**.
 
 ### Why not the others
-- **(D) 88.8** only copper. **(C) 59.2** only friction. The great traps.
-- **(B) 57.1** $= \dfrac{2}{3.5}$.
+- **(D) 88.8%** forgets the rotational loss: $\dfrac{87.5 - 9.8}{87.5}$. This is the main trap.
+- **(C) 59.2%** forgets the copper loss: $\dfrac{87.5 - 35.7}{87.5}$.
+- **(B) 57.1%** is $\dfrac{87.5 - 37.5}{87.5}$: the whole no-load input was taken as the only loss.
+
+(Strictly, with more current the speed would fall a little at the same voltage. The paper asks us to take it as equal.)
 
 ```remember
-**Small motors have poor efficiency: friction eats 41%.**
+No-load test: input − small copper loss = **rotational loss**. It stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37471,17 +38184,29 @@ rating of the autotransformer will be
 ', '**Answer: (D) 767.4 kVA.**
 
 ### The idea
-Only the small 230 V winding is in the way of the load current. It may carry 217 A. All this goes out at 3530 V.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$50\cdot\dfrac{3530}{230} = 767$ kVA. Option **(D)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+### This question, step by step
+1. The 230 V winding lies in series with the output. Its rated current: $\dfrac{50\,000}{230} = 217.4$ A.
+2. The voltages add: $3300 + 230 = 3530$ V.
+3. Rating: $3530\times217.4 = $ **767.4 kVA**, option **(D)**.
+
+### Check
+$50\times\dfrac{3530}{230} = 767$ ✓. Only 50 kVA are really transformed. 717 kVA go straight through.
 
 ### Why not the others
-- **(C) 717.4** with 3300 V. The great trap: only the part passed on straight.
-- **(A)** unchanged. **(B)** $50\cdot\dfrac{3530}{3300}$: the wrong winding.
+- **(C) 717.4** is $3300\times217.4$: the part that goes straight through. This is the main trap. Take the **output** voltage, not the input.
+- **(B) 53.5** uses the current of the other winding, 15.15 A: $3530\times15.15$.
+- **(A) 50.0** changes nothing.
+
+Fifteen times the power from the same iron and copper! What is the price? The two sides are no longer separated. A fault can bring 3300 V to the other side.
 
 ```remember
-**15 times the power from the same iron:** only 50 kVA go over the core, the rest straight through the wire.
+Small voltage step, **large** gain: rating × $\dfrac{V_{out}}{V_{series}}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37492,17 +38217,29 @@ rating of the autotransformer will be
 ', solution_md = '**Answer: (D) 767.4 kVA.**
 
 ### The idea
-Only the small 230 V winding is in the way of the load current. It may carry 217 A. All this goes out at 3530 V.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$50\cdot\dfrac{3530}{230} = 767$ kVA. Option **(D)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+### This question, step by step
+1. The 230 V winding lies in series with the output. Its rated current: $\dfrac{50\,000}{230} = 217.4$ A.
+2. The voltages add: $3300 + 230 = 3530$ V.
+3. Rating: $3530\times217.4 = $ **767.4 kVA**, option **(D)**.
+
+### Check
+$50\times\dfrac{3530}{230} = 767$ ✓. Only 50 kVA are really transformed. 717 kVA go straight through.
 
 ### Why not the others
-- **(C) 717.4** with 3300 V. The great trap: only the part passed on straight.
-- **(A)** unchanged. **(B)** $50\cdot\dfrac{3530}{3300}$: the wrong winding.
+- **(C) 717.4** is $3300\times217.4$: the part that goes straight through. This is the main trap. Take the **output** voltage, not the input.
+- **(B) 53.5** uses the current of the other winding, 15.15 A: $3530\times15.15$.
+- **(A) 50.0** changes nothing.
+
+Fifteen times the power from the same iron and copper! What is the price? The two sides are no longer separated. A fault can bring 3300 V to the other side.
 
 ```remember
-**15 times the power from the same iron:** only 50 kVA go over the core, the rest straight through the wire.
+Small voltage step, **large** gain: rating × $\dfrac{V_{out}}{V_{series}}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37559,16 +38296,29 @@ respectively. The phase impedance of the transformer referred to the primary is
 ', '**Answer: (D) $(72.6 + j254.1)$ Ω.**
 
 ### The idea
-Primary in delta: per winding 11 kV and 33.3 kVA.
+A per-unit value is a share of the **base impedance**. In a **delta** each winding has the full line voltage across it, but only a third of the total MVA.
 
-### This question
-$\dfrac{11\,000^2}{33\,333} = 3630\ \Omega$; $\cdot0.02 = 72.6$. Option **(D)**.
+```formula
+base impedance of one delta winding: $\dfrac{\text{kV}_{line}^2}{\text{MVA}/3} = \dfrac{3\,\text{kV}_{line}^2}{\text{MVA}}$
+```
+
+The connection is Δ-Y, and the primary is written first. So the primary is the delta.
+
+### This question, step by step
+1. Base impedance: $\dfrac{3\times11\,000^2}{100\,000} = 3630$ Ω.
+2. R: $0.02\times3630 = 72.6$ Ω.
+3. X: $0.07\times3630 = 254.1$ Ω.
+4. Together $(72.6 + j254.1)$ Ω, option **(D)**.
 
 ### Why not the others
-24.2 (as a star) would be the trap. **(A)** p.u. values with ohms behind. **(B)**, **(C)** no.
+- **(A)** $0.02 + j0.07$ are the per-unit numbers with an Ω behind them. Per-unit values have no unit.
+- **(B)** and **(C)** are far too small. (C) divides 72.6 by 4.8, with no reason.
+- The star value would be $(24.2 + j84.7)$ Ω. It is not offered. If it were, it would be the main trap: here the "phase impedance" of a delta winding is asked.
+
+Why so many ohms for a small transformer? At high voltage the current is small: only 5.2 A in the line. 72.6 Ω with 3 A in the winding makes about 220 V, that is 2% of 11 000 V ✓. This is just what 0.02 pu says.
 
 ```remember
-**Large voltage, small power → large ohms.** 0.55 Ω at 11 kV and 100 kVA cannot be.
+First letter = primary. **Delta: factor 3.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37577,16 +38327,29 @@ respectively. The phase impedance of the transformer referred to the primary is
 ', solution_md = '**Answer: (D) $(72.6 + j254.1)$ Ω.**
 
 ### The idea
-Primary in delta: per winding 11 kV and 33.3 kVA.
+A per-unit value is a share of the **base impedance**. In a **delta** each winding has the full line voltage across it, but only a third of the total MVA.
 
-### This question
-$\dfrac{11\,000^2}{33\,333} = 3630\ \Omega$; $\cdot0.02 = 72.6$. Option **(D)**.
+```formula
+base impedance of one delta winding: $\dfrac{\text{kV}_{line}^2}{\text{MVA}/3} = \dfrac{3\,\text{kV}_{line}^2}{\text{MVA}}$
+```
+
+The connection is Δ-Y, and the primary is written first. So the primary is the delta.
+
+### This question, step by step
+1. Base impedance: $\dfrac{3\times11\,000^2}{100\,000} = 3630$ Ω.
+2. R: $0.02\times3630 = 72.6$ Ω.
+3. X: $0.07\times3630 = 254.1$ Ω.
+4. Together $(72.6 + j254.1)$ Ω, option **(D)**.
 
 ### Why not the others
-24.2 (as a star) would be the trap. **(A)** p.u. values with ohms behind. **(B)**, **(C)** no.
+- **(A)** $0.02 + j0.07$ are the per-unit numbers with an Ω behind them. Per-unit values have no unit.
+- **(B)** and **(C)** are far too small. (C) divides 72.6 by 4.8, with no reason.
+- The star value would be $(24.2 + j84.7)$ Ω. It is not offered. If it were, it would be the main trap: here the "phase impedance" of a delta winding is asked.
+
+Why so many ohms for a small transformer? At high voltage the current is small: only 5.2 A in the line. 72.6 Ω with 3 A in the winding makes about 220 V, that is 2% of 11 000 V ✓. This is just what 0.02 pu says.
 
 ```remember
-**Large voltage, small power → large ohms.** 0.55 Ω at 11 kV and 100 kVA cannot be.
+First letter = primary. **Delta: factor 3.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37790,8 +38553,8 @@ Output torque = output power ÷ the **real** speed of the shaft.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2004', '47')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: unknown topic em6-single-phase'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q47: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -37846,7 +38609,7 @@ rpm is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2004', '48')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '48'), ('FOREST-2025', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q48: unknown topic em2-windings-emf'; END IF;
@@ -37911,6 +38674,7 @@ $$Z = \text{coils}\times\text{turns}\times2,\qquad E = \frac{P\phi ZN}{60A}$$
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '48', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '96 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '192 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -38123,19 +38887,33 @@ lagging, the magnitude of the line to line sending end voltage should be
 ', '**Answer: (C) 230.78 kV.**
 
 ### The idea
-$V_S = AV_R+BI_R$, all per phase, angles with care. At the end √3.
+Every line can be seen as a box with two ends. Four constants join the ends:
+
+```formula
+$$V_S = A\,V_R + B\,I_R$$
+```
+
+$A$ tells what happens with no load, $B$ (in ohms) what the load current does.
+
+The equation is **per phase**. So change the line voltages first, and change back at the end. And add as phasors.
 
 ### This question, step by step
-1. $V_R = 127$ kV; $I = 145.8$ A, 25.8° behind
-2. $AV_R = 118.9+j2.0$; $BI = 20.7\angle50.6° = 13.1+j16.0$ kV
-3. $|132+j18| = 133.2$; $\cdot\sqrt3 = 230.8$. Option **(C)**.
+1. $V_R = \dfrac{220}{\sqrt3} = 127$ kV, angle 0.
+2. $I_R = \dfrac{50\,000}{\sqrt3\times220\times0.9} = 145.8$ A. Its angle: $-\cos^{-1}0.9 = -25.8^\circ$.
+3. $A\,V_R = 0.936\times127\angle0.98^\circ = 118.87 + j2.03$ kV.
+4. $B\,I_R = 142\times0.1458\angle(76.4^\circ - 25.8^\circ) = 20.7\angle50.6^\circ = 13.16 + j15.98$ kV.
+5. Sum: $132.03 + j18.01$. Size: 133.25 kV per phase.
+6. Line to line: $133.25\sqrt3 = $ **230.8 kV**, option **(C)**.
 
 ### Why not the others
-- **(A) 133.23** the phase value. The great trap.
-- **(B)** no drop. **(D)** adds sizes.
+- **(A) 133.23** is the phase value. This is the main trap. The question says "line to line".
+- **(B) 220.00** would mean no drop at all.
+- **(D) 246.30** comes near to adding the sizes: $118.9 + 20.7 = 139.6$ and $\times\sqrt3 = 242$. Phasors with different angles must not be added like numbers.
+
+A rough check: the drop is about 5%. For a 220 kV line with a small load of 50 MW this is reasonable ✓.
 
 ```remember
-**Expect a few per cent above 220:** 231.
+ABCD: in with **phase** values, out again with **√3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2004-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38146,19 +38924,33 @@ lagging, the magnitude of the line to line sending end voltage should be
 ', solution_md = '**Answer: (C) 230.78 kV.**
 
 ### The idea
-$V_S = AV_R+BI_R$, all per phase, angles with care. At the end √3.
+Every line can be seen as a box with two ends. Four constants join the ends:
+
+```formula
+$$V_S = A\,V_R + B\,I_R$$
+```
+
+$A$ tells what happens with no load, $B$ (in ohms) what the load current does.
+
+The equation is **per phase**. So change the line voltages first, and change back at the end. And add as phasors.
 
 ### This question, step by step
-1. $V_R = 127$ kV; $I = 145.8$ A, 25.8° behind
-2. $AV_R = 118.9+j2.0$; $BI = 20.7\angle50.6° = 13.1+j16.0$ kV
-3. $|132+j18| = 133.2$; $\cdot\sqrt3 = 230.8$. Option **(C)**.
+1. $V_R = \dfrac{220}{\sqrt3} = 127$ kV, angle 0.
+2. $I_R = \dfrac{50\,000}{\sqrt3\times220\times0.9} = 145.8$ A. Its angle: $-\cos^{-1}0.9 = -25.8^\circ$.
+3. $A\,V_R = 0.936\times127\angle0.98^\circ = 118.87 + j2.03$ kV.
+4. $B\,I_R = 142\times0.1458\angle(76.4^\circ - 25.8^\circ) = 20.7\angle50.6^\circ = 13.16 + j15.98$ kV.
+5. Sum: $132.03 + j18.01$. Size: 133.25 kV per phase.
+6. Line to line: $133.25\sqrt3 = $ **230.8 kV**, option **(C)**.
 
 ### Why not the others
-- **(A) 133.23** the phase value. The great trap.
-- **(B)** no drop. **(D)** adds sizes.
+- **(A) 133.23** is the phase value. This is the main trap. The question says "line to line".
+- **(B) 220.00** would mean no drop at all.
+- **(D) 246.30** comes near to adding the sizes: $118.9 + 20.7 = 139.6$ and $\times\sqrt3 = 242$. Phasors with different angles must not be added like numbers.
+
+A rough check: the drop is about 5%. For a 220 kV line with a small load of 50 MW this is reasonable ✓.
 
 ```remember
-**Expect a few per cent above 220:** 231.
+ABCD: in with **phase** values, out again with **√3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2004-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38882,16 +39674,27 @@ Y = 0, choose one pair of correct input numbers.
 ', '**Answer: (D) 0010, 1011.**
 
 ### The idea
-XOR finds a difference; the NOR says "none found". So Y = 1 for equal numbers.
+Read the circuit in words. An XOR gives 1 when its two bits are **different**. So the four XORs report: "difference at this place!" The NOR at the end gives 1 only when **nobody** reports.
 
-### This question
-Y = 0: unequal: option **(D)**.
+- All bits equal: Y = 1.
+- At least one difference: Y = 0.
+
+So this is an **equality comparator**.
+
+### This question, step by step
+1. We need Y = 0: the two numbers must be **different**.
+2. (A), (B), (C): in each pair both numbers are the same. Y = 1.
+3. (D): 0010 and 1011. The first and the last bit differ. Y = **0**. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** equal pairs: Y = 1. The great trap is to look for Y = 1.
+- **(A)**, **(B)** and **(C)** give Y = 1. The main trap is to look for equal numbers, because the text says "compares". Read the end of the question once more: output Y = **0**.
+
+Even without understanding the circuit one can answer: three options have the same property (equal pairs), and only one is different. There can be only one right answer.
+
+If the last gate were an OR instead of a NOR, Y would be 1 for different numbers.
 
 ```remember
-**Comparator for "equal": XNORs and an AND.**
+XOR = "different?". NOR of all = "**nowhere** different".
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38902,16 +39705,27 @@ Y = 0, choose one pair of correct input numbers.
 ', solution_md = '**Answer: (D) 0010, 1011.**
 
 ### The idea
-XOR finds a difference; the NOR says "none found". So Y = 1 for equal numbers.
+Read the circuit in words. An XOR gives 1 when its two bits are **different**. So the four XORs report: "difference at this place!" The NOR at the end gives 1 only when **nobody** reports.
 
-### This question
-Y = 0: unequal: option **(D)**.
+- All bits equal: Y = 1.
+- At least one difference: Y = 0.
+
+So this is an **equality comparator**.
+
+### This question, step by step
+1. We need Y = 0: the two numbers must be **different**.
+2. (A), (B), (C): in each pair both numbers are the same. Y = 1.
+3. (D): 0010 and 1011. The first and the last bit differ. Y = **0**. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** equal pairs: Y = 1. The great trap is to look for Y = 1.
+- **(A)**, **(B)** and **(C)** give Y = 1. The main trap is to look for equal numbers, because the text says "compares". Read the end of the question once more: output Y = **0**.
+
+Even without understanding the circuit one can answer: three options have the same property (equal pairs), and only one is different. There can be only one right answer.
+
+If the last gate were an OR instead of a NOR, Y would be 1 for different numbers.
 
 ```remember
-**Comparator for "equal": XNORs and an AND.**
+XOR = "different?". NOR of all = "**nowhere** different".
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39383,18 +40197,24 @@ $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state value of the unit step 
 ', '**Answer: (D) 1.0.**
 
 ### The idea
-End value of the step answer = area under the impulse answer = $T(0)$.
+The impulse response and the transfer function are the same thing in two languages: $T(s)$ is the Laplace transform of $c(t)$. And the step response comes to rest at $T(0)$.
+
+There is a second way to see it: the step response is the **area** under the impulse response. And this whole area is $T(0)$.
 
 ### This question, step by step
-1. $T = \dfrac{12.5\times8}{(s+6)^2+64}$
-2. $T(0) = \dfrac{100}{36+64} = 1$. Option **(D)**.
+1. $e^{-6t}\sin8t \leftrightarrow \dfrac{8}{(s + 6)^2 + 8^2}$.
+2. $T(s) = 12.5\times\dfrac{8}{s^2 + 12s + 100} = \dfrac{100}{s^2 + 12s + 100}$.
+3. $T(0) = \dfrac{100}{100} = $ **1.0**, option **(D)**.
+
+### Check
+This is the standard form with $\omega_n = 10$ and ζ = 0.6. Its end value is always 1 ✓. (6, 8, 10: the well-known triangle.)
 
 ### Why not the others
-- **(A) 0** the impulse answer itself dies to 0. The great trap: *step* is asked.
-- **(B)**, **(C)** no.
+- **(A) 0** is the main trap. The **impulse** response goes to zero, as one sees at once. But the question asks for the **step** response.
+- **(B) 0.25** and **(C) 0.5** would need another factor in front, such as 3.125 or 6.25.
 
 ```remember
-**6, 8, 10: again the right triangle.** $\omega_n = 10$, $\zeta = 0.6$.
+End of the step response = **T(0)** = area under the impulse response.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39403,18 +40223,24 @@ $c(t) = 12.5e^{-6t}\sin 8t$, $t \ge 0$. The steady-state value of the unit step 
 ', solution_md = '**Answer: (D) 1.0.**
 
 ### The idea
-End value of the step answer = area under the impulse answer = $T(0)$.
+The impulse response and the transfer function are the same thing in two languages: $T(s)$ is the Laplace transform of $c(t)$. And the step response comes to rest at $T(0)$.
+
+There is a second way to see it: the step response is the **area** under the impulse response. And this whole area is $T(0)$.
 
 ### This question, step by step
-1. $T = \dfrac{12.5\times8}{(s+6)^2+64}$
-2. $T(0) = \dfrac{100}{36+64} = 1$. Option **(D)**.
+1. $e^{-6t}\sin8t \leftrightarrow \dfrac{8}{(s + 6)^2 + 8^2}$.
+2. $T(s) = 12.5\times\dfrac{8}{s^2 + 12s + 100} = \dfrac{100}{s^2 + 12s + 100}$.
+3. $T(0) = \dfrac{100}{100} = $ **1.0**, option **(D)**.
+
+### Check
+This is the standard form with $\omega_n = 10$ and ζ = 0.6. Its end value is always 1 ✓. (6, 8, 10: the well-known triangle.)
 
 ### Why not the others
-- **(A) 0** the impulse answer itself dies to 0. The great trap: *step* is asked.
-- **(B)**, **(C)** no.
+- **(A) 0** is the main trap. The **impulse** response goes to zero, as one sees at once. But the question asks for the **step** response.
+- **(B) 0.25** and **(C) 0.5** would need another factor in front, such as 3.125 or 6.25.
 
 ```remember
-**6, 8, 10: again the right triangle.** $\omega_n = 10$, $\zeta = 0.6$.
+End of the step response = **T(0)** = area under the impulse response.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40442,17 +41268,32 @@ $J = \dfrac{20\cdot0.5}{209.4} = 0.048$. Option **(A)**.
 ', '**Answer: (B) Waveform (b).**
 
 ### The idea
-The flip-flop toggles at each **falling** edge. The AND lets a clock pulse through only when Q = 1.
+A **JK flip-flop** obeys four orders at the clock edge:
 
-### This question
-Pulse 1: Q = 0, nothing. At its end Q = 1: pulse 2 comes through. Then again not. So 2 and 4. Option **(B)**.
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
+
+Here J = K = 1: the flip-flop turns over at each active edge. The small circle at the clock input means: the **falling** edge is active, the end of a pulse. An AND gate then joins Q with the clock.
+
+### This question, step by step
+1. First pulse: Q is still 0. The gate is closed, no output.
+2. At the end of the first pulse Q becomes 1.
+3. Second pulse: Q = 1. The gate is open, the pulse goes through.
+4. At its end Q becomes 0. The third pulse is blocked.
+5. So only the 2nd, 4th, … pulse comes out. Waveform **(b)**, option **(B)**.
 
 ### Why not the others
-- **(D)** starts with Q = 1. The great trap.
-- **(A)**, **(C)** Q itself, without the AND.
+- **(D)** pulses 1, 3, 5: that would need Q = 1 at the start, or a flip-flop that reacts to the rising edge. This is the main trap. Look at the small circle.
+- **(A)** and **(C)** are wide square waves. An AND gate with the clock at one input cannot be 1 while the clock is 0. So they fall at once. (C) is the waveform of Q itself.
+
+Each second pulse is let through: a divider by two that keeps the form of the pulses.
 
 ```remember
-**Every second pulse, but still narrow.**
+Circle at the clock: **falling** edge. AND with the clock: never wider than a pulse.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q68', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40464,17 +41305,32 @@ Pulse 1: Q = 0, nothing. At its end Q = 1: pulse 2 comes through. Then again not
 ', solution_md = '**Answer: (B) Waveform (b).**
 
 ### The idea
-The flip-flop toggles at each **falling** edge. The AND lets a clock pulse through only when Q = 1.
+A **JK flip-flop** obeys four orders at the clock edge:
 
-### This question
-Pulse 1: Q = 0, nothing. At its end Q = 1: pulse 2 comes through. Then again not. So 2 and 4. Option **(B)**.
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
+
+Here J = K = 1: the flip-flop turns over at each active edge. The small circle at the clock input means: the **falling** edge is active, the end of a pulse. An AND gate then joins Q with the clock.
+
+### This question, step by step
+1. First pulse: Q is still 0. The gate is closed, no output.
+2. At the end of the first pulse Q becomes 1.
+3. Second pulse: Q = 1. The gate is open, the pulse goes through.
+4. At its end Q becomes 0. The third pulse is blocked.
+5. So only the 2nd, 4th, … pulse comes out. Waveform **(b)**, option **(B)**.
 
 ### Why not the others
-- **(D)** starts with Q = 1. The great trap.
-- **(A)**, **(C)** Q itself, without the AND.
+- **(D)** pulses 1, 3, 5: that would need Q = 1 at the start, or a flip-flop that reacts to the rising edge. This is the main trap. Look at the small circle.
+- **(A)** and **(C)** are wide square waves. An AND gate with the clock at one input cannot be 1 while the clock is 0. So they fall at once. (C) is the waveform of Q itself.
+
+Each second pulse is let through: a divider by two that keeps the form of the pulses.
 
 ```remember
-**Every second pulse, but still narrow.**
+Circle at the clock: **falling** edge. AND with the clock: never wider than a pulse.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40951,17 +41807,24 @@ magnitudes satisfy
 ', '**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
 
 ### The idea
-Leakage flux is little: small reactances, on both sides about alike (when referred to one side). The core flux is large and needs little current: a **huge** $X_M$.
+Not all flux goes the right way. Most of it runs through the iron and links both windings. A little escapes into the air: the **leakage** flux.
 
-### This question
-Option **(D)**.
+- Leakage flux is small, so the leakage reactances are **small**. By design both sides are nearly equal, if one refers them to the same side.
+- The main flux needs only a tiny current. A tiny current at full voltage means a **very large** reactance $X_M$.
+
+### This question, step by step
+1. $X_1 \approx X_2''$, a few percent each.
+2. $X_M$: the magnetising current is about 2 to 5% of the rated one. So $X_M$ is 20 to 50 per unit.
+3. $X_1 \approx X_2'' \ll X_M$: option **(D)**.
 
 ### Why not the others
-- **(C)** the wrong way: $X_M$ small. The great trap: large current would flow at no load.
-- **(A)**, **(B)** $X_1$ and $X_2''$ quite unlike.
+- **(C)** has $X_M$ as the smallest. This is the main trap: "small current" is taken as "small reactance". It is the opposite: small current, large reactance.
+- **(A)** and **(B)** say that $X_1$ and $X_2''$ are very different. The dash is important: referred to one side they are nearly equal. Without referring, they differ by the square of the turns ratio.
+
+In the circuit $X_M$ stands beside the load, like a very thin side road. So for many calculations one leaves it out.
 
 ```remember
-**In p.u.: leakage about 0.05, magnetising about 50.** So the shunt branch is often left out.
+In series: **small**. Beside (magnetising): **large**. That is a good transformer.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40970,17 +41833,24 @@ magnitudes satisfy
 ', solution_md = '**Answer: (D) $X_1 \approx X_2'' \ll X_M$.**
 
 ### The idea
-Leakage flux is little: small reactances, on both sides about alike (when referred to one side). The core flux is large and needs little current: a **huge** $X_M$.
+Not all flux goes the right way. Most of it runs through the iron and links both windings. A little escapes into the air: the **leakage** flux.
 
-### This question
-Option **(D)**.
+- Leakage flux is small, so the leakage reactances are **small**. By design both sides are nearly equal, if one refers them to the same side.
+- The main flux needs only a tiny current. A tiny current at full voltage means a **very large** reactance $X_M$.
+
+### This question, step by step
+1. $X_1 \approx X_2''$, a few percent each.
+2. $X_M$: the magnetising current is about 2 to 5% of the rated one. So $X_M$ is 20 to 50 per unit.
+3. $X_1 \approx X_2'' \ll X_M$: option **(D)**.
 
 ### Why not the others
-- **(C)** the wrong way: $X_M$ small. The great trap: large current would flow at no load.
-- **(A)**, **(B)** $X_1$ and $X_2''$ quite unlike.
+- **(C)** has $X_M$ as the smallest. This is the main trap: "small current" is taken as "small reactance". It is the opposite: small current, large reactance.
+- **(A)** and **(B)** say that $X_1$ and $X_2''$ are very different. The dash is important: referred to one side they are nearly equal. Without referring, they differ by the square of the turns ratio.
+
+In the circuit $X_M$ stands beside the load, like a very thin side road. So for many calculations one leaves it out.
 
 ```remember
-**In p.u.: leakage about 0.05, magnetising about 50.** So the shunt branch is often left out.
+In series: **small**. Beside (magnetising): **large**. That is a good transformer.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42107,7 +42977,7 @@ Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source s
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2005', '32')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '32'), ('APGCL-2023', '1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec11-unbalanced' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2005-q32: unknown topic ec11-unbalanced'; END IF;
@@ -42121,17 +42991,20 @@ Equal drops: $X = R$. Half the frequency: the coil shrinks to half. The source s
 ', '**Answer: (A) $1 : 1 : \sqrt3$.**
 
 ### The idea
-Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
+Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
 
-### This question
-Two equal arrows at 60°: √3. Option **(A)**.
+### This question, step by step
+1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
+2. $V_{RB}$ and $V_{YB}$ stand 60° apart
+3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
 
 ### Why not the others
-- **(B) 2** adds as numbers. The great trap.
-- **(C) 0** is B not joined. **(D)** no.
+- **(B) 2** adds as in DC. The great trap.
+- **(C) 0** would mean that the two currents cancel.
+- **(D)** a guess.
 
 ```remember
-**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
 ```
 
 **Asked before (APSC):** APGCL 2023 electrical Q1.
@@ -42143,23 +43016,27 @@ Two equal arrows at 60°: √3. Option **(A)**.
 ', solution_md = '**Answer: (A) $1 : 1 : \sqrt3$.**
 
 ### The idea
-Line B is joined to the middle. So each resistor hangs between B and one other line, with full line voltage. B carries both currents. They stand 60° apart.
+Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
 
-### This question
-Two equal arrows at 60°: √3. Option **(A)**.
+### This question, step by step
+1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
+2. $V_{RB}$ and $V_{YB}$ stand 60° apart
+3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
 
 ### Why not the others
-- **(B) 2** adds as numbers. The great trap.
-- **(C) 0** is B not joined. **(D)** no.
+- **(B) 2** adds as in DC. The great trap.
+- **(C) 0** would mean that the two currents cancel.
+- **(D)** a guess.
 
 ```remember
-**60° → √3.** The lines RB and YB stand 60° apart (RB and BY 120°: mind the order).
+**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
 ```
 
 **Asked before (APSC):** APGCL 2023 electrical Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '32', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '1', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1 : 1 : \sqrt3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 : 1 : 2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -42476,42 +43353,60 @@ Thevenin of two equal resistors: **half the voltage, half the resistance.** The 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when', 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when
-', '**Answer: (C) $|K| < 1$.**
+', '**Answer: (C).**
 
 ### The idea
-Find the one closed-loop pole and demand that it lies left.
+There is only one pole, so we can calculate it directly and ask where it lies. This system has a zero on the **right** side, at $s = 1$. Such systems do not like large gains.
 
 ### This question, step by step
-1. $(1+s)+K(1-s) = (1-K)s+(1+K) = 0$
-2. Both numbers of the same sign: $1-K>0$ and $1+K>0$
-3. $-1<K<1$. Option **(C)**.
+1. $1 + GH = 0$: $(1 + s) + K(1 - s) = 0$.
+2. Sort: $s(1 - K) + (1 + K) = 0$.
+3. $s = -\dfrac{1 + K}{1 - K}$.
+4. Stable if this is negative: $1 + K$ and $1 - K$ must have the same sign.
+5. Both positive: $-1 < K < 1$. Both negative is impossible.
+6. So **|K| < 1**, option **(C)**.
+
+### Check
+$K = 0$: $s = -1$ ✓ stable. $K = 2$: $s = +3$, unstable ✓. $K = -2$: $s = +\frac13$, unstable ✓.
 
 ### Why not the others
-- **(B)**, **(A)** *more gain*: just wrong because of the zero on the right: it pulls the pole over. The great trap.
-- **(D)** $K<-1$: $1+K$ negative.
+- **(A) |K| > 1** is just the opposite, a slip in the sign.
+- **(B) K > 1** thinks "more gain is better". This is the main trap.
+- **(D) K < −1** gives positive feedback with a large gain.
+
+In the picture of Nyquist: $\dfrac{1 - s}{1 + s}$ always has the size 1 on the imaginary axis. So the loop gain is just $|K|$. If it is below 1, the loop can never build itself up.
 
 ```remember
-**First order: both coefficients the same sign.** Zero on the right → gain is limited.
+All-pass in the loop: stable only for **|K| < 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when'), stem_md = 'A unity feedback system, having an open loop gain $G(s)H(s) = \dfrac{K(1 - s)}{(1 + s)}$, becomes stable when
-', solution_md = '**Answer: (C) $|K| < 1$.**
+', solution_md = '**Answer: (C).**
 
 ### The idea
-Find the one closed-loop pole and demand that it lies left.
+There is only one pole, so we can calculate it directly and ask where it lies. This system has a zero on the **right** side, at $s = 1$. Such systems do not like large gains.
 
 ### This question, step by step
-1. $(1+s)+K(1-s) = (1-K)s+(1+K) = 0$
-2. Both numbers of the same sign: $1-K>0$ and $1+K>0$
-3. $-1<K<1$. Option **(C)**.
+1. $1 + GH = 0$: $(1 + s) + K(1 - s) = 0$.
+2. Sort: $s(1 - K) + (1 + K) = 0$.
+3. $s = -\dfrac{1 + K}{1 - K}$.
+4. Stable if this is negative: $1 + K$ and $1 - K$ must have the same sign.
+5. Both positive: $-1 < K < 1$. Both negative is impossible.
+6. So **|K| < 1**, option **(C)**.
+
+### Check
+$K = 0$: $s = -1$ ✓ stable. $K = 2$: $s = +3$, unstable ✓. $K = -2$: $s = +\frac13$, unstable ✓.
 
 ### Why not the others
-- **(B)**, **(A)** *more gain*: just wrong because of the zero on the right: it pulls the pole over. The great trap.
-- **(D)** $K<-1$: $1+K$ negative.
+- **(A) |K| > 1** is just the opposite, a slip in the sign.
+- **(B) K > 1** thinks "more gain is better". This is the main trap.
+- **(D) K < −1** gives positive feedback with a large gain.
+
+In the picture of Nyquist: $\dfrac{1 - s}{1 + s}$ always has the size 1 on the imaginary axis. So the loop gain is just $|K|$. If it is below 1, the loop can never build itself up.
 
 ```remember
-**First order: both coefficients the same sign.** Zero on the right → gain is limited.
+All-pass in the loop: stable only for **|K| < 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42541,19 +43436,28 @@ Find the one closed-loop pole and demand that it lies left.
 ', '**Answer: (D) 0.5.**
 
 ### The idea
-In the end all is still: put $s = 0$ and work with plain numbers. The block $\dfrac{2}{s+2}$ becomes 1.
+The figure has an unusual extra arrow: the input R also goes straight into the second summing point, with a minus sign. So no ready formula fits. Write down what enters the last block, and solve for Y.
 
 ### This question, step by step
-1. $Y = 3(R-Y)-R = 2R-3Y$
-2. $4Y = 2$: $Y = 0.5$ (with R = 1)
-3. Error $1-0.5 = 0.5$. Option **(D)**.
+1. First summer: $R - Y$. After the gain: $3(R - Y)$.
+2. Second summer: $3(R - Y) - R = 2R - 3Y$.
+3. Last block: $Y = \dfrac{2}{s + 2}(2R - 3Y)$.
+4. $Y(s + 2) + 6Y = 4R$, so $\dfrac YR = \dfrac{4}{s + 8}$.
+5. At rest, $s = 0$: $Y = \dfrac48 = 0.5$.
+6. Error: $1 - 0.5 = $ **0.5**, option **(D)**.
+
+### Check
+At rest: $2\times1 - 3\times0.5 = 0.5$ enters the last block, whose gain is 1. The output is 0.5 ✓.
 
 ### Why not the others
-- **(B) −0.5** the sign turned.
-- **(C)** no integrator here. The trap. **(A)** no.
+- **(C) 0** needs an integrator. The block $\dfrac{2}{s + 2}$ is none.
+- **(B) −0.5** is $Y - R$, the wrong sign. This is the main trap.
+- **(A) −1.0** has no base here.
+
+Without the extra arrow the error would be $\dfrac{1}{1 + 3} = 0.25$. So the arrow makes it worse.
 
 ```remember
-**Steady state: every $s$ = 0, then school algebra.** (Without the extra $-R$: $Y = 0.75$.)
+Strange diagram: follow the **signals**, not a formula. At rest put $s = 0$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42563,19 +43467,28 @@ In the end all is still: put $s = 0$ and work with plain numbers. The block $\df
 ', solution_md = '**Answer: (D) 0.5.**
 
 ### The idea
-In the end all is still: put $s = 0$ and work with plain numbers. The block $\dfrac{2}{s+2}$ becomes 1.
+The figure has an unusual extra arrow: the input R also goes straight into the second summing point, with a minus sign. So no ready formula fits. Write down what enters the last block, and solve for Y.
 
 ### This question, step by step
-1. $Y = 3(R-Y)-R = 2R-3Y$
-2. $4Y = 2$: $Y = 0.5$ (with R = 1)
-3. Error $1-0.5 = 0.5$. Option **(D)**.
+1. First summer: $R - Y$. After the gain: $3(R - Y)$.
+2. Second summer: $3(R - Y) - R = 2R - 3Y$.
+3. Last block: $Y = \dfrac{2}{s + 2}(2R - 3Y)$.
+4. $Y(s + 2) + 6Y = 4R$, so $\dfrac YR = \dfrac{4}{s + 8}$.
+5. At rest, $s = 0$: $Y = \dfrac48 = 0.5$.
+6. Error: $1 - 0.5 = $ **0.5**, option **(D)**.
+
+### Check
+At rest: $2\times1 - 3\times0.5 = 0.5$ enters the last block, whose gain is 1. The output is 0.5 ✓.
 
 ### Why not the others
-- **(B) −0.5** the sign turned.
-- **(C)** no integrator here. The trap. **(A)** no.
+- **(C) 0** needs an integrator. The block $\dfrac{2}{s + 2}$ is none.
+- **(B) −0.5** is $Y - R$, the wrong sign. This is the main trap.
+- **(A) −1.0** has no base here.
+
+Without the extra arrow the error would be $\dfrac{1}{1 + 3} = 0.25$. So the arrow makes it worse.
 
 ```remember
-**Steady state: every $s$ = 0, then school algebra.** (Without the extra $-R$: $Y = 0.75$.)
+Strange diagram: follow the **signals**, not a formula. At rest put $s = 0$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42894,17 +43807,28 @@ $t \to \infty$ ↔ $s \to 0$. $t \to 0$ ↔ $s \to \infty$. Opposite ends. And a
 ', '**Answer: (D) $0.5 - 0.5\cos 2x$.**
 
 ### The idea
-No integral needed. $\sin^2x$ swings between 0 and 1, twice as fast. So: a middle of 0.5 and a wave of size 0.5 with $2x$.
+A Fourier series writes a wave as a constant plus sines and cosines. Sometimes a formula from trigonometry does this at once, and no integral is needed:
 
-### This question
-Option **(D)**.
+```formula
+$$\sin^2x = \frac{1 - \cos2x}{2}$$
+```
+
+### This question, step by step
+1. $\sin^2x = 0.5 - 0.5\cos2x$. This **is** already the series: a constant and one cosine. Option **(D)**.
+
+What does it say? A squared sine is never negative. It swings around ½, between 0 and 1, and **twice** as fast as the sine.
+
+### Check
+$x = 0$: $0.5 - 0.5 = 0$ ✓. $x = 90^\circ$: $0.5 + 0.5 = 1$ ✓.
 
 ### Why not the others
-- **(B)** the same without the half: would go up to 2. The great trap.
-- **(A)**, **(C)** without a constant, but the average is not zero.
+- **(B)** $1 - \cos2x$ forgets the ½. This is the main trap. At $x = 90^\circ$ it gives 2, but $\sin^2$ is at most 1.
+- **(A)** and **(C)** have no constant part. Then the average would be zero. But a square that is never negative has a positive average.
+
+You meet this in every ac circuit: the power in a resistor is proportional to $\sin^2$. It pulses with 100 Hz, and its average is **half** of the peak.
 
 ```remember
-**Try $x = 90°$: must be 1.** (B) gives 2, (D) gives 1 ✓.
+$\sin^2$: average **½**, double frequency.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42912,17 +43836,28 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) $0.5 - 0.5\cos 2x$.**
 
 ### The idea
-No integral needed. $\sin^2x$ swings between 0 and 1, twice as fast. So: a middle of 0.5 and a wave of size 0.5 with $2x$.
+A Fourier series writes a wave as a constant plus sines and cosines. Sometimes a formula from trigonometry does this at once, and no integral is needed:
 
-### This question
-Option **(D)**.
+```formula
+$$\sin^2x = \frac{1 - \cos2x}{2}$$
+```
+
+### This question, step by step
+1. $\sin^2x = 0.5 - 0.5\cos2x$. This **is** already the series: a constant and one cosine. Option **(D)**.
+
+What does it say? A squared sine is never negative. It swings around ½, between 0 and 1, and **twice** as fast as the sine.
+
+### Check
+$x = 0$: $0.5 - 0.5 = 0$ ✓. $x = 90^\circ$: $0.5 + 0.5 = 1$ ✓.
 
 ### Why not the others
-- **(B)** the same without the half: would go up to 2. The great trap.
-- **(A)**, **(C)** without a constant, but the average is not zero.
+- **(B)** $1 - \cos2x$ forgets the ½. This is the main trap. At $x = 90^\circ$ it gives 2, but $\sin^2$ is at most 1.
+- **(A)** and **(C)** have no constant part. Then the average would be zero. But a square that is never negative has a positive average.
+
+You meet this in every ac circuit: the power in a resistor is proportional to $\sin^2$. It pulses with 100 Hz, and its average is **half** of the peak.
 
 ```remember
-**Try $x = 90°$: must be 1.** (B) gives 2, (D) gives 1 ✓.
+$\sin^2$: average **½**, double frequency.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43187,17 +44122,40 @@ only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
 ', '**Answer: (D) P-2, Q-3, R-1.**
 
 ### The idea
-Voltage comes from cutting flux: φ and ω. Torque from current in the field: φ and $I_a$. Power = voltage × current: all three.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
 
-### This question
-P-2, Q-3, R-1: option **(D)**.
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The third quantity follows from the first two. Developed power is what is turned from electrical into mechanical:
+
+```formula
+$$P = E\,I_a = T\,\omega = K\phi\,\omega\,I_a$$
+```
+
+### This question, step by step
+1. **P, emf**: φ and ω → 2.
+2. **Q, torque**: φ and $I_a$ → 3.
+3. **R, power**: all three → 1.
+4. Option **(D)**.
+
+### Check
+Think of a generator at no load: it has a voltage, but no current. So $E$ cannot depend on $I_a$ ✓. A motor at standstill has a torque, but no speed. So $T$ cannot depend on ω ✓.
 
 ### Why not the others
-- **(B)** torque only from $I_a$: true for a constant field, but φ belongs to it. The great trap.
-- **(A)**, **(C)** no.
+- **(A)** gives P-3: emf from flux and current. This is the main trap, the two laws mixed up.
+- **(B)** says that the torque depends on the current **only**. That is true as long as the field is constant. In general the flux counts, too.
+- **(C)** makes both mistakes.
 
 ```remember
-**E = kφω, T = kφI, P = kφωI.** The same k.
+Emf needs **motion**, torque needs **current**, power needs both. The flux is in all three.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43210,17 +44168,40 @@ only; (4) $I_a$ and $\omega$ only; (5) $I_a$ only.
 ', solution_md = '**Answer: (D) P-2, Q-3, R-1.**
 
 ### The idea
-Voltage comes from cutting flux: φ and ω. Torque from current in the field: φ and $I_a$. Power = voltage × current: all three.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
 
-### This question
-P-2, Q-3, R-1: option **(D)**.
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The third quantity follows from the first two. Developed power is what is turned from electrical into mechanical:
+
+```formula
+$$P = E\,I_a = T\,\omega = K\phi\,\omega\,I_a$$
+```
+
+### This question, step by step
+1. **P, emf**: φ and ω → 2.
+2. **Q, torque**: φ and $I_a$ → 3.
+3. **R, power**: all three → 1.
+4. Option **(D)**.
+
+### Check
+Think of a generator at no load: it has a voltage, but no current. So $E$ cannot depend on $I_a$ ✓. A motor at standstill has a torque, but no speed. So $T$ cannot depend on ω ✓.
 
 ### Why not the others
-- **(B)** torque only from $I_a$: true for a constant field, but φ belongs to it. The great trap.
-- **(A)**, **(C)** no.
+- **(A)** gives P-3: emf from flux and current. This is the main trap, the two laws mixed up.
+- **(B)** says that the torque depends on the current **only**. That is true as long as the field is constant. In general the flux counts, too.
+- **(C)** makes both mistakes.
 
 ```remember
-**E = kφω, T = kφI, P = kφωI.** The same k.
+Emf needs **motion**, torque needs **current**, power needs both. The flux is in all three.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -43547,17 +44528,31 @@ admittance matrix $Y_{BUS}$ of the network is
 ', '**Answer: (D) $-j19.95$.**
 
 ### The idea
-The diagonal: add the **admittances** of all that hangs at bus 2. The figure gives impedances: turn them over first.
+The rules for the bus admittance matrix:
 
-### This question
-Two lines: $-j10$ each. Capacitor: $\dfrac{1}{-j20} = +j0.05$. Sum $-j19.95$. Option **(D)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+Careful: the figure gives **impedances**. They must be turned into admittances first, one after the other.
+
+### This question, step by step
+1. Two lines end at bus 2, each $j0.1$: $\dfrac{1}{j0.1} = -j10$. Both: $-j20$.
+2. The capacitor at bus 2 has the impedance $-j20$: $\dfrac{1}{-j20} = +j0.05$.
+3. $Y_{22} = -j20 + j0.05 = $ **−j19.95**, option **(D)**.
 
 ### Why not the others
-- $-j40$ or 0 (takes −j20 as admittance) would be the great trap.
-- **(A)**, **(B)**, **(C)** no.
+- **(B) +j20** and similar values come from using $-j20$ of the capacitor as an admittance. This is the main trap. Then the sum would be a completely different number.
+- **(A) −j19.8** takes $+j0.2$ for the capacitor, a slip by the factor of 4.
+- **(C) +j0.2** adds the impedances of the lines.
+
+Only the elements that touch bus 2 count. The capacitors at bus 1 and 3 are there to confuse.
+
+The sign rule: a coil has $+j$ as an impedance and $-j$ as an admittance. A capacitor is just the opposite.
 
 ```remember
-**Always ask: impedance or admittance?**
+First ask: **impedance or admittance**? Turning over also turns the sign of j.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -43568,17 +44563,31 @@ admittance matrix $Y_{BUS}$ of the network is
 ', solution_md = '**Answer: (D) $-j19.95$.**
 
 ### The idea
-The diagonal: add the **admittances** of all that hangs at bus 2. The figure gives impedances: turn them over first.
+The rules for the bus admittance matrix:
 
-### This question
-Two lines: $-j10$ each. Capacitor: $\dfrac{1}{-j20} = +j0.05$. Sum $-j19.95$. Option **(D)**.
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+Careful: the figure gives **impedances**. They must be turned into admittances first, one after the other.
+
+### This question, step by step
+1. Two lines end at bus 2, each $j0.1$: $\dfrac{1}{j0.1} = -j10$. Both: $-j20$.
+2. The capacitor at bus 2 has the impedance $-j20$: $\dfrac{1}{-j20} = +j0.05$.
+3. $Y_{22} = -j20 + j0.05 = $ **−j19.95**, option **(D)**.
 
 ### Why not the others
-- $-j40$ or 0 (takes −j20 as admittance) would be the great trap.
-- **(A)**, **(B)**, **(C)** no.
+- **(B) +j20** and similar values come from using $-j20$ of the capacitor as an admittance. This is the main trap. Then the sum would be a completely different number.
+- **(A) −j19.8** takes $+j0.2$ for the capacitor, a slip by the factor of 4.
+- **(C) +j0.2** adds the impedances of the lines.
+
+Only the elements that touch bus 2 count. The capacitors at bus 1 and 3 are there to confuse.
+
+The sign rule: a coil has $+j$ as an impedance and $-j$ as an admittance. A capacitor is just the opposite.
 
 ```remember
-**Always ask: impedance or admittance?**
+First ask: **impedance or admittance**? Turning over also turns the sign of j.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45040,16 +46049,25 @@ positive half cycle. If the peak value of the instantaneous output voltage equal
 ', '**Answer: (B) 135°.**
 
 ### The idea
-The peak of the supply is 325 V. If the output reaches only 230, the peak was already over when it fired.
+The load sees the sine from the angle α on. What is the highest value that it sees?
 
-### This question
-$325\sin\alpha = 230$: 45° or 135°. Before 90° the full peak would come: so 135°. Option **(B)**.
+- Fire **before** 90°: the top of the sine is still to come. The peak is the full $230\sqrt2 = 325$ V.
+- Fire **after** 90°: the top is already past. The highest value is that at the moment of firing, $V_m\sin\alpha$. After that it only goes down.
+
+### This question, step by step
+1. The peak is 230 V, less than 325 V. So α is larger than 90°.
+2. $325\sin\alpha = 230$, so $\sin\alpha = 0.707$.
+3. Beyond 90° this is **135°**, option **(B)**.
 
 ### Why not the others
-**(A)** the great trap: right equation, wrong answer. **(C)** would give 325. **(D)** no.
+- **(A) 45°** also has the sine 0.707. This is the main trap, and the calculator shows 45°. But when fired at 45°, the load still sees the top at 90°, with 325 V.
+- **(C) 90°** gives a peak of 325 V.
+- **(D) 83.6°** also: 325 V.
+
+So the only option above 90° is the answer. One needs no calculation at all.
 
 ```remember
-**Fired before 90°: full peak. After: sin α of it.**
+Peak lower than V_m: fired **after 90°**. Then peak = V_m sin α.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45058,16 +46076,25 @@ positive half cycle. If the peak value of the instantaneous output voltage equal
 ', solution_md = '**Answer: (B) 135°.**
 
 ### The idea
-The peak of the supply is 325 V. If the output reaches only 230, the peak was already over when it fired.
+The load sees the sine from the angle α on. What is the highest value that it sees?
 
-### This question
-$325\sin\alpha = 230$: 45° or 135°. Before 90° the full peak would come: so 135°. Option **(B)**.
+- Fire **before** 90°: the top of the sine is still to come. The peak is the full $230\sqrt2 = 325$ V.
+- Fire **after** 90°: the top is already past. The highest value is that at the moment of firing, $V_m\sin\alpha$. After that it only goes down.
+
+### This question, step by step
+1. The peak is 230 V, less than 325 V. So α is larger than 90°.
+2. $325\sin\alpha = 230$, so $\sin\alpha = 0.707$.
+3. Beyond 90° this is **135°**, option **(B)**.
 
 ### Why not the others
-**(A)** the great trap: right equation, wrong answer. **(C)** would give 325. **(D)** no.
+- **(A) 45°** also has the sine 0.707. This is the main trap, and the calculator shows 45°. But when fired at 45°, the load still sees the top at 90°, with 325 V.
+- **(C) 90°** gives a peak of 325 V.
+- **(D) 83.6°** also: 325 V.
+
+So the only option above 90° is the answer. One needs no calculation at all.
 
 ```remember
-**Fired before 90°: full peak. After: sin α of it.**
+Peak lower than V_m: fired **after 90°**. Then peak = V_m sin α.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45777,17 +46804,26 @@ $1\ \text{mS}\cdot10\ \text{k} = 10$. Option **(D)**.
 ', '**Answer: (B) $\dfrac{1}{2}$.**
 
 ### The idea
-The first is known: head. In the other two exactly one more.
+The first toss is known: head. Only two tosses are still open. A fair coin has no memory, so they are quite new.
 
-### This question
-HT or TH: 2 of 4. Option **(B)**.
+### This question, step by step
+1. For exactly two heads in all, the last two tosses must bring exactly **one** head.
+2. Two tosses: HH, HT, TH, TT. All equally likely.
+3. Exactly one head: HT and TH.
+4. $P = \dfrac24 = $ **1/2**, option **(B)**.
 
 ### Why not the others
-- **(C) 3/8** without the hint. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 3/8** is the chance of two heads in three tosses if nothing is known. This is the main trap. The "if" at the beginning changes the question.
+- **(A) 1/8** is the chance of one certain series, like HHT.
+- **(D) 3/4** is the chance of **at least** two heads, given the first head. The word "exactly" excludes HHH.
+
+### Check
+By the list: the four series that begin with H are HHH, HHT, HTH, HTT. Two of them have exactly two heads ✓.
+
+The word "if" in such a sentence means the same as "given that". Only the cases that fit are left. It is always worth writing them down when there are few.
 
 ```remember
-**The known part is no longer chance.**
+Known result: take it out, and look at the **rest**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45795,17 +46831,26 @@ HT or TH: 2 of 4. Option **(B)**.
 ', solution_md = '**Answer: (B) $\dfrac{1}{2}$.**
 
 ### The idea
-The first is known: head. In the other two exactly one more.
+The first toss is known: head. Only two tosses are still open. A fair coin has no memory, so they are quite new.
 
-### This question
-HT or TH: 2 of 4. Option **(B)**.
+### This question, step by step
+1. For exactly two heads in all, the last two tosses must bring exactly **one** head.
+2. Two tosses: HH, HT, TH, TT. All equally likely.
+3. Exactly one head: HT and TH.
+4. $P = \dfrac24 = $ **1/2**, option **(B)**.
 
 ### Why not the others
-- **(C) 3/8** without the hint. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 3/8** is the chance of two heads in three tosses if nothing is known. This is the main trap. The "if" at the beginning changes the question.
+- **(A) 1/8** is the chance of one certain series, like HHT.
+- **(D) 3/4** is the chance of **at least** two heads, given the first head. The word "exactly" excludes HHH.
+
+### Check
+By the list: the four series that begin with H are HHH, HHT, HTH, HTT. Two of them have exactly two heads ✓.
+
+The word "if" in such a sentence means the same as "given that". Only the cases that fit are left. It is always worth writing them down when there are few.
 
 ```remember
-**The known part is no longer chance.**
+Known result: take it out, and look at the **rest**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45833,17 +46878,28 @@ HT or TH: 2 of 4. Option **(B)**.
 ', '**Answer: (A) 2.**
 
 ### The idea
-x² pulls up, $e^{-x}$ pulls down.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$x(2-x)e^{-x} = 0$: 0 (valley) or 2 (hill). Option **(A)**.
+$x^2$ grows, $e^{-x}$ falls. At first the square wins, later the exponential. The top lies where both are in balance.
+
+### This question, step by step
+1. Product rule: $f''(x) = 2xe^{-x} - x^2e^{-x} = x\,(2 - x)\,e^{-x}$.
+2. $e^{-x}$ is never zero. So $x = 0$ or $x = 2$.
+3. Around 0: before it the slope is negative, after it positive. A **minimum**, with $f = 0$.
+4. Around 2: before it positive, after it negative. A **maximum**. Option **(A)**.
+
+### Check
+$f(1) = 0.37$, $f(2) = 0.54$, $f(3) = 0.45$ ✓, highest at 2.
 
 ### Why not the others
-- **(B)** that is $xe^{-x}$. **(C)** the valley. The great traps.
-- **(D)** no.
+- **(C) 0** also has slope zero, but it is the bottom. This is the main trap. A square times something positive cannot be below 0.
+- **(B) 1** is the place for $xe^{-x}$, one power lower.
+- **(D) −1** has a wrong sign.
+
+(For large negative $x$ the function grows without limit. So 2 is a **local** maximum. The question means this one.)
 
 ```remember
-$x^ne^{-x}$: **top at x = n.**
+$x^n e^{-ax}$ has its top at $x = \dfrac na$. Worth knowing by heart.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45851,17 +46907,28 @@ $x^ne^{-x}$: **top at x = n.**
 ', solution_md = '**Answer: (A) 2.**
 
 ### The idea
-x² pulls up, $e^{-x}$ pulls down.
+At a top or a bottom of a smooth curve the slope is zero. So solve $f''(x) = 0$. Then look at the sign of the slope: from plus to minus it is a **maximum** (up, then down), from minus to plus a **minimum**. The second derivative tells the same: negative = top, positive = valley.
 
-### This question
-$x(2-x)e^{-x} = 0$: 0 (valley) or 2 (hill). Option **(A)**.
+$x^2$ grows, $e^{-x}$ falls. At first the square wins, later the exponential. The top lies where both are in balance.
+
+### This question, step by step
+1. Product rule: $f''(x) = 2xe^{-x} - x^2e^{-x} = x\,(2 - x)\,e^{-x}$.
+2. $e^{-x}$ is never zero. So $x = 0$ or $x = 2$.
+3. Around 0: before it the slope is negative, after it positive. A **minimum**, with $f = 0$.
+4. Around 2: before it positive, after it negative. A **maximum**. Option **(A)**.
+
+### Check
+$f(1) = 0.37$, $f(2) = 0.54$, $f(3) = 0.45$ ✓, highest at 2.
 
 ### Why not the others
-- **(B)** that is $xe^{-x}$. **(C)** the valley. The great traps.
-- **(D)** no.
+- **(C) 0** also has slope zero, but it is the bottom. This is the main trap. A square times something positive cannot be below 0.
+- **(B) 1** is the place for $xe^{-x}$, one power lower.
+- **(D) −1** has a wrong sign.
+
+(For large negative $x$ the function grows without limit. So 2 is a **local** maximum. The question means this one.)
 
 ```remember
-$x^ne^{-x}$: **top at x = n.**
+$x^n e^{-ax}$ has its top at $x = \dfrac na$. Worth knowing by heart.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47484,8 +48551,8 @@ Then P = 0.7 V. Option **(D)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2006', '20')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-half-wave' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: unknown topic pe3-half-wave'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-single-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: unknown topic pe2-single-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q20: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -47495,20 +48562,26 @@ input for isolation. Assuming the load current to be constant and $V = V_m\sin\o
 through diode $D_2$ will be
 
 ![Isolating transformer from Vin to V; diode D1 in series with the load (an inductor L in series with a resistor); diode D2 across the load as a freewheeling diode; load current iL](fig:q-gate2006-20)
-', '**Answer: (D) zero from 0 to π, a rectangular pulse from π to 2π.**
+', '**Answer: (D) zero from 0 to π, a constant current (rectangular pulse) from π to 2π.**
 
 ### The idea
-Constant load current: in the plus half D₁ carries it, in the minus half D₂. Without a coil in the source the change is instant.
+Two diodes share the work. D1 brings current from the supply, D2 lets the coil current run in a circle when the supply is negative. The load current is constant, so at every moment one of the two carries all of it.
 
-### This question
-D₂: second half, sharp corners: option **(D)**.
+### This question, step by step
+1. From 0 to π the supply is positive: D1 conducts. D2 is reverse biased: **zero**.
+2. From π to 2π the supply is negative: D1 blocks. The coil keeps its current going through D2: the **full** load current.
+3. No inductance is mentioned in the supply. So the change is sudden, with sharp edges.
+4. A rectangle from π to 2π: option **(D)**.
 
 ### Why not the others
-- **(C)** rounded corners: with source coil. The great trap.
-- **(A)**, **(B)** that is D₁.
+- **(B)** a rectangle from 0 to π is the current of **D1**. This is the main trap. Read which diode is asked.
+- **(C)** has the right half, but rounded ends. That needs an inductance in the supply (overlap).
+- **(A)** has both mistakes.
+
+What is the average current in D2? It carries $I$ for half of the time: $I/2$. The same as D1.
 
 ```remember
-**Freewheeling diode works while the supply is negative.**
+D1: supply positive. **D2: supply negative.** Sharp edges without source inductance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -47517,20 +48590,26 @@ input for isolation. Assuming the load current to be constant and $V = V_m\sin\o
 through diode $D_2$ will be
 
 ![Isolating transformer from Vin to V; diode D1 in series with the load (an inductor L in series with a resistor); diode D2 across the load as a freewheeling diode; load current iL](fig:q-gate2006-20)
-', solution_md = '**Answer: (D) zero from 0 to π, a rectangular pulse from π to 2π.**
+', solution_md = '**Answer: (D) zero from 0 to π, a constant current (rectangular pulse) from π to 2π.**
 
 ### The idea
-Constant load current: in the plus half D₁ carries it, in the minus half D₂. Without a coil in the source the change is instant.
+Two diodes share the work. D1 brings current from the supply, D2 lets the coil current run in a circle when the supply is negative. The load current is constant, so at every moment one of the two carries all of it.
 
-### This question
-D₂: second half, sharp corners: option **(D)**.
+### This question, step by step
+1. From 0 to π the supply is positive: D1 conducts. D2 is reverse biased: **zero**.
+2. From π to 2π the supply is negative: D1 blocks. The coil keeps its current going through D2: the **full** load current.
+3. No inductance is mentioned in the supply. So the change is sudden, with sharp edges.
+4. A rectangle from π to 2π: option **(D)**.
 
 ### Why not the others
-- **(C)** rounded corners: with source coil. The great trap.
-- **(A)**, **(B)** that is D₁.
+- **(B)** a rectangle from 0 to π is the current of **D1**. This is the main trap. Read which diode is asked.
+- **(C)** has the right half, but rounded ends. That needs an inductance in the supply (overlap).
+- **(A)** has both mistakes.
+
+What is the average current in D2? It carries $I$ for half of the time: $I/2$. The same as D1.
 
 ```remember
-**Freewheeling diode works while the supply is negative.**
+D1: supply positive. **D2: supply negative.** Sharp edges without source inductance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -48745,17 +49824,29 @@ transformer is 250 kVA, then its pu leakage impedance is
 ', '**Answer: (C) 0.05.**
 
 ### The idea
-The per-unit impedance says how much voltage is lost at **full** load. In parallel both must lose the same. If both are to be full together, their p.u. values must be equal.
+Two transformers in parallel have the same voltage at both ends. So both have the same voltage **drop** inside. The one with the smaller impedance takes more current. A fair division means: each carries its share according to its **size**.
 
-### This question
-Same: 0.05 pu. Option **(C)**.
+When is that so? If both have the same drop at their own full load. And the drop at full load is just what the **per-unit impedance** says.
+
+### This question, step by step
+1. First transformer: 5% drop at its full load.
+2. The second must also have 5% at **its** full load.
+3. So it needs **0.05 per unit**, option **(C)**.
+
+### Check
+On a common base of 500 kVA: first 0.05, second $0.05\times\dfrac{500}{250} = 0.10$. The load divides in the opposite ratio, 2 : 1, just as the ratings ✓.
+
+```watchout
+The answer list in our copy says **(B)**, 0.10. That is the impedance on the 500 kVA base. But a "pu leakage impedance" given with a rating always means: on its **own** rating. So (C) is the right answer, and we show it.
+```
 
 ### Why not the others
-- **(B) 0.10** half the size, double the impedance: true in **ohms**. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 0.10** see above. This is the main trap.
+- **(D) 0.025** is half: smaller transformer, smaller number. Then it would take too much load.
+- **(A) 0.20** has no base.
 
 ```remember
-**Good sharing: equal p.u. on own ratings; ohms opposite to the kVA.**
+Fair sharing: **equal per-unit impedances**, each on its own rating.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48765,17 +49856,29 @@ transformer is 250 kVA, then its pu leakage impedance is
 ', solution_md = '**Answer: (C) 0.05.**
 
 ### The idea
-The per-unit impedance says how much voltage is lost at **full** load. In parallel both must lose the same. If both are to be full together, their p.u. values must be equal.
+Two transformers in parallel have the same voltage at both ends. So both have the same voltage **drop** inside. The one with the smaller impedance takes more current. A fair division means: each carries its share according to its **size**.
 
-### This question
-Same: 0.05 pu. Option **(C)**.
+When is that so? If both have the same drop at their own full load. And the drop at full load is just what the **per-unit impedance** says.
+
+### This question, step by step
+1. First transformer: 5% drop at its full load.
+2. The second must also have 5% at **its** full load.
+3. So it needs **0.05 per unit**, option **(C)**.
+
+### Check
+On a common base of 500 kVA: first 0.05, second $0.05\times\dfrac{500}{250} = 0.10$. The load divides in the opposite ratio, 2 : 1, just as the ratings ✓.
+
+```watchout
+The answer list in our copy says **(B)**, 0.10. That is the impedance on the 500 kVA base. But a "pu leakage impedance" given with a rating always means: on its **own** rating. So (C) is the right answer, and we show it.
+```
 
 ### Why not the others
-- **(B) 0.10** half the size, double the impedance: true in **ohms**. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 0.10** see above. This is the main trap.
+- **(D) 0.025** is half: smaller transformer, smaller number. Then it would take too much load.
+- **(A) 0.20** has no base.
 
 ```remember
-**Good sharing: equal p.u. on own ratings; ohms opposite to the kVA.**
+Fair sharing: **equal per-unit impedances**, each on its own rating.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49268,17 +50371,26 @@ of 10 MVA and 69 kV in load circuit, the value of the load (in per unit) in gene
 ', '**Answer: (C) 0.72.**
 
 ### The idea
-That is the charm of per unit: with bases that follow the transformers, a value is the **same** on every side.
+The great comfort of per unit: if the voltage bases on both sides of a transformer are in the ratio of the transformer, then a per-unit value is **the same on both sides**. The transformer disappears from the calculation.
 
-### This question
-Load base = system base (10 MVA, 69 kV): 0.72 stays 0.72. Option **(C)**.
+### This question, step by step
+1. The load is 0.72 pu on 10 MVA and 69 kV. These are also the system bases in the load circuit. So nothing changes there.
+2. Bases of the other parts: line 138 kV, generator circuit 13.8 kV. They follow the ratios of the transformers.
+3. The MVA base is 10 everywhere.
+4. So the load is **0.72 pu**, also seen from the generator circuit: option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (A), 36. We found no way to get 36. By the rules of per unit, 0.72 is right.
+```
 
 ### Why not the others
-- **(B) 1.44** changes to 20 MVA. The great trap: the base is 10 everywhere.
-- **(A)**, **(D)** use the voltage ratio.
+- **(B) 1.44** changes the base to 20 MVA, the rating of the first transformer. This is the main trap. But the text says: system base 10 MVA.
+- **(D) 0.18** is $0.72/4$: a voltage ratio squared where none belongs.
+
+In real ohms the load looks very different from the two sides, by the factor $\left(\dfrac{69}{13.8}\right)^2 = 25$. In per unit the base impedance changes by the same factor.
 
 ```remember
-**In p.u. an ideal transformer is just a wire.**
+Voltage bases in the transformer ratio: pu value goes through **unchanged**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49289,17 +50401,26 @@ of 10 MVA and 69 kV in load circuit, the value of the load (in per unit) in gene
 ', solution_md = '**Answer: (C) 0.72.**
 
 ### The idea
-That is the charm of per unit: with bases that follow the transformers, a value is the **same** on every side.
+The great comfort of per unit: if the voltage bases on both sides of a transformer are in the ratio of the transformer, then a per-unit value is **the same on both sides**. The transformer disappears from the calculation.
 
-### This question
-Load base = system base (10 MVA, 69 kV): 0.72 stays 0.72. Option **(C)**.
+### This question, step by step
+1. The load is 0.72 pu on 10 MVA and 69 kV. These are also the system bases in the load circuit. So nothing changes there.
+2. Bases of the other parts: line 138 kV, generator circuit 13.8 kV. They follow the ratios of the transformers.
+3. The MVA base is 10 everywhere.
+4. So the load is **0.72 pu**, also seen from the generator circuit: option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (A), 36. We found no way to get 36. By the rules of per unit, 0.72 is right.
+```
 
 ### Why not the others
-- **(B) 1.44** changes to 20 MVA. The great trap: the base is 10 everywhere.
-- **(A)**, **(D)** use the voltage ratio.
+- **(B) 1.44** changes the base to 20 MVA, the rating of the first transformer. This is the main trap. But the text says: system base 10 MVA.
+- **(D) 0.18** is $0.72/4$: a voltage ratio squared where none belongs.
+
+In real ohms the load looks very different from the two sides, by the factor $\left(\dfrac{69}{13.8}\right)^2 = 25$. In per unit the base impedance changes by the same factor.
 
 ```remember
-**In p.u. an ideal transformer is just a wire.**
+Voltage bases in the transformer ratio: pu value goes through **unchanged**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49324,36 +50445,68 @@ Load base = system base (10 MVA, 69 kV): 0.72 stays 0.72. Option **(C)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.', 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.
-', '**Answer: (D) A good initial guess is essential: incorrect for Gauss-Seidel.**
+', '**Answer: (D) A good initial guess for voltages is essential for convergence.**
 
 ### The idea
-**Gauss-Seidel:** slow walker, but finds the way from almost anywhere; one starts flat (all 1). **Newton-Raphson:** a jumper: fast, if it starts near.
+**Gauss-Seidel** goes in small, careful steps. Each new value comes from the neighbours. It is like a blind man who feels his way downhill. He is slow, but he needs no good starting point.
 
-### This question
-(D) belongs to Newton-Raphson. Option **(D)**.
+**Newton-Raphson** looks at the slope and jumps. Near the goal it is extremely fast. But if it starts far away, it can jump in a wrong direction.
+
+### This question, step by step
+Test each statement for Gauss-Seidel:
+
+1. (A) Unreliable convergence: true, with difficult networks it may fail.
+2. (B) Slow: true, many iterations, more with each bus.
+3. (C) The choice of the slack bus matters: true.
+4. (D) A **good** first guess is essential: **false**. It starts from all voltages 1∠0°, "flat start". The need for a good guess is a weakness of Newton-Raphson.
+5. The incorrect statement is asked: option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** are real weaknesses of Gauss-Seidel. The trap: the question seeks the **wrong** statement.
+The main trap is the task itself: "tick the **incorrect** one". Three statements are true and look like answers.
+
+| | Gauss-Seidel | Newton-Raphson |
+|---|---|---|
+| Iterations | many, grow with N | 3 to 5 |
+| Work per iteration | small | large |
+| Start | not critical | must be good |
+
+In practice one often does 2 or 3 steps of GS first and then goes on with NR.
 
 ```remember
-**GS: many small steps. NR: 3 to 5 big ones.**
+GS: slow but **undemanding** at the start. NR: fast but choosy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.'), stem_md = 'The Gauss Seidel load flow method has following disadvantages. Tick the incorrect statement.
-', solution_md = '**Answer: (D) A good initial guess is essential: incorrect for Gauss-Seidel.**
+', solution_md = '**Answer: (D) A good initial guess for voltages is essential for convergence.**
 
 ### The idea
-**Gauss-Seidel:** slow walker, but finds the way from almost anywhere; one starts flat (all 1). **Newton-Raphson:** a jumper: fast, if it starts near.
+**Gauss-Seidel** goes in small, careful steps. Each new value comes from the neighbours. It is like a blind man who feels his way downhill. He is slow, but he needs no good starting point.
 
-### This question
-(D) belongs to Newton-Raphson. Option **(D)**.
+**Newton-Raphson** looks at the slope and jumps. Near the goal it is extremely fast. But if it starts far away, it can jump in a wrong direction.
+
+### This question, step by step
+Test each statement for Gauss-Seidel:
+
+1. (A) Unreliable convergence: true, with difficult networks it may fail.
+2. (B) Slow: true, many iterations, more with each bus.
+3. (C) The choice of the slack bus matters: true.
+4. (D) A **good** first guess is essential: **false**. It starts from all voltages 1∠0°, "flat start". The need for a good guess is a weakness of Newton-Raphson.
+5. The incorrect statement is asked: option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** are real weaknesses of Gauss-Seidel. The trap: the question seeks the **wrong** statement.
+The main trap is the task itself: "tick the **incorrect** one". Three statements are true and look like answers.
+
+| | Gauss-Seidel | Newton-Raphson |
+|---|---|---|
+| Iterations | many, grow with N | 3 to 5 |
+| Work per iteration | small | large |
+| Start | not critical | must be good |
+
+In practice one often does 2 or 3 steps of GS first and then goes on with NR.
 
 ```remember
-**GS: many small steps. NR: 3 to 5 big ones.**
+GS: slow but **undemanding** at the start. NR: fast but choosy.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51274,17 +52427,28 @@ input displacement factor (IDF) and the input power factor (IPF) of the converte
 ', '**Answer: (C) IDF = 0.5, IPF = 0.478.**
 
 ### The idea
-Up to 60° the output never goes below zero: the freewheeling diode has nothing to do. So the usual rules hold.
+Two factors make the power factor of a converter:
 
-### This question
-Displacement: $\cos60° = 0.5$. Times distortion 0.955: 0.478. Option **(C)**.
+- the **displacement factor**: the current comes later than the voltage, by α. It is $\cos\alpha$.
+- the **distortion factor**: the current is not a sine but made of blocks. For the three-phase bridge it is $\dfrac3\pi = 0.955$.
+
+```formula
+power factor = displacement × distortion
+```
+
+First: does the free-wheeling diode do anything here? It conducts only when the output tries to become negative. In a three-phase bridge that begins only **above 60°**.
+
+### This question, step by step
+1. α = 60°: the output just touches zero. The diode stays idle.
+2. IDF $= \cos60^\circ = 0.5$.
+3. IPF $= 0.955\times0.5 = 0.478$. Option **(C)**.
 
 ### Why not the others
-- **(B)**, **(A)** 0.867: as if the diode worked. The great trap.
-- **(D)** no.
+- **(A)** and **(B)** 0.867 is $\cos30^\circ$, that is $\cos(\alpha/2)$: the formula of a half-controlled bridge. This is the main trap: "with a free-wheeling diode it is like a semi-converter".
+- **(D) 0.318** is $\dfrac1\pi$, a wrong distortion factor of 0.637.
 
 ```remember
-**Three-phase bridge: freewheeling diode acts only beyond 60°.**
+Three-phase bridge: diode idle up to **60°**. PF = 0.955 cos α.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51294,17 +52458,28 @@ input displacement factor (IDF) and the input power factor (IPF) of the converte
 ', solution_md = '**Answer: (C) IDF = 0.5, IPF = 0.478.**
 
 ### The idea
-Up to 60° the output never goes below zero: the freewheeling diode has nothing to do. So the usual rules hold.
+Two factors make the power factor of a converter:
 
-### This question
-Displacement: $\cos60° = 0.5$. Times distortion 0.955: 0.478. Option **(C)**.
+- the **displacement factor**: the current comes later than the voltage, by α. It is $\cos\alpha$.
+- the **distortion factor**: the current is not a sine but made of blocks. For the three-phase bridge it is $\dfrac3\pi = 0.955$.
+
+```formula
+power factor = displacement × distortion
+```
+
+First: does the free-wheeling diode do anything here? It conducts only when the output tries to become negative. In a three-phase bridge that begins only **above 60°**.
+
+### This question, step by step
+1. α = 60°: the output just touches zero. The diode stays idle.
+2. IDF $= \cos60^\circ = 0.5$.
+3. IPF $= 0.955\times0.5 = 0.478$. Option **(C)**.
 
 ### Why not the others
-- **(B)**, **(A)** 0.867: as if the diode worked. The great trap.
-- **(D)** no.
+- **(A)** and **(B)** 0.867 is $\cos30^\circ$, that is $\cos(\alpha/2)$: the formula of a half-controlled bridge. This is the main trap: "with a free-wheeling diode it is like a semi-converter".
+- **(D) 0.318** is $\dfrac1\pi$, a wrong distortion factor of 0.637.
 
 ```remember
-**Three-phase bridge: freewheeling diode acts only beyond 60°.**
+Three-phase bridge: diode idle up to **60°**. PF = 0.955 cos α.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51990,19 +53165,32 @@ iron loss ($P_i$) and copper loss ($P_c$) in kW, under full load operation are
 ', '**Answer: (C) $P_c = 8.51$, $P_i = 4.12$.**
 
 ### The idea
-Two runs, two unknowns. Iron loss stays, copper loss goes with the square of the load.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+Two efficiencies are given, at full and at half load. That gives two equations for two unknowns. At half load the copper loss is only a **quarter**.
+
+```formula
+loss = output ÷ efficiency − output
+```
 
 ### This question, step by step
-1. Full: $\dfrac{240}{0.95}-240 = 12.63 = P_i+P_c$
-2. Half: $\dfrac{150}{0.96}-150 = 6.25 = P_i+\dfrac{P_c}4$
-3. $\tfrac34P_c = 6.38$: 8.51; $P_i = 4.12$. Option **(C)**.
+1. Full load: output $300\times0.8 = 240$ kW. Loss: $\dfrac{240}{0.95} - 240 = 12.63$ kW. So $P_i + P_c = 12.63$.
+2. Half load: output 150 kW. Loss: $\dfrac{150}{0.96} - 150 = 6.25$ kW. So $P_i + \dfrac{P_c}{4} = 6.25$.
+3. Subtract: $\dfrac34P_c = 6.38$, so $P_c = 8.51$ kW.
+4. $P_i = 12.63 - 8.51 = 4.12$ kW. Option **(C)**.
 
 ### Why not the others
-- **(A)** exchanged. The great trap.
-- **(B)**, **(D)** sum wrong (must be 12.63).
+- **(A)** has the right numbers, but exchanged. This is the main trap. Read the letters.
+- **(B)** and **(D)** have the sums 15.8 and 15.79. But the sum must be 12.63. They fall after the first line.
+
+Without solving: test the options. (C) and (A) fit the sum. At half load (C) gives $4.12 + 2.13 = 6.25$ ✓, (A) gives $8.51 + 1.03 = 9.54$ ✗.
 
 ```remember
-**Loss = out/η − out.** Not (1 − η) × out!
+Half load: iron loss **stays**, copper loss **¼**. Two loads, two equations.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52011,19 +53199,32 @@ iron loss ($P_i$) and copper loss ($P_c$) in kW, under full load operation are
 ', solution_md = '**Answer: (C) $P_c = 8.51$, $P_i = 4.12$.**
 
 ### The idea
-Two runs, two unknowns. Iron loss stays, copper loss goes with the square of the load.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+Two efficiencies are given, at full and at half load. That gives two equations for two unknowns. At half load the copper loss is only a **quarter**.
+
+```formula
+loss = output ÷ efficiency − output
+```
 
 ### This question, step by step
-1. Full: $\dfrac{240}{0.95}-240 = 12.63 = P_i+P_c$
-2. Half: $\dfrac{150}{0.96}-150 = 6.25 = P_i+\dfrac{P_c}4$
-3. $\tfrac34P_c = 6.38$: 8.51; $P_i = 4.12$. Option **(C)**.
+1. Full load: output $300\times0.8 = 240$ kW. Loss: $\dfrac{240}{0.95} - 240 = 12.63$ kW. So $P_i + P_c = 12.63$.
+2. Half load: output 150 kW. Loss: $\dfrac{150}{0.96} - 150 = 6.25$ kW. So $P_i + \dfrac{P_c}{4} = 6.25$.
+3. Subtract: $\dfrac34P_c = 6.38$, so $P_c = 8.51$ kW.
+4. $P_i = 12.63 - 8.51 = 4.12$ kW. Option **(C)**.
 
 ### Why not the others
-- **(A)** exchanged. The great trap.
-- **(B)**, **(D)** sum wrong (must be 12.63).
+- **(A)** has the right numbers, but exchanged. This is the main trap. Read the letters.
+- **(B)** and **(D)** have the sums 15.8 and 15.79. But the sum must be 12.63. They fall after the first line.
+
+Without solving: test the options. (C) and (A) fit the sum. At half load (C) gives $4.12 + 2.13 = 6.25$ ✓, (A) gives $8.51 + 1.03 = 9.54$ ✗.
 
 ```remember
-**Loss = out/η − out.** Not (1 − η) × out!
+Half load: iron loss **stays**, copper loss **¼**. Two loads, two equations.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52052,18 +53253,32 @@ the maximum efficiency (in %) at unity pf load?
 ', '**Answer: (B) 96.2.**
 
 ### The idea
-Best where copper = iron. So whole loss = 2 × iron loss.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+From the first part of this question we know $P_i = 4.12$ kW and $P_c = 8.51$ kW (full load).
 
 ### This question, step by step
-1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: 208.7 kW
-2. $\dfrac{208.7}{208.7+8.24} = 96.2\%$. Option **(B)**.
+1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: best at about 70% load.
+2. Output at unity power factor: $0.696\times300 = 208.7$ kW.
+3. There the copper loss equals the iron loss: together $2\times4.12 = 8.24$ kW.
+4. $\eta = \dfrac{208.7}{208.7 + 8.24} = $ **96.2%**, option **(B)**.
+
+### Check
+At half load it was 96% ✓. The maximum must be a little higher.
 
 ### Why not the others
-**(C) 96.4**, **(A) 95.1** near misses. The trap: at half load it already had 96%: the best must lie a bit above.
-**(D)** too good.
+- **(A) 95.1** is lower than the 96% already given. Impossible.
+- **(D) 98.1** counts the iron loss only once: $\dfrac{208.7}{212.8}$. This is the main trap.
+- **(C) 96.4** is near, so calculate with care.
+
+Why does one design for 70% and not for 100%? Because a transformer seldom runs at full load. In a village with little load at night it is even less.
 
 ```remember
-**Load for best efficiency = √(iron ÷ copper).**
+Maximum: losses = **2 × iron loss**, output = x × rating.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q81', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52072,18 +53287,32 @@ the maximum efficiency (in %) at unity pf load?
 ', solution_md = '**Answer: (B) 96.2.**
 
 ### The idea
-Best where copper = iron. So whole loss = 2 × iron loss.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+From the first part of this question we know $P_i = 4.12$ kW and $P_c = 8.51$ kW (full load).
 
 ### This question, step by step
-1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: 208.7 kW
-2. $\dfrac{208.7}{208.7+8.24} = 96.2\%$. Option **(B)**.
+1. $x = \sqrt{\dfrac{4.12}{8.51}} = 0.696$: best at about 70% load.
+2. Output at unity power factor: $0.696\times300 = 208.7$ kW.
+3. There the copper loss equals the iron loss: together $2\times4.12 = 8.24$ kW.
+4. $\eta = \dfrac{208.7}{208.7 + 8.24} = $ **96.2%**, option **(B)**.
+
+### Check
+At half load it was 96% ✓. The maximum must be a little higher.
 
 ### Why not the others
-**(C) 96.4**, **(A) 95.1** near misses. The trap: at half load it already had 96%: the best must lie a bit above.
-**(D)** too good.
+- **(A) 95.1** is lower than the 96% already given. Impossible.
+- **(D) 98.1** counts the iron loss only once: $\dfrac{208.7}{212.8}$. This is the main trap.
+- **(C) 96.4** is near, so calculate with care.
+
+Why does one design for 70% and not for 100%? Because a transformer seldom runs at full load. In a village with little load at night it is even less.
 
 ```remember
-**Load for best efficiency = √(iron ÷ copper).**
+Maximum: losses = **2 × iron loss**, output = x × rating.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53156,19 +54385,25 @@ The bus voltage phase angular difference between generator bus X and generator b
 ', '**Answer: (A) $10^\circ$.**
 
 ### The idea
-Nothing flows in the new line: so its two ends have the **same** angle. Within each system the differences stay.
+Two clocks in two houses can show different times, and both houses live well. Only when they are connected must the clocks be compared. In the same way each system has its **own** zero for the angles.
+
+No power at all flows in the new line. So its two ends have exactly the same voltage, in size and in angle. This fixes the comparison.
 
 ### This question, step by step
-1. X is ahead of its load bus by 30°
-2. Y is ahead of its own by 20°
-3. The load buses are now equal: $30-20 = 10°$. Option **(A)**.
+1. Left: X is at 10°, its load bus at −20°. X is ahead of the load bus by 30°.
+2. Right: Y is at 15°, its load bus at −5°. Y is ahead by 20°.
+3. After joining both load buses have the same angle θ. X is at θ + 30°, Y at θ + 20°.
+4. Difference: $30^\circ - 20^\circ = $ **10°**, option **(A)**.
 
 ### Why not the others
-- $10-15 = -5°$ would be the great trap: two different zero points.
-- **(D)**, **(C)**, **(B)** no.
+- A direct comparison, $10^\circ - 15^\circ = -5^\circ$, mixes two different zeros. This is the main trap. It is not offered here.
+- **(D) 30°** is only the first step.
+- **(C) −30°** and **(B) 25°** add or turn the angles without a common reference.
+
+Inside each system no difference changes, because no power is added or taken away.
 
 ```remember
-**Angles of separate systems cannot be compared until joined.**
+Compare angles only from a **common** point. No power in the line = both ends equal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53185,19 +54420,25 @@ The bus voltage phase angular difference between generator bus X and generator b
 ', solution_md = '**Answer: (A) $10^\circ$.**
 
 ### The idea
-Nothing flows in the new line: so its two ends have the **same** angle. Within each system the differences stay.
+Two clocks in two houses can show different times, and both houses live well. Only when they are connected must the clocks be compared. In the same way each system has its **own** zero for the angles.
+
+No power at all flows in the new line. So its two ends have exactly the same voltage, in size and in angle. This fixes the comparison.
 
 ### This question, step by step
-1. X is ahead of its load bus by 30°
-2. Y is ahead of its own by 20°
-3. The load buses are now equal: $30-20 = 10°$. Option **(A)**.
+1. Left: X is at 10°, its load bus at −20°. X is ahead of the load bus by 30°.
+2. Right: Y is at 15°, its load bus at −5°. Y is ahead by 20°.
+3. After joining both load buses have the same angle θ. X is at θ + 30°, Y at θ + 20°.
+4. Difference: $30^\circ - 20^\circ = $ **10°**, option **(A)**.
 
 ### Why not the others
-- $10-15 = -5°$ would be the great trap: two different zero points.
-- **(D)**, **(C)**, **(B)** no.
+- A direct comparison, $10^\circ - 15^\circ = -5^\circ$, mixes two different zeros. This is the main trap. It is not offered here.
+- **(D) 30°** is only the first step.
+- **(C) −30°** and **(B) 25°** add or turn the angles without a common reference.
+
+Inside each system no difference changes, because no power is added or taken away.
 
 ```remember
-**Angles of separate systems cannot be compared until joined.**
+Compare angles only from a **common** point. No power in the line = both ends equal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53584,7 +54825,7 @@ A square of ±1 has a fundamental of size $\dfrac4\pi$ (a bit larger than the sq
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2007', '38')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '38'), ('AEPHE-2024', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-routh' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q38: unknown topic ct3-routh'; END IF;
@@ -53597,19 +54838,24 @@ induce a sustained oscillation then
 ', '**Answer: (B) The frequency of this oscillation must be 4 rad/s.**
 
 ### The idea
-Swinging for ever: the middle term must vanish, then $\omega = \sqrt{\text{last term}}$.
+"Sustained oscillation" means: the poles lie exactly **on** the imaginary axis. The swing neither grows nor dies. For a quadratic $s^2 + bs + c$ this needs $b = 0$ and $c > 0$. Then $s = \pm j\sqrt c$.
 
 ### This question, step by step
-1. $s^2+(16+K)s+(64+3K) = 0$
-2. $K = -16$
-3. $64-48 = 16$: $\omega = 4$. Option **(B)**.
+1. $(s + 8)^2 + K(s + 3) = 0$.
+2. $s^2 + (16 + K)s + (64 + 3K) = 0$.
+3. The middle must vanish: $K = -16$.
+4. Then the last number is $64 - 48 = 16$, positive ✓.
+5. $\omega = \sqrt{16} = $ **4 rad/s**, option **(B)**.
 
 ### Why not the others
-- **(D)** *no such K*: thinks K must be positive. The great trap: nobody said so.
-- **(A)**, **(C)** no.
+- **(D) "such a K does not exist"** is the main trap. For **positive** K it is true: the loop is then always stable. But the question does not say that K must be positive. It only says "is to be adjusted".
+- **(A) 4/√3** comes from exchanging the equations: from $64 + 3K = 0$ one gets $K = -\dfrac{64}{3}$. Then one pole is at zero, and there is no oscillation.
+- **(C)** wants both.
+
+A quadratic has only one such frequency. So (C) falls anyway.
 
 ```remember
-**$s^2+c$: swings at $\sqrt c$, if c is positive.** Always check the c.
+Quadratic: middle number **zero** → swings with $\sqrt c$. Check that $c > 0$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53618,23 +54864,29 @@ induce a sustained oscillation then
 ', solution_md = '**Answer: (B) The frequency of this oscillation must be 4 rad/s.**
 
 ### The idea
-Swinging for ever: the middle term must vanish, then $\omega = \sqrt{\text{last term}}$.
+"Sustained oscillation" means: the poles lie exactly **on** the imaginary axis. The swing neither grows nor dies. For a quadratic $s^2 + bs + c$ this needs $b = 0$ and $c > 0$. Then $s = \pm j\sqrt c$.
 
 ### This question, step by step
-1. $s^2+(16+K)s+(64+3K) = 0$
-2. $K = -16$
-3. $64-48 = 16$: $\omega = 4$. Option **(B)**.
+1. $(s + 8)^2 + K(s + 3) = 0$.
+2. $s^2 + (16 + K)s + (64 + 3K) = 0$.
+3. The middle must vanish: $K = -16$.
+4. Then the last number is $64 - 48 = 16$, positive ✓.
+5. $\omega = \sqrt{16} = $ **4 rad/s**, option **(B)**.
 
 ### Why not the others
-- **(D)** *no such K*: thinks K must be positive. The great trap: nobody said so.
-- **(A)**, **(C)** no.
+- **(D) "such a K does not exist"** is the main trap. For **positive** K it is true: the loop is then always stable. But the question does not say that K must be positive. It only says "is to be adjusted".
+- **(A) 4/√3** comes from exchanging the equations: from $64 + 3K = 0$ one gets $K = -\dfrac{64}{3}$. Then one pole is at zero, and there is no oscillation.
+- **(C)** wants both.
+
+A quadratic has only one such frequency. So (C) falls anyway.
 
 ```remember
-**$s^2+c$: swings at $\sqrt c$, if c is positive.** Always check the c.
+Quadratic: middle number **zero** → swings with $\sqrt c$. Check that $c > 0$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '38', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The frequency of this oscillation must be 4 rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -53954,8 +55206,8 @@ $\dfrac{15}{10} = 1.5$; $\dfrac1{1.5} = 0.666$. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2007', '47')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-starting' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: unknown topic em7-starting'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q47: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -54023,19 +55275,30 @@ reconfigured as a 500V/750V autotransformer, its efficiency at its new rated loa
 ', '**Answer: (C) 98.276%.**
 
 ### The idea
-Each winding keeps its voltage and current: so the same losses. But the power passed on is three times as large.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
+
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+The losses depend only on what happens inside the windings: their currents and voltages. These are the same as before. So the **losses stay**, but the output grows. The efficiency gets better.
 
 ### This question, step by step
-1. Loss: $\dfrac{50}{0.95}-50 = 2.63$ kW
-2. New rating: $50\cdot\dfrac{750}{250} = 150$ kVA
-3. $\dfrac{150}{152.63} = 98.28\%$. Option **(C)**.
+1. Losses: $\dfrac{50}{0.95} - 50 = 2.632$ kW.
+2. As 500/750 V: the 250 V winding is in series. Its rated current: $\dfrac{50\,000}{250} = 200$ A.
+3. New output: $750\times200 = 150$ kW (unity power factor).
+4. $\eta = \dfrac{150}{150 + 2.632} = $ **98.276%**, option **(C)**.
+
+### Check
+Three times the output, same losses: they fall from 5.26% to about 1.75% ✓.
 
 ### Why not the others
-- 97.4 with 100 kVA would be the trap; **(B)** is near that.
-- **(A)**, **(D)** no.
+- **(B) 97.851** and **(A) 95.752** have the output too small. For example with 100 kW one gets 97.4%.
+- **(D) 99.241** has the output too large.
+- The main trap is to take the 500 V winding as the series one: 100 A × 750 V = 75 kVA, and 96.6%.
 
 ```remember
-**5% loss shared by three times the power: about 1.7%.**
+Autotransformer: same **losses**, more output. New η from the old losses.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54044,19 +55307,30 @@ reconfigured as a 500V/750V autotransformer, its efficiency at its new rated loa
 ', solution_md = '**Answer: (C) 98.276%.**
 
 ### The idea
-Each winding keeps its voltage and current: so the same losses. But the power passed on is three times as large.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
+
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+The losses depend only on what happens inside the windings: their currents and voltages. These are the same as before. So the **losses stay**, but the output grows. The efficiency gets better.
 
 ### This question, step by step
-1. Loss: $\dfrac{50}{0.95}-50 = 2.63$ kW
-2. New rating: $50\cdot\dfrac{750}{250} = 150$ kVA
-3. $\dfrac{150}{152.63} = 98.28\%$. Option **(C)**.
+1. Losses: $\dfrac{50}{0.95} - 50 = 2.632$ kW.
+2. As 500/750 V: the 250 V winding is in series. Its rated current: $\dfrac{50\,000}{250} = 200$ A.
+3. New output: $750\times200 = 150$ kW (unity power factor).
+4. $\eta = \dfrac{150}{150 + 2.632} = $ **98.276%**, option **(C)**.
+
+### Check
+Three times the output, same losses: they fall from 5.26% to about 1.75% ✓.
 
 ### Why not the others
-- 97.4 with 100 kVA would be the trap; **(B)** is near that.
-- **(A)**, **(D)** no.
+- **(B) 97.851** and **(A) 95.752** have the output too small. For example with 100 kW one gets 97.4%.
+- **(D) 99.241** has the output too large.
+- The main trap is to take the 500 V winding as the series one: 100 A × 750 V = 75 kVA, and 96.6%.
 
 ```remember
-**5% loss shared by three times the power: about 1.7%.**
+Autotransformer: same **losses**, more output. New η from the old losses.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56119,6 +57393,8 @@ Linear phase needs symmetry: the coefficients must look the same from front and 
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2008', '13')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em7-stepper' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q13: unknown topic em7-stepper'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2008-q13: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -56710,17 +57986,23 @@ coefficients of $y(t)$ are denoted by $b_k$. If $b_k = 0$ for all odd $k$, then 
 ', '**Answer: (B) $T/4$.**
 
 ### The idea
-Add a signal moved left and the same moved right. For each harmonic this gives a factor $2\cos(k\omega_0t_0)$. It shall be zero for 1, 3, 5 … So the angle for $k = 1$ must be 90°.
+$y$ is the sum of two copies of $x$: one moved to the right by $t_0$, the other to the left. We want all **odd** harmonics to vanish. When do two equal waves cancel? When they are half a wave apart.
 
-### This question
-$\dfrac{2\pi t_0}{T} = \dfrac\pi2\Rightarrow t_0 = \dfrac T4$. Option **(B)**.
+### This question, step by step
+1. The two copies are $2t_0$ apart.
+2. For the first harmonic, half a wave is $\dfrac T2$. So $2t_0 = \dfrac T2$, and $t_0 = \dfrac T4$. Option **(B)**.
+3. The third harmonic: $\dfrac T2$ is one and a half of its waves. Also upside down: it cancels, too. The same for all odd ones.
+4. The even ones: $\dfrac T2$ is a whole number of waves. They add.
+
+In formulas: a shift multiplies a coefficient by $e^{\mp jk\omega_0t_0}$. So $b_k = 2a_k\cos(k\omega_0t_0)$, and with $\omega_0t_0 = \dfrac\pi2$ the cosine is zero for every odd $k$ ✓.
 
 ### Why not the others
-- **(C) T/2**: angle 180°, cos = −1: doubles instead. The great trap.
-- **(A)** 45°. **(D)** a whole number of periods.
+- **(C) T/2** is the main trap: one takes $t_0$ itself as half a period. But then the copies are $2t_0 = T$ apart, and they are equal again. Nothing cancels.
+- **(A) T/8** cancels only the 2nd harmonic and some others.
+- **(D) 2T** changes nothing.
 
 ```remember
-**Between the two copies lies T/2:** for odd harmonics just opposite, they cancel.
+Copies **half a period** apart: all odd harmonics cancel. Mind the 2t₀.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56729,17 +58011,23 @@ coefficients of $y(t)$ are denoted by $b_k$. If $b_k = 0$ for all odd $k$, then 
 ', solution_md = '**Answer: (B) $T/4$.**
 
 ### The idea
-Add a signal moved left and the same moved right. For each harmonic this gives a factor $2\cos(k\omega_0t_0)$. It shall be zero for 1, 3, 5 … So the angle for $k = 1$ must be 90°.
+$y$ is the sum of two copies of $x$: one moved to the right by $t_0$, the other to the left. We want all **odd** harmonics to vanish. When do two equal waves cancel? When they are half a wave apart.
 
-### This question
-$\dfrac{2\pi t_0}{T} = \dfrac\pi2\Rightarrow t_0 = \dfrac T4$. Option **(B)**.
+### This question, step by step
+1. The two copies are $2t_0$ apart.
+2. For the first harmonic, half a wave is $\dfrac T2$. So $2t_0 = \dfrac T2$, and $t_0 = \dfrac T4$. Option **(B)**.
+3. The third harmonic: $\dfrac T2$ is one and a half of its waves. Also upside down: it cancels, too. The same for all odd ones.
+4. The even ones: $\dfrac T2$ is a whole number of waves. They add.
+
+In formulas: a shift multiplies a coefficient by $e^{\mp jk\omega_0t_0}$. So $b_k = 2a_k\cos(k\omega_0t_0)$, and with $\omega_0t_0 = \dfrac\pi2$ the cosine is zero for every odd $k$ ✓.
 
 ### Why not the others
-- **(C) T/2**: angle 180°, cos = −1: doubles instead. The great trap.
-- **(A)** 45°. **(D)** a whole number of periods.
+- **(C) T/2** is the main trap: one takes $t_0$ itself as half a period. But then the copies are $2t_0 = T$ apart, and they are equal again. Nothing cancels.
+- **(A) T/8** cancels only the 2nd harmonic and some others.
+- **(D) 2T** changes nothing.
 
 ```remember
-**Between the two copies lies T/2:** for odd harmonics just opposite, they cancel.
+Copies **half a period** apart: all odd harmonics cancel. Mind the 2t₀.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57564,17 +58852,24 @@ $Q_1$ will respectively be
 ', '**Answer: (A) $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$, $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.**
 
 ### The idea
-Two runners pass the baton: when one pulse ends, the other begins.
+A **monoshot** is like the light in a staircase: a push of the button switches it on, and after a fixed time it goes off by itself. Two of them can start each other in turns. Then the end of one pulse is the push for the other.
 
-### This question
-A round = both times. Q₁ is high for its own. Option **(A)**.
+### This question, step by step
+1. The first monoshot has Y = 1. From the table: it fires on a **falling** edge at X. X is $Q_2$. So it starts when $Q_2$ ends.
+2. $Q_1$ is now high for $T_{ON1}$.
+3. When $Q_1$ ends, $\bar Q_1$ **rises**. The second one has X = 0 and fires on this edge at Y.
+4. $Q_2$ is high for $T_{ON2}$. Then it begins again at step 1.
+5. One round lasts $T_{ON1} + T_{ON2}$. So $f = \dfrac{1}{T_{ON1} + T_{ON2}}$.
+6. $Q_1$ is high for the part $D = \dfrac{T_{ON1}}{T_{ON1} + T_{ON2}}$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the duty of Q₂. The great trap.
-- **(C)**, **(D)** forget one runner.
+- **(B)** has the duty cycle of $Q_2$. This is the main trap. The question asks for the signal at **Q₁**.
+- **(C)** and **(D)** count only one of the two times for a full period.
+
+This circuit is an oscillator whose high and low time can be set separately, with two resistors and two capacitors. A single 555 timer cannot do this so freely.
 
 ```remember
-**Two monoshots in a ring = an astable.**
+Two monoshots in a ring: period = **sum** of both times.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57593,17 +58888,24 @@ $Q_1$ will respectively be
 ', solution_md = '**Answer: (A) $f = \dfrac{1}{T_{ON_1} + T_{ON_2}}$, $D = \dfrac{T_{ON_1}}{T_{ON_1} + T_{ON_2}}$.**
 
 ### The idea
-Two runners pass the baton: when one pulse ends, the other begins.
+A **monoshot** is like the light in a staircase: a push of the button switches it on, and after a fixed time it goes off by itself. Two of them can start each other in turns. Then the end of one pulse is the push for the other.
 
-### This question
-A round = both times. Q₁ is high for its own. Option **(A)**.
+### This question, step by step
+1. The first monoshot has Y = 1. From the table: it fires on a **falling** edge at X. X is $Q_2$. So it starts when $Q_2$ ends.
+2. $Q_1$ is now high for $T_{ON1}$.
+3. When $Q_1$ ends, $\bar Q_1$ **rises**. The second one has X = 0 and fires on this edge at Y.
+4. $Q_2$ is high for $T_{ON2}$. Then it begins again at step 1.
+5. One round lasts $T_{ON1} + T_{ON2}$. So $f = \dfrac{1}{T_{ON1} + T_{ON2}}$.
+6. $Q_1$ is high for the part $D = \dfrac{T_{ON1}}{T_{ON1} + T_{ON2}}$. Option **(A)**.
 
 ### Why not the others
-- **(B)** the duty of Q₂. The great trap.
-- **(C)**, **(D)** forget one runner.
+- **(B)** has the duty cycle of $Q_2$. This is the main trap. The question asks for the signal at **Q₁**.
+- **(C)** and **(D)** count only one of the two times for a full period.
+
+This circuit is an oscillator whose high and low time can be set separately, with two resistors and two capacitors. A single 555 timer cannot do this so freely.
 
 ```remember
-**Two monoshots in a ring = an astable.**
+Two monoshots in a ring: period = **sum** of both times.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58174,18 +59476,31 @@ where $P_{G1}$ and $P_{G2}$ are the MW injections from generator G1 and G2 respe
 ', '**Answer: (C) $P_{G1} = 100$ MW; $P_{G2} = 150$ MW.**
 
 ### The idea
-Cheapest when the **next** MW costs the same at both. So set the slopes equal.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
 
 ### This question, step by step
-1. $1+0.11P_1 = 3+0.06P_2$, $P_1+P_2 = 250$
-2. $0.17P_1 = 17$: 100 and 150. Option **(C)**.
+1. Slope of G1: $1 + 0.11P_1$.
+2. Slope of G2: $3 + 0.06P_2$.
+3. Equal, with $P_2 = 250 - P_1$: $1 + 0.11P_1 = 3 + 15 - 0.06P_1$.
+4. $0.17P_1 = 17$, so $P_1 = $ **100 MW** and $P_2 = $ **150 MW**. Option **(C)**.
+
+### Check
+Fast way, without solving: test the options. (C): $1 + 11 = 12$ and $3 + 9 = 12$. Equal ✓. (B): $1 + 16.5 = 17.5$ and $3 + 6 = 9$. Not equal.
 
 ### Why not the others
-- **(A)** G1 starts cheaper, so give it all. The great trap: it soon gets dear.
-- **(B)** exchanged. **(D)** no.
+- **(B)** has the two exchanged. This is the main trap.
+- **(A)** and **(D)** give everything to one unit. (A) looks good at first, because G1 has the lower starting price (1 against 3). But its price rises faster. At 250 MW it would be 28.5.
+
+What does the derivative do with $0.055P^2$? It becomes $0.11P$. The factor 2 is often forgotten.
 
 ```remember
-**Check: both 12 ✓.** Quick test for options.
+Test the options in the **slopes**. That is faster than solving.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58200,18 +59515,31 @@ where $P_{G1}$ and $P_{G2}$ are the MW injections from generator G1 and G2 respe
 ', solution_md = '**Answer: (C) $P_{G1} = 100$ MW; $P_{G2} = 150$ MW.**
 
 ### The idea
-Cheapest when the **next** MW costs the same at both. So set the slopes equal.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
 
 ### This question, step by step
-1. $1+0.11P_1 = 3+0.06P_2$, $P_1+P_2 = 250$
-2. $0.17P_1 = 17$: 100 and 150. Option **(C)**.
+1. Slope of G1: $1 + 0.11P_1$.
+2. Slope of G2: $3 + 0.06P_2$.
+3. Equal, with $P_2 = 250 - P_1$: $1 + 0.11P_1 = 3 + 15 - 0.06P_1$.
+4. $0.17P_1 = 17$, so $P_1 = $ **100 MW** and $P_2 = $ **150 MW**. Option **(C)**.
+
+### Check
+Fast way, without solving: test the options. (C): $1 + 11 = 12$ and $3 + 9 = 12$. Equal ✓. (B): $1 + 16.5 = 17.5$ and $3 + 6 = 9$. Not equal.
 
 ### Why not the others
-- **(A)** G1 starts cheaper, so give it all. The great trap: it soon gets dear.
-- **(B)** exchanged. **(D)** no.
+- **(B)** has the two exchanged. This is the main trap.
+- **(A)** and **(D)** give everything to one unit. (A) looks good at first, because G1 has the lower starting price (1 against 3). But its price rises faster. At 250 MW it would be 28.5.
+
+What does the derivative do with $0.055P^2$? It becomes $0.11P$. The factor 2 is often forgotten.
 
 ```remember
-**Check: both 12 ✓.** Quick test for options.
+Test the options in the **slopes**. That is faster than solving.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58597,18 +59925,33 @@ The range of $K$ for which the system is stable will be given by
 ', '**Answer: (C) $0 < K < 390$.**
 
 ### The idea
-For a cubic there is a pocket rule from Routh: *inner product larger than outer product*.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
 
 ### This question, step by step
-1. $s^3+13s^2+30s+K = 0$
-2. $13\times30>1\times K$: $K<390$, and $K>0$. Option **(C)**.
+1. $s(s + 3)(s + 10) + K = 0$.
+2. Multiply out: $s^3 + 13s^2 + 30s + K = 0$.
+3. All positive: $K > 0$.
+4. Middle beats outer: $13\times30 > 1\times K$, so $K < 390$.
+5. $0 < K < 390$, option **(C)**.
+
+### Check
+At $K = 390$ the loop swings for ever. From $13s^2 + 390 = 0$ we get $s^2 = -30$, ω = 5.5 rad/s ✓.
 
 ### Why not the others
-- **(B) 39** $= 13\times3$: a lost zero. **(A)** only the 30. The traps.
-- **(D)** turned round: too much gain spoils, not saves.
+- **(B) 39** has lost a zero, or multiplied $13\times3$. This is the main trap.
+- **(A) 30** takes only the third number.
+- **(D) K > 390** is just the unstable range.
+
+Why does a third-order loop become unstable with large K? Three delays one after the other turn the signal by more than 180°. Then the negative feedback becomes positive. If it is also strong enough, the loop builds itself up.
 
 ```remember
-$s^3+as^2+bs+c$: **stable if all plus and $ab>c$.** At K = 390 it swings with $\sqrt{30}$ rad/s.
+Three poles: $K_{max}$ = (sum of poles) × (sum of products of pairs). Here **13 × 30**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q67', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58620,18 +59963,33 @@ The range of $K$ for which the system is stable will be given by
 ', solution_md = '**Answer: (C) $0 < K < 390$.**
 
 ### The idea
-For a cubic there is a pocket rule from Routh: *inner product larger than outer product*.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
 
 ### This question, step by step
-1. $s^3+13s^2+30s+K = 0$
-2. $13\times30>1\times K$: $K<390$, and $K>0$. Option **(C)**.
+1. $s(s + 3)(s + 10) + K = 0$.
+2. Multiply out: $s^3 + 13s^2 + 30s + K = 0$.
+3. All positive: $K > 0$.
+4. Middle beats outer: $13\times30 > 1\times K$, so $K < 390$.
+5. $0 < K < 390$, option **(C)**.
+
+### Check
+At $K = 390$ the loop swings for ever. From $13s^2 + 390 = 0$ we get $s^2 = -30$, ω = 5.5 rad/s ✓.
 
 ### Why not the others
-- **(B) 39** $= 13\times3$: a lost zero. **(A)** only the 30. The traps.
-- **(D)** turned round: too much gain spoils, not saves.
+- **(B) 39** has lost a zero, or multiplied $13\times3$. This is the main trap.
+- **(A) 30** takes only the third number.
+- **(D) K > 390** is just the unstable range.
+
+Why does a third-order loop become unstable with large K? Three delays one after the other turn the signal by more than 180°. Then the negative feedback becomes positive. If it is also strong enough, the loop builds itself up.
 
 ```remember
-$s^3+as^2+bs+c$: **stable if all plus and $ab>c$.** At K = 390 it swings with $\sqrt{30}$ rad/s.
+Three poles: $K_{max}$ = (sum of poles) × (sum of products of pairs). Here **13 × 30**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59668,19 +61026,32 @@ For a unit step input $r(t)$, the steady state error in the output will be
 ', '**Answer: (A) 0.**
 
 ### The idea
-Find $G$: $x_1$ is the integral of $x_2$. So an integrator stands in the loop. That kills the error to a step.
+For a step the error at the end is the part that the loop does not reach:
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p} \qquad K_p = G(0)H(0)$$
+```
+
+If the loop contains an **integrator** ($1/s$), then $K_p$ is infinite and the error is zero. Why? An integrator goes on adding as long as there is any error. It rests only when the error is exactly 0. This holds only if the loop is **stable**.
+
+First we must read the transfer function out of the matrices. Write the rows as equations, that is easier than the matrix formula.
 
 ### This question, step by step
-1. $G = \dfrac{1}{s(s+2)}$: type 1
-2. Closed: $(s+1)^2$: stable
-3. Error 0. Option **(A)**.
+1. Row 1: $\dot x_1 = x_2$. Row 2: $\dot x_2 = -2x_2 + u$. Output: $y = x_1$.
+2. So $\ddot y + 2\dot y = u$, and $G(s) = \dfrac{1}{s(s + 2)}$.
+3. There is a factor $\dfrac1s$: an integrator. $K_p = \infty$.
+4. $e_{ss} = \dfrac{1}{1 + \infty} = $ **0**, option **(A)**.
+5. Stable? $s(s + 2) + 1 = (s + 1)^2$: both poles at −1 ✓.
 
 ### Why not the others
-- **(C) 2** is the error to a **ramp** ($\frac{1}{K_v} = 2$). The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2** is the error for a unit **ramp**: $K_v = \lim sG = \frac12$, and $1/K_v = 2$. This is the main trap.
+- **(D) ∞** is the error for a parabola.
+- **(B) 1** would mean that the output stays at zero.
+
+One can see the integrator directly in the matrix: the first **column** of A is zero. So nothing pulls $x_1$ back.
 
 ```remember
-**Type 1: step 0, ramp 1/K_v, parabola ∞.** A zero column in A (here the first) = integrator.
+Type 1 loop: step → **0**, ramp → 1/K_v, parabola → ∞.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q79', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59699,19 +61070,32 @@ For a unit step input $r(t)$, the steady state error in the output will be
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Find $G$: $x_1$ is the integral of $x_2$. So an integrator stands in the loop. That kills the error to a step.
+For a step the error at the end is the part that the loop does not reach:
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p} \qquad K_p = G(0)H(0)$$
+```
+
+If the loop contains an **integrator** ($1/s$), then $K_p$ is infinite and the error is zero. Why? An integrator goes on adding as long as there is any error. It rests only when the error is exactly 0. This holds only if the loop is **stable**.
+
+First we must read the transfer function out of the matrices. Write the rows as equations, that is easier than the matrix formula.
 
 ### This question, step by step
-1. $G = \dfrac{1}{s(s+2)}$: type 1
-2. Closed: $(s+1)^2$: stable
-3. Error 0. Option **(A)**.
+1. Row 1: $\dot x_1 = x_2$. Row 2: $\dot x_2 = -2x_2 + u$. Output: $y = x_1$.
+2. So $\ddot y + 2\dot y = u$, and $G(s) = \dfrac{1}{s(s + 2)}$.
+3. There is a factor $\dfrac1s$: an integrator. $K_p = \infty$.
+4. $e_{ss} = \dfrac{1}{1 + \infty} = $ **0**, option **(A)**.
+5. Stable? $s(s + 2) + 1 = (s + 1)^2$: both poles at −1 ✓.
 
 ### Why not the others
-- **(C) 2** is the error to a **ramp** ($\frac{1}{K_v} = 2$). The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2** is the error for a unit **ramp**: $K_v = \lim sG = \frac12$, and $1/K_v = 2$. This is the main trap.
+- **(D) ∞** is the error for a parabola.
+- **(B) 1** would mean that the output stays at zero.
+
+One can see the integrator directly in the matrix: the first **column** of A is zero. So nothing pulls $x_1$ back.
 
 ```remember
-**Type 1: step 0, ramp 1/K_v, parabola ∞.** A zero column in A (here the first) = integrator.
+Type 1 loop: step → **0**, ramp → 1/K_v, parabola → ∞.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -60066,18 +61450,23 @@ The net voltage across the armature resistance at the time of plugging will be
 ', '**Answer: (D) 474 V.**
 
 ### The idea
-**Plugging** = the supply is turned round while the motor still runs. Normally back EMF and supply work against each other. Now they pull together.
+**Plugging** means: reverse the supply to the armature while the motor is still running. Before, the back emf worked **against** the supply. Now both push in the **same** direction. The motor brakes very hard, and the current would become huge without an extra resistor.
 
 ### This question, step by step
-1. Armature 12 A: $E = 234$ V
-2. $240+234 = 474$ V. Option **(D)**.
+1. Field: $240/80 = 3$ A. Armature: $15 - 3 = 12$ A.
+2. Back emf before: $240 - 12\times0.5 = 234$ V.
+3. At the moment of switching the speed has not changed yet, because the heavy rotor cannot jump. So the back emf is still 234 V.
+4. Now both add: $240 + 234 = $ **474 V**, option **(D)**.
 
 ### Why not the others
-- **(A) 6 V** the normal state. The great trap.
-- **(B)**, **(C)** only one of the two.
+- **(A) 6 V** is the voltage on the armature resistance in **normal** running: $240 - 234$. This is the main trap.
+- **(B) 234 V** is only the back emf. This would be right for **dynamic braking**: there the supply is taken away and the armature is closed through a resistor.
+- **(C) 240 V** is only the supply. This is the case of **starting** from rest.
+
+How large would the current be with 0.5 Ω alone? $474/0.5 = 948$ A instead of 12! So the next part of the question asks for an extra resistor.
 
 ```remember
-**Almost double voltage on a tiny R: without a resistor nearly 1000 A.**
+Normal: $V - E$. Starting: $V$. Dynamic braking: $E$. Plugging: **V + E**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q82', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -60088,18 +61477,23 @@ The net voltage across the armature resistance at the time of plugging will be
 ', solution_md = '**Answer: (D) 474 V.**
 
 ### The idea
-**Plugging** = the supply is turned round while the motor still runs. Normally back EMF and supply work against each other. Now they pull together.
+**Plugging** means: reverse the supply to the armature while the motor is still running. Before, the back emf worked **against** the supply. Now both push in the **same** direction. The motor brakes very hard, and the current would become huge without an extra resistor.
 
 ### This question, step by step
-1. Armature 12 A: $E = 234$ V
-2. $240+234 = 474$ V. Option **(D)**.
+1. Field: $240/80 = 3$ A. Armature: $15 - 3 = 12$ A.
+2. Back emf before: $240 - 12\times0.5 = 234$ V.
+3. At the moment of switching the speed has not changed yet, because the heavy rotor cannot jump. So the back emf is still 234 V.
+4. Now both add: $240 + 234 = $ **474 V**, option **(D)**.
 
 ### Why not the others
-- **(A) 6 V** the normal state. The great trap.
-- **(B)**, **(C)** only one of the two.
+- **(A) 6 V** is the voltage on the armature resistance in **normal** running: $240 - 234$. This is the main trap.
+- **(B) 234 V** is only the back emf. This would be right for **dynamic braking**: there the supply is taken away and the armature is closed through a resistor.
+- **(C) 240 V** is only the supply. This is the case of **starting** from rest.
+
+How large would the current be with 0.5 Ω alone? $474/0.5 = 948$ A instead of 12! So the next part of the question asks for an extra resistor.
 
 ```remember
-**Almost double voltage on a tiny R: without a resistor nearly 1000 A.**
+Normal: $V - E$. Starting: $V$. Dynamic braking: $E$. Plugging: **V + E**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -60130,19 +61524,27 @@ The external resistance to be added in the armature circuit to limit the armatur
 ', '**Answer: (A) 31.1 Ω.**
 
 ### The idea
-474 V push. Allowed is 125% of the **armature** current.
+**Plugging** means: reverse the supply to the armature while the motor is still running. Before, the back emf worked **against** the supply. Now both push in the **same** direction. The motor brakes very hard, and the current would become huge without an extra resistor.
+
+So the resistor must hold back almost **twice** the supply voltage.
 
 ### This question, step by step
-1. $1.25\cdot12 = 15$ A
-2. $\dfrac{474}{15} = 31.6\ \Omega$
-3. Minus own 0.5: 31.1. Option **(A)**.
+1. Field: $240/80 = 3$ A. Rated armature current: $15 - 3 = 12$ A.
+2. Back emf: $240 - 12\times0.5 = 234$ V.
+3. At plugging: $240 + 234 = 474$ V.
+4. Allowed: 125% of 12 A = 15 A.
+5. Total resistance: $\dfrac{474}{15} = 31.6$ Ω.
+6. The armature has 0.5 Ω of its own. To add: **31.1 Ω**, option **(A)**.
 
 ### Why not the others
-- **(B) 31.9** adds instead of taking off nearly. The trap.
-- **(C)**, **(D)** with only 240 V.
+- **(D) 15.9** and **(C) 15.1** come from about half of the voltage: $240/15 = 16$ and $234/15 = 15.6$, each with a small slip. They forget that the two voltages add. This is the main trap.
+- **(B) 31.9** is near, but it is even more than the total of 31.6.
+- Another slip: 125% of the **line** current, 18.75 A. That gives 24.8 Ω.
+
+As the motor slows down, the back emf becomes smaller, and the current falls. At standstill the motor must be switched off at once. Otherwise it starts to run **backwards**.
 
 ```remember
-**At a stop: switch off in time, else it runs backwards.**
+Plugging: $R = \dfrac{V + E}{I_{allowed}} - R_a$. Percent of the **armature** current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q83', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -60153,19 +61555,27 @@ The external resistance to be added in the armature circuit to limit the armatur
 ', solution_md = '**Answer: (A) 31.1 Ω.**
 
 ### The idea
-474 V push. Allowed is 125% of the **armature** current.
+**Plugging** means: reverse the supply to the armature while the motor is still running. Before, the back emf worked **against** the supply. Now both push in the **same** direction. The motor brakes very hard, and the current would become huge without an extra resistor.
+
+So the resistor must hold back almost **twice** the supply voltage.
 
 ### This question, step by step
-1. $1.25\cdot12 = 15$ A
-2. $\dfrac{474}{15} = 31.6\ \Omega$
-3. Minus own 0.5: 31.1. Option **(A)**.
+1. Field: $240/80 = 3$ A. Rated armature current: $15 - 3 = 12$ A.
+2. Back emf: $240 - 12\times0.5 = 234$ V.
+3. At plugging: $240 + 234 = 474$ V.
+4. Allowed: 125% of 12 A = 15 A.
+5. Total resistance: $\dfrac{474}{15} = 31.6$ Ω.
+6. The armature has 0.5 Ω of its own. To add: **31.1 Ω**, option **(A)**.
 
 ### Why not the others
-- **(B) 31.9** adds instead of taking off nearly. The trap.
-- **(C)**, **(D)** with only 240 V.
+- **(D) 15.9** and **(C) 15.1** come from about half of the voltage: $240/15 = 16$ and $234/15 = 15.6$, each with a small slip. They forget that the two voltages add. This is the main trap.
+- **(B) 31.9** is near, but it is even more than the total of 31.6.
+- Another slip: 125% of the **line** current, 18.75 A. That gives 24.8 Ω.
+
+As the motor slows down, the back emf becomes smaller, and the current falls. At standstill the motor must be switched off at once. Otherwise it starts to run **backwards**.
 
 ```remember
-**At a stop: switch off in time, else it runs backwards.**
+Plugging: $R = \dfrac{V + E}{I_{allowed}} - R_a$. Percent of the **armature** current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -60886,17 +62296,28 @@ Delay: gain 1, angle **−ωT radians**. First find ω at −180°, then the gai
 ', '**Answer: (B) a→2, b→4, c→3, d→1.**
 
 ### The idea
-**Shunt** (beside): changes Q and voltage. **Series** (in the way): changes the reactance of the path.
+| Where | Coil (reactor) | Capacitor |
+|---|---|---|
+| **shunt** (to earth) | swallows reactive power, pulls the voltage **down** | gives reactive power, lifts the voltage |
+| **series** (in the line) | holds back changes of current, limits faults | cancels part of X, more power through the line |
 
-### This question
-Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes change. More flow: series capacitor takes reactance away. Ferranti: shunt reactor swallows the excess. Option **(B)**.
+With this small table all four lines can be answered by reason.
+
+### This question, step by step
+1. **Improve the power factor**: the load asks for reactive power. Give it on the spot: **shunt capacitor**. a→2.
+2. **Reduce the ripple of a current**: a coil in the way does not let the current change quickly: **series reactor**. b→4.
+3. **More power through a line**: $P = \dfrac{V_1V_2}{X}\sin\delta$. Make X smaller: **series capacitor**. c→3.
+4. **Reduce the Ferranti effect**: at night the voltage at the far end is too high. Pull it down: **shunt reactor**. d→1.
+5. Option **(B)**.
 
 ### Why not the others
-- **(A)** exchanges the two series parts. The great trap.
-- **(C)**, **(D)** a reactor for power factor: worse.
+- **(A)** has b→3 and c→4: series capacitor and series reactor exchanged. This is the main trap. A series **reactor** would make X larger, so less power.
+- **(C)** and **(D)** improve the power factor with a series reactor. A coil takes reactive power, it makes the power factor worse.
+
+A tip: begin with a. It leaves only (A) and (B). Then c decides.
 
 ```remember
-**Voltage too low: shunt C. Too high: shunt L.**
+Shunt acts on the **voltage**. Series acts on the **current** and the reactance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -60911,17 +62332,28 @@ Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes chang
 ', solution_md = '**Answer: (B) a→2, b→4, c→3, d→1.**
 
 ### The idea
-**Shunt** (beside): changes Q and voltage. **Series** (in the way): changes the reactance of the path.
+| Where | Coil (reactor) | Capacitor |
+|---|---|---|
+| **shunt** (to earth) | swallows reactive power, pulls the voltage **down** | gives reactive power, lifts the voltage |
+| **series** (in the line) | holds back changes of current, limits faults | cancels part of X, more power through the line |
 
-### This question
-Power factor: shunt capacitor. Ripple: series reactor, for a coil dislikes change. More flow: series capacitor takes reactance away. Ferranti: shunt reactor swallows the excess. Option **(B)**.
+With this small table all four lines can be answered by reason.
+
+### This question, step by step
+1. **Improve the power factor**: the load asks for reactive power. Give it on the spot: **shunt capacitor**. a→2.
+2. **Reduce the ripple of a current**: a coil in the way does not let the current change quickly: **series reactor**. b→4.
+3. **More power through a line**: $P = \dfrac{V_1V_2}{X}\sin\delta$. Make X smaller: **series capacitor**. c→3.
+4. **Reduce the Ferranti effect**: at night the voltage at the far end is too high. Pull it down: **shunt reactor**. d→1.
+5. Option **(B)**.
 
 ### Why not the others
-- **(A)** exchanges the two series parts. The great trap.
-- **(C)**, **(D)** a reactor for power factor: worse.
+- **(A)** has b→3 and c→4: series capacitor and series reactor exchanged. This is the main trap. A series **reactor** would make X larger, so less power.
+- **(C)** and **(D)** improve the power factor with a series reactor. A coil takes reactive power, it makes the power factor worse.
+
+A tip: begin with a. It leaves only (A) and (B). Then c decides.
 
 ```remember
-**Voltage too low: shunt C. Too high: shunt L.**
+Shunt acts on the **voltage**. Series acts on the **current** and the reactance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -62158,17 +63590,26 @@ With S2 closed and S1 open, the current waveform in the delta winding will be
 ', '**Answer: (C) only third-harmonic.**
 
 ### The idea
-No load outside: only what runs in a circle can flow in the delta. The three fundamentals cancel round the ring (120° apart). The three thirds are all in step: they add and drive a ring current.
+The transformer has no load. So no current can leave the delta. Only a current that runs **round and round inside** it is possible. Which voltage can drive such a current?
 
-### This question
-Only third harmonic: option **(C)**.
+Walk once around the delta and add the three voltages:
+
+- **Fundamental**: three arrows with 120° between them. Their sum is **zero**. Nothing is driven.
+- **Third harmonic**: $3\times120^\circ = 360^\circ$. All three are in phase. They **add up** and drive a current in a circle.
+
+### This question, step by step
+1. S1 is open: the star point is not connected. So the third harmonic current that the iron needs cannot flow on the star side.
+2. S2 is closed: in the delta it can.
+3. So the delta carries **only third harmonic** current. Option **(C)**.
 
 ### Why not the others
-- **(B)** fundamental with third: the great trap. For the fundamental there is no drive.
-- **(A)** no.
+- **(A)** a fundamental sine would need a load. This is the main trap, one forgets "no load".
+- **(B)** flat-topped is the shape of the **flux** or of the current in other cases (with S2 open).
+
+This is a gift: the delta supplies the iron with the missing third harmonic. So the flux and the voltages stay nearly pure sines. That is why large star-star transformers get an extra delta winding.
 
 ```remember
-**The closed delta is a short circuit for the thirds:** so the flux stays nearly sine.
+Around a delta: fundamentals **cancel**, third harmonics **add**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -62181,17 +63622,26 @@ With S2 closed and S1 open, the current waveform in the delta winding will be
 ', solution_md = '**Answer: (C) only third-harmonic.**
 
 ### The idea
-No load outside: only what runs in a circle can flow in the delta. The three fundamentals cancel round the ring (120° apart). The three thirds are all in step: they add and drive a ring current.
+The transformer has no load. So no current can leave the delta. Only a current that runs **round and round inside** it is possible. Which voltage can drive such a current?
 
-### This question
-Only third harmonic: option **(C)**.
+Walk once around the delta and add the three voltages:
+
+- **Fundamental**: three arrows with 120° between them. Their sum is **zero**. Nothing is driven.
+- **Third harmonic**: $3\times120^\circ = 360^\circ$. All three are in phase. They **add up** and drive a current in a circle.
+
+### This question, step by step
+1. S1 is open: the star point is not connected. So the third harmonic current that the iron needs cannot flow on the star side.
+2. S2 is closed: in the delta it can.
+3. So the delta carries **only third harmonic** current. Option **(C)**.
 
 ### Why not the others
-- **(B)** fundamental with third: the great trap. For the fundamental there is no drive.
-- **(A)** no.
+- **(A)** a fundamental sine would need a load. This is the main trap, one forgets "no load".
+- **(B)** flat-topped is the shape of the **flux** or of the current in other cases (with S2 open).
+
+This is a gift: the delta supplies the iron with the missing third harmonic. So the flux and the voltages stay nearly pure sines. That is why large star-star transformers get an extra delta winding.
 
 ```remember
-**The closed delta is a short circuit for the thirds:** so the flux stays nearly sine.
+Around a delta: fundamentals **cancel**, third harmonics **add**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -62650,18 +64100,26 @@ In this auto-transformer, the current in each coil is
 ', '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
 ### The idea
-Coil 2 lies in the way to the load: load current. Coil 1 is shared by both sides: it carries only the **difference**.
+Coil 1 lies across the input. Coil 2 sits on top of it, in series with the load. So the load current flows through coil 2. And coil 1? At the joint, the input current comes in and the load current goes out. What is left flows through coil 1: the **difference**.
 
 ### This question, step by step
-1. Out: $\dfrac{10\,000}{1000} = 10$ A. In: 25 A
-2. Coil 1: $25-10 = 15$ A. Option **(D)**.
+1. Load current: $\dfrac{10\,000}{1000} = 10$ A. This is **coil 2**.
+2. Input current: $\dfrac{10\,000}{400} = 25$ A.
+3. **Coil 1**: $25 - 10 = 15$ A.
+4. Option **(D)**.
+
+### Check
+Ampere-turns: $4000\times15 = 60\,000$ and $6000\times10 = 60\,000$ ✓. They must be equal.
 
 ### Why not the others
-- **(A)** coil 1 with 25 A: the whole input. The great trap.
-- **(C)** exchanged. **(B)** no.
+- **(A)** gives coil 1 the whole input current, 25 A. This is the main trap. It forgets that 10 A go straight on to the load.
+- **(C)** has 10 and 15 exchanged. The ampere-turns would be 40 000 and 90 000 ✗.
+- **(B)** does not balance either.
+
+So the check with the ampere-turns alone finds the answer: the currents must be in the ratio 6 : 4.
 
 ```remember
-**Check by ampere-turns: 4000·15 = 6000·10 ✓.**
+Series coil: **load current**. Common coil: **input − output**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -62674,18 +64132,26 @@ In this auto-transformer, the current in each coil is
 ', solution_md = '**Answer: (D) Coil-1 is 15 A and Coil-2 is 10 A.**
 
 ### The idea
-Coil 2 lies in the way to the load: load current. Coil 1 is shared by both sides: it carries only the **difference**.
+Coil 1 lies across the input. Coil 2 sits on top of it, in series with the load. So the load current flows through coil 2. And coil 1? At the joint, the input current comes in and the load current goes out. What is left flows through coil 1: the **difference**.
 
 ### This question, step by step
-1. Out: $\dfrac{10\,000}{1000} = 10$ A. In: 25 A
-2. Coil 1: $25-10 = 15$ A. Option **(D)**.
+1. Load current: $\dfrac{10\,000}{1000} = 10$ A. This is **coil 2**.
+2. Input current: $\dfrac{10\,000}{400} = 25$ A.
+3. **Coil 1**: $25 - 10 = 15$ A.
+4. Option **(D)**.
+
+### Check
+Ampere-turns: $4000\times15 = 60\,000$ and $6000\times10 = 60\,000$ ✓. They must be equal.
 
 ### Why not the others
-- **(A)** coil 1 with 25 A: the whole input. The great trap.
-- **(C)** exchanged. **(B)** no.
+- **(A)** gives coil 1 the whole input current, 25 A. This is the main trap. It forgets that 10 A go straight on to the load.
+- **(C)** has 10 and 15 exchanged. The ampere-turns would be 40 000 and 90 000 ✗.
+- **(B)** does not balance either.
+
+So the check with the ampere-turns alone finds the answer: the currents must be in the ratio 6 : 4.
 
 ```remember
-**Check by ampere-turns: 4000·15 = 6000·10 ✓.**
+Series coil: **load current**. Common coil: **input − output**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -63956,19 +65422,32 @@ generator reactance – G2. The reactances (generator; transformer; line) are
 ', '**Answer: (B) j0.18; j0.27; j0.62.**
 
 ### The idea
-Machines: only the MVA changes: scale up. Line: ohms ÷ base ohms.
+A per-unit reactance only makes sense together with its base. With another base the number changes, though the machine is the same.
+
+- **Larger MVA base**: the number grows in the same proportion.
+- **Larger voltage base**: the number falls with the **square**.
+
+```formula
+$$X_{new} = X_{old}\times\frac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+Here all voltages fit: 25 kV for the generators, and 220 kV in the line. So only the MVA factor is needed. The line is given in ohms. It is divided by the base impedance.
 
 ### This question, step by step
-1. $0.09\cdot2 = 0.18$
-2. $0.12\cdot\dfrac{200}{90} = 0.27$
-3. $\dfrac{220^2}{200} = 242\ \Omega$; $\dfrac{150}{242} = 0.62$. Option **(B)**.
+1. Generators: $0.09\times\dfrac{200}{100} = 0.18$.
+2. Transformers: $0.12\times\dfrac{200}{90} = 0.267 \approx 0.27$.
+3. Base impedance in the line: $\dfrac{220^2}{200} = 242$ Ω.
+4. Line: $\dfrac{150}{242} = 0.62$.
+5. 0.18, 0.27, 0.62: option **(B)**.
 
 ### Why not the others
-- **(A)** 0.42: wrong base for the line. The trap.
-- **(C)**, **(D)** 0.21 no.
+- **(A)** has 0.42 for the line. This is the main trap; no correct base gives it. 150 of 242 is clearly more than a half, so 0.42 falls without a calculator.
+- **(C)** and **(D)** have 0.21 for the generators. But $2\times0.09$ is 0.18.
+
+A good order in the exam: first the easy value (generator), it removes two options. Then the line, and you are ready. The transformer need not be calculated at all.
 
 ```remember
-**First 0.18 (rules out two), then only the line.**
+Ohms → pu: divide by **kV²/MVA** of the zone where the part stands.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63991,19 +65470,32 @@ generator reactance – G2. The reactances (generator; transformer; line) are
 ', solution_md = '**Answer: (B) j0.18; j0.27; j0.62.**
 
 ### The idea
-Machines: only the MVA changes: scale up. Line: ohms ÷ base ohms.
+A per-unit reactance only makes sense together with its base. With another base the number changes, though the machine is the same.
+
+- **Larger MVA base**: the number grows in the same proportion.
+- **Larger voltage base**: the number falls with the **square**.
+
+```formula
+$$X_{new} = X_{old}\times\frac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+Here all voltages fit: 25 kV for the generators, and 220 kV in the line. So only the MVA factor is needed. The line is given in ohms. It is divided by the base impedance.
 
 ### This question, step by step
-1. $0.09\cdot2 = 0.18$
-2. $0.12\cdot\dfrac{200}{90} = 0.27$
-3. $\dfrac{220^2}{200} = 242\ \Omega$; $\dfrac{150}{242} = 0.62$. Option **(B)**.
+1. Generators: $0.09\times\dfrac{200}{100} = 0.18$.
+2. Transformers: $0.12\times\dfrac{200}{90} = 0.267 \approx 0.27$.
+3. Base impedance in the line: $\dfrac{220^2}{200} = 242$ Ω.
+4. Line: $\dfrac{150}{242} = 0.62$.
+5. 0.18, 0.27, 0.62: option **(B)**.
 
 ### Why not the others
-- **(A)** 0.42: wrong base for the line. The trap.
-- **(C)**, **(D)** 0.21 no.
+- **(A)** has 0.42 for the line. This is the main trap; no correct base gives it. 150 of 242 is clearly more than a half, so 0.42 falls without a calculator.
+- **(C)** and **(D)** have 0.21 for the generators. But $2\times0.09$ is 0.18.
+
+A good order in the exam: first the easy value (generator), it removes two options. Then the line, and you are ready. The transformer need not be calculated at all.
 
 ```remember
-**First 0.18 (rules out two), then only the line.**
+Ohms → pu: divide by **kV²/MVA** of the zone where the part stands.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64336,18 +65828,36 @@ The armature resistance of the motor is,
 ', '**Answer: (B) 3.4 Ω.**
 
 ### The idea
-The motor falls by 100 rpm. This fall is the voltage lost in $R_a$.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The falling line in the figure shows the armature drop. With more torque comes more current, the drop $I_aR_a$ grows, less is left for the back emf, and the speed falls.
 
 ### This question, step by step
-1. $K = \dfrac{200}{157.1} = 1.273$; $I = \dfrac{5}{1.273} = 3.93$ A
-2. 100 of 1500 rpm: $\dfrac{200}{15} = 13.3$ V
-3. $\dfrac{13.3}{3.93} = 3.4\ \Omega$. Option **(B)**.
+1. No load: $E = 200$ V at 1500 rpm.
+2. $\omega_0 = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s. $K\phi = \dfrac{200}{157.1} = 1.273$.
+3. At 5 N·m: $I_a = \dfrac{5}{1.273} = 3.93$ A.
+4. At 1400 rpm: $E = 200\times\dfrac{14}{15} = 186.7$ V. The drop is $13.3$ V.
+5. $R_a = \dfrac{13.3}{3.93} = $ **3.4 Ω**, option **(B)**.
+
+### Check
+Exactly: $K\phi = \dfrac4\pi$, so $I_a = \dfrac{5\pi}{4}$ and $R_a = 13.33\times\dfrac{4}{5\pi} = 3.4$ ✓.
 
 ### Why not the others
-**(D)**, **(C)**, **(A)** slips with rpm or current. The trap: K in V per rpm gives a wrong current.
+- **(A) 2 Ω**, **(C) 4.4 Ω** and **(D) 7.7 Ω** would mean a drop of 7.9, 17 and 30 V at this current. Then the speed would fall to 1441, 1370 and 1273 rpm, not to 1400.
+- The usual slip is to calculate the current from rpm instead of rad/s.
 
 ```remember
-**Fall in speed ∝ drop in volts.**
+Slope of the speed line = **armature drop**. Speed loss in %, voltage loss in %.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64360,18 +65870,36 @@ The armature resistance of the motor is,
 ', solution_md = '**Answer: (B) 3.4 Ω.**
 
 ### The idea
-The motor falls by 100 rpm. This fall is the voltage lost in $R_a$.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The falling line in the figure shows the armature drop. With more torque comes more current, the drop $I_aR_a$ grows, less is left for the back emf, and the speed falls.
 
 ### This question, step by step
-1. $K = \dfrac{200}{157.1} = 1.273$; $I = \dfrac{5}{1.273} = 3.93$ A
-2. 100 of 1500 rpm: $\dfrac{200}{15} = 13.3$ V
-3. $\dfrac{13.3}{3.93} = 3.4\ \Omega$. Option **(B)**.
+1. No load: $E = 200$ V at 1500 rpm.
+2. $\omega_0 = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s. $K\phi = \dfrac{200}{157.1} = 1.273$.
+3. At 5 N·m: $I_a = \dfrac{5}{1.273} = 3.93$ A.
+4. At 1400 rpm: $E = 200\times\dfrac{14}{15} = 186.7$ V. The drop is $13.3$ V.
+5. $R_a = \dfrac{13.3}{3.93} = $ **3.4 Ω**, option **(B)**.
+
+### Check
+Exactly: $K\phi = \dfrac4\pi$, so $I_a = \dfrac{5\pi}{4}$ and $R_a = 13.33\times\dfrac{4}{5\pi} = 3.4$ ✓.
 
 ### Why not the others
-**(D)**, **(C)**, **(A)** slips with rpm or current. The trap: K in V per rpm gives a wrong current.
+- **(A) 2 Ω**, **(C) 4.4 Ω** and **(D) 7.7 Ω** would mean a drop of 7.9, 17 and 30 V at this current. Then the speed would fall to 1441, 1370 and 1273 rpm, not to 1400.
+- The usual slip is to calculate the current from rpm instead of rad/s.
 
 ```remember
-**Fall in speed ∝ drop in volts.**
+Slope of the speed line = **armature drop**. Speed loss in %, voltage loss in %.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64419,19 +65947,36 @@ For the motor to deliver a torque of 2.5 Nm at 1400 rpm, the armature voltage to
 ', '**Answer: (B) 193.3 V.**
 
 ### The idea
-Speed fixes the back EMF, torque fixes the drop. No resistance needed.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+So speed and torque are two separate things. The speed fixes $E$. The torque fixes the current, and with it the drop. The voltage is the sum of both.
 
 ### This question, step by step
-1. 1400 rpm: 186.7 V
-2. 5 Nm: 13.3 V drop, 2.5 Nm: 6.67 V
-3. $193.3$ V. Option **(B)**.
+1. 1400 rpm: $E = 200\times\dfrac{1400}{1500} = 186.7$ V.
+2. At 5 N·m the drop was $200 - 186.7 = 13.3$ V.
+3. Half of the torque: half of the current, half of the drop: 6.7 V.
+4. $V = 186.7 + 6.7 = $ **193.3 V**, option **(B)**.
+
+### Check
+The voltage must lie between 186.7 V (no torque) and 200 V (5 N·m). In the middle is 193.3 ✓. We did not even need $R_a$.
 
 ### Why not the others
-- **(C) 200** would give 5 Nm at this speed. The great trap.
-- **(A)**, **(D)** far off.
+- **(C) 200 V** is the main trap: with 200 V and half of the torque the motor would run at 1450 rpm, not at 1400.
+- **(A) 125.5 V** is far too low. At 1400 rpm the back emf alone is 186.7 V. The machine would work as a generator.
+- **(D) 241.7 V** is far too high. It would run much faster.
 
 ```remember
-**Between 186.7 (no torque) and 200 (5 Nm), just in the middle.**
+Speed → **E**. Torque → **drop**. Add them.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64444,19 +65989,36 @@ For the motor to deliver a torque of 2.5 Nm at 1400 rpm, the armature voltage to
 ', solution_md = '**Answer: (B) 193.3 V.**
 
 ### The idea
-Speed fixes the back EMF, torque fixes the drop. No resistance needed.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+So speed and torque are two separate things. The speed fixes $E$. The torque fixes the current, and with it the drop. The voltage is the sum of both.
 
 ### This question, step by step
-1. 1400 rpm: 186.7 V
-2. 5 Nm: 13.3 V drop, 2.5 Nm: 6.67 V
-3. $193.3$ V. Option **(B)**.
+1. 1400 rpm: $E = 200\times\dfrac{1400}{1500} = 186.7$ V.
+2. At 5 N·m the drop was $200 - 186.7 = 13.3$ V.
+3. Half of the torque: half of the current, half of the drop: 6.7 V.
+4. $V = 186.7 + 6.7 = $ **193.3 V**, option **(B)**.
+
+### Check
+The voltage must lie between 186.7 V (no torque) and 200 V (5 N·m). In the middle is 193.3 ✓. We did not even need $R_a$.
 
 ### Why not the others
-- **(C) 200** would give 5 Nm at this speed. The great trap.
-- **(A)**, **(D)** far off.
+- **(C) 200 V** is the main trap: with 200 V and half of the torque the motor would run at 1450 rpm, not at 1400.
+- **(A) 125.5 V** is far too low. At 1400 rpm the back emf alone is 186.7 V. The machine would work as a generator.
+- **(D) 241.7 V** is far too high. It would run much faster.
 
 ```remember
-**Between 186.7 (no torque) and 200 (5 Nm), just in the middle.**
+Speed → **E**. Torque → **drop**. Add them.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65148,6 +66710,8 @@ The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2011', '3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q3: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2011-q3: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -65257,17 +66821,25 @@ Assuming the initial values $x_1 = 0.0$ and $x_2 = 1.0$, the Jacobian matrix is
 ', '**Answer: (B) $\begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$.**
 
 ### The idea
-Jacobian: how fast does each equation change with each unknown? Row = equation, column = unknown.
+The **Jacobian** matrix is the table of slopes. Each row is an equation, each column an unknown. In each place stands: how strongly does this equation react to this unknown? Derive first, then put in the numbers.
 
 ### This question, step by step
-1. Row 1: $10x_2\cos x_1 = 10$; $10\sin x_1 = 0$
-2. Row 2: $10x_2\sin x_1 = 0$; $20x_2-10\cos x_1 = 10$. Option **(B)**.
+Start: $x_1 = 0$, $x_2 = 1$. So $\sin x_1 = 0$, $\cos x_1 = 1$.
+
+1. First equation by $x_1$: $10x_2\cos x_1 = 10$.
+2. First by $x_2$: $10\sin x_1 = 0$.
+3. Second by $x_1$: $10x_2\sin x_1 = 0$.
+4. Second by $x_2$: $20x_2 - 10\cos x_1 = 20 - 10 = 10$.
+5. $J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$, option **(B)**.
 
 ### Why not the others
-**(A)**, **(C)** put the constants 0.8 and 0.6 in. The great trap: constants vanish. **(D)** no.
+- **(A)** and **(C)** contain −0.8 and −0.6. Constants vanish when you derive. So both fall at once.
+- **(D)** has 10 and −10 in the second row. This is the main trap: a slip in the derivative of $10x_2^2$ (20x₂, not 0) and of the cosine.
+
+By the way, these equations are the load flow of a small network: a slack bus, a line with $X = 0.1$, a load of 0.8 and 0.6 pu. $x_1$ is the angle and $x_2$ the voltage. At a flat start the Jacobian is simply $1/X$ on the diagonal.
 
 ```remember
-**First differentiate, then put in the start values.**
+First **derive**, then insert. Constants disappear.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65281,17 +66853,25 @@ Assuming the initial values $x_1 = 0.0$ and $x_2 = 1.0$, the Jacobian matrix is
 ', solution_md = '**Answer: (B) $\begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$.**
 
 ### The idea
-Jacobian: how fast does each equation change with each unknown? Row = equation, column = unknown.
+The **Jacobian** matrix is the table of slopes. Each row is an equation, each column an unknown. In each place stands: how strongly does this equation react to this unknown? Derive first, then put in the numbers.
 
 ### This question, step by step
-1. Row 1: $10x_2\cos x_1 = 10$; $10\sin x_1 = 0$
-2. Row 2: $10x_2\sin x_1 = 0$; $20x_2-10\cos x_1 = 10$. Option **(B)**.
+Start: $x_1 = 0$, $x_2 = 1$. So $\sin x_1 = 0$, $\cos x_1 = 1$.
+
+1. First equation by $x_1$: $10x_2\cos x_1 = 10$.
+2. First by $x_2$: $10\sin x_1 = 0$.
+3. Second by $x_1$: $10x_2\sin x_1 = 0$.
+4. Second by $x_2$: $20x_2 - 10\cos x_1 = 20 - 10 = 10$.
+5. $J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$, option **(B)**.
 
 ### Why not the others
-**(A)**, **(C)** put the constants 0.8 and 0.6 in. The great trap: constants vanish. **(D)** no.
+- **(A)** and **(C)** contain −0.8 and −0.6. Constants vanish when you derive. So both fall at once.
+- **(D)** has 10 and −10 in the second row. This is the main trap: a slip in the derivative of $10x_2^2$ (20x₂, not 0) and of the cosine.
+
+By the way, these equations are the load flow of a small network: a slack bus, a line with $X = 0.1$, a load of 0.8 and 0.6 pu. $x_1$ is the angle and $x_2$ the voltage. At a flat start the Jacobian is simply $1/X$ on the diagonal.
 
 ```remember
-**First differentiate, then put in the start values.**
+First **derive**, then insert. Constants disappear.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65460,19 +67040,41 @@ maintain the same speed and torque will be
 ', '**Answer: (A) 1.79 Ω.**
 
 ### The idea
-Weaker field: for the same torque **more** current. And at the same speed **less** back EMF. The rest of the voltage must fall on resistance.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+Now the flux becomes 10% less, but speed and torque must stay. What follows?
+
+- Less flux, same speed: **less** back emf.
+- Less flux, same torque: **more** current.
+
+Both together: more current would flow by itself, even too much. So an extra resistor must hold it back.
 
 ### This question, step by step
-1. $I = \dfrac{10}{0.9} = 11.1$ A
-2. $E = 0.9\cdot210 = 189$ V
-3. $\dfrac{31}{11.1} = 2.79$; minus 1: 1.79 Ω. Option **(A)**.
+1. At first: $E_1 = 220 - 10\times1 = 210$ V.
+2. New current: $\dfrac{10}{0.9} = 11.11$ A.
+3. New back emf: $0.9\times210 = 189$ V.
+4. Left for all resistances: $220 - 189 = 31$ V.
+5. Total: $\dfrac{31}{11.11} = 2.79$ Ω. Minus the armature: **1.79 Ω**, option **(A)**.
 
 ### Why not the others
-- 2.79 (whole) would be the trap; **(B)**, **(C)** with the old current: $3.1-1 = 2.1$.
-- **(D)** no.
+- **(B) 2.1 Ω** keeps the old current: $31/10 = 3.1$, minus 1. This is the main trap.
+- **(C) 3.1 Ω** in addition forgets to subtract the armature''s own resistance.
+- **(D) 18.9 Ω** is $189/10$: the back emf was taken as the drop.
+
+This costs energy: $11.11^2\times1.79 = 221$ W of heat. So nobody would do it in practice for long.
 
 ```remember
-**Flux −10%: I +11%, E −10%.**
+Weaker field: current **÷ 0.9**, back emf **× 0.9**. Then Ohm''s law.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65481,19 +67083,41 @@ maintain the same speed and torque will be
 ', solution_md = '**Answer: (A) 1.79 Ω.**
 
 ### The idea
-Weaker field: for the same torque **more** current. And at the same speed **less** back EMF. The rest of the voltage must fall on resistance.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+Now the flux becomes 10% less, but speed and torque must stay. What follows?
+
+- Less flux, same speed: **less** back emf.
+- Less flux, same torque: **more** current.
+
+Both together: more current would flow by itself, even too much. So an extra resistor must hold it back.
 
 ### This question, step by step
-1. $I = \dfrac{10}{0.9} = 11.1$ A
-2. $E = 0.9\cdot210 = 189$ V
-3. $\dfrac{31}{11.1} = 2.79$; minus 1: 1.79 Ω. Option **(A)**.
+1. At first: $E_1 = 220 - 10\times1 = 210$ V.
+2. New current: $\dfrac{10}{0.9} = 11.11$ A.
+3. New back emf: $0.9\times210 = 189$ V.
+4. Left for all resistances: $220 - 189 = 31$ V.
+5. Total: $\dfrac{31}{11.11} = 2.79$ Ω. Minus the armature: **1.79 Ω**, option **(A)**.
 
 ### Why not the others
-- 2.79 (whole) would be the trap; **(B)**, **(C)** with the old current: $3.1-1 = 2.1$.
-- **(D)** no.
+- **(B) 2.1 Ω** keeps the old current: $31/10 = 3.1$, minus 1. This is the main trap.
+- **(C) 3.1 Ω** in addition forgets to subtract the armature''s own resistance.
+- **(D) 18.9 Ω** is $189/10$: the back emf was taken as the drop.
+
+This costs energy: $11.11^2\times1.79 = 221$ W of heat. So nobody would do it in practice for long.
 
 ```remember
-**Flux −10%: I +11%, E −10%.**
+Weaker field: current **÷ 0.9**, back emf **× 0.9**. Then Ohm''s law.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66291,17 +67915,32 @@ If the state $Q_AQ_B$ of the counter at the clock time $t_n$ is "10" then the st
 ', '**Answer: (C) 10.**
 
 ### The idea
-A takes the opposite of B. B toggles when A was 1. Both look at the old values.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-10 → 11 → 00 → 10. Option **(C)**.
+First turn the wiring into simple rules.
+
+### This question, step by step
+1. A: J = $\bar Q_B$, K = $Q_B$. J and K are opposite, so A copies J: new $Q_A = \bar Q_B$.
+2. B: T = $Q_A$. It turns over if the old $Q_A$ is 1.
+3. The table:
+
+| Pulse | old $Q_AQ_B$ | new $Q_A$ | new $Q_B$ |
+|---|---|---|---|
+| 1 | 10 | 1 | 1 (turns over) |
+| 2 | 11 | 0 | 0 (turns over) |
+| 3 | 00 | 1 | 0 (stays) |
+
+4. After three pulses: **10**, option **(C)**. The same as at the beginning.
+
+So it counts 10, 11, 00, 10, …: three states, a MOD-3 counter.
 
 ### Why not the others
-- **(A) 00** after two clocks. The great trap: miscounted.
-- **(D)** after one. **(B)** never comes by this path.
+- **(A) 00** is the state after two pulses. This is the main trap, one pulse was counted wrongly.
+- **(D) 11** is the state after one.
+- **(B) 01** never appears in this circle. From 01 one gets to 01 again: $\bar Q_B = 0$, and B stays. The counter would be stuck there.
 
 ```remember
-**J = x̄, K = x: the flip-flop simply copies J.**
+First the **rules**, then the table with the old values.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66313,17 +67952,32 @@ If the state $Q_AQ_B$ of the counter at the clock time $t_n$ is "10" then the st
 ', solution_md = '**Answer: (C) 10.**
 
 ### The idea
-A takes the opposite of B. B toggles when A was 1. Both look at the old values.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-10 → 11 → 00 → 10. Option **(C)**.
+First turn the wiring into simple rules.
+
+### This question, step by step
+1. A: J = $\bar Q_B$, K = $Q_B$. J and K are opposite, so A copies J: new $Q_A = \bar Q_B$.
+2. B: T = $Q_A$. It turns over if the old $Q_A$ is 1.
+3. The table:
+
+| Pulse | old $Q_AQ_B$ | new $Q_A$ | new $Q_B$ |
+|---|---|---|---|
+| 1 | 10 | 1 | 1 (turns over) |
+| 2 | 11 | 0 | 0 (turns over) |
+| 3 | 00 | 1 | 0 (stays) |
+
+4. After three pulses: **10**, option **(C)**. The same as at the beginning.
+
+So it counts 10, 11, 00, 10, …: three states, a MOD-3 counter.
 
 ### Why not the others
-- **(A) 00** after two clocks. The great trap: miscounted.
-- **(D)** after one. **(B)** never comes by this path.
+- **(A) 00** is the state after two pulses. This is the main trap, one pulse was counted wrongly.
+- **(D) 11** is the state after one.
+- **(B) 01** never appears in this circle. From 01 one gets to 01 again: $\bar Q_B = 0$, and B stays. The counter would be stuck there.
 
 ```remember
-**J = x̄, K = x: the flip-flop simply copies J.**
+First the **rules**, then the table with the old values.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66550,19 +68204,29 @@ The power dissipated in the resistor R is
 ', '**Answer: (B) 1 W.**
 
 ### The idea
-Coil and capacitor eat nothing. So all power of the branch is eaten by R.
+Only a **resistor** uses up power. A coil and a capacitor borrow energy and give it back. So all of the active power of the branch goes into R:
 
-### This question
-$1\times\sqrt2\times\cos45° = 1$ W. Option **(B)**.
+```formula
+$$P = V\,I\cos\phi$$
+```
 
-**Check with the source:** also 45°, also 1 W ✓
+φ is the angle between voltage and current of **that** branch.
+
+### This question, step by step
+1. $V = 1$ V, angle 0. $I_{RL} = \sqrt2$ A, angle −45°.
+2. $\cos45^\circ = \dfrac{1}{\sqrt2}$.
+3. $P = 1\times\sqrt2\times\dfrac{1}{\sqrt2} = $ **1 W**, option **(B)**.
+
+### Check
+With the current of the source: also $\sqrt2$ A, at +45°. $P = 1\times\sqrt2\times\cos45^\circ = 1$ W ✓. It must be the same, since the capacitor takes nothing.
 
 ### Why not the others
-- **(C) √2** forgets the cosine. The great trap.
-- **(A) 0.5** halves as for peaks. **(D) 2** no.
+- **(C) √2 W** forgets the $\cos\phi$. This is the main trap: volts times amperes is only the apparent power.
+- **(D) 2 W** is $I^2$ with R = 1 Ω. But R is not 1 Ω: $Z = \dfrac{1}{\sqrt2}\angle45^\circ = 0.5 + j0.5$. So $R = 0.5$ Ω, and $2\times0.5 = 1$ W ✓.
+- **(A) 0.5 W** takes the values as peak values. The solution takes them as rms, as usual for phasors.
 
 ```remember
-**Real part of the current × voltage:** $I_{RL} = 1-j$, so 1 A × 1 V. No cosine needed.
+Power: **V × I × cos φ**. Coil and capacitor take none.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66576,19 +68240,29 @@ The power dissipated in the resistor R is
 ', solution_md = '**Answer: (B) 1 W.**
 
 ### The idea
-Coil and capacitor eat nothing. So all power of the branch is eaten by R.
+Only a **resistor** uses up power. A coil and a capacitor borrow energy and give it back. So all of the active power of the branch goes into R:
 
-### This question
-$1\times\sqrt2\times\cos45° = 1$ W. Option **(B)**.
+```formula
+$$P = V\,I\cos\phi$$
+```
 
-**Check with the source:** also 45°, also 1 W ✓
+φ is the angle between voltage and current of **that** branch.
+
+### This question, step by step
+1. $V = 1$ V, angle 0. $I_{RL} = \sqrt2$ A, angle −45°.
+2. $\cos45^\circ = \dfrac{1}{\sqrt2}$.
+3. $P = 1\times\sqrt2\times\dfrac{1}{\sqrt2} = $ **1 W**, option **(B)**.
+
+### Check
+With the current of the source: also $\sqrt2$ A, at +45°. $P = 1\times\sqrt2\times\cos45^\circ = 1$ W ✓. It must be the same, since the capacitor takes nothing.
 
 ### Why not the others
-- **(C) √2** forgets the cosine. The great trap.
-- **(A) 0.5** halves as for peaks. **(D) 2** no.
+- **(C) √2 W** forgets the $\cos\phi$. This is the main trap: volts times amperes is only the apparent power.
+- **(D) 2 W** is $I^2$ with R = 1 Ω. But R is not 1 Ω: $Z = \dfrac{1}{\sqrt2}\angle45^\circ = 0.5 + j0.5$. So $R = 0.5$ Ω, and $2\times0.5 = 1$ W ✓.
+- **(A) 0.5 W** takes the values as peak values. The solution takes them as rms, as usual for phasors.
 
 ```remember
-**Real part of the current × voltage:** $I_{RL} = 1-j$, so 1 A × 1 V. No cosine needed.
+Power: **V × I × cos φ**. Coil and capacitor take none.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -67512,6 +69186,8 @@ bowl had 17 toffees left, how many toffees were originally there in the bowl?
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2012', '4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q4: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q4: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -67756,17 +69432,22 @@ $\dfrac{100}{10} = 10$. Option **(D)**.
 ', '**Answer: (D) Diagram (D).**
 
 ### The idea
-What stands at D is next. A = 1: Q comes back: stay. A = 0: the opposite: change.
+A **D flip-flop** is a copier: at the clock edge Q becomes what D is. So ask only: what does the MUX put on D?
 
-### This question
-Option **(D)**.
+### This question, step by step
+1. A = 1: the MUX lets X1 through, that is $Q$. Then D = Q: the state **stays**.
+2. A = 0: the MUX lets X0 through, that is $\bar Q$. Then D = $\bar Q$: the state **changes**.
+3. In the diagram: the loops (staying) must be marked A = 1, the arrows between the states A = 0.
+4. This is diagram **(D)**.
 
 ### Why not the others
-- **(B)** A = 0 and 1 swapped. The great trap.
-- **(C)** a D flip-flop with A. **(A)** its opposite.
+- **(B)** has the two exchanged. This is the main trap. Look at the figure: $\bar Q$ goes to X**0**.
+- **(A)** and **(C)** have different rules for the two states. In (C) the state follows A, like a D flip-flop with input A. But our rule "stay or change" is the same for both states.
+
+By the way: this circuit is a **T flip-flop** with the input $\bar A$. A flip-flop that either stays or changes is always of type T.
 
 ```remember
-**D = Q: hold. D = Q̄: toggle.**
+D flip-flop: next Q = **D**. Loop = stays, arrow = changes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -67778,17 +69459,22 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) Diagram (D).**
 
 ### The idea
-What stands at D is next. A = 1: Q comes back: stay. A = 0: the opposite: change.
+A **D flip-flop** is a copier: at the clock edge Q becomes what D is. So ask only: what does the MUX put on D?
 
-### This question
-Option **(D)**.
+### This question, step by step
+1. A = 1: the MUX lets X1 through, that is $Q$. Then D = Q: the state **stays**.
+2. A = 0: the MUX lets X0 through, that is $\bar Q$. Then D = $\bar Q$: the state **changes**.
+3. In the diagram: the loops (staying) must be marked A = 1, the arrows between the states A = 0.
+4. This is diagram **(D)**.
 
 ### Why not the others
-- **(B)** A = 0 and 1 swapped. The great trap.
-- **(C)** a D flip-flop with A. **(A)** its opposite.
+- **(B)** has the two exchanged. This is the main trap. Look at the figure: $\bar Q$ goes to X**0**.
+- **(A)** and **(C)** have different rules for the two states. In (C) the state follows A, like a D flip-flop with input A. But our rule "stay or change" is the same for both states.
+
+By the way: this circuit is a **T flip-flop** with the input $\bar A$. A flip-flop that either stays or changes is always of type T.
 
 ```remember
-**D = Q: hold. D = Q̄: toggle.**
+D flip-flop: next Q = **D**. Loop = stays, arrow = changes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68079,17 +69765,25 @@ Option **(B)**.
 ', '**Answer: (B) 0.268 pu.**
 
 ### The idea
-1 pu must come over the line: that fixes the angle. With equal voltages the line needs Q from both ends; at bus 2 only the capacitor can give it.
+Both voltages are 1 per unit. The load at bus 2 needs only active power, and all of it comes over the line. From this follows the angle δ. The line, a coil, needs reactive power from **both** ends. The generator gives its half at bus 1. The capacitor must give the other half at bus 2.
+
+```formula
+$$P = \frac{V_1V_2}{X}\sin\delta \qquad Q_{G2} = \frac{V^2}{X}(1 - \cos\delta)$$
+```
 
 ### This question, step by step
-1. $1 = 2\sin\delta$: 30°
-2. $\dfrac{1-\cos30°}{0.5} = 0.268$. Option **(B)**.
+1. $1 = \dfrac{1}{0.5}\sin\delta$, so $\sin\delta = 0.5$ and δ = 30°.
+2. $Q_{G2} = \dfrac{1 - 0.866}{0.5} = 2\times0.134 = $ **0.268 per unit**, option **(B)**.
+
+### Check
+What happens without the capacitor? The voltage at bus 2 would fall. The capacitor holds it at 1. The line loses $I^2X$: $I^2 = 1^2 + 0.268^2 = 1.072$, times 0.5 is 0.536, just twice 0.268 ✓.
 
 ### Why not the others
-0.536 (the line''s whole need) would be the trap. **(A)**, **(C)**, **(D)** no.
+- **(D) 0.4**, **(A) 0.2** and **(C) 0.312** come from no correct step. (A) is what one gets if $\cos30^\circ$ is taken as 0.9.
+- The usual mistake: to say "the load needs no Q, so the capacitor is zero", and forget the line. This is the main trap in the thinking.
 
 ```remember
-**Equal voltages: each end gives half of the line''s Q.**
+Equal voltages at both ends: each end gives $\dfrac{1 - \cos\delta}{X}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68099,17 +69793,25 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) 0.268 pu.**
 
 ### The idea
-1 pu must come over the line: that fixes the angle. With equal voltages the line needs Q from both ends; at bus 2 only the capacitor can give it.
+Both voltages are 1 per unit. The load at bus 2 needs only active power, and all of it comes over the line. From this follows the angle δ. The line, a coil, needs reactive power from **both** ends. The generator gives its half at bus 1. The capacitor must give the other half at bus 2.
+
+```formula
+$$P = \frac{V_1V_2}{X}\sin\delta \qquad Q_{G2} = \frac{V^2}{X}(1 - \cos\delta)$$
+```
 
 ### This question, step by step
-1. $1 = 2\sin\delta$: 30°
-2. $\dfrac{1-\cos30°}{0.5} = 0.268$. Option **(B)**.
+1. $1 = \dfrac{1}{0.5}\sin\delta$, so $\sin\delta = 0.5$ and δ = 30°.
+2. $Q_{G2} = \dfrac{1 - 0.866}{0.5} = 2\times0.134 = $ **0.268 per unit**, option **(B)**.
+
+### Check
+What happens without the capacitor? The voltage at bus 2 would fall. The capacitor holds it at 1. The line loses $I^2X$: $I^2 = 1^2 + 0.268^2 = 1.072$, times 0.5 is 0.536, just twice 0.268 ✓.
 
 ### Why not the others
-0.536 (the line''s whole need) would be the trap. **(A)**, **(C)**, **(D)** no.
+- **(D) 0.4**, **(A) 0.2** and **(C) 0.312** come from no correct step. (A) is what one gets if $\cos30^\circ$ is taken as 0.9.
+- The usual mistake: to say "the load needs no Q, so the capacitor is zero", and forget the line. This is the main trap in the thinking.
 
 ```remember
-**Equal voltages: each end gives half of the line''s Q.**
+Equal voltages at both ends: each end gives $\dfrac{1 - \cos\delta}{X}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68233,19 +69935,24 @@ field current of 1.8 A is
 ', '**Answer: (D) 36.36% decrease.**
 
 ### The idea
-Faster by 60% at nearly the same EMF: the flux must be weaker. $\phi\propto\dfrac EN$.
+From $E = K\phi N$ we get the flux: $\phi \propto \dfrac EN$. The machine must run faster, at nearly the same emf. So the flux must be **smaller**. That is the principle of field weakening.
+
+In a shunt motor subtract the field current first: $I_a = I_{line} - I_f$.
 
 ### This question, step by step
-1. $I_a = 65.8$: $E_1 = 203.55$ V
-2. $I_a = 51$: $E_2 = 207.25$ V
-3. $\dfrac{207.25}{203.55}\cdot\dfrac{1000}{1600} = 0.636$: −36.4%. Option **(D)**.
+1. First: $I_a = 68 - 2.2 = 65.8$ A. $E_1 = 220 - 65.8\times0.25 = 203.55$ V.
+2. Then: $I_a = 52.8 - 1.8 = 51$ A. $E_2 = 220 - 12.75 = 207.25$ V.
+3. $\dfrac{\phi_2}{\phi_1} = \dfrac{207.25}{203.55}\times\dfrac{1000}{1600} = 0.636$.
+4. The flux falls by $1 - 0.636 = $ **36.36%**, option **(D)**.
 
 ### Why not the others
-- **(B) 18.18** = $\dfrac{2.2-1.8}{2.2}$: the field **current**. The great trap: iron is not linear.
-- **(A)**, **(C)** increase: would be slower.
+- **(B) 18.18% decrease** is the change of the field **current**: from 2.2 to 1.8 A. This is the main trap. Because of saturation (and armature reaction) flux and field current do not go hand in hand. Trust the emf, not the current.
+- **(A)** and **(C)** say increase. A stronger field would make the motor slower.
+
+Without a calculator: $1000/1600 = 0.625$, so about 37% less ✓.
 
 ```remember
-**Field weakening: less flux, more speed.**
+Higher speed: **weaker** field. Flux from $E/N$, never from the field current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68254,19 +69961,24 @@ field current of 1.8 A is
 ', solution_md = '**Answer: (D) 36.36% decrease.**
 
 ### The idea
-Faster by 60% at nearly the same EMF: the flux must be weaker. $\phi\propto\dfrac EN$.
+From $E = K\phi N$ we get the flux: $\phi \propto \dfrac EN$. The machine must run faster, at nearly the same emf. So the flux must be **smaller**. That is the principle of field weakening.
+
+In a shunt motor subtract the field current first: $I_a = I_{line} - I_f$.
 
 ### This question, step by step
-1. $I_a = 65.8$: $E_1 = 203.55$ V
-2. $I_a = 51$: $E_2 = 207.25$ V
-3. $\dfrac{207.25}{203.55}\cdot\dfrac{1000}{1600} = 0.636$: −36.4%. Option **(D)**.
+1. First: $I_a = 68 - 2.2 = 65.8$ A. $E_1 = 220 - 65.8\times0.25 = 203.55$ V.
+2. Then: $I_a = 52.8 - 1.8 = 51$ A. $E_2 = 220 - 12.75 = 207.25$ V.
+3. $\dfrac{\phi_2}{\phi_1} = \dfrac{207.25}{203.55}\times\dfrac{1000}{1600} = 0.636$.
+4. The flux falls by $1 - 0.636 = $ **36.36%**, option **(D)**.
 
 ### Why not the others
-- **(B) 18.18** = $\dfrac{2.2-1.8}{2.2}$: the field **current**. The great trap: iron is not linear.
-- **(A)**, **(C)** increase: would be slower.
+- **(B) 18.18% decrease** is the change of the field **current**: from 2.2 to 1.8 A. This is the main trap. Because of saturation (and armature reaction) flux and field current do not go hand in hand. Trust the emf, not the current.
+- **(A)** and **(C)** say increase. A stronger field would make the motor slower.
+
+Without a calculator: $1000/1600 = 0.625$, so about 37% less ✓.
 
 ```remember
-**Field weakening: less flux, more speed.**
+Higher speed: **weaker** field. Flux from $E/N$, never from the field current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68499,92 +70211,6 @@ $\dfrac{2\sin a\omega}{\omega}$: **height 1.** So $\dfrac{\sin a\omega}\omega$: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2012-q43';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-routh' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q43: unknown topic ct3-routh'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2012-q43: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The feedback system shown below oscillates at 2 rad/s when', 'The feedback system shown below oscillates at 2 rad/s when
-
-![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', '**Answer: (A) $K = 2$ and $a = 0.75$.**
-
-### The idea
-On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
-
-### This question, step by step
-1. $s^3+as^2+(2+K)s+(1+K) = 0$
-2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
-3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
-
-### Why not the others
-- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
-- **(D)**, **(B)** only half right.
-
-```remember
-**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q43', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The feedback system shown below oscillates at 2 rad/s when'), stem_md = 'The feedback system shown below oscillates at 2 rad/s when
-
-![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
-', solution_md = '**Answer: (A) $K = 2$ and $a = 0.75$.**
-
-### The idea
-On the edge of stability inner = outer product, and the swinging frequency squared is the third coefficient.
-
-### This question, step by step
-1. $s^3+as^2+(2+K)s+(1+K) = 0$
-2. $\omega^2 = 2+K = 4\Rightarrow K = 2$
-3. $a\cdot4 = 1+K = 3\Rightarrow a = 0.75$. Option **(A)**.
-
-### Why not the others
-- **(C) K = 4** takes $\omega^2 = K$. The great trap: the 2 is already there.
-- **(D)**, **(B)** only half right.
-
-```remember
-**Cubic on the edge: $\omega^2 = b$ and $ab = c$.** Two lines, done.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$K = 2$ and $a = 0.75$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K = 3$ and $a = 0.75$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K = 4$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 2$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2012-q43', '<svg xmlns="http://www.w3.org/2000/svg" width="485" viewBox="-41.0 -109.2 440.7 117.2" font-family="sans-serif">
-<polyline points="0.0,-69.0 55.2,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="55.2,-69.0 47.8,-72.1 47.8,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="-18.4" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">R(s)</text>
-<circle cx="69.0" cy="-69.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="48.3" y="-78.3" font-size="13" text-anchor="middle" fill="currentColor">+</text>
-<polyline points="82.8,-69.0 128.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="128.8,-69.0 121.4,-72.1 121.4,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="128.8,-36.8 285.2,-36.8 285.2,-101.2 128.8,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="207.0" y="-76.0" font-size="13" text-anchor="middle" fill="currentColor">K(s + 1)</text>
-<polyline points="142.6,-69.0 271.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="207.0" y="-50.7" font-size="13" text-anchor="middle" fill="currentColor">s<tspan dy="-5" font-size="10">3</tspan><tspan dy="5">&#8203;</tspan> + as<tspan dy="-5" font-size="10">2</tspan><tspan dy="5">&#8203;</tspan> + 2s + 1</text>
-<polyline points="285.2,-69.0 358.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="358.8,-69.0 351.4,-72.1 351.4,-65.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="377.2" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">Y(s)</text>
-<circle cx="322.0" cy="-69.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="322.0,-69.0 322.0,-0.0 69.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="69.0,-0.0 69.0,-55.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-<polygon points="69.0,-55.2 65.9,-47.8 72.1,-47.8" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
-<text x="57.5" y="-39.2" font-size="13" text-anchor="middle" fill="currentColor">−</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2012-q47';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -68603,18 +70229,31 @@ transformer, then the no load current and power, respectively, are
 ', '**Answer: (B) 0.7 A, 155.6 W.**
 
 ### The idea
-Bigger core, all lengths × √2. First the flux density: voltage × 2, area × 2: **unchanged**. Then: loss goes with the volume, magnetising current with the length.
+The second core is larger in all directions by √2. What depends on what?
+
+- cross-section: √2 × √2 = **2** times,
+- volume: √2 × √2 × √2 = **2.83** times,
+- length of the magnetic path: **√2** times.
+
+And the flux density: $B = \dfrac{V}{4.44fNA}$.
 
 ### This question, step by step
-1. Volume: $(\sqrt2)^3 = 2.83$: $55\cdot2.83 = 155.6$ W
-2. Length: √2: $0.5\cdot1.41 = 0.7$ A. Option **(B)**.
+1. Voltage twice, area twice: $B$ stays **the same**. So each kilogram of iron has the same loss, and each metre needs the same ampere-turns.
+2. Loss goes with the volume: $55\times2.83 = 155.6$ W.
+3. Current goes with the length: $0.5\times\sqrt2 = 0.7$ A.
+4. Option **(B)**.
+
+### Check
+Loss = voltage × active part of the current: $2\times1.414 = 2.83$ times ✓. Both ways agree.
 
 ### Why not the others
-- **(A) 77.8** loss with the length. The trap.
-- **(C)**, **(D)** current doubled.
+- **(A)** 77.8 W multiplies the loss by √2 only. This is the main trap, since the current is right.
+- **(C)** and **(D)** take the current as proportional to the voltage. But the larger iron needs less for each volt.
+
+A lesson for design: with a scale of √2 the volume (and price) grows 2.83 times, but the power, voltage × current, can grow $2\times2 = 4$ times. Large transformers are cheaper per kVA.
 
 ```remember
-**Same B: loss ∝ volume, ampere-turns ∝ length.** So larger transformers lose less per kVA.
+First ask for **B**. Then loss ~ volume, current ~ length.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68624,18 +70263,31 @@ transformer, then the no load current and power, respectively, are
 ', solution_md = '**Answer: (B) 0.7 A, 155.6 W.**
 
 ### The idea
-Bigger core, all lengths × √2. First the flux density: voltage × 2, area × 2: **unchanged**. Then: loss goes with the volume, magnetising current with the length.
+The second core is larger in all directions by √2. What depends on what?
+
+- cross-section: √2 × √2 = **2** times,
+- volume: √2 × √2 × √2 = **2.83** times,
+- length of the magnetic path: **√2** times.
+
+And the flux density: $B = \dfrac{V}{4.44fNA}$.
 
 ### This question, step by step
-1. Volume: $(\sqrt2)^3 = 2.83$: $55\cdot2.83 = 155.6$ W
-2. Length: √2: $0.5\cdot1.41 = 0.7$ A. Option **(B)**.
+1. Voltage twice, area twice: $B$ stays **the same**. So each kilogram of iron has the same loss, and each metre needs the same ampere-turns.
+2. Loss goes with the volume: $55\times2.83 = 155.6$ W.
+3. Current goes with the length: $0.5\times\sqrt2 = 0.7$ A.
+4. Option **(B)**.
+
+### Check
+Loss = voltage × active part of the current: $2\times1.414 = 2.83$ times ✓. Both ways agree.
 
 ### Why not the others
-- **(A) 77.8** loss with the length. The trap.
-- **(C)**, **(D)** current doubled.
+- **(A)** 77.8 W multiplies the loss by √2 only. This is the main trap, since the current is right.
+- **(C)** and **(D)** take the current as proportional to the voltage. But the larger iron needs less for each volt.
+
+A lesson for design: with a scale of √2 the volume (and price) grows 2.83 times, but the power, voltage × current, can grow $2\times2 = 4$ times. Large transformers are cheaper per kVA.
 
 ```remember
-**Same B: loss ∝ volume, ampere-turns ∝ length.** So larger transformers lose less per kVA.
+First ask for **B**. Then loss ~ volume, current ~ length.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68962,17 +70614,29 @@ If $R_L = 5$ Ω, the approximate power consumption in the load is
 ', '**Answer: (B) 750 W.**
 
 ### The idea
-Only $R_L$ eats. The voltage on it is the part of $V_3$ that goes with the current: $V_3\cos\phi$.
+This is the method of the **three voltmeters**. The known voltages form a triangle. From a triangle with three known sides one can find the angle, and that is the phase angle of the load.
+
+```formula
+$$V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$$
+```
+
+The voltage $V_2$ on R is in step with the current. So φ is the angle between current and $V_3$.
 
 ### This question, step by step
-1. $136\times0.453 = 61.6$ V
-2. $\dfrac{61.6^2}{5} = 758$ W. Nearest: option **(B)**.
+1. $\cos\phi = \dfrac{220^2 - 122^2 - 136^2}{2\times122\times136} = \dfrac{15\,020}{33\,184} = 0.453$.
+2. The part of $V_3$ that lies on $R_L$: $136\times0.453 = 61.6$ V.
+3. $P = \dfrac{61.6^2}{5} = 758$ W.
+4. The nearest option is **750 W**, option **(B)**.
+
+### Check
+Without a calculator: $136\times0.45 \approx 61$, and $61^2/5 = 744$ ✓.
 
 ### Why not the others
-They are 50 W apart, so do not round too early: $0.45$ gives 749, $0.46$ gives 783. The great trap: $\dfrac{136^2}{5} = 3700$ W, the whole load voltage on $R_L$.
+- **(A) 700**, **(C) 800** and **(D) 850** belong to 59, 63 and 65 V. So be careful with the first division.
+- A common mistake: $136^2/5 = 3700$ W. That puts the whole load voltage on $R_L$. But part of it lies on X.
 
 ```remember
-$I = \dfrac{61.6}{5} = 12.3$ A. Check: $136\times12.3\times0.453 = 758$ ✓
+Three voltages: **triangle** → cos φ → voltage on R → V²/R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68984,17 +70648,29 @@ If $R_L = 5$ Ω, the approximate power consumption in the load is
 ', solution_md = '**Answer: (B) 750 W.**
 
 ### The idea
-Only $R_L$ eats. The voltage on it is the part of $V_3$ that goes with the current: $V_3\cos\phi$.
+This is the method of the **three voltmeters**. The known voltages form a triangle. From a triangle with three known sides one can find the angle, and that is the phase angle of the load.
+
+```formula
+$$V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$$
+```
+
+The voltage $V_2$ on R is in step with the current. So φ is the angle between current and $V_3$.
 
 ### This question, step by step
-1. $136\times0.453 = 61.6$ V
-2. $\dfrac{61.6^2}{5} = 758$ W. Nearest: option **(B)**.
+1. $\cos\phi = \dfrac{220^2 - 122^2 - 136^2}{2\times122\times136} = \dfrac{15\,020}{33\,184} = 0.453$.
+2. The part of $V_3$ that lies on $R_L$: $136\times0.453 = 61.6$ V.
+3. $P = \dfrac{61.6^2}{5} = 758$ W.
+4. The nearest option is **750 W**, option **(B)**.
+
+### Check
+Without a calculator: $136\times0.45 \approx 61$, and $61^2/5 = 744$ ✓.
 
 ### Why not the others
-They are 50 W apart, so do not round too early: $0.45$ gives 749, $0.46$ gives 783. The great trap: $\dfrac{136^2}{5} = 3700$ W, the whole load voltage on $R_L$.
+- **(A) 700**, **(C) 800** and **(D) 850** belong to 59, 63 and 65 V. So be careful with the first division.
+- A common mistake: $136^2/5 = 3700$ W. That puts the whole load voltage on $R_L$. But part of it lies on X.
 
 ```remember
-$I = \dfrac{61.6}{5} = 12.3$ A. Check: $136\times12.3\times0.453 = 758$ ✓
+Three voltages: **triangle** → cos φ → voltage on R → V²/R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -69399,17 +71075,25 @@ $\omega_m = \sqrt{\text{zero}\times\text{pole}}$. Lead there: $\sin\phi = \dfrac
 ', '**Answer: (C) 7/16.**
 
 ### The idea
-A square: arrival of A across, of B upwards. They meet near the diagonal.
+Two times are chosen by chance. Draw them as a point in a square: to the right the arrival of A, upwards the arrival of B, each from 0 to 60 minutes. Every point of the square is equally likely. So a chance becomes an **area**.
 
-### This question
-Two triangles with side ¾ are lost: $1-\dfrac{9}{16} = \dfrac7{16}$. Option **(C)**.
+They meet if the two times differ by at most 15 minutes. That is a band along the diagonal.
+
+### This question, step by step
+1. It is easier to look where they do **not** meet: two triangles in the corners.
+2. Each has the sides $60 - 15 = 45$ minutes. As a part of the hour: $\dfrac34$.
+3. Two triangles together make a square: $\left(\dfrac34\right)^2 = \dfrac{9}{16}$.
+4. They meet with $1 - \dfrac{9}{16} = $ **7/16**, option **(C)**.
 
 ### Why not the others
-- **(D) 9/16** they miss each other. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 9/16** is the chance that they do not meet. This is the main trap, the last step is forgotten.
+- **(A) 1/4** compares just 15 minutes with 60.
+- **(B) 1/16** is $\left(\dfrac14\right)^2$.
+
+Is 7/16, nearly a half, not surprisingly much? Each of them covers up to 15 minutes before and after. So for most arrival times there is a window of 30 minutes. That would be $\frac12$. At the edges of the hour a bit is lost ✓.
 
 ```remember
-**1 − (1 − wait)².**
+Meeting problem: **1 − (1 − w)²** with w = waiting time as a part of the whole.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -69417,17 +71101,25 @@ Two triangles with side ¾ are lost: $1-\dfrac{9}{16} = \dfrac7{16}$. Option **(
 ', solution_md = '**Answer: (C) 7/16.**
 
 ### The idea
-A square: arrival of A across, of B upwards. They meet near the diagonal.
+Two times are chosen by chance. Draw them as a point in a square: to the right the arrival of A, upwards the arrival of B, each from 0 to 60 minutes. Every point of the square is equally likely. So a chance becomes an **area**.
 
-### This question
-Two triangles with side ¾ are lost: $1-\dfrac{9}{16} = \dfrac7{16}$. Option **(C)**.
+They meet if the two times differ by at most 15 minutes. That is a band along the diagonal.
+
+### This question, step by step
+1. It is easier to look where they do **not** meet: two triangles in the corners.
+2. Each has the sides $60 - 15 = 45$ minutes. As a part of the hour: $\dfrac34$.
+3. Two triangles together make a square: $\left(\dfrac34\right)^2 = \dfrac{9}{16}$.
+4. They meet with $1 - \dfrac{9}{16} = $ **7/16**, option **(C)**.
 
 ### Why not the others
-- **(D) 9/16** they miss each other. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 9/16** is the chance that they do not meet. This is the main trap, the last step is forgotten.
+- **(A) 1/4** compares just 15 minutes with 60.
+- **(B) 1/16** is $\left(\dfrac14\right)^2$.
+
+Is 7/16, nearly a half, not surprisingly much? Each of them covers up to 15 minutes before and after. So for most arrival times there is a window of 30 minutes. That would be $\frac12$. At the edges of the hour a bit is lost ✓.
 
 ```remember
-**1 − (1 − wait)².**
+Meeting problem: **1 − (1 − w)²** with w = waiting time as a part of the whole.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -69653,6 +71345,8 @@ The approximate percentage of the monthly budget **NOT** spent on savings is
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2013', '2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q2: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q2: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -69744,6 +71438,8 @@ Test the ends:
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2013', '22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q22: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2013-q22: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -69755,17 +71451,25 @@ indicated. The correct relation among the voltmeter readings is
 ', '**Answer: (D) $V = V_2 - V_1$.**
 
 ### The idea
-In series the coil and the capacitor pull in opposite directions. The meters show only the sizes. So the whole is the **difference**, larger minus smaller.
+A **moving-iron** meter shows the rms value: only the size, never the direction. But a coil and a capacitor in series have voltages in **opposite** directions. The current is the same in both. The coil voltage is a quarter period ahead, the capacitor voltage a quarter period behind. Together half a period apart: they cancel each other.
 
-### This question
-Coil 2 Ω, capacitor 1 Ω: $V_2 = 2I$, $V_1 = I$, $V = I = V_2-V_1$. Option **(D)**.
+### This question, step by step
+1. The current is $I$. Capacitor: $V_1 = 1\times I$. Coil: $V_2 = 2\times I$.
+2. Both together: $(j2 - j1)\,I = j1\,I$. So $V = I$.
+3. $V = 2I - I = V_2 - V_1$. Option **(D)**.
+
+### Check
+With $I = 10$ A: $V_1 = 10$, $V_2 = 20$, $V = 10$ ✓. The meter over both shows **less** than the one over the coil alone!
 
 ### Why not the others
-- **(B)** the sum: as for two resistors. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** $V_1 + V_2$ is the main trap. That is how voltages add on dc, or for two resistors.
+- **(A)** divides by √2, as if the readings were peak values.
+- **(C)** multiplies voltages. The unit would be V².
+
+At resonance both are equal, and the meter over the pair shows zero. Yet each part alone can have a very high voltage. This is dangerous.
 
 ```remember
-**L and C: subtract. R with L or C: Pythagoras. Same kind: add.** Moving iron = true r.m.s.
+L and C in series: the readings **subtract**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2013-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -69776,17 +71480,25 @@ indicated. The correct relation among the voltmeter readings is
 ', solution_md = '**Answer: (D) $V = V_2 - V_1$.**
 
 ### The idea
-In series the coil and the capacitor pull in opposite directions. The meters show only the sizes. So the whole is the **difference**, larger minus smaller.
+A **moving-iron** meter shows the rms value: only the size, never the direction. But a coil and a capacitor in series have voltages in **opposite** directions. The current is the same in both. The coil voltage is a quarter period ahead, the capacitor voltage a quarter period behind. Together half a period apart: they cancel each other.
 
-### This question
-Coil 2 Ω, capacitor 1 Ω: $V_2 = 2I$, $V_1 = I$, $V = I = V_2-V_1$. Option **(D)**.
+### This question, step by step
+1. The current is $I$. Capacitor: $V_1 = 1\times I$. Coil: $V_2 = 2\times I$.
+2. Both together: $(j2 - j1)\,I = j1\,I$. So $V = I$.
+3. $V = 2I - I = V_2 - V_1$. Option **(D)**.
+
+### Check
+With $I = 10$ A: $V_1 = 10$, $V_2 = 20$, $V = 10$ ✓. The meter over both shows **less** than the one over the coil alone!
 
 ### Why not the others
-- **(B)** the sum: as for two resistors. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** $V_1 + V_2$ is the main trap. That is how voltages add on dc, or for two resistors.
+- **(A)** divides by √2, as if the readings were peak values.
+- **(C)** multiplies voltages. The unit would be V².
+
+At resonance both are equal, and the meter over the pair shows zero. Yet each part alone can have a very high voltage. This is dangerous.
 
 ```remember
-**L and C: subtract. R with L or C: Pythagoras. Same kind: add.** Moving iron = true r.m.s.
+L and C in series: the readings **subtract**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2013-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -70513,17 +72225,24 @@ Energy density $\frac12\varepsilon E^2$, then times **volume**. Watch kV/mm.
 ', '**Answer: (B) 0.5.**
 
 ### The idea
-Q and its opposite always differ. So the XOR always says 1, the XNOR always 0. Nothing in front of T ever changes.
+Much wiring, but look at the inputs of the first two gates: both get Q and $\bar Q$. These two are **always different**, whatever happens. So the outputs of the gates never change.
 
-### This question
-NAND(1, 0) = 1: T = 1: it toggles at every clock: half the frequency. Option **(B)**.
+### This question, step by step
+1. XOR ("different?"): always **1**.
+2. XNOR ("equal?"): always **0**.
+3. NAND of 1 and 0: **1**. So T = 1 for ever.
+4. A T flip-flop with T = 1 turns over at each clock pulse.
+5. One wave needs two pulses: $\dfrac12\times1\ \text{kHz} = $ **0.5 kHz**, option **(B)**.
 
 ### Why not the others
-- **(C)** once per clock would need two changes. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 1** forgets the division by two. This is the main trap.
+- **(A) 0.25** would need two flip-flops one after the other.
+- **(D) 2** is faster than the clock. Impossible for a flip-flop that reacts to one edge.
+
+When a circuit looks complicated, first look for places where the result is **fixed**: a signal together with its own opposite, or a gate with a constant input. Often most of the circuit disappears.
 
 ```remember
-**T = 1: divide by 2.**
+$Q$ with $\bar Q$: XOR = 1, XNOR = 0, AND = 0, OR = 1. **Always.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -70533,17 +72252,24 @@ NAND(1, 0) = 1: T = 1: it toggles at every clock: half the frequency. Option **(
 ', solution_md = '**Answer: (B) 0.5.**
 
 ### The idea
-Q and its opposite always differ. So the XOR always says 1, the XNOR always 0. Nothing in front of T ever changes.
+Much wiring, but look at the inputs of the first two gates: both get Q and $\bar Q$. These two are **always different**, whatever happens. So the outputs of the gates never change.
 
-### This question
-NAND(1, 0) = 1: T = 1: it toggles at every clock: half the frequency. Option **(B)**.
+### This question, step by step
+1. XOR ("different?"): always **1**.
+2. XNOR ("equal?"): always **0**.
+3. NAND of 1 and 0: **1**. So T = 1 for ever.
+4. A T flip-flop with T = 1 turns over at each clock pulse.
+5. One wave needs two pulses: $\dfrac12\times1\ \text{kHz} = $ **0.5 kHz**, option **(B)**.
 
 ### Why not the others
-- **(C)** once per clock would need two changes. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 1** forgets the division by two. This is the main trap.
+- **(A) 0.25** would need two flip-flops one after the other.
+- **(D) 2** is faster than the clock. Impossible for a flip-flop that reacts to one edge.
+
+When a circuit looks complicated, first look for places where the result is **fixed**: a signal together with its own opposite, or a gate with a constant input. Often most of the circuit disappears.
 
 ```remember
-**T = 1: divide by 2.**
+$Q$ with $\bar Q$: XOR = 1, XNOR = 0, AND = 0, OR = 1. **Always.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71077,18 +72803,28 @@ The voltage phase angles in rad at buses 2 and 3 are
 ', '**Answer: (B) $\theta_2 = 0,\ \theta_3 = -0.1$.**
 
 ### The idea
-Small angles: the flow in a line is just the difference of the angles ÷ X. Here X = 1.
+With all voltages at 1 pu, small angles and no resistance, the power in a line becomes very simple. It is called **DC load flow**, because it looks like Ohm''s law: angle for voltage, power for current.
 
-### This question
-1. Bus 2: $2\theta_2-\theta_3 = 0.1$
-2. Bus 3: $2\theta_3-\theta_2 = -0.2$
-3. $\theta_2 = 0$, $\theta_3 = -0.1$. Option **(B)**.
+```formula
+$$P_{ij} = \frac{\theta_i - \theta_j}{X}$$
+```
+
+Here X = 1, and the slack bus has θ₁ = 0.
+
+### This question, step by step
+1. Bus 2 sends out 0.1: $(\theta_2 - 0) + (\theta_2 - \theta_3) = 0.1$, so $2\theta_2 - \theta_3 = 0.1$.
+2. Bus 3 takes in 0.2: $(\theta_3 - 0) + (\theta_3 - \theta_2) = -0.2$, so $2\theta_3 - \theta_2 = -0.2$.
+3. From the first: $\theta_3 = 2\theta_2 - 0.1$. In the second: $3\theta_2 - 0.2 = -0.2$.
+4. $\theta_2 = $ **0**, $\theta_3 = $ **−0.1**. Option **(B)**.
 
 ### Why not the others
-**(C)**, **(D)** positive at a load. **(A)** the trap: bus 2 gives power, so should not be behind.
+- **(C)** and **(D)** have a positive angle at bus 3. A load receives power, so it must lie **below** its neighbours. Both fall at once.
+- **(A)** put in the first equation: $-0.2 + 0.2 = 0$, not 0.1. This is the main trap, it only copies the given powers.
+
+The flows: from 1 to 3: 0.1, from 2 to 3: 0.1, between 1 and 2: nothing ✓.
 
 ```remember
-**Try the options: put them into the balance of bus 3.**
+Power flows from the **higher** angle to the lower one.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71101,18 +72837,28 @@ The voltage phase angles in rad at buses 2 and 3 are
 ', solution_md = '**Answer: (B) $\theta_2 = 0,\ \theta_3 = -0.1$.**
 
 ### The idea
-Small angles: the flow in a line is just the difference of the angles ÷ X. Here X = 1.
+With all voltages at 1 pu, small angles and no resistance, the power in a line becomes very simple. It is called **DC load flow**, because it looks like Ohm''s law: angle for voltage, power for current.
 
-### This question
-1. Bus 2: $2\theta_2-\theta_3 = 0.1$
-2. Bus 3: $2\theta_3-\theta_2 = -0.2$
-3. $\theta_2 = 0$, $\theta_3 = -0.1$. Option **(B)**.
+```formula
+$$P_{ij} = \frac{\theta_i - \theta_j}{X}$$
+```
+
+Here X = 1, and the slack bus has θ₁ = 0.
+
+### This question, step by step
+1. Bus 2 sends out 0.1: $(\theta_2 - 0) + (\theta_2 - \theta_3) = 0.1$, so $2\theta_2 - \theta_3 = 0.1$.
+2. Bus 3 takes in 0.2: $(\theta_3 - 0) + (\theta_3 - \theta_2) = -0.2$, so $2\theta_3 - \theta_2 = -0.2$.
+3. From the first: $\theta_3 = 2\theta_2 - 0.1$. In the second: $3\theta_2 - 0.2 = -0.2$.
+4. $\theta_2 = $ **0**, $\theta_3 = $ **−0.1**. Option **(B)**.
 
 ### Why not the others
-**(C)**, **(D)** positive at a load. **(A)** the trap: bus 2 gives power, so should not be behind.
+- **(C)** and **(D)** have a positive angle at bus 3. A load receives power, so it must lie **below** its neighbours. Both fall at once.
+- **(A)** put in the first equation: $-0.2 + 0.2 = 0$, not 0.1. This is the main trap, it only copies the given powers.
+
+The flows: from 1 to 3: 0.1, from 2 to 3: 0.1, between 1 and 2: nothing ✓.
 
 ```remember
-**Try the options: put them into the balance of bus 3.**
+Power flows from the **higher** angle to the lower one.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71182,18 +72928,32 @@ If the base impedance and the line-to-line base voltage are 100 Ω and 100 kV, r
 ', '**Answer: (C) 10.**
 
 ### The idea
-No losses: the slack bus gives what is missing. Then from p.u. to MW with the base power.
+The lines have no resistance. So nothing is lost on the way. What the load takes, the two generators must give together.
+
+Then only the change from per unit to megawatts is left. The base power comes from the two given bases.
+
+```formula
+$$S_{base} = \frac{V_{base}^2}{Z_{base}}$$
+```
 
 ### This question, step by step
-1. $0.2-0.1 = 0.1$ pu
-2. Base: $\dfrac{100^2}{100} = 100$ MVA: 10 MW. Option **(C)**.
+1. Load at bus 3: 0.2 pu. Generator at bus 2: 0.1 pu.
+2. The slack bus must give the rest: $0.2 - 0.1 = 0.1$ pu.
+3. Base: $\dfrac{(100\ \text{kV})^2}{100\ \Omega} = 100$ MVA.
+4. $0.1\times100 = $ **10 MW**, option **(C)**.
+
+### Check
+With the angles of the first part ($\theta_2 = 0$, $\theta_3 = -0.1$): line 1-3 carries $0.1$, line 1-2 carries 0. Together 0.1 pu ✓.
 
 ### Why not the others
-- **(A)** wrong sign. **(D)** the whole load. The traps.
-- **(B)** no.
+- **(A) −10** has the sign turned round. This is the main trap: a negative sign would mean that the slack bus takes power.
+- **(D) 20** gives the whole load to the slack bus.
+- **(B) 0** would be right if bus 2 gave 0.2.
+
+You do not need the first part for the second one. In linked questions this is worth a look: a mistake in the first need not spoil the second.
 
 ```remember
-**S = V²/Z with kV gives MVA straight away.**
+No losses: slack = load − other generators. kV²/Ω = **MVA**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71206,18 +72966,32 @@ If the base impedance and the line-to-line base voltage are 100 Ω and 100 kV, r
 ', solution_md = '**Answer: (C) 10.**
 
 ### The idea
-No losses: the slack bus gives what is missing. Then from p.u. to MW with the base power.
+The lines have no resistance. So nothing is lost on the way. What the load takes, the two generators must give together.
+
+Then only the change from per unit to megawatts is left. The base power comes from the two given bases.
+
+```formula
+$$S_{base} = \frac{V_{base}^2}{Z_{base}}$$
+```
 
 ### This question, step by step
-1. $0.2-0.1 = 0.1$ pu
-2. Base: $\dfrac{100^2}{100} = 100$ MVA: 10 MW. Option **(C)**.
+1. Load at bus 3: 0.2 pu. Generator at bus 2: 0.1 pu.
+2. The slack bus must give the rest: $0.2 - 0.1 = 0.1$ pu.
+3. Base: $\dfrac{(100\ \text{kV})^2}{100\ \Omega} = 100$ MVA.
+4. $0.1\times100 = $ **10 MW**, option **(C)**.
+
+### Check
+With the angles of the first part ($\theta_2 = 0$, $\theta_3 = -0.1$): line 1-3 carries $0.1$, line 1-2 carries 0. Together 0.1 pu ✓.
 
 ### Why not the others
-- **(A)** wrong sign. **(D)** the whole load. The traps.
-- **(B)** no.
+- **(A) −10** has the sign turned round. This is the main trap: a negative sign would mean that the slack bus takes power.
+- **(D) 20** gives the whole load to the slack bus.
+- **(B) 0** would be right if bus 2 gave 0.2.
+
+You do not need the first part for the second one. In linked questions this is worth a look: a mistake in the first need not spoil the second.
 
 ```remember
-**S = V²/Z with kV gives MVA straight away.**
+No losses: slack = load − other generators. kV²/Ω = **MVA**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71498,17 +73272,25 @@ Which one of the following is the best inference from the above statement?
 ', '**Answer: (A) 2/7.**
 
 ### The idea
-366 days = 52 weeks and **2** days over. One of them must be a Saturday.
+Take away all full weeks. They contain each weekday equally often. Only the days left over can bring a 53rd Saturday.
 
-### This question
-Fri-Sat or Sat-Sun: 2 of 7. Option **(A)**.
+### This question, step by step
+1. A leap year: 366 days $= 52\times7 + 2$. So 52 of each weekday, and **2 extra days**.
+2. The two extra days follow each other. There are 7 possible pairs: Sun-Mon, Mon-Tue, Tue-Wed, Wed-Thu, Thu-Fri, **Fri-Sat**, **Sat-Sun**.
+3. A Saturday is in 2 of the 7.
+4. $P = $ **2/7**, option **(A)**.
 
 ### Why not the others
-- **(C) 1/7** a normal year. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 1/7** is for an ordinary year: 365 days, only one extra day. This is the main trap. Look for the word "leap".
+- **(B) 3/7** would need three extra days.
+- **(D) 5/7** is the chance that it does **not** happen.
+
+The same question comes in many forms: 53 Sundays, 5 Mondays in a month. For a month with 30 days: 2 extra days, so also $\frac27$. With 31 days: 3 extra days, $\frac37$. February in an ordinary year: 0.
+
+For a wish with **two** days, "53 Saturdays and 53 Sundays", only one pair fits: $\frac17$.
 
 ```remember
-**Leap year 2/7, normal year 1/7.**
+Extra days ÷ **7**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71516,17 +73298,25 @@ Fri-Sat or Sat-Sun: 2 of 7. Option **(A)**.
 ', solution_md = '**Answer: (A) 2/7.**
 
 ### The idea
-366 days = 52 weeks and **2** days over. One of them must be a Saturday.
+Take away all full weeks. They contain each weekday equally often. Only the days left over can bring a 53rd Saturday.
 
-### This question
-Fri-Sat or Sat-Sun: 2 of 7. Option **(A)**.
+### This question, step by step
+1. A leap year: 366 days $= 52\times7 + 2$. So 52 of each weekday, and **2 extra days**.
+2. The two extra days follow each other. There are 7 possible pairs: Sun-Mon, Mon-Tue, Tue-Wed, Wed-Thu, Thu-Fri, **Fri-Sat**, **Sat-Sun**.
+3. A Saturday is in 2 of the 7.
+4. $P = $ **2/7**, option **(A)**.
 
 ### Why not the others
-- **(C) 1/7** a normal year. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 1/7** is for an ordinary year: 365 days, only one extra day. This is the main trap. Look for the word "leap".
+- **(B) 3/7** would need three extra days.
+- **(D) 5/7** is the chance that it does **not** happen.
+
+The same question comes in many forms: 53 Sundays, 5 Mondays in a month. For a month with 30 days: 2 extra days, so also $\frac27$. With 31 days: 3 extra days, $\frac37$. February in an ordinary year: 0.
+
+For a wish with **two** days, "53 Saturdays and 53 Sundays", only one pair fits: $\frac17$.
 
 ```remember
-**Leap year 2/7, normal year 1/7.**
+Extra days ÷ **7**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71928,17 +73718,26 @@ The value of the constant term in the Fourier series expansion of $g(x)$ is ____
 ', '**Answer: (B) 0.5.**
 
 ### The idea
-The constant term is just the **average**. $x-[x]$ is what stands behind the decimal point: climbs from 0 to 1, falls, climbs again. A saw.
+The **constant term** of a Fourier series is simply the **average** of the wave. All sines and cosines swing evenly around zero and add nothing to it.
 
-### This question
-Average: 0.5. Option **(B)**.
+And $x - [x]$ is what stands behind the decimal point: 2.7 gives 0.7. As $x$ grows, it climbs from 0 to 1, falls back to 0 and climbs again: a **sawtooth** with the period 1.
+
+### This question, step by step
+1. One tooth is a triangle with base 1 and height 1. Area: $\frac12$.
+2. Average = area ÷ period $= \dfrac{0.5}{1} = $ **0.5**, option **(B)**.
+
+### Check
+The wave climbs evenly from 0 to 1. Its average must lie in the middle ✓.
 
 ### Why not the others
-- **(A)** no: it never goes negative.
-- **(C)** the peak. **(D)** no.
+- **(C) 1** is the peak. This is the main trap.
+- **(A) 0** would be the average of a sawtooth from −1 to +1. This one never goes below zero.
+- **(D) 2** is higher than the wave itself. An average can never lie outside the wave.
+
+In electrical words: this is the dc part, what a moving-coil meter would show.
 
 ```remember
-**a₀: look at the picture, do not integrate.** (In some books the term is written $\frac{a_0}{2}$; the constant itself is still 0.5.)
+Constant term = **average** = area of one period ÷ period.
 ```
 ', 'READY', 'NAT', 0.5, 0.5, 2, 'OFFICIAL_KEY', 'gate2014-s1-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71948,17 +73747,26 @@ The value of the constant term in the Fourier series expansion of $g(x)$ is ____
 ', solution_md = '**Answer: (B) 0.5.**
 
 ### The idea
-The constant term is just the **average**. $x-[x]$ is what stands behind the decimal point: climbs from 0 to 1, falls, climbs again. A saw.
+The **constant term** of a Fourier series is simply the **average** of the wave. All sines and cosines swing evenly around zero and add nothing to it.
 
-### This question
-Average: 0.5. Option **(B)**.
+And $x - [x]$ is what stands behind the decimal point: 2.7 gives 0.7. As $x$ grows, it climbs from 0 to 1, falls back to 0 and climbs again: a **sawtooth** with the period 1.
+
+### This question, step by step
+1. One tooth is a triangle with base 1 and height 1. Area: $\frac12$.
+2. Average = area ÷ period $= \dfrac{0.5}{1} = $ **0.5**, option **(B)**.
+
+### Check
+The wave climbs evenly from 0 to 1. Its average must lie in the middle ✓.
 
 ### Why not the others
-- **(A)** no: it never goes negative.
-- **(C)** the peak. **(D)** no.
+- **(C) 1** is the peak. This is the main trap.
+- **(A) 0** would be the average of a sawtooth from −1 to +1. This one never goes below zero.
+- **(D) 2** is higher than the wave itself. An average can never lie outside the wave.
+
+In electrical words: this is the dc part, what a moving-coil meter would show.
 
 ```remember
-**a₀: look at the picture, do not integrate.** (In some books the term is written $\frac{a_0}{2}$; the constant itself is still 0.5.)
+Constant term = **average** = area of one period ÷ period.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72157,18 +73965,28 @@ current of 70 A. Neglect armature reaction. The full load speed of the motor in 
 ', '**Answer: (C) 1240.**
 
 ### The idea
-Same field: speed goes with the back EMF. First take the field current off the line current.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+In a shunt motor at constant voltage the field current stays the same, so the flux does, too (armature reaction is neglected). But subtract the field current from the line current.
 
 ### This question, step by step
-1. No load 4 A: 228.4 V
-2. Full load 69 A: $230-27.6 = 202.4$ V
-3. $1400\cdot\dfrac{202.4}{228.4} = 1240$. Option **(C)**.
+1. Field: $230/230 = 1$ A.
+2. No load: $I_a = 5 - 1 = 4$ A. $E_0 = 230 - 4\times0.4 = 228.4$ V.
+3. Full load: $I_a = 70 - 1 = 69$ A. $E = 230 - 27.6 = 202.4$ V.
+4. $N = 1400\times\dfrac{202.4}{228.4} = $ **1240 rpm**, option **(C)** (official range 1239 to 1242).
+
+### Check
+The emf falls by 26 of 228, about 11.4%. 11.4% of 1400 is 160 ✓.
 
 ### Why not the others
-**(D)** unchanged; **(B)**, **(A)** too low. The trap: 70 instead of 69 A gives 1238: near, so here harmless.
+- **(D) 1400** forgets the drop. "A shunt motor has constant speed" is only roughly true.
+- **(A) 1100** and **(B) 1174** fall too much. They would need a drop of 50 V or 39 V. This would be a larger resistance or current.
+- Forgetting the 1 A of the field changes nearly nothing here, because it is left out in both cases. In other questions it can cost you the mark.
+
+The 15 kW are not needed.
 
 ```remember
-**Shunt motor: speed falls only by the drop, here 11%.**
+Shunt motor: first $I_f = V/R_f$, then $I_a$ = line − field, then **E ratio**.
 ```
 ', 'READY', 'NAT', 1239, 1242, 2, 'OFFICIAL_KEY', 'gate2014-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72177,18 +73995,28 @@ current of 70 A. Neglect armature reaction. The full load speed of the motor in 
 ', solution_md = '**Answer: (C) 1240.**
 
 ### The idea
-Same field: speed goes with the back EMF. First take the field current off the line current.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+In a shunt motor at constant voltage the field current stays the same, so the flux does, too (armature reaction is neglected). But subtract the field current from the line current.
 
 ### This question, step by step
-1. No load 4 A: 228.4 V
-2. Full load 69 A: $230-27.6 = 202.4$ V
-3. $1400\cdot\dfrac{202.4}{228.4} = 1240$. Option **(C)**.
+1. Field: $230/230 = 1$ A.
+2. No load: $I_a = 5 - 1 = 4$ A. $E_0 = 230 - 4\times0.4 = 228.4$ V.
+3. Full load: $I_a = 70 - 1 = 69$ A. $E = 230 - 27.6 = 202.4$ V.
+4. $N = 1400\times\dfrac{202.4}{228.4} = $ **1240 rpm**, option **(C)** (official range 1239 to 1242).
+
+### Check
+The emf falls by 26 of 228, about 11.4%. 11.4% of 1400 is 160 ✓.
 
 ### Why not the others
-**(D)** unchanged; **(B)**, **(A)** too low. The trap: 70 instead of 69 A gives 1238: near, so here harmless.
+- **(D) 1400** forgets the drop. "A shunt motor has constant speed" is only roughly true.
+- **(A) 1100** and **(B) 1174** fall too much. They would need a drop of 50 V or 39 V. This would be a larger resistance or current.
+- Forgetting the 1 A of the field changes nearly nothing here, because it is left out in both cases. In other questions it can cost you the mark.
+
+The 15 kW are not needed.
 
 ```remember
-**Shunt motor: speed falls only by the drop, here 11%.**
+Shunt motor: first $I_f = V/R_f$, then $I_a$ = line − field, then **E ratio**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1239, nat_max = 1242, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72660,18 +74488,34 @@ where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B
 ', '**Answer: (D) 4:1.**
 
 ### The idea
-Both slopes equal 100. That gives both powers with A in them; the sum 1000 gives A.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+The common price is given, 100. So each power can be written with the unknown A. The total load of 1000 MW then gives A.
 
 ### This question, step by step
-1. $P_1 = 10(100-A)$, $P_2 = 5(100-3A)$
-2. $1500-25A = 1000$: $A = 20$
-3. 800 and 200. Option **(D)**.
+1. Plant 1: $0.1P_1 + A = 100$, so $P_1 = 1000 - 10A$.
+2. Plant 2: $0.2P_2 + 3A = 100$, so $P_2 = 500 - 15A$.
+3. Sum: $1500 - 25A = 1000$, so $A = 20$.
+4. $P_1 = 800$ MW, $P_2 = 200$ MW.
+5. Ratio **4 : 1**, option **(D)**.
+
+### Check
+$0.1\times800 + 20 = 100$ ✓, $0.2\times200 + 60 = 100$ ✓.
 
 ### Why not the others
-2:1 (only the squares) would be the trap. **(A)** exchanged. **(B)**, **(C)** no.
+- **(A) 1:4** has the plants exchanged. This is the main trap. Plant 1 is cheaper in both parts (0.05 against 0.10, A against 3A). So it must get much more. (A) and (B) fall at once.
+- **(C) 3:2** means 600 and 400 MW. Then A = 40 from plant 1, but 6.7 from plant 2. This does not fit.
+
+The constant B has no influence. It is a cost that must be paid anyway, like a rent. It vanishes when you derive.
 
 ```remember
-**B is a fixed cost: does not matter for sharing.**
+The cheaper plant gets **more**. Constants in the cost do not matter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72685,18 +74529,34 @@ where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B
 ', solution_md = '**Answer: (D) 4:1.**
 
 ### The idea
-Both slopes equal 100. That gives both powers with A in them; the sum 1000 gives A.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+The common price is given, 100. So each power can be written with the unknown A. The total load of 1000 MW then gives A.
 
 ### This question, step by step
-1. $P_1 = 10(100-A)$, $P_2 = 5(100-3A)$
-2. $1500-25A = 1000$: $A = 20$
-3. 800 and 200. Option **(D)**.
+1. Plant 1: $0.1P_1 + A = 100$, so $P_1 = 1000 - 10A$.
+2. Plant 2: $0.2P_2 + 3A = 100$, so $P_2 = 500 - 15A$.
+3. Sum: $1500 - 25A = 1000$, so $A = 20$.
+4. $P_1 = 800$ MW, $P_2 = 200$ MW.
+5. Ratio **4 : 1**, option **(D)**.
+
+### Check
+$0.1\times800 + 20 = 100$ ✓, $0.2\times200 + 60 = 100$ ✓.
 
 ### Why not the others
-2:1 (only the squares) would be the trap. **(A)** exchanged. **(B)**, **(C)** no.
+- **(A) 1:4** has the plants exchanged. This is the main trap. Plant 1 is cheaper in both parts (0.05 against 0.10, A against 3A). So it must get much more. (A) and (B) fall at once.
+- **(C) 3:2** means 600 and 400 MW. Then A = 40 from plant 1, but 6.7 from plant 2. This does not fit.
+
+The constant B has no influence. It is a cost that must be paid anyway, like a rent. It vanishes when you derive.
 
 ```remember
-**B is a fixed cost: does not matter for sharing.**
+The cheaper plant gets **more**. Constants in the cost do not matter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72828,19 +74688,34 @@ With 500 A it would be 0.43 s: the trap. **(A)**, **(C)**, **(D)** no.
 ', '**Answer: (C) 0.618.**
 
 ### The idea
-Unity feedback: characteristic = bottom + top. Much cancels. Then the cubic rule.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
+
+First get the equation: for unity feedback, denominator + numerator = 0.
 
 ### This question, step by step
-1. $s^3+(1+\alpha)s^2+\alpha s+1 = 0$
-2. $(1+\alpha)\alpha>1$: $\alpha^2+\alpha-1>0$
-3. $\alpha>\dfrac{\sqrt5-1}{2} = 0.618$. Option **(C)**.
+1. $s^3 + (1 + \alpha)s^2 + (\alpha - 1)s + (1 - \alpha) + (s + \alpha) = 0$.
+2. Sort: $(\alpha - 1)s + s = \alpha s$, and $(1 - \alpha) + \alpha = 1$. So $s^3 + (1 + \alpha)s^2 + \alpha s + 1 = 0$.
+3. Middle beats outer: $(1 + \alpha)\,\alpha > 1$.
+4. $\alpha^2 + \alpha - 1 = 0$ gives $\alpha = \dfrac{-1 + \sqrt5}{2} = $ **0.618**, option **(C)** (official range 0.61 to 0.63).
+
+### Check
+$1.618\times0.618 = 1.000$ ✓.
 
 ### Why not the others
-- **(D) 1.618** the other golden number: sign slip. The great trap.
-- **(A)** only positive coefficients checked. **(B)** no.
+- **(D) 1.618** is $1 + \alpha$, or the other root without its sign. This is the main trap.
+- **(A) 0** uses only "all positive". That is necessary, but not enough.
+- **(B) 0.38** is $1 - 0.618$.
+
+0.618 is the famous **golden ratio**. It appears whenever a number times itself plus one gives 1.
 
 ```remember
-**First add the top, then judge.** (Open loop has $\alpha-1$ inside, which would mislead.)
+First **tidy up** the equation. Often the ugly terms cancel. Then a·b > c.
 ```
 ', 'READY', 'NAT', 0.61, 0.63, 2, 'OFFICIAL_KEY', 'gate2014-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72850,19 +74725,34 @@ Unity feedback: characteristic = bottom + top. Much cancels. Then the cubic rule
 ', solution_md = '**Answer: (C) 0.618.**
 
 ### The idea
-Unity feedback: characteristic = bottom + top. Much cancels. Then the cubic rule.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
+
+First get the equation: for unity feedback, denominator + numerator = 0.
 
 ### This question, step by step
-1. $s^3+(1+\alpha)s^2+\alpha s+1 = 0$
-2. $(1+\alpha)\alpha>1$: $\alpha^2+\alpha-1>0$
-3. $\alpha>\dfrac{\sqrt5-1}{2} = 0.618$. Option **(C)**.
+1. $s^3 + (1 + \alpha)s^2 + (\alpha - 1)s + (1 - \alpha) + (s + \alpha) = 0$.
+2. Sort: $(\alpha - 1)s + s = \alpha s$, and $(1 - \alpha) + \alpha = 1$. So $s^3 + (1 + \alpha)s^2 + \alpha s + 1 = 0$.
+3. Middle beats outer: $(1 + \alpha)\,\alpha > 1$.
+4. $\alpha^2 + \alpha - 1 = 0$ gives $\alpha = \dfrac{-1 + \sqrt5}{2} = $ **0.618**, option **(C)** (official range 0.61 to 0.63).
+
+### Check
+$1.618\times0.618 = 1.000$ ✓.
 
 ### Why not the others
-- **(D) 1.618** the other golden number: sign slip. The great trap.
-- **(A)** only positive coefficients checked. **(B)** no.
+- **(D) 1.618** is $1 + \alpha$, or the other root without its sign. This is the main trap.
+- **(A) 0** uses only "all positive". That is necessary, but not enough.
+- **(B) 0.38** is $1 - 0.618$.
+
+0.618 is the famous **golden ratio**. It appears whenever a number times itself plus one gives 1.
 
 ```remember
-**First add the top, then judge.** (Open loop has $\alpha-1$ inside, which would mislead.)
+First **tidy up** the equation. Often the ugly terms cancel. Then a·b > c.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.61, nat_max = 0.63, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -74009,6 +75899,8 @@ round-trip tickets will be charged Rs _________.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q12')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em4-auto' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s2-q12: unknown topic em4-auto'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s2-q12: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -74020,17 +75912,29 @@ figure. The kVA rating of the autotransformer is _______.
 ', '**Answer: (C) 550.**
 
 ### The idea
-The load current goes through the 100 V winding: it may carry 500 A. The voltage at the output is 1100 V.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$1100\cdot500 = 550$ kVA. Option **(C)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+### This question, step by step
+1. The 100 V winding is in series. Its rated current: $\dfrac{50\,000}{100} = 500$ A.
+2. The dots are both at the top, so the voltages add: $1000 + 100 = 1100$ V.
+3. Rating: $1100\times500 = $ **550 kVA**, option **(C)**.
+
+### Check
+Input side: common winding 50 A, so the input current is $500 + 50 = 550$ A, and $1000\times550 = 550$ kVA ✓. The same.
 
 ### Why not the others
-- **(B) 500** with 1000 V. The great trap.
-- **(A)** unchanged. **(D)** no.
+- **(B) 500** is $1000\times500$: what goes straight through. This is the main trap, the 50 kVA that are really transformed are missing.
+- **(A) 50** is the old rating.
+- **(D) 1100** has taken 1000 A, or has doubled.
+
+If the dots were opposite, the output would be $1000 - 100 = 900$ V. Then the rating would be $900\times500 = 450$ kVA. So look at the dots first.
 
 ```remember
-**50 × 1100/100 = 550.** One line.
+Dots on the same side: volts **add**. Rating = V_out × I of the series winding.
 ```
 ', 'READY', 'NAT', 545, 555, 2, 'OFFICIAL_KEY', 'gate2014-s2-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -74041,17 +75945,29 @@ figure. The kVA rating of the autotransformer is _______.
 ', solution_md = '**Answer: (C) 550.**
 
 ### The idea
-The load current goes through the 100 V winding: it may carry 500 A. The voltage at the output is 1100 V.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$1100\cdot500 = 550$ kVA. Option **(C)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+### This question, step by step
+1. The 100 V winding is in series. Its rated current: $\dfrac{50\,000}{100} = 500$ A.
+2. The dots are both at the top, so the voltages add: $1000 + 100 = 1100$ V.
+3. Rating: $1100\times500 = $ **550 kVA**, option **(C)**.
+
+### Check
+Input side: common winding 50 A, so the input current is $500 + 50 = 550$ A, and $1000\times550 = 550$ kVA ✓. The same.
 
 ### Why not the others
-- **(B) 500** with 1000 V. The great trap.
-- **(A)** unchanged. **(D)** no.
+- **(B) 500** is $1000\times500$: what goes straight through. This is the main trap, the 50 kVA that are really transformed are missing.
+- **(A) 50** is the old rating.
+- **(D) 1100** has taken 1000 A, or has doubled.
+
+If the dots were opposite, the output would be $1000 - 100 = 900$ V. Then the rating would be $900\times500 = 450$ kVA. So look at the dots first.
 
 ```remember
-**50 × 1100/100 = 550.** One line.
+Dots on the same side: volts **add**. Rating = V_out × I of the series winding.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 545, nat_max = 555, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -74430,19 +76346,24 @@ Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at c
 ', '**Answer: (C) $\dfrac{3}{2\pi}\hat k$ A/m.**
 
 ### The idea
-Each wire by itself, distance measured **across** the wire, direction by the right hand.
+Each wire makes circles of field around itself, $H = \dfrac{I}{2\pi d}$. At the point both fields are perpendicular to the plane of the paper. So we only need their sizes and whether they come **out** of the paper or go **in**.
+
+Right-hand rule: the thumb shows the current, the fingers the field.
 
 ### This question, step by step
-1. Wire along x: distance 1 (the y): $\dfrac{4}{2\pi}$, out of the page
-2. Wire along y: distance 2 (the x): $\dfrac{2}{4\pi} = \dfrac{1}{2\pi}$, into the page
-3. $\dfrac{3}{2\pi}\hat k$ A/m. Option **(C)**.
+1. Wire on the x axis, 4 A to the right. The point lies $d = 1$ m **above** it. There the field comes out: $+\hat k$. $H_1 = \dfrac{4}{2\pi\times1}$.
+2. Wire on the y axis, 2 A upwards. The point lies $d = 2$ m to the **right**. There the field goes in: $-\hat k$. $H_2 = \dfrac{2}{2\pi\times2} = \dfrac{1}{2\pi}$.
+3. Together: $\dfrac{4 - 1}{2\pi}\hat k = \dfrac{3}{2\pi}\hat k$ A/m, option **(C)**.
 
 ### Why not the others
-- **(A)** right number, wrong unit: weber/m² is $B$. The great trap.
-- **(D)**, **(B)** no.
+- **(A)** has the same number, but "weber/m²" is the unit of **B**. $H$ is measured in A/m. This is the main trap, well hidden.
+- **(B)** has the direction $\hat i$. A field in the plane is impossible here, because both wires lie in the plane.
+- **(D)** 0 would need equal sizes.
+
+Take care: the distance to the x axis is the **y** value of the point, and the other way round.
 
 ```remember
-**H in A/m, B in Wb/m² (tesla).** Always read the unit in the option.
+Size $I/2\pi d$, direction by hand, then add with **signs**. Check the unit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -74456,19 +76377,24 @@ Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at c
 ', solution_md = '**Answer: (C) $\dfrac{3}{2\pi}\hat k$ A/m.**
 
 ### The idea
-Each wire by itself, distance measured **across** the wire, direction by the right hand.
+Each wire makes circles of field around itself, $H = \dfrac{I}{2\pi d}$. At the point both fields are perpendicular to the plane of the paper. So we only need their sizes and whether they come **out** of the paper or go **in**.
+
+Right-hand rule: the thumb shows the current, the fingers the field.
 
 ### This question, step by step
-1. Wire along x: distance 1 (the y): $\dfrac{4}{2\pi}$, out of the page
-2. Wire along y: distance 2 (the x): $\dfrac{2}{4\pi} = \dfrac{1}{2\pi}$, into the page
-3. $\dfrac{3}{2\pi}\hat k$ A/m. Option **(C)**.
+1. Wire on the x axis, 4 A to the right. The point lies $d = 1$ m **above** it. There the field comes out: $+\hat k$. $H_1 = \dfrac{4}{2\pi\times1}$.
+2. Wire on the y axis, 2 A upwards. The point lies $d = 2$ m to the **right**. There the field goes in: $-\hat k$. $H_2 = \dfrac{2}{2\pi\times2} = \dfrac{1}{2\pi}$.
+3. Together: $\dfrac{4 - 1}{2\pi}\hat k = \dfrac{3}{2\pi}\hat k$ A/m, option **(C)**.
 
 ### Why not the others
-- **(A)** right number, wrong unit: weber/m² is $B$. The great trap.
-- **(D)**, **(B)** no.
+- **(A)** has the same number, but "weber/m²" is the unit of **B**. $H$ is measured in A/m. This is the main trap, well hidden.
+- **(B)** has the direction $\hat i$. A field in the plane is impossible here, because both wires lie in the plane.
+- **(D)** 0 would need equal sizes.
+
+Take care: the distance to the x axis is the **y** value of the point, and the other way round.
 
 ```remember
-**H in A/m, B in Wb/m² (tesla).** Always read the unit in the option.
+Size $I/2\pi d$, direction by hand, then add with **signs**. Check the unit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -74707,20 +76633,26 @@ both the cases is 50 A. The ratio of the speed as a generator to the speed as a 
 ', '**Answer: (B) 1.27.**
 
 ### The idea
-Same field, so speed goes with the EMF. A generator must make **more** than the line, a motor less. And mind the field current: added in the generator, taken off in the motor.
+The same machine works once as a generator and once as a motor. The field stays the same, so the speed follows the emf. As a generator the emf must be **higher** than 250 V to push current out. As a motor it is **lower**.
+
+In a shunt machine take care of the small field current. As a generator the armature feeds the line **and** the field. As a motor the line feeds both.
 
 ### This question, step by step
-1. Field 2 A
-2. Generator: 52 A, $250+31.2 = 281.2$ V
-3. Motor: 48 A, $250-28.8 = 221.2$ V
-4. $\dfrac{281.2}{221.2} = 1.27$. Option **(B)**.
+1. Field current: $250/125 = 2$ A.
+2. Generator: $I_a = 50 + 2 = 52$ A. $E_g = 250 + 52\times0.6 = 281.2$ V.
+3. Motor: $I_a = 50 - 2 = 48$ A. $E_m = 250 - 48\times0.6 = 221.2$ V.
+4. Ratio of the speeds: $\dfrac{281.2}{221.2} = $ **1.27**, option **(B)** (official range 1.22 to 1.32).
+
+### Check
+Roughly: $\dfrac{250 + 30}{250 - 30} = \dfrac{28}{22} = 1.27$ ✓. The field current changes nearly nothing here.
 
 ### Why not the others
-- **(D)** upside down. The trap.
-- **(A)**, **(C)** no.
+- **(D) 0.79** is the ratio upside down, motor to generator. This is the main trap.
+- **(A) 1.00** forgets the armature drop.
+- **(C) 1.50** would need a much larger resistance.
 
 ```remember
-**Same machine: as generator faster, as motor slower.**
+Generator: $E$ **above** V, faster. Motor: $E$ **below** V, slower.
 ```
 ', 'READY', 'NAT', 1.22, 1.32, 2, 'OFFICIAL_KEY', 'gate2014-s2-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -74729,20 +76661,26 @@ both the cases is 50 A. The ratio of the speed as a generator to the speed as a 
 ', solution_md = '**Answer: (B) 1.27.**
 
 ### The idea
-Same field, so speed goes with the EMF. A generator must make **more** than the line, a motor less. And mind the field current: added in the generator, taken off in the motor.
+The same machine works once as a generator and once as a motor. The field stays the same, so the speed follows the emf. As a generator the emf must be **higher** than 250 V to push current out. As a motor it is **lower**.
+
+In a shunt machine take care of the small field current. As a generator the armature feeds the line **and** the field. As a motor the line feeds both.
 
 ### This question, step by step
-1. Field 2 A
-2. Generator: 52 A, $250+31.2 = 281.2$ V
-3. Motor: 48 A, $250-28.8 = 221.2$ V
-4. $\dfrac{281.2}{221.2} = 1.27$. Option **(B)**.
+1. Field current: $250/125 = 2$ A.
+2. Generator: $I_a = 50 + 2 = 52$ A. $E_g = 250 + 52\times0.6 = 281.2$ V.
+3. Motor: $I_a = 50 - 2 = 48$ A. $E_m = 250 - 48\times0.6 = 221.2$ V.
+4. Ratio of the speeds: $\dfrac{281.2}{221.2} = $ **1.27**, option **(B)** (official range 1.22 to 1.32).
+
+### Check
+Roughly: $\dfrac{250 + 30}{250 - 30} = \dfrac{28}{22} = 1.27$ ✓. The field current changes nearly nothing here.
 
 ### Why not the others
-- **(D)** upside down. The trap.
-- **(A)**, **(C)** no.
+- **(D) 0.79** is the ratio upside down, motor to generator. This is the main trap.
+- **(A) 1.00** forgets the armature drop.
+- **(C) 1.50** would need a much larger resistance.
 
 ```remember
-**Same machine: as generator faster, as motor slower.**
+Generator: $E$ **above** V, faster. Motor: $E$ **below** V, slower.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.22, nat_max = 1.32, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -75218,18 +77156,25 @@ Earth fault: 3 over the sum. Then base current.
 ', '**Answer: (B) 5.**
 
 ### The idea
-On the edge the thing swings at one $\omega$: odd powers for themselves are zero, even powers for themselves too.
+"Marginally stable" means that the loop just swings, with $s = j\omega$. Put this in. Even powers of $j\omega$ are real, odd powers are imaginary. Both groups must be zero **by themselves**. This is quicker than a Routh table of fourth order.
 
 ### This question, step by step
-1. $s^4+4s^3+6s^2+4s+K$
-2. Odd: $4s^2+4 = 0$: $\omega^2 = 1$
-3. Even: $1-6+K = 0$: $K = 5$. Option **(B)**.
+1. Denominator: $(s^2 + 2s)(s^2 + 2s + 2) = s^4 + 4s^3 + 6s^2 + 4s$.
+2. Equation: $s^4 + 4s^3 + 6s^2 + 4s + K = 0$.
+3. Odd powers: $4s^3 + 4s = 4s(s^2 + 1) = 0$. So $s^2 = -1$, ω = 1 rad/s.
+4. Even powers: $s^4 + 6s^2 + K = 1 - 6 + K = 0$.
+5. $K = $ **5**, option **(B)**.
+
+### Check
+By Routh: $b_1 = \dfrac{4\times6 - 4}{4} = 5$. The next row: $\dfrac{5\times4 - 4K}{5} = 0$ gives $K = 5$ ✓.
 
 ### Why not the others
-- **(C) 6**, **(A) 4** just read coefficients. **(D)** no. The trap: forgetting $s^4 = +1$.
+- **(C) 6** and **(A) 4** are coefficients of the equation, not the answer.
+- **(D) 8** has a slip in multiplying out.
+- The main trap is to forget the sign of $s^4$: $(j\omega)^4 = +1$, but $(j\omega)^2 = -1$.
 
 ```remember
-**Put $s^2 = -\omega^2$, $s^4 = +\omega^4$.** Quicker than the Routh table.
+On the axis: **odd** powers = 0 gives ω, **even** powers = 0 gives K.
 ```
 ', 'READY', 'NAT', 5, 5, 2, 'OFFICIAL_KEY', 'gate2014-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -75237,18 +77182,25 @@ On the edge the thing swings at one $\omega$: odd powers for themselves are zero
 ', solution_md = '**Answer: (B) 5.**
 
 ### The idea
-On the edge the thing swings at one $\omega$: odd powers for themselves are zero, even powers for themselves too.
+"Marginally stable" means that the loop just swings, with $s = j\omega$. Put this in. Even powers of $j\omega$ are real, odd powers are imaginary. Both groups must be zero **by themselves**. This is quicker than a Routh table of fourth order.
 
 ### This question, step by step
-1. $s^4+4s^3+6s^2+4s+K$
-2. Odd: $4s^2+4 = 0$: $\omega^2 = 1$
-3. Even: $1-6+K = 0$: $K = 5$. Option **(B)**.
+1. Denominator: $(s^2 + 2s)(s^2 + 2s + 2) = s^4 + 4s^3 + 6s^2 + 4s$.
+2. Equation: $s^4 + 4s^3 + 6s^2 + 4s + K = 0$.
+3. Odd powers: $4s^3 + 4s = 4s(s^2 + 1) = 0$. So $s^2 = -1$, ω = 1 rad/s.
+4. Even powers: $s^4 + 6s^2 + K = 1 - 6 + K = 0$.
+5. $K = $ **5**, option **(B)**.
+
+### Check
+By Routh: $b_1 = \dfrac{4\times6 - 4}{4} = 5$. The next row: $\dfrac{5\times4 - 4K}{5} = 0$ gives $K = 5$ ✓.
 
 ### Why not the others
-- **(C) 6**, **(A) 4** just read coefficients. **(D)** no. The trap: forgetting $s^4 = +1$.
+- **(C) 6** and **(A) 4** are coefficients of the equation, not the answer.
+- **(D) 8** has a slip in multiplying out.
+- The main trap is to forget the sign of $s^4$: $(j\omega)^4 = +1$, but $(j\omega)^2 = -1$.
 
 ```remember
-**Put $s^2 = -\omega^2$, $s^4 = +\omega^4$.** Quicker than the Routh table.
+On the axis: **odd** powers = 0 gives ω, **even** powers = 0 gives K.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5, nat_max = 5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -75529,17 +77481,30 @@ Two different limits, because two different diodes conduct: +1.25 V and −2.5 V
 ', '**Answer: (B) Circuit (B).**
 
 ### The idea
-A T flip-flop needs one answer: "change or not?" The JK changes when Q = 0 and J = 1, or Q = 1 and K = 1.
+A **T flip-flop** knows only one order: T = 1 means "turn over", T = 0 means "stay". A JK flip-flop knows more. So ask: when does a JK turn over?
 
-### This question
-$T = J\bar Q+KQ$. And $(J+Q)(K+\bar Q)$ gives just this. Option **(B)**.
+- If Q = 0, it turns over when J = 1 (set or toggle).
+- If Q = 1, it turns over when K = 1 (reset or toggle).
+
+```formula
+$$T = J\,\bar Q + K\,Q$$
+```
+
+### This question, step by step
+1. Circuit (B): $T = (J + Q)(K + \bar Q)$.
+2. Multiply out: $JK + J\bar Q + KQ + Q\bar Q$. The last is 0. $JK$ is already contained in the other two.
+3. So $T = J\bar Q + KQ$ ✓. Option **(B)**.
+
+### Check
+One test is enough: Q = 0, J = 1, K = 0 must turn over. (B): $1\times1 = 1$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** Q and $\bar Q$ swapped. The great trap.
-- **(A)** a NOR: the opposite.
+- **(A)** has the right terms, but a **NOR** at the end: it turns over just when it should not. This is the main trap. In the test it gives 0.
+- **(C)** $JQ + K\bar Q$ has the feedback crossed. In the test: 0.
+- **(D)** is the same as (C) in another form. In the test: 0.
 
 ```remember
-**Test: Q = 0, J = 1, K = 0 must give T = 1.**
+Conversion: write "when does it **turn over**?" That is T.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -75549,17 +77514,30 @@ $T = J\bar Q+KQ$. And $(J+Q)(K+\bar Q)$ gives just this. Option **(B)**.
 ', solution_md = '**Answer: (B) Circuit (B).**
 
 ### The idea
-A T flip-flop needs one answer: "change or not?" The JK changes when Q = 0 and J = 1, or Q = 1 and K = 1.
+A **T flip-flop** knows only one order: T = 1 means "turn over", T = 0 means "stay". A JK flip-flop knows more. So ask: when does a JK turn over?
 
-### This question
-$T = J\bar Q+KQ$. And $(J+Q)(K+\bar Q)$ gives just this. Option **(B)**.
+- If Q = 0, it turns over when J = 1 (set or toggle).
+- If Q = 1, it turns over when K = 1 (reset or toggle).
+
+```formula
+$$T = J\,\bar Q + K\,Q$$
+```
+
+### This question, step by step
+1. Circuit (B): $T = (J + Q)(K + \bar Q)$.
+2. Multiply out: $JK + J\bar Q + KQ + Q\bar Q$. The last is 0. $JK$ is already contained in the other two.
+3. So $T = J\bar Q + KQ$ ✓. Option **(B)**.
+
+### Check
+One test is enough: Q = 0, J = 1, K = 0 must turn over. (B): $1\times1 = 1$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** Q and $\bar Q$ swapped. The great trap.
-- **(A)** a NOR: the opposite.
+- **(A)** has the right terms, but a **NOR** at the end: it turns over just when it should not. This is the main trap. In the test it gives 0.
+- **(C)** $JQ + K\bar Q$ has the feedback crossed. In the test: 0.
+- **(D)** is the same as (C) in another form. In the test: 0.
 
 ```remember
-**Test: Q = 0, J = 1, K = 0 must give T = 1.**
+Conversion: write "when does it **turn over**?" That is T.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76159,6 +78137,8 @@ The closest to 60° is (A).
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q8: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q8: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -76844,17 +78824,27 @@ Unity: right triangle. But current is not 1: at 1.1 pu voltage less current is e
 ', '**Answer: (B) 880.**
 
 ### The idea
-Constant field: speed ∝ back EMF. The inductance 0.01 H matters only while the current changes.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
 
-### This question
-$\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
+The inductance of 0.01 H is given, but in the steady state the current does not change. So $L\,di/dt = 0$, and it plays no part.
+
+### This question, step by step
+1. No load: $E_0 = 300 - 2\times0.5 = 299$ V.
+2. Loaded: $E = 300 - 15\times0.5 = 292.5$ V.
+3. $N = 900\times\dfrac{292.5}{299} = $ **880 rpm**, option **(B)** (official range 879 to 881).
+
+### Check
+The emf loses 6.5 V of 299, about 2.2%. 2.2% of 900 is 20 rpm ✓.
 
 ### Why not the others
-- **(C)** no fall. **(D)** rises: upside down. The trap.
-- **(A)** no.
+- **(C) 900** thinks that the speed stays because the field stays. This is the main trap. The field is constant, but the back emf is not.
+- **(D) 920** goes the wrong way: up. With more load a dc motor always becomes a little slower, not faster.
+- **(A) 850** would need a drop of about 17 V, more than twice as much.
+
+Only 2% slower at full load: this is why a separately excited motor is liked for machines that need a steady speed.
 
 ```remember
-**In steady DC a coil is a wire.**
+Two currents, two emfs, **one ratio**. Leave the inductance alone on dc.
 ```
 ', 'READY', 'NAT', 879, 881, 2, 'OFFICIAL_KEY', 'gate2014-s3-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76862,17 +78852,27 @@ $\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
 ', solution_md = '**Answer: (B) 880.**
 
 ### The idea
-Constant field: speed ∝ back EMF. The inductance 0.01 H matters only while the current changes.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
 
-### This question
-$\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
+The inductance of 0.01 H is given, but in the steady state the current does not change. So $L\,di/dt = 0$, and it plays no part.
+
+### This question, step by step
+1. No load: $E_0 = 300 - 2\times0.5 = 299$ V.
+2. Loaded: $E = 300 - 15\times0.5 = 292.5$ V.
+3. $N = 900\times\dfrac{292.5}{299} = $ **880 rpm**, option **(B)** (official range 879 to 881).
+
+### Check
+The emf loses 6.5 V of 299, about 2.2%. 2.2% of 900 is 20 rpm ✓.
 
 ### Why not the others
-- **(C)** no fall. **(D)** rises: upside down. The trap.
-- **(A)** no.
+- **(C) 900** thinks that the speed stays because the field stays. This is the main trap. The field is constant, but the back emf is not.
+- **(D) 920** goes the wrong way: up. With more load a dc motor always becomes a little slower, not faster.
+- **(A) 850** would need a drop of about 17 V, more than twice as much.
+
+Only 2% slower at full load: this is why a separately excited motor is liked for machines that need a steady speed.
 
 ```remember
-**In steady DC a coil is a wire.**
+Two currents, two emfs, **one ratio**. Leave the inductance alone on dc.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 879, nat_max = 881, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76890,8 +78890,8 @@ $\dfrac{292.5}{299}\cdot900 = 880$. Option **(B)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: unknown topic ec6-power'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec8-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: unknown topic ec8-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2014-s3-q39: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -77081,19 +79081,28 @@ Self-inductance = leakage + shared part. The shared part seen from the primary i
 ', '**Answer: (B) 186.9.**
 
 ### The idea
-On a long line voltage and current run as waves. So instead of plain $Z$ take $Z_c\sin\beta l$: a little less.
+For a short line one simply multiplies: ohms per km times km. For a **long** line this is no longer exact. The voltage and the current change along the way like a wave. The equivalent π circuit takes this into account. Its series arm is a little **smaller** than the simple product.
+
+```formula
+$$|Z''| = Z_c\,\sin(\beta l) \qquad Z_c = \sqrt{\frac zy} \qquad \beta = \sqrt{z\,y}$$
+```
 
 ### This question, step by step
-1. $Z_c = \sqrt{\dfrac{0.5}{5\cdot10^{-6}}} = 316$
-2. $\beta l = 400\sqrt{0.5\cdot5\cdot10^{-6}} = 0.632$ rad
-3. $316\cdot\sin0.632 = 186.9$. Option **(B)**.
+1. $Z_c = \sqrt{\dfrac{0.5}{5\times10^{-6}}} = \sqrt{10^5} = 316.2$ Ω.
+2. $\beta = \sqrt{0.5\times5\times10^{-6}} = 1.581\times10^{-3}$ rad per km.
+3. $\beta l = 1.581\times10^{-3}\times400 = 0.632$ rad.
+4. $\sin0.632 = 0.591$.
+5. $|Z''| = 316.2\times0.591 = $ **186.9 Ω**, option **(B)** (official range 186 to 188).
 
 ### Why not the others
-- **(C) 200** the plain sum. The great trap.
-- **(D)** $Z_c$. **(A)** no.
+- **(C) 200.0** is $0.5\times400$, the nominal π. This is the main trap. The words "**equivalent** π" ask for the exact one.
+- **(D) 316.2** is $Z_c$.
+- **(A) 180.0** is too small.
+
+Without a calculator: $\sin x \approx x\left(1 - \dfrac{x^2}{6}\right)$, and $x^2 = 0.4$. So $200\times(1 - 0.067) = 187$ ✓.
 
 ```remember
-**Calculator on radians!** Correction $\dfrac{\sin x}{x} = 0.935$.
+Radian, not degrees! **Nominal** = product, **equivalent** = with the sine.
 ```
 ', 'READY', 'NAT', 186, 188, 3, 'OFFICIAL_KEY', 'gate2014-s3-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77101,19 +79110,28 @@ On a long line voltage and current run as waves. So instead of plain $Z$ take $Z
 ', solution_md = '**Answer: (B) 186.9.**
 
 ### The idea
-On a long line voltage and current run as waves. So instead of plain $Z$ take $Z_c\sin\beta l$: a little less.
+For a short line one simply multiplies: ohms per km times km. For a **long** line this is no longer exact. The voltage and the current change along the way like a wave. The equivalent π circuit takes this into account. Its series arm is a little **smaller** than the simple product.
+
+```formula
+$$|Z''| = Z_c\,\sin(\beta l) \qquad Z_c = \sqrt{\frac zy} \qquad \beta = \sqrt{z\,y}$$
+```
 
 ### This question, step by step
-1. $Z_c = \sqrt{\dfrac{0.5}{5\cdot10^{-6}}} = 316$
-2. $\beta l = 400\sqrt{0.5\cdot5\cdot10^{-6}} = 0.632$ rad
-3. $316\cdot\sin0.632 = 186.9$. Option **(B)**.
+1. $Z_c = \sqrt{\dfrac{0.5}{5\times10^{-6}}} = \sqrt{10^5} = 316.2$ Ω.
+2. $\beta = \sqrt{0.5\times5\times10^{-6}} = 1.581\times10^{-3}$ rad per km.
+3. $\beta l = 1.581\times10^{-3}\times400 = 0.632$ rad.
+4. $\sin0.632 = 0.591$.
+5. $|Z''| = 316.2\times0.591 = $ **186.9 Ω**, option **(B)** (official range 186 to 188).
 
 ### Why not the others
-- **(C) 200** the plain sum. The great trap.
-- **(D)** $Z_c$. **(A)** no.
+- **(C) 200.0** is $0.5\times400$, the nominal π. This is the main trap. The words "**equivalent** π" ask for the exact one.
+- **(D) 316.2** is $Z_c$.
+- **(A) 180.0** is too small.
+
+Without a calculator: $\sin x \approx x\left(1 - \dfrac{x^2}{6}\right)$, and $x^2 = 0.4$. So $200\times(1 - 0.067) = 187$ ✓.
 
 ```remember
-**Calculator on radians!** Correction $\dfrac{\sin x}{x} = 0.935$.
+Radian, not degrees! **Nominal** = product, **equivalent** = with the sine.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 186, nat_max = 188, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77143,16 +79161,26 @@ A compensating shunt capacitor is chosen such that $|Q| \le 0.25$ kVAR, where $Q
 ', '**Answer: (C) 0.75.**
 
 ### The idea
-One fixed capacitor for a load that swings between 0.5 and 1. The rest may be at most 0.25 either way.
+The capacitor is fixed. It always gives the same reactive power. But the load moves between 0.5 and 1. So the capacitor must be chosen as a **compromise**: at high load a little is missing, at low load there is a little too much. Both must stay within 0.25.
 
-### This question
-Load 1: at least 0.75. Load 0.5: at most 0.75. Only 0.75 fits. Option **(C)**.
+### This question, step by step
+1. What is left is $Q_1 - Q_C$, and it must lie between −0.25 and +0.25.
+2. Highest load: $1 - Q_C \le 0.25$. So $Q_C \ge 0.75$.
+3. Lowest load: $0.5 - Q_C \ge -0.25$. So $Q_C \le 0.75$.
+4. Only one value fulfils both: **0.75 kVAr**, option **(C)**.
+
+### Check
+It is just the middle between 0.5 and 1. From the middle it is 0.25 to each end ✓.
 
 ### Why not the others
-- **(A)** the tolerance. **(B)**, **(D)** good for one end only: the trap.
+- **(D) 1.00** covers the highest load fully. At low load 0.5 would be too much.
+- **(B) 0.50** covers the lowest load. At high load 0.5 would be missing.
+- **(A) 0.25** is the allowed rest, not the capacitor. With it, 0.75 would be missing at high load.
+
+The main trap is to look at one end only. The active power, 1 to 1.5 kW, plays no part.
 
 ```remember
-**Take the middle of the range.** P does not matter.
+Fixed value for a moving load: take the **middle** of the range.
 ```
 ', 'READY', 'NAT', 0.75, 0.75, 2, 'OFFICIAL_KEY', 'gate2014-s3-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77162,16 +79190,26 @@ A compensating shunt capacitor is chosen such that $|Q| \le 0.25$ kVAR, where $Q
 ', solution_md = '**Answer: (C) 0.75.**
 
 ### The idea
-One fixed capacitor for a load that swings between 0.5 and 1. The rest may be at most 0.25 either way.
+The capacitor is fixed. It always gives the same reactive power. But the load moves between 0.5 and 1. So the capacitor must be chosen as a **compromise**: at high load a little is missing, at low load there is a little too much. Both must stay within 0.25.
 
-### This question
-Load 1: at least 0.75. Load 0.5: at most 0.75. Only 0.75 fits. Option **(C)**.
+### This question, step by step
+1. What is left is $Q_1 - Q_C$, and it must lie between −0.25 and +0.25.
+2. Highest load: $1 - Q_C \le 0.25$. So $Q_C \ge 0.75$.
+3. Lowest load: $0.5 - Q_C \ge -0.25$. So $Q_C \le 0.75$.
+4. Only one value fulfils both: **0.75 kVAr**, option **(C)**.
+
+### Check
+It is just the middle between 0.5 and 1. From the middle it is 0.25 to each end ✓.
 
 ### Why not the others
-- **(A)** the tolerance. **(B)**, **(D)** good for one end only: the trap.
+- **(D) 1.00** covers the highest load fully. At low load 0.5 would be too much.
+- **(B) 0.50** covers the lowest load. At high load 0.5 would be missing.
+- **(A) 0.25** is the allowed rest, not the capacitor. With it, 0.75 would be missing at high load.
+
+The main trap is to look at one end only. The active power, 1 to 1.5 kW, plays no part.
 
 ```remember
-**Take the middle of the range.** P does not matter.
+Fixed value for a moving load: take the **middle** of the range.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.75, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77408,19 +79446,24 @@ If $u$ is unit step input, then the steady state error of the system is
 ', '**Answer: (A) 0.**
 
 ### The idea
-At the end nothing changes: both derivatives 0. Then see what $y$ is.
+"Steady state" means: nothing moves any more. In the state equations all derivatives are then zero. So the differential equations become ordinary ones, which one can solve in the head.
 
 ### This question, step by step
-1. $x_2 = 0$
-2. $-x_1-0+1 = 0$: $x_1 = 1 = y$
-3. Error 0. Option **(A)**.
+1. Row 1: $\dot x_1 = x_2 = 0$.
+2. Row 2: $\dot x_2 = -x_1 - x_2 + u = 0$. With $x_2 = 0$: $x_1 = u = 1$.
+3. Output: $y = x_1 = 1$.
+4. Error: $u - y = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+By transfer function: $\ddot y + \dot y + y = u$, so $G = \dfrac{1}{s^2 + s + 1}$ and $G(0) = 1$ ✓. It is stable, all coefficients are positive.
 
 ### Why not the others
-**(B)** treats it as an open loop with feedback still to come ($K_p = 1$). The great trap: the matrix is already the whole system.
-**(C)**, **(D)** no.
+- **(B) 1/2** puts $G(0) = 1$ into the formula $\dfrac{1}{1 + K_p}$. This is the main trap. That formula is for a loop that is still **open** and gets unity feedback. Here the given system is already complete. Nothing in the text speaks of further feedback.
+- **(D) 1** would mean that the output stays at zero.
+- **(C) 2/3** has no base here.
 
 ```remember
-$T = \dfrac{1}{s^2+s+1}$, $T(0) = 1$. **−CA⁻¹B gives the end value.**
+State equations at rest: put all **derivatives = 0** and solve.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77432,19 +79475,24 @@ If $u$ is unit step input, then the steady state error of the system is
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-At the end nothing changes: both derivatives 0. Then see what $y$ is.
+"Steady state" means: nothing moves any more. In the state equations all derivatives are then zero. So the differential equations become ordinary ones, which one can solve in the head.
 
 ### This question, step by step
-1. $x_2 = 0$
-2. $-x_1-0+1 = 0$: $x_1 = 1 = y$
-3. Error 0. Option **(A)**.
+1. Row 1: $\dot x_1 = x_2 = 0$.
+2. Row 2: $\dot x_2 = -x_1 - x_2 + u = 0$. With $x_2 = 0$: $x_1 = u = 1$.
+3. Output: $y = x_1 = 1$.
+4. Error: $u - y = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+By transfer function: $\ddot y + \dot y + y = u$, so $G = \dfrac{1}{s^2 + s + 1}$ and $G(0) = 1$ ✓. It is stable, all coefficients are positive.
 
 ### Why not the others
-**(B)** treats it as an open loop with feedback still to come ($K_p = 1$). The great trap: the matrix is already the whole system.
-**(C)**, **(D)** no.
+- **(B) 1/2** puts $G(0) = 1$ into the formula $\dfrac{1}{1 + K_p}$. This is the main trap. That formula is for a loop that is still **open** and gets unity feedback. Here the given system is already complete. Nothing in the text speaks of further feedback.
+- **(D) 1** would mean that the output stays at zero.
+- **(C) 2/3** has no base here.
 
 ```remember
-$T = \dfrac{1}{s^2+s+1}$, $T(0) = 1$. **−CA⁻¹B gives the end value.**
+State equations at rest: put all **derivatives = 0** and solve.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77682,20 +79730,26 @@ Capacitors in a bridge: the ratio stands **upside down**.
 ![A 10 kΩ and 10 μF network from +5 V feeds one input of an AND gate. The AND output triggers M1. Q1 of M1 triggers M2 on its falling edge. The output vo is Q2, and Q2-bar goes back to the other input of the AND gate](fig:q-gate2014-s3-q49)
 
 The monoshots $M_1$ and $M_2$ when triggered produce pulses of width $T_1$ and $T_2$ respectively, where $T_1 > T_2$. The steady state output voltage $v_o$ of the circuit is
-', '**Answer: (C) high for $T_2$, low for $T_1$.**
+', '**Answer: (C) a square wave: high for $T_2$, low for $T_1$.**
 
 ### The idea
-A baton race: M₁ ends → M₂ starts; M₂ ends → M₁ starts. The capacitor only gives the first start.
+A **monoshot** is like the light in a staircase: a push of the button switches it on, and after a fixed time it goes off by itself. Two of them can start each other in turns. Then the end of one pulse is the push for the other.
 
-### This question
-The output is Q₂: high for its own time $T_2$, low while M₁ runs. Option **(C)**.
+### This question, step by step
+1. After switching on, the capacitor is soon charged. So this input of the AND gate stays 1. The AND gate passes on $\bar Q_2$.
+2. When M2 has finished, $\bar Q_2$ rises: a positive edge. M1 starts, $Q_1$ is high for $T_1$.
+3. When $Q_1$ falls, this negative edge starts M2. $Q_2$ is high for $T_2$.
+4. Then again step 2.
+5. The output is $Q_2$: **high for T₂**, and low while M1 is working, for T₁. Option **(C)**.
 
 ### Why not the others
-- **(A)** that is Q₁. The great trap.
-- **(B)**, **(D)** use one time twice.
+- **(A)** high for T₁, low for T₂ is the waveform of $Q_1$. This is the main trap. See at which output $v_o$ is taken.
+- **(B)** and **(D)** have equal halves. That would need $T_1 = T_2$. But the text says $T_1 > T_2$.
+
+What is the RC network for? Only for the start. At the first moment the capacitor is empty and holds the AND gate at 0. Then it rises, and this makes the very first edge. Without it the ring might never start.
 
 ```remember
-**Same as GATE 2008 Q44, only the other output.**
+Output of M2: high for **its own** time, low for the time of the other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77704,20 +79758,26 @@ The output is Q₂: high for its own time $T_2$, low while M₁ runs. Option **(
 ![A 10 kΩ and 10 μF network from +5 V feeds one input of an AND gate. The AND output triggers M1. Q1 of M1 triggers M2 on its falling edge. The output vo is Q2, and Q2-bar goes back to the other input of the AND gate](fig:q-gate2014-s3-q49)
 
 The monoshots $M_1$ and $M_2$ when triggered produce pulses of width $T_1$ and $T_2$ respectively, where $T_1 > T_2$. The steady state output voltage $v_o$ of the circuit is
-', solution_md = '**Answer: (C) high for $T_2$, low for $T_1$.**
+', solution_md = '**Answer: (C) a square wave: high for $T_2$, low for $T_1$.**
 
 ### The idea
-A baton race: M₁ ends → M₂ starts; M₂ ends → M₁ starts. The capacitor only gives the first start.
+A **monoshot** is like the light in a staircase: a push of the button switches it on, and after a fixed time it goes off by itself. Two of them can start each other in turns. Then the end of one pulse is the push for the other.
 
-### This question
-The output is Q₂: high for its own time $T_2$, low while M₁ runs. Option **(C)**.
+### This question, step by step
+1. After switching on, the capacitor is soon charged. So this input of the AND gate stays 1. The AND gate passes on $\bar Q_2$.
+2. When M2 has finished, $\bar Q_2$ rises: a positive edge. M1 starts, $Q_1$ is high for $T_1$.
+3. When $Q_1$ falls, this negative edge starts M2. $Q_2$ is high for $T_2$.
+4. Then again step 2.
+5. The output is $Q_2$: **high for T₂**, and low while M1 is working, for T₁. Option **(C)**.
 
 ### Why not the others
-- **(A)** that is Q₁. The great trap.
-- **(B)**, **(D)** use one time twice.
+- **(A)** high for T₁, low for T₂ is the waveform of $Q_1$. This is the main trap. See at which output $v_o$ is taken.
+- **(B)** and **(D)** have equal halves. That would need $T_1 = T_2$. But the text says $T_1 > T_2$.
+
+What is the RC network for? Only for the start. At the first moment the capacitor is empty and holds the AND gate at 0. Then it rises, and this makes the very first edge. Without it the ring might never start.
 
 ```remember
-**Same as GATE 2008 Q44, only the other output.**
+Output of M2: high for **its own** time, low for the time of the other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77937,17 +79997,35 @@ Minus in → P plus → out minus: slope +1. Plus in: the diode to P is shut: 0.
 ', '**Answer: (A) $I_0, 1, 1, I_1, I_3, 1, 1, I_2$.**
 
 ### The idea
-A₀ = 1 switches the MUX off, and the resistor pulls the output to 1. Otherwise A₂A₁ choose.
+Three things come together here:
 
-### This question
-Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I_0$,1,1,$I_1$,$I_3$,1,1,$I_2$. Option **(A)**.
+- **Gray code**: from one number to the next only **one** bit changes: 000, 001, 011, 010, 110, 111, 101, 100.
+- **Active-low enable**: the MUX works only when this pin is **0**.
+- **Pull-up resistor**: when the MUX is off, nothing drives the output, and the resistor pulls it to 1.
+
+$A_0$ goes to the enable. $A_2$ and $A_1$ choose the input.
+
+### This question, step by step
+| $A_2A_1A_0$ | MUX | Output |
+|---|---|---|
+| 000 | on, 00 | $I_0$ |
+| 001 | off | 1 |
+| 011 | off | 1 |
+| 010 | on, 01 | $I_1$ |
+| 110 | on, 11 | $I_3$ |
+| 111 | off | 1 |
+| 101 | off | 1 |
+| 100 | on, 10 | $I_2$ |
+
+The sequence $I_0, 1, 1, I_1, I_3, 1, 1, I_2$ is option **(A)**.
 
 ### Why not the others
-- **(B)** a normal counter. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $I_0, 1, I_1, 1, I_2, 1, \dots$ is what an ordinary **binary** counter would give. This is the main trap.
+- **(D)** forgets the enable.
+- **(C)** starts with 1. But at 000 the enable is 0, so the MUX is on.
 
 ```remember
-**Gray: 0, 1, 3, 2, 6, 7, 5, 4.**
+Gray: after $I_1$ comes $I_3$, not $I_2$. In the middle two 1s **side by side**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s3-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77957,17 +80035,35 @@ Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I
 ', solution_md = '**Answer: (A) $I_0, 1, 1, I_1, I_3, 1, 1, I_2$.**
 
 ### The idea
-A₀ = 1 switches the MUX off, and the resistor pulls the output to 1. Otherwise A₂A₁ choose.
+Three things come together here:
 
-### This question
-Gray: 00**0**, 00**1**, 01**1**, 01**0**, 11**0**, 11**1**, 10**1**, 10**0**: $I_0$,1,1,$I_1$,$I_3$,1,1,$I_2$. Option **(A)**.
+- **Gray code**: from one number to the next only **one** bit changes: 000, 001, 011, 010, 110, 111, 101, 100.
+- **Active-low enable**: the MUX works only when this pin is **0**.
+- **Pull-up resistor**: when the MUX is off, nothing drives the output, and the resistor pulls it to 1.
+
+$A_0$ goes to the enable. $A_2$ and $A_1$ choose the input.
+
+### This question, step by step
+| $A_2A_1A_0$ | MUX | Output |
+|---|---|---|
+| 000 | on, 00 | $I_0$ |
+| 001 | off | 1 |
+| 011 | off | 1 |
+| 010 | on, 01 | $I_1$ |
+| 110 | on, 11 | $I_3$ |
+| 111 | off | 1 |
+| 101 | off | 1 |
+| 100 | on, 10 | $I_2$ |
+
+The sequence $I_0, 1, 1, I_1, I_3, 1, 1, I_2$ is option **(A)**.
 
 ### Why not the others
-- **(B)** a normal counter. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $I_0, 1, I_1, 1, I_2, 1, \dots$ is what an ordinary **binary** counter would give. This is the main trap.
+- **(D)** forgets the enable.
+- **(C)** starts with 1. But at 000 the enable is 0, so the MUX is on.
 
 ```remember
-**Gray: 0, 1, 3, 2, 6, 7, 5, 4.**
+Gray: after $I_1$ comes $I_3$, not $I_2$. In the middle two 1s **side by side**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -78659,6 +80755,8 @@ increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q23: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q23: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78769,6 +80867,8 @@ The source floats: it can only push current **round** from one capacitor to the 
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q29')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-thevenin-norton' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q29: unknown topic ec4-thevenin-norton'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q29: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78869,6 +80969,8 @@ A strong diamond, $20i$, lifts A far above X. Write all with $i$: as the resisto
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q31')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-generators' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q31: unknown topic em2-generators'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s1-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -78881,17 +80983,26 @@ after the capacitor is connected will the voltage across it reach 25 V?
 ', '**Answer: (B) 69.3.**
 
 ### The idea
-EMF = flux × speed: both halved, so a **quarter**. Then the capacitor fills through the armature resistance like any RC circuit.
+Two small questions in one. First: how large is the emf at half speed and half field? Second: how does a capacitor charge through a resistor?
+
+```formula
+$$E \propto \phi\,N \qquad v_C = E\left(1 - e^{-t/R_aC}\right)$$
+```
 
 ### This question, step by step
-1. $E = \dfrac{200}4 = 50$ V
-2. 25 V is just half: $t = RC\ln2 = 0.1\cdot10^{-3}\cdot0.693 = 69.3\ \mu$s. Option **(B)**.
+1. $E = 200\times\frac12\times\frac12 = 50$ V.
+2. $\tau = 0.1\times1000\ \mu\text{F} = 100$ µs.
+3. 25 V is just **half** of 50 V. So $e^{-t/\tau} = \frac12$.
+4. $t = \tau\ln2 = 100\times0.693 = $ **69.3 µs**, option **(B)**.
 
 ### Why not the others
-With 100 V (only one halving) it would be 28.8 µs: the great trap. **(A)**, **(C)**, **(D)** decoys.
+- Those who take 100 V (only one of the two halves) look for a quarter: $t = 100\ln\frac43 = 28.8$ µs. With the full 200 V it is even 13.4 µs. These are the usual slips, but they are not offered.
+- **(A) 62.25**, **(C) 73.25** and **(D) 77.3** lie close around the right value. They are there to stop guessing: one must know $\ln2 = 0.693$.
+
+At the first moment the empty capacitor is a short circuit: $50/0.1 = 500$ A flow. So in practice one would never do this.
 
 ```remember
-**Half the end value: 0.693 RC.** The numbers were made for that.
+Half speed **and** half field: a quarter of the emf. Half charged: **0.693 τ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -78903,17 +81014,26 @@ after the capacitor is connected will the voltage across it reach 25 V?
 ', solution_md = '**Answer: (B) 69.3.**
 
 ### The idea
-EMF = flux × speed: both halved, so a **quarter**. Then the capacitor fills through the armature resistance like any RC circuit.
+Two small questions in one. First: how large is the emf at half speed and half field? Second: how does a capacitor charge through a resistor?
+
+```formula
+$$E \propto \phi\,N \qquad v_C = E\left(1 - e^{-t/R_aC}\right)$$
+```
 
 ### This question, step by step
-1. $E = \dfrac{200}4 = 50$ V
-2. 25 V is just half: $t = RC\ln2 = 0.1\cdot10^{-3}\cdot0.693 = 69.3\ \mu$s. Option **(B)**.
+1. $E = 200\times\frac12\times\frac12 = 50$ V.
+2. $\tau = 0.1\times1000\ \mu\text{F} = 100$ µs.
+3. 25 V is just **half** of 50 V. So $e^{-t/\tau} = \frac12$.
+4. $t = \tau\ln2 = 100\times0.693 = $ **69.3 µs**, option **(B)**.
 
 ### Why not the others
-With 100 V (only one halving) it would be 28.8 µs: the great trap. **(A)**, **(C)**, **(D)** decoys.
+- Those who take 100 V (only one of the two halves) look for a quarter: $t = 100\ln\frac43 = 28.8$ µs. With the full 200 V it is even 13.4 µs. These are the usual slips, but they are not offered.
+- **(A) 62.25**, **(C) 73.25** and **(D) 77.3** lie close around the right value. They are there to stop guessing: one must know $\ln2 = 0.693$.
+
+At the first moment the empty capacitor is a short circuit: $50/0.1 = 500$ A flow. So in practice one would never do this.
 
 ```remember
-**Half the end value: 0.693 RC.** The numbers were made for that.
+Half speed **and** half field: a quarter of the emf. Half charged: **0.693 τ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79125,17 +81245,30 @@ Statements:
 ', '**Answer: (A) 0.20.**
 
 ### The idea
-Good pairs ÷ all pairs.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-2+14, 3+13, 4+12, 5+11: 4 of 20. Option **(A)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+### This question, step by step
+1. All pairs: 4 numbers in A, 5 in B: $4\times5 = 20$.
+2. Pairs with the sum 16: (2, 14), (3, 13), (4, 12), (5, 11). That is 4.
+3. $P = \dfrac{4}{20} = $ **0.20**, option **(A)**.
+
+### Check
+A quicker view: whatever number is taken from A, there is exactly **one** partner in B that makes 16. And B has five numbers. So the chance is $\dfrac15$ ✓. The set A does not matter at all.
 
 ### Why not the others
-- **(B) 0.25** the great trap: 1 of 4.
-- **(C)**, **(D)** no.
+- **(B) 0.25** is $\dfrac14$, divided by the numbers of A. This is the main trap.
+- **(C) 0.30** counts 6 pairs, **(D) 0.33** has no base.
+
+Does each number of A really have a partner? The partners are 14, 13, 12, 11. All are in B ✓. The number 15 is never used. It would need a 1 in A. If one of the partners were missing, the short way would fail. So test this first.
 
 ```remember
-**Every number of A finds one partner among 5: ⅕.**
+For each first choice: how many partners fit? Often the **same** number.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79143,17 +81276,30 @@ Good pairs ÷ all pairs.
 ', solution_md = '**Answer: (A) 0.20.**
 
 ### The idea
-Good pairs ÷ all pairs.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-2+14, 3+13, 4+12, 5+11: 4 of 20. Option **(A)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+### This question, step by step
+1. All pairs: 4 numbers in A, 5 in B: $4\times5 = 20$.
+2. Pairs with the sum 16: (2, 14), (3, 13), (4, 12), (5, 11). That is 4.
+3. $P = \dfrac{4}{20} = $ **0.20**, option **(A)**.
+
+### Check
+A quicker view: whatever number is taken from A, there is exactly **one** partner in B that makes 16. And B has five numbers. So the chance is $\dfrac15$ ✓. The set A does not matter at all.
 
 ### Why not the others
-- **(B) 0.25** the great trap: 1 of 4.
-- **(C)**, **(D)** no.
+- **(B) 0.25** is $\dfrac14$, divided by the numbers of A. This is the main trap.
+- **(C) 0.30** counts 6 pairs, **(D) 0.33** has no base.
+
+Does each number of A really have a partner? The partners are 14, 13, 12, 11. All are in B ✓. The number 15 is never used. It would need a 1 in A. If one of the partners were missing, the short way would fail. So test this first.
 
 ```remember
-**Every number of A finds one partner among 5: ⅕.**
+For each first choice: how many partners fit? Often the **same** number.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79357,18 +81503,21 @@ exactly two. Following relations are drawn in m, p, c:
 ', '**Answer: (D) Relations I and III are true.**
 
 ### The idea
-Cut "at least" into "exactly". Then the sum p + m + c is the average number of subjects passed.
+Split the students in groups that do not overlap: those who pass in exactly one, exactly two, all three subjects. "At least two" contains the last two groups.
 
 ### This question, step by step
-1. All three: $0.5-0.4 = 0.1$ (III ✓). Exactly one: 0.25
-2. $1\cdot0.25+2\cdot0.4+3\cdot0.1 = 1.35 = \dfrac{27}{20}$ (I ✓). Option **(D)**.
+1. All three: at least two − exactly two $= 0.50 - 0.40 = 0.10$.
+2. Exactly one: at least one − at least two $= 0.75 - 0.50 = 0.25$.
+3. The sum $p + m + c$ is the **average number** of subjects passed. Someone with two subjects is counted twice in it, with three subjects three times: $1\times0.25 + 2\times0.40 + 3\times0.10 = 1.35 = \dfrac{27}{20}$. So (I) is true and (II) false.
+4. All three together: with independent subjects $p\,m\,c = 0.10 = \dfrac{1}{10}$. (III) is true.
+5. Option **(D)**.
 
 ### Why not the others
-- **(A)** forgets III. The great trap.
-- **(B)**, **(C)** II wrong.
+- **(A)** forgets (III), or doubts the independence. This is the main trap. The text does not say it, but the paper means it so.
+- **(B)** and **(C)** contain (II). $\dfrac{13}{20} = 0.65$ is smaller than 0.75, the chance of passing at least one. A sum of the single chances can never be smaller than that. So (II) falls at once.
 
 ```remember
-**Sum of chances = expected number.**
+Sum of the single chances = **average number** of successes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79383,18 +81532,21 @@ exactly two. Following relations are drawn in m, p, c:
 ', solution_md = '**Answer: (D) Relations I and III are true.**
 
 ### The idea
-Cut "at least" into "exactly". Then the sum p + m + c is the average number of subjects passed.
+Split the students in groups that do not overlap: those who pass in exactly one, exactly two, all three subjects. "At least two" contains the last two groups.
 
 ### This question, step by step
-1. All three: $0.5-0.4 = 0.1$ (III ✓). Exactly one: 0.25
-2. $1\cdot0.25+2\cdot0.4+3\cdot0.1 = 1.35 = \dfrac{27}{20}$ (I ✓). Option **(D)**.
+1. All three: at least two − exactly two $= 0.50 - 0.40 = 0.10$.
+2. Exactly one: at least one − at least two $= 0.75 - 0.50 = 0.25$.
+3. The sum $p + m + c$ is the **average number** of subjects passed. Someone with two subjects is counted twice in it, with three subjects three times: $1\times0.25 + 2\times0.40 + 3\times0.10 = 1.35 = \dfrac{27}{20}$. So (I) is true and (II) false.
+4. All three together: with independent subjects $p\,m\,c = 0.10 = \dfrac{1}{10}$. (III) is true.
+5. Option **(D)**.
 
 ### Why not the others
-- **(A)** forgets III. The great trap.
-- **(B)**, **(C)** II wrong.
+- **(A)** forgets (III), or doubts the independence. This is the main trap. The text does not say it, but the paper means it so.
+- **(B)** and **(C)** contain (II). $\dfrac{13}{20} = 0.65$ is smaller than 0.75, the chance of passing at least one. A sum of the single chances can never be smaller than that. So (II) falls at once.
 
 ```remember
-**Sum of chances = expected number.**
+Sum of the single chances = **average number** of successes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79490,17 +81642,30 @@ The Fourier series expansion of $sgn(\cos(t))$ has
 ', '**Answer: (D) only cosine terms with odd numbered harmonics.**
 
 ### The idea
-sgn keeps only the sign. So the smooth cosine becomes a square: +1 where it was plus, −1 where it was minus.
+sgn asks only one thing: is the number positive or negative? It answers +1 or −1. So $sgn(\cos t)$ is a **square wave**: +1 while the cosine is above zero, −1 while it is below.
 
-### This question
-Mirror symmetric like the cosine: only cosines. Turns over after half a period: only odd. Option **(D)**.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
+
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+### This question, step by step
+1. $\cos t$ is the same on both sides of $t = 0$. So the square wave is, too: even, only **cosines**. (A) and (C) fall.
+2. After half a period the cosine has changed its sign. So the square wave is upside down: only **odd** harmonics.
+3. Option **(D)**.
+
+The series: $\dfrac4\pi\left(\cos t - \dfrac13\cos3t + \dfrac15\cos5t - \dots\right)$.
 
 ### Why not the others
-- **(B)** all harmonics: overlooks the half-wave symmetry. The great trap.
-- **(A)**, **(C)** sines: would be sgn(sin t).
+- **(B)** "all harmonics" sees only the first symmetry. This is the main trap.
+- **(A)** and **(C)** have sines. They would belong to $sgn(\sin t)$, the same wave shifted by a quarter of a period.
+- **(C)** in addition has even harmonics. A symmetrical square wave never has them.
+
+In practice this is how a comparator turns a sine from the supply into a square wave.
 
 ```remember
-$\dfrac4\pi\left(\cos t-\dfrac13\cos3t+\dfrac15\cos5t-\ldots\right)$.
+cos inside: even → **cosines**. Square wave → **odd** harmonics.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79512,17 +81677,30 @@ The Fourier series expansion of $sgn(\cos(t))$ has
 ', solution_md = '**Answer: (D) only cosine terms with odd numbered harmonics.**
 
 ### The idea
-sgn keeps only the sign. So the smooth cosine becomes a square: +1 where it was plus, −1 where it was minus.
+sgn asks only one thing: is the number positive or negative? It answers +1 or −1. So $sgn(\cos t)$ is a **square wave**: +1 while the cosine is above zero, −1 while it is below.
 
-### This question
-Mirror symmetric like the cosine: only cosines. Turns over after half a period: only odd. Option **(D)**.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
+
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+### This question, step by step
+1. $\cos t$ is the same on both sides of $t = 0$. So the square wave is, too: even, only **cosines**. (A) and (C) fall.
+2. After half a period the cosine has changed its sign. So the square wave is upside down: only **odd** harmonics.
+3. Option **(D)**.
+
+The series: $\dfrac4\pi\left(\cos t - \dfrac13\cos3t + \dfrac15\cos5t - \dots\right)$.
 
 ### Why not the others
-- **(B)** all harmonics: overlooks the half-wave symmetry. The great trap.
-- **(A)**, **(C)** sines: would be sgn(sin t).
+- **(B)** "all harmonics" sees only the first symmetry. This is the main trap.
+- **(A)** and **(C)** have sines. They would belong to $sgn(\sin t)$, the same wave shifted by a quarter of a period.
+- **(C)** in addition has even harmonics. A symmetrical square wave never has them.
+
+In practice this is how a comparator turns a sine from the supply into a square wave.
 
 ```remember
-$\dfrac4\pi\left(\cos t-\dfrac13\cos3t+\dfrac15\cos5t-\ldots\right)$.
+cos inside: even → **cosines**. Square wave → **odd** harmonics.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79854,19 +82032,33 @@ Air and glass in a row: $D$ is the same, so the air gets **four times** the fiel
 ', '**Answer: (C) 6.**
 
 ### The idea
-Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their own little round.
+The clock CLK goes only to FF0. Its output $Q_0$ is the clock for the two others. So divide the circuit into two parts and multiply their numbers of states.
+
+A **JK flip-flop** obeys four orders at the clock edge:
+
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
 
 ### This question, step by step
-1. FF0: · 2
-2. (Q₂Q₁): 00 → 01 → 10 → 00: · 3
-3. 6. Option **(C)**.
+1. FF0: J = K = 1. It turns over at each pulse: divides by **2**.
+2. FF1 and FF2 with J₁ = $\bar Q_2$, K₁ = 1, J₂ = $Q_1$, K₂ = 1. Follow $Q_2Q_1$:
+   - 00: J₁ = 1 → FF1 becomes 1. J₂ = 0 → FF2 stays 0. New: 01.
+   - 01: FF1 turns over to 0. J₂ = 1 → FF2 turns over to 1. New: 10.
+   - 10: J₁ = 0 → FF1 becomes 0. J₂ = 0 → FF2 becomes 0. New: 00.
+3. This part has **3** states.
+4. Together: $2\times3 = $ **6** pulses, option **(C)**.
 
 ### Why not the others
-- **(D) 8** all states. The great trap: 11 is skipped.
-- **(A)**, **(B)** no.
+- **(D) 8** takes the full $2^3$, as if it were a plain counter. This is the main trap. The feedback from $\bar Q_2$ makes the round shorter.
+- **(B) 5** is $2 + 3$: added instead of multiplied.
+- **(A) 4** stops too early.
 
 ```remember
-**K = 1 always: it can never stay at 1.**
+Separate clocks: separate **parts**. Then multiply.
 ```
 ', 'READY', 'NAT', 6, 6, 3, 'OFFICIAL_KEY', 'gate2015-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79876,19 +82068,33 @@ Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their ow
 ', solution_md = '**Answer: (C) 6.**
 
 ### The idea
-Cut it in two: FF0 halves the clock. The other two run on Q₀ and have their own little round.
+The clock CLK goes only to FF0. Its output $Q_0$ is the clock for the two others. So divide the circuit into two parts and multiply their numbers of states.
+
+A **JK flip-flop** obeys four orders at the clock edge:
+
+| J | K | Q becomes |
+|---|---|---|
+| 0 | 0 | stays |
+| 0 | 1 | 0 |
+| 1 | 0 | 1 |
+| 1 | 1 | turns over (toggles) |
 
 ### This question, step by step
-1. FF0: · 2
-2. (Q₂Q₁): 00 → 01 → 10 → 00: · 3
-3. 6. Option **(C)**.
+1. FF0: J = K = 1. It turns over at each pulse: divides by **2**.
+2. FF1 and FF2 with J₁ = $\bar Q_2$, K₁ = 1, J₂ = $Q_1$, K₂ = 1. Follow $Q_2Q_1$:
+   - 00: J₁ = 1 → FF1 becomes 1. J₂ = 0 → FF2 stays 0. New: 01.
+   - 01: FF1 turns over to 0. J₂ = 1 → FF2 turns over to 1. New: 10.
+   - 10: J₁ = 0 → FF1 becomes 0. J₂ = 0 → FF2 becomes 0. New: 00.
+3. This part has **3** states.
+4. Together: $2\times3 = $ **6** pulses, option **(C)**.
 
 ### Why not the others
-- **(D) 8** all states. The great trap: 11 is skipped.
-- **(A)**, **(B)** no.
+- **(D) 8** takes the full $2^3$, as if it were a plain counter. This is the main trap. The feedback from $\bar Q_2$ makes the round shorter.
+- **(B) 5** is $2 + 3$: added instead of multiplied.
+- **(A) 4** stops too early.
 
 ```remember
-**K = 1 always: it can never stay at 1.**
+Separate clocks: separate **parts**. Then multiply.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80150,17 +82356,35 @@ The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is _
 ', '**Answer: (A) 20.**
 
 ### The idea
-Both must run at 100 at least. So with 200 MW both sit at their lower limit. What does the **next** MW cost? The cheaper one will give it.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-Unit 1: $30+0.02\cdot100 = 32$. Unit 2: $10+0.1\cdot100 = 20$. Next MW from unit 2: 20. Option **(A)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+But look at the limits first. Each unit must give **at least** 100 MW. For 200 MW there is nothing to choose: 100 and 100.
+
+The incremental cost of the **plant** then means: what does the next MW cost, if the load rises to 201?
+
+### This question, step by step
+1. $P_1 = P_2 = 100$ MW, both at the minimum.
+2. Slope of unit 1: $0.02\times100 + 30 = 32$.
+3. Slope of unit 2: $0.1\times100 + 10 = 20$.
+4. The next MW is taken from the cheaper one, unit 2.
+5. So the plant has **20** Rs/MWh, option **(A)**.
 
 ### Why not the others
-- **(C) 32** the other unit. **(B) 26** the mean. The great traps.
-- **(D)** the sum.
+- **(B) 26** is the average of 20 and 32. This is the main trap. Nobody buys half of the next piece in the dear shop.
+- **(C) 32** is the dearer unit.
+- **(D) 52** adds both.
+- Equal slopes would need P₁ below its minimum. Not allowed.
+
+When does unit 1 come in? When unit 2 reaches 32: $0.1P_2 + 10 = 32$, so at 220 MW. But its maximum is 180. So unit 1 only moves when unit 2 is full.
 
 ```remember
-**Price of the plant = price of the next MW.**
+Next MW: from the **cheapest** unit that can still go up.
 ```
 ', 'READY', 'NAT', 20, 20, 3, 'OFFICIAL_KEY', 'gate2015-s1-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80174,17 +82398,35 @@ The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is _
 ', solution_md = '**Answer: (A) 20.**
 
 ### The idea
-Both must run at 100 at least. So with 200 MW both sit at their lower limit. What does the **next** MW cost? The cheaper one will give it.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-Unit 1: $30+0.02\cdot100 = 32$. Unit 2: $10+0.1\cdot100 = 20$. Next MW from unit 2: 20. Option **(A)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+But look at the limits first. Each unit must give **at least** 100 MW. For 200 MW there is nothing to choose: 100 and 100.
+
+The incremental cost of the **plant** then means: what does the next MW cost, if the load rises to 201?
+
+### This question, step by step
+1. $P_1 = P_2 = 100$ MW, both at the minimum.
+2. Slope of unit 1: $0.02\times100 + 30 = 32$.
+3. Slope of unit 2: $0.1\times100 + 10 = 20$.
+4. The next MW is taken from the cheaper one, unit 2.
+5. So the plant has **20** Rs/MWh, option **(A)**.
 
 ### Why not the others
-- **(C) 32** the other unit. **(B) 26** the mean. The great traps.
-- **(D)** the sum.
+- **(B) 26** is the average of 20 and 32. This is the main trap. Nobody buys half of the next piece in the dear shop.
+- **(C) 32** is the dearer unit.
+- **(D) 52** adds both.
+- Equal slopes would need P₁ below its minimum. Not allowed.
+
+When does unit 1 come in? When unit 2 reaches 32: $0.1P_2 + 10 = 32$, so at 220 MW. But its maximum is 180. So unit 1 only moves when unit 2 is full.
 
 ```remember
-**Price of the plant = price of the next MW.**
+Next MW: from the **cheapest** unit that can still go up.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 20, nat_max = 20, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80216,16 +82458,23 @@ Reason: Accuracy depends on the power mismatch vector tolerance.
 ', '**Answer: (D) [a] is false and [r] is true.**
 
 ### The idea
-The fast method simplifies only the **steps**, not the goal. At every step the real mismatch is worked out exactly; it stops only when that is nearly zero. So the end result is exact.
+The **fast decoupled** method simplifies the matrix of slopes, the Jacobian: P depends mainly on the angles, Q mainly on the voltages, the rest is left out. But one thing is **not** simplified: the test at the end. The program always calculates with the exact equations how much power is still missing at each bus.
 
-### This question
-[a] false, [r] true: option **(D)**.
+### This question, step by step
+1. The simplified matrix only decides **how** the next step goes. It is like a rough map. You may take a few more turns.
+2. The method stops only when the exact mismatch is small enough. You stop only when you really see the house.
+3. So the final solution is just as exact as with Newton-Raphson. The assertion is **false**.
+4. How exact it is depends on the tolerance chosen for the mismatch. The reason is **true**.
+5. Option **(D)**.
 
 ### Why not the others
-**(B)** the great trap: *assumptions, so approximate*: sounds right.
+- **(A)** and **(B)** take the assertion for true. This is the main trap: "several assumptions" sounds like "approximate result".
+- **(C)** takes the reason for false.
+
+Compare with the **DC** load flow: there the equations themselves are simplified. So its result really is only approximate.
 
 ```remember
-**A rough map, but one checks the address at the door.** DC load flow, however, IS approximate.
+Fast decoupled: approximate **way**, exact **result**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80237,16 +82486,23 @@ Reason: Accuracy depends on the power mismatch vector tolerance.
 ', solution_md = '**Answer: (D) [a] is false and [r] is true.**
 
 ### The idea
-The fast method simplifies only the **steps**, not the goal. At every step the real mismatch is worked out exactly; it stops only when that is nearly zero. So the end result is exact.
+The **fast decoupled** method simplifies the matrix of slopes, the Jacobian: P depends mainly on the angles, Q mainly on the voltages, the rest is left out. But one thing is **not** simplified: the test at the end. The program always calculates with the exact equations how much power is still missing at each bus.
 
-### This question
-[a] false, [r] true: option **(D)**.
+### This question, step by step
+1. The simplified matrix only decides **how** the next step goes. It is like a rough map. You may take a few more turns.
+2. The method stops only when the exact mismatch is small enough. You stop only when you really see the house.
+3. So the final solution is just as exact as with Newton-Raphson. The assertion is **false**.
+4. How exact it is depends on the tolerance chosen for the mismatch. The reason is **true**.
+5. Option **(D)**.
 
 ### Why not the others
-**(B)** the great trap: *assumptions, so approximate*: sounds right.
+- **(A)** and **(B)** take the assertion for true. This is the main trap: "several assumptions" sounds like "approximate result".
+- **(C)** takes the reason for false.
+
+Compare with the **DC** load flow: there the equations themselves are simplified. So its result really is only approximate.
 
 ```remember
-**A rough map, but one checks the address at the door.** DC load flow, however, IS approximate.
+Fast decoupled: approximate **way**, exact **result**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80739,19 +82995,29 @@ Neglecting the rotational losses, the full load armature current (in Ampere) is 
 ', '**Answer: (B) 8.**
 
 ### The idea
-The voltage at the motor is the same in both cases, but unknown. Write it down twice and set equal.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The voltage is the same in both cases. With less load there is less current and less drop. What the drop loses, the back emf wins. So the rise in speed tells how large the drop was.
 
 ### This question, step by step
-1. 0.2 V per rpm: 500 rpm: 100 V, 520 rpm: 104 V
-2. $100+I = 104+\dfrac I2$
-3. $I = 8$ A. Option **(B)**.
+1. No load: 200 V at 1000 rpm, so 0.2 V for each rpm.
+2. At 500 rpm: $E_1 = 100$ V. At 520 rpm: $E_2 = 104$ V.
+3. Full load: $V = 100 + I\times1$. Half load: $V = 104 + \dfrac I2\times1$.
+4. Set equal: $100 + I = 104 + 0.5I$, so $0.5I = 4$.
+5. $I = $ **8 A**, option **(B)**.
+
+### Check
+$V = 108$ V. Half load: $108 - 104 = 4$ V over 1 Ω, 4 A ✓, half of 8.
 
 ### Why not the others
-- **(A) 4** the half-load current. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 4** is the current at **half** load, or the difference of the two emfs. This is the main trap.
+- **(D) 20** is the rise of the speed in rpm.
+- **(C) 10** has no base here.
+
+In words: half of the current costs 4 V less, so the whole current costs 8 V. With 1 Ω that is 8 A.
 
 ```remember
-**Half the torque = half the current.** The 4 V more back EMF are just the drop saved.
+Same voltage: **gain in E = loss in drop**.
 ```
 ', 'READY', 'NAT', 8, 8, 3, 'OFFICIAL_KEY', 'gate2015-s1-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80761,19 +83027,29 @@ Neglecting the rotational losses, the full load armature current (in Ampere) is 
 ', solution_md = '**Answer: (B) 8.**
 
 ### The idea
-The voltage at the motor is the same in both cases, but unknown. Write it down twice and set equal.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The voltage is the same in both cases. With less load there is less current and less drop. What the drop loses, the back emf wins. So the rise in speed tells how large the drop was.
 
 ### This question, step by step
-1. 0.2 V per rpm: 500 rpm: 100 V, 520 rpm: 104 V
-2. $100+I = 104+\dfrac I2$
-3. $I = 8$ A. Option **(B)**.
+1. No load: 200 V at 1000 rpm, so 0.2 V for each rpm.
+2. At 500 rpm: $E_1 = 100$ V. At 520 rpm: $E_2 = 104$ V.
+3. Full load: $V = 100 + I\times1$. Half load: $V = 104 + \dfrac I2\times1$.
+4. Set equal: $100 + I = 104 + 0.5I$, so $0.5I = 4$.
+5. $I = $ **8 A**, option **(B)**.
+
+### Check
+$V = 108$ V. Half load: $108 - 104 = 4$ V over 1 Ω, 4 A ✓, half of 8.
 
 ### Why not the others
-- **(A) 4** the half-load current. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 4** is the current at **half** load, or the difference of the two emfs. This is the main trap.
+- **(D) 20** is the rise of the speed in rpm.
+- **(C) 10** has no base here.
+
+In words: half of the current costs 4 V less, so the whole current costs 8 V. With 1 Ω that is 8 A.
 
 ```remember
-**Half the torque = half the current.** The 4 V more back EMF are just the drop saved.
+Same voltage: **gain in E = loss in drop**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80802,19 +83078,29 @@ The voltage at the motor is the same in both cases, but unknown. Write it down t
 ', '**Answer: (A) 57.8.**
 
 ### The idea
-Not the rated current, but the current **at 1000 rpm** counts. So first the back EMF from the machine''s data.
+Many data are given, but the speed decides everything. The machine data fix the back emf at this speed:
+
+```formula
+$$E = \frac{\phi\,Z\,N\,P}{60\,A}$$
+```
+
+From the back emf comes the current, from the current the power. The rated 37.5 A belong to another working point.
 
 ### This question, step by step
-1. $E = \dfrac{0.01\cdot666\cdot1000\cdot4}{60\cdot2} = 222$ V
-2. $I = \dfrac{8}{0.267} = 30$ A
-3. $222\cdot30-600 = 6050$ W; ÷ 104.7 = 57.8 Nm. Option **(A)**.
+1. $E = \dfrac{0.01\times666\times1000\times4}{60\times2} = 222$ V.
+2. $I_a = \dfrac{230 - 222}{0.267} = 29.96$ A.
+3. Developed power: $222\times29.96 = 6652$ W.
+4. Minus the rotational losses: $6652 - 600 = 6052$ W at the shaft.
+5. $\omega = \dfrac{2\pi\times1000}{60} = 104.7$ rad/s.
+6. $T = \dfrac{6052}{104.7} = $ **57.8 N·m**, option **(A)** (official range 57 to 58).
 
 ### Why not the others
-- **(B) 63.5** forgets the 600 W. The great trap.
-- **(C)**, **(D)** with 37.5 A.
+- **(B) 63.5** is $6652/104.7$: the 600 W were forgotten. This is the main trap. "Output torque" means at the shaft.
+- **(C) 71.2** is near to 10 hp (7460 W) divided by 104.7. That is the rated power, but at this speed the motor does not give it.
+- **(D) 79.5** is $222\times37.5/104.7$: the rated current.
 
 ```remember
-$E = \dfrac{\phi ZN}{60}\cdot\dfrac PA$. **Output torque: after friction.**
+Given speed → **E** → current → power → minus losses → torque.
 ```
 ', 'READY', 'NAT', 57, 58, 3, 'OFFICIAL_KEY', 'gate2015-s1-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80823,19 +83109,29 @@ $E = \dfrac{\phi ZN}{60}\cdot\dfrac PA$. **Output torque: after friction.**
 ', solution_md = '**Answer: (A) 57.8.**
 
 ### The idea
-Not the rated current, but the current **at 1000 rpm** counts. So first the back EMF from the machine''s data.
+Many data are given, but the speed decides everything. The machine data fix the back emf at this speed:
+
+```formula
+$$E = \frac{\phi\,Z\,N\,P}{60\,A}$$
+```
+
+From the back emf comes the current, from the current the power. The rated 37.5 A belong to another working point.
 
 ### This question, step by step
-1. $E = \dfrac{0.01\cdot666\cdot1000\cdot4}{60\cdot2} = 222$ V
-2. $I = \dfrac{8}{0.267} = 30$ A
-3. $222\cdot30-600 = 6050$ W; ÷ 104.7 = 57.8 Nm. Option **(A)**.
+1. $E = \dfrac{0.01\times666\times1000\times4}{60\times2} = 222$ V.
+2. $I_a = \dfrac{230 - 222}{0.267} = 29.96$ A.
+3. Developed power: $222\times29.96 = 6652$ W.
+4. Minus the rotational losses: $6652 - 600 = 6052$ W at the shaft.
+5. $\omega = \dfrac{2\pi\times1000}{60} = 104.7$ rad/s.
+6. $T = \dfrac{6052}{104.7} = $ **57.8 N·m**, option **(A)** (official range 57 to 58).
 
 ### Why not the others
-- **(B) 63.5** forgets the 600 W. The great trap.
-- **(C)**, **(D)** with 37.5 A.
+- **(B) 63.5** is $6652/104.7$: the 600 W were forgotten. This is the main trap. "Output torque" means at the shaft.
+- **(C) 71.2** is near to 10 hp (7460 W) divided by 104.7. That is the rated power, but at this speed the motor does not give it.
+- **(D) 79.5** is $222\times37.5/104.7$: the rated current.
 
 ```remember
-$E = \dfrac{\phi ZN}{60}\cdot\dfrac PA$. **Output torque: after friction.**
+Given speed → **E** → current → power → minus losses → torque.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 57, nat_max = 58, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80864,17 +83160,28 @@ resistance (in Ohm) as seen from low voltage side is _____.
 ', '**Answer: (B) 1.33.**
 
 ### The idea
-Seen through a transformer, a resistance shrinks by the square of the ratio. And the ratio is now 600 : 200 = 3.
+A load behind a transformer looks different from the other side. The voltage is changed by a factor $a$, the current by the same factor the other way. So the resistance, volts per ampere, changes by $a^2$. Which ratio? That of the machine **as it is now connected**.
 
-### This question
-$\dfrac{12}{9} = 1.33\ \Omega$. Option **(B)**.
+```formula
+$$R'' = \frac{R}{a^2}$$
+```
+
+### This question, step by step
+1. As an autotransformer: 200 V in, 600 V out. $a = \dfrac{600}{200} = 3$.
+2. $R'' = \dfrac{12}{3^2} = $ **1.33 Ω**, option **(B)** (official range 1.3 to 1.4).
+
+### Check
+Power: $\dfrac{600^2}{12} = 30$ kW. From the input: $\dfrac{200^2}{1.333} = 30$ kW ✓.
 
 ### Why not the others
-- **(C) 3** with the old ratio 2. The great trap.
-- **(D) 4** without the square. **(A)** with 4².
+- **(C) 3.00** uses the ratio 2 of the two windings: $\dfrac{12}{4}$. This is the main trap. 200/400 was the old connection.
+- **(D) 4.00** divides by 3 without the square.
+- **(A) 0.75** is $\dfrac{12}{16}$, a ratio of 4.
+
+To the low-voltage side the load looks **smaller**: little voltage, much current.
 
 ```remember
-**Check: 600²/12 = 30 kW = 200²/1.33 ✓.**
+Refer with the **square** of the ratio that is really at work.
 ```
 ', 'READY', 'NAT', 1.3, 1.4, 2, 'OFFICIAL_KEY', 'gate2015-s1-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80883,17 +83190,28 @@ resistance (in Ohm) as seen from low voltage side is _____.
 ', solution_md = '**Answer: (B) 1.33.**
 
 ### The idea
-Seen through a transformer, a resistance shrinks by the square of the ratio. And the ratio is now 600 : 200 = 3.
+A load behind a transformer looks different from the other side. The voltage is changed by a factor $a$, the current by the same factor the other way. So the resistance, volts per ampere, changes by $a^2$. Which ratio? That of the machine **as it is now connected**.
 
-### This question
-$\dfrac{12}{9} = 1.33\ \Omega$. Option **(B)**.
+```formula
+$$R'' = \frac{R}{a^2}$$
+```
+
+### This question, step by step
+1. As an autotransformer: 200 V in, 600 V out. $a = \dfrac{600}{200} = 3$.
+2. $R'' = \dfrac{12}{3^2} = $ **1.33 Ω**, option **(B)** (official range 1.3 to 1.4).
+
+### Check
+Power: $\dfrac{600^2}{12} = 30$ kW. From the input: $\dfrac{200^2}{1.333} = 30$ kW ✓.
 
 ### Why not the others
-- **(C) 3** with the old ratio 2. The great trap.
-- **(D) 4** without the square. **(A)** with 4².
+- **(C) 3.00** uses the ratio 2 of the two windings: $\dfrac{12}{4}$. This is the main trap. 200/400 was the old connection.
+- **(D) 4.00** divides by 3 without the square.
+- **(A) 0.75** is $\dfrac{12}{16}$, a ratio of 4.
+
+To the low-voltage side the load looks **smaller**: little voltage, much current.
 
 ```remember
-**Check: 600²/12 = 30 kW = 200²/1.33 ✓.**
+Refer with the **square** of the ratio that is really at work.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.3, nat_max = 1.4, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -80922,18 +83240,30 @@ kVA) is _______.
 ', '**Answer: (C) 555.6.**
 
 ### The idea
-Side by side, the one with **less** impedance takes more: load divides the other way round.
+In parallel the load divides like the current in two parallel resistors: the **smaller** impedance takes **more**.
+
+```formula
+$$S_2 = S\,\frac{Z_1}{Z_1 + Z_2}$$
+```
+
+Notice the crossing: for $S_2$ stands $Z_1$ on top.
 
 ### This question, step by step
-1. $0.8+j4.8 = 0.8\,(1+j6)$: same angle, ratio 1 : 0.8
-2. $S_2 = 1000\cdot\dfrac{1}{1.8} = 555.6$ kVA. Option **(C)**.
+1. Look at the numbers: $0.8 + j4.8 = 0.8\times(1 + j6)$. So $Z_2 = 0.8\,Z_1$, with the same angle. No complex calculation is needed.
+2. $S_2 = 1000\times\dfrac{1}{1 + 0.8} = $ **555.6 kVA**, option **(C)** (official range 554 to 556).
+
+### Check
+$S_1 = 1000\times\dfrac{0.8}{1.8} = 444.4$. Sum 1000 ✓.
 
 ### Why not the others
-- **(A) 444.4** the share of T₁. The great trap.
-- **(B)** equal shares. **(D)** no.
+- **(A) 444.4** is the share of T1. This is the main trap, the crossing was forgotten.
+- **(B) 500.0** thinks "equal ratings, equal shares". That needs equal impedances.
+- **(D) 800.0** is the active power of the load in kW.
+
+T2 is built for 500 kVA, but carries 555.6. It is overloaded by 11%, while T1 is not even full. So the pair cannot really be used for 1000 kVA.
 
 ```remember
-**T₂ is overloaded by 11%:** so together they can carry only 900 kVA.
+Own share = total × the **other''s** impedance ÷ sum.
 ```
 ', 'READY', 'NAT', 554, 556, 2, 'OFFICIAL_KEY', 'gate2015-s1-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -80942,18 +83272,30 @@ kVA) is _______.
 ', solution_md = '**Answer: (C) 555.6.**
 
 ### The idea
-Side by side, the one with **less** impedance takes more: load divides the other way round.
+In parallel the load divides like the current in two parallel resistors: the **smaller** impedance takes **more**.
+
+```formula
+$$S_2 = S\,\frac{Z_1}{Z_1 + Z_2}$$
+```
+
+Notice the crossing: for $S_2$ stands $Z_1$ on top.
 
 ### This question, step by step
-1. $0.8+j4.8 = 0.8\,(1+j6)$: same angle, ratio 1 : 0.8
-2. $S_2 = 1000\cdot\dfrac{1}{1.8} = 555.6$ kVA. Option **(C)**.
+1. Look at the numbers: $0.8 + j4.8 = 0.8\times(1 + j6)$. So $Z_2 = 0.8\,Z_1$, with the same angle. No complex calculation is needed.
+2. $S_2 = 1000\times\dfrac{1}{1 + 0.8} = $ **555.6 kVA**, option **(C)** (official range 554 to 556).
+
+### Check
+$S_1 = 1000\times\dfrac{0.8}{1.8} = 444.4$. Sum 1000 ✓.
 
 ### Why not the others
-- **(A) 444.4** the share of T₁. The great trap.
-- **(B)** equal shares. **(D)** no.
+- **(A) 444.4** is the share of T1. This is the main trap, the crossing was forgotten.
+- **(B) 500.0** thinks "equal ratings, equal shares". That needs equal impedances.
+- **(D) 800.0** is the active power of the load in kW.
+
+T2 is built for 500 kVA, but carries 555.6. It is overloaded by 11%, while T1 is not even full. So the pair cannot really be used for 1000 kVA.
 
 ```remember
-**T₂ is overloaded by 11%:** so together they can carry only 900 kVA.
+Own share = total × the **other''s** impedance ÷ sum.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 554, nat_max = 556, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81383,6 +83725,8 @@ A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q31')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q31: unknown topic em2-motor'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81394,16 +83738,26 @@ rotational losses, the steady-state speed (in radian/second) of the motor, when 
 ', '**Answer: (C) 180.**
 
 ### The idea
-Motor and load meet where both want the same torque. So draw two lines and find the crossing, or just try the given points.
+Where does a motor with a load come to rest in speed? Where both agree: the torque that the motor **gives** equals the torque that the load **needs**. In a diagram this is the point where the two lines cross.
 
-### This question
-At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
+The line of a shunt motor falls straight. Two points fix it.
+
+### This question, step by step
+1. Motor: 200 rad/s at 0 N·m, 180 rad/s at 500 N·m. It loses 20 rad/s for 500 N·m, that is 0.04 for each N·m: $\omega = 200 - 0.04\,T$.
+2. Load: $T = 2.78\,\omega$.
+3. Put in: $\omega = 200 - 0.111\,\omega$.
+4. $\omega = \dfrac{200}{1.111} = $ **180 rad/s**, option **(C)**.
+
+### Check
+Test it: at 180 rad/s the load needs $2.78\times180 = 500$ N·m. That is just the rated torque of the motor ✓. So with a quick test of the given point one finds the answer in ten seconds.
 
 ### Why not the others
-**(D) 190**: motor 250, load 528. **(B) 170**: motor 750, load 473. They do not meet.
+- **(D) 190** : the load needs 528 N·m, the motor gives 250.
+- **(B) 170**: the load needs 473, the motor gives 750.
+- **(A) 160**: the load needs 445, the motor gives 1000. In both last cases the motor speeds up until 180.
 
 ```remember
-**Try the rated point first.** By line: $\omega = 200-0.04\cdot2.78\,\omega$.
+Working point: motor line meets **load line**. Try the given point first.
 ```
 ', 'READY', 'NAT', 177, 183, 2, 'OFFICIAL_KEY', 'gate2015-s2-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81414,16 +83768,26 @@ rotational losses, the steady-state speed (in radian/second) of the motor, when 
 ', solution_md = '**Answer: (C) 180.**
 
 ### The idea
-Motor and load meet where both want the same torque. So draw two lines and find the crossing, or just try the given points.
+Where does a motor with a load come to rest in speed? Where both agree: the torque that the motor **gives** equals the torque that the load **needs**. In a diagram this is the point where the two lines cross.
 
-### This question
-At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
+The line of a shunt motor falls straight. Two points fix it.
+
+### This question, step by step
+1. Motor: 200 rad/s at 0 N·m, 180 rad/s at 500 N·m. It loses 20 rad/s for 500 N·m, that is 0.04 for each N·m: $\omega = 200 - 0.04\,T$.
+2. Load: $T = 2.78\,\omega$.
+3. Put in: $\omega = 200 - 0.111\,\omega$.
+4. $\omega = \dfrac{200}{1.111} = $ **180 rad/s**, option **(C)**.
+
+### Check
+Test it: at 180 rad/s the load needs $2.78\times180 = 500$ N·m. That is just the rated torque of the motor ✓. So with a quick test of the given point one finds the answer in ten seconds.
 
 ### Why not the others
-**(D) 190**: motor 250, load 528. **(B) 170**: motor 750, load 473. They do not meet.
+- **(D) 190** : the load needs 528 N·m, the motor gives 250.
+- **(B) 170**: the load needs 473, the motor gives 750.
+- **(A) 160**: the load needs 445, the motor gives 1000. In both last cases the motor speeds up until 180.
 
 ```remember
-**Try the rated point first.** By line: $\omega = 200-0.04\cdot2.78\,\omega$.
+Working point: motor line meets **load line**. Try the given point first.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 177, nat_max = 183, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81441,6 +83805,8 @@ At 180 the motor gives 500 Nm. Load: $2.78\cdot180 = 500$ ✓. Option **(C)**.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q32')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-slip-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q32: unknown topic em6-slip-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q32: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81535,6 +83901,8 @@ The gap voltage stands over the rotor branch: resistance $\dfrac{R}{s}$ and leak
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q33')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-windings-emf' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q33: unknown topic em2-windings-emf'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q33: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -81546,17 +83914,27 @@ unchanged?
 ', '**Answer: (B) 115 and 5.**
 
 ### The idea
-Wave: two parallel paths, long chains, much voltage. Lap with 4 poles: four paths, half as long, twice as many. Voltage half, current double. The copper is the same, so the power too.
+The conductors of an armature are divided into parallel paths. **Wave** winding always has 2 paths. **Lap** winding has as many paths as poles. It is like battery cells: more in series gives more voltage, more in parallel gives more current. The total power stays the same.
 
-### This question
-115 V, 5 kW: option **(B)**.
+```formula
+$$E = \frac{\phi\,Z\,N\,P}{60\,A}$$
+```
+
+### This question, step by step
+1. Wave: $A = 2$. Lap with 4 poles: $A = 4$.
+2. Twice as many paths: each path is half as long. The voltage is halved: $230/2 = 115$ V.
+3. Each wire can still carry its old current. There are twice as many paths: twice the current.
+4. Power: half the voltage × twice the current = **5 kW**. Option **(B)**: 115 V and 5 kW.
 
 ### Why not the others
-- **(C)** half the power. The great trap: each conductor still carries its full current.
-- **(A)**, **(D)** voltage unchanged.
+- **(C)** 115 V and 2.5 kW forgets that the current doubles. This is the main trap.
+- **(A)** changes nothing.
+- **(D)** changes the power instead of the voltage.
+
+So one chooses wave winding for high voltage and small current, lap winding for low voltage and large current. With only two poles both are the same.
 
 ```remember
-**Wave: 2 paths, high voltage. Lap: P paths, high current. Power same.** Like cells in series or parallel.
+**W**ave = 2 paths, more **volts**. Lap = P paths, more **amperes**. Power: same.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81567,17 +83945,27 @@ unchanged?
 ', solution_md = '**Answer: (B) 115 and 5.**
 
 ### The idea
-Wave: two parallel paths, long chains, much voltage. Lap with 4 poles: four paths, half as long, twice as many. Voltage half, current double. The copper is the same, so the power too.
+The conductors of an armature are divided into parallel paths. **Wave** winding always has 2 paths. **Lap** winding has as many paths as poles. It is like battery cells: more in series gives more voltage, more in parallel gives more current. The total power stays the same.
 
-### This question
-115 V, 5 kW: option **(B)**.
+```formula
+$$E = \frac{\phi\,Z\,N\,P}{60\,A}$$
+```
+
+### This question, step by step
+1. Wave: $A = 2$. Lap with 4 poles: $A = 4$.
+2. Twice as many paths: each path is half as long. The voltage is halved: $230/2 = 115$ V.
+3. Each wire can still carry its old current. There are twice as many paths: twice the current.
+4. Power: half the voltage × twice the current = **5 kW**. Option **(B)**: 115 V and 5 kW.
 
 ### Why not the others
-- **(C)** half the power. The great trap: each conductor still carries its full current.
-- **(A)**, **(D)** voltage unchanged.
+- **(C)** 115 V and 2.5 kW forgets that the current doubles. This is the main trap.
+- **(A)** changes nothing.
+- **(D)** changes the power instead of the voltage.
+
+So one chooses wave winding for high voltage and small current, lap winding for low voltage and large current. With only two poles both are the same.
 
 ```remember
-**Wave: 2 paths, high voltage. Lap: P paths, high current. Power same.** Like cells in series or parallel.
+**W**ave = 2 paths, more **volts**. Lap = P paths, more **amperes**. Power: same.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -81773,17 +84161,27 @@ Statements:
 ', '**Answer: (C) 0, 1.**
 
 ### The idea
-A roof: highest where least is taken away.
+$|x|$ is the distance from zero. It is never negative. So $1 - |x|$ is "one minus a distance". It is largest where the distance is smallest.
 
-### This question
-$|x| = 0$: value 1. Option **(C)**.
+The graph is a **tent**: it climbs from −1 to 0 and goes down again to 1. The top of the tent is in the middle.
+
+### This question, step by step
+1. The smallest $|x|$ is 0, at $x = 0$.
+2. There $f = 1 - 0 = 1$.
+3. Place 0, value 1: option **(C)**.
+
+### Check
+$f(-1) = 0$, $f(0.5) = 0.5$, $f(1) = 0$: all below 1 ✓.
 
 ### Why not the others
-- **(B)** place and value swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** "−1, 0" is an end of the interval with its value. That is the minimum. Or one has exchanged place and value.
+- **(A)** has the right place, but the value −1. Perhaps the 1 was forgotten.
+- **(D)** needs $|-1| = -1$. The bars take the minus away. This is the main trap: $1 - (-1) = 2$ is wrong.
+
+Do not look for $f''(x) = 0$ here. The slope is +1 on the left and −1 on the right. It is never zero, because the top is a sharp corner.
 
 ```remember
-**At a sharp top there is no slope; think, do not differentiate.**
+A maximum can be a **corner**. With $|x|$: draw it, do not differentiate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -81791,17 +84189,27 @@ $|x| = 0$: value 1. Option **(C)**.
 ', solution_md = '**Answer: (C) 0, 1.**
 
 ### The idea
-A roof: highest where least is taken away.
+$|x|$ is the distance from zero. It is never negative. So $1 - |x|$ is "one minus a distance". It is largest where the distance is smallest.
 
-### This question
-$|x| = 0$: value 1. Option **(C)**.
+The graph is a **tent**: it climbs from −1 to 0 and goes down again to 1. The top of the tent is in the middle.
+
+### This question, step by step
+1. The smallest $|x|$ is 0, at $x = 0$.
+2. There $f = 1 - 0 = 1$.
+3. Place 0, value 1: option **(C)**.
+
+### Check
+$f(-1) = 0$, $f(0.5) = 0.5$, $f(1) = 0$: all below 1 ✓.
 
 ### Why not the others
-- **(B)** place and value swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** "−1, 0" is an end of the interval with its value. That is the minimum. Or one has exchanged place and value.
+- **(A)** has the right place, but the value −1. Perhaps the 1 was forgotten.
+- **(D)** needs $|-1| = -1$. The bars take the minus away. This is the main trap: $1 - (-1) = 2$ is wrong.
+
+Do not look for $f''(x) = 0$ here. The slope is +1 on the left and −1 on the right. It is never zero, because the top is a sharp corner.
 
 ```remember
-**At a sharp top there is no slope; think, do not differentiate.**
+A maximum can be a **corner**. With $|x|$: draw it, do not differentiate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -82577,17 +84985,24 @@ Two mirrors in a corner: three images. Two with minus beside and below, and one 
 ', '**Answer: (B) 01.**
 
 ### The idea
-K is the opposite of J: so each copies its J. That is a Johnson counter with 4 states.
+When K is always the opposite of J, a JK flip-flop only copies J, like a D flip-flop. So the wiring becomes two simple rules.
 
-### This question
-00 → 01 → 11 → 10 → 00. $333 = 4\cdot83+1$: one step: 01. Option **(B)**.
+### This question, step by step
+1. New $Q_1$ = old $Q_0$.
+2. New $Q_0$ = old $\bar Q_1$.
+3. Follow $Q_1Q_0$: 00 → 01 → 11 → 10 → 00. After **4** pulses it repeats.
+4. $333 = 4\times83 + 1$. The 83 full rounds change nothing. One pulse is left.
+5. After one pulse: **01**, option **(B)**.
 
 ### Why not the others
-- **(C) 10** the order of the bits swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 10** is the main trap: the order of the bits was exchanged. The question writes $Q_1Q_0$. After the first pulse it is $Q_0$ that has become 1.
+- **(D) 11** is two pulses after the start: a wrong remainder.
+- **(A) 00** would fit 332 or 336.
+
+This circuit is a **Johnson counter**: the last bit is led back upside down. Only one bit changes at each step, as in Gray code. With $n$ flip-flops it has $2n$ states.
 
 ```remember
-**Big number of clocks: only the remainder counts.**
+Large number of pulses: divide by the **length of the round**, take the remainder.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82597,17 +85012,24 @@ K is the opposite of J: so each copies its J. That is a Johnson counter with 4 s
 ', solution_md = '**Answer: (B) 01.**
 
 ### The idea
-K is the opposite of J: so each copies its J. That is a Johnson counter with 4 states.
+When K is always the opposite of J, a JK flip-flop only copies J, like a D flip-flop. So the wiring becomes two simple rules.
 
-### This question
-00 → 01 → 11 → 10 → 00. $333 = 4\cdot83+1$: one step: 01. Option **(B)**.
+### This question, step by step
+1. New $Q_1$ = old $Q_0$.
+2. New $Q_0$ = old $\bar Q_1$.
+3. Follow $Q_1Q_0$: 00 → 01 → 11 → 10 → 00. After **4** pulses it repeats.
+4. $333 = 4\times83 + 1$. The 83 full rounds change nothing. One pulse is left.
+5. After one pulse: **01**, option **(B)**.
 
 ### Why not the others
-- **(C) 10** the order of the bits swapped. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 10** is the main trap: the order of the bits was exchanged. The question writes $Q_1Q_0$. After the first pulse it is $Q_0$ that has become 1.
+- **(D) 11** is two pulses after the start: a wrong remainder.
+- **(A) 00** would fit 332 or 336.
+
+This circuit is a **Johnson counter**: the last bit is led back upside down. Only one bit changes at each step, as in Gray code. With $n$ flip-flops it has $2n$ states.
 
 ```remember
-**Big number of clocks: only the remainder counts.**
+Large number of pulses: divide by the **length of the round**, take the remainder.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -82663,17 +85085,34 @@ Which one of the following options gives the correct inputs to pins 0,1,2,3,4,5,
 ', '**Answer: (B) $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$.**
 
 ### The idea
-Π lists the **zeros**. Each pin holds two rows: D = 0 and D = 1.
+A **multiplexer** (MUX) is a switch with many inputs and one output. The select bits say which input is connected. So it can also work as a truth table: give the select lines to the variables, and put at each input the value that the function should have there.
 
-### This question
-Zeros 1, 5, 12, 15. Pin 0: 0 is 1, 1 is 0: $\bar D$. Pin 6: 12 is 0, 13 is 1: $D$. Pin 7: $\bar D$. Option **(B)**.
+Here there are four variables and three select lines. So each pin looks after **two** rows of the table: one with D = 0 and one with D = 1. There are four possible cases:
+
+| f at D = 0 | f at D = 1 | Put at the pin |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 1 |
+| 0 | 1 | D |
+| 1 | 0 | D̄ |
+
+The sign Π lists the **zeros**.
+
+### This question, step by step
+1. Zeros at rows 1, 5, 12, 15. Pin $i$ has the rows $2i$ and $2i + 1$.
+2. Pin 0 (rows 0, 1): 1, 0 → $\bar D$. Pin 2 (rows 4, 5): 1, 0 → $\bar D$.
+3. Pin 6 (rows 12, 13): 0, 1 → $D$. Pin 7 (rows 14, 15): 1, 0 → $\bar D$.
+4. Pins 1, 3, 4, 5 have no zero → 1.
+5. $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$: option **(B)**.
 
 ### Why not the others
-- **(A)** reads Π as Σ. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is exactly the opposite: the list was read as ones (Σ). This is the main trap.
+- **(D)** has 0 where 1 belongs, **(C)** has D and $\bar D$ exchanged.
+
+Quick way: pin 1 must be 1, so (A) and (D) fall. Pin 0 is 1 at D = 0, so (C) falls.
 
 ```remember
-**Pin = row ÷ 2.**
+**Π = zeros.** Odd row zero: pin gets D̄. Even row zero: D.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82685,17 +85124,34 @@ Which one of the following options gives the correct inputs to pins 0,1,2,3,4,5,
 ', solution_md = '**Answer: (B) $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$.**
 
 ### The idea
-Π lists the **zeros**. Each pin holds two rows: D = 0 and D = 1.
+A **multiplexer** (MUX) is a switch with many inputs and one output. The select bits say which input is connected. So it can also work as a truth table: give the select lines to the variables, and put at each input the value that the function should have there.
 
-### This question
-Zeros 1, 5, 12, 15. Pin 0: 0 is 1, 1 is 0: $\bar D$. Pin 6: 12 is 0, 13 is 1: $D$. Pin 7: $\bar D$. Option **(B)**.
+Here there are four variables and three select lines. So each pin looks after **two** rows of the table: one with D = 0 and one with D = 1. There are four possible cases:
+
+| f at D = 0 | f at D = 1 | Put at the pin |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 1 |
+| 0 | 1 | D |
+| 1 | 0 | D̄ |
+
+The sign Π lists the **zeros**.
+
+### This question, step by step
+1. Zeros at rows 1, 5, 12, 15. Pin $i$ has the rows $2i$ and $2i + 1$.
+2. Pin 0 (rows 0, 1): 1, 0 → $\bar D$. Pin 2 (rows 4, 5): 1, 0 → $\bar D$.
+3. Pin 6 (rows 12, 13): 0, 1 → $D$. Pin 7 (rows 14, 15): 1, 0 → $\bar D$.
+4. Pins 1, 3, 4, 5 have no zero → 1.
+5. $\bar D, 1, \bar D, 1, 1, 1, D, \bar D$: option **(B)**.
 
 ### Why not the others
-- **(A)** reads Π as Σ. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** is exactly the opposite: the list was read as ones (Σ). This is the main trap.
+- **(D)** has 0 where 1 belongs, **(C)** has D and $\bar D$ exchanged.
+
+Quick way: pin 1 must be 1, so (A) and (D) fall. Pin 0 is 1 at D = 0, so (C) falls.
 
 ```remember
-**Pin = row ÷ 2.**
+**Π = zeros.** Odd row zero: pin gets D̄. Even row zero: D.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -82868,19 +85324,35 @@ For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1
 ', '**Answer: (C) 136.4.**
 
 ### The idea
-The load stays. First find it from the present costs, then share it anew.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+The present sharing is not the best: 76 and 68.8 are not equal. From these two values we first find the total load. It stays the same.
 
 ### This question, step by step
-1. $P_1 = 130$, $P_2 = 120$: 250 MW
-2. $50+0.2(250-P_2) = 40+0.24P_2$
-3. $P_2 = \dfrac{60}{0.44} = 136.4$. Option **(C)**.
+1. $P_1 = \dfrac{76 - 50}{0.2} = 130$ MW.
+2. $P_2 = \dfrac{68.8 - 40}{0.24} = 120$ MW. Load: 250 MW.
+3. Equal slopes: $0.2(250 - P_2) + 50 = 0.24P_2 + 40$.
+4. $100 - 0.2P_2 = 0.24P_2 + 40$, so $0.44P_2 = 60$.
+5. $P_2 = $ **136.4 MW**, option **(C)** (official range 135 to 137).
+
+### Check
+$P_1 = 113.6$: slope $22.7 + 50 = 72.7$. $P_2$: $32.7 + 40 = 72.7$ ✓. It lies between 68.8 and 76, as it must.
 
 ### Why not the others
-- **(A) 113.6** is $P_1$. The great trap.
-- **(B)** before. **(D)** the limit.
+- **(A) 113.6** is $P_1$. This is the main trap, read which one is asked.
+- **(B) 120.0** is the present value.
+- **(D) 150.0** is the upper limit.
+
+Without calculation: unit 2 is now the cheaper one (68.8). So its power must go **up** from 120. (A) and (B) fall at once.
 
 ```remember
-**Unit 2 was cheaper (68.8), so it must go up.**
+First the total load from the present values, then equal slopes.
 ```
 ', 'READY', 'NAT', 135, 137, 2, 'OFFICIAL_KEY', 'gate2015-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82894,19 +85366,35 @@ For a certain load demand, $P_1$ and $P_2$ have been chosen such that $dC_1/dP_1
 ', solution_md = '**Answer: (C) 136.4.**
 
 ### The idea
-The load stays. First find it from the present costs, then share it anew.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
+
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+The present sharing is not the best: 76 and 68.8 are not equal. From these two values we first find the total load. It stays the same.
 
 ### This question, step by step
-1. $P_1 = 130$, $P_2 = 120$: 250 MW
-2. $50+0.2(250-P_2) = 40+0.24P_2$
-3. $P_2 = \dfrac{60}{0.44} = 136.4$. Option **(C)**.
+1. $P_1 = \dfrac{76 - 50}{0.2} = 130$ MW.
+2. $P_2 = \dfrac{68.8 - 40}{0.24} = 120$ MW. Load: 250 MW.
+3. Equal slopes: $0.2(250 - P_2) + 50 = 0.24P_2 + 40$.
+4. $100 - 0.2P_2 = 0.24P_2 + 40$, so $0.44P_2 = 60$.
+5. $P_2 = $ **136.4 MW**, option **(C)** (official range 135 to 137).
+
+### Check
+$P_1 = 113.6$: slope $22.7 + 50 = 72.7$. $P_2$: $32.7 + 40 = 72.7$ ✓. It lies between 68.8 and 76, as it must.
 
 ### Why not the others
-- **(A) 113.6** is $P_1$. The great trap.
-- **(B)** before. **(D)** the limit.
+- **(A) 113.6** is $P_1$. This is the main trap, read which one is asked.
+- **(B) 120.0** is the present value.
+- **(D) 150.0** is the upper limit.
+
+Without calculation: unit 2 is now the cheaper one (68.8). So its power must go **up** from 120. (A) and (B) fall at once.
 
 ```remember
-**Unit 2 was cheaper (68.8), so it must go up.**
+First the total load from the present values, then equal slopes.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 135, nat_max = 137, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83547,18 +86035,29 @@ $L+L-2L = 0$. Option **(A)**.
 ', '**Answer: (A) $1\angle90^\circ$.**
 
 ### The idea
-Ampere-turns must balance. The two secondary currents are phasors: first add them as arrows.
+All windings sit on one core. The iron needs almost no ampere-turns itself. So what the secondary windings take, the primary must give:
+
+```formula
+$$N_1I_1 = N_2I_2 + N_3I_3$$
+```
+
+The currents are phasors: add them with their angles.
 
 ### This question, step by step
-1. $2\angle30°+2\angle150° = 2\angle90°$ (sideways cancels)
-2. $\dfrac{50}{100}\cdot2 = 1\angle90°$. Option **(A)**.
+1. $100\,I_1 = 50\,(2\angle30^\circ + 2\angle150^\circ)$.
+2. Add the two arrows. Sideways: $\cos30^\circ$ and $\cos150^\circ$ are opposite, they cancel. Upwards: $2\times0.5 + 2\times0.5 = 2$.
+3. The sum: $2\angle90^\circ$.
+4. $I_1 = \dfrac{50\times2\angle90^\circ}{100} = $ **1∠90° A**, option **(A)**.
+
+### Check
+Two arrows of the same length with 120° between them: the sum has again the same length and lies in the middle, at 90° ✓.
 
 ### Why not the others
-- **(C)**, **(D) 4** add the sizes. The trap.
-- **(B)** opposite sign: but $I_1$ goes into the dot and the others come out.
+- **(B) 1∠270°** turns the direction round. This is the main trap. The dots decide: $I_1$ goes **into** its dot, $I_2$ and $I_3$ come **out** of theirs. That is the normal case, so no minus.
+- **(C)** and **(D)** have the size 4: the numbers of turns were used upside down, $\dfrac{100}{50}\times2$. The winding with **more** turns has the **smaller** current.
 
 ```remember
-**Two equal arrows 120° apart: sum equals one of them, in the middle.**
+Into the dot on one side, out of the dot on the other: **in phase**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83569,18 +86068,29 @@ Ampere-turns must balance. The two secondary currents are phasors: first add the
 ', solution_md = '**Answer: (A) $1\angle90^\circ$.**
 
 ### The idea
-Ampere-turns must balance. The two secondary currents are phasors: first add them as arrows.
+All windings sit on one core. The iron needs almost no ampere-turns itself. So what the secondary windings take, the primary must give:
+
+```formula
+$$N_1I_1 = N_2I_2 + N_3I_3$$
+```
+
+The currents are phasors: add them with their angles.
 
 ### This question, step by step
-1. $2\angle30°+2\angle150° = 2\angle90°$ (sideways cancels)
-2. $\dfrac{50}{100}\cdot2 = 1\angle90°$. Option **(A)**.
+1. $100\,I_1 = 50\,(2\angle30^\circ + 2\angle150^\circ)$.
+2. Add the two arrows. Sideways: $\cos30^\circ$ and $\cos150^\circ$ are opposite, they cancel. Upwards: $2\times0.5 + 2\times0.5 = 2$.
+3. The sum: $2\angle90^\circ$.
+4. $I_1 = \dfrac{50\times2\angle90^\circ}{100} = $ **1∠90° A**, option **(A)**.
+
+### Check
+Two arrows of the same length with 120° between them: the sum has again the same length and lies in the middle, at 90° ✓.
 
 ### Why not the others
-- **(C)**, **(D) 4** add the sizes. The trap.
-- **(B)** opposite sign: but $I_1$ goes into the dot and the others come out.
+- **(B) 1∠270°** turns the direction round. This is the main trap. The dots decide: $I_1$ goes **into** its dot, $I_2$ and $I_3$ come **out** of theirs. That is the normal case, so no minus.
+- **(C)** and **(D)** have the size 4: the numbers of turns were used upside down, $\dfrac{100}{50}\times2$. The winding with **more** turns has the **smaller** current.
 
 ```remember
-**Two equal arrows 120° apart: sum equals one of them, in the middle.**
+Into the dot on one side, out of the dot on the other: **in phase**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83652,19 +86162,33 @@ square of the rotor speed. Neglecting rotational losses, the value of the armatu
 ', '**Answer: (B) 47.5.**
 
 ### The idea
-A fan: half the speed needs only a quarter of the torque, so a quarter of the current.
+A fan is a friendly load. At half of the speed it needs only a **quarter** of the torque, because it moves less air and moves it more slowly. So the current also falls to a quarter (constant field).
+
+```formula
+$$V = E + I_aR_a \qquad E \propto N \qquad I_a \propto T \propto N^2$$
+```
 
 ### This question, step by step
-1. Back EMF: 90 → 45 V
-2. Current: 10 → 2.5 A
-3. $45+2.5 = 47.5$ V. Option **(B)**.
+1. At 1000 rpm: $E = 100 - 10\times1 = 90$ V.
+2. At 500 rpm: $E = 45$ V.
+3. Current: $10\times\left(\frac12\right)^2 = 2.5$ A.
+4. $V = 45 + 2.5\times1 = $ **47.5 V**, option **(B)**.
 
 ### Why not the others
-- **(C) 50** just half. The great trap.
-- **(D) 55** old current. **(A)** forgets the drop.
+- **(C) 50.0** halves the voltage. This is the main trap. It is near, but then the fan would run a little faster than 500 rpm.
+- **(D) 55.0** keeps the current at 10 A: $45 + 10$. That would be right for a load with **constant torque**, like a crane.
+- **(A) 45.0** forgets the drop.
+
+The table to remember:
+
+| Load | Torque | Example |
+|---|---|---|
+| constant torque | same | crane, conveyor |
+| fan | $N^2$ | fan, pump |
+| constant power | $1/N$ | winding machine |
 
 ```remember
-**Fan and pump: torque ∝ speed², power ∝ speed³.** That is why a drive saves so much.
+Fan: half the speed, a **quarter** of the current.
 ```
 ', 'READY', 'NAT', 47.5, 47.5, 2, 'OFFICIAL_KEY', 'gate2015-s2-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83673,19 +86197,33 @@ square of the rotor speed. Neglecting rotational losses, the value of the armatu
 ', solution_md = '**Answer: (B) 47.5.**
 
 ### The idea
-A fan: half the speed needs only a quarter of the torque, so a quarter of the current.
+A fan is a friendly load. At half of the speed it needs only a **quarter** of the torque, because it moves less air and moves it more slowly. So the current also falls to a quarter (constant field).
+
+```formula
+$$V = E + I_aR_a \qquad E \propto N \qquad I_a \propto T \propto N^2$$
+```
 
 ### This question, step by step
-1. Back EMF: 90 → 45 V
-2. Current: 10 → 2.5 A
-3. $45+2.5 = 47.5$ V. Option **(B)**.
+1. At 1000 rpm: $E = 100 - 10\times1 = 90$ V.
+2. At 500 rpm: $E = 45$ V.
+3. Current: $10\times\left(\frac12\right)^2 = 2.5$ A.
+4. $V = 45 + 2.5\times1 = $ **47.5 V**, option **(B)**.
 
 ### Why not the others
-- **(C) 50** just half. The great trap.
-- **(D) 55** old current. **(A)** forgets the drop.
+- **(C) 50.0** halves the voltage. This is the main trap. It is near, but then the fan would run a little faster than 500 rpm.
+- **(D) 55.0** keeps the current at 10 A: $45 + 10$. That would be right for a load with **constant torque**, like a crane.
+- **(A) 45.0** forgets the drop.
+
+The table to remember:
+
+| Load | Torque | Example |
+|---|---|---|
+| constant torque | same | crane, conveyor |
+| fan | $N^2$ | fan, pump |
+| constant power | $1/N$ | winding machine |
 
 ```remember
-**Fan and pump: torque ∝ speed², power ∝ speed³.** That is why a drive saves so much.
+Fan: half the speed, a **quarter** of the current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 47.5, nat_max = 47.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83839,17 +86377,30 @@ The phase difference (in degree) between voltages $V_1$ and $V_2$ is _______.
 ', '**Answer: (B) 30.**
 
 ### The idea
-All windings of both banks have the same voltages. Only the way they are joined differs. Delta: line = one winding. Star: line = difference of two windings.
+Two rules to keep apart:
 
-### This question
-The difference of two phasors stands 30° away from each: option **(B)**.
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+A winding on the secondary is always in step with the winding on the same core on the primary. No shift comes from the transformer itself. The shift comes only from how the windings are **joined**.
+
+### This question, step by step
+1. Both banks have the primary in delta on the same supply. So all windings have the same voltages in both banks.
+2. Upper bank, secondary in delta: the line voltage **is** a winding voltage. No shift.
+3. Lower bank, secondary in star: the line voltage is the **difference** of two winding voltages. This difference is √3 times as long and turned by 30°.
+4. $V_1$ and $V_2$ differ by **30°**, option **(B)**.
 
 ### Why not the others
-- **(A) 0** same supply, so same angle. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 0** is the main trap: "same supply, same transformers, so the same phase".
+- **(C) 60** would be the angle between a line voltage and a reversed one, not here.
+- **(D) 90** never occurs with these connections.
+
+So these two banks must never be connected in **parallel**. The 30° would drive a huge current.
 
 ```remember
-**That is how a 12-pulse rectifier is fed:** one bank Dd, one Dy, 30° apart.
+Delta-delta and star-star: **0°**. Delta-star and star-delta: **30°**.
 ```
 ', 'READY', 'NAT', 30, 30, 2, 'OFFICIAL_KEY', 'gate2015-s2-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83861,17 +86412,30 @@ The phase difference (in degree) between voltages $V_1$ and $V_2$ is _______.
 ', solution_md = '**Answer: (B) 30.**
 
 ### The idea
-All windings of both banks have the same voltages. Only the way they are joined differs. Delta: line = one winding. Star: line = difference of two windings.
+Two rules to keep apart:
 
-### This question
-The difference of two phasors stands 30° away from each: option **(B)**.
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+A winding on the secondary is always in step with the winding on the same core on the primary. No shift comes from the transformer itself. The shift comes only from how the windings are **joined**.
+
+### This question, step by step
+1. Both banks have the primary in delta on the same supply. So all windings have the same voltages in both banks.
+2. Upper bank, secondary in delta: the line voltage **is** a winding voltage. No shift.
+3. Lower bank, secondary in star: the line voltage is the **difference** of two winding voltages. This difference is √3 times as long and turned by 30°.
+4. $V_1$ and $V_2$ differ by **30°**, option **(B)**.
 
 ### Why not the others
-- **(A) 0** same supply, so same angle. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 0** is the main trap: "same supply, same transformers, so the same phase".
+- **(C) 60** would be the angle between a line voltage and a reversed one, not here.
+- **(D) 90** never occurs with these connections.
+
+So these two banks must never be connected in **parallel**. The 30° would drive a huge current.
 
 ```remember
-**That is how a 12-pulse rectifier is fed:** one bank Dd, one Dy, 30° apart.
+Delta-delta and star-star: **0°**. Delta-star and star-delta: **30°**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 30, nat_max = 30, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -84839,17 +87403,36 @@ the toroid, is _______.
 ', '**Answer: (D) 100.**
 
 ### The idea
-Round a wire $H = \dfrac{I}{2\pi r}$, no matter what stands there. Iron only multiplies: $B = \mu H$.
+**Ampere''s law**: go once around in a circle. $H$ times the length of the way equals the current inside.
 
-### This question
-Same radius, same $H$: $B$ 100 times. Option **(D)**.
+```formula
+$$H\times2\pi r = I_{inside}$$
+```
+
+The current is only in the wire. So $H$ depends only on the distance, not on the material. Just inside and just outside the ring the distance is practically the same. So **H is the same**. But the iron multiplies the flux density:
+
+```formula
+$$B = \mu_0\,\mu_r\,H$$
+```
+
+### This question, step by step
+1. Outside (air): $B = \mu_0H$.
+2. Inside (iron): $B = 100\,\mu_0H$.
+3. Ratio inside to outside: **100**, option **(D)**.
 
 ### Why not the others
-- **(A) 1**: that $B$ goes on unchanged holds for the part **upright** to the surface. Here it runs **along** it. The great trap.
-- **(B)** upside down. **(C)** no.
+- **(A) 1** is the main trap: "B must be the same on both sides". That holds for the part of B that goes **through** the surface. Here the field runs **along** the surface. Then $H$ is the same and $B$ jumps.
+- **(B) 0.01** is the ratio upside down.
+- **(C) 10** is the root of 100.
+
+The rule for all boundaries:
+
+| | along the surface | through the surface |
+|---|---|---|
+| equal on both sides | **H** | **B** |
 
 ```remember
-**Upright: B same. Along: H same.**
+Field along the surface: **H equal**, B as μ_r.
 ```
 ', 'READY', 'NAT', 99, 101, 2, 'OFFICIAL_KEY', 'gate2016-s1-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -84859,17 +87442,36 @@ the toroid, is _______.
 ', solution_md = '**Answer: (D) 100.**
 
 ### The idea
-Round a wire $H = \dfrac{I}{2\pi r}$, no matter what stands there. Iron only multiplies: $B = \mu H$.
+**Ampere''s law**: go once around in a circle. $H$ times the length of the way equals the current inside.
 
-### This question
-Same radius, same $H$: $B$ 100 times. Option **(D)**.
+```formula
+$$H\times2\pi r = I_{inside}$$
+```
+
+The current is only in the wire. So $H$ depends only on the distance, not on the material. Just inside and just outside the ring the distance is practically the same. So **H is the same**. But the iron multiplies the flux density:
+
+```formula
+$$B = \mu_0\,\mu_r\,H$$
+```
+
+### This question, step by step
+1. Outside (air): $B = \mu_0H$.
+2. Inside (iron): $B = 100\,\mu_0H$.
+3. Ratio inside to outside: **100**, option **(D)**.
 
 ### Why not the others
-- **(A) 1**: that $B$ goes on unchanged holds for the part **upright** to the surface. Here it runs **along** it. The great trap.
-- **(B)** upside down. **(C)** no.
+- **(A) 1** is the main trap: "B must be the same on both sides". That holds for the part of B that goes **through** the surface. Here the field runs **along** the surface. Then $H$ is the same and $B$ jumps.
+- **(B) 0.01** is the ratio upside down.
+- **(C) 10** is the root of 100.
+
+The rule for all boundaries:
+
+| | along the surface | through the surface |
+|---|---|---|
+| equal on both sides | **H** | **B** |
 
 ```remember
-**Upright: B same. Along: H same.**
+Field along the surface: **H equal**, B as μ_r.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 99, nat_max = 101, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -85684,19 +88286,27 @@ the number of roots of the polynomial, which have real parts strictly less than 
 ', '**Answer: (C) 2.**
 
 ### The idea
-*Less than −1*, not *less than 0*. Here the roots can simply be guessed.
+Usually we ask how many roots lie left of **zero**. Here the line is moved to **−1**. There are two ways: find the roots, or shift the axis with $s = z - 1$ and use Routh. If the numbers look friendly, try the first.
 
 ### This question, step by step
-1. Try $-0.5$: $-0.125+1.375-4.25+3 = 0$ ✓
-2. Rest: $s^2+5s+6 = (s+2)(s+3)$
-3. Left of −1: −2 and −3. Option **(C)**.
+1. The numbers 5.5 and 8.5 suggest a half. Try $s = -\frac12$: $-0.125 + 1.375 - 4.25 + 3 = 0$ ✓. A root.
+2. Divide: $(s + 0.5)(s^2 + 5s + 6)$.
+3. The rest: $(s + 2)(s + 3)$.
+4. Roots: −0.5, −2, −3.
+5. Less than −1: **two** of them, −2 and −3. Option **(C)**.
+
+### Check
+With the shift: $z^3 + 2.5z^2 + 0.5z - 1$. One change of sign, so one root on the right of the new axis (−0.5). The other two are on the left ✓.
 
 ### Why not the others
-- **(D) 3** counts all left of 0. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 3** is the main trap: all coefficients are positive, all three roots are on the left of zero. But the question says "less than **−1**".
+- **(B) 1** counts the wrong side.
+- **(A) 0** has no base.
+
+Why would one ask this? Poles left of −1 mean that everything dies away at least as fast as $e^{-t}$. That is a demand on the speed.
 
 ```remember
-**Cannot guess? Shift the axis:** put $s = z-1$ and use Routh on $z$.
+Other line than zero: put $s = z - 1$. Or guess a root: **halves** in the numbers.
 ```
 ', 'READY', 'NAT', 2, 2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -85706,19 +88316,27 @@ the number of roots of the polynomial, which have real parts strictly less than 
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-*Less than −1*, not *less than 0*. Here the roots can simply be guessed.
+Usually we ask how many roots lie left of **zero**. Here the line is moved to **−1**. There are two ways: find the roots, or shift the axis with $s = z - 1$ and use Routh. If the numbers look friendly, try the first.
 
 ### This question, step by step
-1. Try $-0.5$: $-0.125+1.375-4.25+3 = 0$ ✓
-2. Rest: $s^2+5s+6 = (s+2)(s+3)$
-3. Left of −1: −2 and −3. Option **(C)**.
+1. The numbers 5.5 and 8.5 suggest a half. Try $s = -\frac12$: $-0.125 + 1.375 - 4.25 + 3 = 0$ ✓. A root.
+2. Divide: $(s + 0.5)(s^2 + 5s + 6)$.
+3. The rest: $(s + 2)(s + 3)$.
+4. Roots: −0.5, −2, −3.
+5. Less than −1: **two** of them, −2 and −3. Option **(C)**.
+
+### Check
+With the shift: $z^3 + 2.5z^2 + 0.5z - 1$. One change of sign, so one root on the right of the new axis (−0.5). The other two are on the left ✓.
 
 ### Why not the others
-- **(D) 3** counts all left of 0. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 3** is the main trap: all coefficients are positive, all three roots are on the left of zero. But the question says "less than **−1**".
+- **(B) 1** counts the wrong side.
+- **(A) 0** has no base.
+
+Why would one ask this? Poles left of −1 mean that everything dies away at least as fast as $e^{-t}$. That is a demand on the speed.
 
 ```remember
-**Cannot guess? Shift the axis:** put $s = z-1$ and use Routh on $z$.
+Other line than zero: put $s = z - 1$. Or guess a root: **halves** in the numbers.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -85912,17 +88530,24 @@ the JK flip-flop. The next state of the system is
 ', '**Answer: (C) 11.**
 
 ### The idea
-One clock for both: each looks at the values **before** the edge.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-A: J = K = 1: 0 → 1. B sees the old $\bar Q_A = 1$: also toggles: 1. So 11. Option **(C)**.
+The hint about the clock rise-time says just this: when B looks at its input, A has not changed yet.
+
+### This question, step by step
+1. A: J = K = 1, always. It turns over: $Q_A$ from 0 to **1**.
+2. B: J = K = $\bar Q_A$. The **old** $Q_A$ is 0, so J = K = 1. It turns over, too: $Q_B$ from 0 to **1**.
+3. The new state: **11**, option **(C)**.
 
 ### Why not the others
-- **(D) 10** B sees the new value. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 10** uses the new $Q_A = 1$ for B. Then B would stay. This is the main trap, and the reason for the hint in the text.
+- **(A) 00** would mean that nothing happens.
+- **(B) 01** lets only B change.
+
+Go one step further to understand the circuit: from 11, A turns to 0. B sees the old $\bar Q_A = 0$ and stays. So 01. Then 10, then 00. The order is 00, 11, 01, 10: a counter that counts **down**.
 
 ```remember
-**Synchronous: everyone looks first, then all jump.**
+Synchronous: everybody looks at the **old** state, then all jump together.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -85933,17 +88558,24 @@ the JK flip-flop. The next state of the system is
 ', solution_md = '**Answer: (C) 11.**
 
 ### The idea
-One clock for both: each looks at the values **before** the edge.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-A: J = K = 1: 0 → 1. B sees the old $\bar Q_A = 1$: also toggles: 1. So 11. Option **(C)**.
+The hint about the clock rise-time says just this: when B looks at its input, A has not changed yet.
+
+### This question, step by step
+1. A: J = K = 1, always. It turns over: $Q_A$ from 0 to **1**.
+2. B: J = K = $\bar Q_A$. The **old** $Q_A$ is 0, so J = K = 1. It turns over, too: $Q_B$ from 0 to **1**.
+3. The new state: **11**, option **(C)**.
 
 ### Why not the others
-- **(D) 10** B sees the new value. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 10** uses the new $Q_A = 1$ for B. Then B would stay. This is the main trap, and the reason for the hint in the text.
+- **(A) 00** would mean that nothing happens.
+- **(B) 01** lets only B change.
+
+Go one step further to understand the circuit: from 11, A turns to 0. B sees the old $\bar Q_A = 0$ and stays. So 01. Then 10, then 00. The order is 00, 11, 01, 10: a counter that counts **down**.
 
 ```remember
-**Synchronous: everyone looks first, then all jump.**
+Synchronous: everybody looks at the **old** state, then all jump together.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86108,19 +88740,24 @@ microfarads, is ________.
 ', '**Answer: (B) 48.**
 
 ### The idea
-Same heat = same current = same kVA. More kW fit in only if kVAR goes down.
+The heat in a cable is $3I^2R$. "No more heat" means: no more **current**. At a fixed voltage this means the same kVA. So the kVA are a purse of fixed size. If more kW are to go in, some kVAr must come out. The capacitor makes the kVAr at the load, so they need not travel through the cable.
 
 ### This question, step by step
-1. $\sqrt{800^2+600^2} = 1000$ kVA
-2. With 900 kW: $\sqrt{1000^2-900^2} = 436$: take off 164 kVAR
-3. $C = \dfrac{164\,000}{314\cdot3300^2} = 48\ \mu$F. Option **(B)**.
+1. Now: $S = \sqrt{800^2 + 600^2} = 1000$ kVA.
+2. Afterwards: $P = 900$ kW, $S$ again 1000. Allowed: $Q = \sqrt{1000^2 - 900^2} = 436$ kVAr.
+3. The capacitors must give $600 - 436 = 164$ kVAr.
+4. For a star bank: $Q = 3\,\omega C V_{ph}^2 = \omega C V_L^2$.
+5. $C = \dfrac{164\,000}{314\times3300^2} = 48\times10^{-6}$ F $= $ **48 µF**, option **(B)** (GATE accepted 47 to 49).
 
 ### Why not the others
-- **(A) 16** if in delta. **(C) 144** divides wrongly by the phase voltage. The great traps.
-- **(D)** all 600 kVAR.
+- **(D) 175** cancels all 600 kVAr. That would work, but it is more than needed.
+- **(C) 144** uses the phase voltage together with the total of all three phases. This is the main trap.
+- **(A) 16** uses the line voltage with the share of one phase: a **delta** bank.
+
+So for the same kVAr a delta bank needs only a third of the capacitance.
 
 ```remember
-**Star: Q = ωC·V_L². Delta: three times.**
+Same heat = same **kVA**. Star bank: $Q_{total} = \omega C V_L^2$.
 ```
 ', 'READY', 'NAT', 47, 49, 3, 'OFFICIAL_KEY', 'gate2016-s1-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86131,19 +88768,24 @@ microfarads, is ________.
 ', solution_md = '**Answer: (B) 48.**
 
 ### The idea
-Same heat = same current = same kVA. More kW fit in only if kVAR goes down.
+The heat in a cable is $3I^2R$. "No more heat" means: no more **current**. At a fixed voltage this means the same kVA. So the kVA are a purse of fixed size. If more kW are to go in, some kVAr must come out. The capacitor makes the kVAr at the load, so they need not travel through the cable.
 
 ### This question, step by step
-1. $\sqrt{800^2+600^2} = 1000$ kVA
-2. With 900 kW: $\sqrt{1000^2-900^2} = 436$: take off 164 kVAR
-3. $C = \dfrac{164\,000}{314\cdot3300^2} = 48\ \mu$F. Option **(B)**.
+1. Now: $S = \sqrt{800^2 + 600^2} = 1000$ kVA.
+2. Afterwards: $P = 900$ kW, $S$ again 1000. Allowed: $Q = \sqrt{1000^2 - 900^2} = 436$ kVAr.
+3. The capacitors must give $600 - 436 = 164$ kVAr.
+4. For a star bank: $Q = 3\,\omega C V_{ph}^2 = \omega C V_L^2$.
+5. $C = \dfrac{164\,000}{314\times3300^2} = 48\times10^{-6}$ F $= $ **48 µF**, option **(B)** (GATE accepted 47 to 49).
 
 ### Why not the others
-- **(A) 16** if in delta. **(C) 144** divides wrongly by the phase voltage. The great traps.
-- **(D)** all 600 kVAR.
+- **(D) 175** cancels all 600 kVAr. That would work, but it is more than needed.
+- **(C) 144** uses the phase voltage together with the total of all three phases. This is the main trap.
+- **(A) 16** uses the line voltage with the share of one phase: a **delta** bank.
+
+So for the same kVAr a delta bank needs only a third of the capacitance.
 
 ```remember
-**Star: Q = ωC·V_L². Delta: three times.**
+Same heat = same **kVA**. Star bank: $Q_{total} = \omega C V_L^2$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 47, nat_max = 49, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86239,17 +88881,23 @@ Double earth fault: the positive network in a row with **negative beside zero**.
 ', '**Answer: (D) $V_{AB}$ lags $V_{ab}$ by 30°.**
 
 ### The idea
-By the dots $V_{ab}$ is in step with the star **phase** voltage $V_{AN}$. How does the star line voltage $V_{AB}$ stand to $V_{AN}$? With the usual sequence 30° ahead, with the negative one 30° **behind**.
+Windings drawn parallel to each other sit on the same core. So the delta winding a-b is in step with the star winding A-N. Now compare: how does the line voltage $V_{AB}$ of the star side stand to $V_{AN}$?
 
-### This question
-Negative: behind: option **(D)**.
+### This question, step by step
+1. From the dots: $V_{ab}$ is in phase with $V_{AN}$.
+2. $V_{AB} = V_{AN} - V_{BN}$.
+3. In the normal sequence, $V_{BN}$ comes after $V_{AN}$. Then $V_{AB}$ **leads** $V_{AN}$ by 30°.
+4. In the **negative** sequence, $V_{BN}$ comes before. Everything is mirrored: $V_{AB}$ **lags** $V_{AN}$ by 30°.
+5. So $V_{AB}$ lags $V_{ab}$ by 30°. Option **(D)**.
 
 ### Why not the others
-- **(C)** for positive sequence. The great trap: read *negative*.
-- **(A)**, **(B)** 60° never with star-delta.
+- **(C)** leads by 30° is right for the **positive** sequence. This is the main trap: one overlooks the word "negative".
+- **(A)** and **(B)** 60° never happens in a star-delta transformer. They fall at once.
+
+In fault calculations this matters: when you go through a star-delta transformer, turn the positive sequence by +30° and the negative one by −30°.
 
 ```remember
-**Negative sequence turns the sign of the shift:** +30° ↔ −30°. Important for fault studies.
+Negative sequence = **mirror image**. The 30° changes its sign.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s1-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86259,17 +88907,23 @@ Negative: behind: option **(D)**.
 ', solution_md = '**Answer: (D) $V_{AB}$ lags $V_{ab}$ by 30°.**
 
 ### The idea
-By the dots $V_{ab}$ is in step with the star **phase** voltage $V_{AN}$. How does the star line voltage $V_{AB}$ stand to $V_{AN}$? With the usual sequence 30° ahead, with the negative one 30° **behind**.
+Windings drawn parallel to each other sit on the same core. So the delta winding a-b is in step with the star winding A-N. Now compare: how does the line voltage $V_{AB}$ of the star side stand to $V_{AN}$?
 
-### This question
-Negative: behind: option **(D)**.
+### This question, step by step
+1. From the dots: $V_{ab}$ is in phase with $V_{AN}$.
+2. $V_{AB} = V_{AN} - V_{BN}$.
+3. In the normal sequence, $V_{BN}$ comes after $V_{AN}$. Then $V_{AB}$ **leads** $V_{AN}$ by 30°.
+4. In the **negative** sequence, $V_{BN}$ comes before. Everything is mirrored: $V_{AB}$ **lags** $V_{AN}$ by 30°.
+5. So $V_{AB}$ lags $V_{ab}$ by 30°. Option **(D)**.
 
 ### Why not the others
-- **(C)** for positive sequence. The great trap: read *negative*.
-- **(A)**, **(B)** 60° never with star-delta.
+- **(C)** leads by 30° is right for the **positive** sequence. This is the main trap: one overlooks the word "negative".
+- **(A)** and **(B)** 60° never happens in a star-delta transformer. They fall at once.
+
+In fault calculations this matters: when you go through a star-delta transformer, turn the positive sequence by +30° and the negative one by −30°.
 
 ```remember
-**Negative sequence turns the sign of the shift:** +30° ↔ −30°. Important for fault studies.
+Negative sequence = **mirror image**. The 30° changes its sign.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86819,21 +89473,28 @@ conductance at all frequencies is _____________.
 ', '**Answer: (B) 14.14.**
 
 ### The idea
-One branch gets more willing with frequency (C), the other less (L). With the right $R$ in both, the one gains exactly what the other loses, at **every** frequency.
+Two branches lie side by side: R with a coil, and R with a capacitor. At low frequency the current goes through the coil, at high frequency through the capacitor. If the sizes are matched, what one branch loses the other gains, at **every** frequency. Then the whole looks like a plain resistor R.
 
 ```formula
-$$R = \sqrt{\frac LC}$$
+$$R^2 = \frac LC$$
 ```
 
-### This question
-$\sqrt{\dfrac{0.02}{10^{-4}}} = \sqrt{200} = 14.14\ \Omega$. Option **(B)**.
+### This question, step by step
+1. $\dfrac LC = \dfrac{0.02}{100\times10^{-6}} = 200$.
+2. $R = \sqrt{200} = $ **14.14 Ω**, option **(B)**.
+
+### Check
+Look at the two ends. Dc: the capacitor is open, the coil a wire. The source sees R ✓. Very high frequency: the coil is open, the capacitor a wire. Again R ✓. In between, the condition makes it right: with $Z_1 = R + j\omega L$ and $Z_2 = R + \dfrac{1}{j\omega C}$ one gets $\dfrac{Z_1Z_2}{Z_1 + Z_2} = R$ exactly when $R^2 = L/C$.
 
 ### Why not the others
-- **(C) 200** forgets the root. The great trap.
-- **(D) 0.07** is upside down. **(A) 10** no.
+- **(C) 200** forgets the root. This is the main trap.
+- **(D) 0.07** is $\sqrt{C/L}$, upside down.
+- **(A) 10** is a rough root of 100.
+
+This is not only a puzzle. In loudspeakers the high tones go to one speaker and the low ones to the other, and the amplifier still sees a plain 8 Ω.
 
 ```remember
-**√(L/C) has the unit ohm.** Then the whole circuit is just $R$. It also resonates everywhere: a favourite question.
+"At **all** frequencies resistive": $R = \sqrt{L/C}$.
 ```
 ', 'READY', 'NAT', 14.0, 14.2, 2, 'OFFICIAL_KEY', 'gate2016-s1-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86844,21 +89505,28 @@ conductance at all frequencies is _____________.
 ', solution_md = '**Answer: (B) 14.14.**
 
 ### The idea
-One branch gets more willing with frequency (C), the other less (L). With the right $R$ in both, the one gains exactly what the other loses, at **every** frequency.
+Two branches lie side by side: R with a coil, and R with a capacitor. At low frequency the current goes through the coil, at high frequency through the capacitor. If the sizes are matched, what one branch loses the other gains, at **every** frequency. Then the whole looks like a plain resistor R.
 
 ```formula
-$$R = \sqrt{\frac LC}$$
+$$R^2 = \frac LC$$
 ```
 
-### This question
-$\sqrt{\dfrac{0.02}{10^{-4}}} = \sqrt{200} = 14.14\ \Omega$. Option **(B)**.
+### This question, step by step
+1. $\dfrac LC = \dfrac{0.02}{100\times10^{-6}} = 200$.
+2. $R = \sqrt{200} = $ **14.14 Ω**, option **(B)**.
+
+### Check
+Look at the two ends. Dc: the capacitor is open, the coil a wire. The source sees R ✓. Very high frequency: the coil is open, the capacitor a wire. Again R ✓. In between, the condition makes it right: with $Z_1 = R + j\omega L$ and $Z_2 = R + \dfrac{1}{j\omega C}$ one gets $\dfrac{Z_1Z_2}{Z_1 + Z_2} = R$ exactly when $R^2 = L/C$.
 
 ### Why not the others
-- **(C) 200** forgets the root. The great trap.
-- **(D) 0.07** is upside down. **(A) 10** no.
+- **(C) 200** forgets the root. This is the main trap.
+- **(D) 0.07** is $\sqrt{C/L}$, upside down.
+- **(A) 10** is a rough root of 100.
+
+This is not only a puzzle. In loudspeakers the high tones go to one speaker and the low ones to the other, and the amplifier still sees a plain 8 Ω.
 
 ```remember
-**√(L/C) has the unit ohm.** Then the whole circuit is just $R$. It also resonates everywhere: a favourite question.
+"At **all** frequencies resistive": $R = \sqrt{L/C}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.0, nat_max = 14.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -87465,7 +90133,7 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q2'), ('APDCL-2023', '9')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'op-amp-active-filters-9' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q2: unknown topic op-amp-active-filters-9'; END IF;
@@ -87542,6 +90210,7 @@ Capacitor in the **feedback** → low pass (an integrator with limits). Capacito
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '9', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'low pass filter.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'band pass filter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -87754,17 +90423,24 @@ $2000\pi t = 2\pi\cdot1000\,t$: **always split off the 2π first.** Tones multip
 ', '**Answer: (B) $f(x) = \sum_{k=1}^{\infty} b_k\sin(kx)$.**
 
 ### The idea
-$f(-x) = -f(x)$: turn it round and it stands upside down: **odd**. Odd functions are built only from odd bricks: sines.
+$f(-x) = -f(x)$ says: on the left side the curve is the right side, turned upside down. Such a function is called **odd**, like the sine.
 
-### This question
-No constant, no cosines, all sines allowed: option **(B)**.
+What can an odd function be made of? Only of odd building blocks. Sines are odd. Cosines and the constant are even. They would spoil the symmetry.
+
+### This question, step by step
+1. The constant falls: $a_0 = 0$.
+2. All cosines fall.
+3. The sines stay, in general with **all** $k$: $f(x) = \displaystyle\sum_{k=1}^\infty b_k\sin(kx)$. Option **(B)**.
+
+### Check
+A sawtooth from −1 to 1 is odd. Its series has $\sin x, \sin2x, \sin3x, \dots$, all of them ✓.
 
 ### Why not the others
-- **(D)** only odd harmonics. The great trap: *odd function* is not *odd harmonics*. The second needs half-wave symmetry.
-- **(A)**, **(C)** cosines: even function.
+- **(D)** has only sines, but only the odd ones: $\sin x, \sin3x, \dots$ This is the main trap: the word "odd" has two meanings. An odd **function** has sines. Odd **harmonics** need another symmetry, the half-wave symmetry. That is not given.
+- **(A)** and **(C)** are for even functions.
 
 ```remember
-**Even → cosine. Odd → sine. Half-wave → only 1, 3, 5.** The saw is odd and has all harmonics.
+Odd **function**: all sines. Odd **harmonics**: half-wave symmetry. Two different things.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -87772,17 +90448,24 @@ No constant, no cosines, all sines allowed: option **(B)**.
 ', solution_md = '**Answer: (B) $f(x) = \sum_{k=1}^{\infty} b_k\sin(kx)$.**
 
 ### The idea
-$f(-x) = -f(x)$: turn it round and it stands upside down: **odd**. Odd functions are built only from odd bricks: sines.
+$f(-x) = -f(x)$ says: on the left side the curve is the right side, turned upside down. Such a function is called **odd**, like the sine.
 
-### This question
-No constant, no cosines, all sines allowed: option **(B)**.
+What can an odd function be made of? Only of odd building blocks. Sines are odd. Cosines and the constant are even. They would spoil the symmetry.
+
+### This question, step by step
+1. The constant falls: $a_0 = 0$.
+2. All cosines fall.
+3. The sines stay, in general with **all** $k$: $f(x) = \displaystyle\sum_{k=1}^\infty b_k\sin(kx)$. Option **(B)**.
+
+### Check
+A sawtooth from −1 to 1 is odd. Its series has $\sin x, \sin2x, \sin3x, \dots$, all of them ✓.
 
 ### Why not the others
-- **(D)** only odd harmonics. The great trap: *odd function* is not *odd harmonics*. The second needs half-wave symmetry.
-- **(A)**, **(C)** cosines: even function.
+- **(D)** has only sines, but only the odd ones: $\sin x, \sin3x, \dots$ This is the main trap: the word "odd" has two meanings. An odd **function** has sines. Odd **harmonics** need another symmetry, the half-wave symmetry. That is not given.
+- **(A)** and **(C)** are for even functions.
 
 ```remember
-**Even → cosine. Odd → sine. Half-wave → only 1, 3, 5.** The saw is odd and has all harmonics.
+Odd **function**: all sines. Odd **harmonics**: half-wave symmetry. Two different things.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -88044,17 +90727,30 @@ is delivering 300 MW load, the shunt compensation required is
 ', '**Answer: (B) inductive.**
 
 ### The idea
-Every line has a natural load, where its coil and its capacitor just balance. Below that load it has too much capacitor: the voltage rises.
+A line has a series part $Z$ (the coil) and a shunt part $Y$ (the capacitor). If the load equals the **characteristic impedance**, both just feed each other, and the voltage stays the same along the whole line.
 
-### This question
-$Z_c = \sqrt{\dfrac{1.6\cdot10^{-3}}{10^{-8}}} = 400$: $\dfrac{400^2}{400} = 400$ MW. 300 is less: swallow with a reactor. Option **(B)**.
+```formula
+$$Z_c = \sqrt{\frac ZY} = \sqrt{\frac LC}$$
+```
+
+The power at which this happens is the **surge impedance loading** (SIL). It is the natural load of the line.
+
+- Less load: the line makes too much reactive power. The voltage at the end **rises**.
+- More load: the line needs reactive power. The voltage **falls**.
+
+### This question, step by step
+1. $Z_c = \sqrt{\dfrac{1.6\times10^{-3}}{10\times10^{-9}}} = \sqrt{160\,000} = 400$ Ω.
+2. SIL $= \dfrac{V^2}{Z_c} = \dfrac{400^2}{400} = 400$ MW.
+3. The load is 300 MW, **below** 400.
+4. The voltage would rise above 400 kV. To hold it down, something must swallow reactive power: a **coil**. Inductive, option **(B)**.
 
 ### Why not the others
-- **(A)** above 400 MW. The great trap: *load needs capacitors* is not always so.
-- **(D)** at 400 MW. **(C)** no.
+- **(A) capacitive** is the main trap. One is used to capacitors for "compensation". They lift the voltage and would be right for a load **above** 400 MW, for example 500 MW.
+- **(D) zero** would be right for exactly 400 MW.
+- **(C) resistive** would only waste energy.
 
 ```remember
-**Below natural load: reactor. Above: capacitor.**
+Below SIL: **reactor**. Above SIL: **capacitor**. 400 kV line: SIL about 400 MW and more.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -88064,17 +90760,30 @@ is delivering 300 MW load, the shunt compensation required is
 ', solution_md = '**Answer: (B) inductive.**
 
 ### The idea
-Every line has a natural load, where its coil and its capacitor just balance. Below that load it has too much capacitor: the voltage rises.
+A line has a series part $Z$ (the coil) and a shunt part $Y$ (the capacitor). If the load equals the **characteristic impedance**, both just feed each other, and the voltage stays the same along the whole line.
 
-### This question
-$Z_c = \sqrt{\dfrac{1.6\cdot10^{-3}}{10^{-8}}} = 400$: $\dfrac{400^2}{400} = 400$ MW. 300 is less: swallow with a reactor. Option **(B)**.
+```formula
+$$Z_c = \sqrt{\frac ZY} = \sqrt{\frac LC}$$
+```
+
+The power at which this happens is the **surge impedance loading** (SIL). It is the natural load of the line.
+
+- Less load: the line makes too much reactive power. The voltage at the end **rises**.
+- More load: the line needs reactive power. The voltage **falls**.
+
+### This question, step by step
+1. $Z_c = \sqrt{\dfrac{1.6\times10^{-3}}{10\times10^{-9}}} = \sqrt{160\,000} = 400$ Ω.
+2. SIL $= \dfrac{V^2}{Z_c} = \dfrac{400^2}{400} = 400$ MW.
+3. The load is 300 MW, **below** 400.
+4. The voltage would rise above 400 kV. To hold it down, something must swallow reactive power: a **coil**. Inductive, option **(B)**.
 
 ### Why not the others
-- **(A)** above 400 MW. The great trap: *load needs capacitors* is not always so.
-- **(D)** at 400 MW. **(C)** no.
+- **(A) capacitive** is the main trap. One is used to capacitors for "compensation". They lift the voltage and would be right for a load **above** 400 MW, for example 500 MW.
+- **(D) zero** would be right for exactly 400 MW.
+- **(C) resistive** would only waste energy.
 
 ```remember
-**Below natural load: reactor. Above: capacitor.**
+Below SIL: **reactor**. Above SIL: **capacitor**. 400 kV line: SIL about 400 MW and more.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -88335,17 +91044,28 @@ $\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
 ', '**Answer: (A) 57.7.**
 
 ### The idea
-In the three-phase bridge three diodes share: each carries the full current a third of the time.
+In a three-phase bridge three diodes sit above and three below. The current of 100 A always flows through one above and one below. The three above take turns. So each diode carries the full current for a **third** of the time, 120° of 360°.
 
-### This question
-$\sqrt{\tfrac13}\cdot100 = 57.7$ A. Option **(A)**.
+```formula
+$$I_{rms} = I\,\sqrt{\text{share of the time}}$$
+```
+
+Why the root? The square of the current is $I^2$ for a third of the time. The average is $I^2/3$. Then take the root.
+
+### This question, step by step
+1. 100 A for 1/3 of the time, 0 for the rest.
+2. Mean of the square: $\dfrac{100^2}{3}$.
+3. Root: $\dfrac{100}{\sqrt3} = $ **57.7 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 33.3** the mean. **(C) 81.6** the supply line. The great traps.
-- **(D)** no.
+- **(B) 33.3** is the **average**, $100/3$. This is the main trap. The average gives the loss in a diode with a constant drop. The rms value gives the heating of its resistance.
+- **(C) 81.6** is $100\sqrt{2/3}$, the rms current of a supply **line**. A line feeds two diodes, one above and one below. So it is busy for two thirds of the time.
+- **(D) 100** forgets the pauses.
+
+415 V and 50 Hz are not needed.
 
 ```remember
-**Diode: mean I/3, rms I/√3. Line: 0.816 I.**
+Diode: average **I/3**, rms **I/√3**. Line: rms $I\sqrt{2/3}$.
 ```
 ', 'READY', 'NAT', 57, 58, 2, 'OFFICIAL_KEY', 'gate2016-s2-q19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -88354,17 +91074,28 @@ $\sqrt{\tfrac13}\cdot100 = 57.7$ A. Option **(A)**.
 ', solution_md = '**Answer: (A) 57.7.**
 
 ### The idea
-In the three-phase bridge three diodes share: each carries the full current a third of the time.
+In a three-phase bridge three diodes sit above and three below. The current of 100 A always flows through one above and one below. The three above take turns. So each diode carries the full current for a **third** of the time, 120° of 360°.
 
-### This question
-$\sqrt{\tfrac13}\cdot100 = 57.7$ A. Option **(A)**.
+```formula
+$$I_{rms} = I\,\sqrt{\text{share of the time}}$$
+```
+
+Why the root? The square of the current is $I^2$ for a third of the time. The average is $I^2/3$. Then take the root.
+
+### This question, step by step
+1. 100 A for 1/3 of the time, 0 for the rest.
+2. Mean of the square: $\dfrac{100^2}{3}$.
+3. Root: $\dfrac{100}{\sqrt3} = $ **57.7 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 33.3** the mean. **(C) 81.6** the supply line. The great traps.
-- **(D)** no.
+- **(B) 33.3** is the **average**, $100/3$. This is the main trap. The average gives the loss in a diode with a constant drop. The rms value gives the heating of its resistance.
+- **(C) 81.6** is $100\sqrt{2/3}$, the rms current of a supply **line**. A line feeds two diodes, one above and one below. So it is busy for two thirds of the time.
+- **(D) 100** forgets the pauses.
+
+415 V and 50 Hz are not needed.
 
 ```remember
-**Diode: mean I/3, rms I/√3. Line: 0.816 I.**
+Diode: average **I/3**, rms **I/√3**. Line: rms $I\sqrt{2/3}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 57, nat_max = 58, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -88505,62 +91236,6 @@ A lag network: 9 Ω in front, 1 Ω with 1 F behind. Two corners; the largest lag
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2016-s2-q21', '<svg width="198" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-13.063000000000015 -30.199999999999996 172.283 224.69999999999996"><path d="M 0.0,-0.0 L 28.8,-0 L 31.8,-9 L 37.8,9 L 43.8,-9 L 49.8,9 L 55.8,-9 L 61.8,9 L 64.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 120.6,-0 L 147.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 93.6,28.8 L 102.6,31.8 L 84.6,37.8 L 102.6,43.8 L 84.6,49.8 L 102.6,55.8 L 84.6,61.8 L 93.6,64.8 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,93.60000000000001 L 93.6,137.16 M 102.6,137.16 L 84.6,137.16 M 102.6,143.64 L 84.6,143.64 M 93.6,143.64 L 93.6,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.59999999999997,187.2 L 46.8,187.2 L 0,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.59999999999997,187.2 L 120.6,187.2 L 147.6,187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">9 Ω</tspan></text><text x="106.19999999999999" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">1 Ω</tspan></text><text x="106.19999999999997" y="127.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999997" dy="13">1 F</tspan></text><text x="-8.597020530014418e-15" y="33.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-8.597020530014418e-15" dy="13">+</tspan></text><text x="-1.7194041060028836e-14" y="80.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-1.7194041060028836e-14" dy="13">vin</tspan></text><text x="-2.579106159004325e-14" y="127.39999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-2.579106159004325e-14" dy="13">−</tspan></text><text x="147.6" y="33.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.6" dy="13">+</tspan></text><text x="147.59999999999997" y="80.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.59999999999997" dy="13">vo</tspan></text><text x="147.59999999999997" y="127.39999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.59999999999997" dy="13">−</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="147.6" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="147.6" cy="187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q22';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'single-phase-induction-motor-101' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q22: unknown topic single-phase-induction-motor-101'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q22: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The direction of rotation of a single-phase capacitor run induction motor is reversed by', 'The direction of rotation of a single-phase capacitor run induction motor is reversed by
-', '**Answer: (C) interchanging the terminals of the auxiliary winding.**
-
-### The idea
-Which way it turns depends on which winding''s field comes first. Turn round **one** winding, and the order flips.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)**, **(D)** turn both: relative to each other nothing changes. The great trap.
-- **(B)** a capacitor has no direction for AC.
-
-```remember
-**One winding turned: reverse. Both: same as before.** Like a DC motor.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q22', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a single-phase capacitor run induction motor is reversed by'), stem_md = 'The direction of rotation of a single-phase capacitor run induction motor is reversed by
-', solution_md = '**Answer: (C) interchanging the terminals of the auxiliary winding.**
-
-### The idea
-Which way it turns depends on which winding''s field comes first. Turn round **one** winding, and the order flips.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)**, **(D)** turn both: relative to each other nothing changes. The great trap.
-- **(B)** a capacitor has no direction for AC.
-
-```remember
-**One winding turned: reverse. Both: same as before.** Like a DC motor.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'interchanging the terminals of the AC supply.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'interchanging the terminals of the capacitor.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'interchanging the terminals of the auxiliary winding.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'interchanging the terminals of both the windings.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q24';
   IF qid IS NULL THEN
@@ -89254,18 +91929,34 @@ The closed loop system will be stable if,
 ', '**Answer: (C) $0 < K < \dfrac{T + 2}{T - 2}$.**
 
 ### The idea
-Again the cubic rule; now with letters.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
+
+If the first number is not 1, compare the products in the same way: middle × middle > outer × outer.
 
 ### This question, step by step
-1. $2Ts^3+(T+2)s^2+(1+K)s+K = 0$
-2. $(T+2)(1+K)>2TK$
-3. $T+2>K(2T-T-2) = K(T-2)$. Option **(C)**.
+1. $s(1 + Ts)(1 + 2s) + K(s + 1) = 0$.
+2. Multiply out: $2Ts^3 + (T + 2)s^2 + (1 + K)s + K = 0$.
+3. Middle beats outer: $(T + 2)(1 + K) > 2T\,K$.
+4. Open the brackets: $T + 2 + TK + 2K > 2TK$. So $T + 2 > K(T - 2)$.
+5. For $T > 2$: $K < \dfrac{T + 2}{T - 2}$. Option **(C)**.
+
+### Check
+$T = 4$: $K < 3$. At $K = 3$: $8s^3 + 6s^2 + 4s + 3$: $6\times4 = 24 = 8\times3$ ✓, just at the limit.
 
 ### Why not the others
-- **(B)** a stray 4. **(A)**, **(D)** solved for $T$ with stray factors: right would be $\dfrac{2(K+1)}{K-1}$. The traps.
+- **(B)** has a factor 4 too much. This is the main trap, since the form is the same. Our test with $T = 4$ shows it: it would allow $K$ up to 12.
+- **(A)** and **(D)** solve for T instead of K, with factors 4 and 8. Correct would be $T < \dfrac{2(K + 1)}{K - 1}$.
+
+If $T$ is 2 or smaller, the loop is stable for every K.
 
 ```remember
-**First coefficient not 1: outer product = first × last.** (For $T\le2$ every $K>0$ is fine.)
+Options with letters: put in an easy **number** and test.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89277,18 +91968,34 @@ The closed loop system will be stable if,
 ', solution_md = '**Answer: (C) $0 < K < \dfrac{T + 2}{T - 2}$.**
 
 ### The idea
-Again the cubic rule; now with letters.
+For a third-order equation one need not write the whole Routh table. One rule is enough:
+
+```formula
+$$s^3 + a\,s^2 + b\,s + c = 0:\quad\text{stable if all are positive and } a\,b > c$$
+```
+
+In words: the two **middle** numbers must beat the two **outer** ones.
+
+If the first number is not 1, compare the products in the same way: middle × middle > outer × outer.
 
 ### This question, step by step
-1. $2Ts^3+(T+2)s^2+(1+K)s+K = 0$
-2. $(T+2)(1+K)>2TK$
-3. $T+2>K(2T-T-2) = K(T-2)$. Option **(C)**.
+1. $s(1 + Ts)(1 + 2s) + K(s + 1) = 0$.
+2. Multiply out: $2Ts^3 + (T + 2)s^2 + (1 + K)s + K = 0$.
+3. Middle beats outer: $(T + 2)(1 + K) > 2T\,K$.
+4. Open the brackets: $T + 2 + TK + 2K > 2TK$. So $T + 2 > K(T - 2)$.
+5. For $T > 2$: $K < \dfrac{T + 2}{T - 2}$. Option **(C)**.
+
+### Check
+$T = 4$: $K < 3$. At $K = 3$: $8s^3 + 6s^2 + 4s + 3$: $6\times4 = 24 = 8\times3$ ✓, just at the limit.
 
 ### Why not the others
-- **(B)** a stray 4. **(A)**, **(D)** solved for $T$ with stray factors: right would be $\dfrac{2(K+1)}{K-1}$. The traps.
+- **(B)** has a factor 4 too much. This is the main trap, since the form is the same. Our test with $T = 4$ shows it: it would allow $K$ up to 12.
+- **(A)** and **(D)** solve for T instead of K, with factors 4 and 8. Correct would be $T < \dfrac{2(K + 1)}{K - 1}$.
+
+If $T$ is 2 or smaller, the loop is stable for every K.
 
 ```remember
-**First coefficient not 1: outer product = first × last.** (For $T\le2$ every $K>0$ is fine.)
+Options with letters: put in an easy **number** and test.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89318,18 +92025,30 @@ ____________.
 ', '**Answer: (A) 296.**
 
 ### The idea
-Unloaded, the voltage along the line follows a cosine (Ferranti). The wave is 6000 km long at 50 Hz.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
+
+How much it rises depends on the length. The voltage along the line is a piece of a long cosine wave. One full wave at 50 Hz is 6000 km long.
+
+```formula
+$$V_S = V_R\cos(\beta l) \qquad \beta = \frac{\omega}{v} = \frac{2\pi}{6000\ \text{km}}$$
+```
 
 ### This question, step by step
-1. $\cos\beta l = \dfrac{400}{420}$: $\beta l = 17.75°$
-2. $\dfrac{17.75}{360}\cdot6000 = 296$ km. Option **(A)**.
+1. $\cos\beta l = \dfrac{400}{420} = 0.952$.
+2. $\beta l = \cos^{-1}0.952 = 0.310$ rad (17.8°).
+3. $\beta = \dfrac{2\pi}{6000} = 1.047\times10^{-3}$ rad per km.
+4. $l = \dfrac{0.310}{1.047\times10^{-3}} = $ **296 km**, option **(A)**.
+
+### Check
+17.8° of 360° is a twentieth. A twentieth of 6000 km is 300 km ✓.
 
 ### Why not the others
-- **(D)** double, **(C)** half. The traps: a wave of 12 000 or 3000 km.
-- **(B)** no.
+- **(C) 150** is half: it takes 3000 km for one full wave.
+- **(D) 592** is twice as much, as if the wave were 12 000 km long.
+- **(B) 45.5** uses $x = 0.048$ in place of the root: from $\cos x \approx 1 - \dfrac{x^2}{2}$ one gets $x^2 = 0.095$, so $x = 0.31$. This is the main trap for those who work without a calculator.
 
 ```remember
-**6000 km = 360°: 100 km = 6°.** Very handy.
+Remember **6000 km** = one wave at 50 Hz = 360°. So 1° is 16.7 km.
 ```
 ', 'READY', 'NAT', 294, 298, 2, 'OFFICIAL_KEY', 'gate2016-s2-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89339,18 +92058,30 @@ ____________.
 ', solution_md = '**Answer: (A) 296.**
 
 ### The idea
-Unloaded, the voltage along the line follows a cosine (Ferranti). The wave is 6000 km long at 50 Hz.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
+
+How much it rises depends on the length. The voltage along the line is a piece of a long cosine wave. One full wave at 50 Hz is 6000 km long.
+
+```formula
+$$V_S = V_R\cos(\beta l) \qquad \beta = \frac{\omega}{v} = \frac{2\pi}{6000\ \text{km}}$$
+```
 
 ### This question, step by step
-1. $\cos\beta l = \dfrac{400}{420}$: $\beta l = 17.75°$
-2. $\dfrac{17.75}{360}\cdot6000 = 296$ km. Option **(A)**.
+1. $\cos\beta l = \dfrac{400}{420} = 0.952$.
+2. $\beta l = \cos^{-1}0.952 = 0.310$ rad (17.8°).
+3. $\beta = \dfrac{2\pi}{6000} = 1.047\times10^{-3}$ rad per km.
+4. $l = \dfrac{0.310}{1.047\times10^{-3}} = $ **296 km**, option **(A)**.
+
+### Check
+17.8° of 360° is a twentieth. A twentieth of 6000 km is 300 km ✓.
 
 ### Why not the others
-- **(D)** double, **(C)** half. The traps: a wave of 12 000 or 3000 km.
-- **(B)** no.
+- **(C) 150** is half: it takes 3000 km for one full wave.
+- **(D) 592** is twice as much, as if the wave were 12 000 km long.
+- **(B) 45.5** uses $x = 0.048$ in place of the root: from $\cos x \approx 1 - \dfrac{x^2}{2}$ one gets $x^2 = 0.095$, so $x = 0.31$. This is the main trap for those who work without a calculator.
 
 ```remember
-**6000 km = 360°: 100 km = 6°.** Very handy.
+Remember **6000 km** = one wave at 50 Hz = 360°. So 1° is 16.7 km.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 294, nat_max = 298, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89379,17 +92110,27 @@ industry to unity. If the power intake of the motor is 100 kW, the p.f. of the m
 ', '**Answer: (A) 0.316.**
 
 ### The idea
-For unity the motor must supply **all** the reactive power the works take.
+A synchronous motor with strong excitation is a clever helper: it drives a machine and at the same time gives reactive power, like a capacitor. For unity power factor it must give **all** the reactive power that the industry needs.
 
 ### This question, step by step
-1. Works: 400 kW, 300 kVAR
-2. Motor: 100 kW, 300 kVAR leading: $\dfrac{100}{\sqrt{100^2+300^2}} = 0.316$. Option **(A)**.
+1. Industry: $P = 500\times0.8 = 400$ kW, $Q = 500\times0.6 = 300$ kVAr, lagging.
+2. So the motor must give 300 kVAr, leading.
+3. The motor takes 100 kW.
+4. Its apparent power: $\sqrt{100^2 + 300^2} = 316$ kVA.
+5. Power factor: $\dfrac{100}{316} = $ **0.316**, leading. Option **(A)**.
+
+### Check
+Together: 500 kW and 0 kVAr. Unity ✓.
 
 ### Why not the others
-- **(D) 0.447** with 200 kVAR. **(C)**, **(B)** the works'' own numbers. The traps.
+- **(D) 0.447** is $\dfrac{1}{\sqrt5}$: it takes 200 kVAr.
+- **(B) 0.8** is the power factor of the industry, only turned to leading. This is the main trap. That would be right if the motor had the same size as the load.
+- **(C) 0.6** is its sine.
+
+Mind the size: the motor must be built for 316 kVA, although it gives only 100 kW. So most of its current is there for the reactive power.
 
 ```remember
-**1 : 3 → 1/√10 = 0.316.**
+Motor power factor: $\dfrac{P}{\sqrt{P^2 + Q^2}}$ with the **whole Q** of the load.
 ```
 ', 'READY', 'NAT', 0.31, 0.33, 1, 'OFFICIAL_KEY', 'gate2016-s2-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89398,17 +92139,27 @@ industry to unity. If the power intake of the motor is 100 kW, the p.f. of the m
 ', solution_md = '**Answer: (A) 0.316.**
 
 ### The idea
-For unity the motor must supply **all** the reactive power the works take.
+A synchronous motor with strong excitation is a clever helper: it drives a machine and at the same time gives reactive power, like a capacitor. For unity power factor it must give **all** the reactive power that the industry needs.
 
 ### This question, step by step
-1. Works: 400 kW, 300 kVAR
-2. Motor: 100 kW, 300 kVAR leading: $\dfrac{100}{\sqrt{100^2+300^2}} = 0.316$. Option **(A)**.
+1. Industry: $P = 500\times0.8 = 400$ kW, $Q = 500\times0.6 = 300$ kVAr, lagging.
+2. So the motor must give 300 kVAr, leading.
+3. The motor takes 100 kW.
+4. Its apparent power: $\sqrt{100^2 + 300^2} = 316$ kVA.
+5. Power factor: $\dfrac{100}{316} = $ **0.316**, leading. Option **(A)**.
+
+### Check
+Together: 500 kW and 0 kVAr. Unity ✓.
 
 ### Why not the others
-- **(D) 0.447** with 200 kVAR. **(C)**, **(B)** the works'' own numbers. The traps.
+- **(D) 0.447** is $\dfrac{1}{\sqrt5}$: it takes 200 kVAr.
+- **(B) 0.8** is the power factor of the industry, only turned to leading. This is the main trap. That would be right if the motor had the same size as the load.
+- **(C) 0.6** is its sine.
+
+Mind the size: the motor must be built for 316 kVA, although it gives only 100 kW. So most of its current is there for the reactive power.
 
 ```remember
-**1 : 3 → 1/√10 = 0.316.**
+Motor power factor: $\dfrac{P}{\sqrt{P^2 + Q^2}}$ with the **whole Q** of the load.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.31, nat_max = 0.33, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89495,17 +92246,32 @@ rating, in kVA, is ______.
 ', '**Answer: (A) 6.**
 
 ### The idea
-There are two ways: put the 100 V or the 200 V winding in series. The series one gives the current. The 100 V winding carries more current (20 A), so take that.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$300\cdot20 = 6$ kVA. Option **(A)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+There are two ways to join them. We want the largest rating, so the series winding should be the one with the **large current**, that is the one with the low voltage.
+
+### This question, step by step
+1. Rated currents: 100 V winding: $\dfrac{2000}{100} = 20$ A. 200 V winding: $\dfrac{2000}{200} = 10$ A.
+2. Way 1: the 100 V winding in series. Output 300 V, 20 A: $300\times20 = 6$ kVA.
+3. Way 2: the 200 V winding in series. Output 300 V, 10 A: 3 kVA.
+4. The larger one: **6 kVA**, option **(A)**.
+
+### Check
+Way 1 is 200/300 V. The step is small, so much power goes straight through ✓.
 
 ### Why not the others
-- **(B) 3** with the 200 V winding in series (10 A). The great trap: *maximum*.
-- **(C)** $200\cdot20$. **(D)** old.
+- **(B) 3** is the other way. This is the main trap: the question says "**maximum**".
+- **(C) 4** adds $2 + 2$.
+- **(D) 2** changes nothing.
+
+In general: the closer input and output voltage are, the more one gains.
 
 ```remember
-**Most kVA: the low-voltage winding in series.** Rating = 2·300/100.
+Largest rating: **low-voltage winding in series**.
 ```
 ', 'READY', 'NAT', 5.9, 6.1, 2, 'OFFICIAL_KEY', 'gate2016-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89514,17 +92280,32 @@ rating, in kVA, is ______.
 ', solution_md = '**Answer: (A) 6.**
 
 ### The idea
-There are two ways: put the 100 V or the 200 V winding in series. The series one gives the current. The 100 V winding carries more current (20 A), so take that.
+In an **autotransformer** the two windings are joined and work together. Each winding still carries its own rated current and has its own rated voltage. But a large part of the power now goes straight through the wire, without being transformed. So the same machine can deliver much more.
 
-### This question
-$300\cdot20 = 6$ kVA. Option **(A)**.
+```formula
+rating = output voltage × rated current of the **series** winding
+```
+
+There are two ways to join them. We want the largest rating, so the series winding should be the one with the **large current**, that is the one with the low voltage.
+
+### This question, step by step
+1. Rated currents: 100 V winding: $\dfrac{2000}{100} = 20$ A. 200 V winding: $\dfrac{2000}{200} = 10$ A.
+2. Way 1: the 100 V winding in series. Output 300 V, 20 A: $300\times20 = 6$ kVA.
+3. Way 2: the 200 V winding in series. Output 300 V, 10 A: 3 kVA.
+4. The larger one: **6 kVA**, option **(A)**.
+
+### Check
+Way 1 is 200/300 V. The step is small, so much power goes straight through ✓.
 
 ### Why not the others
-- **(B) 3** with the 200 V winding in series (10 A). The great trap: *maximum*.
-- **(C)** $200\cdot20$. **(D)** old.
+- **(B) 3** is the other way. This is the main trap: the question says "**maximum**".
+- **(C) 4** adds $2 + 2$.
+- **(D) 2** changes nothing.
+
+In general: the closer input and output voltage are, the more one gains.
 
 ```remember
-**Most kVA: the low-voltage winding in series.** Rating = 2·300/100.
+Largest rating: **low-voltage winding in series**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89556,19 +92337,27 @@ smooth dc current. Switches are lossless. The real power fed back to the source,
 ', '**Answer: (A) 6.**
 
 ### The idea
-Beyond 90° the mean voltage turns negative: the bridge takes power from the battery and gives it to the supply.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
+
+Look at the battery: its minus end is at the top. So it pushes the current in the same direction in which the thyristors allow it.
 
 ### This question, step by step
-1. $400\cos120° = -200$ V
-2. $-200+800 = 20I$: 30 A
-3. $200\cdot30 = 6$ kW. Option **(A)**.
+1. $V_o = \dfrac{2V_m}{\pi}\cos\alpha = 400\times\cos120^\circ = -200$ V.
+2. Loop: $V_o = I_L R - E$. So $-200 = 20I_L - 800$ and $I_L = 30$ A.
+3. Power back to the supply: $200\times30 = $ **6 kW**, option **(A)**.
+
+### Check
+Battery gives $800\times30 = 24$ kW. The resistor takes $30^2\times20 = 18$ kW. The rest: 6 kW ✓.
 
 ### Why not the others
-- **(C) 24** all the battery gives. **(B) 18** the resistor''s heat. The great traps.
-- **(D)** no.
+- **(C) 24** is what the battery gives. This is the main trap. Not all of it arrives at the supply.
+- **(B) 18** is what the resistor turns into heat.
+- **(D) 3.5** uses a formula of a half-controlled bridge, which can never feed back.
+
+Three quarters of the energy is lost in the resistor. In practice R is much smaller.
 
 ```remember
-**24 = 18 + 6: battery = heat + fed back.**
+Inverter: $E = |V_o| + IR$. Fed back: **|V_o| × I**.
 ```
 ', 'READY', 'NAT', 5.9, 6.1, 3, 'OFFICIAL_KEY', 'gate2016-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89580,19 +92369,27 @@ smooth dc current. Switches are lossless. The real power fed back to the source,
 ', solution_md = '**Answer: (A) 6.**
 
 ### The idea
-Beyond 90° the mean voltage turns negative: the bridge takes power from the battery and gives it to the supply.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
+
+Look at the battery: its minus end is at the top. So it pushes the current in the same direction in which the thyristors allow it.
 
 ### This question, step by step
-1. $400\cos120° = -200$ V
-2. $-200+800 = 20I$: 30 A
-3. $200\cdot30 = 6$ kW. Option **(A)**.
+1. $V_o = \dfrac{2V_m}{\pi}\cos\alpha = 400\times\cos120^\circ = -200$ V.
+2. Loop: $V_o = I_L R - E$. So $-200 = 20I_L - 800$ and $I_L = 30$ A.
+3. Power back to the supply: $200\times30 = $ **6 kW**, option **(A)**.
+
+### Check
+Battery gives $800\times30 = 24$ kW. The resistor takes $30^2\times20 = 18$ kW. The rest: 6 kW ✓.
 
 ### Why not the others
-- **(C) 24** all the battery gives. **(B) 18** the resistor''s heat. The great traps.
-- **(D)** no.
+- **(C) 24** is what the battery gives. This is the main trap. Not all of it arrives at the supply.
+- **(B) 18** is what the resistor turns into heat.
+- **(D) 3.5** uses a formula of a half-controlled bridge, which can never feed back.
+
+Three quarters of the energy is lost in the resistor. In practice R is much smaller.
 
 ```remember
-**24 = 18 + 6: battery = heat + fed back.**
+Inverter: $E = |V_o| + IR$. Fed back: **|V_o| × I**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.9, nat_max = 6.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89954,18 +92751,27 @@ The transfer function of the system is
 ', '**Answer: (B) $\dfrac{102}{s^2 + 10s + 100}$.**
 
 ### The idea
-Bottom from ζ and $\omega_n$. Top such that at $s = 0$ just the end value comes out.
+A second-order system is fully described by three numbers: ζ, $\omega_n$ and its dc gain $K$.
+
+```formula
+$$G(s) = \frac{K\,\omega_n^2}{s^2 + 2\zeta\omega_n\,s + \omega_n^2}$$
+```
+
+After a unit step the output comes to rest at $G(0)$. All terms with $s$ are gone by then, and what is left is $K$.
 
 ### This question, step by step
-1. $2\zeta\omega_n = 10$, $\omega_n^2 = 100$
-2. $\dfrac{x}{100} = 1.02\Rightarrow x = 102$. Option **(B)**.
+1. Last number: $\omega_n^2 = 100$.
+2. Middle: $2\zeta\omega_n = 2\times0.5\times10 = 10$. So the denominator is $s^2 + 10s + 100$.
+3. End value: $G(0) = \dfrac{\text{numerator}}{100} = 1.02$. So the numerator is 102.
+4. $\dfrac{102}{s^2 + 10s + 100}$, option **(B)**.
 
 ### Why not the others
-- **(C)** ends at 1. The great trap.
-- **(D)**, **(A)** $5s$: forget the 2.
+- **(C)** has 100 on top. Its end value is 1.00. This is the main trap: one writes the standard form by heart and forgets the 1.02.
+- **(D)** and **(A)** have $5s$ in the middle: the factor 2 in $2\zeta\omega_n$ was forgotten.
+- **(A)** also puts 1.02 on top without the 100. It would come to rest at only 0.0102.
 
 ```remember
-**The end value is always G(0), not always 1.**
+Middle number: **2ζω_n**. Numerator: end value × last number.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89979,18 +92785,27 @@ The transfer function of the system is
 ', solution_md = '**Answer: (B) $\dfrac{102}{s^2 + 10s + 100}$.**
 
 ### The idea
-Bottom from ζ and $\omega_n$. Top such that at $s = 0$ just the end value comes out.
+A second-order system is fully described by three numbers: ζ, $\omega_n$ and its dc gain $K$.
+
+```formula
+$$G(s) = \frac{K\,\omega_n^2}{s^2 + 2\zeta\omega_n\,s + \omega_n^2}$$
+```
+
+After a unit step the output comes to rest at $G(0)$. All terms with $s$ are gone by then, and what is left is $K$.
 
 ### This question, step by step
-1. $2\zeta\omega_n = 10$, $\omega_n^2 = 100$
-2. $\dfrac{x}{100} = 1.02\Rightarrow x = 102$. Option **(B)**.
+1. Last number: $\omega_n^2 = 100$.
+2. Middle: $2\zeta\omega_n = 2\times0.5\times10 = 10$. So the denominator is $s^2 + 10s + 100$.
+3. End value: $G(0) = \dfrac{\text{numerator}}{100} = 1.02$. So the numerator is 102.
+4. $\dfrac{102}{s^2 + 10s + 100}$, option **(B)**.
 
 ### Why not the others
-- **(C)** ends at 1. The great trap.
-- **(D)**, **(A)** $5s$: forget the 2.
+- **(C)** has 100 on top. Its end value is 1.00. This is the main trap: one writes the standard form by heart and forgets the 1.02.
+- **(D)** and **(A)** have $5s$ in the middle: the factor 2 in $2\zeta\omega_n$ was forgotten.
+- **(A)** also puts 1.02 on top without the 100. It would come to rest at only 0.0102.
 
 ```remember
-**The end value is always G(0), not always 1.**
+Middle number: **2ζω_n**. Numerator: end value × last number.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90020,18 +92835,31 @@ side to star side is
 ', '**Answer: (A) $1 : 10\sqrt3$.**
 
 ### The idea
-Each single unit knows only its own two voltages. Currents stand the other way round to them. The load data are not needed.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+The currents of the windings go the opposite way to their voltages: more volts, fewer amperes. So we only need the winding voltages. The 8 MW and 0.8 are not needed.
 
 ### This question, step by step
-1. Delta phase: 110 kV. Star phase: $\dfrac{11}{\sqrt3}$ kV
-2. Voltage $10\sqrt3:1$, so current $1:10\sqrt3$. Option **(A)**.
+1. Delta side: winding voltage = line voltage = 110 kV.
+2. Star side: winding voltage $= \dfrac{11}{\sqrt3}$ kV.
+3. Voltage ratio: $\dfrac{110\sqrt3}{11} = 10\sqrt3$.
+4. Current ratio, delta to star: **1 : 10√3**, option **(A)**.
+
+### Check
+In numbers: 10 MVA. Star: $\dfrac{10\,000}{\sqrt3\times11} = 525$ A. Delta winding: $\dfrac{10\,000}{3\times110} = 30.3$ A. Ratio 17.3 ✓ $= 10\sqrt3$.
 
 ### Why not the others
-- **(B)** the voltages. The trap.
-- **(C)** line values without √3. **(D)** no.
+- **(C) 1 : 10** uses the **line** voltages. This is the main trap. It would be right for the line currents.
+- **(B)** is upside down: the high-voltage side has the small current.
+- **(D) √3 : 10** has the √3 on the wrong side.
 
 ```remember
-**Phase to phase = turns ratio.** Always the first step.
+"Phase current" = current in the **winding**. Ratio of the winding voltages, turned over.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90041,18 +92869,31 @@ side to star side is
 ', solution_md = '**Answer: (A) $1 : 10\sqrt3$.**
 
 ### The idea
-Each single unit knows only its own two voltages. Currents stand the other way round to them. The load data are not needed.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
+
+The currents of the windings go the opposite way to their voltages: more volts, fewer amperes. So we only need the winding voltages. The 8 MW and 0.8 are not needed.
 
 ### This question, step by step
-1. Delta phase: 110 kV. Star phase: $\dfrac{11}{\sqrt3}$ kV
-2. Voltage $10\sqrt3:1$, so current $1:10\sqrt3$. Option **(A)**.
+1. Delta side: winding voltage = line voltage = 110 kV.
+2. Star side: winding voltage $= \dfrac{11}{\sqrt3}$ kV.
+3. Voltage ratio: $\dfrac{110\sqrt3}{11} = 10\sqrt3$.
+4. Current ratio, delta to star: **1 : 10√3**, option **(A)**.
+
+### Check
+In numbers: 10 MVA. Star: $\dfrac{10\,000}{\sqrt3\times11} = 525$ A. Delta winding: $\dfrac{10\,000}{3\times110} = 30.3$ A. Ratio 17.3 ✓ $= 10\sqrt3$.
 
 ### Why not the others
-- **(B)** the voltages. The trap.
-- **(C)** line values without √3. **(D)** no.
+- **(C) 1 : 10** uses the **line** voltages. This is the main trap. It would be right for the line currents.
+- **(B)** is upside down: the high-voltage side has the small current.
+- **(D) √3 : 10** has the √3 on the wrong side.
 
 ```remember
-**Phase to phase = turns ratio.** Always the first step.
+"Phase current" = current in the **winding**. Ratio of the winding voltages, turned over.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90287,17 +93128,28 @@ in kW, is _____________.
 ', '**Answer: (A) 2.**
 
 ### The idea
-1200 turns = 1 kWh. So count how many turns it would make in one hour, and divide.
+The disc of an energy meter turns faster when more power is used. The **meter constant** says how many turns make one kWh. So turns count **energy**. For the power we must also know the time.
 
-### This question
-20 in 30 s = 2400 in an hour. $\dfrac{2400}{1200} = 2$ kW. Option **(A)**.
+```formula
+$$P = \frac{\text{energy}}{\text{time in hours}}$$
+```
+
+### This question, step by step
+1. Energy in 30 s: $\dfrac{20}{1200} = \dfrac{1}{60}$ kWh.
+2. Time: 30 s $= \dfrac{30}{3600} = \dfrac{1}{120}$ h.
+3. $P = \dfrac{1/60}{1/120} = $ **2 kW**, option **(A)**.
+
+### Check
+In one hour the disc would make $20\times120 = 2400$ turns. That is $2400/1200 = 2$ kWh in one hour, so 2 kW ✓.
 
 ### Why not the others
-- **(C) 1** takes 30 s as a minute. The great trap.
-- **(B)** upside down. **(D)** doubled.
+- **(C) 1** takes 30 s as 1/60 of an hour. This is the main trap. 1/60 of an hour is one **minute**.
+- **(D) 4** and **(B) 0.5** have further slips by the factor 2.
+
+You can try this at home: count the blinks of your digital meter ("3200 imp/kWh") for a minute, and you know how much power your house takes.
 
 ```remember
-**Seconds → hour: 3600 ÷ 30 = 120.** Turns per hour ÷ constant = kW.
+How many turns in **one hour**? Divide by the constant: kW.
 ```
 ', 'READY', 'NAT', 1.9, 2.1, 1, 'OFFICIAL_KEY', 'gate2016-s2-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90306,17 +93158,28 @@ in kW, is _____________.
 ', solution_md = '**Answer: (A) 2.**
 
 ### The idea
-1200 turns = 1 kWh. So count how many turns it would make in one hour, and divide.
+The disc of an energy meter turns faster when more power is used. The **meter constant** says how many turns make one kWh. So turns count **energy**. For the power we must also know the time.
 
-### This question
-20 in 30 s = 2400 in an hour. $\dfrac{2400}{1200} = 2$ kW. Option **(A)**.
+```formula
+$$P = \frac{\text{energy}}{\text{time in hours}}$$
+```
+
+### This question, step by step
+1. Energy in 30 s: $\dfrac{20}{1200} = \dfrac{1}{60}$ kWh.
+2. Time: 30 s $= \dfrac{30}{3600} = \dfrac{1}{120}$ h.
+3. $P = \dfrac{1/60}{1/120} = $ **2 kW**, option **(A)**.
+
+### Check
+In one hour the disc would make $20\times120 = 2400$ turns. That is $2400/1200 = 2$ kWh in one hour, so 2 kW ✓.
 
 ### Why not the others
-- **(C) 1** takes 30 s as a minute. The great trap.
-- **(B)** upside down. **(D)** doubled.
+- **(C) 1** takes 30 s as 1/60 of an hour. This is the main trap. 1/60 of an hour is one **minute**.
+- **(D) 4** and **(B) 0.5** have further slips by the factor 2.
+
+You can try this at home: count the blinks of your digital meter ("3200 imp/kWh") for a minute, and you know how much power your house takes.
 
 ```remember
-**Seconds → hour: 3600 ÷ 30 = 120.** Turns per hour ÷ constant = kW.
+How many turns in **one hour**? Divide by the constant: kW.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.9, nat_max = 2.1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90806,17 +93669,27 @@ Based on the proposal,
 ', '**Answer: (A) 0.2508.**
 
 ### The idea
-Which 6 of the 10: 210 ways, each equally likely.
+Exactly 6 hits in 10 attempts. Two things are needed: the chance of **one** certain series, for example six hits and then four misses, and the **number** of such series.
 
-### This question
-$210\cdot0.6^6\cdot0.4^4 = 0.2508$. Option **(A)**.
+```formula
+$$P = \binom{10}{6}\,0.6^6\times0.4^4$$
+```
+
+### This question, step by step
+1. Number: $\dbinom{10}{6} = \dbinom{10}{4} = \dfrac{10\times9\times8\times7}{24} = 210$.
+2. One series: $0.6^6\times0.4^4 = 0.046656\times0.0256 = 0.0011944$.
+3. $210\times0.0011944 = $ **0.2508**, option **(A)**.
 
 ### Why not the others
-- **(D) 0.6** the great trap: "60%, so 6 of 10 for sure".
-- **(B)**, **(C)** no.
+- **(D) 0.6000** is the chance of a single throw. This is the main trap: "60% player, 6 of 10, so 60%". But also 5 or 7 hits are quite possible. The exact number 6 comes only in a quarter of the cases.
+- **(B)** and **(C)** are near to the right value. So the calculation must be done.
+
+In the General Aptitude part there is a calculator on the screen. Type step by step.
+
+6 is still the most likely number. The next ones: 7 hits with 0.215 and 5 hits with 0.201.
 
 ```remember
-**The likeliest number still has just 25%.**
+Number of orders × chance of **one** order.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s2-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90824,17 +93697,27 @@ $210\cdot0.6^6\cdot0.4^4 = 0.2508$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.2508.**
 
 ### The idea
-Which 6 of the 10: 210 ways, each equally likely.
+Exactly 6 hits in 10 attempts. Two things are needed: the chance of **one** certain series, for example six hits and then four misses, and the **number** of such series.
 
-### This question
-$210\cdot0.6^6\cdot0.4^4 = 0.2508$. Option **(A)**.
+```formula
+$$P = \binom{10}{6}\,0.6^6\times0.4^4$$
+```
+
+### This question, step by step
+1. Number: $\dbinom{10}{6} = \dbinom{10}{4} = \dfrac{10\times9\times8\times7}{24} = 210$.
+2. One series: $0.6^6\times0.4^4 = 0.046656\times0.0256 = 0.0011944$.
+3. $210\times0.0011944 = $ **0.2508**, option **(A)**.
 
 ### Why not the others
-- **(D) 0.6** the great trap: "60%, so 6 of 10 for sure".
-- **(B)**, **(C)** no.
+- **(D) 0.6000** is the chance of a single throw. This is the main trap: "60% player, 6 of 10, so 60%". But also 5 or 7 hits are quite possible. The exact number 6 comes only in a quarter of the cases.
+- **(B)** and **(C)** are near to the right value. So the calculation must be done.
+
+In the General Aptitude part there is a calculator on the screen. Type step by step.
+
+6 is still the most likely number. The next ones: 7 hits with 0.215 and 5 hits with 0.201.
 
 ```remember
-**The likeliest number still has just 25%.**
+Number of orders × chance of **one** order.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91675,8 +94558,8 @@ Two transistors side by side: either of them is enough to pull the output down.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: unknown topic ec6-power'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec8-power' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: unknown topic ec8-power'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2017-s1-q39: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -91752,22 +94635,38 @@ There is a transmission line, connected between buses 1 and 3, which is represen
 ![π circuit of the line: series reactance 0.05 pu, shunt susceptance 0.05 pu at each end](fig:q-gate2017-s1-q40)
 
 If this transmission line is removed from service, what is the modified bus admittance matrix?
-', '**Answer: (C) corners $-j19.95$, places 1-3 zero, the rest unchanged.**
+', '**Answer: (C) $\begin{bmatrix} -j19.95 & j20 & 0 \\ j20 & -j39.9 & j20 \\ 0 & j20 & -j19.95 \end{bmatrix}$ pu.**
 
 ### The idea
-A line touches only four places: its two diagonals and the two between. Take its share out there.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+A single line touches only four places in the matrix: the diagonal of its two buses, and the two places between them. So we take its part away from these four.
 
 ### This question, step by step
-1. Share on the diagonal: $-j20+j0.05 = -j19.95$
-2. $-39.9+19.95 = -19.95$
-3. 1-3: 0. Bus 2: as before. Option **(C)**.
+1. Series part: $\dfrac{1}{j0.05} = -j20$. Shunt at each end: $+j0.05$.
+2. On the diagonal the line had brought $-j20 + j0.05 = -j19.95$.
+3. New $Y_{11} = -j39.9 + j19.95 = -j19.95$. The same for $Y_{33}$.
+4. $Y_{13}$ and $Y_{31}$ become **0**, since there is no line any more.
+5. Bus 2 is not touched: $-j39.9$.
+6. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the shunt. The great trap.
-- **(B)** takes out only the shunt. **(D)** 1-3 not removed.
+- **(A)** $-j19.9$ forgets the shunt part of the line. This is the main trap.
+- **(B)** takes away only the shunt.
+- **(D)** forgets to delete the elements between the two buses.
+
+### Check
+In the new network bus 1 has one line: $-j20 + j0.05 = -j19.95$ ✓.
+
+Programs use this trick when lines fail: changing four numbers is much faster than building the matrix again.
 
 ```remember
-**Diagonal: series and shunt. Off: series only.**
+Line out: change **four** places. Shunt at both ends goes, too.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91780,22 +94679,38 @@ There is a transmission line, connected between buses 1 and 3, which is represen
 ![π circuit of the line: series reactance 0.05 pu, shunt susceptance 0.05 pu at each end](fig:q-gate2017-s1-q40)
 
 If this transmission line is removed from service, what is the modified bus admittance matrix?
-', solution_md = '**Answer: (C) corners $-j19.95$, places 1-3 zero, the rest unchanged.**
+', solution_md = '**Answer: (C) $\begin{bmatrix} -j19.95 & j20 & 0 \\ j20 & -j39.9 & j20 \\ 0 & j20 & -j19.95 \end{bmatrix}$ pu.**
 
 ### The idea
-A line touches only four places: its two diagonals and the two between. Take its share out there.
+The rules for the bus admittance matrix:
+
+- **On the diagonal** $Y_{ii}$: the sum of all admittances that hang on bus i, lines and shunts.
+- **Beside it** $Y_{ij}$: the line between i and j, with a **minus** sign.
+
+If you add up a whole **row**, the lines cancel. What is left is the shunt to ground at this bus.
+
+A single line touches only four places in the matrix: the diagonal of its two buses, and the two places between them. So we take its part away from these four.
 
 ### This question, step by step
-1. Share on the diagonal: $-j20+j0.05 = -j19.95$
-2. $-39.9+19.95 = -19.95$
-3. 1-3: 0. Bus 2: as before. Option **(C)**.
+1. Series part: $\dfrac{1}{j0.05} = -j20$. Shunt at each end: $+j0.05$.
+2. On the diagonal the line had brought $-j20 + j0.05 = -j19.95$.
+3. New $Y_{11} = -j39.9 + j19.95 = -j19.95$. The same for $Y_{33}$.
+4. $Y_{13}$ and $Y_{31}$ become **0**, since there is no line any more.
+5. Bus 2 is not touched: $-j39.9$.
+6. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the shunt. The great trap.
-- **(B)** takes out only the shunt. **(D)** 1-3 not removed.
+- **(A)** $-j19.9$ forgets the shunt part of the line. This is the main trap.
+- **(B)** takes away only the shunt.
+- **(D)** forgets to delete the elements between the two buses.
+
+### Check
+In the new network bus 1 has one line: $-j20 + j0.05 = -j19.95$ ✓.
+
+Programs use this trick when lines fail: changing four numbers is much faster than building the matrix again.
 
 ```remember
-**Diagonal: series and shunt. Off: series only.**
+Line out: change **four** places. Shunt at both ends goes, too.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92075,19 +94990,32 @@ decimal places.)
 ', '**Answer: (B) 0.69.**
 
 ### The idea
-Six equal sides, all pushing the field the same way. So one side times six.
+A hexagon has six equal sides. By symmetry each side makes the same field at the centre, and all point in the same direction. So calculate one side and multiply by six.
+
+For a straight piece of wire, seen from a point at the distance $d$:
+
+```formula
+$$B = \frac{\mu_0I}{4\pi d}\,(\sin\theta_1 + \sin\theta_2)$$
+```
+
+The angles are measured from the perpendicular to the two ends.
 
 ### This question, step by step
-1. Distance to a side: $\dfrac{\sqrt3}{2} = 0.866$ m
-2. One side: $\dfrac{10^{-7}}{0.866}(\sin30°+\sin30°) = 0.1155\ \mu$T
-3. × 6 = 0.69. Option **(B)**.
+1. The centre and one side form an equilateral triangle with side 1 m. Its height is $d = 0.866$ m.
+2. The ends lie 30° to the left and right: $\sin30^\circ + \sin30^\circ = 1$.
+3. One side: $\dfrac{10^{-7}\times1}{0.866} = 1.155\times10^{-7}$ T. (Note $\mu_0/4\pi = 10^{-7}$.)
+4. Six sides: $6.93\times10^{-7}$ T $= $ **0.69 µT**, option **(B)** (official range 0.65 to 0.75).
+
+### Check
+A circle with a radius between 0.866 and 1 m gives $\dfrac{\mu_0I}{2r}$: 0.63 to 0.73 µT ✓.
 
 ### Why not the others
-- **(A) 0.35** only one sin 30°. The great trap.
-- **(C)** takes endless wires (2 instead of 1). **(D)** no.
+- **(A) 0.35** is half: only one angle was counted. This is the main trap.
+- **(C) 1.20** is far too large. Even six **endless** wires at this distance would give only 1.39, and each side here is a short piece.
+- **(D) 2.08** is three times the right value.
 
 ```remember
-**Fence: a circle of radius 0.866 to 1 m gives $\dfrac{0.628}{r}$: 0.63 to 0.73.** ✓
+Polygon: number of sides × one side. Compare with a **circle**.
 ```
 ', 'READY', 'NAT', 0.65, 0.75, 2, 'OFFICIAL_KEY', 'gate2017-s1-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92098,19 +95026,32 @@ decimal places.)
 ', solution_md = '**Answer: (B) 0.69.**
 
 ### The idea
-Six equal sides, all pushing the field the same way. So one side times six.
+A hexagon has six equal sides. By symmetry each side makes the same field at the centre, and all point in the same direction. So calculate one side and multiply by six.
+
+For a straight piece of wire, seen from a point at the distance $d$:
+
+```formula
+$$B = \frac{\mu_0I}{4\pi d}\,(\sin\theta_1 + \sin\theta_2)$$
+```
+
+The angles are measured from the perpendicular to the two ends.
 
 ### This question, step by step
-1. Distance to a side: $\dfrac{\sqrt3}{2} = 0.866$ m
-2. One side: $\dfrac{10^{-7}}{0.866}(\sin30°+\sin30°) = 0.1155\ \mu$T
-3. × 6 = 0.69. Option **(B)**.
+1. The centre and one side form an equilateral triangle with side 1 m. Its height is $d = 0.866$ m.
+2. The ends lie 30° to the left and right: $\sin30^\circ + \sin30^\circ = 1$.
+3. One side: $\dfrac{10^{-7}\times1}{0.866} = 1.155\times10^{-7}$ T. (Note $\mu_0/4\pi = 10^{-7}$.)
+4. Six sides: $6.93\times10^{-7}$ T $= $ **0.69 µT**, option **(B)** (official range 0.65 to 0.75).
+
+### Check
+A circle with a radius between 0.866 and 1 m gives $\dfrac{\mu_0I}{2r}$: 0.63 to 0.73 µT ✓.
 
 ### Why not the others
-- **(A) 0.35** only one sin 30°. The great trap.
-- **(C)** takes endless wires (2 instead of 1). **(D)** no.
+- **(A) 0.35** is half: only one angle was counted. This is the main trap.
+- **(C) 1.20** is far too large. Even six **endless** wires at this distance would give only 1.39, and each side here is a short piece.
+- **(D) 2.08** is three times the right value.
 
 ```remember
-**Fence: a circle of radius 0.866 to 1 m gives $\dfrac{0.628}{r}$: 0.63 to 0.73.** ✓
+Polygon: number of sides × one side. Compare with a **circle**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.65, nat_max = 0.75, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92278,19 +95219,28 @@ armature current. To reduce the speed of the motor by 50%, the resistance in ohm
 ', '**Answer: (B) 10.75.**
 
 ### The idea
-Series motor: $T\propto I^2$. Load: $T\propto N^2$. So current goes just like speed: half and half.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+The load is of the fan type: $T \propto N^2$. Together: $I^2 \propto N^2$, so here the **current is proportional to the speed**.
 
 ### This question, step by step
-1. $I = 15$ A; $E_1 = 220-15 = 205$ V
-2. $E\propto IN$: a quarter: 51.25 V
-3. $\dfrac{168.75}{15} = 11.25$; minus 0.5: 10.75. Option **(B)**.
+1. Half of the speed: half of the current, $I_2 = 15$ A.
+2. At first: $E_1 = 220 - 30\times0.5 = 205$ V. (Armature and field are in series: 0.4 + 0.1.)
+3. $\dfrac{E_2}{E_1} = \dfrac{I_2N_2}{I_1N_1} = \dfrac12\times\dfrac12 = \dfrac14$. So $E_2 = 51.25$ V.
+4. All resistances together: $\dfrac{220 - 51.25}{15} = 11.25$ Ω.
+5. To add: $11.25 - 0.5 = $ **10.75 Ω**, option **(B)** (official range 9.5 to 12).
 
 ### Why not the others
-- **(C) 11.25** forgets the own 0.5. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 11.25** is the total. This is the main trap, the last subtraction is missing.
+- **(A) 3.42** keeps the current at 30 A: $\dfrac{220 - 102.5}{30} = 3.92$, minus 0.5. That would be a load with constant torque.
+- **(D) 13.67** is $205/15$: the first back emf over the new current.
 
 ```remember
-**In the series motor E falls twice: by speed and by current.**
+Three steps: **load law** → current, **E ∝ IN** → back emf, Ohm → resistance.
 ```
 ', 'READY', 'NAT', 9.5, 12, 3, 'OFFICIAL_KEY', 'gate2017-s1-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92299,19 +95249,28 @@ armature current. To reduce the speed of the motor by 50%, the resistance in ohm
 ', solution_md = '**Answer: (B) 10.75.**
 
 ### The idea
-Series motor: $T\propto I^2$. Load: $T\propto N^2$. So current goes just like speed: half and half.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+The load is of the fan type: $T \propto N^2$. Together: $I^2 \propto N^2$, so here the **current is proportional to the speed**.
 
 ### This question, step by step
-1. $I = 15$ A; $E_1 = 220-15 = 205$ V
-2. $E\propto IN$: a quarter: 51.25 V
-3. $\dfrac{168.75}{15} = 11.25$; minus 0.5: 10.75. Option **(B)**.
+1. Half of the speed: half of the current, $I_2 = 15$ A.
+2. At first: $E_1 = 220 - 30\times0.5 = 205$ V. (Armature and field are in series: 0.4 + 0.1.)
+3. $\dfrac{E_2}{E_1} = \dfrac{I_2N_2}{I_1N_1} = \dfrac12\times\dfrac12 = \dfrac14$. So $E_2 = 51.25$ V.
+4. All resistances together: $\dfrac{220 - 51.25}{15} = 11.25$ Ω.
+5. To add: $11.25 - 0.5 = $ **10.75 Ω**, option **(B)** (official range 9.5 to 12).
 
 ### Why not the others
-- **(C) 11.25** forgets the own 0.5. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 11.25** is the total. This is the main trap, the last subtraction is missing.
+- **(A) 3.42** keeps the current at 30 A: $\dfrac{220 - 102.5}{30} = 3.92$, minus 0.5. That would be a load with constant torque.
+- **(D) 13.67** is $205/15$: the first back emf over the new current.
 
 ```remember
-**In the series motor E falls twice: by speed and by current.**
+Three steps: **load law** → current, **E ∝ IN** → back emf, Ohm → resistance.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 12, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92340,19 +95299,26 @@ RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______
 ', '**Answer: (C) 625.1.**
 
 ### The idea
-Two loads with different angles: kVA must not be added. Add kW with kW and kVAR with kVAR.
+Two loads hang on the transformer, with different power factors. kVA with different angles must not be added like numbers. Split each into kW and kVAr, and add those.
 
 ### This question, step by step
-1. kW: $720+180 = 900$
-2. kVAR: $540+240 = 780$
-3. kVA: 1191; $\dfrac{1191}{\sqrt3\cdot1.1} = 625.1$ A. Option **(C)**.
+1. kW: $900\times0.8 + 300\times0.6 = 720 + 180 = 900$.
+2. kVAr: $900\times0.6 + 300\times0.8 = 540 + 240 = 780$.
+3. kVA: $\sqrt{900^2 + 780^2} = 1191$.
+4. Line current at 1.1 kV: $\dfrac{1191}{\sqrt3\times1.1} = $ **625.1 A**, option **(C)** (official range 620 to 630).
+
+### Check
+A bit less than $900 + 300 = 1200$ ✓. It must be less, since the two angles are different.
 
 ### Why not the others
-- **(D) 629.8** from 900 + 300 = 1200. The great trap.
-- **(A) 472.4** only the 900 kW. **(B)** no.
+- **(D) 629.8** adds 1200 kVA directly. This is the main trap. The difference is small here, because the angles are not far apart. But the range just includes it, so do not rely on such luck.
+- **(A) 472.4** counts only the first load, $\dfrac{900}{1.905}$.
+- **(B) 511.4** has no clear base.
+
+How the windings are connected (delta or star) plays no part. The question asks for the **line** current.
 
 ```remember
-**Three windings: the primary carries the sum of both, as arrows.**
+Two loads: **P + P, Q + Q**, then the root. Then ÷ (√3 V).
 ```
 ', 'READY', 'NAT', 620, 630, 2, 'OFFICIAL_KEY', 'gate2017-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92361,19 +95327,26 @@ RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______
 ', solution_md = '**Answer: (C) 625.1.**
 
 ### The idea
-Two loads with different angles: kVA must not be added. Add kW with kW and kVAR with kVAR.
+Two loads hang on the transformer, with different power factors. kVA with different angles must not be added like numbers. Split each into kW and kVAr, and add those.
 
 ### This question, step by step
-1. kW: $720+180 = 900$
-2. kVAR: $540+240 = 780$
-3. kVA: 1191; $\dfrac{1191}{\sqrt3\cdot1.1} = 625.1$ A. Option **(C)**.
+1. kW: $900\times0.8 + 300\times0.6 = 720 + 180 = 900$.
+2. kVAr: $900\times0.6 + 300\times0.8 = 540 + 240 = 780$.
+3. kVA: $\sqrt{900^2 + 780^2} = 1191$.
+4. Line current at 1.1 kV: $\dfrac{1191}{\sqrt3\times1.1} = $ **625.1 A**, option **(C)** (official range 620 to 630).
+
+### Check
+A bit less than $900 + 300 = 1200$ ✓. It must be less, since the two angles are different.
 
 ### Why not the others
-- **(D) 629.8** from 900 + 300 = 1200. The great trap.
-- **(A) 472.4** only the 900 kW. **(B)** no.
+- **(D) 629.8** adds 1200 kVA directly. This is the main trap. The difference is small here, because the angles are not far apart. But the range just includes it, so do not rely on such luck.
+- **(A) 472.4** counts only the first load, $\dfrac{900}{1.905}$.
+- **(B) 511.4** has no clear base.
+
+How the windings are connected (delta or star) plays no part. The question asks for the **line** current.
 
 ```remember
-**Three windings: the primary carries the sum of both, as arrows.**
+Two loads: **P + P, Q + Q**, then the root. Then ÷ (√3 V).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 620, nat_max = 630, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93051,17 +96024,32 @@ All look at the centre. When you sit at a table and look at the centre, your lef
 ', '**Answer: (C) $0.7^k$.**
 
 ### The idea
-7 digits allowed out of 10, each time.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-Option **(C)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+Each digit is a small draw of its own, from ten digits.
+
+### This question, step by step
+1. Forbidden: 0, 5, 9. Allowed: 7 of 10. Chance for one digit: 0.7.
+2. All k digits must be allowed: $0.7\times0.7\times\cdots = $ **0.7ᵏ**, option **(C)**.
+
+### Check
+With k = 1: 0.7 ✓. With more digits the chance falls. For k = 10 it is only 0.028.
 
 ### Why not the others
-- **(A)** the forbidden ones. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $0.3^k$ is the chance that **all** digits are forbidden ones. This is the main trap. The opposite of "none" is not "all" but "at least one".
+- **(B)** $0.6^k$ removes four digits.
+- **(D)** $0.9^k$ removes only one.
+
+And the first digit? A number does not begin with 0. If one is strict, the first digit has 9 possibilities, and 7 of them are allowed: $\frac79$. The paper does not think of this and takes all digits as free. No option fits the strict way, so do not worry.
+
+"At least one of the digits 0, 5, 9" would have the chance $1 - 0.7^k$.
 
 ```remember
-**Each place by itself: multiply.** (The first digit is treated like the others.)
+"None of them" for k draws: **(one draw)ᵏ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93069,17 +96057,32 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) $0.7^k$.**
 
 ### The idea
-7 digits allowed out of 10, each time.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-Option **(C)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+Each digit is a small draw of its own, from ten digits.
+
+### This question, step by step
+1. Forbidden: 0, 5, 9. Allowed: 7 of 10. Chance for one digit: 0.7.
+2. All k digits must be allowed: $0.7\times0.7\times\cdots = $ **0.7ᵏ**, option **(C)**.
+
+### Check
+With k = 1: 0.7 ✓. With more digits the chance falls. For k = 10 it is only 0.028.
 
 ### Why not the others
-- **(A)** the forbidden ones. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $0.3^k$ is the chance that **all** digits are forbidden ones. This is the main trap. The opposite of "none" is not "all" but "at least one".
+- **(B)** $0.6^k$ removes four digits.
+- **(D)** $0.9^k$ removes only one.
+
+And the first digit? A number does not begin with 0. If one is strict, the first digit has 9 possibilities, and 7 of them are allowed: $\frac79$. The paper does not think of this and takes all digits as free. No option fits the strict way, so do not worry.
+
+"At least one of the digits 0, 5, 9" would have the chance $1 - 0.7^k$.
 
 ```remember
-**Each place by itself: multiply.** (The first digit is treated like the others.)
+"None of them" for k draws: **(one draw)ᵏ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93240,16 +96243,26 @@ can they choose the shirts so that no one has a shirt with a colour he or she di
 ', '**Answer: (D) 14.**
 
 ### The idea
-All ways minus the bad ones; what was taken away twice, give back once.
+Counting the good ways directly is awkward. The bad ways are easier. So: all − bad. But be careful with the ways that are bad **twice**. They must be taken off only once.
 
-### This question
-$24-6-6+2 = 14$. Option **(D)**.
+### This question, step by step
+1. All ways to give 4 shirts to 4 people: $4! = 24$.
+2. Arun has red: the other three are free, $3! = 6$.
+3. Shweta has white: also 6.
+4. Both at the same time: $2! = 2$. These are contained in both sixes.
+5. Bad: $6 + 6 - 2 = 10$.
+6. Good: $24 - 10 = $ **14**, option **(D)**.
+
+### Check
+Directly: Arun has 3 choices. If he takes white (1 way), Shweta has 3 left: $3\times2 = 6$. If he takes pink or blue (2 ways), Shweta has 2 (not white): $2\times2\times2 = 8$. Together 14 ✓.
 
 ### Why not the others
-12 (without the +2) is the great trap, not listed. **(B)** only one taken away. **(A)**, **(C)** no.
+- $24 - 12 = 12$ forgets the double cases. This is the main trap, though it is not offered.
+- **(B) 18** takes off only one of the two dislikes.
+- **(A) 21** and **(C) 16** have no clear base.
 
 ```remember
-**Not A and not B: all − A − B + both.**
+Bad A + bad B − **both**. Then all − bad.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93258,16 +96271,26 @@ can they choose the shirts so that no one has a shirt with a colour he or she di
 ', solution_md = '**Answer: (D) 14.**
 
 ### The idea
-All ways minus the bad ones; what was taken away twice, give back once.
+Counting the good ways directly is awkward. The bad ways are easier. So: all − bad. But be careful with the ways that are bad **twice**. They must be taken off only once.
 
-### This question
-$24-6-6+2 = 14$. Option **(D)**.
+### This question, step by step
+1. All ways to give 4 shirts to 4 people: $4! = 24$.
+2. Arun has red: the other three are free, $3! = 6$.
+3. Shweta has white: also 6.
+4. Both at the same time: $2! = 2$. These are contained in both sixes.
+5. Bad: $6 + 6 - 2 = 10$.
+6. Good: $24 - 10 = $ **14**, option **(D)**.
+
+### Check
+Directly: Arun has 3 choices. If he takes white (1 way), Shweta has 3 left: $3\times2 = 6$. If he takes pink or blue (2 ways), Shweta has 2 (not white): $2\times2\times2 = 8$. Together 14 ✓.
 
 ### Why not the others
-12 (without the +2) is the great trap, not listed. **(B)** only one taken away. **(A)**, **(C)** no.
+- $24 - 12 = 12$ forgets the double cases. This is the main trap, though it is not offered.
+- **(B) 18** takes off only one of the two dislikes.
+- **(A) 21** and **(C) 16** have no clear base.
 
 ```remember
-**Not A and not B: all − A − B + both.**
+Bad A + bad B − **both**. Then all − bad.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93900,17 +96923,29 @@ the machine, the current drawn by the motor from the 220 V supply is
 ', '**Answer: (B) 30 A.**
 
 ### The idea
-Torque × speed = electric power in the rotor = $E\cdot I$. And with 0.02 Ω, $E$ is nearly 220 V.
+The torque and the speed give the mechanical power. In the motor this power is made electrically by back emf times current. With no rotational losses both are equal:
 
-### This question
-$\dfrac{70\cdot94.2}{220} = 30$ A. Option **(B)**.
+```formula
+$$E\,I_a = T\,\omega$$
+```
+
+### This question, step by step
+1. $\omega = \dfrac{2\pi\times900}{60} = 94.25$ rad/s.
+2. $T\omega = 70\times94.25 = 6597$ W.
+3. The armature has only 0.02 Ω. The drop is less than 1 V. So $E \approx 220$ V.
+4. $I_a = \dfrac{6597}{220} = $ **30 A**, option **(B)**.
+
+### Check
+Drop: $30\times0.02 = 0.6$ V. $E = 219.4$ V, and $6597/219.4 = 30.07$ A ✓.
 
 ### Why not the others
-- 45 A from the 10 kW would be the trap: it is not running at rated load.
-- **(A)**, **(C)**, **(D)** slips.
+- The rated power would give $10\,000/220 = 45$ A. That is not offered, but many try it. The motor is not fully loaded here: it gives only 6.6 kW.
+- **(D) 4.84**, **(C) 22** and **(A) 34.2** belong to other powers: 1.06, 4.8 and 7.5 kW. None of them fits 70 N·m at 900 rpm.
+
+Without a calculator: $900$ rpm is $30\pi$ rad/s, so $\dfrac{70\times94}{220} \approx \dfrac{6600}{220} = 30$.
 
 ```remember
-**The rating plate says what it can, not what it does.**
+Small resistance: take $E \approx V$, then check. **Tω = E·I**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93919,17 +96954,29 @@ the machine, the current drawn by the motor from the 220 V supply is
 ', solution_md = '**Answer: (B) 30 A.**
 
 ### The idea
-Torque × speed = electric power in the rotor = $E\cdot I$. And with 0.02 Ω, $E$ is nearly 220 V.
+The torque and the speed give the mechanical power. In the motor this power is made electrically by back emf times current. With no rotational losses both are equal:
 
-### This question
-$\dfrac{70\cdot94.2}{220} = 30$ A. Option **(B)**.
+```formula
+$$E\,I_a = T\,\omega$$
+```
+
+### This question, step by step
+1. $\omega = \dfrac{2\pi\times900}{60} = 94.25$ rad/s.
+2. $T\omega = 70\times94.25 = 6597$ W.
+3. The armature has only 0.02 Ω. The drop is less than 1 V. So $E \approx 220$ V.
+4. $I_a = \dfrac{6597}{220} = $ **30 A**, option **(B)**.
+
+### Check
+Drop: $30\times0.02 = 0.6$ V. $E = 219.4$ V, and $6597/219.4 = 30.07$ A ✓.
 
 ### Why not the others
-- 45 A from the 10 kW would be the trap: it is not running at rated load.
-- **(A)**, **(C)**, **(D)** slips.
+- The rated power would give $10\,000/220 = 45$ A. That is not offered, but many try it. The motor is not fully loaded here: it gives only 6.6 kW.
+- **(D) 4.84**, **(C) 22** and **(A) 34.2** belong to other powers: 1.06, 4.8 and 7.5 kW. None of them fits 70 N·m at 900 rpm.
+
+Without a calculator: $900$ rpm is $30\pi$ rad/s, so $\dfrac{70\times94}{220} \approx \dfrac{6600}{220} = 30$.
 
 ```remember
-**The rating plate says what it can, not what it does.**
+Small resistance: take $E \approx V$, then check. **Tω = E·I**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -94429,19 +97476,26 @@ Three branches meet at a. Turn the current source into a voltage source, then Mi
 ', '**Answer: (C) 1242.**
 
 ### The idea
-Speed ∝ back EMF. Here one goes from full load **up** to no load.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+Here we go from full load to no load. The current gets smaller, so the drop gets smaller, so the back emf and the speed **rise**.
 
 ### This question, step by step
-1. Field 0.5 A
-2. No load: 1.5 A: 118.8 V. Full load: 6.5 A: 114.8 V
-3. $1200\cdot\dfrac{118.8}{114.8} = 1242$. Option **(C)**.
+1. Field: $120/240 = 0.5$ A. It is the same in both cases.
+2. No load: $I_a = 2 - 0.5 = 1.5$ A. $E_0 = 120 - 1.5\times0.8 = 118.8$ V.
+3. Full load: $I_a = 7 - 0.5 = 6.5$ A. $E = 120 - 6.5\times0.8 = 114.8$ V.
+4. $N_0 = 1200\times\dfrac{118.8}{114.8} = $ **1242 rpm**, option **(C)** (official range 1235 to 1250).
+
+### Check
+The emf rises by 4 V of 115, that is 3.5%. $1200\times1.035 = 1242$ ✓.
 
 ### Why not the others
-- **(A)** upside down. The great trap.
-- **(D)** compares with 120 V. **(B)** no.
+- **(D) 1254** is $1200\times120/114.8$: it takes the no-load current as zero. This is the main trap. Here the no-load current is given, so use it.
+- **(A) 1160** is the ratio upside down. A motor without load must be **faster**.
+- **(B) 1200** neglects the drop.
 
 ```remember
-**No load is always the faster one.** That strikes out half.
+No load: always a bit **faster** than full load. Use this as a check.
 ```
 ', 'READY', 'NAT', 1235, 1250, 2, 'OFFICIAL_KEY', 'gate2017-s2-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -94449,19 +97503,26 @@ Speed ∝ back EMF. Here one goes from full load **up** to no load.
 ', solution_md = '**Answer: (C) 1242.**
 
 ### The idea
-Speed ∝ back EMF. Here one goes from full load **up** to no load.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+Here we go from full load to no load. The current gets smaller, so the drop gets smaller, so the back emf and the speed **rise**.
 
 ### This question, step by step
-1. Field 0.5 A
-2. No load: 1.5 A: 118.8 V. Full load: 6.5 A: 114.8 V
-3. $1200\cdot\dfrac{118.8}{114.8} = 1242$. Option **(C)**.
+1. Field: $120/240 = 0.5$ A. It is the same in both cases.
+2. No load: $I_a = 2 - 0.5 = 1.5$ A. $E_0 = 120 - 1.5\times0.8 = 118.8$ V.
+3. Full load: $I_a = 7 - 0.5 = 6.5$ A. $E = 120 - 6.5\times0.8 = 114.8$ V.
+4. $N_0 = 1200\times\dfrac{118.8}{114.8} = $ **1242 rpm**, option **(C)** (official range 1235 to 1250).
+
+### Check
+The emf rises by 4 V of 115, that is 3.5%. $1200\times1.035 = 1242$ ✓.
 
 ### Why not the others
-- **(A)** upside down. The great trap.
-- **(D)** compares with 120 V. **(B)** no.
+- **(D) 1254** is $1200\times120/114.8$: it takes the no-load current as zero. This is the main trap. Here the no-load current is given, so use it.
+- **(A) 1160** is the ratio upside down. A motor without load must be **faster**.
+- **(B) 1200** neglects the drop.
 
 ```remember
-**No load is always the faster one.** That strikes out half.
+No load: always a bit **faster** than full load. Use this as a check.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1235, nat_max = 1250, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -94611,18 +97672,31 @@ Same field: 5 A gives rated current in short circuit and 360 V open. So at rated
 ', '**Answer: (B) 37.9.**
 
 ### The idea
-The turns ratio 5:1 stands between the **phase** voltages. In the star that is line ÷ √3, in the delta it is the line voltage itself.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
 
 ### This question, step by step
-1. $\dfrac{3300}{\sqrt3} = 1905$ V; ÷ 5: 381 V
-2. $\dfrac{25\,000}{\sqrt3\cdot381} = 37.9$ A. Option **(B)**.
+1. Primary star: winding voltage $\dfrac{3300}{\sqrt3} = 1905$ V.
+2. Ratio 5 : 1: secondary winding voltage $\dfrac{1905}{5} = 381$ V.
+3. Secondary delta: the line voltage is also 381 V.
+4. Line current: $\dfrac{25\,000}{\sqrt3\times381} = $ **37.9 A**, option **(B)** (official range 37 to 39).
+
+### Check
+Another way: primary line current $\dfrac{25\,000}{\sqrt3\times3300} = 4.37$ A, also in the winding. Secondary winding: $5\times4.37 = 21.9$ A. Line: $21.9\times\sqrt3 = 37.9$ ✓.
 
 ### Why not the others
-- **(A) 21.9** the current in one winding. The great trap: *line* current.
-- **(C)** without √3. **(D)** no.
+- **(A) 21.9** is the current **in** the delta winding. This is the main trap, the last √3 is missing.
+- **(C) 65.6** has one √3 too many: $37.9\times\sqrt3$. 
+- **(D) 113.6** has two too many.
+
+All four options differ just by factors of √3. So the whole question is about star and delta.
 
 ```remember
-**Delta: line current = √3 × winding current.** 21.9·1.732 = 37.9.
+Star: ÷√3 for the **voltage**. Delta: ×√3 for the **current**.
 ```
 ', 'READY', 'NAT', 37, 39, 2, 'OFFICIAL_KEY', 'gate2017-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -94630,18 +97704,31 @@ The turns ratio 5:1 stands between the **phase** voltages. In the star that is l
 ', solution_md = '**Answer: (B) 37.9.**
 
 ### The idea
-The turns ratio 5:1 stands between the **phase** voltages. In the star that is line ÷ √3, in the delta it is the line voltage itself.
+Two rules to keep apart:
+
+- **Star**: line voltage = √3 × winding voltage. Line current = winding current.
+- **Delta**: line voltage = winding voltage. Line current = √3 × winding current.
+
+The **turns ratio** always compares the voltages of the **windings**.
 
 ### This question, step by step
-1. $\dfrac{3300}{\sqrt3} = 1905$ V; ÷ 5: 381 V
-2. $\dfrac{25\,000}{\sqrt3\cdot381} = 37.9$ A. Option **(B)**.
+1. Primary star: winding voltage $\dfrac{3300}{\sqrt3} = 1905$ V.
+2. Ratio 5 : 1: secondary winding voltage $\dfrac{1905}{5} = 381$ V.
+3. Secondary delta: the line voltage is also 381 V.
+4. Line current: $\dfrac{25\,000}{\sqrt3\times381} = $ **37.9 A**, option **(B)** (official range 37 to 39).
+
+### Check
+Another way: primary line current $\dfrac{25\,000}{\sqrt3\times3300} = 4.37$ A, also in the winding. Secondary winding: $5\times4.37 = 21.9$ A. Line: $21.9\times\sqrt3 = 37.9$ ✓.
 
 ### Why not the others
-- **(A) 21.9** the current in one winding. The great trap: *line* current.
-- **(C)** without √3. **(D)** no.
+- **(A) 21.9** is the current **in** the delta winding. This is the main trap, the last √3 is missing.
+- **(C) 65.6** has one √3 too many: $37.9\times\sqrt3$. 
+- **(D) 113.6** has two too many.
+
+All four options differ just by factors of √3. So the whole question is about star and delta.
 
 ```remember
-**Delta: line current = √3 × winding current.** 21.9·1.732 = 37.9.
+Star: ÷√3 for the **voltage**. Delta: ×√3 for the **current**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 37, nat_max = 39, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -94801,17 +97888,34 @@ The minimum number of clock cycles after which the output Z would again become z
 ', '**Answer: (C) 6.**
 
 ### The idea
-Upper: a ring, round of 3. Lower: Johnson, round of 6. They meet again at the common multiple, if not before.
+Z = 0 means: both registers show **the same** word. So follow both and wait until they meet.
 
-### This question
-Lower: 100, 110, 111, 011, 001, 000. At step 3: 100 and 011: no. First at 6. Option **(C)**.
+- The upper one is a **ring counter**: the last bit goes back as it is. A single 1 runs in a circle: 3 states.
+- The lower one is a **Johnson counter**: the last bit goes back upside down: $2\times3 = 6$ states.
+
+### This question, step by step
+| Pulse | Ring | Johnson | equal? |
+|---|---|---|---|
+| 0 | 100 | 100 | yes |
+| 1 | 010 | 110 | no |
+| 2 | 001 | 111 | no |
+| 3 | 100 | 011 | no |
+| 4 | 010 | 001 | no |
+| 5 | 001 | 000 | no |
+| 6 | 100 | 100 | **yes** |
+
+After **6** pulses, option **(C)**.
+
+### Check
+The smallest common multiple of 3 and 6 is 6 ✓. At that moment both are back at the start. The table shows that they do not meet earlier.
 
 ### Why not the others
-- **(A) 3** only the ring is back. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 3** is the main trap: the ring is back at the start, but the Johnson counter shows 011.
+- **(D) 9** adds the lengths.
+- **(B) 4** is a slip in the table.
 
 ```remember
-**n flip-flops: ring n states, Johnson 2n.**
+Ring: **n** states. Johnson: **2n**. Both together: common multiple, but check for an earlier meeting.
 ```
 ', 'READY', 'NAT', 6, 6, 3, 'OFFICIAL_KEY', 'gate2017-s2-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -94823,17 +97927,34 @@ The minimum number of clock cycles after which the output Z would again become z
 ', solution_md = '**Answer: (C) 6.**
 
 ### The idea
-Upper: a ring, round of 3. Lower: Johnson, round of 6. They meet again at the common multiple, if not before.
+Z = 0 means: both registers show **the same** word. So follow both and wait until they meet.
 
-### This question
-Lower: 100, 110, 111, 011, 001, 000. At step 3: 100 and 011: no. First at 6. Option **(C)**.
+- The upper one is a **ring counter**: the last bit goes back as it is. A single 1 runs in a circle: 3 states.
+- The lower one is a **Johnson counter**: the last bit goes back upside down: $2\times3 = 6$ states.
+
+### This question, step by step
+| Pulse | Ring | Johnson | equal? |
+|---|---|---|---|
+| 0 | 100 | 100 | yes |
+| 1 | 010 | 110 | no |
+| 2 | 001 | 111 | no |
+| 3 | 100 | 011 | no |
+| 4 | 010 | 001 | no |
+| 5 | 001 | 000 | no |
+| 6 | 100 | 100 | **yes** |
+
+After **6** pulses, option **(C)**.
+
+### Check
+The smallest common multiple of 3 and 6 is 6 ✓. At that moment both are back at the start. The table shows that they do not meet earlier.
 
 ### Why not the others
-- **(A) 3** only the ring is back. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 3** is the main trap: the ring is back at the start, but the Johnson counter shows 011.
+- **(D) 9** adds the lengths.
+- **(B) 4** is a slip in the table.
 
 ```remember
-**n flip-flops: ring n states, Johnson 2n.**
+Ring: **n** states. Johnson: **2n**. Both together: common multiple, but check for an earlier meeting.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95047,18 +98168,34 @@ the power factor of the load is ________.
 ', '**Answer: (C) 0.80.**
 
 ### The idea
-P is known, so the useful part of the current is known. The rest of the drop tells the reactive part.
+A current through a line loses voltage on R and on X. The two parts do not simply add, because they stand at right angles. But for the size of the voltage at the load end, a good approximation is
+
+```formula
+$$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
+```
+
+In words: the active current loses voltage on R, the reactive current on X.
+
+Here we know the drop and look for the power factor. The active current follows from the power. The reactive current must then explain the rest of the drop.
 
 ### This question, step by step
-1. Per phase 1 MW at 10 kV: $I\cos\phi = 100$ A
-2. Drop $\dfrac{17.87-17.32}{\sqrt3} = 317$ V $= 25+392\tan\phi$
-3. $\tan\phi = 0.745$: 0.80. Option **(C)**.
+1. Per phase: load $\dfrac{17.32}{\sqrt3} = 10$ kV, generator $\dfrac{17.87}{\sqrt3} = 10.317$ kV. Drop: 317 V.
+2. Power per phase: 1 MW at 10 kV. So $I\cos\phi = 100$ A.
+3. This loses on R: $100\times0.25 = 25$ V.
+4. The rest, 292 V, falls on X: $I\sin\phi = \dfrac{292}{3.925} = 74.4$ A.
+5. $\tan\phi = \dfrac{74.4}{100} = 0.744$, so $\cos\phi = $ **0.80**, option **(C)** (official range 0.75 to 0.85).
+
+### Check
+100, 75, 125: the 3-4-5 triangle, $\cos\phi = 0.8$ ✓.
 
 ### Why not the others
-Forgetting √3 (550 V) gives about 0.6: **(A)**, the great trap. **(B)**, **(D)** no.
+- **(D) 0.95** and **(B) 0.71** would mean a reactive current of 33 or 99 A. The drop would be 154 or 414 V.
+- **(A) 0.60** has 133 A: it exchanges sine and cosine. This is the main trap.
+
+The strange number 17.32 is $10\sqrt3$. When you see it, go to the phase values at once.
 
 ```remember
-**ΔV ≈ (RP + XQ) ÷ V.**
+P gives **I cos φ**, the drop gives **I sin φ**, together they give the angle.
 ```
 ', 'READY', 'NAT', 0.75, 0.85, 3, 'OFFICIAL_KEY', 'gate2017-s2-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95067,18 +98204,34 @@ the power factor of the load is ________.
 ', solution_md = '**Answer: (C) 0.80.**
 
 ### The idea
-P is known, so the useful part of the current is known. The rest of the drop tells the reactive part.
+A current through a line loses voltage on R and on X. The two parts do not simply add, because they stand at right angles. But for the size of the voltage at the load end, a good approximation is
+
+```formula
+$$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
+```
+
+In words: the active current loses voltage on R, the reactive current on X.
+
+Here we know the drop and look for the power factor. The active current follows from the power. The reactive current must then explain the rest of the drop.
 
 ### This question, step by step
-1. Per phase 1 MW at 10 kV: $I\cos\phi = 100$ A
-2. Drop $\dfrac{17.87-17.32}{\sqrt3} = 317$ V $= 25+392\tan\phi$
-3. $\tan\phi = 0.745$: 0.80. Option **(C)**.
+1. Per phase: load $\dfrac{17.32}{\sqrt3} = 10$ kV, generator $\dfrac{17.87}{\sqrt3} = 10.317$ kV. Drop: 317 V.
+2. Power per phase: 1 MW at 10 kV. So $I\cos\phi = 100$ A.
+3. This loses on R: $100\times0.25 = 25$ V.
+4. The rest, 292 V, falls on X: $I\sin\phi = \dfrac{292}{3.925} = 74.4$ A.
+5. $\tan\phi = \dfrac{74.4}{100} = 0.744$, so $\cos\phi = $ **0.80**, option **(C)** (official range 0.75 to 0.85).
+
+### Check
+100, 75, 125: the 3-4-5 triangle, $\cos\phi = 0.8$ ✓.
 
 ### Why not the others
-Forgetting √3 (550 V) gives about 0.6: **(A)**, the great trap. **(B)**, **(D)** no.
+- **(D) 0.95** and **(B) 0.71** would mean a reactive current of 33 or 99 A. The drop would be 154 or 414 V.
+- **(A) 0.60** has 133 A: it exchanges sine and cosine. This is the main trap.
+
+The strange number 17.32 is $10\sqrt3$. When you see it, go to the phase values at once.
 
 ```remember
-**ΔV ≈ (RP + XQ) ÷ V.**
+P gives **I cos φ**, the drop gives **I sin φ**, together they give the angle.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.85, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95535,16 +98688,32 @@ West = left, East = right. **Join the pieces by the letter that is in both.** Fo
 ', '**Answer: (D) 4/15.**
 
 ### The idea
-Good pairs ÷ all pairs.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-$\dfrac{3+6+3}{45} = \dfrac{4}{15}$. Option **(D)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+The order of the two socks does not matter. So count pairs, above and below in the same way.
+
+### This question, step by step
+1. 10 socks. All pairs: $\dfrac{10\times9}{2} = 45$.
+2. Two red: $\dfrac{3\times2}{2} = 3$. Two green: $\dfrac{4\times3}{2} = 6$. Two blue: 3.
+3. Same colour: $3 + 6 + 3 = 12$.
+4. $P = \dfrac{12}{45} = $ **4/15**, option **(D)**.
+
+### Check
+One after the other: $\dfrac{3}{10}\times\dfrac29 + \dfrac{4}{10}\times\dfrac39 + \dfrac{3}{10}\times\dfrac29 = \dfrac{6 + 12 + 6}{90} = \dfrac{24}{90} = \dfrac{4}{15}$ ✓.
 
 ### Why not the others
-- **(A)**, **(B)**, **(C)** miscounted; the great trap: ⁴C₂ is 6, not 4.
+- If the first sock is put back, one gets $\dfrac{9 + 16 + 9}{100} = 0.34$. This is the main trap in such questions. The second sock comes from the remaining **nine**.
+- **(A) 1/5** is $\dfrac{9}{45}$, **(C) 1/4** is about 11 of 45. Such values come from missing one colour or a slip.
+- **(B) 7/30** has no base.
 
 ```remember
-ⁿC₂ = n(n − 1)/2.
+Pairs from n things: **n(n−1)/2**. Add over the colours.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95552,16 +98721,32 @@ $\dfrac{3+6+3}{45} = \dfrac{4}{15}$. Option **(D)**.
 ', solution_md = '**Answer: (D) 4/15.**
 
 ### The idea
-Good pairs ÷ all pairs.
+Probability is a simple share, as long as all cases are equally likely:
 
-### This question
-$\dfrac{3+6+3}{45} = \dfrac{4}{15}$. Option **(D)**.
+```formula
+$$P = \frac{\text{good cases}}{\text{all cases}}$$
+```
+
+So the whole art is counting: first all cases, then the good ones, both in the **same** way.
+
+The order of the two socks does not matter. So count pairs, above and below in the same way.
+
+### This question, step by step
+1. 10 socks. All pairs: $\dfrac{10\times9}{2} = 45$.
+2. Two red: $\dfrac{3\times2}{2} = 3$. Two green: $\dfrac{4\times3}{2} = 6$. Two blue: 3.
+3. Same colour: $3 + 6 + 3 = 12$.
+4. $P = \dfrac{12}{45} = $ **4/15**, option **(D)**.
+
+### Check
+One after the other: $\dfrac{3}{10}\times\dfrac29 + \dfrac{4}{10}\times\dfrac39 + \dfrac{3}{10}\times\dfrac29 = \dfrac{6 + 12 + 6}{90} = \dfrac{24}{90} = \dfrac{4}{15}$ ✓.
 
 ### Why not the others
-- **(A)**, **(B)**, **(C)** miscounted; the great trap: ⁴C₂ is 6, not 4.
+- If the first sock is put back, one gets $\dfrac{9 + 16 + 9}{100} = 0.34$. This is the main trap in such questions. The second sock comes from the remaining **nine**.
+- **(A) 1/5** is $\dfrac{9}{45}$, **(C) 1/4** is about 11 of 45. Such values come from missing one colour or a slip.
+- **(B) 7/30** has no base.
 
 ```remember
-ⁿC₂ = n(n − 1)/2.
+Pairs from n things: **n(n−1)/2**. Add over the colours.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95931,19 +99116,30 @@ $Q_{G2}$, and line reactive power loss ($Q_{loss}$) respectively are
 ', '**Answer: (C) 6.34, 11.34, 2.68.**
 
 ### The idea
-P over the line gives the angle. With equal voltages both ends feed the same Q into the line; the sum is its loss.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+When both voltages are equal, the line is like a coil that is fed from both ends. Each end sends in the same reactive power. Both together are the "loss" in the line.
 
 ### This question, step by step
-1. $5 = 10\sin\delta$: 30°
-2. Each end: $\dfrac{1-0.866}{0.1} = 1.34$; loss 2.68
-3. $5+1.34$ and $10+1.34$. Option **(C)**.
+1. Bus 1 makes 20 and needs 15. So 5 per unit flow through the line.
+2. $\dfrac{1\times1}{0.1}\sin\delta = 5$, so $\sin\delta = 0.5$ and $\delta = 30^\circ$.
+3. Reactive power into the line from each end: $\dfrac{1 - \cos30^\circ}{0.1} = \dfrac{0.134}{0.1} = 1.34$.
+4. Loss in the line: $2\times1.34 = 2.68$.
+5. $Q_{G1} = 5 + 1.34 = 6.34$. $Q_{G2} = 10 + 1.34 = 11.34$. Option **(C)**.
+
+### Check
+Balance: made $6.34 + 11.34 = 17.68$. Needed $5 + 10 = 15$. The difference 2.68 is the loss ✓.
 
 ### Why not the others
-- **(A)** all from one end. The great trap.
-- **(B)**, **(D)** half the loss.
+- **(B)** lets only generator 1 feed the line. The loss of 1.34 is then half.
+- **(A)** lets only generator 2 do it all. Both are traps, since each of them has a correct balance. But with equal voltages the two ends **share equally**.
+- **(D)** has the same mistake, with 1.34 on the other side.
 
 ```remember
-**Equal voltages: the line drinks from both ends equally.** Check: 6.34 + 11.34 = 15 + 2.68 ✓.
+Equal voltages: each end gives **half** of the line''s reactive loss.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95954,19 +99150,30 @@ $Q_{G2}$, and line reactive power loss ($Q_{loss}$) respectively are
 ', solution_md = '**Answer: (C) 6.34, 11.34, 2.68.**
 
 ### The idea
-P over the line gives the angle. With equal voltages both ends feed the same Q into the line; the sum is its loss.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+When both voltages are equal, the line is like a coil that is fed from both ends. Each end sends in the same reactive power. Both together are the "loss" in the line.
 
 ### This question, step by step
-1. $5 = 10\sin\delta$: 30°
-2. Each end: $\dfrac{1-0.866}{0.1} = 1.34$; loss 2.68
-3. $5+1.34$ and $10+1.34$. Option **(C)**.
+1. Bus 1 makes 20 and needs 15. So 5 per unit flow through the line.
+2. $\dfrac{1\times1}{0.1}\sin\delta = 5$, so $\sin\delta = 0.5$ and $\delta = 30^\circ$.
+3. Reactive power into the line from each end: $\dfrac{1 - \cos30^\circ}{0.1} = \dfrac{0.134}{0.1} = 1.34$.
+4. Loss in the line: $2\times1.34 = 2.68$.
+5. $Q_{G1} = 5 + 1.34 = 6.34$. $Q_{G2} = 10 + 1.34 = 11.34$. Option **(C)**.
+
+### Check
+Balance: made $6.34 + 11.34 = 17.68$. Needed $5 + 10 = 15$. The difference 2.68 is the loss ✓.
 
 ### Why not the others
-- **(A)** all from one end. The great trap.
-- **(B)**, **(D)** half the loss.
+- **(B)** lets only generator 1 feed the line. The loss of 1.34 is then half.
+- **(A)** lets only generator 2 do it all. Both are traps, since each of them has a correct balance. But with equal voltages the two ends **share equally**.
+- **(D)** has the same mistake, with 1.34 on the other side.
 
 ```remember
-**Equal voltages: the line drinks from both ends equally.** Check: 6.34 + 11.34 = 15 + 2.68 ✓.
+Equal voltages: each end gives **half** of the line''s reactive loss.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96409,40 +99616,66 @@ Routh counts the roots on the **right** by changes of sign. Here a whole row bec
     VALUES (subj, tid, 'Which one of the following statements is true about the digital circuit shown in the figure', 'Which one of the following statements is true about the digital circuit shown in the figure
 
 ![Three D flip-flops in a chain with common clock fIN. The outputs of the second and third flip-flops go to a NAND gate, and its output goes to the first D. fOUT is the third output](fig:q-gate2018-q36)
-', '**Answer: (B) dividing the input frequency by 5.**
+', '**Answer: (B) It can be used for dividing the input frequency by 5.**
 
 ### The idea
-Write the states; then also check that the unused ones find their way in.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-100 → 110 → 111 → 011 → 001 → 100: 5. And 000 → 100, 010 → 101 → 110: they come in. Option **(B)**.
+Rules from the figure: the first D gets the NAND of $Q_2$ and $Q_3$. The other two only take over from the left neighbour.
+
+### This question, step by step
+| $Q_1Q_2Q_3$ | NAND of $Q_2, Q_3$ | next |
+|---|---|---|
+| 100 | 1 | 110 |
+| 110 | 1 | 111 |
+| 111 | 0 | 011 |
+| 011 | 0 | 001 |
+| 001 | 1 | 100 |
+
+1. A round of **5** states. So the output repeats after 5 pulses: divide by 5.
+2. What about the three other states? 000 → 100, 010 → 101 → 110. All fall into the same round.
+3. Option **(B)**.
 
 ### Why not the others
-- **(D)** if they had their own circle. The great trap: check it.
-- **(A)**, **(C)** no.
+- **(D)** "disjoint cycles" is the main trap. A counter would be unreliable if it could get into a second round and stay there. So one must test the unused states. Here they all lead into the right one: the counter starts by itself.
+- **(C) 7** would be a register with an XOR in the feedback.
+- **(A) 3** is just the number of flip-flops.
 
 ```remember
-**An odd Johnson counter: 2n − 1.**
+Follow the round **and** test the unused states.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is true about the digital circuit shown in the figure'), stem_md = 'Which one of the following statements is true about the digital circuit shown in the figure
 
 ![Three D flip-flops in a chain with common clock fIN. The outputs of the second and third flip-flops go to a NAND gate, and its output goes to the first D. fOUT is the third output](fig:q-gate2018-q36)
-', solution_md = '**Answer: (B) dividing the input frequency by 5.**
+', solution_md = '**Answer: (B) It can be used for dividing the input frequency by 5.**
 
 ### The idea
-Write the states; then also check that the unused ones find their way in.
+In a **synchronous** circuit all flip-flops look at their inputs at the same moment, just before the clock edge, and then change together. So always work with the **old** values. The safest way is a small table, line by line.
 
-### This question
-100 → 110 → 111 → 011 → 001 → 100: 5. And 000 → 100, 010 → 101 → 110: they come in. Option **(B)**.
+Rules from the figure: the first D gets the NAND of $Q_2$ and $Q_3$. The other two only take over from the left neighbour.
+
+### This question, step by step
+| $Q_1Q_2Q_3$ | NAND of $Q_2, Q_3$ | next |
+|---|---|---|
+| 100 | 1 | 110 |
+| 110 | 1 | 111 |
+| 111 | 0 | 011 |
+| 011 | 0 | 001 |
+| 001 | 1 | 100 |
+
+1. A round of **5** states. So the output repeats after 5 pulses: divide by 5.
+2. What about the three other states? 000 → 100, 010 → 101 → 110. All fall into the same round.
+3. Option **(B)**.
 
 ### Why not the others
-- **(D)** if they had their own circle. The great trap: check it.
-- **(A)**, **(C)** no.
+- **(D)** "disjoint cycles" is the main trap. A counter would be unreliable if it could get into a second round and stay there. So one must test the unused states. Here they all lead into the right one: the counter starts by itself.
+- **(C) 7** would be a register with an XOR in the feedback.
+- **(A) 3** is just the number of flip-flops.
 
 ```remember
-**An odd Johnson counter: 2n − 1.**
+Follow the round **and** test the unused states.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -96761,18 +99994,32 @@ A limit to remember: even a slab of metal could give at most 120 pF.
 ', '**Answer: (C) 8.0.**
 
 ### The idea
-The picture settles at 0.8, not at 1. This gap tells the gain at DC.
+The curve tells two things: how it swings, and where it comes to rest. For K only the **rest value** is needed. For unity feedback it is
+
+```formula
+$$y(\infty) = \frac{K_p}{1 + K_p} \qquad K_p = G(0)$$
+```
+
+There is no integrator in the loop. So the output does not reach 1. An error stays.
 
 ### This question, step by step
-1. $\dfrac{K_p}{1+K_p} = 0.8\Rightarrow K_p = 4$
-2. $K_p = \dfrac{K}{1\cdot2}$: $K = 8$. Option **(C)**.
+1. $K_p = \dfrac{K}{(0 + 1)^2(0 + 2)} = \dfrac K2$.
+2. From the figure: the curve comes to rest at 0.8.
+3. $\dfrac{K_p}{1 + K_p} = 0.8$, so $K_p = \dfrac{0.8}{0.2} = 4$.
+4. $K = 2\times4 = $ **8.0**, option **(C)**.
+
+### Check
+$\dfrac{4}{5} = 0.8$ ✓. Is the loop stable for $K = 8$? $s^3 + 4s^2 + 5s + 10$: $4\times5 = 20 > 10$ ✓.
 
 ### Why not the others
-- **(B) 4** is $K_p$, not K. The great trap.
-- **(A)** the end value. **(D)** no.
+- **(B) 4.0** is $K_p$. This is the main trap: the 2 in the denominator was forgotten.
+- **(A) 0.8** is the value read from the curve.
+- **(D) 10.0** gives $K_p = 5$ and 0.833.
+
+The peak of 1.2 is in the figure only to distract you.
 
 ```remember
-**The peak is there only to distract.** The loop is stable up to K = 18, so 8 is allowed.
+Rest value $r$: $K_p = \dfrac{r}{1 - r}$. Then go from $K_p$ to $K$.
 ```
 ', 'READY', 'NAT', 8, 8, 2, 'OFFICIAL_KEY', 'gate2018-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -96782,18 +100029,32 @@ The picture settles at 0.8, not at 1. This gap tells the gain at DC.
 ', solution_md = '**Answer: (C) 8.0.**
 
 ### The idea
-The picture settles at 0.8, not at 1. This gap tells the gain at DC.
+The curve tells two things: how it swings, and where it comes to rest. For K only the **rest value** is needed. For unity feedback it is
+
+```formula
+$$y(\infty) = \frac{K_p}{1 + K_p} \qquad K_p = G(0)$$
+```
+
+There is no integrator in the loop. So the output does not reach 1. An error stays.
 
 ### This question, step by step
-1. $\dfrac{K_p}{1+K_p} = 0.8\Rightarrow K_p = 4$
-2. $K_p = \dfrac{K}{1\cdot2}$: $K = 8$. Option **(C)**.
+1. $K_p = \dfrac{K}{(0 + 1)^2(0 + 2)} = \dfrac K2$.
+2. From the figure: the curve comes to rest at 0.8.
+3. $\dfrac{K_p}{1 + K_p} = 0.8$, so $K_p = \dfrac{0.8}{0.2} = 4$.
+4. $K = 2\times4 = $ **8.0**, option **(C)**.
+
+### Check
+$\dfrac{4}{5} = 0.8$ ✓. Is the loop stable for $K = 8$? $s^3 + 4s^2 + 5s + 10$: $4\times5 = 20 > 10$ ✓.
 
 ### Why not the others
-- **(B) 4** is $K_p$, not K. The great trap.
-- **(A)** the end value. **(D)** no.
+- **(B) 4.0** is $K_p$. This is the main trap: the 2 in the denominator was forgotten.
+- **(A) 0.8** is the value read from the curve.
+- **(D) 10.0** gives $K_p = 5$ and 0.833.
+
+The peak of 1.2 is in the figure only to distract you.
 
 ```remember
-**The peak is there only to distract.** The loop is stable up to K = 18, so 8 is allowed.
+Rest value $r$: $K_p = \dfrac{r}{1 - r}$. Then go from $K_p$ to $K$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97088,19 +100349,27 @@ increased by 44%. The speed of the motor in r.p.m. (rounded to the nearest integ
 ', '**Answer: (B) 825.**
 
 ### The idea
-Series motor: the current also makes the field. So torque ∝ $I^2$, back EMF ∝ $I\cdot N$.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
 
 ### This question, step by step
-1. $\sqrt{1.44} = 1.2$: 12 A
-2. 190 V → 188 V
-3. $1000\cdot\dfrac{188}{190}\cdot\dfrac1{1.2} = 825$. Option **(B)**.
+1. The torque rises to 1.44 times. So the current rises by $\sqrt{1.44} = 1.2$: from 10 A to 12 A.
+2. Back emf: $E_1 = 200 - 10 = 190$ V. $E_2 = 200 - 12 = 188$ V.
+3. From $E \propto IN$: $N_2 = N_1\times\dfrac{E_2}{E_1}\times\dfrac{I_1}{I_2}$.
+4. $N_2 = 1000\times\dfrac{188}{190}\times\dfrac{10}{12} = $ **825 rpm**, option **(B)** (official range 823 to 827).
 
 ### Why not the others
-- **(C) 833** forgets the drop. The great trap.
-- **(A) 694** divides by 1.44. **(D)** forgets the field.
+- **(C) 833** is $1000/1.2$: the change of the back emf was forgotten. This is the main trap, and it lies just outside the official range.
+- **(A) 694** is $1000/1.44$: torque and speed taken as inverse. That would be constant power.
+- **(D) 989** is $1000\times188/190$: a shunt motor, with constant flux.
+
+Compare: at 44% more torque the shunt motor loses 1% of its speed, the series motor 17%. A series motor gives way to a heavy load. That is why it is used for trains.
 
 ```remember
-**More load: the series motor gives way.** So it never tears a coupling.
+Series motor: current as the **root** of the torque. Speed as $E/I$.
 ```
 ', 'READY', 'NAT', 823, 827, 2, 'OFFICIAL_KEY', 'gate2018-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97109,19 +100378,27 @@ increased by 44%. The speed of the motor in r.p.m. (rounded to the nearest integ
 ', solution_md = '**Answer: (B) 825.**
 
 ### The idea
-Series motor: the current also makes the field. So torque ∝ $I^2$, back EMF ∝ $I\cdot N$.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
 
 ### This question, step by step
-1. $\sqrt{1.44} = 1.2$: 12 A
-2. 190 V → 188 V
-3. $1000\cdot\dfrac{188}{190}\cdot\dfrac1{1.2} = 825$. Option **(B)**.
+1. The torque rises to 1.44 times. So the current rises by $\sqrt{1.44} = 1.2$: from 10 A to 12 A.
+2. Back emf: $E_1 = 200 - 10 = 190$ V. $E_2 = 200 - 12 = 188$ V.
+3. From $E \propto IN$: $N_2 = N_1\times\dfrac{E_2}{E_1}\times\dfrac{I_1}{I_2}$.
+4. $N_2 = 1000\times\dfrac{188}{190}\times\dfrac{10}{12} = $ **825 rpm**, option **(B)** (official range 823 to 827).
 
 ### Why not the others
-- **(C) 833** forgets the drop. The great trap.
-- **(A) 694** divides by 1.44. **(D)** forgets the field.
+- **(C) 833** is $1000/1.2$: the change of the back emf was forgotten. This is the main trap, and it lies just outside the official range.
+- **(A) 694** is $1000/1.44$: torque and speed taken as inverse. That would be constant power.
+- **(D) 989** is $1000\times188/190$: a shunt motor, with constant flux.
+
+Compare: at 44% more torque the shunt motor loses 1% of its speed, the series motor 17%. A series motor gives way to a heavy load. That is why it is used for trains.
 
 ```remember
-**More load: the series motor gives way.** So it never tears a coupling.
+Series motor: current as the **root** of the torque. Speed as $E/I$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 823, nat_max = 827, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97606,17 +100883,24 @@ $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolu
 ', '**Answer: (C) 40,560.**
 
 ### The idea
-Choose the three characters, then place them.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-$10\cdot26\cdot26 = 6760$; · 3! = 40560. Option **(C)**.
+But here is a second step. We must choose the characters **and** their places. A password "7Kb" is not the same as "bK7".
+
+### This question, step by step
+1. Choose the characters: $10\times26\times26 = 6760$.
+2. Order: the three kinds (numeral, upper case, lower case) can stand in $3! = 6$ orders.
+3. $6760\times6 = $ **40,560**, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the order. The great trap.
-- **(B)** only 2 orders. **(D)** no.
+- **(A) 6,760** forgets the order. This is the main trap. It would be right if the text said "first a numeral, then an upper case, then a lower case letter".
+- **(B) 13,520** is $\times2$, only two orders.
+- **(D) 1,05,456** is $6\times26\times26\times26$: a letter in the place of the numeral.
+
+May we simply multiply by 6? Yes, because the three kinds are always different. No password is counted twice. If two characters could be equal, for example two numerals, some orders would look the same, and we would have to be more careful.
 
 ```remember
-**In a password the order counts.**
+Which characters × **how many orders**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97624,17 +100908,24 @@ $10\cdot26\cdot26 = 6760$; · 3! = 40560. Option **(C)**.
 ', solution_md = '**Answer: (C) 40,560.**
 
 ### The idea
-Choose the three characters, then place them.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-$10\cdot26\cdot26 = 6760$; · 3! = 40560. Option **(C)**.
+But here is a second step. We must choose the characters **and** their places. A password "7Kb" is not the same as "bK7".
+
+### This question, step by step
+1. Choose the characters: $10\times26\times26 = 6760$.
+2. Order: the three kinds (numeral, upper case, lower case) can stand in $3! = 6$ orders.
+3. $6760\times6 = $ **40,560**, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the order. The great trap.
-- **(B)** only 2 orders. **(D)** no.
+- **(A) 6,760** forgets the order. This is the main trap. It would be right if the text said "first a numeral, then an upper case, then a lower case letter".
+- **(B) 13,520** is $\times2$, only two orders.
+- **(D) 1,05,456** is $6\times26\times26\times26$: a letter in the place of the numeral.
+
+May we simply multiply by 6? Yes, because the three kinds are always different. No password is counted twice. If two characters could be equal, for example two numerals, some orders would look the same, and we would have to be more careful.
 
 ```remember
-**In a password the order counts.**
+Which characters × **how many orders**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97870,17 +101161,28 @@ the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
 ', '**Answer: (D) $a_1 = 0;\ b_1 = \dfrac{A}{2}$.**
 
 ### The idea
-A half-wave = **half of the sine** plus **half of the full-wave** hills. The full-wave hills repeat twice as fast, so they contain nothing of the first harmonic.
+This is the output of a **half-wave rectifier**. There is a neat trick: write it as half of the full sine plus half of the full-wave rectified sine.
 
-### This question
-$f = \dfrac A2\sin t+\dfrac A2|\sin t|$: $b_1 = \dfrac A2$, $a_1 = 0$. Option **(D)**.
+```formula
+$$f(t) = \frac A2\sin t + \frac A2|\sin t|$$
+```
+
+Check: where the sine is positive, both halves add to $A\sin t$. Where it is negative, they cancel to zero ✓.
+
+### This question, step by step
+1. $|\sin t|$ repeats already after π. So it contains only a constant and **even** harmonics. Nothing at $n = 1$.
+2. So the first harmonic comes only from $\dfrac A2\sin t$.
+3. It is a pure sine: $a_1 = 0$, $b_1 = \dfrac A2$. Option **(D)**.
+
+### Check
+With the formula: $b_1 = \dfrac1\pi\displaystyle\int_0^\pi A\sin^2t\,dt = \dfrac A\pi\times\dfrac\pi2 = \dfrac A2$ ✓.
 
 ### Why not the others
-- **(C) A/π** is the **average** $a_0$. The great trap.
-- **(A)**, **(B)** cosine: but the wave starts like a sine.
+- **(C)** $b_1 = \dfrac A\pi$ is the main trap. $\dfrac A\pi$ is the well-known **average** of a half-wave rectifier, $a_0$.
+- **(A)** and **(B)** give the first harmonic to the cosine. But the wave starts from zero like a sine.
 
 ```remember
-**Half-wave: DC A/π, first A/2 sin t, then only even ones.**
+Half-wave: average **A/π**, first harmonic **A/2**, then only even harmonics.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97892,17 +101194,28 @@ the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
 ', solution_md = '**Answer: (D) $a_1 = 0;\ b_1 = \dfrac{A}{2}$.**
 
 ### The idea
-A half-wave = **half of the sine** plus **half of the full-wave** hills. The full-wave hills repeat twice as fast, so they contain nothing of the first harmonic.
+This is the output of a **half-wave rectifier**. There is a neat trick: write it as half of the full sine plus half of the full-wave rectified sine.
 
-### This question
-$f = \dfrac A2\sin t+\dfrac A2|\sin t|$: $b_1 = \dfrac A2$, $a_1 = 0$. Option **(D)**.
+```formula
+$$f(t) = \frac A2\sin t + \frac A2|\sin t|$$
+```
+
+Check: where the sine is positive, both halves add to $A\sin t$. Where it is negative, they cancel to zero ✓.
+
+### This question, step by step
+1. $|\sin t|$ repeats already after π. So it contains only a constant and **even** harmonics. Nothing at $n = 1$.
+2. So the first harmonic comes only from $\dfrac A2\sin t$.
+3. It is a pure sine: $a_1 = 0$, $b_1 = \dfrac A2$. Option **(D)**.
+
+### Check
+With the formula: $b_1 = \dfrac1\pi\displaystyle\int_0^\pi A\sin^2t\,dt = \dfrac A\pi\times\dfrac\pi2 = \dfrac A2$ ✓.
 
 ### Why not the others
-- **(C) A/π** is the **average** $a_0$. The great trap.
-- **(A)**, **(B)** cosine: but the wave starts like a sine.
+- **(C)** $b_1 = \dfrac A\pi$ is the main trap. $\dfrac A\pi$ is the well-known **average** of a half-wave rectifier, $a_0$.
+- **(A)** and **(B)** give the first harmonic to the cosine. But the wave starts from zero like a sine.
 
 ```remember
-**Half-wave: DC A/π, first A/2 sin t, then only even ones.**
+Half-wave: average **A/π**, first harmonic **A/2**, then only even harmonics.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98477,78 +101790,6 @@ Useful: $\ln10 = 2.303$. So each fall to one tenth takes 2.3 time constants, and
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4.61', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2019-q43';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2019', '43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-power' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2019-q43: unknown topic ec6-power'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2019-q43: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The voltage across and the current through a load are expressed as follows $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V $i(t) = 8\cos\left(377t +...', 'The voltage across and the current through a load are expressed as follows
-
-$v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
-
-$i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
-
-The average power in watts (round off to one decimal place) consumed by the load is ________.
-', '**Answer: (C) 588.9.**
-
-### The idea
-One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
-
-### This question, step by step
-1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
-2. $i = 8\cos(377t+30°)$: difference 30°
-3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
-
-### Why not the others
-- **(D) 1177.8** forgets the ½.
-- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
-
-```remember
-**Minus sine = cosine + 90°. Sine = cosine − 90°.**
-```
-', 'READY', 'NAT', 585, 590, 2, 'OFFICIAL_KEY', 'gate2019-q43', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The voltage across and the current through a load are expressed as follows $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V $i(t) = 8\cos\left(377t +...'), stem_md = 'The voltage across and the current through a load are expressed as follows
-
-$v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
-
-$i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
-
-The average power in watts (round off to one decimal place) consumed by the load is ________.
-', solution_md = '**Answer: (C) 588.9.**
-
-### The idea
-One is a sine with a minus, the other a cosine. First bring both into the same clothes, then compare the angles.
-
-### This question, step by step
-1. $-\sin\theta = \cos(\theta+90°)$: $v = 170\cos(377t+60°)$
-2. $i = 8\cos(377t+30°)$: difference 30°
-3. $\dfrac{170\times8}{2}\cos30° = 680\times0.866 = 588.9$ W. Option **(C)**.
-
-### Why not the others
-- **(D) 1177.8** forgets the ½.
-- **(A) 340** $= 680\cos60°$: the angle −30° against +30°, without changing the clothes. The great trap.
-
-```remember
-**Minus sine = cosine + 90°. Sine = cosine − 90°.**
-```
-', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 590, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '340.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '512.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '588.9', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1177.8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2019-q45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -98565,19 +101806,25 @@ One is a sine with a minus, the other a cosine. First bring both into the same c
 ', '**Answer: (B) 7.21.**
 
 ### The idea
-A load with power factor 1 lengthens only the P side of the triangle. Q stays. The slanted side may become 25.
+A transformer gets hot from its current, so its limit is given in **kVA**, not in kW. The new load has unity power factor: it brings only kW and no kVAr. So the kVAr stay as they are, and the kW may grow until the triangle reaches 25.
 
 ### This question, step by step
-1. Now 20 kVA, $Q = 16$
-2. $P = \sqrt{625-256} = 19.21$ kW
-3. $19.21-12 = 7.21$. Option **(B)**.
+1. Now: $S = \dfrac{12}{0.6} = 20$ kVA. $Q = \sqrt{20^2 - 12^2} = 16$ kVAr.
+2. At the limit: $P = \sqrt{25^2 - 16^2} = \sqrt{369} = 19.21$ kW.
+3. To add: $19.21 - 12 = $ **7.21 kW**, option **(B)** (official range 7.10 to 7.30).
+
+### Check
+$19.21^2 + 16^2 = 369 + 256 = 625 = 25^2$ ✓.
 
 ### Why not the others
-- **(A) 5** $= 25-20$: adds kVA straight. The great trap.
-- **(D) 19.21** the whole. **(C)** $25-12$.
+- **(A) 5.00** is $25 - 20$. This is the main trap. kVA cannot simply be added when the power factors are different.
+- **(D) 19.21** is the whole active power, not the added part.
+- **(C) 13.00** is $25 - 12$: kVA minus kW.
+
+Why is it more than 5? Because the new load improves the common power factor, from 0.6 to $19.21/25 = 0.77$.
 
 ```remember
-**First Q, then the new P, then the difference.**
+Add **P to P** and **Q to Q**. Never kVA to kVA.
 ```
 ', 'READY', 'NAT', 7.1, 7.3, 2, 'OFFICIAL_KEY', 'gate2019-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98585,19 +101832,25 @@ A load with power factor 1 lengthens only the P side of the triangle. Q stays. T
 ', solution_md = '**Answer: (B) 7.21.**
 
 ### The idea
-A load with power factor 1 lengthens only the P side of the triangle. Q stays. The slanted side may become 25.
+A transformer gets hot from its current, so its limit is given in **kVA**, not in kW. The new load has unity power factor: it brings only kW and no kVAr. So the kVAr stay as they are, and the kW may grow until the triangle reaches 25.
 
 ### This question, step by step
-1. Now 20 kVA, $Q = 16$
-2. $P = \sqrt{625-256} = 19.21$ kW
-3. $19.21-12 = 7.21$. Option **(B)**.
+1. Now: $S = \dfrac{12}{0.6} = 20$ kVA. $Q = \sqrt{20^2 - 12^2} = 16$ kVAr.
+2. At the limit: $P = \sqrt{25^2 - 16^2} = \sqrt{369} = 19.21$ kW.
+3. To add: $19.21 - 12 = $ **7.21 kW**, option **(B)** (official range 7.10 to 7.30).
+
+### Check
+$19.21^2 + 16^2 = 369 + 256 = 625 = 25^2$ ✓.
 
 ### Why not the others
-- **(A) 5** $= 25-20$: adds kVA straight. The great trap.
-- **(D) 19.21** the whole. **(C)** $25-12$.
+- **(A) 5.00** is $25 - 20$. This is the main trap. kVA cannot simply be added when the power factors are different.
+- **(D) 19.21** is the whole active power, not the added part.
+- **(C) 13.00** is $25 - 12$: kVA minus kW.
+
+Why is it more than 5? Because the new load improves the common power factor, from 0.6 to $19.21/25 = 0.77$.
 
 ```remember
-**First Q, then the new P, then the difference.**
+Add **P to P** and **Q to Q**. Never kVA to kVA.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7.1, nat_max = 7.3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98625,18 +101878,26 @@ A load with power factor 1 lengthens only the P side of the triangle. Q stays. T
 ', '**Answer: (C) 1579.**
 
 ### The idea
-Speed ∝ back EMF; full load is known, no load sought: it must be more than 1500.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
 
 ### This question, step by step
-1. Field 1 A. No load 2 A: 219 V. Full load 24 A: 208 V
-2. $1500\cdot\dfrac{219}{208} = 1579$. Option **(C)**.
+1. Field: $220/220 = 1$ A.
+2. No load: $I_a = 3 - 1 = 2$ A. $E_0 = 220 - 2\times0.5 = 219$ V.
+3. Full load: $I_a = 25 - 1 = 24$ A. $E = 220 - 12 = 208$ V.
+4. $N_0 = 1500\times\dfrac{219}{208} = $ **1579 rpm**, option **(C)** (official range 1564 to 1596).
+
+### Check
+The emf rises by 11 V of 208, about 5.3%. 5.3% of 1500 is 79 ✓.
 
 ### Why not the others
-- **(D) 1587** compares with 220 V. The great trap.
-- **(A)** upside down. **(B)** no.
+- **(A) 1425** turns the ratio over. This is the main trap. No load must be faster.
+- **(D) 1587** is $1500\times220/208$: the no-load current was forgotten. It would even lie inside the official range here, but do not count on it.
+- **(B) 1500** takes the speed as constant.
+
+How good is a motor at holding its speed? This is the **speed regulation**: $\dfrac{1579 - 1500}{1500} = 5.3\%$.
 
 ```remember
-**First take off the field current, both times.**
+Take the field current away **both times**, then the ratio of the emfs.
 ```
 ', 'READY', 'NAT', 1564, 1596, 2, 'OFFICIAL_KEY', 'gate2019-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98644,18 +101905,26 @@ Speed ∝ back EMF; full load is known, no load sought: it must be more than 150
 ', solution_md = '**Answer: (C) 1579.**
 
 ### The idea
-Speed ∝ back EMF; full load is known, no load sought: it must be more than 1500.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
 
 ### This question, step by step
-1. Field 1 A. No load 2 A: 219 V. Full load 24 A: 208 V
-2. $1500\cdot\dfrac{219}{208} = 1579$. Option **(C)**.
+1. Field: $220/220 = 1$ A.
+2. No load: $I_a = 3 - 1 = 2$ A. $E_0 = 220 - 2\times0.5 = 219$ V.
+3. Full load: $I_a = 25 - 1 = 24$ A. $E = 220 - 12 = 208$ V.
+4. $N_0 = 1500\times\dfrac{219}{208} = $ **1579 rpm**, option **(C)** (official range 1564 to 1596).
+
+### Check
+The emf rises by 11 V of 208, about 5.3%. 5.3% of 1500 is 79 ✓.
 
 ### Why not the others
-- **(D) 1587** compares with 220 V. The great trap.
-- **(A)** upside down. **(B)** no.
+- **(A) 1425** turns the ratio over. This is the main trap. No load must be faster.
+- **(D) 1587** is $1500\times220/208$: the no-load current was forgotten. It would even lie inside the official range here, but do not count on it.
+- **(B) 1500** takes the speed as constant.
+
+How good is a motor at holding its speed? This is the **speed regulation**: $\dfrac{1579 - 1500}{1500} = 5.3\%$.
 
 ```remember
-**First take off the field current, both times.**
+Take the field current away **both times**, then the ratio of the emfs.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1564, nat_max = 1596, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98748,19 +102017,32 @@ receiving end line voltage in kV (round off to two decimal places) will be _____
 ', '**Answer: (C) 418.59.**
 
 ### The idea
-No load: the far end rises. $V_R = \dfrac{V_S}{A}$, with $A$ a bit below 1.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
+
+For 300 km the medium-line formula is good enough:
+
+```formula
+$$V_R = \frac{V_S}{A} \qquad A = 1 - \frac{\omega^2LC}{2}$$
+```
+
+$L$ and $C$ are the values of the whole line. The ½ is there because, on average, only half of the capacitance current flows through the whole inductance.
 
 ### This question, step by step
-1. $L = 0.3$ H, $C = 3\ \mu$F
-2. $A = 1-\dfrac{\omega^2LC}{2} = 0.9556$
-3. $\dfrac{400}{0.9556} = 418.6$ kV. Option **(C)**.
+1. $L = 300\times1$ mH $= 0.3$ H. $C = 300\times0.01 = 3$ µF.
+2. $\omega^2 = 314.16^2 = 98\,696$.
+3. $\omega^2LC = 98\,696\times0.3\times3\times10^{-6} = 0.0888$.
+4. $A = 1 - 0.0444 = 0.9556$.
+5. $V_R = \dfrac{400}{0.9556} = $ **418.6 kV**, option **(C)** (official range 414 to 423).
 
 ### Why not the others
-- **(A) 382** multiplies. The great trap.
-- **(B)** no rise. **(D)** forgets the half nearly.
+- **(A) 382.24** multiplies by $A$ instead of dividing. This is the main trap: "at the end there must be less voltage". Without a load it is more.
+- **(B) 400.00** forgets the effect.
+- **(D) 435.50** is about what one gets without the ½.
+
+Without a calculator: $\pi^2 \approx 10$, so $\omega^2 \approx 10^5$ and $\omega^2LC \approx 0.09$. Half of it: 4.5% more, 418 ✓.
 
 ```remember
-**300 km at 50 Hz: about 5% more.**
+No load: far end **higher**. Divide by A.
 ```
 ', 'READY', 'NAT', 414, 423, 3, 'OFFICIAL_KEY', 'gate2019-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98769,19 +102051,32 @@ receiving end line voltage in kV (round off to two decimal places) will be _____
 ', solution_md = '**Answer: (C) 418.59.**
 
 ### The idea
-No load: the far end rises. $V_R = \dfrac{V_S}{A}$, with $A$ a bit below 1.
+A long line has capacitance to earth. With no load the charging current flows through the inductance of the line. A capacitive current through an inductance **raises** the voltage. So the far end has more voltage than the near end. This is the **Ferranti effect**.
+
+For 300 km the medium-line formula is good enough:
+
+```formula
+$$V_R = \frac{V_S}{A} \qquad A = 1 - \frac{\omega^2LC}{2}$$
+```
+
+$L$ and $C$ are the values of the whole line. The ½ is there because, on average, only half of the capacitance current flows through the whole inductance.
 
 ### This question, step by step
-1. $L = 0.3$ H, $C = 3\ \mu$F
-2. $A = 1-\dfrac{\omega^2LC}{2} = 0.9556$
-3. $\dfrac{400}{0.9556} = 418.6$ kV. Option **(C)**.
+1. $L = 300\times1$ mH $= 0.3$ H. $C = 300\times0.01 = 3$ µF.
+2. $\omega^2 = 314.16^2 = 98\,696$.
+3. $\omega^2LC = 98\,696\times0.3\times3\times10^{-6} = 0.0888$.
+4. $A = 1 - 0.0444 = 0.9556$.
+5. $V_R = \dfrac{400}{0.9556} = $ **418.6 kV**, option **(C)** (official range 414 to 423).
 
 ### Why not the others
-- **(A) 382** multiplies. The great trap.
-- **(B)** no rise. **(D)** forgets the half nearly.
+- **(A) 382.24** multiplies by $A$ instead of dividing. This is the main trap: "at the end there must be less voltage". Without a load it is more.
+- **(B) 400.00** forgets the effect.
+- **(D) 435.50** is about what one gets without the ½.
+
+Without a calculator: $\pi^2 \approx 10$, so $\omega^2 \approx 10^5$ and $\omega^2LC \approx 0.09$. Half of it: 4.5% more, 418 ✓.
 
 ```remember
-**300 km at 50 Hz: about 5% more.**
+No load: far end **higher**. Divide by A.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 414, nat_max = 423, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98871,19 +102166,28 @@ Make both fault currents equal, then from p.u. to ohms.
 ', '**Answer: (B) 20.5.**
 
 ### The idea
-$E = V+jXI$; its angle is wanted. All reactances on the way, the two lines in parallel.
+The **power angle** is the angle between the generator''s inner voltage $E$ and the bus voltage $V$. To find $E$, start at the bus, where all is known, and walk back through all reactances:
+
+```formula
+$$E = V + jX\,I$$
+```
 
 ### This question, step by step
-1. $0.25+0.2+0.2 = 0.65$
-2. $I = 0.8-j0.6$
-3. $E = 1.39+j0.52$: 20.5°. Option **(B)**.
+1. Reactances in series: $0.25 + 0.2 + \dfrac{0.4}{2} = 0.65$. (The two lines are parallel.)
+2. Current: $P = 0.8$ at power factor 0.8 and $V = 1$: $I = 1$ per unit. In parts: $I = 0.8 - j0.6$.
+3. $jXI = j0.65\,(0.8 - j0.6) = 0.39 + j0.52$.
+4. $E = 1.39 + j0.52$.
+5. $\tan\delta = \dfrac{0.52}{1.39} = 0.374$, so $\delta = $ **20.5°**, option **(B)** (official range 19.0 to 22.0).
+
+### Check
+$|E| = 1.484$. $P = \dfrac{1.484\times1}{0.65}\sin20.5^\circ = 0.8$ ✓.
 
 ### Why not the others
-- **(D) 31.3** takes $E = 1$. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 31.3** is $\sin^{-1}(0.8\times0.65)$: it takes $E = 1$. This is the main trap. $E$ is not given, so it must be found first.
+- **(A) 18.4** and **(C) 27.5** come from wrong sums of the reactances or slips in the current.
 
 ```remember
-**Lagging: the 0.6 lengthens E, the 0.8 turns it.**
+Lagging load: $jXI$ has a part **along** V. So $E$ is clearly larger than V.
 ```
 ', 'READY', 'NAT', 19, 22, 3, 'OFFICIAL_KEY', 'gate2019-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98893,19 +102197,28 @@ $E = V+jXI$; its angle is wanted. All reactances on the way, the two lines in pa
 ', solution_md = '**Answer: (B) 20.5.**
 
 ### The idea
-$E = V+jXI$; its angle is wanted. All reactances on the way, the two lines in parallel.
+The **power angle** is the angle between the generator''s inner voltage $E$ and the bus voltage $V$. To find $E$, start at the bus, where all is known, and walk back through all reactances:
+
+```formula
+$$E = V + jX\,I$$
+```
 
 ### This question, step by step
-1. $0.25+0.2+0.2 = 0.65$
-2. $I = 0.8-j0.6$
-3. $E = 1.39+j0.52$: 20.5°. Option **(B)**.
+1. Reactances in series: $0.25 + 0.2 + \dfrac{0.4}{2} = 0.65$. (The two lines are parallel.)
+2. Current: $P = 0.8$ at power factor 0.8 and $V = 1$: $I = 1$ per unit. In parts: $I = 0.8 - j0.6$.
+3. $jXI = j0.65\,(0.8 - j0.6) = 0.39 + j0.52$.
+4. $E = 1.39 + j0.52$.
+5. $\tan\delta = \dfrac{0.52}{1.39} = 0.374$, so $\delta = $ **20.5°**, option **(B)** (official range 19.0 to 22.0).
+
+### Check
+$|E| = 1.484$. $P = \dfrac{1.484\times1}{0.65}\sin20.5^\circ = 0.8$ ✓.
 
 ### Why not the others
-- **(D) 31.3** takes $E = 1$. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 31.3** is $\sin^{-1}(0.8\times0.65)$: it takes $E = 1$. This is the main trap. $E$ is not given, so it must be found first.
+- **(A) 18.4** and **(C) 27.5** come from wrong sums of the reactances or slips in the current.
 
 ```remember
-**Lagging: the 0.6 lengthens E, the 0.8 turns it.**
+Lagging load: $jXI$ has a part **along** V. So $E$ is clearly larger than V.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19, nat_max = 22, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99232,16 +102545,27 @@ Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3
 ', '**Answer: (C) 100.**
 
 ### The idea
-Fill place by place. The first may not be 0.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-$4\cdot5\cdot5 = 100$. Option **(C)**.
+"Between 100 and 1000" means three-digit numbers. 1000 itself has four digits, and it also has an odd one.
+
+### This question, step by step
+1. Hundreds: 2, 4, 6, 8. A zero is not allowed here. **4** ways.
+2. Tens: 0, 2, 4, 6, 8. **5** ways.
+3. Units: also **5** ways.
+4. $4\times5\times5 = $ **100**, option **(C)**.
 
 ### Why not the others
-- 125 (with 0 in front) is the great trap, not listed. **(B)** forgets a 0. **(A)**, **(D)** no.
+- $5\times5\times5 = 125$ forgets that the first digit cannot be 0. This is the main trap. It is not offered, so you would notice it.
+- **(B) 80** is $4\times5\times4$: the zero was taken away once too often.
+- **(A) 60** and **(D) 90** have no clear base.
+
+Is 0 even? Yes. It can be divided by 2 without a rest. So 200, 402, 600 all count.
+
+Do not mix this up with "even numbers between 100 and 1000". There only the last digit must be even: 450 of them.
 
 ```remember
-**First place first: it has the restriction.**
+First place: no **zero**. The others: all five even digits.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99249,16 +102573,27 @@ $4\cdot5\cdot5 = 100$. Option **(C)**.
 ', solution_md = '**Answer: (C) 100.**
 
 ### The idea
-Fill place by place. The first may not be 0.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-$4\cdot5\cdot5 = 100$. Option **(C)**.
+"Between 100 and 1000" means three-digit numbers. 1000 itself has four digits, and it also has an odd one.
+
+### This question, step by step
+1. Hundreds: 2, 4, 6, 8. A zero is not allowed here. **4** ways.
+2. Tens: 0, 2, 4, 6, 8. **5** ways.
+3. Units: also **5** ways.
+4. $4\times5\times5 = $ **100**, option **(C)**.
 
 ### Why not the others
-- 125 (with 0 in front) is the great trap, not listed. **(B)** forgets a 0. **(A)**, **(D)** no.
+- $5\times5\times5 = 125$ forgets that the first digit cannot be 0. This is the main trap. It is not offered, so you would notice it.
+- **(B) 80** is $4\times5\times4$: the zero was taken away once too often.
+- **(A) 60** and **(D) 90** have no clear base.
+
+Is 0 even? Yes. It can be divided by 2 without a rest. So 200, 402, 600 all count.
+
+Do not mix this up with "even numbers between 100 and 1000". There only the last digit must be even: 450 of them.
 
 ```remember
-**First place first: it has the restriction.**
+First place: no **zero**. The others: all five even digits.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99462,6 +102797,8 @@ Which of the following conclusions are true?
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2020', '18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q18: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q18: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -99473,17 +102810,30 @@ The reading of the ammeter A1 (rounded off to 3 decimal places) is _______ A.
 ', '**Answer: (C) 1.732.**
 
 ### The idea
-Two equal arrows, 60° apart. The sum lies in the middle and is √3 long.
+Alternating voltages and currents do not reach their peaks at the same time. So their sizes cannot simply be added. They are arrows, **phasors**, and must be put together with their directions, like two steps in different directions on a field.
 
-### This question
-$2\times1\times\cos30° = 1.732$ A. Option **(C)**.
+Here both arrows have the same length 1, and 60° lie between them. The sum of two equal arrows always points along the **middle** between them.
+
+```formula
+$$|I| = 2\times I\times\cos\frac{\alpha}{2} \qquad \alpha\text{: angle between them}$$
+```
+
+### This question, step by step
+1. Angle between: $70^\circ - 10^\circ = 60^\circ$.
+2. $|I_1| = 2\times1\times\cos30^\circ = 2\times0.866 = $ **1.732 A**, option **(C)**.
+
+It points at 40°, the middle.
+
+### Check
+In parts: $\cos10^\circ + \cos70^\circ = 0.985 + 0.342 = 1.327$. $\sin10^\circ + \sin70^\circ = 0.174 + 0.940 = 1.113$. Size: $\sqrt{1.761 + 1.239} = \sqrt3$ ✓.
 
 ### Why not the others
-- **(D) 2** adds as numbers. The great trap.
-- **(B) 1.414** is for 90°, **(A) 1** for 120°.
+- **(D) 2.000** adds the readings. This is the main trap. It would need the same angle for both.
+- **(B) 1.414** would be right for 90° between them.
+- **(A) 1.000** would be right for 120°. That is the three-phase case.
 
 ```remember
-**0° → 2, 60° → √3, 90° → √2, 120° → 1.** $2\cos\dfrac\theta2$ for all of them.
+Two equal arrows: 0° → 2, 60° → **√3**, 90° → √2, 120° → 1.
 ```
 ', 'READY', 'NAT', 1.7, 1.75, 1, 'OFFICIAL_KEY', 'gate2020-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99494,17 +102844,30 @@ The reading of the ammeter A1 (rounded off to 3 decimal places) is _______ A.
 ', solution_md = '**Answer: (C) 1.732.**
 
 ### The idea
-Two equal arrows, 60° apart. The sum lies in the middle and is √3 long.
+Alternating voltages and currents do not reach their peaks at the same time. So their sizes cannot simply be added. They are arrows, **phasors**, and must be put together with their directions, like two steps in different directions on a field.
 
-### This question
-$2\times1\times\cos30° = 1.732$ A. Option **(C)**.
+Here both arrows have the same length 1, and 60° lie between them. The sum of two equal arrows always points along the **middle** between them.
+
+```formula
+$$|I| = 2\times I\times\cos\frac{\alpha}{2} \qquad \alpha\text{: angle between them}$$
+```
+
+### This question, step by step
+1. Angle between: $70^\circ - 10^\circ = 60^\circ$.
+2. $|I_1| = 2\times1\times\cos30^\circ = 2\times0.866 = $ **1.732 A**, option **(C)**.
+
+It points at 40°, the middle.
+
+### Check
+In parts: $\cos10^\circ + \cos70^\circ = 0.985 + 0.342 = 1.327$. $\sin10^\circ + \sin70^\circ = 0.174 + 0.940 = 1.113$. Size: $\sqrt{1.761 + 1.239} = \sqrt3$ ✓.
 
 ### Why not the others
-- **(D) 2** adds as numbers. The great trap.
-- **(B) 1.414** is for 90°, **(A) 1** for 120°.
+- **(D) 2.000** adds the readings. This is the main trap. It would need the same angle for both.
+- **(B) 1.414** would be right for 90° between them.
+- **(A) 1.000** would be right for 120°. That is the three-phase case.
 
 ```remember
-**0° → 2, 60° → √3, 90° → √2, 120° → 1.** $2\cos\dfrac\theta2$ for all of them.
+Two equal arrows: 0° → 2, 60° → **√3**, 90° → √2, 120° → 1.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.7, nat_max = 1.75, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99556,19 +102919,32 @@ closest to:
 ', '**Answer: (C) 1220.**
 
 ### The idea
-Two things pull against each other: the drop makes it slower, the weaker flux (armature reaction) makes it faster.
+The speed depends on two things: back emf and flux.
+
+```formula
+$$N \propto \frac E\phi$$
+```
+
+When the load comes, the drop makes $E$ smaller: the motor wants to go slower. But the armature current also weakens the field a little (armature reaction): the motor wants to go **faster**. The question is which effect wins.
 
 ### This question, step by step
-1. No load: $250-1-2 = 247$ V
-2. Load 47.5 A: $250-9.5-2 = 238.5$ V
-3. $1200\cdot\dfrac{238.5}{247}\cdot\dfrac1{0.95} = 1220$. Option **(C)**.
+1. The brushes take $2\times1 = 2$ V, always.
+2. No load: $E_0 = 250 - 5\times0.2 - 2 = 247$ V.
+3. Load: field $250/100 = 2.5$ A, so $I_a = 47.5$ A. $E = 250 - 9.5 - 2 = 238.5$ V.
+4. Flux: 0.95 of before.
+5. $N = 1200\times\dfrac{238.5}{247}\times\dfrac{1}{0.95} = $ **1220 rpm**, option **(C)**.
+
+### Check
+$E$ falls by 3.5%, the flux by 5%. So the speed rises by about 1.5%: 1218 ✓.
 
 ### Why not the others
-- **(A) 1200** *about the same*. The trap.
-- **(B)**, **(D)** forget the flux.
+- **(A) 1200** is not close enough, but the main trap is to expect a **lower** speed: without the 5% it would be 1159.
+- **(B) 1000** and **(D) 900** are far too low. They multiply by the flux instead of dividing, or worse.
+
+A motor that gets faster under load is not stable. So large machines have a compensating winding.
 
 ```remember
-$N\propto\dfrac{E}{\phi}$. **A motor that gets faster under load is dangerous:** hence compensating windings.
+Compare the percentages: $E$ down slows, flux down **speeds up**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99578,19 +102954,32 @@ closest to:
 ', solution_md = '**Answer: (C) 1220.**
 
 ### The idea
-Two things pull against each other: the drop makes it slower, the weaker flux (armature reaction) makes it faster.
+The speed depends on two things: back emf and flux.
+
+```formula
+$$N \propto \frac E\phi$$
+```
+
+When the load comes, the drop makes $E$ smaller: the motor wants to go slower. But the armature current also weakens the field a little (armature reaction): the motor wants to go **faster**. The question is which effect wins.
 
 ### This question, step by step
-1. No load: $250-1-2 = 247$ V
-2. Load 47.5 A: $250-9.5-2 = 238.5$ V
-3. $1200\cdot\dfrac{238.5}{247}\cdot\dfrac1{0.95} = 1220$. Option **(C)**.
+1. The brushes take $2\times1 = 2$ V, always.
+2. No load: $E_0 = 250 - 5\times0.2 - 2 = 247$ V.
+3. Load: field $250/100 = 2.5$ A, so $I_a = 47.5$ A. $E = 250 - 9.5 - 2 = 238.5$ V.
+4. Flux: 0.95 of before.
+5. $N = 1200\times\dfrac{238.5}{247}\times\dfrac{1}{0.95} = $ **1220 rpm**, option **(C)**.
+
+### Check
+$E$ falls by 3.5%, the flux by 5%. So the speed rises by about 1.5%: 1218 ✓.
 
 ### Why not the others
-- **(A) 1200** *about the same*. The trap.
-- **(B)**, **(D)** forget the flux.
+- **(A) 1200** is not close enough, but the main trap is to expect a **lower** speed: without the 5% it would be 1159.
+- **(B) 1000** and **(D) 900** are far too low. They multiply by the flux instead of dividing, or worse.
+
+A motor that gets faster under load is not stable. So large machines have a compensating winding.
 
 ```remember
-$N\propto\dfrac{E}{\phi}$. **A motor that gets faster under load is dangerous:** hence compensating windings.
+Compare the percentages: $E$ down slows, flux down **speeds up**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99620,16 +103009,25 @@ $N\propto\dfrac{E}{\phi}$. **A motor that gets faster under load is dangerous:**
 ', '**Answer: (C) $\begin{bmatrix} t_i^2Y & -t_it_jY \\ -t_it_jY & t_j^2Y \end{bmatrix}$.**
 
 ### The idea
-A ratio $t$ works twice: on the voltage going out, on the current coming back. So the own place gets $t^2$, the shared place $t_it_j$.
+An ideal transformer 1 : t multiplies the voltage by t. For the current it works in the other direction: seen from the bus the current is also multiplied by t. (Voltage times current must be the same on both sides.) So t comes in twice, once for the voltage and once for the current.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. The line sees the voltages $t_iV_i$ and $t_jV_j$ at its ends.
+2. Current in the line from the i side: $Y(t_iV_i - t_jV_j)$.
+3. At bus i: $I_i = t_i\times Y(t_iV_i - t_jV_j) = t_i^2YV_i - t_it_jYV_j$.
+4. In the same way at bus j: $I_j = -t_it_jYV_i + t_j^2YV_j$.
+5. This is matrix **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** have $t_it_j$ on the diagonal. The great trap. Check: $t_j = 0$ must leave $t_i^2Y$ at bus i.
+Two quick tests are enough here:
+
+- With $t_i = t_j = 1$ it must be a plain line: diagonal $+Y$, beside it $-Y$. **(A)** has the signs reversed. **(D)** gives 0 beside the diagonal.
+- The matrix must be symmetric for real ratios. **(B)** is not: this is the main trap, the squares stand in the wrong places.
+
+Such small transformers are the **tap changers** of the network. Their ratio changes the whole matrix a little. So with each new tap the program must update four elements.
 
 ```remember
-**Diagonal: squares. Beside: product with minus.**
+Own bus: **t²**. Between: **product** of both t.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99639,16 +103037,25 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) $\begin{bmatrix} t_i^2Y & -t_it_jY \\ -t_it_jY & t_j^2Y \end{bmatrix}$.**
 
 ### The idea
-A ratio $t$ works twice: on the voltage going out, on the current coming back. So the own place gets $t^2$, the shared place $t_it_j$.
+An ideal transformer 1 : t multiplies the voltage by t. For the current it works in the other direction: seen from the bus the current is also multiplied by t. (Voltage times current must be the same on both sides.) So t comes in twice, once for the voltage and once for the current.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. The line sees the voltages $t_iV_i$ and $t_jV_j$ at its ends.
+2. Current in the line from the i side: $Y(t_iV_i - t_jV_j)$.
+3. At bus i: $I_i = t_i\times Y(t_iV_i - t_jV_j) = t_i^2YV_i - t_it_jYV_j$.
+4. In the same way at bus j: $I_j = -t_it_jYV_i + t_j^2YV_j$.
+5. This is matrix **(C)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** have $t_it_j$ on the diagonal. The great trap. Check: $t_j = 0$ must leave $t_i^2Y$ at bus i.
+Two quick tests are enough here:
+
+- With $t_i = t_j = 1$ it must be a plain line: diagonal $+Y$, beside it $-Y$. **(A)** has the signs reversed. **(D)** gives 0 beside the diagonal.
+- The matrix must be symmetric for real ratios. **(B)** is not: this is the main trap, the squares stand in the wrong places.
+
+Such small transformers are the **tap changers** of the network. Their ratio changes the whole matrix a little. So with each new tap the program must update four elements.
 
 ```remember
-**Diagonal: squares. Beside: product with minus.**
+Own bus: **t²**. Between: **product** of both t.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100518,18 +103925,37 @@ so that the reactive power $Q_{12}$ sent from bus 1 is increased by 20%. Real po
 ', '**Answer: (C) 1.12.**
 
 ### The idea
-Without angle: $Q = \dfrac{V_1(V_1-V_2)}{X}$. $X$ is not known, but it cancels in the comparison.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+Here the active power is zero, so δ = 0. Then
+
+```formula
+$$Q_{12} = \frac{V_1\,(V_1 - V_2)}{X}$$
+```
+
+Note that $V_1$ stands there **twice**. So $Q$ does not simply grow with the difference.
 
 ### This question, step by step
-1. $1.1\cdot0.1 = 0.11$; ·1.2 = 0.132
-2. $V^2-V = 0.132$: $V = 1.118$. Option **(C)**.
+1. Before: $V_1(V_1 - 1) = 1.1\times0.1 = 0.11$.
+2. 20% more: $0.132$.
+3. $V_1^2 - V_1 - 0.132 = 0$.
+4. $V_1 = \dfrac{1 + \sqrt{1 + 4\times0.132}}{2} = \dfrac{1 + 1.236}{2} = $ **1.12**, option **(C)** (official range 1.11 to 1.13).
+
+### Check
+$1.118\times0.118 = 0.132$ ✓.
 
 ### Why not the others
-- **(D) 1.32** 20% on the voltage. The great trap.
-- **(A)**, **(B)** too little.
+- **(D) 1.32** is $1.1\times1.2$: the **voltage** was raised by 20%. This is the main trap. A voltage of 1.32 would destroy the equipment.
+- **(A) 1.10** is the old value.
+- **(B) 1.11** is a guess in between: $1.11\times0.11 = 0.122$, only 11% more.
+
+A small change of the voltage makes a large change in the reactive power. That is how one steers it in practice.
 
 ```remember
-**Q hangs on the small difference:** 0.10 → 0.12 is the 20%.
+Q follows the **difference** of the voltages: 2% more voltage, 20% more Q.
 ```
 ', 'READY', 'NAT', 1.11, 1.13, 2, 'OFFICIAL_KEY', 'gate2020-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -100540,18 +103966,37 @@ so that the reactive power $Q_{12}$ sent from bus 1 is increased by 20%. Real po
 ', solution_md = '**Answer: (C) 1.12.**
 
 ### The idea
-Without angle: $Q = \dfrac{V_1(V_1-V_2)}{X}$. $X$ is not known, but it cancels in the comparison.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+Here the active power is zero, so δ = 0. Then
+
+```formula
+$$Q_{12} = \frac{V_1\,(V_1 - V_2)}{X}$$
+```
+
+Note that $V_1$ stands there **twice**. So $Q$ does not simply grow with the difference.
 
 ### This question, step by step
-1. $1.1\cdot0.1 = 0.11$; ·1.2 = 0.132
-2. $V^2-V = 0.132$: $V = 1.118$. Option **(C)**.
+1. Before: $V_1(V_1 - 1) = 1.1\times0.1 = 0.11$.
+2. 20% more: $0.132$.
+3. $V_1^2 - V_1 - 0.132 = 0$.
+4. $V_1 = \dfrac{1 + \sqrt{1 + 4\times0.132}}{2} = \dfrac{1 + 1.236}{2} = $ **1.12**, option **(C)** (official range 1.11 to 1.13).
+
+### Check
+$1.118\times0.118 = 0.132$ ✓.
 
 ### Why not the others
-- **(D) 1.32** 20% on the voltage. The great trap.
-- **(A)**, **(B)** too little.
+- **(D) 1.32** is $1.1\times1.2$: the **voltage** was raised by 20%. This is the main trap. A voltage of 1.32 would destroy the equipment.
+- **(A) 1.10** is the old value.
+- **(B) 1.11** is a guess in between: $1.11\times0.11 = 0.122$, only 11% more.
+
+A small change of the voltage makes a large change in the reactive power. That is how one steers it in practice.
 
 ```remember
-**Q hangs on the small difference:** 0.10 → 0.12 is the 20%.
+Q follows the **difference** of the voltages: 2% more voltage, 20% more Q.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.11, nat_max = 1.13, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100952,17 +104397,27 @@ Do : Undo :: Trust : ______
 ', '**Answer: (C) 7.**
 
 ### The idea
-Q is in. Each of the others: in or out.
+For each person there is a simple question: in or out? Q is always in. So only the other three can decide.
 
-### This question
-$2^3 = 8$, minus Q alone: 7. Option **(C)**.
+### This question, step by step
+1. P, R, S: each in or out: $2\times2\times2 = 8$ teams.
+2. One of them is Q quite alone. The team must have more than one member. So take it away.
+3. $8 - 1 = $ **7**, option **(C)**.
+
+### Check
+Written out: QP, QR, QS (3 teams of two), QPR, QPS, QRS (3 of three), PQRS (1 of four). $3 + 3 + 1 = 7$ ✓.
 
 ### Why not the others
-- **(D) 8** counts Q alone. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 8** forgets to take off Q alone. This is the main trap. "Size exceeding one" says it.
+- **(B) 6** forgets the team of all four.
+- **(A) 5** has no base.
+
+With few people it is safe to write them out. With many people the "in or out" way is much faster: 10 people with one fixed give $2^9 - 1 = 511$ teams.
+
+If Q were not fixed, there would be $2^4 = 16$ groups. Without the empty one and the four single ones: 11.
 
 ```remember
-**In or out: 2 each.**
+"In or out" for each: **2ⁿ**. Then take off what is not allowed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -100970,17 +104425,27 @@ $2^3 = 8$, minus Q alone: 7. Option **(C)**.
 ', solution_md = '**Answer: (C) 7.**
 
 ### The idea
-Q is in. Each of the others: in or out.
+For each person there is a simple question: in or out? Q is always in. So only the other three can decide.
 
-### This question
-$2^3 = 8$, minus Q alone: 7. Option **(C)**.
+### This question, step by step
+1. P, R, S: each in or out: $2\times2\times2 = 8$ teams.
+2. One of them is Q quite alone. The team must have more than one member. So take it away.
+3. $8 - 1 = $ **7**, option **(C)**.
+
+### Check
+Written out: QP, QR, QS (3 teams of two), QPR, QPS, QRS (3 of three), PQRS (1 of four). $3 + 3 + 1 = 7$ ✓.
 
 ### Why not the others
-- **(D) 8** counts Q alone. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 8** forgets to take off Q alone. This is the main trap. "Size exceeding one" says it.
+- **(B) 6** forgets the team of all four.
+- **(A) 5** has no base.
+
+With few people it is safe to write them out. With many people the "in or out" way is much faster: 10 people with one fixed give $2^9 - 1 = 511$ teams.
+
+If Q were not fixed, there would be $2^4 = 16$ groups. Without the empty one and the four single ones: 11.
 
 ```remember
-**In or out: 2 each.**
+"In or out" for each: **2ⁿ**. Then take off what is not allowed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -101130,17 +104595,25 @@ Groups of letters: count **the group size** and **the gap**, each as its own sma
 ', '**Answer: (C) 280.**
 
 ### The idea
-Where can "37" stand? Three places.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-37xx: 100. x37x: 90. xx37: 90. Together 280. Option **(C)**.
+The group "37" can stand in three positions of a four-digit number. Count each one alone and add.
+
+### This question, step by step
+1. **37**xx: the last two are free: $10\times10 = 100$.
+2. x**37**x: the first is 1 to 9, the last is free: $9\times10 = 90$.
+3. xx**37**: the first is 1 to 9, the second is free: $9\times10 = 90$.
+4. Together: $100 + 90 + 90 = $ **280**, option **(C)**.
 
 ### Why not the others
-- **(B) 279** takes away 3737. The great trap: there it appears **twice**, and "times" is asked.
-- **(A)**, **(D)** no.
+- **(B) 279** is the main trap. In 3737 the group appears **twice**. It was counted in step 1 and in step 3. If the question were "how many **numbers** contain 37", we would have to take one off. But it asks how many **times** the group appears. So both count.
+- **(A) 270** gives only 90 to the first position. But there the first digit is fixed as 3, so nothing is lost.
+- **(D) 299** has no base.
+
+Does the range matter? It begins at 1001. No number with 37 lies at 1000. So it changes nothing.
 
 ```remember
-**How many times ≠ how many numbers.**
+"How many **times**" or "how many **numbers**"? Look for one that has it twice.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -101148,17 +104621,25 @@ Where can "37" stand? Three places.
 ', solution_md = '**Answer: (C) 280.**
 
 ### The idea
-Where can "37" stand? Three places.
+Fill the places one after the other and **multiply** the numbers of choices. Begin with the place that has the strictest rule.
 
-### This question
-37xx: 100. x37x: 90. xx37: 90. Together 280. Option **(C)**.
+The group "37" can stand in three positions of a four-digit number. Count each one alone and add.
+
+### This question, step by step
+1. **37**xx: the last two are free: $10\times10 = 100$.
+2. x**37**x: the first is 1 to 9, the last is free: $9\times10 = 90$.
+3. xx**37**: the first is 1 to 9, the second is free: $9\times10 = 90$.
+4. Together: $100 + 90 + 90 = $ **280**, option **(C)**.
 
 ### Why not the others
-- **(B) 279** takes away 3737. The great trap: there it appears **twice**, and "times" is asked.
-- **(A)**, **(D)** no.
+- **(B) 279** is the main trap. In 3737 the group appears **twice**. It was counted in step 1 and in step 3. If the question were "how many **numbers** contain 37", we would have to take one off. But it asks how many **times** the group appears. So both count.
+- **(A) 270** gives only 90 to the first position. But there the first digit is fixed as 3, so nothing is lost.
+- **(D) 299** has no base.
+
+Does the range matter? It begins at 1001. No number with 37 lies at 1000. So it changes nothing.
 
 ```remember
-**How many times ≠ how many numbers.**
+"How many **times**" or "how many **numbers**"? Look for one that has it twice.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -101314,6 +104795,8 @@ rupees) in 2014 was ______.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '14')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q14: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q14: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101408,6 +104891,8 @@ The source gives no current: then it sees an **endless** resistance. That happen
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em9-power-angle' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q19: unknown topic em9-power-angle'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q19: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101472,6 +104957,8 @@ $P = \dfrac{E_1E_2}{X}\sin\delta$. **The 0.85 cancels: made to come out.**
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2021', '23')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q23: unknown topic ad6-bjt'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2021-q23: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -101903,22 +105390,30 @@ $F'' = -\omega F$ is the equation of the bell curve: $F = e^{-\omega^2/2}$. And 
 Bus-1 to Bus-2 is
 
 ![Two parallel lines between bus 1 (|E|∠δ) and bus 2 (|V|∠0°). Both dots are at the bus 2 end, mutual impedance 0.5j](fig:q-gate2021-q34)
-', '**Answer: (A) $|E||V|$.**
+', '**Answer: (A).**
 
 ### The idea
-Two equal lines side by side carry equal currents in the same direction. Each feels its own reactance and the push of its neighbour. Dots alike: the push **adds**.
+Two lines run side by side on one tower. The current in one makes flux also around the other. When both currents flow in the **same** direction, the fluxes help each other, and each line seems to have **more** reactance.
 
 ### This question, step by step
-1. One line: $1.5+0.5 = 2$
-2. Two in parallel: 1
-3. $P_{max} = \dfrac{|E||V|}{1}$. Option **(A)**.
+1. The lines are equal, so they carry equal currents $I$ in the same direction. Both enter at the end without a dot. So the mutual part **adds**.
+2. Voltage over one line: $(1.5j + 0.5j)\,I = 2j\,I$.
+3. The total current is $2I$. So the two together have $X = \dfrac{2I}{2I} = 1$ per unit.
+4. Highest power, at δ = 90°:
+
+```formula
+$$P_{max} = \frac{|E||V|}{X} = |E||V|$$
+```
+
+Option **(A)**.
 
 ### Why not the others
-- **(C)** subtracts the mutual part: $\dfrac{1}{2}$. The great trap.
-- **(D)** nearly without it (1.33). **(B)** forgets the second line.
+- **(C)** $2|E||V|$ subtracts the mutual part: $X = \dfrac{1.5 - 0.5}{2} = 0.5$. This is the main trap. It would be right if the dots were at opposite ends.
+- Without any mutual part: $X = 0.75$, and 1.33. That is not offered.
+- **(B)** and **(D)** would need X = 2 or 0.67. (B) takes just one line.
 
 ```remember
-**Parallel: $\dfrac{X+X_m}{2}$.** Coupled lines help each other less than two free ones.
+Same direction, dots on the same side: **self + mutual**, then divide by 2.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -101926,22 +105421,30 @@ Two equal lines side by side carry equal currents in the same direction. Each fe
 Bus-1 to Bus-2 is
 
 ![Two parallel lines between bus 1 (|E|∠δ) and bus 2 (|V|∠0°). Both dots are at the bus 2 end, mutual impedance 0.5j](fig:q-gate2021-q34)
-', solution_md = '**Answer: (A) $|E||V|$.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-Two equal lines side by side carry equal currents in the same direction. Each feels its own reactance and the push of its neighbour. Dots alike: the push **adds**.
+Two lines run side by side on one tower. The current in one makes flux also around the other. When both currents flow in the **same** direction, the fluxes help each other, and each line seems to have **more** reactance.
 
 ### This question, step by step
-1. One line: $1.5+0.5 = 2$
-2. Two in parallel: 1
-3. $P_{max} = \dfrac{|E||V|}{1}$. Option **(A)**.
+1. The lines are equal, so they carry equal currents $I$ in the same direction. Both enter at the end without a dot. So the mutual part **adds**.
+2. Voltage over one line: $(1.5j + 0.5j)\,I = 2j\,I$.
+3. The total current is $2I$. So the two together have $X = \dfrac{2I}{2I} = 1$ per unit.
+4. Highest power, at δ = 90°:
+
+```formula
+$$P_{max} = \frac{|E||V|}{X} = |E||V|$$
+```
+
+Option **(A)**.
 
 ### Why not the others
-- **(C)** subtracts the mutual part: $\dfrac{1}{2}$. The great trap.
-- **(D)** nearly without it (1.33). **(B)** forgets the second line.
+- **(C)** $2|E||V|$ subtracts the mutual part: $X = \dfrac{1.5 - 0.5}{2} = 0.5$. This is the main trap. It would be right if the dots were at opposite ends.
+- Without any mutual part: $X = 0.75$, and 1.33. That is not offered.
+- **(B)** and **(D)** would need X = 2 or 0.67. (B) takes just one line.
 
 ```remember
-**Parallel: $\dfrac{X+X_m}{2}$.** Coupled lines help each other less than two free ones.
+Same direction, dots on the same side: **self + mutual**, then divide by 2.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102172,17 +105675,33 @@ $1\angle-120°+0.1$. Option **(D)**.
 ', '**Answer: (C) $\bar Q_2Q_0 + Q_1\bar Q_0$.**
 
 ### The idea
-D = what the bit shall be **next**. So look one row down.
+With a D flip-flop the design is easy: D must be the value that Q shall have **next**. So write the sequence, and beside each state the next value of the middle bit $Q_1$.
 
-### This question
-The middle bit is next 1 after 001, 011, 010, 110. First two: $\bar Q_2Q_0$. Last two: $Q_1\bar Q_0$. Option **(C)**.
+### This question, step by step
+| $Q_2Q_1Q_0$ | next | $D_1$ |
+|---|---|---|
+| 000 | 001 | 0 |
+| 001 | 011 | **1** |
+| 011 | 010 | **1** |
+| 010 | 110 | **1** |
+| 110 | 111 | **1** |
+| 111 | 101 | 0 |
+| 101 | 100 | 0 |
+| 100 | 000 | 0 |
+
+1. 001 and 011 have $Q_2 = 0$, $Q_0 = 1$ in common: $\bar Q_2Q_0$.
+2. 010 and 110 have $Q_1 = 1$, $Q_0 = 0$: $Q_1\bar Q_0$.
+3. $D_1 = \bar Q_2Q_0 + Q_1\bar Q_0$, option **(C)**.
 
 ### Why not the others
-- **(B)** $Q_2$ without the bar. The great trap.
-- **(A)**, **(D)** no.
+Test the options at two states:
+
+- **(B)** at 101 gives $1\times1 = 1$, but it must be 0. This is the main trap, only a bar is missing.
+- **(D)** at 000 gives 1, but it must be 0.
+- **(A)** is 1 only at 111, where it must be 0.
 
 ```remember
-**Gray: only one bit changes. Used for position discs.**
+D flip-flop: D = **next** Q. Test options at a state that must give 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102191,17 +105710,33 @@ The middle bit is next 1 after 001, 011, 010, 110. First two: $\bar Q_2Q_0$. Las
 ', solution_md = '**Answer: (C) $\bar Q_2Q_0 + Q_1\bar Q_0$.**
 
 ### The idea
-D = what the bit shall be **next**. So look one row down.
+With a D flip-flop the design is easy: D must be the value that Q shall have **next**. So write the sequence, and beside each state the next value of the middle bit $Q_1$.
 
-### This question
-The middle bit is next 1 after 001, 011, 010, 110. First two: $\bar Q_2Q_0$. Last two: $Q_1\bar Q_0$. Option **(C)**.
+### This question, step by step
+| $Q_2Q_1Q_0$ | next | $D_1$ |
+|---|---|---|
+| 000 | 001 | 0 |
+| 001 | 011 | **1** |
+| 011 | 010 | **1** |
+| 010 | 110 | **1** |
+| 110 | 111 | **1** |
+| 111 | 101 | 0 |
+| 101 | 100 | 0 |
+| 100 | 000 | 0 |
+
+1. 001 and 011 have $Q_2 = 0$, $Q_0 = 1$ in common: $\bar Q_2Q_0$.
+2. 010 and 110 have $Q_1 = 1$, $Q_0 = 0$: $Q_1\bar Q_0$.
+3. $D_1 = \bar Q_2Q_0 + Q_1\bar Q_0$, option **(C)**.
 
 ### Why not the others
-- **(B)** $Q_2$ without the bar. The great trap.
-- **(A)**, **(D)** no.
+Test the options at two states:
+
+- **(B)** at 101 gives $1\times1 = 1$, but it must be 0. This is the main trap, only a bar is missing.
+- **(D)** at 000 gives 1, but it must be 0.
+- **(A)** is 1 only at 111, where it must be 0.
 
 ```remember
-**Gray: only one bit changes. Used for position discs.**
+D flip-flop: D = **next** Q. Test options at a state that must give 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -102868,19 +106403,30 @@ should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 
 ', '**Answer: (C) 9.55.**
 
 ### The idea
-Only the disturbance is at work (R = 0). What it leaves at the output **is** the error. In the end all time constants are 1: only the bare gains count.
+A **disturbance** is an unwanted push from outside, for example a gust of wind on an antenna. A good loop fights it. The larger the gain K **before** the point where the push enters, the smaller the remaining error.
+
+Here the input R is zero. So whatever comes out is error.
+
+```formula
+$$\frac CD = \frac{G_p}{1 + G_cG_p}$$
+```
 
 ### This question, step by step
-1. $\dfrac{2.2}{1+2.2K}\le0.1$
-2. $1+2.2K\ge22$
-3. $K\ge9.55$. Option **(C)**.
+1. At rest put $s = 0$: $G_p(0) = 2.2$ and $G_c(0) = K$. All time constants vanish.
+2. $\dfrac{2.2}{1 + 2.2K} \le 0.1$.
+3. $1 + 2.2K \ge 22$.
+4. $K \ge \dfrac{21}{2.2} = $ **9.55**, option **(C)** (official range 9.50 to 9.60).
+
+### Check
+$2.2\times9.545 = 21$, and $2.2/22 = 0.1$ ✓.
 
 ### Why not the others
-- **(A) 4.09** $= \dfrac{9}{2.2}$: takes the error of a set-point step ($\frac{1}{1+2.2K}$). The great trap.
-- **(D)** forgets the 1. **(B)** $\frac{10}{2.2}$.
+- **(D) 10.00** forgets the 1 in the denominator: $22/2.2$. This is the main trap.
+- **(A) 4.09** is $9/2.2$. It takes the error to the **input**: $\dfrac{1}{1 + 2.2K} = 0.1$. But the disturbance also passes through the plant with its gain of 2.2.
+- **(B) 4.55** is $10/2.2$: both slips together.
 
 ```remember
-**Above stands only what lies between disturbance and output,** below the whole loop.
+Disturbance at the plant: on top only the path from **D to the output**.
 ```
 ', 'READY', 'NAT', 9.5, 9.6, 3, 'OFFICIAL_KEY', 'gate2021-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -102891,19 +106437,30 @@ should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 
 ', solution_md = '**Answer: (C) 9.55.**
 
 ### The idea
-Only the disturbance is at work (R = 0). What it leaves at the output **is** the error. In the end all time constants are 1: only the bare gains count.
+A **disturbance** is an unwanted push from outside, for example a gust of wind on an antenna. A good loop fights it. The larger the gain K **before** the point where the push enters, the smaller the remaining error.
+
+Here the input R is zero. So whatever comes out is error.
+
+```formula
+$$\frac CD = \frac{G_p}{1 + G_cG_p}$$
+```
 
 ### This question, step by step
-1. $\dfrac{2.2}{1+2.2K}\le0.1$
-2. $1+2.2K\ge22$
-3. $K\ge9.55$. Option **(C)**.
+1. At rest put $s = 0$: $G_p(0) = 2.2$ and $G_c(0) = K$. All time constants vanish.
+2. $\dfrac{2.2}{1 + 2.2K} \le 0.1$.
+3. $1 + 2.2K \ge 22$.
+4. $K \ge \dfrac{21}{2.2} = $ **9.55**, option **(C)** (official range 9.50 to 9.60).
+
+### Check
+$2.2\times9.545 = 21$, and $2.2/22 = 0.1$ ✓.
 
 ### Why not the others
-- **(A) 4.09** $= \dfrac{9}{2.2}$: takes the error of a set-point step ($\frac{1}{1+2.2K}$). The great trap.
-- **(D)** forgets the 1. **(B)** $\frac{10}{2.2}$.
+- **(D) 10.00** forgets the 1 in the denominator: $22/2.2$. This is the main trap.
+- **(A) 4.09** is $9/2.2$. It takes the error to the **input**: $\dfrac{1}{1 + 2.2K} = 0.1$. But the disturbance also passes through the plant with its gain of 2.2.
+- **(B) 4.55** is $10/2.2$: both slips together.
 
 ```remember
-**Above stands only what lies between disturbance and output,** below the whole loop.
+Disturbance at the plant: on top only the path from **D to the output**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 9.6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103661,16 +107218,29 @@ The mean of X is ______
 ', '**Answer: (D) 50.0.**
 
 ### The idea
-All equally likely: the mean is the middle.
+The density is the same everywhere from 0 to 100. So every temperature is equally likely. Then the average lies just in the **middle**, like the balance point of a ruler.
 
-### This question
-Option **(D)**.
+```formula
+uniform from a to b: mean $= \dfrac{a + b}{2}$
+```
+
+### This question, step by step
+1. $\dfrac{0 + 100}{2} = $ **50.0**, option **(D)**.
+
+### Check
+With the integral: $\displaystyle\int_0^{100}x\times0.01\,dx = 0.01\times\dfrac{100^2}{2} = 50$ ✓. And the area $0.01\times100 = 1$ ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** the great trap is to calculate with 0.01.
+- **(B) 5.0** is a slip in the decimal places. This is the main trap in the integral: 0.01 × 5000.
+- **(C) 25.0** is a quarter of the range.
+- **(A) 2.5** has no base.
+
+The number 0.01 is not needed at all. It must be $\dfrac{1}{100}$, because the area has to be 1.
+
+What else might be asked about this distribution? The variance is $\dfrac{(b - a)^2}{12} = 833$, the standard deviation 28.9 degrees. The middle value (median) is also 50, because the picture is symmetrical.
 
 ```remember
-**Uniform: (a + b)/2.**
+Uniform: mean = **middle**, variance = range²/12.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103680,16 +107250,29 @@ The mean of X is ______
 ', solution_md = '**Answer: (D) 50.0.**
 
 ### The idea
-All equally likely: the mean is the middle.
+The density is the same everywhere from 0 to 100. So every temperature is equally likely. Then the average lies just in the **middle**, like the balance point of a ruler.
 
-### This question
-Option **(D)**.
+```formula
+uniform from a to b: mean $= \dfrac{a + b}{2}$
+```
+
+### This question, step by step
+1. $\dfrac{0 + 100}{2} = $ **50.0**, option **(D)**.
+
+### Check
+With the integral: $\displaystyle\int_0^{100}x\times0.01\,dx = 0.01\times\dfrac{100^2}{2} = 50$ ✓. And the area $0.01\times100 = 1$ ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** the great trap is to calculate with 0.01.
+- **(B) 5.0** is a slip in the decimal places. This is the main trap in the integral: 0.01 × 5000.
+- **(C) 25.0** is a quarter of the range.
+- **(A) 2.5** has no base.
+
+The number 0.01 is not needed at all. It must be $\dfrac{1}{100}$, because the area has to be 1.
+
+What else might be asked about this distribution? The variance is $\dfrac{(b - a)^2}{12} = 833$, the standard deviation 28.9 degrees. The middle value (median) is also 50, because the picture is symmetrical.
 
 ```remember
-**Uniform: (a + b)/2.**
+Uniform: mean = **middle**, variance = range²/12.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -104268,16 +107851,33 @@ plant 1 and plant 2 in MW, respectively, are
 ', '**Answer: (B) 250, 300.**
 
 ### The idea
-Slope of plant 1 = 8. That gives $P_1$, the rest is $P_2$.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-$6+0.008P_1 = 8$: 250; $550-250 = 300$. Option **(B)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Here λ is given: 8. So each plant can be handled alone. One plant has all its numbers, the other has the unknown $a$. Take the first one, the rest follows from the total.
+
+### This question, step by step
+1. Slope of plant 1: $6 + 0.008P_1 = 8$.
+2. $P_1 = \dfrac{2}{0.008} = $ **250 MW**.
+3. $P_2 = 550 - 250 = $ **300 MW**.
+4. Option **(B)**.
 
 ### Why not the others
-500 (with 0.004) would be the trap: the square brings a factor 2. **(A)**, **(C)**, **(D)** no.
+- **(A) 200, 350** and **(C) 325, 225** do not give λ = 8 for plant 1.
+- **(D) 350, 200**: slope $6 + 2.8 = 8.8$. Not 8.
+- If you forget the factor 2 in deriving ($6 + 0.004P_1 = 8$), you get 500 MW. This is the main trap, though it is not offered.
+
+And the unknown $a$? It is not needed. If you like: $a + 0.006\times300 = 8$, so $a = 6.2$. The unknown is there to frighten you. The whole question takes half a minute.
+
+Both plants are far below their 600 MW. So no limit disturbs.
 
 ```remember
-**a is not needed** (it would be 6.2).
+λ given: each unit **alone**. Start with the one that has no unknown.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -104292,16 +107892,33 @@ plant 1 and plant 2 in MW, respectively, are
 ', solution_md = '**Answer: (B) 250, 300.**
 
 ### The idea
-Slope of plant 1 = 8. That gives $P_1$, the rest is $P_2$.
+You buy where the **next** piece is cheapest. For a generator the price of the next megawatt-hour is the **incremental cost**, the slope of its cost curve. If one unit is cheaper for the next MW, shift a little load to it. Go on until both slopes are equal. Then nothing more can be saved.
 
-### This question
-$6+0.008P_1 = 8$: 250; $550-250 = 300$. Option **(B)**.
+```formula
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \lambda$$
+```
+
+A unit at its limit stays there, and the others share the rest.
+
+Here λ is given: 8. So each plant can be handled alone. One plant has all its numbers, the other has the unknown $a$. Take the first one, the rest follows from the total.
+
+### This question, step by step
+1. Slope of plant 1: $6 + 0.008P_1 = 8$.
+2. $P_1 = \dfrac{2}{0.008} = $ **250 MW**.
+3. $P_2 = 550 - 250 = $ **300 MW**.
+4. Option **(B)**.
 
 ### Why not the others
-500 (with 0.004) would be the trap: the square brings a factor 2. **(A)**, **(C)**, **(D)** no.
+- **(A) 200, 350** and **(C) 325, 225** do not give λ = 8 for plant 1.
+- **(D) 350, 200**: slope $6 + 2.8 = 8.8$. Not 8.
+- If you forget the factor 2 in deriving ($6 + 0.004P_1 = 8$), you get 500 MW. This is the main trap, though it is not offered.
+
+And the unknown $a$? It is not needed. If you like: $a + 0.006\times300 = 8$, so $a = 6.2$. The unknown is there to frighten you. The whole question takes half a minute.
+
+Both plants are far below their 600 MW. So no limit disturbs.
 
 ```remember
-**a is not needed** (it would be 6.2).
+λ given: each unit **alone**. Start with the one that has no unknown.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -104968,19 +108585,26 @@ the motor. The speed, in rpm, at which the motor will run, if an additional resi
 ', '**Answer: (B) 483.**
 
 ### The idea
-Load ∝ speed, field constant: so current ∝ speed and back EMF ∝ speed. All goes with one number $n$.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The load torque is proportional to the speed. The field is constant, so the current is proportional to the torque. Therefore the current is also **proportional to the speed**. So everything can be written with one unknown.
 
 ### This question, step by step
-1. $E = 250n$, $I = 30n$
-2. $280 = 250n+30n\cdot11 = 580n$
-3. $n = 0.483$: 483 rpm. Option **(B)**.
+1. At 1000 rpm: $E = 280 - 30\times1 = 250$ V.
+2. Let the new speed be $n$ times 1000 rpm. Then $E = 250n$ and $I_a = 30n$.
+3. New resistance: $1 + 10 = 11$ Ω.
+4. $280 = 250n + 11\times30n = 580n$.
+5. $n = \dfrac{280}{580} = 0.483$: **483 rpm**, option **(B)** (official range 480 to 485).
+
+### Check
+$E = 121$ V, $I = 14.5$ A, drop $= 159$ V, together 280 ✓.
 
 ### Why not the others
-Keeping 30 A gives 280 − 330 V, less than nothing. The great trap: the current falls too.
-**(A)**, **(C)**, **(D)** no.
+- Keeping the current at 30 A would give $280 - 330$: a **negative** back emf. Impossible. So the current must fall. This is the main trap in the thinking.
+- **(A) 400**, **(C) 520** and **(D) 700** do not fulfil the equation: with 520, for example, one gets $130 + 172 = 302$ V.
 
 ```remember
-**Load that gives way: always set up with one unknown n.**
+Load depends on speed: write $E$ and $I$ with the **same unknown** $n$.
 ```
 ', 'READY', 'NAT', 480, 485, 2, 'OFFICIAL_KEY', 'gate2022-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -104989,19 +108613,26 @@ the motor. The speed, in rpm, at which the motor will run, if an additional resi
 ', solution_md = '**Answer: (B) 483.**
 
 ### The idea
-Load ∝ speed, field constant: so current ∝ speed and back EMF ∝ speed. All goes with one number $n$.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The load torque is proportional to the speed. The field is constant, so the current is proportional to the torque. Therefore the current is also **proportional to the speed**. So everything can be written with one unknown.
 
 ### This question, step by step
-1. $E = 250n$, $I = 30n$
-2. $280 = 250n+30n\cdot11 = 580n$
-3. $n = 0.483$: 483 rpm. Option **(B)**.
+1. At 1000 rpm: $E = 280 - 30\times1 = 250$ V.
+2. Let the new speed be $n$ times 1000 rpm. Then $E = 250n$ and $I_a = 30n$.
+3. New resistance: $1 + 10 = 11$ Ω.
+4. $280 = 250n + 11\times30n = 580n$.
+5. $n = \dfrac{280}{580} = 0.483$: **483 rpm**, option **(B)** (official range 480 to 485).
+
+### Check
+$E = 121$ V, $I = 14.5$ A, drop $= 159$ V, together 280 ✓.
 
 ### Why not the others
-Keeping 30 A gives 280 − 330 V, less than nothing. The great trap: the current falls too.
-**(A)**, **(C)**, **(D)** no.
+- Keeping the current at 30 A would give $280 - 330$: a **negative** back emf. Impossible. So the current must fall. This is the main trap in the thinking.
+- **(A) 400**, **(C) 520** and **(D) 700** do not fulfil the equation: with 520, for example, one gets $130 + 172 = 302$ V.
 
 ```remember
-**Load that gives way: always set up with one unknown n.**
+Load depends on speed: write $E$ and $I$ with the **same unknown** $n$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 480, nat_max = 485, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -105548,17 +109179,29 @@ What is the probability that the outcomes on the dice were composed only of any 
 ', '**Answer: (A) $\frac{1}{4}$.**
 
 ### The idea
-Each die shows one of the three letters: half.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac12\cdot\tfrac12$. Option **(A)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The letters are only a disguise. Replace them by numbers and it is an ordinary die: three faces are good, three are not.
+
+### This question, step by step
+1. One die shows Q, U or V: $\dfrac36 = \dfrac12$.
+2. Both dice: $\dfrac12\times\dfrac12 = $ **1/4**, option **(A)**.
+
+### Check
+Counting: 36 cases. Good: the first has 3 possibilities, the second 3: $9$. $\dfrac{9}{36} = \dfrac14$ ✓.
 
 ### Why not the others
-- **(B)** the opposite. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3/4** is the chance that **at least one** die shows one of the three. This is the main trap: "any combination" is read too freely. The word **only** says: both dice.
+- **(D) 5/36** and **(C) 1/6**: 6 of 36 cases. This counts "Q and U" and "U and Q" as one, but the pairs of equal letters also as one. The cases are then not equally likely.
+
+"Identical dice" does not change the chance. Two dice are two things, even if they look alike. If you painted one red, nothing would happen to the probability.
 
 ```remember
-**9 good of 36.**
+"Only of these" = **both** good = multiply.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -105570,17 +109213,29 @@ What is the probability that the outcomes on the dice were composed only of any 
 ', solution_md = '**Answer: (A) $\frac{1}{4}$.**
 
 ### The idea
-Each die shows one of the three letters: half.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac12\cdot\tfrac12$. Option **(A)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The letters are only a disguise. Replace them by numbers and it is an ordinary die: three faces are good, three are not.
+
+### This question, step by step
+1. One die shows Q, U or V: $\dfrac36 = \dfrac12$.
+2. Both dice: $\dfrac12\times\dfrac12 = $ **1/4**, option **(A)**.
+
+### Check
+Counting: 36 cases. Good: the first has 3 possibilities, the second 3: $9$. $\dfrac{9}{36} = \dfrac14$ ✓.
 
 ### Why not the others
-- **(B)** the opposite. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3/4** is the chance that **at least one** die shows one of the three. This is the main trap: "any combination" is read too freely. The word **only** says: both dice.
+- **(D) 5/36** and **(C) 1/6**: 6 of 36 cases. This counts "Q and U" and "U and Q" as one, but the pairs of equal letters also as one. The cases are then not equally likely.
+
+"Identical dice" does not change the chance. Two dice are two things, even if they look alike. If you painted one red, nothing would happen to the probability.
 
 ```remember
-**9 good of 36.**
+"Only of these" = **both** good = multiply.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -105805,17 +109460,32 @@ end, in degree is _______ (Round off to 2 decimal places).
 ', '**Answer: (B) 83.64.**
 
 ### The idea
-With resistance the peak is not at 90°, but where δ equals the **angle of B**. In the nominal π, B is simply the series impedance.
+For a line without losses the highest power comes at δ = 90°. With resistance it comes a little earlier. How much? The power that arrives is
 
-### This question
-$\tan\beta = \dfrac{314\cdot0.001}{0.035} = 8.98$: 83.64°. Option **(B)**.
+```formula
+$$P_R = \frac{|V_S||V_R|}{|B|}\cos(\beta - \delta) - \text{(a part without }\delta)$$
+```
+
+Only the first term can be changed by δ. A cosine is largest when its angle is zero: $\delta = \beta$. And β is just the angle of the line impedance.
+
+### This question, step by step
+1. In the nominal-π model $B$ is the whole series impedance.
+2. $R = 0.035\times400 = 14$ Ω. $\omega L = 314.16\times0.001\times400 = 125.7$ Ω.
+3. $\tan\beta = \dfrac{125.7}{14} = 8.976$.
+4. $\delta = \beta = $ **83.64°**, option **(B)**.
+
+### Check
+A little below 90°, as expected for a line with a small resistance ✓.
 
 ### Why not the others
-- **(C) 90** without losses. The great trap.
-- **(D)** $180-83.64$: the peak at the **sending** end. **(A)** no.
+- **(C) 90.00** forgets the resistance. This is the main trap.
+- **(D) 96.36** is $180 - 83.64$. That is the angle for the highest power at the **sending** end.
+- **(A) 45.00** would need $R = X$.
+
+The capacitance and the voltage are not needed for the angle.
 
 ```remember
-**Receiving end: δ = β. C and length are not needed.**
+Highest power received: δ = **angle of the line impedance**.
 ```
 ', 'READY', 'NAT', 83.5, 83.8, 2, 'UNVERIFIED', 'gate2023-q33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -105830,17 +109500,32 @@ end, in degree is _______ (Round off to 2 decimal places).
 ', solution_md = '**Answer: (B) 83.64.**
 
 ### The idea
-With resistance the peak is not at 90°, but where δ equals the **angle of B**. In the nominal π, B is simply the series impedance.
+For a line without losses the highest power comes at δ = 90°. With resistance it comes a little earlier. How much? The power that arrives is
 
-### This question
-$\tan\beta = \dfrac{314\cdot0.001}{0.035} = 8.98$: 83.64°. Option **(B)**.
+```formula
+$$P_R = \frac{|V_S||V_R|}{|B|}\cos(\beta - \delta) - \text{(a part without }\delta)$$
+```
+
+Only the first term can be changed by δ. A cosine is largest when its angle is zero: $\delta = \beta$. And β is just the angle of the line impedance.
+
+### This question, step by step
+1. In the nominal-π model $B$ is the whole series impedance.
+2. $R = 0.035\times400 = 14$ Ω. $\omega L = 314.16\times0.001\times400 = 125.7$ Ω.
+3. $\tan\beta = \dfrac{125.7}{14} = 8.976$.
+4. $\delta = \beta = $ **83.64°**, option **(B)**.
+
+### Check
+A little below 90°, as expected for a line with a small resistance ✓.
 
 ### Why not the others
-- **(C) 90** without losses. The great trap.
-- **(D)** $180-83.64$: the peak at the **sending** end. **(A)** no.
+- **(C) 90.00** forgets the resistance. This is the main trap.
+- **(D) 96.36** is $180 - 83.64$. That is the angle for the highest power at the **sending** end.
+- **(A) 45.00** would need $R = X$.
+
+The capacitance and the voltage are not needed for the angle.
 
 ```remember
-**Receiving end: δ = β. C and length are not needed.**
+Highest power received: δ = **angle of the line impedance**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 83.5, nat_max = 83.8, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2023-q33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106243,19 +109928,28 @@ per phase is
 ', '**Answer: (C) 0.866 leading.**
 
 ### The idea
-Current of R, voltage between Y and B: the meter shows $V_LI_L\sin\phi$. Plus = lagging, minus = leading.
+A wattmeter multiplies the current in its current coil by the voltage on its pressure coil, and by the cosine of the angle between them. Here the current is that of line R, but the voltage is $V_{YB}$, of the **two other** lines. This voltage stands at a right angle to $V_R$. So the meter shows not the active but the **reactive** power:
+
+```formula
+$$W = V_LI_L\sin\phi$$
+```
 
 ### This question, step by step
-1. $400\times2\times\sin\phi = -400$
-2. $\sin\phi = -0.5$: 30°, leading
-3. $\cos30° = 0.866$. Option **(C)**.
+1. Take $V_R$ at 0°. For the sequence R-Y-B, $V_{YB}$ lies at −90°.
+2. A lagging current lies at −φ. The angle between them is $90^\circ - \phi$, and $\cos(90^\circ - \phi) = \sin\phi$.
+3. $400\times2\times\sin\phi = -400$. So $\sin\phi = -0.5$ and φ = −30°.
+4. Negative means that the current is **leading**.
+5. Power factor: $\cos30^\circ = $ **0.866 leading**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.5 leading** takes the sine as the power factor. The great trap.
-- **(A)** would read 0. **(D)** plus sign.
+- **(B) 0.5 leading** takes $\sin\phi$ as the power factor. This is the main trap.
+- **(D)** says lagging. Then the reading would be positive.
+- **(A)** unity would give a reading of zero.
+
+With this connection one single wattmeter gives the reactive power of a balanced load: $Q = \sqrt3\,W$.
 
 ```remember
-**Voltage at 90° → sine.** The sign tells lag or lead, the size tells $\sin\phi$, then go to the cosine.
+Current of one line, voltage of the **other two**: the meter shows sin φ.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106266,19 +109960,28 @@ per phase is
 ', solution_md = '**Answer: (C) 0.866 leading.**
 
 ### The idea
-Current of R, voltage between Y and B: the meter shows $V_LI_L\sin\phi$. Plus = lagging, minus = leading.
+A wattmeter multiplies the current in its current coil by the voltage on its pressure coil, and by the cosine of the angle between them. Here the current is that of line R, but the voltage is $V_{YB}$, of the **two other** lines. This voltage stands at a right angle to $V_R$. So the meter shows not the active but the **reactive** power:
+
+```formula
+$$W = V_LI_L\sin\phi$$
+```
 
 ### This question, step by step
-1. $400\times2\times\sin\phi = -400$
-2. $\sin\phi = -0.5$: 30°, leading
-3. $\cos30° = 0.866$. Option **(C)**.
+1. Take $V_R$ at 0°. For the sequence R-Y-B, $V_{YB}$ lies at −90°.
+2. A lagging current lies at −φ. The angle between them is $90^\circ - \phi$, and $\cos(90^\circ - \phi) = \sin\phi$.
+3. $400\times2\times\sin\phi = -400$. So $\sin\phi = -0.5$ and φ = −30°.
+4. Negative means that the current is **leading**.
+5. Power factor: $\cos30^\circ = $ **0.866 leading**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.5 leading** takes the sine as the power factor. The great trap.
-- **(A)** would read 0. **(D)** plus sign.
+- **(B) 0.5 leading** takes $\sin\phi$ as the power factor. This is the main trap.
+- **(D)** says lagging. Then the reading would be positive.
+- **(A)** unity would give a reading of zero.
+
+With this connection one single wattmeter gives the reactive power of a balanced load: $Q = \sqrt3\,W$.
 
 ```remember
-**Voltage at 90° → sine.** The sign tells lag or lead, the size tells $\sin\phi$, then go to the cosine.
+Current of one line, voltage of the **other two**: the meter shows sin φ.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106775,19 +110478,29 @@ $$x[n] = 1 + 3\sin\left(\frac{15\pi}{8}n + \frac{3\pi}{4}\right) - 5\sin\left(\f
 ', '**Answer: (C) 48.**
 
 ### The idea
-For each sine write $\dfrac{\Omega}{2\pi}$ as a shortened fraction. The **bottom** is its period. Then the smallest number that both share.
+In discrete time only whole steps $n$ exist. So the period must be a **whole number** N. After N steps the angle must have grown by a whole number of full turns, $k\times2\pi$:
+
+```formula
+$$\frac{\Omega}{2\pi} = \frac kN \qquad\text{(fraction in lowest terms)}$$
+```
+
+N is the bottom of the fraction.
 
 ### This question, step by step
-1. $\dfrac{15}{16}$: 16
-2. $\dfrac16$: 6
-3. LCM(16, 6) = 48. Option **(C)**.
+1. First sine: $\dfrac{15\pi/8}{2\pi} = \dfrac{15}{16}$. So $N_1 = 16$.
+2. Second sine: $\dfrac{\pi/3}{2\pi} = \dfrac16$. So $N_2 = 6$.
+3. Both together: the smallest common multiple of 16 and 6 is **48**, option **(C)**.
+
+### Check
+48 is $3\times16$ and $8\times6$ ✓. The constant 1 and the phase shifts change nothing.
 
 ### Why not the others
-- **(D) 96** = 16 × 6: they share a 2. The great trap.
-- **(A)**, **(B)** only one of them.
+- **(D) 96** is $16\times6$. It also repeats after 96, but the period is the **smallest** such number. This is the main trap.
+- **(B) 16** and **(A) 6** are the periods of the parts.
+- A typical slip is $N_1 = \dfrac{2\pi}{15\pi/8} = \dfrac{16}{15}$. That is not a whole number, so it cannot be a period. After 16 steps the wave has made 15 full turns.
 
 ```remember
-**The top (15) tells how many rounds, not how long.** The constant 1 does not matter.
+Fraction $\Omega/2\pi$ → bottom number. Then the smallest **common multiple**.
 ```
 ', 'READY', 'NAT', 48, 48, 2, 'OFFICIAL_KEY', 'gate2023-q49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106797,19 +110510,29 @@ $$x[n] = 1 + 3\sin\left(\frac{15\pi}{8}n + \frac{3\pi}{4}\right) - 5\sin\left(\f
 ', solution_md = '**Answer: (C) 48.**
 
 ### The idea
-For each sine write $\dfrac{\Omega}{2\pi}$ as a shortened fraction. The **bottom** is its period. Then the smallest number that both share.
+In discrete time only whole steps $n$ exist. So the period must be a **whole number** N. After N steps the angle must have grown by a whole number of full turns, $k\times2\pi$:
+
+```formula
+$$\frac{\Omega}{2\pi} = \frac kN \qquad\text{(fraction in lowest terms)}$$
+```
+
+N is the bottom of the fraction.
 
 ### This question, step by step
-1. $\dfrac{15}{16}$: 16
-2. $\dfrac16$: 6
-3. LCM(16, 6) = 48. Option **(C)**.
+1. First sine: $\dfrac{15\pi/8}{2\pi} = \dfrac{15}{16}$. So $N_1 = 16$.
+2. Second sine: $\dfrac{\pi/3}{2\pi} = \dfrac16$. So $N_2 = 6$.
+3. Both together: the smallest common multiple of 16 and 6 is **48**, option **(C)**.
+
+### Check
+48 is $3\times16$ and $8\times6$ ✓. The constant 1 and the phase shifts change nothing.
 
 ### Why not the others
-- **(D) 96** = 16 × 6: they share a 2. The great trap.
-- **(A)**, **(B)** only one of them.
+- **(D) 96** is $16\times6$. It also repeats after 96, but the period is the **smallest** such number. This is the main trap.
+- **(B) 16** and **(A) 6** are the periods of the parts.
+- A typical slip is $N_1 = \dfrac{2\pi}{15\pi/8} = \dfrac{16}{15}$. That is not a whole number, so it cannot be a period. After 16 steps the wave has made 15 full turns.
 
 ```remember
-**The top (15) tells how many rounds, not how long.** The constant 1 does not matter.
+Fraction $\Omega/2\pi$ → bottom number. Then the smallest **common multiple**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -107940,17 +111663,33 @@ Rafi told Mary that he _______ of watching a film that weekend.
 ', '**Answer: (A) $\frac{1}{36}$.**
 
 ### The idea
-The die has no memory: multiply.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac16\cdot\tfrac16$. Option **(A)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The die has no memory. What came first does not change the second roll.
+
+### This question, step by step
+1. A 1 on the first roll: $\dfrac16$.
+2. A 4 on the second: $\dfrac16$.
+3. Both: $\dfrac16\times\dfrac16 = $ **1/36**, option **(A)**.
+
+### Check
+All cases: 36 ordered pairs. Only one is good: (1, 4) ✓.
 
 ### Why not the others
-- **(D) 1/3** added. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 1/3** is $\frac16 + \frac16$. This is the main trap. Adding belongs to "or".
+- **(B) 1/6** looks only at one roll.
+- **(C) 5/6** is the opposite of one roll.
+
+Read the order carefully. Here it is fixed: **first** the 1, **then** the 4. If the question were "one of the rolls gives 1 and the other 4", there would be two good cases, (1, 4) and (4, 1), and the answer would be $\dfrac{2}{36} = \dfrac{1}{18}$.
+
+A one-mark question with a half-minute answer. But such small words decide.
 
 ```remember
-**"And": multiply. "Or" (not both): add.**
+Order fixed: **one** case of 36. Order free: two.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2023-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107958,17 +111697,33 @@ $\tfrac16\cdot\tfrac16$. Option **(A)**.
 ', solution_md = '**Answer: (A) $\frac{1}{36}$.**
 
 ### The idea
-The die has no memory: multiply.
+Two events are **independent** if one knows nothing of the other, like two dice. Then the chance of "both" is the product. One half of the cases, and of these again one half: a quarter.
 
-### This question
-$\tfrac16\cdot\tfrac16$. Option **(A)**.
+```formula
+$$P(\text{A and B}) = P(A)\times P(B)$$
+```
+
+The die has no memory. What came first does not change the second roll.
+
+### This question, step by step
+1. A 1 on the first roll: $\dfrac16$.
+2. A 4 on the second: $\dfrac16$.
+3. Both: $\dfrac16\times\dfrac16 = $ **1/36**, option **(A)**.
+
+### Check
+All cases: 36 ordered pairs. Only one is good: (1, 4) ✓.
 
 ### Why not the others
-- **(D) 1/3** added. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 1/3** is $\frac16 + \frac16$. This is the main trap. Adding belongs to "or".
+- **(B) 1/6** looks only at one roll.
+- **(C) 5/6** is the opposite of one roll.
+
+Read the order carefully. Here it is fixed: **first** the 1, **then** the 4. If the question were "one of the rolls gives 1 and the other 4", there would be two good cases, (1, 4) and (4, 1), and the answer would be $\dfrac{2}{36} = \dfrac{1}{18}$.
+
+A one-mark question with a half-minute answer. But such small words decide.
 
 ```remember
-**"And": multiply. "Or" (not both): add.**
+Order fixed: **one** case of 36. Order free: two.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108158,38 +111913,54 @@ Based only on the information provided above, which one of the following sets of
     VALUES (subj, tid, 'Which one of the following options represents the given graph?', 'Which one of the following options represents the given graph?
 
 ![Curve through the origin: for positive x it rises to a maximum and then falls slowly to 0. For negative x it is the same turned upside down](fig:q-gate2023-q7)
-', '**Answer: (B) $f(x) = x2^{-|x|}$.**
+', '**Answer: (B).**
 
 ### The idea
-Look at the left: negative, and it goes back to 0.
+No calculation is needed. Look at the picture and note its features. Then test each option at two places: at a negative $x$, and very far away.
 
-### This question
-Negative: out with (A), (C). Back to 0: out with (D). Option **(B)**.
+Features: it goes through the origin. On the right it is positive, on the left negative (**odd** symmetry). On **both** sides it dies away to zero.
+
+### This question, step by step
+1. Left side negative. (A) contains $x^2$ and (C) contains $|x|$: both are never negative. Out.
+2. Far to the left it must die away. (D) $x\,2^{-x}$: at $x = -10$ it is $-10\times2^{10} = -10\,240$. It runs away. Out.
+3. (B) $x\,2^{-|x|}$: at $x = -10$ it is $-10\times2^{-10} = -0.01$ ✓. Option **(B)**.
 
 ### Why not the others
-- **(D)** right half the same; left it runs away. The great trap.
+- **(D)** is the main trap. On the right side it is exactly the same as (B), because there $|x| = x$. Only the left side shows the difference.
+- **(A)** has a hump on **each** side, both above the axis.
+- **(C)** is positive on the left and grows without limit.
+
+Where is the top? For $x\,2^{-x}$ at $x = \dfrac{1}{\ln2} = 1.44$.
 
 ```remember
-**Test the two ends and one point on the left.**
+Graph and formulas: test the **sign** at a negative $x$, and what happens **far away**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options represents the given graph?'), stem_md = 'Which one of the following options represents the given graph?
 
 ![Curve through the origin: for positive x it rises to a maximum and then falls slowly to 0. For negative x it is the same turned upside down](fig:q-gate2023-q7)
-', solution_md = '**Answer: (B) $f(x) = x2^{-|x|}$.**
+', solution_md = '**Answer: (B).**
 
 ### The idea
-Look at the left: negative, and it goes back to 0.
+No calculation is needed. Look at the picture and note its features. Then test each option at two places: at a negative $x$, and very far away.
 
-### This question
-Negative: out with (A), (C). Back to 0: out with (D). Option **(B)**.
+Features: it goes through the origin. On the right it is positive, on the left negative (**odd** symmetry). On **both** sides it dies away to zero.
+
+### This question, step by step
+1. Left side negative. (A) contains $x^2$ and (C) contains $|x|$: both are never negative. Out.
+2. Far to the left it must die away. (D) $x\,2^{-x}$: at $x = -10$ it is $-10\times2^{10} = -10\,240$. It runs away. Out.
+3. (B) $x\,2^{-|x|}$: at $x = -10$ it is $-10\times2^{-10} = -0.01$ ✓. Option **(B)**.
 
 ### Why not the others
-- **(D)** right half the same; left it runs away. The great trap.
+- **(D)** is the main trap. On the right side it is exactly the same as (B), because there $|x| = x$. Only the left side shows the difference.
+- **(A)** has a hump on **each** side, both above the axis.
+- **(C)** is positive on the left and grows without limit.
+
+Where is the top? For $x\,2^{-x}$ at $x = \dfrac{1}{\ln2} = 1.44$.
 
 ```remember
-**Test the two ends and one point on the left.**
+Graph and formulas: test the **sign** at a negative $x$, and what happens **far away**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108554,17 +112325,30 @@ injections $P_1$ and $P_2$ are in pu. If $P_1 = mP_2$, where $m > 0$, and the re
 ', '**Answer: (A) $\gamma = m\beta$.**
 
 ### The idea
-No flow between 1 and 2: both have the **same** angle. So each sends all its power to bus 3, over the same angle difference.
+For small angles $\sin\delta \approx \delta$. Then the power flow looks just like a dc circuit: the angle plays the voltage, the reactance the resistance, and the power the current.
 
-### This question
-$P_1 = \dfrac{\Delta}{\beta x}$, $P_2 = \dfrac{\Delta}{\gamma x}$: $m = \dfrac\gamma\beta$. Option **(A)**.
+```formula
+$$P = \frac{\delta_1 - \delta_2}{X}$$
+```
+
+### This question, step by step
+1. No power flows from 1 to 2. So $\delta_1 = \delta_2$, like two points with the same voltage.
+2. All of $P_1$ goes to bus 3: $P_1 = \dfrac{\delta_1 - \delta_3}{\beta x}$.
+3. All of $P_2$ also: $P_2 = \dfrac{\delta_2 - \delta_3}{\gamma x}$.
+4. The angle differences are equal. Divide: $\dfrac{P_1}{P_2} = \dfrac{\gamma}{\beta} = m$.
+5. $\gamma = m\beta$, option **(A)**.
+
+### Check
+If $m = 2$, bus 1 sends twice as much. Then its line must have half of the reactance: $\beta = \gamma/2$ ✓.
 
 ### Why not the others
-- **(B)** upside down. The great trap: more power needs **less** reactance.
-- **(C)**, **(D)** α carries nothing: it cannot matter.
+- **(B)** $\beta = m\gamma$ is the wrong way round. This is the main trap: more power needs **less** reactance.
+- **(C)** and **(D)** contain α. But in this line nothing flows, so its size cannot matter. Both fall at once.
+
+This is a balanced bridge in another dress.
 
 ```remember
-**Like a balanced bridge: the middle branch is out of the game.**
+Small angles: treat it as a **dc circuit**. No flow means equal angles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108575,17 +112359,30 @@ injections $P_1$ and $P_2$ are in pu. If $P_1 = mP_2$, where $m > 0$, and the re
 ', solution_md = '**Answer: (A) $\gamma = m\beta$.**
 
 ### The idea
-No flow between 1 and 2: both have the **same** angle. So each sends all its power to bus 3, over the same angle difference.
+For small angles $\sin\delta \approx \delta$. Then the power flow looks just like a dc circuit: the angle plays the voltage, the reactance the resistance, and the power the current.
 
-### This question
-$P_1 = \dfrac{\Delta}{\beta x}$, $P_2 = \dfrac{\Delta}{\gamma x}$: $m = \dfrac\gamma\beta$. Option **(A)**.
+```formula
+$$P = \frac{\delta_1 - \delta_2}{X}$$
+```
+
+### This question, step by step
+1. No power flows from 1 to 2. So $\delta_1 = \delta_2$, like two points with the same voltage.
+2. All of $P_1$ goes to bus 3: $P_1 = \dfrac{\delta_1 - \delta_3}{\beta x}$.
+3. All of $P_2$ also: $P_2 = \dfrac{\delta_2 - \delta_3}{\gamma x}$.
+4. The angle differences are equal. Divide: $\dfrac{P_1}{P_2} = \dfrac{\gamma}{\beta} = m$.
+5. $\gamma = m\beta$, option **(A)**.
+
+### Check
+If $m = 2$, bus 1 sends twice as much. Then its line must have half of the reactance: $\beta = \gamma/2$ ✓.
 
 ### Why not the others
-- **(B)** upside down. The great trap: more power needs **less** reactance.
-- **(C)**, **(D)** α carries nothing: it cannot matter.
+- **(B)** $\beta = m\gamma$ is the wrong way round. This is the main trap: more power needs **less** reactance.
+- **(C)** and **(D)** contain α. But in this line nothing flows, so its size cannot matter. Both fall at once.
+
+This is a balanced bridge in another dress.
 
 ```remember
-**Like a balanced bridge: the middle branch is out of the game.**
+Small angles: treat it as a **dc circuit**. No flow means equal angles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109560,17 +113357,27 @@ till ω = 10 rad/sec. The steady-state error of the closed-loop system for a uni
 ', '**Answer: (B) 0.10.**
 
 ### The idea
-A slope of −20 from the very start = one integrator: $G\approx\dfrac Ks$. It crosses 1 (0 dB) at $\omega = K$.
+The Bode plot tells the type of the system. A slope of −20 dB per decade from the very beginning, with a phase of −90°, means one **integrator**: $G(s) \approx \dfrac Ks$ at low frequency.
 
-### This question
-$K = 10 = K_v$. Ramp error $\dfrac{1}{10} = 0.1$. Option **(B)**.
+A ramp is a target that runs away with constant speed. A type 1 loop follows it, but always a little behind:
+
+```formula
+$$e_{ss} = \frac{1}{K_v} \qquad K_v = \lim_{s\to0}s\,G(s)$$
+```
+
+### This question, step by step
+1. Low frequencies: $G = \dfrac Ks$.
+2. At the gain crossover, 10 rad/s, the gain is 1: $\dfrac{K}{10} = 1$, so $K = 10$.
+3. $K_v = 10$.
+4. $e_{ss} = \dfrac{1}{10} = $ **0.10**, option **(B)** (official range 0.09 to 0.11).
 
 ### Why not the others
-- **(D) 10** the $K_v$ itself. The great trap.
-- **(A)** takes 100 rad/s. **(C)** no.
+- **(D) 10.00** is $K_v$ itself. This is the main trap: the error is one **over** it.
+- **(A) 0.01** takes the 100 rad/s. That number only says how far the straight line goes.
+- **(C) 1.00** would need a crossover at 1 rad/s.
 
 ```remember
-**First −20 line meets 0 dB at $K_v$. First −40 line at $\sqrt{K_a}$.**
+First line with −20 dB per decade: it cuts the 0 dB line at **ω = K_v**.
 ```
 ', 'READY', 'NAT', 0.09, 0.11, 2, 'OFFICIAL_KEY', 'gate2024-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109581,17 +113388,27 @@ till ω = 10 rad/sec. The steady-state error of the closed-loop system for a uni
 ', solution_md = '**Answer: (B) 0.10.**
 
 ### The idea
-A slope of −20 from the very start = one integrator: $G\approx\dfrac Ks$. It crosses 1 (0 dB) at $\omega = K$.
+The Bode plot tells the type of the system. A slope of −20 dB per decade from the very beginning, with a phase of −90°, means one **integrator**: $G(s) \approx \dfrac Ks$ at low frequency.
 
-### This question
-$K = 10 = K_v$. Ramp error $\dfrac{1}{10} = 0.1$. Option **(B)**.
+A ramp is a target that runs away with constant speed. A type 1 loop follows it, but always a little behind:
+
+```formula
+$$e_{ss} = \frac{1}{K_v} \qquad K_v = \lim_{s\to0}s\,G(s)$$
+```
+
+### This question, step by step
+1. Low frequencies: $G = \dfrac Ks$.
+2. At the gain crossover, 10 rad/s, the gain is 1: $\dfrac{K}{10} = 1$, so $K = 10$.
+3. $K_v = 10$.
+4. $e_{ss} = \dfrac{1}{10} = $ **0.10**, option **(B)** (official range 0.09 to 0.11).
 
 ### Why not the others
-- **(D) 10** the $K_v$ itself. The great trap.
-- **(A)** takes 100 rad/s. **(C)** no.
+- **(D) 10.00** is $K_v$ itself. This is the main trap: the error is one **over** it.
+- **(A) 0.01** takes the 100 rad/s. That number only says how far the straight line goes.
+- **(C) 1.00** would need a crossover at 1 rad/s.
 
 ```remember
-**First −20 line meets 0 dB at $K_v$. First −40 line at $\sqrt{K_a}$.**
+First line with −20 dB per decade: it cuts the 0 dB line at **ω = K_v**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.11, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -111089,19 +114906,25 @@ Lengths add, **areas multiply**. Two sketches are enough.
 ', '**Answer: (B) unstable for all $K > 2$.**
 
 ### The idea
-Second degree: stable only if all three coefficients have the same sign.
+A quadratic is stable when all three coefficients have the same sign. No Routh table is needed. The block has a zero at $s = +1$, on the right side. With large gain one pole always runs into the zero. So here large K must be **bad**.
 
 ### This question, step by step
-1. $(s+1)(s+2)+K(s-1) = s^2+(3+K)s+(2-K)$
-2. $2-K>0$: $K<2$
-3. Above 2: unstable. Option **(B)**.
+1. $(s + 1)(s + 2) + K(s - 1) = 0$.
+2. $s^2 + (3 + K)s + (2 - K) = 0$.
+3. Stable needs $3 + K > 0$ and $2 - K > 0$. So $-3 < K < 2$.
+4. For all $K > 2$ it is **unstable**: option **(B)**.
+
+### Check
+$K = 3$: $s^2 + 6s - 1 = 0$. The product of the roots is −1: one is positive ✓ unstable.
 
 ### Why not the others
-- **(C)** *for all K > 1*: between 1 and 2 it is still stable. The great trap.
-- **(A)**, **(D)** wrong way.
+- **(C)** "unstable for all K > 1" is the main trap. For $K = 1.5$: $s^2 + 4.5s + 0.5$ is stable. So "all" is wrong.
+- **(A)** and **(D)** say stable for large K. The zero at +1 forbids that.
+
+With words such as "for **all**", one single counterexample is enough. Choose a value between the limits of the options, here 1.5.
 
 ```remember
-**The zero at +1 pulls one pole to the right.** With growing gain poles run into the zeros.
+Zero in the right half plane: large gain makes it **unstable**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -111111,19 +114934,25 @@ Second degree: stable only if all three coefficients have the same sign.
 ', solution_md = '**Answer: (B) unstable for all $K > 2$.**
 
 ### The idea
-Second degree: stable only if all three coefficients have the same sign.
+A quadratic is stable when all three coefficients have the same sign. No Routh table is needed. The block has a zero at $s = +1$, on the right side. With large gain one pole always runs into the zero. So here large K must be **bad**.
 
 ### This question, step by step
-1. $(s+1)(s+2)+K(s-1) = s^2+(3+K)s+(2-K)$
-2. $2-K>0$: $K<2$
-3. Above 2: unstable. Option **(B)**.
+1. $(s + 1)(s + 2) + K(s - 1) = 0$.
+2. $s^2 + (3 + K)s + (2 - K) = 0$.
+3. Stable needs $3 + K > 0$ and $2 - K > 0$. So $-3 < K < 2$.
+4. For all $K > 2$ it is **unstable**: option **(B)**.
+
+### Check
+$K = 3$: $s^2 + 6s - 1 = 0$. The product of the roots is −1: one is positive ✓ unstable.
 
 ### Why not the others
-- **(C)** *for all K > 1*: between 1 and 2 it is still stable. The great trap.
-- **(A)**, **(D)** wrong way.
+- **(C)** "unstable for all K > 1" is the main trap. For $K = 1.5$: $s^2 + 4.5s + 0.5$ is stable. So "all" is wrong.
+- **(A)** and **(D)** say stable for large K. The zero at +1 forbids that.
+
+With words such as "for **all**", one single counterexample is enough. Choose a value between the limits of the options, here 1.5.
 
 ```remember
-**The zero at +1 pulls one pole to the right.** With growing gain poles run into the zeros.
+Zero in the right half plane: large gain makes it **unstable**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -111303,19 +115132,31 @@ On one limb: ampere-turns equal, so the winding current is $2I_A$, same angle. T
 ', '**Answer: (A) 23.28.**
 
 ### The idea
-Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+A handy result: divide them. $\dfrac EI \propto N$. So for a series motor $E/I$ depends only on the speed. It behaves like a resistor whose size grows with the speed.
 
 ### This question, step by step
-1. $I = \dfrac{40}{\sqrt8} = 14.14$ A
-2. $E = 400\cdot\dfrac{1}{\sqrt8}\cdot\dfrac12 = 70.7$ V
-3. $\dfrac{329.3}{14.14} = 23.28\ \Omega$. Option **(A)**.
+1. Load: $T \propto N^3$. Half speed: $T$ is $\dfrac18$.
+2. $I^2 \propto T$: $I_2 = \dfrac{40}{\sqrt8} = 14.14$ A.
+3. At first $E/I = 400/40 = 10$ Ω (no resistance in the motor). At half speed: 5 Ω.
+4. The whole circuit must have $\dfrac{400}{14.14} = 28.28$ Ω.
+5. To add: $28.28 - 5 = $ **23.28 Ω**, option **(A)**.
+
+### Check
+$E_2 = 5\times14.14 = 70.7$ V. $\dfrac{400 - 70.7}{14.14} = 23.28$ ✓.
 
 ### Why not the others
-- **(B) 4.82** keeps 40 A or so. The trap.
-- **(C)** double. **(D)** no.
+- **(B) 4.82** is near to $\dfrac{400 - 200}{40} = 5$: the current was kept at 40 A. This is the main trap.
+- **(C) 46.7** is about twice the right value.
+- **(D) 0** would mean that nothing is needed to slow down. The word "negligible" speaks of the motor''s own resistance.
 
 ```remember
-**Chain: speed → torque → current → back EMF → resistor.**
+Series motor: **E/I ∝ N**. Then only the current must be found from the load.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -111323,19 +115164,31 @@ Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
 ', solution_md = '**Answer: (A) 23.28.**
 
 ### The idea
-Load ∝ speed³, motor torque ∝ $I^2$. Half speed: an eighth of the torque.
+In a **series motor** the same current makes the flux and flows through the armature. As long as the iron is not saturated, the flux is proportional to the current. So
+
+```formula
+$$T \propto I^2 \qquad E \propto I\,N$$
+```
+
+A handy result: divide them. $\dfrac EI \propto N$. So for a series motor $E/I$ depends only on the speed. It behaves like a resistor whose size grows with the speed.
 
 ### This question, step by step
-1. $I = \dfrac{40}{\sqrt8} = 14.14$ A
-2. $E = 400\cdot\dfrac{1}{\sqrt8}\cdot\dfrac12 = 70.7$ V
-3. $\dfrac{329.3}{14.14} = 23.28\ \Omega$. Option **(A)**.
+1. Load: $T \propto N^3$. Half speed: $T$ is $\dfrac18$.
+2. $I^2 \propto T$: $I_2 = \dfrac{40}{\sqrt8} = 14.14$ A.
+3. At first $E/I = 400/40 = 10$ Ω (no resistance in the motor). At half speed: 5 Ω.
+4. The whole circuit must have $\dfrac{400}{14.14} = 28.28$ Ω.
+5. To add: $28.28 - 5 = $ **23.28 Ω**, option **(A)**.
+
+### Check
+$E_2 = 5\times14.14 = 70.7$ V. $\dfrac{400 - 70.7}{14.14} = 23.28$ ✓.
 
 ### Why not the others
-- **(B) 4.82** keeps 40 A or so. The trap.
-- **(C)** double. **(D)** no.
+- **(B) 4.82** is near to $\dfrac{400 - 200}{40} = 5$: the current was kept at 40 A. This is the main trap.
+- **(C) 46.7** is about twice the right value.
+- **(D) 0** would mean that nothing is needed to slow down. The word "negligible" speaks of the motor''s own resistance.
 
 ```remember
-**Chain: speed → torque → current → back EMF → resistor.**
+Series motor: **E/I ∝ N**. Then only the current must be found from the load.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112250,19 +116103,31 @@ $(s+1)(s+2)$: poles −1 and −2. Sizes $1+2 = 3$. Option **(A)**.
 ', '**Answer: (B) 9.1.**
 
 ### The idea
-P stays, Q shrinks. The difference is the capacitor''s; then current = Q ÷ (√3 V).
+A shunt capacitor changes only the **reactive** power. The active power of the load stays the same. So draw the triangle of P, Q and S, keep P, and see how much Q must go.
+
+```formula
+$$Q_C = P\,(\tan\phi_1 - \tan\phi_2) \qquad I_C = \frac{Q_C}{\sqrt3\,V_L}$$
+```
 
 ### This question, step by step
-1. $P = 390\cdot0.77 = 300$ kW
-2. $300\,(0.829-0.620) = 62.7$ kVAR
-3. $\dfrac{62.7}{\sqrt3\cdot4} = 9.1$ A. Option **(B)**.
+1. $P = 390\times0.77 = 300.3$ kW.
+2. $\cos\phi_1 = 0.77$: $\tan\phi_1 = \dfrac{0.638}{0.77} = 0.829$.
+3. $\cos\phi_2 = 0.85$: $\tan\phi_2 = \dfrac{0.527}{0.85} = 0.620$.
+4. $Q_C = 300.3\times0.209 = 62.7$ kVAr, all three phases together.
+5. $I_C = \dfrac{62.7}{\sqrt3\times4} = $ **9.1 A**, option **(B)**.
+
+### Check
+The motor takes 56 A. The capacitor current is a small part of it ✓. One must improve only from 0.77 to 0.85.
 
 ### Why not the others
-- **(A) 5.2** the current in one delta capacitor. **(C) 15.7** without √3. The great traps.
-- **(D)** no.
+- **(C) 15.7** is $62.7/4$: the √3 is missing. This is the main trap.
+- **(A) 5.2** is $9.1/\sqrt3$, the current **inside** a delta bank. The question asks for the line current.
+- **(D) 27.1** is $3\times9.05$: the three phases added.
+
+The tangent from the cosine: $\tan\phi = \sqrt{\dfrac{1}{\cos^2\phi} - 1}$.
 
 ```remember
-**kW stays, kVA shrinks.**
+kVAr of three phases ÷ **(√3 × kV)** = line amperes.
 ```
 ', 'READY', 'NAT', 8.5, 10.0, 2, 'OFFICIAL_KEY', 'gate2025-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -112270,19 +116135,31 @@ P stays, Q shrinks. The difference is the capacitor''s; then current = Q ÷ (√
 ', solution_md = '**Answer: (B) 9.1.**
 
 ### The idea
-P stays, Q shrinks. The difference is the capacitor''s; then current = Q ÷ (√3 V).
+A shunt capacitor changes only the **reactive** power. The active power of the load stays the same. So draw the triangle of P, Q and S, keep P, and see how much Q must go.
+
+```formula
+$$Q_C = P\,(\tan\phi_1 - \tan\phi_2) \qquad I_C = \frac{Q_C}{\sqrt3\,V_L}$$
+```
 
 ### This question, step by step
-1. $P = 390\cdot0.77 = 300$ kW
-2. $300\,(0.829-0.620) = 62.7$ kVAR
-3. $\dfrac{62.7}{\sqrt3\cdot4} = 9.1$ A. Option **(B)**.
+1. $P = 390\times0.77 = 300.3$ kW.
+2. $\cos\phi_1 = 0.77$: $\tan\phi_1 = \dfrac{0.638}{0.77} = 0.829$.
+3. $\cos\phi_2 = 0.85$: $\tan\phi_2 = \dfrac{0.527}{0.85} = 0.620$.
+4. $Q_C = 300.3\times0.209 = 62.7$ kVAr, all three phases together.
+5. $I_C = \dfrac{62.7}{\sqrt3\times4} = $ **9.1 A**, option **(B)**.
+
+### Check
+The motor takes 56 A. The capacitor current is a small part of it ✓. One must improve only from 0.77 to 0.85.
 
 ### Why not the others
-- **(A) 5.2** the current in one delta capacitor. **(C) 15.7** without √3. The great traps.
-- **(D)** no.
+- **(C) 15.7** is $62.7/4$: the √3 is missing. This is the main trap.
+- **(A) 5.2** is $9.1/\sqrt3$, the current **inside** a delta bank. The question asks for the line current.
+- **(D) 27.1** is $3\times9.05$: the three phases added.
+
+The tangent from the cosine: $\tan\phi = \sqrt{\dfrac{1}{\cos^2\phi} - 1}$.
 
 ```remember
-**kW stays, kVA shrinks.**
+kVAr of three phases ÷ **(√3 × kV)** = line amperes.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8.5, nat_max = 10.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112310,19 +116187,23 @@ P stays, Q shrinks. The difference is the capacitor''s; then current = Q ÷ (√
 ', '**Answer: (D) 216.**
 
 ### The idea
-Each unit''s cost line is straight. Draw it on to 11 800, but stop at the unit''s limit.
+The incremental cost of each unit is a **straight line**. We know two points of each line. So we can go on along the line. But a unit cannot give more than its rating. There it stops.
 
 ### This question, step by step
-1. Unit 1: 600 Rs for 30 MW; 1800 Rs: +90: 140: too much, so 100
-2. Unit 2: 600 Rs for 12 MW; 1800: +36: 116
-3. 216. Option **(D)**.
+1. From 10 000 to 10 600 the price rises by 600. From 10 000 to 11 800 it rises by 1800. That is **three times** as much.
+2. Unit 1: +30 MW for 600. For 1800: +90 MW. $50 + 90 = 140$ MW. Too much! It stays at its rating, **100 MW**.
+3. Unit 2: +12 MW for 600. For 1800: +36 MW. $80 + 36 = $ **116 MW**. Below 150 ✓.
+4. Together: $100 + 116 = $ **216 MW**, option **(D)**.
 
 ### Why not the others
-- **(B) 256** without the limit. The great trap.
-- **(A)** both full. **(C)** no.
+- **(B) 256** forgets the limit of unit 1: $140 + 116$. This is the main trap. The words "without overloading any unit" warn you.
+- **(A) 250** is the sum of the ratings.
+- **(C) 232** has no clear base.
+
+Unit 1 could give power more cheaply than 11 800, but it is full. At 100 MW its price is only 11 000. So the plant price is now made by unit 2 alone.
 
 ```remember
-**The words *without overloading* are the hint.**
+Straight line: work with **multiples** of the known step. Then look at the limits.
 ```
 ', 'READY', 'NAT', 216, 216, 2, 'OFFICIAL_KEY', 'gate2025-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -112330,19 +116211,23 @@ Each unit''s cost line is straight. Draw it on to 11 800, but stop at the unit''
 ', solution_md = '**Answer: (D) 216.**
 
 ### The idea
-Each unit''s cost line is straight. Draw it on to 11 800, but stop at the unit''s limit.
+The incremental cost of each unit is a **straight line**. We know two points of each line. So we can go on along the line. But a unit cannot give more than its rating. There it stops.
 
 ### This question, step by step
-1. Unit 1: 600 Rs for 30 MW; 1800 Rs: +90: 140: too much, so 100
-2. Unit 2: 600 Rs for 12 MW; 1800: +36: 116
-3. 216. Option **(D)**.
+1. From 10 000 to 10 600 the price rises by 600. From 10 000 to 11 800 it rises by 1800. That is **three times** as much.
+2. Unit 1: +30 MW for 600. For 1800: +90 MW. $50 + 90 = 140$ MW. Too much! It stays at its rating, **100 MW**.
+3. Unit 2: +12 MW for 600. For 1800: +36 MW. $80 + 36 = $ **116 MW**. Below 150 ✓.
+4. Together: $100 + 116 = $ **216 MW**, option **(D)**.
 
 ### Why not the others
-- **(B) 256** without the limit. The great trap.
-- **(A)** both full. **(C)** no.
+- **(B) 256** forgets the limit of unit 1: $140 + 116$. This is the main trap. The words "without overloading any unit" warn you.
+- **(A) 250** is the sum of the ratings.
+- **(C) 232** has no clear base.
+
+Unit 1 could give power more cheaply than 11 800, but it is full. At 100 MW its price is only 11 000. So the plant price is now made by unit 2 alone.
 
 ```remember
-**The words *without overloading* are the hint.**
+Straight line: work with **multiples** of the known step. Then look at the limits.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 216, nat_max = 216, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -113132,18 +117017,32 @@ What is the value of $k$?
 ', '**Answer: (B) $\dfrac{1}{2}$.**
 
 ### The idea
-The repeated $g$ is just an old friend: the square wave between $-k$ and $+k$. Odd, so only sines, with $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
+$g(x)$ is one single piece: −k on the left, +k on the right. $f(x)$ puts copies of it side by side, each $2\pi$ further. Together they are an endless **square wave** between $-k$ and $+k$.
+
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
+
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
 
 ### This question, step by step
-1. $a_3 = 0$, $b_3 = \dfrac{4k}{3\pi}$
-2. $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}\Rightarrow k = \dfrac12$. Option **(B)**.
+1. The wave is odd: only sines. So $a_3 = 0$.
+2. A square wave with the height $k$ has $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
+3. Third harmonic: $b_3 = \dfrac{4k}{3\pi}$.
+4. The sum of both: $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}$, so $4k = 2$.
+5. $k = $ **1/2**, option **(B)**.
+
+### Check
+Where does $\dfrac{4k}{n\pi}$ come from? $b_n = \dfrac2\pi\displaystyle\int_0^\pi k\sin nx\,dx = \dfrac{2k}{\pi}\times\dfrac2n$ ✓.
 
 ### Why not the others
-- **(A) 1** uses $\dfrac{2k}{n\pi}$ (0-to-k square). The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1** uses $\dfrac{2k}{n\pi}$. This is the main trap: a factor 2 was lost. That formula belongs to a square wave from 0 to $k$.
+- **(C) 1/3** and **(D) 1/4** have slips with the 3 or the 4.
+
+The question looks long, with a sum from $-\infty$ to $\infty$. But it says only: "repeat it". Draw it, and the rest is one line.
 
 ```remember
-**±k: $\dfrac{4k}{n\pi}$. From 0 to k: $\dfrac{2k}{n\pi}$.** The height of the jump counts: $\dfrac{2\times\text{jump}}{n\pi}$.
+Square wave ±k: **4k/(nπ)**, odd n, only sines (if it jumps at zero).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113161,18 +117060,32 @@ What is the value of $k$?
 ', solution_md = '**Answer: (B) $\dfrac{1}{2}$.**
 
 ### The idea
-The repeated $g$ is just an old friend: the square wave between $-k$ and $+k$. Odd, so only sines, with $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
+$g(x)$ is one single piece: −k on the left, +k on the right. $f(x)$ puts copies of it side by side, each $2\pi$ further. Together they are an endless **square wave** between $-k$ and $+k$.
+
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
+
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
 
 ### This question, step by step
-1. $a_3 = 0$, $b_3 = \dfrac{4k}{3\pi}$
-2. $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}\Rightarrow k = \dfrac12$. Option **(B)**.
+1. The wave is odd: only sines. So $a_3 = 0$.
+2. A square wave with the height $k$ has $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
+3. Third harmonic: $b_3 = \dfrac{4k}{3\pi}$.
+4. The sum of both: $\dfrac{4k}{3\pi} = \dfrac{2}{3\pi}$, so $4k = 2$.
+5. $k = $ **1/2**, option **(B)**.
+
+### Check
+Where does $\dfrac{4k}{n\pi}$ come from? $b_n = \dfrac2\pi\displaystyle\int_0^\pi k\sin nx\,dx = \dfrac{2k}{\pi}\times\dfrac2n$ ✓.
 
 ### Why not the others
-- **(A) 1** uses $\dfrac{2k}{n\pi}$ (0-to-k square). The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1** uses $\dfrac{2k}{n\pi}$. This is the main trap: a factor 2 was lost. That formula belongs to a square wave from 0 to $k$.
+- **(C) 1/3** and **(D) 1/4** have slips with the 3 or the 4.
+
+The question looks long, with a sum from $-\infty$ to $\infty$. But it says only: "repeat it". Draw it, and the rest is one line.
 
 ```remember
-**±k: $\dfrac{4k}{n\pi}$. From 0 to k: $\dfrac{2k}{n\pi}$.** The height of the jump counts: $\dfrac{2\times\text{jump}}{n\pi}$.
+Square wave ±k: **4k/(nπ)**, odd n, only sines (if it jumps at zero).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -114667,19 +118580,37 @@ Consider the Lagrange multiplier $\lambda = 70.25$ for optimal generation.
 ', '**Answer: (B) 20.0.**
 
 ### The idea
-With losses: cost of the next MW = λ × the part of it that **arrives**. λ is given, so unit 2 can be solved alone.
+With losses, one MW from a far plant is worth less than one from a near plant, because a part is lost on the way. So the price of a plant is compared with λ only after the lost part is taken off:
+
+```formula
+$$\frac{dC_i}{dP_i} = \lambda\left(1 - \frac{\partial P_{Loss}}{\partial P_i}\right)$$
+```
+
+The loss here depends only on $P_{G2}$.
 
 ### This question, step by step
-1. $50+0.002P = 70.25\,(1-0.002(P-50))$
-2. $0.1425P = 27.275$: 191.4 MW
-3. $0.001\cdot141.4^2 = 20.0$ MW. Option **(B)**.
+1. Slope of G2: $50 + 0.002P_{G2}$.
+2. Extra loss for one more MW of G2: $0.002(P_{G2} - 50) = 0.002P_{G2} - 0.1$.
+3. Condition: $50 + 0.002P_{G2} = 70.25\,(1.1 - 0.002P_{G2}) = 77.275 - 0.1405P_{G2}$.
+4. $0.1425P_{G2} = 27.275$, so $P_{G2} = 191.4$ MW.
+5. Loss: $0.001\times141.4^2 = $ **20.0 MW**, option **(B)**.
+
+### Check
+G1 causes no loss: $50 + 0.02P_{G1} = 70.25$, so 1012.5 MW. Sum $1012.5 + 191.4 = 1203.9$. Needed: $1184 + 20 = 1204$ ✓.
+
+This check is also a fast way: $P_{G2} = 171.5 + P_{Loss}$. With 20: $191.5$, and $0.001\times141.5^2 = 20$ ✓.
+
+```watchout
+The official key gave marks to all. The paper prints the cost in Rs/MWh, but such a function is in Rs/h.
+```
 
 ### Why not the others
-- **(C) 36.6** $= 0.001\cdot191.4^2$: forgets −50. The great trap.
-- **(D)** the 141.4 itself. **(A)** no.
+- **(D) 141.4** is $P_{G2} - 50$, a value on the way. This is the main trap.
+- **(C) 36.6** is $0.001\times191.4^2$: the 50 is forgotten.
+- **(A) 10.0** is half of the right value.
 
 ```remember
-**The loss does not contain P₁: so unit 1 is not needed.**
+Losses: price of the unit = λ × **(1 − extra loss)**.
 ```
 ', 'READY', 'NAT', 19.8, 20.1, 3, 'UNVERIFIED', 'gate2026-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -114701,19 +118632,37 @@ Consider the Lagrange multiplier $\lambda = 70.25$ for optimal generation.
 ', solution_md = '**Answer: (B) 20.0.**
 
 ### The idea
-With losses: cost of the next MW = λ × the part of it that **arrives**. λ is given, so unit 2 can be solved alone.
+With losses, one MW from a far plant is worth less than one from a near plant, because a part is lost on the way. So the price of a plant is compared with λ only after the lost part is taken off:
+
+```formula
+$$\frac{dC_i}{dP_i} = \lambda\left(1 - \frac{\partial P_{Loss}}{\partial P_i}\right)$$
+```
+
+The loss here depends only on $P_{G2}$.
 
 ### This question, step by step
-1. $50+0.002P = 70.25\,(1-0.002(P-50))$
-2. $0.1425P = 27.275$: 191.4 MW
-3. $0.001\cdot141.4^2 = 20.0$ MW. Option **(B)**.
+1. Slope of G2: $50 + 0.002P_{G2}$.
+2. Extra loss for one more MW of G2: $0.002(P_{G2} - 50) = 0.002P_{G2} - 0.1$.
+3. Condition: $50 + 0.002P_{G2} = 70.25\,(1.1 - 0.002P_{G2}) = 77.275 - 0.1405P_{G2}$.
+4. $0.1425P_{G2} = 27.275$, so $P_{G2} = 191.4$ MW.
+5. Loss: $0.001\times141.4^2 = $ **20.0 MW**, option **(B)**.
+
+### Check
+G1 causes no loss: $50 + 0.02P_{G1} = 70.25$, so 1012.5 MW. Sum $1012.5 + 191.4 = 1203.9$. Needed: $1184 + 20 = 1204$ ✓.
+
+This check is also a fast way: $P_{G2} = 171.5 + P_{Loss}$. With 20: $191.5$, and $0.001\times141.5^2 = 20$ ✓.
+
+```watchout
+The official key gave marks to all. The paper prints the cost in Rs/MWh, but such a function is in Rs/h.
+```
 
 ### Why not the others
-- **(C) 36.6** $= 0.001\cdot191.4^2$: forgets −50. The great trap.
-- **(D)** the 141.4 itself. **(A)** no.
+- **(D) 141.4** is $P_{G2} - 50$, a value on the way. This is the main trap.
+- **(C) 36.6** is $0.001\times191.4^2$: the 50 is forgotten.
+- **(A) 10.0** is half of the right value.
 
 ```remember
-**The loss does not contain P₁: so unit 1 is not needed.**
+Losses: price of the unit = λ × **(1 − extra loss)**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 19.8, nat_max = 20.1, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2026-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

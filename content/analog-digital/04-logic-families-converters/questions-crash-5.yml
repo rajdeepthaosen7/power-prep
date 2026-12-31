@@ -71,13 +71,9 @@
 - key: apgcl-2023-81
   topic: ad4-converters
   sources:
-  - code: APGCL-2023
-    q: '81'
-    marks: 1.5
-    primary: true
-  - code: GATE-2015
-    q: 'S1-Q50'
-    marks: 2
+    - {code: APGCL-2023, q: "81", marks: 1.5, primary: true}
+    - {code: GATE-2015, q: "S1-Q50", marks: 2}
+    - {code: APDCL-2023, q: "16", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -136,10 +132,8 @@
 - key: forest-2025-73
   topic: ad4-converters
   sources:
-  - code: GATE-1994
-    q: '1.16'
-    marks: 1
-    primary: true
+    - {code: GATE-1994, q: "1.16", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "73", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

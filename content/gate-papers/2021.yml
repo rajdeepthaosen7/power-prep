@@ -4,6 +4,7 @@
 paper: {source: GATE-2021, q_prefix: "", key_prefix: gate2021, title: "GATE EE 2021"}
 questions:
   - n: 14
+    topic: ec6-phasors
     marks: 1
     type: NAT
     nat: {min: 20, max: 20}
@@ -28,6 +29,7 @@ questions:
 
       **Answer: 20 μF.**
   - n: 19
+    topic: em9-power-angle
     marks: 1
     type: NAT
     nat: {min: 59, max: 61}
@@ -54,6 +56,7 @@ questions:
 
       **Answer: 60.00°.**
   - n: 23
+    topic: ad6-bjt
     marks: 1
     type: NAT
     nat: {min: 16.7, max: 17.7}

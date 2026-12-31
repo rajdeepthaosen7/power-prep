@@ -218,35 +218,6 @@ questions:
       **Remember:** after about 4.6 time constants 1% is left; after 5, less than 1%.
 
       **Answer: 0.46 ms** (official range 0.45 to 0.47).
-  - n: 43
-    marks: 2
-    type: NAT
-    nat: {min: 585, max: 590}
-    difficulty: 2
-    topic: ec6-power
-    stem: |
-      The voltage across and the current through a load are expressed as follows
-
-      $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
-
-      $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
-
-      The average power in watts (round off to one decimal place) consumed by the load is ________.
-    options:
-      - {label: A, md: '340.0'}
-      - {label: B, md: '512.0'}
-      - {label: C, md: '588.9', correct: true}
-      - {label: D, md: '1177.8'}
-    solution: |
-      **Idea used:** write both as cosine. $-\sin\theta = \cos(\theta + 90^\circ)$.
-
-      1. $v = 170\cos(377t - 30^\circ + 90^\circ) = 170\cos(377t + 60^\circ)$.
-      2. $i = 8\cos(377t + 30^\circ)$. Phase difference: 30°.
-      3. $P = \dfrac{170 \times 8}{2}\cos30^\circ = 680 \times 0.866 = 588.9$ W.
-
-      **Trap:** (D) forgets the $\dfrac{1}{2}$ for peak values.
-
-      **Answer: 588.9 W** (official range 585.0 to 590.0).
   - n: 45
     marks: 2
     type: NAT

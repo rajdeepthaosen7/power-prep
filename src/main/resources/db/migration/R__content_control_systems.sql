@@ -19602,120 +19602,6 @@ Why the bottom and not the top? The bottom, set to zero, is the characteristic e
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-transfer-function');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-block-diagrams';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-54';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '54')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are (Figure in words: $u(t)$ enters a summing point (+ for the input, −...', 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are
-
-*(Figure in words: $u(t)$ enters a summing point (+ for the input, − for the feedback), then goes through $\dfrac{3}{s + 15}$ and $\dfrac{15}{s + 1}$ in cascade to give $y(t)$, which is fed back with unity gain.)*
-', '**Answer: (D) −6 and −10.**
-
-### The idea
-The poles of the open loop (−15 and −1) are where the system sits by itself. When we close the loop, the feedback pulls them to new places. The new places are the roots of
-
-```formula
-$$1 + G(s)H(s) = 0$$
-```
-
-Where does it come from? $T = \dfrac{G}{1 + GH}$: the poles are where the bottom becomes zero.
-
-![The whole output comes back, so H = 1](fig:sol-eiped-2024-54)
-
-### This question, step by step
-1. $G = \dfrac{3}{s + 15} \times \dfrac{15}{s + 1} = \dfrac{45}{(s + 15)(s + 1)}$.
-2. $1 + G = 0$ → $(s + 15)(s + 1) + 45 = 0$.
-3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
-4. Two numbers with the sum 16 and the product 60: **6 and 10**. $(s + 6)(s + 10) = 0$.
-5. Roots: **−6 and −10**. Option **(D)**.
-
-### Why not the others
-- **(B) 6 and 10** is the main trap: the last step is missing. $(s + 6) = 0$ gives $s = $ **−6**. With + the system would be unstable.
-- **(C) −4 and −15**: product 60 ✓, but sum 19.
-- **(A) −1 and −5**: far from it.
-
-**Check in five seconds:** the sum of the roots must be −16 (the sum does not change with the gain: −15 − 1 = −16). Only (D): −6 − 10 = −16 ✓
-
-```remember
-Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then change the sign!
-```
-
-**Asked before (APSC):** Electrical Inspector 2024 Q54.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-54', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are (Figure in words: $u(t)$ enters a summing point (+ for the input, −...'), stem_md = 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are
-
-*(Figure in words: $u(t)$ enters a summing point (+ for the input, − for the feedback), then goes through $\dfrac{3}{s + 15}$ and $\dfrac{15}{s + 1}$ in cascade to give $y(t)$, which is fed back with unity gain.)*
-', solution_md = '**Answer: (D) −6 and −10.**
-
-### The idea
-The poles of the open loop (−15 and −1) are where the system sits by itself. When we close the loop, the feedback pulls them to new places. The new places are the roots of
-
-```formula
-$$1 + G(s)H(s) = 0$$
-```
-
-Where does it come from? $T = \dfrac{G}{1 + GH}$: the poles are where the bottom becomes zero.
-
-![The whole output comes back, so H = 1](fig:sol-eiped-2024-54)
-
-### This question, step by step
-1. $G = \dfrac{3}{s + 15} \times \dfrac{15}{s + 1} = \dfrac{45}{(s + 15)(s + 1)}$.
-2. $1 + G = 0$ → $(s + 15)(s + 1) + 45 = 0$.
-3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
-4. Two numbers with the sum 16 and the product 60: **6 and 10**. $(s + 6)(s + 10) = 0$.
-5. Roots: **−6 and −10**. Option **(D)**.
-
-### Why not the others
-- **(B) 6 and 10** is the main trap: the last step is missing. $(s + 6) = 0$ gives $s = $ **−6**. With + the system would be unstable.
-- **(C) −4 and −15**: product 60 ✓, but sum 19.
-- **(A) −1 and −5**: far from it.
-
-**Check in five seconds:** the sum of the roots must be −16 (the sum does not change with the gain: −15 − 1 = −16). Only (D): −6 − 10 = −16 ✓
-
-```remember
-Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then change the sign!
-```
-
-**Asked before (APSC):** Electrical Inspector 2024 Q54.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−1 and −5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 and 10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−4 and −15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−6 and −10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-54', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
-<text x="20.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">u</text>
-<line x1="30.0" y1="45.0" x2="53.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="62.0,45.0 53.0,49.0 53.0,41.0" fill="currentColor"/>
-<circle cx="73.0" cy="45.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="73.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−</text>
-<line x1="83.0" y1="45.0" x2="109.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="118.0,45.0 109.0,49.0 109.0,41.0" fill="currentColor"/>
-<rect x="118.0" y="24.0" width="84.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="160.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3/(s + 15)</text>
-<line x1="202.0" y1="45.0" x2="223.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="232.0,45.0 223.0,49.0 223.0,41.0" fill="currentColor"/>
-<rect x="232.0" y="24.0" width="80.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="272.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15/(s + 1)</text>
-<line x1="312.0" y1="45.0" x2="381.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="390.0,45.0 381.0,49.0 381.0,41.0" fill="currentColor"/>
-<text x="404.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">y</text>
-<polyline points="345.0,45.0 345.0,108.0 73.0,108.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<line x1="73.0" y1="108.0" x2="73.0" y2="65.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="73.0,56.0 77.0,65.0 69.0,65.0" fill="#e5484d"/>
-<text x="210.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">all of y comes back: H = 1</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-block-diagrams');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-control-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'ct1-p-001';
   IF qid IS NULL THEN
@@ -22817,80 +22703,6 @@ Root locus of $\frac{K}{s(s+1)}$: from 0 and −1 the poles run to each other, m
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-53';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '53')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the...', 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system at $t \to \infty$ is
-', '**Answer: (C) $x = 2.4$.**
-
-### The idea
-You need not solve this equation. The question asks only: *where is $x$ after a very long time?* If the system is stable, everything has come to rest by then. At rest nothing changes, so $\dfrac{dx}{dt} = 0$ and $\dfrac{d^2x}{dt^2} = 0$. The long equation becomes a very short one.
-
-### This question, step by step
-1. Is it stable? $s^2 + 6s + 5 = (s+1)(s+5)$. Roots −1 and −5, both on the left ✓. So it does come to rest.
-2. The right side: $12(1 - e^{-2t}) \to 12$, since $e^{-2t}$ dies away.
-3. What is left: $0 + 0 + 5x = 12$.
-4. $x = \dfrac{12}{5} = 2.4$. Option **(C)**.
-
-**Check by the final value theorem:** the input''s end value is 12, and the DC gain is $\dfrac15$. $12\times\dfrac15 = 2.4$ ✓
-
-### Why not the others
-- **(B) 2** is $\dfrac{12}{6}$: it takes the 6 of the $\dfrac{dx}{dt}$ term. The trap.
-- **(A) 6** is $\dfrac{12}{2}$, with the 2 of the $e^{-2t}$.
-- **(D) −2** is one of the exponents.
-
-```remember
-**$t\to\infty$ in a stable system: all derivatives are zero.** Output = input ÷ (number at $x$). Look at the roots first: if one is on the right side, it never comes to rest.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q53.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-53', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the...'), stem_md = 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system at $t \to \infty$ is
-', solution_md = '**Answer: (C) $x = 2.4$.**
-
-### The idea
-You need not solve this equation. The question asks only: *where is $x$ after a very long time?* If the system is stable, everything has come to rest by then. At rest nothing changes, so $\dfrac{dx}{dt} = 0$ and $\dfrac{d^2x}{dt^2} = 0$. The long equation becomes a very short one.
-
-### This question, step by step
-1. Is it stable? $s^2 + 6s + 5 = (s+1)(s+5)$. Roots −1 and −5, both on the left ✓. So it does come to rest.
-2. The right side: $12(1 - e^{-2t}) \to 12$, since $e^{-2t}$ dies away.
-3. What is left: $0 + 0 + 5x = 12$.
-4. $x = \dfrac{12}{5} = 2.4$. Option **(C)**.
-
-**Check by the final value theorem:** the input''s end value is 12, and the DC gain is $\dfrac15$. $12\times\dfrac15 = 2.4$ ✓
-
-### Why not the others
-- **(B) 2** is $\dfrac{12}{6}$: it takes the 6 of the $\dfrac{dx}{dt}$ term. The trap.
-- **(A) 6** is $\dfrac{12}{2}$, with the 2 of the $e^{-2t}$.
-- **(D) −2** is one of the exponents.
-
-```remember
-**$t\to\infty$ in a stable system: all derivatives are zero.** Output = input ÷ (number at $x$). Look at the roots first: if one is on the right side, it never comes to rest.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q53.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = 6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x = 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x = 2.4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = -2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-57';
   IF qid IS NULL THEN
@@ -23213,17 +23025,28 @@ Steady-state error asks: *what is the input at $t\to\infty$?* **Any pulse that e
 ', '**Answer: (A) 0.**
 
 ### The idea
-Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
+For **unity feedback** the error is simply input minus output. After a long time the output is $T(0)$ times the step. So
 
-### This question
-$1-1 = 0$. Option **(A)**.
+```formula
+$$e_{ss} = 1 - T(0)$$
+```
+
+Be careful: here $T$ is the **closed** loop. The formula $\dfrac{1}{1 + K_p}$ needs the **open** loop $G$.
+
+### This question, step by step
+1. $T(0) = \dfrac44 = 1$.
+2. $e_{ss} = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+Find the open loop: $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$. It has an integrator, so $K_p = \infty$ and the error is 0 ✓.
 
 ### Why not the others
-- **(B) 0.1** is the damping ratio. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 0.5** puts the closed loop into the formula for the open one: $\dfrac{1}{1 + 1}$. This is the main trap.
+- **(B) 0.1** is the damping ratio: $2\zeta\times2 = 0.4$. It tells how long the output swings, not where it stops.
+- **(D) 1** would mean that the output does not move at all.
 
 ```remember
-**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+Closed loop given: $1 - T(0)$. Open loop given: $1/(1 + K_p)$.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2014-s2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23231,17 +23054,28 @@ $1-1 = 0$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Error = wanted − got. In the end one gets $T(0)$. Here $\dfrac44 = 1$: just what was wanted.
+For **unity feedback** the error is simply input minus output. After a long time the output is $T(0)$ times the step. So
 
-### This question
-$1-1 = 0$. Option **(A)**.
+```formula
+$$e_{ss} = 1 - T(0)$$
+```
+
+Be careful: here $T$ is the **closed** loop. The formula $\dfrac{1}{1 + K_p}$ needs the **open** loop $G$.
+
+### This question, step by step
+1. $T(0) = \dfrac44 = 1$.
+2. $e_{ss} = 1 - 1 = $ **0**, option **(A)**.
+
+### Check
+Find the open loop: $G = \dfrac{T}{1 - T} = \dfrac{4}{s^2 + 0.4s} = \dfrac{4}{s(s + 0.4)}$. It has an integrator, so $K_p = \infty$ and the error is 0 ✓.
 
 ### Why not the others
-- **(B) 0.1** is the damping ratio. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 0.5** puts the closed loop into the formula for the open one: $\dfrac{1}{1 + 1}$. This is the main trap.
+- **(B) 0.1** is the damping ratio: $2\zeta\times2 = 0.4$. It tells how long the output swings, not where it stops.
+- **(D) 1** would mean that the output does not move at all.
 
 ```remember
-**Unity feedback: error to a step = 1 − T(0).** Open loop: $\dfrac{4}{s(s+0.4)}$: an integrator, type 1 ✓.
+Closed loop given: $1 - T(0)$. Open loop given: $1/(1 + K_p)$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24108,7 +23942,7 @@ Step (0) and type 1: $1>0$ → zero. Option **(A)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2003', '21')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '21'), ('EIPED-2024', '53')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -24138,6 +23972,8 @@ A picture: a spring with a constant load. The number 5 is the stiffness. In the 
 ```remember
 Final value: set all **derivatives to zero**. But check stability first.
 ```
+
+**Asked before (APSC):** EI / PED 2024 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is'), stem_md = 'A control system is defined by $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system as $t \to \infty$ is
@@ -24164,10 +24000,13 @@ A picture: a spring with a constant load. The number 5 is the stiffness. In the 
 ```remember
 Final value: set all **derivatives to zero**. But check stability first.
 ```
+
+**Asked before (APSC):** EI / PED 2024 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '53', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21', '53');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = 6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x = 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -24851,82 +24690,6 @@ Finite and non-zero: $K_p$ ↔ type **0**, $K_v$ ↔ type **1**, $K_a$ ↔ type 
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-39';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '39')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', '**Answer: (B) the frequency of this oscillation must be 4 rad/s.**
-
-### The idea
-A swing that goes on for ever, neither growing nor dying: that is a **sustained oscillation**. For this the poles must sit exactly **on** the imaginary axis. In a second-order equation $s^2 + bs + c = 0$ the middle term $b$ is the brake. No brake → $b = 0$, and then $s^2 = -c$, $\omega = \sqrt c$.
-
-### This question, step by step
-1. Characteristic equation, $1 + GH = 0$:
-$$(s+8)^2 + K(s+3) = s^2 + (16+K)s + (64+3K) = 0$$
-2. No brake: $16 + K = 0$, so $K = -16$.
-3. Then $c = 64 + 3(-16) = 16$, which is positive. Good.
-4. $\omega = \sqrt{16} = 4$ rad/s. Option **(B)**.
-
-```watchout
-Some books mark (D), *such K does not exist*. They think only of **positive** K. For every positive K all the terms are positive, so the loop is always stable and never oscillates. But the question does not say that K is positive, and $K = -16$ works. APSC gave no key that we have, so know both views.
-```
-
-### Why not the others
-- **(A)** and **(C)** have $\dfrac{4}{\sqrt3}$. It comes from no value of $K$ here.
-
-```remember
-Sustained oscillation in second order: **middle term = 0**, $\omega = \sqrt{\text{last term}}$. In third order $s^3 + as^2 + bs + c$: **$ab = c$**, $\omega = \sqrt b$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q39.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-39', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', solution_md = '**Answer: (B) the frequency of this oscillation must be 4 rad/s.**
-
-### The idea
-A swing that goes on for ever, neither growing nor dying: that is a **sustained oscillation**. For this the poles must sit exactly **on** the imaginary axis. In a second-order equation $s^2 + bs + c = 0$ the middle term $b$ is the brake. No brake → $b = 0$, and then $s^2 = -c$, $\omega = \sqrt c$.
-
-### This question, step by step
-1. Characteristic equation, $1 + GH = 0$:
-$$(s+8)^2 + K(s+3) = s^2 + (16+K)s + (64+3K) = 0$$
-2. No brake: $16 + K = 0$, so $K = -16$.
-3. Then $c = 64 + 3(-16) = 16$, which is positive. Good.
-4. $\omega = \sqrt{16} = 4$ rad/s. Option **(B)**.
-
-```watchout
-Some books mark (D), *such K does not exist*. They think only of **positive** K. For every positive K all the terms are positive, so the loop is always stable and never oscillates. But the question does not say that K is positive, and $K = -16$ works. APSC gave no key that we have, so know both views.
-```
-
-### Why not the others
-- **(A)** and **(C)** have $\dfrac{4}{\sqrt3}$. It comes from no value of $K$ here.
-
-```remember
-Sustained oscillation in second order: **middle term = 0**, $\omega = \sqrt{\text{last term}}$. In third order $s^3 + as^2 + bs + c$: **$ab = c$**, $\omega = \sqrt b$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q39.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-56';
@@ -25865,7 +25628,7 @@ First look: **is a power missing?** Then never "stable". Only for *unstable or m
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '57')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '57'), ('GATE-2012', '43')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -25980,7 +25743,8 @@ For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. 
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '57', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '43', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57', '43');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$K = 2$ and $a = 0.75$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K = 3$ and $a = 0.75$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -29891,7 +29655,7 @@ For $\begin{bmatrix}0 & a\\b & 0\end{bmatrix}$: $s^2 = ab$. Same signs → $\pm\
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '50')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '50'), ('GATE-2002', '2.17')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -29998,7 +29762,8 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '50', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.17', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50', '2.17');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The system is controllable but unstable.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The system is uncontrollable and unstable.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -30022,70 +29787,6 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
 <text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₂ runs away and nothing can stop it</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-model';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-52';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '52')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are', 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are
-', '**Answer: (D) 1, 0, 0, 0.**
-
-### The idea
-Below the diagonal there are only zeros. Such a matrix is a **triangle**, and its eigenvalues simply stand on the diagonal. No determinant of order four is needed.
-
-### This question
-Diagonal: 0, 0, 0, 1. Option **(D)**.
-
-### Why not the others
-- **(B) 1, 1, 1, 1** reads the ones **above** the diagonal. The great trap.
-- **(C)** has −1: the sign. In the usual form with the last row $[-a_0\ \ldots]$ one is used to turn the sign. Here just read it.
-- **(A)** forgets the last one.
-
-```remember
-**Trace check:** the sum of the diagonal = the sum of the eigenvalues = 1. (A) 0, (B) 4, (C) −1, (D) 1 ✓. This check alone decides. A pole at +1: the system is **unstable**.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q52.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-52', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are'), stem_md = 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are
-', solution_md = '**Answer: (D) 1, 0, 0, 0.**
-
-### The idea
-Below the diagonal there are only zeros. Such a matrix is a **triangle**, and its eigenvalues simply stand on the diagonal. No determinant of order four is needed.
-
-### This question
-Diagonal: 0, 0, 0, 1. Option **(D)**.
-
-### Why not the others
-- **(B) 1, 1, 1, 1** reads the ones **above** the diagonal. The great trap.
-- **(C)** has −1: the sign. In the usual form with the last row $[-a_0\ \ldots]$ one is used to turn the sign. Here just read it.
-- **(A)** forgets the last one.
-
-```remember
-**Trace check:** the sum of the diagonal = the sum of the eigenvalues = 1. (A) 0, (B) 4, (C) −1, (D) 1 ✓. This check alone decides. A pole at +1: the system is **unstable**.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q52.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('52');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0, 0, 0, 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1, 1, 1, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0, 0, 0, −1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 0, 0, 0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

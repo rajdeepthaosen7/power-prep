@@ -1,7 +1,7 @@
 # Crash course Round 4 (Dec 2026): GATE EE 1-mark questions and APSC one-liners of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: aegcl-2023-22
-  topic: em9-v-curves
+  topic: em9-power-angle
   sources:
   - code: AEGCL-2023
     q: '22'

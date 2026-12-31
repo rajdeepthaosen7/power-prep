@@ -28,33 +28,6 @@
 
     **Also remember:** this is why the field rheostat of a shunt motor is set to zero resistance before starting.
 
-- key: jmapgcl-2023-92
-  topic: em2-motor-types
-  sources:
-  - code: JMAPGCL-2023
-    q: '92'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    If the field of a DC shunt motor is opened
-  options:
-  - label: A
-    md: it will continue to run at its rated speed
-  - label: B
-    md: the motor will stop
-  - label: C
-    md: the speed of the motor becomes very high
-    correct: true
-  - label: D
-    md: the speed of the motor will decrease
-  solution: |
-    **Idea:** speed $N \propto \dfrac{E_b}{\phi}$. If the field opens, $\phi$ falls to the small residual flux, so the motor races to a dangerously high speed **(C)** (and the armature current shoots up).
-
-    **Also remember:** this is why shunt motor starters have a no-volt (field failure) release.
 - key: jmapgcl-2023-96
   topic: em2-windings-emf
   sources:
@@ -173,37 +146,6 @@
 
     **Trap:** dividing by 240 gives 8.3%, which is not an option.
 
-- key: aephe-2024-62
-  topic: em2-windings-emf
-  sources:
-  - code: AEPHE-2024
-    q: '62'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 2
-  status: UNVERIFIED
-  stem: |
-    A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage and power that can be obtained from the machine are
-  options:
-  - label: A
-    md: $\dfrac E2$ volts and $\dfrac P2$ watts
-  - label: B
-    md: $E$ volts and $\dfrac P2$ watts
-    correct: true
-  - label: C
-    md: $E$ volts and $\dfrac P4$ watts
-  - label: D
-    md: $E$ volts and $P$ watts
-  solution: |
-    **Idea:** a 4-pole lap winding has 4 parallel paths and 4 brushes. Each path makes the full emf $E$.
-
-    **Steps:**
-    1. With two adjacent brushes gone, the remaining two still sit across sections that make the full emf, so the voltage stays $E$.
-    2. Now only two parallel paths deliver current (the others are idle in series loops), so the current and the power halve: $P/2$ **(B)**.
-
-    **Note:** this is GATE 1999 Q1.20 with the options in a different order.
 - key: aephe-2024-69
   topic: em2-construction
   sources:
@@ -417,56 +359,6 @@
     **Idea:** a shunt motor's starting torque is limited by the starter, which keeps the starting current near full-load value. Against a heavy load it may not get going, and it then sits drawing heavy current. So it is started on light load **(A)**.
 
     **Trap:** (B) is the rule for a **series** motor, which runs away on no load.
-- key: jephe-2025-59
-  topic: em2-motor-types
-  sources:
-  - code: JEPHE-2025
-    q: '59'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    DC series motors are used in those applications where it is required to have
-  options:
-  - label: A
-    md: high starting torque
-    correct: true
-  - label: B
-    md: constant speed
-  - label: C
-    md: low no-load speed
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** in a series motor the field current is the armature current, so at starting both flux and current are large: torque $\propto I_a^2$, very high **(A)**. That suits traction and cranes. Its speed varies widely and is dangerously high at no load.
-- key: jephe-2025-60
-  topic: em2-motor
-  sources:
-  - code: JEPHE-2025
-    q: '60'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    If the field of a d.c. shunt motor is open
-  options:
-  - label: A
-    md: it will continue to run at its rated speed
-  - label: B
-    md: the speed of the motor will decrease
-  - label: C
-    md: the motor will stop
-  - label: D
-    md: the speed of the motor will become very high
-    correct: true
-  solution: |
-    **Idea:** $N \propto \dfrac{E_b}{\phi}$. With the field open, only the small residual flux is left, so the motor must race to make enough back emf: the speed becomes dangerously high **(D)** (and the armature current shoots up).
 - key: jephe-2025-61
   topic: em2-motor
   sources:
@@ -604,35 +496,6 @@
     **Idea:** the 12 V shows that residual magnetism is present. When the field is connected, its current must add to the residual flux for the voltage to build up.
 
     **Steps:** if the voltage falls to zero instead, the field current is wiping out the residual flux: the field winding is connected the wrong way round **(D)**. A high field resistance (A) would leave the voltage near 12 V, not zero.
-- key: forest-2025-39
-  topic: em2-windings-emf
-  sources:
-  - code: FOREST-2025
-    q: '39'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 2
-  status: UNVERIFIED
-  stem: |
-    An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250 RPM. The induced armature voltage is
-  options:
-  - label: A
-    md: 96 V
-  - label: B
-    md: 192 V
-  - label: C
-    md: 384 V
-    correct: true
-  - label: D
-    md: 768 V
-  solution: |
-    **Idea:** $E = \dfrac{P\phi ZN}{60A}$, with $A = 2$ for a simplex wave winding.
-
-    **Steps:**
-    1. $Z = 32 \times 6 \times 2 = 384$ conductors.
-    2. $E = \dfrac{8 \times 0.06 \times 384 \times 250}{60 \times 2} = 384$ V **(C)**.
 - key: forest-2025-41
   topic: em2-starting-control-braking
   sources:

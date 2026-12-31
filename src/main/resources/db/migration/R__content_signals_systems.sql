@@ -26585,7 +26585,7 @@ At $\omega$ = the pole (here 2) the phase is always −45° and the size is $\df
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '80')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '80'), ('GATE-2024', '15')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -26656,7 +26656,8 @@ $x(t) * x(-t)$: even, highest at $t = 0$, and that height is the energy.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80', '15');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is an even signal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is an odd signal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -27196,7 +27197,7 @@ $\dfrac{1}{s + a} \leftrightarrow e^{-at}\,u(t)$. The $u(t)$ is part of the **an
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -27266,9 +27267,9 @@ LTI: same frequency, same decay. Only **size and phase** change.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\beta$ need not be equal to $\alpha$ and $v$ need not be equal to $\omega$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -27346,7 +27347,7 @@ So $k = H(s)$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$kH(\omega)$, where $k$ is an eigenvalue and $H(\omega)$ is a frequency response of the system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-19';
@@ -27684,62 +27685,6 @@ A change of variable in an integral always brings a factor from **dτ**. Check w
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-15';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2024', '15')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...', 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', '**Answer: (A) It is an even signal.**
-
-### The idea
-A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
-
-### This question
-$z(-t) = z(t)$: even. Option **(A)**.
-
-### Why not the others
-**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
-
-```remember
-**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-15', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the...'), stem_md = 'Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-', solution_md = '**Answer: (A) It is an even signal.**
-
-### The idea
-A signal convolved with its own mirror image: this measures how much the signal looks like itself when shifted by $t$ (**autocorrelation**). Shifting to the left or right by the same amount is the same comparison.
-
-### This question
-$z(-t) = z(t)$: even. Option **(A)**.
-
-### Why not the others
-**(C)**, **(D)** if $x$ is causal, its mirror is anti-causal, and the result spreads over both sides: neither. **(B)** no; at $t = 0$ stands the energy.
-
-```remember
-**Autocorrelation: even, largest at 0, value there = energy.** In frequency: $|X|^2$.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is an even signal.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is an odd signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is a causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is an anti-causal signal.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-convolution');
-  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-3';
   IF qid IS NULL THEN
@@ -28028,7 +27973,7 @@ S. If the impulse response $0 < |h[n]| < 1$ for all $n$, then the LTI system is 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-causality-stability');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-impulse-step';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-9';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -28086,7 +28031,7 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$F$ must be a “sine” or “cosine” function with $\omega_1 = \omega_2$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-impulse-step');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-causality-stability';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-12';
@@ -28473,17 +28418,30 @@ Mirror symmetry decides **sine or cosine**. Half-wave symmetry decides **odd or 
 ', '**Answer: (D) 2.5 s.**
 
 ### The idea
-A full round is $2\pi$. The speed is what stands before $t$: $0.8\pi$. Time = way ÷ speed.
+The number in front of $t$ is the angular frequency ω. It says how many radians pass in one second. One full wave has $2\pi$ radians. So the time for one wave is
 
-### This question
-$\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
+```formula
+$$T = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. $\omega = 0.8\pi$ rad/s.
+2. $T = \dfrac{2\pi}{0.8\pi} = \dfrac{2}{0.8} = $ **2.5 s**, option **(D)**.
+
+### Check
+In 2.5 s the angle grows by $0.8\pi\times2.5 = 2\pi$ ✓, one full turn.
 
 ### Why not the others
-- **(C) 1.25** half a round. The great trap.
-- **(A)**, **(B)** contain π, but it cancels.
+- **(C) 1.25 s** is $\dfrac\pi\omega$, half of a wave. This is the main trap.
+- **(B) $0.8\pi$** is ω itself, called seconds.
+- **(A) $0.4\pi$** is half of it.
+
+A time with π in it is suspicious here, because the π in ω cancels. So (A) and (B) can be left out at once.
+
+The 8 is only the height, and $\dfrac\pi4$ only shifts the wave to the side. Neither changes the period.
 
 ```remember
-**Phase and amplitude do not touch the period.** $f = 0.4$ Hz.
+π in ω: it **cancels**. Period in seconds = 2 ÷ (the number before π).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28491,17 +28449,30 @@ $\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
 ', solution_md = '**Answer: (D) 2.5 s.**
 
 ### The idea
-A full round is $2\pi$. The speed is what stands before $t$: $0.8\pi$. Time = way ÷ speed.
+The number in front of $t$ is the angular frequency ω. It says how many radians pass in one second. One full wave has $2\pi$ radians. So the time for one wave is
 
-### This question
-$\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
+```formula
+$$T = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. $\omega = 0.8\pi$ rad/s.
+2. $T = \dfrac{2\pi}{0.8\pi} = \dfrac{2}{0.8} = $ **2.5 s**, option **(D)**.
+
+### Check
+In 2.5 s the angle grows by $0.8\pi\times2.5 = 2\pi$ ✓, one full turn.
 
 ### Why not the others
-- **(C) 1.25** half a round. The great trap.
-- **(A)**, **(B)** contain π, but it cancels.
+- **(C) 1.25 s** is $\dfrac\pi\omega$, half of a wave. This is the main trap.
+- **(B) $0.8\pi$** is ω itself, called seconds.
+- **(A) $0.4\pi$** is half of it.
+
+A time with π in it is suspicious here, because the π in ω cancels. So (A) and (B) can be left out at once.
+
+The 8 is only the height, and $\dfrac\pi4$ only shifts the wave to the side. Neither changes the period.
 
 ```remember
-**Phase and amplitude do not touch the period.** $f = 0.4$ Hz.
+π in ω: it **cancels**. Period in seconds = 2 ÷ (the number before π).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28531,17 +28502,30 @@ $\dfrac{2\pi}{0.8\pi} = 2.5$ s. Option **(D)**.
 ', '**Answer: (A) 100.**
 
 ### The idea
-The fundamental is the largest number that fits into all frequencies a whole number of times. 100 fits into 100, 300, 500.
+Three waves with different speeds run together. When does the whole pattern begin again? When each of them has finished a whole number of its own waves. The **fundamental** frequency is the largest number that divides all three.
 
-### This question
-Option **(A)**. The others are 3rd and 5th harmonic.
+```formula
+$$\omega_0 = \text{greatest common divisor of all frequencies}$$
+```
+
+### This question, step by step
+1. Frequencies: 100, 300, 500 rad/s.
+2. The largest number that divides all: **100**, option **(A)**.
+3. So 300 is the 3rd harmonic and 500 the 5th.
+
+### Check
+In $T = \dfrac{2\pi}{100}$ s the first makes 1 wave, the second 3, the third 5. All whole numbers ✓.
 
 ### Why not the others
-- **(D) 1500** the smallest common multiple. The great trap: that is for **periods**, not frequencies.
-- **(B)**, **(C)** do not fit into 100.
+- **(D) 1500** is the smallest common **multiple**. This is the main trap. The multiple belongs to the **periods**, the divisor to the frequencies.
+- **(B) 300** and **(C) 500** are single parts.
+
+Two warnings. The fundamental need not be one of the given frequencies: 200 and 300 have the fundamental 100, though no 100 appears. And if there is no common divisor, as with 1 and √2, the signal is not periodic at all.
+
+Heights and phase shifts play no part.
 
 ```remember
-**Frequencies: HCF. Periods: LCM.** With 200, 300, 500 it would be 100, though no part has it.
+Frequencies: common **divisor**. Periods: common **multiple**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28549,17 +28533,30 @@ Option **(A)**. The others are 3rd and 5th harmonic.
 ', solution_md = '**Answer: (A) 100.**
 
 ### The idea
-The fundamental is the largest number that fits into all frequencies a whole number of times. 100 fits into 100, 300, 500.
+Three waves with different speeds run together. When does the whole pattern begin again? When each of them has finished a whole number of its own waves. The **fundamental** frequency is the largest number that divides all three.
 
-### This question
-Option **(A)**. The others are 3rd and 5th harmonic.
+```formula
+$$\omega_0 = \text{greatest common divisor of all frequencies}$$
+```
+
+### This question, step by step
+1. Frequencies: 100, 300, 500 rad/s.
+2. The largest number that divides all: **100**, option **(A)**.
+3. So 300 is the 3rd harmonic and 500 the 5th.
+
+### Check
+In $T = \dfrac{2\pi}{100}$ s the first makes 1 wave, the second 3, the third 5. All whole numbers ✓.
 
 ### Why not the others
-- **(D) 1500** the smallest common multiple. The great trap: that is for **periods**, not frequencies.
-- **(B)**, **(C)** do not fit into 100.
+- **(D) 1500** is the smallest common **multiple**. This is the main trap. The multiple belongs to the **periods**, the divisor to the frequencies.
+- **(B) 300** and **(C) 500** are single parts.
+
+Two warnings. The fundamental need not be one of the given frequencies: 200 and 300 have the fundamental 100, though no 100 appears. And if there is no common divisor, as with 1 and √2, the signal is not periodic at all.
+
+Heights and phase shifts play no part.
 
 ```remember
-**Frequencies: HCF. Periods: LCM.** With 200, 300, 500 it would be 100, though no part has it.
+Frequencies: common **divisor**. Periods: common **multiple**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28647,17 +28644,28 @@ Everywhere right except at the jumps: *most points*. Option **(C)**.
 ', '**Answer: (A) 0.**
 
 ### The idea
-Shift the wave by half a period: it stands upside down. A second harmonic, shifted by half a period, would look the same. So it cannot be in there.
+Look at the wave: the second half is the first half turned **upside down**. This is called half-wave symmetry. What does it do to the second harmonic?
 
-### This question
-Half-wave symmetry: only 1, 3, 5 … Second: 0. Option **(A)**.
+The second harmonic makes one full wave in each half of the period. So it is **the same** in both halves. But the given wave has opposite signs there. A part that is the same in both halves cannot belong to it.
+
+```formula
+$$x\left(t + \tfrac T2\right) = -x(t) \;\Rightarrow\; \text{only odd harmonics}$$
+```
+
+### This question, step by step
+1. First half +1, second half −1: half-wave symmetry ✓.
+2. Only the harmonics 1, 3, 5, … are there.
+3. The second harmonic: **0**, option **(A)**.
 
 ### Why not the others
-- **(C) 2/π** $= \dfrac{4}{2\pi}$ puts $n = 2$ into the formula for odd $n$. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2/π** is the main trap. One uses the formula $\dfrac{4}{n\pi}$ with $n = 2$. But this formula is only for **odd** $n$.
+- **(B) 1** is the height of the wave.
+- **(D) √5** is larger than the wave itself. That is impossible.
+
+The first harmonic is $\dfrac4\pi = 1.27$, the third $\dfrac{4}{3\pi} = 0.42$.
 
 ```remember
-$x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
+Second half = first half **upside down**: no even harmonics.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28665,17 +28673,28 @@ $x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Shift the wave by half a period: it stands upside down. A second harmonic, shifted by half a period, would look the same. So it cannot be in there.
+Look at the wave: the second half is the first half turned **upside down**. This is called half-wave symmetry. What does it do to the second harmonic?
 
-### This question
-Half-wave symmetry: only 1, 3, 5 … Second: 0. Option **(A)**.
+The second harmonic makes one full wave in each half of the period. So it is **the same** in both halves. But the given wave has opposite signs there. A part that is the same in both halves cannot belong to it.
+
+```formula
+$$x\left(t + \tfrac T2\right) = -x(t) \;\Rightarrow\; \text{only odd harmonics}$$
+```
+
+### This question, step by step
+1. First half +1, second half −1: half-wave symmetry ✓.
+2. Only the harmonics 1, 3, 5, … are there.
+3. The second harmonic: **0**, option **(A)**.
 
 ### Why not the others
-- **(C) 2/π** $= \dfrac{4}{2\pi}$ puts $n = 2$ into the formula for odd $n$. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2/π** is the main trap. One uses the formula $\dfrac{4}{n\pi}$ with $n = 2$. But this formula is only for **odd** $n$.
+- **(B) 1** is the height of the wave.
+- **(D) √5** is larger than the wave itself. That is impossible.
+
+The first harmonic is $\dfrac4\pi = 1.27$, the third $\dfrac{4}{3\pi} = 0.42$.
 
 ```remember
-$x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
+Second half = first half **upside down**: no even harmonics.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28705,17 +28724,29 @@ $x\left(t+\frac T2\right) = -x(t)$ → **no even harmonics, no DC.**
 ', '**Answer: (D) $a_0$ and $a_n$, $n = 1, 3, 5, \dots$.**
 
 ### The idea
-Three questions: Average? 0.5, so $a_0$. Mirror at $t=0$? Yes, so cosines. Take off the average: turns over after half a period? Yes, so only odd.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
 
-### This question
-Option **(D)**.
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+This wave goes from 0 to 1, so it also has an average. Take the average away first, and then look at the symmetry of the rest.
+
+### This question, step by step
+1. Average: high for half of the time, so $a_0 = 0.5$. Not zero.
+2. A pulse is centred at $t = 0$: left and right are mirror images. Even: only **cosines**, $a_n$. No $b_n$.
+3. Take away 0.5: a wave between +0.5 and −0.5 is left, half and half. The second half is the first one upside down: only **odd** $n$.
+4. So: $a_0$ and $a_n$ with $n = 1, 3, 5, \dots$ Option **(D)**.
 
 ### Why not the others
-- **(B)** all $n$. The great trap: the DC hides the half-wave symmetry; take it off first.
-- **(A)** sines: if the pulse began at $t = 0$. **(C)** no.
+- **(B)** keeps all $n$. This is the main trap. One sees the wave from 0 to 1 and says "no half-wave symmetry". But the constant hides it. Always subtract the average first.
+- **(A)** has sines. That would fit if the pulse **began** at $t = 0$.
+- **(C)** uses no symmetry at all.
+
+With another duty cycle, such as 25%, the even harmonics come back.
 
 ```remember
-$a_n = \dfrac{2}{n\pi}\sin\dfrac{n\pi}{2}$: **zero for even n.** Only so with 50% duty.
+First take away the **average**, then test the symmetry.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28723,17 +28754,29 @@ $a_n = \dfrac{2}{n\pi}\sin\dfrac{n\pi}{2}$: **zero for even n.** Only so with 50
 ', solution_md = '**Answer: (D) $a_0$ and $a_n$, $n = 1, 3, 5, \dots$.**
 
 ### The idea
-Three questions: Average? 0.5, so $a_0$. Mirror at $t=0$? Yes, so cosines. Take off the average: turns over after half a period? Yes, so only odd.
+A periodic wave can be built from sines and cosines. The **symmetry** of the wave says which ones are needed:
 
-### This question
-Option **(D)**.
+- mirror image about the vertical axis (even): only **cosines**,
+- turned upside down on the left (odd): only **sines**,
+- the second half-period is the first one upside down: only **odd** harmonics.
+
+This wave goes from 0 to 1, so it also has an average. Take the average away first, and then look at the symmetry of the rest.
+
+### This question, step by step
+1. Average: high for half of the time, so $a_0 = 0.5$. Not zero.
+2. A pulse is centred at $t = 0$: left and right are mirror images. Even: only **cosines**, $a_n$. No $b_n$.
+3. Take away 0.5: a wave between +0.5 and −0.5 is left, half and half. The second half is the first one upside down: only **odd** $n$.
+4. So: $a_0$ and $a_n$ with $n = 1, 3, 5, \dots$ Option **(D)**.
 
 ### Why not the others
-- **(B)** all $n$. The great trap: the DC hides the half-wave symmetry; take it off first.
-- **(A)** sines: if the pulse began at $t = 0$. **(C)** no.
+- **(B)** keeps all $n$. This is the main trap. One sees the wave from 0 to 1 and says "no half-wave symmetry". But the constant hides it. Always subtract the average first.
+- **(A)** has sines. That would fit if the pulse **began** at $t = 0$.
+- **(C)** uses no symmetry at all.
+
+With another duty cycle, such as 25%, the even harmonics come back.
 
 ```remember
-$a_n = \dfrac{2}{n\pi}\sin\dfrac{n\pi}{2}$: **zero for even n.** Only so with 50% duty.
+First take away the **average**, then test the symmetry.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

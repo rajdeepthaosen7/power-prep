@@ -128,7 +128,7 @@
 
     **Also remember:** at DC ($f = 0$) a capacitor is an open circuit.
 - key: jmaegcl-2023-22
-  topic: ec6-power
+  topic: ec11-balanced
   sources:
   - code: JMAEGCL-2023
     q: '20'

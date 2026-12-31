@@ -20,6 +20,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2024', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ESE', 2026, 'UPSC ESE Prelims 2026, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1999', 'GATE', 'GATE', 1999, 'GATE EE 1999') ON CONFLICT (code) DO NOTHING;
@@ -43653,7 +43654,7 @@ Check frequency first ($2\pi f$), then the sign of the angle. Often this alone d
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '42')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '42'), ('GATE-1996', '1.7'), ('AEPHE-2024', '93'), ('JEPHE-2025', '32')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -43744,7 +43745,10 @@ Two humps of power in each cycle: power frequency $= 2 \times$ supply frequency.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.7', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '93', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '32', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42', '1.7', '93', '32');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -44233,7 +44237,7 @@ $f$ half → $X_C$ double: 10 Ω. Option **(C)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -44295,7 +44299,7 @@ Option **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sqrt3V_LI_L$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-balanced');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-power';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-43';
@@ -45328,76 +45332,6 @@ $Q = \sqrt{10^2-8^2} = \sqrt{36} = 6$. Option **(B)**.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec8-power';
-  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-32';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '32')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is', 'A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is
-', '**Answer: (B) 100 Hz.**
-
-### The idea
-The boiler is a plain resistor. It gets hot when the current goes to the right, and it gets just as hot when the current goes to the left. So in every cycle there are **two** bursts of heat. 50 cycles → 100 bursts.
-
-```formula
-$$\sin^2\omega t = \tfrac12(1-\cos2\omega t)$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) 50 Hz** is the frequency of the voltage. The great trap.
-- **(C)**, **(D)** no.
-
-```remember
-**Power always beats at twice the frequency**, with coils and capacitors too. That is why a transformer hums at **100 Hz**. A balanced three-phase load: no beating at all, constant power.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q32.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-32', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is'), stem_md = 'A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is
-', solution_md = '**Answer: (B) 100 Hz.**
-
-### The idea
-The boiler is a plain resistor. It gets hot when the current goes to the right, and it gets just as hot when the current goes to the left. So in every cycle there are **two** bursts of heat. 50 cycles → 100 bursts.
-
-```formula
-$$\sin^2\omega t = \tfrac12(1-\cos2\omega t)$$
-```
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) 50 Hz** is the frequency of the voltage. The great trap.
-- **(C)**, **(D)** no.
-
-```remember
-**Power always beats at twice the frequency**, with coils and capacitors too. That is why a transformer hums at **100 Hz**. A balanced three-phase load: no beating at all, constant power.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q32.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec8-power';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -45600,7 +45534,7 @@ Both are cosines with peaks in front. Half of the product of the peaks, times th
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '13')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '13'), ('GATE-2019', '43')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -45689,7 +45623,8 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '43', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13', '43');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '585.0 to 590.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '701.0 to 740.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -47160,101 +47095,6 @@ $h_{11}$: port 2 is **shorted**. Push 1 A in and see the voltage at port 1.
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-unbalanced';
-  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-1';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '1')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
-
-![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
-', '**Answer: (A) $1 : 1 : \sqrt3$.**
-
-### The idea
-Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
-
-### This question, step by step
-1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
-2. $V_{RB}$ and $V_{YB}$ stand 60° apart
-3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
-
-### Why not the others
-- **(B) 2** adds as in DC. The great trap.
-- **(C) 0** would mean that the two currents cancel.
-- **(D)** a guess.
-
-```remember
-**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
-```
-
-**Asked before (APSC):** APGCL 2023 electrical Q1.
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-1', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by'), stem_md = 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
-
-![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
-', solution_md = '**Answer: (A) $1 : 1 : \sqrt3$.**
-
-### The idea
-Two resistors only. Line B belongs to **both**, R and Y have one each. So R and Y carry the same, and B carries the sum. But AC currents add like arrows. Here the two arrows stand 60° apart.
-
-### This question, step by step
-1. $I_R$ and $I_Y$: each $\dfrac{V_L}{R}$: call it 1
-2. $V_{RB}$ and $V_{YB}$ stand 60° apart
-3. Sum: $\sqrt{1+1+2\cos60°} = \sqrt3$. Option **(A)**.
-
-### Why not the others
-- **(B) 2** adds as in DC. The great trap.
-- **(C) 0** would mean that the two currents cancel.
-- **(D)** a guess.
-
-```remember
-**Two equal arrows: at 60° the sum is √3, at 90° √2, at 120° just 1, at 0° 2.** Learn these four, they come in every three-phase question.
-```
-
-**Asked before (APSC):** APGCL 2023 electrical Q1.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1 : 1 : \sqrt3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1 : 1 : 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1 : 1 : 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1 : 1 : \sqrt{\dfrac{3}{2}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apgcl2023-1', '<svg xmlns="http://www.w3.org/2000/svg" width="310" viewBox="0 0 310 235">
-<circle cx="50.0" cy="30.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="50.0" cy="120.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="50.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="38.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R</text>
-<text x="38.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
-<text x="38.0" y="215.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Y</text>
-<line x1="54.0" y1="30.0" x2="260.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="54.0" y1="120.0" x2="260.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="54.0" y1="210.0" x2="260.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="110.0" y1="30.0" x2="140.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,30.0 134.5,32.4 134.5,27.6" fill="currentColor"/>
-<line x1="110.0" y1="120.0" x2="140.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,120.0 134.5,122.4 134.5,117.6" fill="currentColor"/>
-<line x1="110.0" y1="210.0" x2="140.0" y2="210.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,210.0 134.5,212.4 134.5,207.6" fill="currentColor"/>
-<text x="130.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(R)</text>
-<text x="130.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(B)</text>
-<text x="130.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(Y)</text>
-<polyline points="260.0,30.0 260.0,48.0 254.0,52.5 266.0,61.5 254.0,70.5 266.0,79.5 254.0,88.5 266.0,97.5 260.0,102.0 260.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="260.0,120.0 260.0,138.0 254.0,142.5 266.0,151.5 254.0,160.5 266.0,169.5 254.0,178.5 266.0,187.5 260.0,192.0 260.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="260.0" cy="120.0" r="3" fill="currentColor"/>
-<text x="274.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-<text x="274.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-unbalanced');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-13';
