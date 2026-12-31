@@ -1254,7 +1254,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-ei-story', 3, 'lesson', 'Trait and mixed models: Goleman, Bar-On, Genos', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-trait-mixed'),
   ('2026-12-31-gs-ei-story', 4, 'lesson', 'Personality disorders and the autism spectrum', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-disorders'),
   ('2026-12-31-gs-ei-story', 5, 'chapter', 'Ch 1. Emotional intelligence and psychology', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence'),
-  ('2026-12-31-gs-ei-story', 6, 'pr', 'Content PR #999', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/999'),
+  ('2026-12-31-gs-ei-story', 6, 'pr', 'Content PR #236', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/236'),
   ('2026-12-31-gs-english-grammar-story', 1, 'lesson', 'Completion, improvement, error spotting, rearranging', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-sentence'),
   ('2026-12-31-gs-english-grammar-story', 2, 'lesson', 'Prepositions, phrasal verbs and fixed phrases', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-prepositions'),
   ('2026-12-31-gs-english-grammar-story', 3, 'lesson', 'Subject-verb agreement and tenses', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-agreement-tense'),
