@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 300">
+<polygon points="70.0,34.0 70.0,86.0 114.2,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="80.0" y="47.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text><text x="80.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<polygon points="70.0,214.0 70.0,266.0 114.2,240.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="80.0" y="227.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="80.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="38.0" y="47.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="48.0" y1="47.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="38.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="48.0" y1="253.0" x2="70.0" y2="253.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="114.0" y1="60.0" x2="190.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="114.0" y1="240.0" x2="190.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="150.0" cy="240.0" r="3.5" fill="currentColor"/>
+<polyline points="150.0,66.0 144.0,69.8 156.0,73.7 144.0,77.5 156.0,81.3 144.0,85.2 156.0,89.0 144.0,92.8 156.0,96.7 144.0,100.5 156.0,104.3 144.0,108.2 150.0,112.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="66.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="150.0,126.0 144.0,130.0 156.0,134.0 144.0,138.0 156.0,142.0 144.0,146.0 156.0,150.0 144.0,154.0 156.0,158.0 144.0,162.0 156.0,166.0 144.0,170.0 150.0,174.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="112.0" x2="150.0" y2="126.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">G</tspan></text>
+<polyline points="150.0,188.0 144.0,191.8 156.0,195.7 144.0,199.5 156.0,203.3 144.0,207.2 156.0,211.0 144.0,214.8 156.0,218.7 144.0,222.5 156.0,226.3 144.0,230.2 150.0,234.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="174.0" x2="150.0" y2="188.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="234.0" x2="150.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="212.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="150.0" cy="119.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="119.0" x2="56.0" y2="119.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="119.0" x2="56.0" y2="73.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="73.0" x2="70.0" y2="73.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="181.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="181.0" x2="56.0" y2="181.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="181.0" x2="56.0" y2="227.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="227.0" x2="70.0" y2="227.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="134.0" y1="164.0" x2="134.0" y2="144.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="134.0,136.0 137.6,144.0 130.4,144.0" fill="#e5484d"/>
+<text x="124.0" y="150.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">i</text>
+<rect x="240.0" y="110.0" width="110.0" height="80.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="295.0" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">difference</text><text x="295.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">amplifier</text><text x="295.0" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gain 1</text>
+<line x1="190.0" y1="60.0" x2="210.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="60.0" x2="210.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="130.0" x2="230.0" y2="130.0" stroke="currentColor" stroke-width="1.8"/><polygon points="238.0,130.0 230.0,133.6 230.0,126.4" fill="currentColor"/>
+<line x1="190.0" y1="240.0" x2="210.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="240.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" stroke-width="1.8"/><polygon points="238.0,170.0 230.0,173.6 230.0,166.4" fill="currentColor"/>
+<line x1="350.0" y1="150.0" x2="382.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/><polygon points="390.0,150.0 382.0,153.6 382.0,146.4" fill="currentColor"/>
+<text x="410.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one current through R, R<tspan dy="4" font-size="78%">G</tspan><tspan dy="-4">, R</tspan></text>
+<text x="300.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">common part: no current</text>
+</svg>

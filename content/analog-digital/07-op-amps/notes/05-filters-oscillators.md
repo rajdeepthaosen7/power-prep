@@ -1,127 +1,173 @@
+## The idea: a capacitor that opens and shuts with frequency
+
+For slow signals a capacitor is a gap. For fast ones it is a wire. Put it at the right place and the circuit treats low and high tones differently: a **filter**. For nearly every filter question you need no formula. **Look at the two ends:** what happens at $f = 0$, what at $f = \infty$?
+
 ## Filters: passing some frequencies, stopping others
 
 ```definition
-A **filter** passes signals in one band of frequencies (the **pass band**) and weakens others (the **stop band**). The **cut-off frequency** $f_c$ is where the gain falls to $1/\sqrt2$ (−3 dB) of its pass-band value.
-- **Low-pass (LPF):** passes below $f_c$.
-- **High-pass (HPF):** passes above $f_c$.
-- **Band-pass (BPF):** passes between $f_L$ and $f_H$.
-- **Band-stop (BSF, notch):** stops between $f_L$ and $f_H$.
-- **All-pass:** passes all, only shifts phase (topic 4).
+**Cut-off frequency** $f_c$: the gain has fallen to $1/\sqrt2$ of its full value (−3 dB: half the power).
+- **Low-pass:** passes below $f_c$. **High-pass:** passes above.
+- **Band-pass:** passes a band. **Band-stop (notch):** stops a band.
+- **All-pass:** passes everything, only turns the phase.
 ```
 
 ## Why active filters
 
-A **passive** filter uses only R, L and C. An **active** filter adds an op-amp. Its advantages:
+A passive filter has only R, L and C. An active one has an op-amp too.
 
 ```remember
-- **No inductors needed** (inductors are bulky, costly, lossy and pick up magnetic noise, especially at low frequencies). Op-amp + R + C can do the same job.
-- It can give **gain** in the pass band.
-- Very high input and very low output impedance, so stages can be cascaded without loading each other.
-- Drawbacks: needs a power supply; limited by the op-amp's bandwidth (not for very high frequencies).
+- **No coils.** At low frequency coils are large, heavy and expensive. Op-amp, R and C do the same.
+- **Gain** is possible.
+- High input, low output resistance: stages in a row don't disturb each other.
+- Limits: it needs a supply, and it does not work at very high frequency.
 ```
 
 ## First-order active low-pass filter
 
-Inverting amplifier with $R_1$ at the input and $R_f$ **in parallel with** $C$ in the feedback.
-- At low frequency $C$ is an open circuit: gain $= -R_f/R_1$.
-- At high frequency $C$ shorts $R_f$: feedback impedance → 0, gain → 0.
+Inverting amplifier, $R_1$ at the input, $R_f$ parallel to $C$ in the feedback.
+
+- $f = 0$: $C$ is a gap. Gain $-R_f/R_1$.
+- $f = \infty$: $C$ is a wire. The feedback is a short, gain 0. **Low-pass.**
 
 ```formula
-$$H(j\omega) = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac{1}{2\pi R_fC}$$
+$$H = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac1{2\pi R_fC}$$
 ```
 
-```example Output at 2 kHz
-:::given
-Input 1 kΩ; feedback 1 kΩ ∥ 0.1 µF; $v_i = 2\sin(2\pi\cdot2000t)$.
-:::find
-Output amplitude.
-:::idea At high frequency the capacitor lets the feedback through and the gain falls.
-:::step $f_c = 1/(2\pi\times1000\times0.1\times10^{-6})$
-$1/(6.283\times10^{-4}) = 1592$ Hz
-:::step $f/f_c = 2000/1592$
-$1.256$
-:::step $|H| = \dfrac{1}{\sqrt{1 + 1.256^2}}$
-$\dfrac{1}{\sqrt{2.578}} = \dfrac{1}{1.606} = 0.623$
-:::step Output
-$2\times0.623 = 1.25$ V
-:::answer
-About 1.25 V. Sense check: just above $f_c$ the gain must be a little below 0.707 ✓.
-:::remember **f_c = 1/2πRC, there 0.707.**
+```example Worked example 1: output at 2 kHz (GATE 2015)
+1 kΩ at the input, 1 kΩ parallel to 0.1 µF in the feedback. $v_i = 2\sin(2\pi\cdot2000t)$. Find the output amplitude.
+:::given $\given{1\ \text{k}\Omega},\ \given{0.1\ \mu\text{F}},\ \given{2\ \text{V}},\ \given{2\ \text{kHz}}$
+:::find $|V_o|$
+:::idea How far above the corner are we?
+:::step Corner.
+$1/(2\pi\times10^{-4}) = 1592$ Hz
+:::step Ratio.
+$2000/1592 = 1.256$
+:::step Gain.
+$1/\sqrt{1 + 1.256^2} = 0.623$
+:::answer $\ans{|V_o| = 1.25\ \text{V}}$
+:::remember **At the corner 0.707. A bit above it, a bit less.**
+```
+
+```example Worked example 2: C in series with R₁ (GATE 2012)
+The input goes through $C$ and $R_1$ in series to −. $R_2$ is the feedback. Which filter is it?
+:::given $C$ in series with the input
+:::find type
+:::idea The two ends.
+:::step $f = 0$: gap, no input.
+0
+:::step $f = \infty$: wire.
+$-R_2/R_1$
+:::answer $\ans{\text{high-pass with corner } 1/(R_1C)}$
+:::remember **C in series with the input: high-pass. C across the feedback: low-pass.**
+```
+
+```example Worked example 3: don't trust the look (GATE 2008)
+$v_i$ goes through $R_A$ to − and through $R_A$ to +. $R_B$ from + to ground. $R_B$ parallel to $C$ in the feedback. Which filter?
+:::given a difference amplifier with the same signal at both inputs
+:::find type
+:::idea The two ends, not the position of $C$.
+:::step $f = 0$: difference of two equal signals.
+0
+:::step $f = \infty$: $C$ is a wire, a follower of +.
+$\dfrac{R_B}{R_A + R_B}$
+:::answer $\ans{\text{high-pass}}$
+:::remember **"C in the feedback, so low-pass" is the trap.**
 ```
 
 ## Combining filters
 
 ```remember
-- **Cascading** (one after the other) an LPF with cut-off $f_L$ and an HPF with cut-off $f_H$: a frequency must pass **both**. If $f_H < f_L$, the result is a **band-pass** from $f_H$ to $f_L$. Example: LPF 30 Hz + HPF 20 Hz → passes 20–30 Hz.
-- **Adding** (in parallel, outputs summed) an LPF ($f_L$) and an HPF ($f_H$) with $f_L < f_H$ → frequencies between are stopped → **band-stop**.
+- **One after the other:** a tone must get through **both**. Low-pass 30 Hz and high-pass 20 Hz: 20 to 30 Hz pass: **band-pass**.
+- **Side by side, added:** a tone needs only **one** of them. Low-pass at $f_1$ and high-pass at $f_2 > f_1$: what lies between finds no way: **band-stop**.
 ```
+
+![In a row both must agree, side by side one is enough](fig:ad7-filters)
 
 ## Oscillators: amplifiers that feed themselves
 
-An **oscillator** makes a sine wave with no input. It is an amplifier whose output is fed back to its input **in phase** (positive feedback) through a frequency-selective network, so the signal keeps itself going at one frequency.
+A microphone near its loudspeaker howls. A small noise goes in, comes out louder, and enters again. If once round the loop it comes back **with the same size and in step**, it goes on for ever. That is an oscillator. A network that depends on frequency takes care that this is true for only **one** tone.
 
 ```definition
-**Barkhausen criterion:** a circuit oscillates steadily at the frequency where
-1. the **loop gain** $|A\beta| = 1$, and
-2. the total **phase shift** round the loop is 0° (or 360°).
-(In practice $|A\beta|$ is set slightly above 1 to start the oscillation, and amplitude is limited by non-linearity.)
+**Barkhausen:** steady oscillation where
+1. $|A\beta| = 1$ (same size after one round),
+2. phase round the loop 0° or 360° (in step).
 ```
+
+If $|A\beta|$ is larger, the oscillation grows. If smaller, it dies. So real circuits start a little above 1, and something (a lamp, diodes) brings it down to 1.
+
+**Where does the first signal come from?** From the noise that is in every resistor. It contains all frequencies. The loop picks out its own.
 
 ## Wien-bridge oscillator
 
-The feedback network is a **series RC** ($R_1$, $C_1$) followed by a **parallel RC** ($R_2$, $C_2$) to ground, feeding the **+** input of a non-inverting amplifier ($R_3$ feedback, $R_4$ to ground).
+$R_1, C_1$ in series from the output to +, then $R_2, C_2$ parallel to ground. $C_1$ stops low tones, $C_2$ shorts high ones. In between one frequency gets through best, and there the phase is exactly 0.
 
-The RC network gives **zero phase shift** at one frequency, and there its gain is
+**Derive it.** $\beta = \dfrac{Z_2}{Z_1 + Z_2} = \dfrac1{1 + Z_1/Z_2}$, with $Z_1 = R_1 + \dfrac1{j\omega C_1}$ and $\dfrac1{Z_2} = \dfrac1{R_2} + j\omega C_2$. Multiply out:
 
-$$\beta = \frac{1}{1 + \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}}$$
+$$\frac{Z_1}{Z_2} = \frac{R_1}{R_2} + \frac{C_2}{C_1} + j\left(\omega R_1C_2 - \frac1{\omega R_2C_1}\right)$$
+
+In step means: no imaginary part. That gives the frequency. What is left gives $\beta$, and the amplifier must make up for it: $1 + \dfrac{R_3}{R_4} = \dfrac1\beta$.
 
 ```formula
-$$\omega_0 = \frac{1}{\sqrt{R_1C_1R_2C_2}}, \qquad \text{oscillation (bridge balance): } \frac{R_3}{R_4} = \frac{R_1}{R_2} + \frac{C_2}{C_1}$$
-Equal $R$ and equal $C$: $f_0 = \dfrac{1}{2\pi RC}$, $\beta = \dfrac13$, so the amplifier gain must be **3** ($R_3 = 2R_4$).
+$$\omega_0 = \frac1{\sqrt{R_1R_2C_1C_2}}$$
+$$\frac{R_3}{R_4} = \frac{R_1}{R_2} + \frac{C_2}{C_1}$$
+Equal parts: $f_0 = \dfrac1{2\pi RC}$, $\beta = \dfrac13$, gain **3**.
 ```
 
-```example Wien bridge with equal parts
-:::given
-$R = 10$ kΩ, $C = 10$ nF (both pairs equal).
-:::find
-Frequency and amplifier gain needed.
-:::idea The bridge sends back a third of the output, in step, at one frequency only. The amplifier must make this good.
-:::step $RC = 10^4\times10^{-8}$
-$10^{-4}$ s
-:::step $f_0 = 1/(2\pi\times10^{-4})$
-$1592$ Hz
-:::step $\beta = 1/3$ → gain $1/\beta$
-$3$
-:::answer
-About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
-:::remember **f = 1/2πRC, gain 3.**
+```example Worked example 4: Wien with equal parts
+$R = 10$ kΩ, $C = 10$ nF. Find the frequency and the gain needed.
+:::given $\given{RC = 10^{-4}\ \text{s}}$
+:::find $f_0$, gain
+:::idea A third comes back.
+:::step Frequency.
+$1/(2\pi\times10^{-4}) = 1592$ Hz
+:::answer $\ans{1.6\ \text{kHz},\ \text{gain } 3\ (R_3 = 2R_4)}$
+:::remember **1/2πRC and 3.**
 ```
 
 ## Other oscillators
 
-```formula
-| Oscillator | Frequency | Gain needed | Range |
-|---|---|---|---|
-| Wien bridge | $\dfrac{1}{2\pi RC}$ | 3 | audio |
-| RC phase shift (3 RC sections, 60° each) | $\dfrac{1}{2\pi RC\sqrt6}$ | 29 | audio |
-| Colpitts (tapped C) | $\dfrac{1}{2\pi\sqrt{LC_{eq}}}$, $C_{eq} = \dfrac{C_1C_2}{C_1 + C_2}$ | | radio |
-| Hartley (tapped L) | $\dfrac{1}{2\pi\sqrt{(L_1 + L_2)C}}$ | | radio |
-| Crystal | crystal's resonance | | most **stable** |
+**RC phase shift.** An inverting amplifier already turns by 180°. Three RC sections must turn by the other 180°. The calculation gives $\omega = \dfrac1{\sqrt6RC}$, and there only $\dfrac1{29}$ gets through, so the gain must be 29. (Each section loads the one before, which is why it is not simply 60° and $\left(\frac12\right)^3$.)
+
+**LC oscillators.** At radio frequency a coil and a capacitor swing by themselves, the energy going to and fro. The amplifier only replaces the losses.
+
+**Crystal.** A piece of quartz vibrates mechanically, with hardly any loss. So its frequency is extremely stable: every watch has one.
+
+```remember
+| Oscillator | Frequency | Gain |
+|---|---|---|
+| Wien bridge | $\dfrac1{2\pi RC}$ | 3 |
+| RC phase shift | $\dfrac1{2\pi\sqrt6RC}$ | 29 |
+| Colpitts (tapped C) | $\dfrac1{2\pi\sqrt{LC_{eq}}}$, $C_1, C_2$ in series | |
+| Hartley (tapped L) | $\dfrac1{2\pi\sqrt{(L_1 + L_2)C}}$ | |
+| Crystal | its own | most stable |
+```
+
+Square and triangle waves are made in another way: with a comparator. See the next lesson.
+
+## The reason behind each result
+
+```remember
+- **Test the two ends:** C is a gap, then a wire.
+- **In a row: and. Side by side: or.**
+- **Barkhausen:** the signal must meet itself again unchanged.
+- **Wien gain 3:** the network gives back a third.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Active filters need no inductors; can give gain.
-- LPF: $R_f \parallel C$ in feedback, $f_c = 1/2\pi R_fC$.
-- Cascade LPF($f_L$) + HPF($f_H < f_L$) → band-pass.
-- Barkhausen: $|A\beta| = 1$, phase 0°.
-- Wien: $f = 1/2\pi RC$, gain 3; balance $R_3/R_4 = R_1/R_2 + C_2/C_1$. Phase shift: gain 29.
+- Barkhausen criterion. Frequency of Wien and phase shift oscillators.
+- Most stable oscillator: crystal.
 ```
 
-```watchout
-- Cascaded LPF + HPF is band-**pass**, not band-stop.
-- The general Wien frequency has a square root of the product of all four.
+### What GATE asks
+
+```remember
+- Type of filter, amplitude at a frequency.
+- Low-pass and high-pass combined.
+- Balance of the Wien bridge with unequal parts.
 ```
 
 **Typical GATE-style question:** In a Wien-bridge oscillator the frequency of oscillation is (A) 1/(2πRC) (B) 1/(2π√6 RC) (C) 1/(RC) (D) 2πRC. Answer: (A)

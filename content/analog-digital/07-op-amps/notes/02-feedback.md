@@ -1,112 +1,139 @@
+## The idea: does the news help or hinder?
+
+The output is led back to the input. Two things can happen.
+
+- The part that comes back works **against** the change. The circuit calms down and holds its value. **Negative feedback.**
+- It works **with** the change. A small change grows, and the circuit runs to a rail or swings for ever. **Positive feedback.**
+
+A thermostat is the first kind: too warm, heating off. A microphone in front of its own loudspeaker is the second: a small noise becomes a howl.
+
 ## What feedback is
 
-**Feedback** means taking a part of the output and sending it back to the input.
-
 ```definition
-- **Negative feedback:** the fed-back signal **opposes** the input. It lowers the gain but makes it stable and exact, widens the bandwidth, reduces distortion and noise, and changes the input and output resistances in useful ways. Used in all amplifiers.
-- **Positive feedback:** the fed-back signal **adds** to the input. It makes the circuit unstable: it latches to a rail (Schmitt trigger) or oscillates (oscillators).
+- **Negative feedback:** opposes the change. Gives a stable, exact gain, more bandwidth, less distortion. Used in every amplifier.
+- **Positive feedback:** adds to the change. Used in Schmitt triggers (it snaps) and in oscillators (it swings).
 ```
 
 ## The closed-loop gain
 
-Let $A$ be the amplifier gain and $\beta$ the fraction of the output fed back. With negative feedback:
+Let $\beta$ be the part of the output that comes back. The amplifier sees $v_i - \beta v_o$. So $v_o = A(v_i - \beta v_o)$, and
 
 ```formula
-$$A_f = \frac{A}{1 + A\beta} \quad\xrightarrow{A\beta\gg1}\quad A_f \approx \frac{1}{\beta}$$
-$A\beta$ = **loop gain**.
+$$A_f = \frac{A}{1 + A\beta} \approx \frac1\beta \quad (A\beta\gg1)$$
 ```
 
-So when $A$ is huge, the gain depends **only on $\beta$**, i.e. only on the feedback resistors, not on the op-amp. That is the whole point.
+The proof, and what else feedback changes, is in the lesson "Negative feedback" of the transistor chapter. For an op-amp $A$ is so large that $\dfrac1\beta$ is practically exact.
 
-```example Gain from β
-:::given
-Non-inverting amplifier: output → 2 kΩ → (−) input → 1 kΩ → ground.
-:::find
-$\beta$ and the closed-loop gain.
-:::idea A third of the output is sent back and must equal the input. So the output is three times the input.
-:::step Fraction of $v_o$ at the − input (divider)
-$\beta = \dfrac{1}{1 + 2} = \dfrac13$
-:::step $A_f \approx 1/\beta$
-$3$
-:::answer
-Gain 3 $= 1 + 2/1$ ✓ (the non-inverting formula of topic 3).
-:::remember **A_f = 1/β.**
+```example Worked example 1: gain from β
+From the output 2 kΩ lead to the − input, and from there 1 kΩ to ground. The signal is at +. Find $\beta$ and the gain.
+:::given $\given{2\ \text{k}\Omega},\ \given{1\ \text{k}\Omega}$
+:::find $\beta$, $A_f$
+:::idea The divider sends a third back. This third must equal the input.
+:::step Divider.
+$\beta = 1/3$
+:::answer $\ans{A_f = 3}$
+:::remember **1/β = 1 + 2/1, the non-inverting formula.**
 ```
 
 ## Is it negative or positive? Trace the loop
 
-Follow a small rise of the output once round the loop and see whether it comes back **opposing** itself.
+Looking only at the sign of the input where the wire ends is not enough when there are two op-amps. **Walk once round the loop.** Suppose the output rises a little. Follow this rise through everything until you are back at the output. Does it come back as a fall? Negative. As a rise? Positive.
+
+![Walk once round the loop: one turn-over makes it negative](fig:ad7-loop)
 
 ```remember
-- Feedback from the output to the **− input** through resistors/capacitors → **negative**.
-- Feedback to the **+ input** → **positive**, unless another **inverting** stage sits in the loop. Count the inversions: an even number in total (counting the op-amp's own − input as one) → negative feedback.
+**Count the turn-overs in the loop** (each passage through a − input is one). **Odd: negative feedback. Even or none: positive.**
 ```
 
-```example Feedback through a second op-amp
-:::given
-Op-amp 1 has $v_i$ on its − input. Its output goes to op-amp 2, an inverter (gain −1), whose output is $v_o$. $v_o$ comes back through a divider ($R_2$ on top, $R_1$ to ground) to the **+** input of op-amp 1.
-:::find
-Type of feedback and $v_o$.
-:::idea Go round the loop once: does the change come back against itself? The second op-amp turns the sign.
-:::step Suppose $v_o$ rises: the + input of op-amp 1 rises
-op-amp 1 output rises
-:::step Op-amp 2 inverts it
-$v_o$ falls → opposes the original rise
-:::step So the loop is negative: virtual short holds, $v_+ = v_-$
+```example Worked example 2: back to the plus input, and still negative
+Op-amp 1 has $v_i$ at its − input. Its output goes to an inverter with gain −1, whose output is $v_o$. From $v_o$ a divider ($R_2$ on top, $R_1$ to ground) leads to the + input of op-amp 1. Find $v_o$.
+:::given one turn-over in the loop: the inverter
+:::find $v_o$
+:::idea Trace it: does the change come back against itself?
+:::step $v_o$ rises, + rises, output of op-amp 1 rises.
+rise
+:::step The inverter turns it over.
+$v_o$ falls: negative
+:::step So the virtual short holds.
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
-:::answer
-$v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answering "saturation" is the trap.
-:::remember **Count the inversions, do not look at + or −.**
+:::answer $\ans{v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i}$
+:::remember **"Feedback to plus" alone proves nothing.**
 ```
 
-```example Buffer built from two op-amps
-:::given
-Op-amp 1: $V_{in}$ on +. Its output is $V_{out}$. Op-amp 2 is a voltage follower of $V_{out}$, and its output goes back to the − input of op-amp 1.
-:::find
-What the circuit is.
-:::idea The follower only passes the output on. So the first op-amp makes the output equal to the input.
-:::step The follower gives $V_{out}$ to the − input
-$v_- = V_{out}$
-:::step Negative feedback → virtual short
+```example Worked example 3: the same without the inverter (GATE 2014)
+Now the divider comes from an output that has not been turned over, and it ends at the + input. What is the output?
+:::given no turn-over in the loop
+:::find $v_o$
+:::idea A rise comes back as a rise.
+:::step It grows until it hits something.
+the rail
+:::answer $\ans{+V_{sat}\ \text{or}\ -V_{sat}}$
+:::remember **All gain formulas are void here.**
+```
+
+```example Worked example 4: a buffer in disguise (GATE 2025)
+Op-amp 1 has $V_{in}$ at +. Its output is $V_{out}$. A follower copies $V_{out}$ to the − input of op-amp 1. What is the circuit?
+:::given full output led back to −
+:::find function
+:::idea A copy is as good as the original.
+:::step The − input is at $V_{out}$, and the virtual short holds.
 $V_{out} = V_{in}$
-:::answer
-A **buffer** (unity-gain follower).
-:::remember **Full feedback = buffer.**
+:::answer $\ans{\text{a buffer}}$
+:::remember **Don't count op-amps. Follow the signal.**
 ```
 
 ## The four types of negative feedback
 
-Name a feedback circuit by two questions:
-1. What is **sampled** at the output? **Voltage** (feedback network across the output, in parallel) or **current** (feedback network in series with the load).
-2. How is it **mixed** at the input? As a **voltage** (feedback signal in series with the input signal) or as a **current** (fed into the input node, in parallel).
+Two questions give the name.
 
-```formula
-| Type (sampled–mixed) | Also called | Input R | Output R | Stabilises | Example |
-|---|---|---|---|---|---|
-| **Voltage–voltage** | series–shunt | ↑ raised | ↓ lowered | voltage gain | **non-inverting amplifier** |
-| Voltage–current | shunt–shunt | ↓ | ↓ | transresistance | inverting amplifier |
-| Current–voltage | series–series | ↑ | ↑ | transconductance | emitter resistor stage, V→I converter |
-| Current–current | shunt–series | ↓ | ↑ | current gain | |
-```
+1. **What is watched at the output?** The **voltage** (network across the output) or the **current** (network in the way of the load current).
+2. **What is given back at the input?** A **voltage** in series with the signal, or a **current** into the same node.
 
 ```remember
-- **Series** mixing at the input raises input R; **shunt** mixing lowers it.
-- Sampling **voltage** lowers output R (good voltage source); sampling **current** raises it (good current source).
-- The non-inverting amplifier: divider across the output (voltage sampled), fed-back voltage in series with the input at the − terminal (voltage mixed) → **voltage–voltage**.
+| Watched, given back | Other name | $R_{in}$ | $R_{out}$ | Example |
+|---|---|---|---|---|
+| **Voltage, voltage** | voltage-series | ↑ | ↓ | **non-inverting amplifier** |
+| Voltage, current | voltage-shunt | ↓ | ↓ | inverting amplifier |
+| Current, voltage | current-series | ↑ | ↑ | voltage to current converter |
+| Current, current | current-shunt | ↓ | ↑ | current amplifier |
+```
+
+**Why is the inverting amplifier "current"?** Its feedback resistor ends at the same node at which the signal current arrives. There currents are compared. In the non-inverting amplifier the signal sits at +, the feedback at −: two different points, so voltages are compared.
+
+```example Worked example 5: name it (GATE 2009)
+In a non-inverting amplifier the divider lies across the output, and its tap goes to −. Name the feedback.
+:::given divider across the output, tap at −, signal at +
+:::find type
+:::idea Finger on the wire: where does it begin, where does it end?
+:::step Begins across the output.
+voltage
+:::step Ends at another point than the signal.
+voltage
+:::answer $\ans{\text{voltage-voltage (voltage-series)}}$
+:::remember **Same node: current. Other node: voltage.**
+```
+
+## The reason behind each result
+
+```remember
+- **$1/\beta$:** the op-amp makes the returned part equal to the input.
+- **Odd number of turn-overs = negative:** the news comes back reversed.
+- **Series raises, shunt lowers the resistance:** someone pushes back, or someone draws along.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $A_f = A/(1 + A\beta) \approx 1/\beta$.
-- Negative feedback: stable exact gain, wider bandwidth, less distortion.
-- Trace the loop and count inversions to tell negative from positive.
-- Type = sampled (V/I) – mixed (V/I); non-inverting amp = voltage–voltage.
+- Advantages of negative feedback. $A_f = A/(1 + A\beta)$.
 ```
 
-```watchout
-- Feedback reaching the + input is not always positive: check for an inverter in the loop.
-- Series mixing raises $R_{in}$ — not the other way round.
+### What GATE asks
+
+```remember
+- Negative or positive in circuits with two op-amps.
+- The type of feedback.
 ```
 
 **Typical GATE-style question:** An op-amp non-inverting amplifier uses which type of negative feedback? (A) voltage-series (B) current-series (C) voltage-shunt (D) current-shunt. Answer: (A)

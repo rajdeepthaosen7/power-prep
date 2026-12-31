@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<polygon points="90.0,40.0 90.0,100.0 141.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="100.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="100.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<rect x="210.0" y="50.0" width="70.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="245.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">× (−1)</text>
+<line x1="141.0" y1="70.0" x2="210.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="70.0" x2="200.0" y2="70.0" stroke="currentColor" stroke-width="1.8"/><polygon points="208.0,70.0 200.0,73.6 200.0,66.4" fill="currentColor"/>
+<line x1="280.0" y1="70.0" x2="350.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="366.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<circle cx="320.0" cy="70.0" r="3.5" fill="currentColor"/>
+<line x1="320.0" y1="70.0" x2="320.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="140.0" x2="60.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="140.0" x2="60.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="85.0" x2="80.0" y2="85.0" stroke="currentColor" stroke-width="1.8"/><polygon points="88.0,85.0 80.0,88.6 80.0,81.4" fill="currentColor"/>
+<text x="40.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">i</tspan></text>
+<line x1="50.0" y1="55.0" x2="90.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="164.0" y="54.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">↑</text>
+<text x="300.0" y="54.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">↓</text>
+<text x="190.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">one turn-over in the loop: negative</text>
+<text x="190.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start with a rise ↑, come back as a fall ↓</text>
+</svg>

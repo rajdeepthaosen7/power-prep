@@ -1,0 +1,7 @@
+title: "Op-amps rewritten from the basics, for GATE mock 6"
+lines:
+  - "One recipe for every op-amp circuit, and why it works. A new lesson on comparators, Schmitt triggers, the 555 timer and precision rectifiers."
+  - "11 pictures and 36 worked examples, most of them GATE questions of 2003 to 2026."
+links:
+  - chapter: analog-digital/op-amps
+prs: []

@@ -95,6 +95,8 @@ chapters:
       - {slug: ad7-circuits, name: "Linear op-amp circuits", note: 03-linear-circuits.md}
       - {slug: ad7-integrator, name: "Integrator, differentiator and all-pass", note: 04-integrator-differentiator.md}
       - {slug: ad7-filters-oscillators, name: "Active filters and oscillators", note: 05-filters-oscillators.md}
+      - {slug: ad7-comparators, name: "Comparators, Schmitt triggers and timers", note: 06-comparators.md}
+      - {slug: ad7-chapter-summary, name: "Chapter 7 at a glance", note: 07-chapter-summary.md}
     name: Operational amplifiers and oscillators
     sort: 7
     description: Ideal op-amp, inverting and non-inverting circuits, difference and instrumentation amplifiers, active filters, comparators and Schmitt triggers, precision rectifiers, waveform generators and oscillators.

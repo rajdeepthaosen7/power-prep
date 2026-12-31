@@ -87,6 +87,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Linear op-amp circuits', 'ad7-circuits', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Integrator, differentiator and all-pass', 'ad7-integrator', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Active filters and oscillators', 'ad7-filters-oscillators', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Comparators, Schmitt triggers and timers', 'ad7-comparators', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Chapter 7 at a glance', 'ad7-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('op-amp-basics-ideal-gbw-instrumentation-amp-10', 'op-amp-circuits-221', 'op-amp-active-filters-9', 'op-amp-feedback-topologies-219', 'op-amp-difference-amplifier-cmrr-362', 'op-amp-comparator-schmitt-trigger-181', 'op-amp-circuits-precision-rectifier-301', 'op-amp-circuits-saturation-limiting-335', 'op-amp-circuits-astable-multivibrator-281', 'op-amp-waveform-generator-212', 'schmitt-trigger-oscillator-332', 'oscillators-257', 'oscillators-wien-bridge-250');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad1-number-systems'), 1, 'Number systems and codes', '## Why computers count with two fingers
@@ -5377,7 +5379,9 @@ So the share that arrives is $\alpha\approx0.99$. The collector current is 99 pa
 
 ```formula
 $$I_E = I_C + I_B$$
-$$\alpha = \frac{I_C}{I_E}, \qquad \beta = \frac{I_C}{I_B} = \frac{\alpha}{1 - \alpha}, \qquad \alpha = \frac{\beta}{1 + \beta}$$
+$$\alpha = \frac{I_C}{I_E}$$
+$$\beta = \frac{I_C}{I_B} = \frac{\alpha}{1 - \alpha}$$
+$$\alpha = \frac{\beta}{1 + \beta}$$
 $$I_E = (\beta + 1)I_B$$
 ```
 
@@ -5511,7 +5515,9 @@ Suppose $I_C$ rises for some reason. Then the drop over $R_E$ rises and lifts th
 
 To hold the base voltage, use a **voltage divider**. If the divider current is much larger than $I_B$:
 
-$$V_B = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad V_E = V_B - 0.7, \qquad I_E = \frac{V_E}{R_E}$$
+$$V_B = V_{CC}\frac{R_2}{R_1 + R_2}$$
+$$V_E = V_B - 0.7$$
+$$I_E = \frac{V_E}{R_E}$$
 
 $\beta$ does not appear at all! If the divider is weak, use its Thevenin source and the formula above.
 
@@ -6103,9 +6109,9 @@ The gate is one plate of a capacitor. **No current flows into it** (except for c
 
 ### The current: derive it once
 
-Let $V(x)$ be the voltage in the channel at the place $x$: 0 at the source, $V_{DS}$ at the drain. The charge that the gate holds at $x$ depends on what is above the threshold **there**:
+Let $V(x)$ be the voltage in the channel at the place $x$: 0 at the source, $V_{DS}$ at the drain. The charge for each metre that the gate holds at $x$ depends on what is above the threshold **there**:
 
-$$q(x) = C_{ox}W\,[V_{GS} - V_{TH} - V(x)] \quad\text{for each metre}$$
+$$q(x) = C_{ox}W\,[V_{GS} - V_{TH} - V(x)]$$
 
 Current = charge for each metre × speed, and speed = mobility × field = $\mu\dfrac{dV}{dx}$. So $I_D\,dx = \mu C_{ox}W[V_{GS} - V_{TH} - V]\,dV$. The current is the same everywhere. Add up from source to drain (length $L$):
 
@@ -6192,7 +6198,8 @@ $+Q - Q$
 
 As with the BJT, look only at the wiggles. The slope of the square law:
 
-$$g_m = \frac{dI_D}{dV_{GS}} = k(V_{GS} - V_{TH}) = \sqrt{2kI_D} = \frac{2I_D}{V_{GS} - V_{TH}}$$
+$$g_m = \frac{dI_D}{dV_{GS}} = k(V_{GS} - V_{TH})$$
+$$g_m = \sqrt{2kI_D} = \frac{2I_D}{V_{GS} - V_{TH}}$$
 
 The model is even simpler than before: the gate is **open** ($r_\pi = \infty$), and a current source $g_mv_{gs}$ lies from drain to source. In reality the flat part rises a little, so a large resistance $r_{ds}$ lies parallel to the source.
 
@@ -6576,388 +6583,638 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <rect x="120.0" y="208.0" width="210.0" height="34.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="225.0" y="225.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feedback makes it exact</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## The idea: an amplifier so strong that you can forget it
 
-An **operational amplifier (op-amp)** is a ready-made amplifier on a small chip (the classic one is the 741). It has:
-- two inputs: the **non-inverting input (+)** and the **inverting input (−)**;
-- one output;
-- two supply pins, $+V_{CC}$ and $-V_{EE}$ (for example ±15 V).
+Imagine a servant who is very strong and very quick, but has no idea of measure. If you ask for a glass of water, he empties the well over you. Alone he is useless. But give him one order: "**watch these two marks and do whatever is needed to keep them equal**". Now his strength is a gift, and the marks decide what happens, not he.
 
-It amplifies the **difference** between its two inputs:
+This servant is the **op-amp**. Its gain is huge and quite inexact. We never use the gain directly. We use it to keep two voltages equal, and a few resistors around it decide the result.
+
+## What an op-amp is
+
+An **operational amplifier** is a ready-made amplifier on a chip. It has two inputs, **non-inverting (+)** and **inverting (−)**, one output, and two supply pins, for example ±15 V. It amplifies the **difference** of its two inputs:
 
 ```formula
 $$v_o = A\,(v_+ - v_-)$$
-$A$ = **open-loop gain** (gain without any feedback). For a 741, $A \approx 2\times10^5$.
+$A$ is the **open-loop gain**: about 200 000 for the old 741.
 ```
 
-The name comes from old analog computers, where these amplifiers performed mathematical **operations** (add, subtract, integrate).
+If + is higher, the output goes up. If − is higher, it goes down. The name comes from the analog computers of the 1940s, in which such amplifiers did mathematical operations: add, subtract, integrate. You will build all three in this chapter.
 
 ## Ideal vs real values
 
-```formula
-| Property | Ideal | 741 (typical) | Why it matters |
-|---|---|---|---|
-| Open-loop gain $A$ | ∞ | 200 000 | makes feedback circuits depend only on resistors |
-| Input resistance $R_i$ | ∞ | 2 MΩ | draws no current from the source |
-| Output resistance $R_o$ | 0 | 75 Ω | output voltage does not drop with load |
-| Bandwidth | ∞ | ~1 MHz (gain–bandwidth product) | |
-| CMRR | ∞ | 90 dB | rejects signals common to both inputs |
-| Offset voltage | 0 | ~1 mV | output is 0 when inputs are equal |
-| Slew rate | ∞ | 0.5 V/µs | how fast the output can change |
-```
-
 ```remember
-An op-amp has **very large input resistance** and **very small output resistance**: it takes almost nothing from what drives it, and gives its output voltage to any load.
+| Property | Ideal | 741 | Why we want it |
+|---|---|---|---|
+| Open-loop gain $A$ | ∞ | 200 000 | then only the resistors count |
+| Input resistance | ∞ | 2 MΩ | takes no current from the source |
+| Output resistance | 0 | 75 Ω | voltage does not drop under load |
+| Bandwidth | ∞ | 1 MHz × gain | works at any frequency |
+| CMRR | ∞ | 90 dB | ignores what is common to both inputs |
+| Offset voltage | 0 | 1 mV | equal inputs give 0 |
+| Slew rate | ∞ | 0.5 V/µs | output can jump |
 ```
 
 ## The output can never go beyond the supply
 
-However big $A(v_+ - v_-)$ is, the output can only swing between the supply rails (in real chips about 1–2 V less): $+V_{sat}$ and $-V_{sat}$.
+The op-amp makes no voltage of its own. It only connects the output more to the upper or more to the lower supply. So the output lies between the two **rails**, in real chips 1 to 2 V inside them. We call these ends $+V_{sat}$ and $-V_{sat}$.
 
-```example Open-loop output
-:::given
-$A = 2\times10^5$, supply ±15 V ($V_{sat} \approx \pm13$ V).
-:::find
-Input difference that saturates the output.
-:::idea With so much gain a few microvolts drive the output to the end.
-:::step $v_{diff} = V_{sat}/A = 13/(2\times10^5)$
-$65\ \mu$V
-:::answer
-Only about 65 µV. So without feedback an op-amp is almost always saturated at $+V_{sat}$ or $-V_{sat}$: it acts as a **comparator** (output $+V_{sat}$ if $v_+ > v_-$, $-V_{sat}$ if $v_+ < v_-$).
-:::remember **Open loop = comparator.**
+```example Worked example 1: how small is too much?
+$A = 2\times10^5$ and the output can reach ±13 V. Which input difference drives it to the end?
+:::given $\given{A = 2\times10^5},\ \given{V_{sat} = 13\ \text{V}}$
+:::find $v_+ - v_-$
+:::idea Output over gain.
+:::step Divide.
+$13/(2\times10^5) = 65\ \mu\text{V}$
+:::answer $\ans{65\ \mu\text{V}}$
+:::remember **Without feedback the output is always at one end: a comparator.**
+```
+
+```example Worked example 2: no feedback at all (GATE 2005)
+A sine goes to the − input of an op-amp without feedback. The + input is at ground. What does the output look like?
+:::given no path from the output back
+:::find the output wave
+:::idea Whichever input is higher wins at once.
+:::step Input above 0: the − input is higher.
+output at $-V_{sat}$
+:::step Input below 0.
+output at $+V_{sat}$
+:::answer $\ans{\text{a square wave, upside down against the input}}$
+:::remember **A comparator only asks: which one is higher?**
 ```
 
 ## The two golden rules (with negative feedback)
 
-When part of the output is fed back to the **inverting** input (negative feedback, topic 2), the op-amp adjusts its output until its two inputs are almost equal. With $A = \infty$:
+Lead a part of the output back to the **−** input. Suppose the − input is a little too low. Then the output rises, and through the feedback it lifts the − input, until the two are equal. If the − input is too high, the output falls and pulls it down. So the output always moves until the difference is nearly zero (it is $v_o/A$, some microvolts).
+
+![The op-amp moves its output until the two inputs are equal](fig:ad7-servo)
 
 ```definition
-1. **No current into the inputs:** $i_+ = i_- = 0$ (because $R_i = \infty$).
-2. **Virtual short:** $v_+ = v_-$ (the difference $v_o/A$ is practically zero). If the + input is grounded, the − input sits at 0 V: a **virtual ground**.
+1. **No current flows into the inputs.** (Input resistance infinite.)
+2. **Virtual short: $v_+ = v_-$.** If + is at ground, then − is at 0 V too: a **virtual ground**.
 ```
 
-Why "virtual": the two inputs are at the same voltage, like a short, but **no current** flows between them, unlike a real short.
+Why "virtual"? In a real short current could flow from one to the other. Here none does. The two are equal only because the output works for it.
 
-```remember
-- Rule 2 holds **only with negative feedback** and while the output is **not saturated**.
-- With no feedback or with positive feedback (comparators, Schmitt triggers), the output sits at $\pm V_{sat}$ and $v_+ \ne v_-$.
-- After solving any circuit, check the answer lies inside the rails. If it does not, the op-amp is saturated.
+```watchout
+Rule 2 holds only if two things are true:
+- the feedback goes to the − input (negative feedback),
+- the output is not at a rail.
+
+In a comparator or a Schmitt trigger $v_+ \ne v_-$. After each calculation look: is my answer inside the rails?
 ```
 
 ## A circuit that drifts into saturation
 
-An **integrator** (topic 4) has only a capacitor in its feedback path. A capacitor blocks DC, so at DC there is **no** feedback at all: the DC gain is the open-loop gain. A small constant input (or even the op-amp''s own offset) makes the output ramp steadily until it hits a rail.
+An **integrator** has only a **capacitor** in its feedback. For dc a capacitor is a gap. So for dc there is no feedback, and the op-amp runs away.
 
-```example Integrator with a DC input
-:::given
-Inverting integrator (input resistor, feedback capacitor only), input +0.1 V DC, supplies $+V_{CC}$ and $-V_{EE}$.
-:::find
-Steady-state output.
-:::idea A steady input fills the capacitor without end, until the supply says stop.
-:::step Inverting integrator: $v_o = -\dfrac{1}{RC}\int v_i\,dt$
-$v_o = -\dfrac{0.1}{RC}\,t$ (a falling ramp)
-:::step The ramp has no end, but the output cannot pass the rail
-it stops at $-V_{EE}$
-:::answer
-It saturates at $-V_{EE}$. Practical integrators put a large resistor across the capacitor to give a finite DC gain.
-:::remember **Integrator with DC runs to the rail.** Inverting: + in, − out.
+```example Worked example 3: integrator with dc (GATE 2022)
+An inverting integrator gets a constant positive input. The supplies are $+V_{CC}$ and $-V_{EE}$. What is the output after a long time?
+:::given a capacitor as the only feedback, dc at the input
+:::find final output
+:::idea A constant current fills the capacitor without end.
+:::step The output is a ramp, downwards because it inverts.
+$v_o = -\dfrac{V}{RC}\,t$
+:::step It cannot go below the rail.
+stops at $-V_{EE}$
+:::answer $\ans{-V_{EE}}$
+:::remember **Even the small offset of the op-amp does this. So real integrators have a large resistor across the capacitor.**
 ```
 
 ## Common-mode rejection
 
+A sensor on a long cable gives 5 mV. But the house wiring puts 1 V of 50 Hz hum on **both** wires. We want the difference and not what is common.
+
 ```definition
-- **Differential-mode** signal: $v_d = v_+ - v_-$ (what we want to amplify).
-- **Common-mode** signal: $v_{cm} = \dfrac{v_+ + v_-}{2}$ (what is the same on both inputs, often noise or hum).
-- **CMRR** (common-mode rejection ratio) $= \dfrac{A_d}{A_{cm}}$, usually in dB: $20\log_{10}(A_d/A_{cm})$. Higher is better.
+- **Differential signal:** $v_d = v_+ - v_-$. **Common-mode signal:** $v_{cm} = \tfrac12(v_+ + v_-)$.
+- Output: $v_o = A_dv_d + A_{cm}v_{cm}$.
+- **CMRR** $= \dfrac{A_d}{A_{cm}}$, in decibels $20\log\dfrac{A_d}{A_{cm}}$. Large is good.
+```
+
+```example Worked example 4: hum
+$A_d = 100$, CMRR = 80 dB. The input has 5 mV of signal and 1 V of common hum. Find both parts at the output.
+:::given $\given{A_d = 100},\ \given{80\ \text{dB}},\ \given{5\ \text{mV}},\ \given{1\ \text{V}}$
+:::find signal and hum at the output
+:::idea 80 dB is a factor of 10 000 between the two gains.
+:::step Common gain.
+$100/10^4 = 0.01$
+:::step Outputs.
+$0.5$ V and $0.01$ V
+:::answer $\ans{0.5\ \text{V signal},\ 10\ \text{mV hum}}$
+:::remember **The hum was 200 times larger. Now it is 50 times smaller.**
+```
+
+## What a real op-amp cannot do
+
+### Finite gain
+
+With finite $A$ the two inputs are not quite equal. For the inverting amplifier (next but one lesson) the − input sits at $-v_o/A$. Put this into the current equation and you get
+
+```formula
+$$\text{gain} = \frac{\text{ideal gain}}{1 + \dfrac{1 + R_f/R_1}{A}}$$
+```
+
+```example Worked example 5: a weak op-amp (GATE 2026)
+An inverting amplifier has 5 kΩ and 100 kΩ. The op-amp has a gain of only 105. Find the gain.
+:::given $\given{R_1 = 5},\ \given{R_f = 100\ \text{k}\Omega},\ \given{A = 105}$
+:::find gain
+:::idea Ideal value first, then the correction.
+:::step Ideal.
+$-100/5 = -20$
+:::step Correction.
+$1 + 21/105 = 1.2$
+:::answer $\ans{-16.67}$
+:::remember **With A = 200 000 the correction would be 0.01 %.**
+```
+
+### Gain and bandwidth
+
+Inside the chip a small capacitor lets the gain fall with frequency: twice the frequency, half the gain. So (closed-loop gain) × (bandwidth) is a constant, the **gain-bandwidth product**. A 741 has 1 MHz: gain 1 up to 1 MHz, gain 100 up to 10 kHz.
+
+This also explains why the **output impedance** of a follower rises with frequency: it is $\dfrac{Z_o}{1 + A}$, and $A$ fades. In the end it is $Z_o$ itself (GATE 2022).
+
+### Slew rate
+
+The output can change only so many volts in a microsecond. A sine $V_p\sin\omega t$ is steepest at zero, with the slope $\omega V_p$. This must not be more than the slew rate:
+
+```formula
+$$f_{max} = \frac{SR}{2\pi V_p}$$
+```
+
+```example Worked example 6: full power bandwidth
+SR = 0.5 V/µs, output 10 V peak. Find the highest frequency without distortion.
+:::given $\given{SR = 0.5\times10^6\ \text{V/s}},\ \given{V_p = 10\ \text{V}}$
+:::find $f_{max}$
+:::idea The steepest place must still be possible.
+:::step Put in.
+$\dfrac{0.5\times10^6}{62.8}$
+:::answer $\ans{f_{max} = 8\ \text{kHz}}$
+:::remember **Too fast: the sine becomes a triangle.**
+```
+
+## The reason behind each result
+
+```remember
+- **Virtual short:** the output works until the difference is almost zero.
+- **No feedback, no virtual short:** nobody corrects.
+- **Rails:** the op-amp only passes on what the supply gives.
+- **Integrator runs away on dc:** for dc its feedback is cut.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $v_o = A(v_+ - v_-)$; ideal: $A = \infty$, $R_i = \infty$, $R_o = 0$.
-- Open loop → comparator → $\pm V_{sat}$.
-- With negative feedback: no input current, $v_+ = v_-$.
-- Output limited to the rails; a capacitor-only feedback integrator saturates with any DC input.
-- CMRR = $A_d/A_{cm}$, high is good.
+- Ideal values: gain ∞, input resistance ∞, output resistance 0, CMRR ∞.
+- CMRR and slew rate: the definitions.
 ```
 
-```watchout
-- Do not use the virtual-short rule for comparators or positive-feedback circuits.
-- An answer larger than the supply voltage means saturation.
+### What GATE asks
+
+```remember
+- Is there negative feedback? If not: which rail?
+- Integrator with dc. Finite gain. Output impedance with feedback.
 ```
 
 **Typical GATE-style question:** The CMRR of an ideal op-amp is (A) 0 (B) 1 (C) infinite (D) 100 dB. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-feedback'), 1, 'Feedback: negative or positive, and its four types', '## What feedback is
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics') AND cs.slug = 'main'), 'ad7-servo', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<polygon points="170.0,50.0 170.0,110.0 221.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="180.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="180.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<line x1="120.0" y1="65.0" x2="170.0" y2="65.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="120.0" y1="95.0" x2="170.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="108.0" y="95.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v₊</text>
+<text x="108.0" y="65.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">v₋</text>
+<line x1="221.0" y1="80.0" x2="330.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="290.0" cy="80.0" r="3.5" fill="currentColor"/>
+<line x1="290.0" y1="80.0" x2="290.0" y2="26.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="26.0" x2="140.0" y2="26.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="26.0" x2="140.0" y2="65.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="40.0" x2="140.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="140.0,62.0 136.4,54.0 143.6,54.0" fill="#e5484d"/>
+<text x="344.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<text x="214.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">feedback</text>
+<text x="220.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v₋ too low: output rises and lifts it</text>
+<text x="220.0" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v₋ too high: output falls and lowers it</text>
+<text x="220.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">it rests only when both are equal</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-feedback'), 1, 'Feedback: negative or positive, and its four types', '## The idea: does the news help or hinder?
 
-**Feedback** means taking a part of the output and sending it back to the input.
+The output is led back to the input. Two things can happen.
+
+- The part that comes back works **against** the change. The circuit calms down and holds its value. **Negative feedback.**
+- It works **with** the change. A small change grows, and the circuit runs to a rail or swings for ever. **Positive feedback.**
+
+A thermostat is the first kind: too warm, heating off. A microphone in front of its own loudspeaker is the second: a small noise becomes a howl.
+
+## What feedback is
 
 ```definition
-- **Negative feedback:** the fed-back signal **opposes** the input. It lowers the gain but makes it stable and exact, widens the bandwidth, reduces distortion and noise, and changes the input and output resistances in useful ways. Used in all amplifiers.
-- **Positive feedback:** the fed-back signal **adds** to the input. It makes the circuit unstable: it latches to a rail (Schmitt trigger) or oscillates (oscillators).
+- **Negative feedback:** opposes the change. Gives a stable, exact gain, more bandwidth, less distortion. Used in every amplifier.
+- **Positive feedback:** adds to the change. Used in Schmitt triggers (it snaps) and in oscillators (it swings).
 ```
 
 ## The closed-loop gain
 
-Let $A$ be the amplifier gain and $\beta$ the fraction of the output fed back. With negative feedback:
+Let $\beta$ be the part of the output that comes back. The amplifier sees $v_i - \beta v_o$. So $v_o = A(v_i - \beta v_o)$, and
 
 ```formula
-$$A_f = \frac{A}{1 + A\beta} \quad\xrightarrow{A\beta\gg1}\quad A_f \approx \frac{1}{\beta}$$
-$A\beta$ = **loop gain**.
+$$A_f = \frac{A}{1 + A\beta} \approx \frac1\beta \quad (A\beta\gg1)$$
 ```
 
-So when $A$ is huge, the gain depends **only on $\beta$**, i.e. only on the feedback resistors, not on the op-amp. That is the whole point.
+The proof, and what else feedback changes, is in the lesson "Negative feedback" of the transistor chapter. For an op-amp $A$ is so large that $\dfrac1\beta$ is practically exact.
 
-```example Gain from β
-:::given
-Non-inverting amplifier: output → 2 kΩ → (−) input → 1 kΩ → ground.
-:::find
-$\beta$ and the closed-loop gain.
-:::idea A third of the output is sent back and must equal the input. So the output is three times the input.
-:::step Fraction of $v_o$ at the − input (divider)
-$\beta = \dfrac{1}{1 + 2} = \dfrac13$
-:::step $A_f \approx 1/\beta$
-$3$
-:::answer
-Gain 3 $= 1 + 2/1$ ✓ (the non-inverting formula of topic 3).
-:::remember **A_f = 1/β.**
+```example Worked example 1: gain from β
+From the output 2 kΩ lead to the − input, and from there 1 kΩ to ground. The signal is at +. Find $\beta$ and the gain.
+:::given $\given{2\ \text{k}\Omega},\ \given{1\ \text{k}\Omega}$
+:::find $\beta$, $A_f$
+:::idea The divider sends a third back. This third must equal the input.
+:::step Divider.
+$\beta = 1/3$
+:::answer $\ans{A_f = 3}$
+:::remember **1/β = 1 + 2/1, the non-inverting formula.**
 ```
 
 ## Is it negative or positive? Trace the loop
 
-Follow a small rise of the output once round the loop and see whether it comes back **opposing** itself.
+Looking only at the sign of the input where the wire ends is not enough when there are two op-amps. **Walk once round the loop.** Suppose the output rises a little. Follow this rise through everything until you are back at the output. Does it come back as a fall? Negative. As a rise? Positive.
+
+![Walk once round the loop: one turn-over makes it negative](fig:ad7-loop)
 
 ```remember
-- Feedback from the output to the **− input** through resistors/capacitors → **negative**.
-- Feedback to the **+ input** → **positive**, unless another **inverting** stage sits in the loop. Count the inversions: an even number in total (counting the op-amp''s own − input as one) → negative feedback.
+**Count the turn-overs in the loop** (each passage through a − input is one). **Odd: negative feedback. Even or none: positive.**
 ```
 
-```example Feedback through a second op-amp
-:::given
-Op-amp 1 has $v_i$ on its − input. Its output goes to op-amp 2, an inverter (gain −1), whose output is $v_o$. $v_o$ comes back through a divider ($R_2$ on top, $R_1$ to ground) to the **+** input of op-amp 1.
-:::find
-Type of feedback and $v_o$.
-:::idea Go round the loop once: does the change come back against itself? The second op-amp turns the sign.
-:::step Suppose $v_o$ rises: the + input of op-amp 1 rises
-op-amp 1 output rises
-:::step Op-amp 2 inverts it
-$v_o$ falls → opposes the original rise
-:::step So the loop is negative: virtual short holds, $v_+ = v_-$
+```example Worked example 2: back to the plus input, and still negative
+Op-amp 1 has $v_i$ at its − input. Its output goes to an inverter with gain −1, whose output is $v_o$. From $v_o$ a divider ($R_2$ on top, $R_1$ to ground) leads to the + input of op-amp 1. Find $v_o$.
+:::given one turn-over in the loop: the inverter
+:::find $v_o$
+:::idea Trace it: does the change come back against itself?
+:::step $v_o$ rises, + rises, output of op-amp 1 rises.
+rise
+:::step The inverter turns it over.
+$v_o$ falls: negative
+:::step So the virtual short holds.
 $\dfrac{R_1}{R_1 + R_2}v_o = v_i$
-:::answer
-$v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i$. Seeing "feedback to +" and answering "saturation" is the trap.
-:::remember **Count the inversions, do not look at + or −.**
+:::answer $\ans{v_o = \left(1 + \dfrac{R_2}{R_1}\right)v_i}$
+:::remember **"Feedback to plus" alone proves nothing.**
 ```
 
-```example Buffer built from two op-amps
-:::given
-Op-amp 1: $V_{in}$ on +. Its output is $V_{out}$. Op-amp 2 is a voltage follower of $V_{out}$, and its output goes back to the − input of op-amp 1.
-:::find
-What the circuit is.
-:::idea The follower only passes the output on. So the first op-amp makes the output equal to the input.
-:::step The follower gives $V_{out}$ to the − input
-$v_- = V_{out}$
-:::step Negative feedback → virtual short
+```example Worked example 3: the same without the inverter (GATE 2014)
+Now the divider comes from an output that has not been turned over, and it ends at the + input. What is the output?
+:::given no turn-over in the loop
+:::find $v_o$
+:::idea A rise comes back as a rise.
+:::step It grows until it hits something.
+the rail
+:::answer $\ans{+V_{sat}\ \text{or}\ -V_{sat}}$
+:::remember **All gain formulas are void here.**
+```
+
+```example Worked example 4: a buffer in disguise (GATE 2025)
+Op-amp 1 has $V_{in}$ at +. Its output is $V_{out}$. A follower copies $V_{out}$ to the − input of op-amp 1. What is the circuit?
+:::given full output led back to −
+:::find function
+:::idea A copy is as good as the original.
+:::step The − input is at $V_{out}$, and the virtual short holds.
 $V_{out} = V_{in}$
-:::answer
-A **buffer** (unity-gain follower).
-:::remember **Full feedback = buffer.**
+:::answer $\ans{\text{a buffer}}$
+:::remember **Don''t count op-amps. Follow the signal.**
 ```
 
 ## The four types of negative feedback
 
-Name a feedback circuit by two questions:
-1. What is **sampled** at the output? **Voltage** (feedback network across the output, in parallel) or **current** (feedback network in series with the load).
-2. How is it **mixed** at the input? As a **voltage** (feedback signal in series with the input signal) or as a **current** (fed into the input node, in parallel).
+Two questions give the name.
 
-```formula
-| Type (sampled–mixed) | Also called | Input R | Output R | Stabilises | Example |
-|---|---|---|---|---|---|
-| **Voltage–voltage** | series–shunt | ↑ raised | ↓ lowered | voltage gain | **non-inverting amplifier** |
-| Voltage–current | shunt–shunt | ↓ | ↓ | transresistance | inverting amplifier |
-| Current–voltage | series–series | ↑ | ↑ | transconductance | emitter resistor stage, V→I converter |
-| Current–current | shunt–series | ↓ | ↑ | current gain | |
-```
+1. **What is watched at the output?** The **voltage** (network across the output) or the **current** (network in the way of the load current).
+2. **What is given back at the input?** A **voltage** in series with the signal, or a **current** into the same node.
 
 ```remember
-- **Series** mixing at the input raises input R; **shunt** mixing lowers it.
-- Sampling **voltage** lowers output R (good voltage source); sampling **current** raises it (good current source).
-- The non-inverting amplifier: divider across the output (voltage sampled), fed-back voltage in series with the input at the − terminal (voltage mixed) → **voltage–voltage**.
+| Watched, given back | Other name | $R_{in}$ | $R_{out}$ | Example |
+|---|---|---|---|---|
+| **Voltage, voltage** | voltage-series | ↑ | ↓ | **non-inverting amplifier** |
+| Voltage, current | voltage-shunt | ↓ | ↓ | inverting amplifier |
+| Current, voltage | current-series | ↑ | ↑ | voltage to current converter |
+| Current, current | current-shunt | ↓ | ↑ | current amplifier |
+```
+
+**Why is the inverting amplifier "current"?** Its feedback resistor ends at the same node at which the signal current arrives. There currents are compared. In the non-inverting amplifier the signal sits at +, the feedback at −: two different points, so voltages are compared.
+
+```example Worked example 5: name it (GATE 2009)
+In a non-inverting amplifier the divider lies across the output, and its tap goes to −. Name the feedback.
+:::given divider across the output, tap at −, signal at +
+:::find type
+:::idea Finger on the wire: where does it begin, where does it end?
+:::step Begins across the output.
+voltage
+:::step Ends at another point than the signal.
+voltage
+:::answer $\ans{\text{voltage-voltage (voltage-series)}}$
+:::remember **Same node: current. Other node: voltage.**
+```
+
+## The reason behind each result
+
+```remember
+- **$1/\beta$:** the op-amp makes the returned part equal to the input.
+- **Odd number of turn-overs = negative:** the news comes back reversed.
+- **Series raises, shunt lowers the resistance:** someone pushes back, or someone draws along.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $A_f = A/(1 + A\beta) \approx 1/\beta$.
-- Negative feedback: stable exact gain, wider bandwidth, less distortion.
-- Trace the loop and count inversions to tell negative from positive.
-- Type = sampled (V/I) – mixed (V/I); non-inverting amp = voltage–voltage.
+- Advantages of negative feedback. $A_f = A/(1 + A\beta)$.
 ```
 
-```watchout
-- Feedback reaching the + input is not always positive: check for an inverter in the loop.
-- Series mixing raises $R_{in}$ — not the other way round.
+### What GATE asks
+
+```remember
+- Negative or positive in circuits with two op-amps.
+- The type of feedback.
 ```
 
 **Typical GATE-style question:** An op-amp non-inverting amplifier uses which type of negative feedback? (A) voltage-series (B) current-series (C) voltage-shunt (D) current-shunt. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits'), 1, 'Linear op-amp circuits', '## How to solve any op-amp circuit
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-feedback') AND cs.slug = 'main'), 'ad7-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<polygon points="90.0,40.0 90.0,100.0 141.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="100.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="100.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<rect x="210.0" y="50.0" width="70.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="245.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">× (−1)</text>
+<line x1="141.0" y1="70.0" x2="210.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="70.0" x2="200.0" y2="70.0" stroke="currentColor" stroke-width="1.8"/><polygon points="208.0,70.0 200.0,73.6 200.0,66.4" fill="currentColor"/>
+<line x1="280.0" y1="70.0" x2="350.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="366.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<circle cx="320.0" cy="70.0" r="3.5" fill="currentColor"/>
+<line x1="320.0" y1="70.0" x2="320.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="140.0" x2="60.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="140.0" x2="60.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="85.0" x2="80.0" y2="85.0" stroke="currentColor" stroke-width="1.8"/><polygon points="88.0,85.0 80.0,88.6 80.0,81.4" fill="currentColor"/>
+<text x="40.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">i</tspan></text>
+<line x1="50.0" y1="55.0" x2="90.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="164.0" y="54.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">↑</text>
+<text x="300.0" y="54.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">↓</text>
+<text x="190.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">one turn-over in the loop: negative</text>
+<text x="190.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start with a rise ↑, come back as a fall ↓</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits'), 1, 'Linear op-amp circuits', '## The idea: one recipe for all of them
 
-With negative feedback and an ideal op-amp, every circuit is solved with the same three steps:
-1. **Virtual short:** write $v_- = v_+$.
-2. **No input current:** write KCL at the − input (all current through the input resistor goes on through the feedback element).
-3. Solve for $v_o$, then check it is inside the rails.
+You don''t need ten formulas for ten circuits. You need one recipe and the courage to use it.
+
+## How to solve any op-amp circuit
+
+```remember
+1. Is the feedback negative? Then $v_- = v_+$.
+2. Find $v_+$ (no current goes in, so it is often a simple divider).
+3. Now the − input has the same voltage. Write the currents there: what comes in through one resistor must go out through the other.
+4. The output follows. Is it inside the rails?
+```
 
 ## Inverting amplifier
 
-Input through $R_1$ to the − input; $R_f$ from output to − input; + input grounded.
-
-```example Derive the inverting gain
-:::given
-Inverting amplifier with $R_1$ and $R_f$.
-:::find
-$v_o/v_i$.
-:::idea The minus input sits at zero without being grounded. The current from R₁ has no way but through R_f.
-:::step + is grounded → virtual ground
-$v_- = 0$
-:::step Current in $R_1$
-$i = \dfrac{v_i - 0}{R_1}$
-:::step No current into the op-amp → same $i$ flows through $R_f$
-$i = \dfrac{0 - v_o}{R_f}$
-:::step Equate
-$\dfrac{v_i}{R_1} = -\dfrac{v_o}{R_f}$
-:::answer
-$v_o = -\dfrac{R_f}{R_1}v_i$. Input resistance $= R_1$ (the source sees $R_1$ to a virtual ground).
-:::remember **v_o = −(R_f/R₁)v_i.**
-```
+$R_1$ from the source to −, $R_f$ from the output to −, + at ground.
 
 ![The inverting amplifier and its virtual ground](fig:ad7-inv)
 
-## Non-inverting amplifier and buffer
-
-Input at the + terminal; $R_1$ from − to ground; $R_f$ from output to −.
+- + is at ground, so − is at 0 V as well.
+- The current through $R_1$ is $v_i/R_1$. It can''t go into the op-amp, so it goes on through $R_f$.
+- It starts at 0 V and flows through $R_f$, so the other end lies **lower**: $v_o = 0 - \dfrac{v_i}{R_1}R_f$.
 
 ```formula
-$$v_o = \left(1 + \frac{R_f}{R_1}\right)v_i \qquad R_{in} = \infty$$
-**Voltage follower (buffer):** output tied straight to −, so $v_o = v_i$ (gain 1). Used to connect a weak source to a heavy load.
+$$v_o = -\frac{R_f}{R_1}v_i, \qquad R_{in} = R_1$$
 ```
 
-```example Non-inverting with rails
-:::given
-+2 V at the + input; $R$ from − to ground; $2R$ feedback; supply ±10 V.
-:::find
-$V_o$.
-:::idea The minus input follows the plus. The output must be so large that a third of it is 2 V.
-:::step Gain $1 + 2R/R$
-$3$
-:::step $3\times2$
-$6$ V
-:::step Check: $6 < 10$
-not saturated
-:::answer
-6 V.
-:::remember **1 + R_f/R₁, then check the rails.**
+**Picture it as a seesaw.** The pivot is the virtual ground. $R_1$ and $R_f$ are the two arms. Push one end up by $v_i$, the other goes down, in the ratio of the arms.
+
+![The inverting amplifier is a seesaw; the pivot is the virtual ground](fig:ad7-seesaw)
+
+```example Worked example 1: choose R₁ (GATE 2005)
+The gain shall be between −10 and −25. $R_F$ may be at most 1 MΩ. The input resistance shall be as large as possible. Find $R_1$.
+:::given $\given{|A|\ \text{from 10 to 25}},\ \given{R_F\le1\ \text{M}\Omega}$
+:::find $R_1$
+:::idea $R_{in} = R_1 = R_F/|A|$. Large top, small bottom.
+:::step Largest $R_F$, smallest gain.
+$1\ \text{M}/10$
+:::answer $\ans{R_1 = 100\ \text{k}\Omega}$
+:::remember **R_in of an inverting amplifier is R₁, not infinite.**
+```
+
+```example Worked example 2: a T in the feedback (GATE 2003)
+$R_1 = 1$ kΩ. From − 10 kΩ lead to a node T. From T 10 kΩ lead to the output and 1 kΩ to ground. Find the gain.
+:::given $\given{1,\ 10,\ 10,\ 1\ \text{k}\Omega}$
+:::find $v_o/v_i$
+:::idea Take $v_i = 1$ V and walk along with the current.
+:::step 1 mA goes through the first 10 kΩ.
+T is at $-10$ V
+:::step From ground to T through 1 kΩ.
+10 mA more
+:::step 11 mA through the last 10 kΩ.
+$-10 - 110 = -120$ V
+:::answer $\ans{-120}$
+:::remember **A T gives a large gain with small resistors.**
+```
+
+## Non-inverting amplifier and buffer
+
+The signal goes to +. $R_1$ from − to ground, $R_f$ from the output to −.
+
+The − input follows the signal: it is at $v_i$. So $R_1$ has $v_i$ across it, and the current $v_i/R_1$ comes from the output through $R_f$. The output is $v_i + \dfrac{v_i}{R_1}R_f$.
+
+```formula
+$$v_o = \left(1 + \frac{R_f}{R_1}\right)v_i, \qquad R_{in} = \infty$$
+**Follower (buffer):** output tied to −. $v_o = v_i$.
+```
+
+What is a gain of 1 good for? A weak source, like a pH probe with 100 MΩ, would break down under any load. The follower takes nothing from it and gives the same voltage with full strength.
+
+```example Worked example 3: check the rails (GATE 2010)
+2 V at +. $R$ from − to ground, $2R$ in the feedback, supply ±10 V. Find $V_o$.
+:::given $\given{2\ \text{V}},\ \given{R_f = 2R_1}$
+:::find $V_o$
+:::idea A third of the output must be 2 V.
+:::step Gain.
+$1 + 2 = 3$
+:::step Output, inside ±10?
+$6$ V, yes
+:::answer $\ans{6\ \text{V}}$
+:::remember **With 4 V at the input it would be 12: the answer would be the rail.**
+```
+
+```example Worked example 4: a T again, from the other side (GATE 2017)
+$v_s$ goes through $2R$ to +, and $2R$ from + to ground. From − $R$ leads to ground and $R$ to a node T. From T $R$ leads to ground and $R$ to the output. Find $v_o$.
+:::given the ladder of equal $R$
+:::find $v_o$
+:::idea Take $v_s = 2$ V and $R = 1$ kΩ. Then + is at 1 V.
+:::step − at 1 V: 1 mA to ground, coming from T.
+T is at 2 V
+:::step From T to ground 2 mA; together from the output.
+3 mA
+:::step Output.
+$2 + 3 = 5$ V for 2 V
+:::answer $\ans{v_o = 2.5\,v_s}$
+:::remember **Choose easy numbers and climb.**
 ```
 
 ## Summing amplifier
 
-Several inputs, each through its own resistor, to the − input (a virtual ground). The currents simply add at that node:
+Several sources, each with its own resistor, meet at the virtual ground. Each sends its current as if the others weren''t there, because the node always stays at 0 V. The currents add.
 
 ```formula
-$$v_o = -R_f\left(\frac{v_1}{R_1} + \frac{v_2}{R_2} + \cdots\right)$$
-With all resistors equal: $v_o = -(v_1 + v_2 + \cdots)$.
+$$v_o = -R_f\left(\frac{v_1}{R_1} + \frac{v_2}{R_2} + \dots\right)$$
+```
+
+With $R, 2R, 4R$ this is the weighted-resistor DAC.
+
+```example Worked example 5: three inputs (GATE 2016)
+$V_3$ goes through 1 Ω to −, feedback 9 Ω. $V_1$ goes through 1 Ω and $V_2$ through 4 Ω to +. Find the output.
+:::given $\given{1,\ 9\ \Omega}$ at −, $\given{1,\ 4\ \Omega}$ at +
+:::find $V_{out}$
+:::idea Superposition: each input alone.
+:::step + input: the nearer source (1 Ω) counts more.
+$V_+ = 0.8V_1 + 0.2V_2$
+:::step Gain for +, gain for −.
+$10$ and $-9$
+:::answer $\ans{8V_1 + 2V_2 - 9V_3}$
+:::remember **Weights at +: the other resistor over the sum.**
 ```
 
 ## Difference amplifier
 
-$v_1$ through $R_1$ to −, $R_2$ feedback; $v_2$ through $R_1$ to +, $R_2$ from + to ground.
+$v_1$ through $R_1$ to −, $R_2$ in the feedback. $v_2$ through $R_1$ to +, $R_2$ from + to ground.
+
+By superposition: $v_1$ alone gives $-\dfrac{R_2}{R_1}v_1$. $v_2$ alone gives $v_2\cdot\dfrac{R_2}{R_1 + R_2}\cdot\left(1 + \dfrac{R_2}{R_1}\right) = \dfrac{R_2}{R_1}v_2$. The divider has just the size that makes both sides equal. That is why it is there.
 
 ```formula
 $$v_o = \frac{R_2}{R_1}(v_2 - v_1)$$
-All four resistors equal: $v_o = v_2 - v_1$.
 ```
 
-Its CMRR depends on how well the resistor ratios match; and its input resistance is only about $R_1$.
+```example Worked example 6: resistors that don''t match (GATE 2024)
+− side: 10.5 kΩ and 101 kΩ. + side: 9.5 kΩ and 101.5 kΩ to ground. Find the CMRR in dB.
+:::given $\given{10.5,\ 101}$ and $\given{9.5,\ 101.5\ \text{k}\Omega}$
+:::find CMRR
+:::idea Gain of each input alone. Then: what is their sum (common), what is their mean size (difference)?
+:::step Input 1.
+$-101/10.5 = -9.619$
+:::step Input 2.
+$\dfrac{101.5}{111}\times10.619 = 9.710$
+:::step Common gain and difference gain.
+$0.091$ and $9.665$
+:::step Ratio.
+$20\log106$
+:::answer $\ans{40.5\ \text{dB}}$
+:::remember **A few per cent of mismatch destroy the CMRR. The op-amp was ideal!**
+```
 
 ## Instrumentation amplifier
 
-Built from **three op-amps**: two non-inverting buffers at the inputs (very high input resistance) followed by a difference amplifier. The gain is set by **one resistor** $R_G$ between the two buffers:
+The difference amplifier has two faults: its input resistance is only about $R_1$, and to change the gain you must change two resistors exactly alike. The cure: two followers in front. And one clever step more: join their − inputs by a single resistor $R_G$.
+
+![Instrumentation amplifier: the difference appears over R_G and drives one current through three resistors](fig:ad7-ina)
+
+By the virtual shorts, the ends of $R_G$ are at $v_1$ and $v_2$. So the current is $\dfrac{v_2 - v_1}{R_G}$. It can come only from the outputs, through both resistors $R$. So between the two outputs there is this current times $(R_G + 2R)$.
 
 ```formula
 $$v_o = \left(1 + \frac{2R}{R_G}\right)(v_2 - v_1)$$
 ```
 
+What is **common** to both inputs makes no current in $R_G$, so it is not amplified at all in the first stage. That is why the CMRR is so high.
+
+```example Worked example 7: with 2R in the middle (GATE 2014)
+$R_G = 2R$, all other resistors $R$. Find the size of the gain.
+:::given $\given{R_G = 2R}$
+:::find gain for the difference
+:::idea One current through $R$, $2R$, $R$.
+:::step Factor.
+$4R/2R = 2$
+:::answer $\ans{2}$
+:::remember **For the sign look which output goes to + of the last stage.**
+```
+
 ```remember
-Requirements of an instrumentation amplifier: **high CMRR**, **high input impedance**, **high linearity**, low output impedance, low offset and drift, gain set easily. Used for small sensor signals (strain gauge bridges, thermocouples, ECG) riding on large common-mode noise.
+An instrumentation amplifier needs: **high CMRR, high input impedance, high linearity**, low output impedance. (GATE 2015: "high output impedance" is the wrong one.)
 ```
 
 ## Voltage-to-current converter
 
-Put the **load inside the feedback path** (output → load → − input) and a resistor $r$ from the − input to ground; drive the + input with a voltage $V_+$.
+Put the load itself into the feedback path, and a resistor $r$ from − to ground. The voltage over $r$ is forced to be $V_+$. So its current is $V_+/r$, and this same current must come through the load, whatever the load is.
 
-```example Current through a floating load
-:::given
-$V$ divided by $R_1$ (top) and $R_2$ (bottom) feeds the + input; load in the feedback path; $r$ from − to ground.
-:::find
-Load current.
-:::idea The voltage on r is forced, so its current too. The load is in the same road and must take it.
-:::step + input
-$V_+ = \dfrac{R_2}{R_1 + R_2}V$
-:::step Virtual short → voltage across $r$
-$V_+$
-:::step Current in $r$ = current in the load (no input current)
-$I = \dfrac{V_+}{r}$
-:::answer
-$I = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$, whatever the load: a **current source** (transconductance amplifier).
-:::remember **I = V₊/r, whatever the load.**
+```formula
+$$I_L = \frac{V_+}{r}$$
 ```
 
 ## Negative impedance converter
 
-```example Input impedance
-:::given
-Input at +; impedance $Z$ from + to the output; $R_1$ from output to −; $R_2$ from − to ground.
-:::find
-$Z_{in} = v_{in}/i_{in}$.
-:::idea The output is higher than the input, so the current through Z flows the wrong way, back to the source.
-:::step Non-inverting action from + to output
-$v_o = v_{in}\left(1 + \dfrac{R_1}{R_2}\right)$
-:::step All input current flows through $Z$ (none into the op-amp)
-$i_{in} = \dfrac{v_{in} - v_o}{Z}$
-:::step Substitute
-$i_{in} = \dfrac{v_{in} - v_{in} - v_{in}R_1/R_2}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac{v_{in}}{Z}$
-:::answer
-$Z_{in} = -Z\dfrac{R_2}{R_1}$: a **negative** impedance.
-:::remember **Negative resistance.**
+$Z$ from + to the output, $R_1$ from the output to −, $R_2$ from − to ground. The output is **higher** than the input. So through $Z$ the current flows from the output **back to the source**. You apply a plus and the current comes out: a negative resistance.
+
+```formula
+$$v_o = v\left(1 + \frac{R_1}{R_2}\right)$$
+$$i = \frac{v - v_o}{Z}$$
+$$Z_{in} = -Z\frac{R_2}{R_1}$$
+```
+
+```example Worked example 8: negative input resistance (GATE 2004)
+10 kΩ from − to ground, 100 kΩ in the feedback, 1 MΩ from the output to +. Find the input resistance at +.
+:::given $\given{10,\ 100\ \text{k}\Omega},\ \given{1\ \text{M}\Omega}$
+:::find $R_{in}$
+:::idea Take 1 V at the input.
+:::step Output.
+$11$ V
+:::step Current through 1 MΩ into the circuit.
+$(1 - 11)/1\ \text{M} = -10\ \mu\text{A}$
+:::answer $\ans{R_{in} = -100\ \text{k}\Omega}$
+:::remember **The source is paid instead of paying.**
 ```
 
 ## Log amplifier
 
-A transistor (or diode) in the feedback path, with the input through $R$ to the − input. The − input stays at 0 V, so the transistor''s base–emitter junction carries the input current $v_i/R$, and the output equals **minus the base–emitter voltage**:
+A transistor in the feedback, the input through $R$. The − input stays at 0 V. The current $v_i/R$ must go through the transistor, and a transistor needs just that $V_{BE}$ which belongs to this current: $V_{BE} = V_T\ln(I/I_S)$.
 
 ```formula
-$$v_o = -V_{BE} = -V_T\ln\frac{v_i}{RI_s}$$
-For a silicon transistor in normal conduction, $v_o \approx -0.7$ V.
+$$v_o = -V_T\ln\frac{v_i}{RI_S}$$
+For silicon about −0.7 V.
 ```
 
-Swapping the transistor and the resistor gives an **antilog (exponential)** amplifier.
+Change transistor and resistor and you get the **antilog** amplifier. Log, add, antilog: this is how analog circuits multiply.
+
+```example Worked example 9: walk along a chain (GATE 2025)
+Four 10 kΩ in a row from ground: ground, − of op-amp 1, output of op-amp 1, − of op-amp 2, output. $V_{in}$ is applied between the two + inputs: $V_2$ at op-amp 2 and $V_1$ at op-amp 1. Find the gain.
+:::given all resistors equal
+:::find $V_{out}/(V_2 - V_1)$
+:::idea Each op-amp makes its − equal to its +.
+:::step Op-amp 1: gain 2.
+its output is $2V_1$
+:::step Between $2V_1$ and $V_2$ there is one resistor, and the next has the same current.
+$V_{out} = V_2 + (V_2 - 2V_1)$
+:::answer $\ans{V_{out} = 2(V_2 - V_1):\ \text{gain } 2}$
+:::remember **A difference amplifier with infinite input resistance and only two op-amps.**
+```
+
+## The reason behind each result
+
+```remember
+- **Inverting gain:** one current through two resistors, pivot at 0 V.
+- **Non-inverting gain:** the divider must return exactly the input.
+- **Summing:** the virtual ground keeps the sources apart.
+- **Instrumentation:** only the difference drives a current through $R_G$.
+```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Inverting: $-R_f/R_1$, $R_{in} = R_1$. Non-inverting: $1 + R_f/R_1$, $R_{in} = \infty$. Buffer: 1.
-- Summer: $-R_f\sum v_k/R_k$. Difference: $(R_2/R_1)(v_2 - v_1)$.
-- Instrumentation amp: 3 op-amps, high CMRR and input impedance, one gain resistor.
-- Load in feedback + $r$ to ground → current source $V_+/r$.
-- NIC: $Z_{in} = -ZR_2/R_1$. Log amp output ≈ −0.7 V.
+- Gain of inverting and non-inverting amplifiers, follower, adder.
+- Uses of an instrumentation amplifier.
 ```
 
-```watchout
-- Read where the input enters: − terminal → inverting formula; + terminal → non-inverting formula.
-- Always check the answer against the supply rails.
+### What GATE asks
+
+```remember
+- Ladders and T networks. Two op-amps in a row.
+- Input resistance, also negative. CMRR with unequal resistors.
 ```
 
-**Typical GATE-style question:** A non-inverting amplifier has Rf = 9 kΩ and R1 = 1 kΩ. Its gain is (A) −9 (B) 9 (C) 10 (D) 0.9. Answer: (C)
+**Typical GATE-style question:** A non-inverting amplifier has $R_f$ = 9 kΩ and $R_1$ = 1 kΩ. Its gain is (A) −9 (B) 9 (C) 10 (D) 0.9. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits') AND cs.slug = 'main'), 'ad7-inv', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 295">
 <polygon points="300,100 300,200 390,150" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -6988,112 +7245,203 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="300.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">vout = −(Rf / R1) vin; the input resistance seen by the source is just R1</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-integrator'), 1, 'Integrator, differentiator and all-pass', '## Replacing resistors by impedances
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits') AND cs.slug = 'main'), 'ad7-seesaw', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="130.0" y1="74.0" x2="210.0" y2="110.0" stroke="#2f6bff" stroke-width="5"/>
+<line x1="210.0" y1="110.0" x2="370.0" y2="182.0" stroke="#e5484d" stroke-width="5"/>
+<polygon points="210.0,112.0 196.0,138.0 224.0,138.0" stroke="currentColor" fill="currentColor" fill-opacity="0.3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="60.0" y1="110.0" x2="400.0" y2="110.0" stroke="#9aa0b0" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="130.0" y1="92.0" x2="130.0" y2="82.0" stroke="currentColor" stroke-width="1.2"/><polygon points="130.0,76.0 132.7,82.0 127.3,82.0" fill="currentColor"/><line x1="130.0" y1="92.0" x2="130.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/><polygon points="130.0,108.0 127.3,102.0 132.7,102.0" fill="currentColor"/>
+<line x1="370.0" y1="146.0" x2="370.0" y2="118.0" stroke="currentColor" stroke-width="1.2"/><polygon points="370.0,112.0 372.7,118.0 367.3,118.0" fill="currentColor"/><line x1="370.0" y1="146.0" x2="370.0" y2="174.0" stroke="currentColor" stroke-width="1.2"/><polygon points="370.0,180.0 367.3,174.0 372.7,174.0" fill="currentColor"/>
+<text x="116.0" y="92.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">i</tspan></text>
+<text x="384.0" y="146.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="176.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">R<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="292.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">f</tspan></text>
+<text x="210.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">virtual ground: 0 V</text>
+<text x="60.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 V</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-circuits') AND cs.slug = 'main'), 'ad7-ina', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 300">
+<polygon points="70.0,34.0 70.0,86.0 114.2,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="80.0" y="47.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text><text x="80.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<polygon points="70.0,214.0 70.0,266.0 114.2,240.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="80.0" y="227.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="80.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="38.0" y="47.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="48.0" y1="47.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="38.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="48.0" y1="253.0" x2="70.0" y2="253.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="114.0" y1="60.0" x2="190.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="114.0" y1="240.0" x2="190.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="150.0" cy="240.0" r="3.5" fill="currentColor"/>
+<polyline points="150.0,66.0 144.0,69.8 156.0,73.7 144.0,77.5 156.0,81.3 144.0,85.2 156.0,89.0 144.0,92.8 156.0,96.7 144.0,100.5 156.0,104.3 144.0,108.2 150.0,112.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="66.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="150.0,126.0 144.0,130.0 156.0,134.0 144.0,138.0 156.0,142.0 144.0,146.0 156.0,150.0 144.0,154.0 156.0,158.0 144.0,162.0 156.0,166.0 144.0,170.0 150.0,174.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="112.0" x2="150.0" y2="126.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">G</tspan></text>
+<polyline points="150.0,188.0 144.0,191.8 156.0,195.7 144.0,199.5 156.0,203.3 144.0,207.2 156.0,211.0 144.0,214.8 156.0,218.7 144.0,222.5 156.0,226.3 144.0,230.2 150.0,234.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="174.0" x2="150.0" y2="188.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="234.0" x2="150.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="212.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="150.0" cy="119.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="119.0" x2="56.0" y2="119.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="119.0" x2="56.0" y2="73.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="73.0" x2="70.0" y2="73.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="181.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="181.0" x2="56.0" y2="181.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="181.0" x2="56.0" y2="227.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="56.0" y1="227.0" x2="70.0" y2="227.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="134.0" y1="164.0" x2="134.0" y2="144.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="134.0,136.0 137.6,144.0 130.4,144.0" fill="#e5484d"/>
+<text x="124.0" y="150.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">i</text>
+<rect x="240.0" y="110.0" width="110.0" height="80.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="295.0" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">difference</text><text x="295.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">amplifier</text><text x="295.0" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gain 1</text>
+<line x1="190.0" y1="60.0" x2="210.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="60.0" x2="210.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="130.0" x2="230.0" y2="130.0" stroke="currentColor" stroke-width="1.8"/><polygon points="238.0,130.0 230.0,133.6 230.0,126.4" fill="currentColor"/>
+<line x1="190.0" y1="240.0" x2="210.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="240.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" stroke-width="1.8"/><polygon points="238.0,170.0 230.0,173.6 230.0,166.4" fill="currentColor"/>
+<line x1="350.0" y1="150.0" x2="382.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/><polygon points="390.0,150.0 382.0,153.6 382.0,146.4" fill="currentColor"/>
+<text x="410.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one current through R, R<tspan dy="4" font-size="78%">G</tspan><tspan dy="-4">, R</tspan></text>
+<text x="300.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">common part: no current</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-integrator'), 1, 'Integrator, differentiator and all-pass', '## The idea: a bucket under a tap
 
-The inverting amplifier formula works with any impedances, not only resistors:
+Open a tap and hold a bucket under it. The water level tells you how much has flowed **in total**. The bucket integrates. In electronics the bucket is a capacitor: its voltage is the sum of all current that came in.
+
+But a plain RC circuit is a bad integrator: the fuller the capacitor, the less current flows in. The op-amp cures it. The capacitor''s near end is held at 0 V, so the input always sees the same, and the current never slackens.
+
+## Replacing resistors by impedances
+
+Nothing in the seesaw argument needed resistors. The same current goes through both elements. So for any two impedances:
 
 ```formula
-$$\frac{V_o(s)}{V_i(s)} = -\frac{Z_f(s)}{Z_1(s)}, \qquad Z_R = R,\ Z_C = \frac{1}{sC},\ Z_L = sL$$
+$$\frac{V_o(s)}{V_i(s)} = -\frac{Z_f(s)}{Z_1(s)}, \qquad Z_C = \frac1{sC}$$
 ```
-
-Putting a capacitor in place of one of the resistors gives two very useful circuits.
 
 ## The integrator
 
-Input resistor $R$, feedback capacitor $C$.
+$R$ at the input, $C$ in the feedback.
 
-```example Derive the integrator
-:::given
-$Z_1 = R$, $Z_f = 1/(sC)$.
-:::find
-$v_o(t)$.
-:::idea The input current fills the capacitor. Steady filling makes a steady ramp.
-:::step Transfer function $-Z_f/Z_1$
-$-\dfrac{1}{sRC}$
-:::step $1/s$ means integration in time
-$v_o = -\dfrac{1}{RC}\int v_i\,dt$
-:::answer
-The output is the (inverted) integral of the input. In plain words: the input current $v_i/R$ charges the capacitor, and the output is the capacitor voltage with a minus sign.
-:::remember **v_o = −(1/RC)∫v_i dt.**
-```
+- Current into the node: $v_i/R$.
+- It all flows into the capacitor: its voltage grows by $\dfrac1C\int i\,dt$.
+- One end is at 0 V, so the output is minus this voltage.
 
-```remember
-- Frequency response: $|H(j\omega)| = \dfrac{1}{\omega RC}$ → falls at **20 dB/decade** (a low-pass behaviour); phase +90° (i.e. −90° from the integration, then −180° from inversion: net +90°).
-- A square-wave input gives a **triangular** output; a sine gives a cosine.
-- At DC the gain is infinite (the capacitor is an open circuit), so any DC input or offset drives the output into **saturation**. Practical integrators add a large resistor across $C$.
+```formula
+$$v_o = -\frac1{RC}\int v_i\,dt$$
+$$H = -\frac1{sRC}$$
+$$|H| = \frac1{\omega RC}$$
 ```
 
 ![An integrator turns a square wave into a triangle wave](fig:ad7-integ)
 
+```remember
+- Constant input: ramp. Square: triangle. Sine: cosine.
+- High frequency: the bucket has no time to fill, so the output is small: −20 dB per decade.
+- dc: it fills without end, and the output runs to the rail. Real integrators have a large resistor across $C$.
+```
+
+```example Worked example 1: slope of the ramp
+$R = 10$ kΩ, $C = 0.1$ µF, the input is a square wave of ±1 V at 500 Hz. Find the peak-to-peak output.
+:::given $\given{RC = 1\ \text{ms}},\ \given{\pm1\ \text{V}},\ \given{T/2 = 1\ \text{ms}}$
+:::find $V_{pp}$
+:::idea Slope times half a period.
+:::step Slope.
+$1/0.001 = 1000$ V/s
+:::step Times 1 ms.
+$1$ V
+:::answer $\ans{V_{pp} = 1\ \text{V, a triangle}}$
+:::remember **ΔV = V·t/RC.**
+```
+
+```example Worked example 2: a real op-amp as integrator (GATE 2015)
+$R = 1$ kΩ, $C = 1$ µF, op-amp gain $A = 1000$ (otherwise ideal). A step of 1 mV is applied. Find the time constant of the output.
+:::given $\given{RC = 1\ \text{ms}},\ \given{A = 1000}$
+:::find $\tau$
+:::idea The capacitor lies between − and output. If − moves by $v$, the output moves by $-1000v$. So the capacitor''s voltage changes by $1001v$.
+:::step Seen from the input it is 1001 times larger.
+$C_{eff} = 1001\ \mu\text{F}$
+:::step Time constant.
+$R\,C_{eff}$
+:::answer $\ans{\tau = 1001\ \text{ms}}$
+:::remember **A gain that is not infinite gives an RC circuit with a giant capacitor (Miller).**
+```
+
 ## The differentiator
 
-Input capacitor $C$, feedback resistor $R$.
+$C$ at the input, $R$ in the feedback. Now the current is $C\,\dfrac{dv_i}{dt}$: a capacitor carries current only while its voltage **changes**. This current goes through $R$.
 
 ```formula
-$$\frac{V_o}{V_i} = -sRC \qquad v_o = -RC\frac{dv_i}{dt}, \qquad |H(j\omega)| = \omega RC$$
+$$v_o = -RC\frac{dv_i}{dt}$$
+$$H = -sRC$$
+$$|H| = \omega RC$$
 ```
 
 ```remember
-- The gain **rises linearly with frequency** (+20 dB/decade). So the differentiator amplifies **high-frequency noise** badly and can be unstable. Practical ones add a small resistor in series with $C$.
-- A triangular input gives a **square** output.
+- Ramp: constant. Triangle: square. Square: sharp spikes at each edge.
+- The gain **grows** with frequency: +20 dB per decade. So it amplifies hiss and crackle most of all. A small resistor in series with $C$ sets a limit.
 ```
 
-```example Differentiator output
-:::given
-$R = 10$ kΩ, $C = 0.1\ \mu$F; input ramps up at 2 V/ms.
-:::find
-Output.
-:::idea A steadily rising input pushes a steady current through the capacitor.
-:::step $RC = 10^4\times10^{-7}$
-$10^{-3}$ s
-:::step $dv_i/dt$
-$2000$ V/s
-:::step $v_o = -RC\,dv_i/dt$
-$-10^{-3}\times2000 = -2$ V
-:::answer
-A steady −2 V while the input ramps.
-:::remember **v_o = −RC·dv_i/dt. Ramp in, flat out.**
+```example Worked example 3: ramp in, flat out
+$R = 10$ kΩ, $C = 0.1$ µF. The input rises by 2 V in each ms. Find the output.
+:::given $\given{RC = 10^{-3}\ \text{s}},\ \given{2000\ \text{V/s}}$
+:::find $v_o$
+:::idea Slope times RC, with a minus.
+:::step Multiply.
+$-10^{-3}\times2000$
+:::answer $\ans{v_o = -2\ \text{V}}$
+:::remember **As long as it rises, the output stands still.**
+```
+
+```example Worked example 4: two capacitors (GATE 2022)
+$C_f$ lies in the feedback, $C_c$ from the output to ground. A current source draws $I_{in}$ out of the − input. Find $I_{out}/I_{in}$, with $I_{out}$ the current in $C_c$.
+:::given $\given{C_f},\ \given{C_c}$, − at virtual ground
+:::find current gain
+:::idea Both capacitors have the same voltage across them, $v_o$ to 0 V.
+:::step Currents are proportional to the capacitances.
+$I = C\,\dfrac{dv_o}{dt}$
+:::answer $\ans{I_{out}/I_{in} = C_c/C_f}$
+:::remember **Same voltage, larger capacitor, more current.**
 ```
 
 ## The all-pass filter (phase shifter)
 
-Combine an inverting path and a non-inverting path so that the gain magnitude stays 1 but the phase changes with frequency.
+$V_{in}$ goes through $R_1$ to −, with an equal $R_1$ in the feedback. $V_{in}$ also goes through $R$ to +, with $C$ from + to ground.
 
-Circuit: $V_{in}$ goes to the − input through $R_1$ with an equal $R_1$ as feedback; $V_{in}$ also goes to the + input through $R$, with $C$ from the + input to ground.
+**First by looking at the ends.** Low frequency: $C$ is a gap, + is at $V_{in}$, − too, no current in $R_1$: output $= V_{in}$. High frequency: $C$ is a wire, + at ground: an inverter, output $= -V_{in}$. So the size is the same at both ends, but the phase has gone from 0 to 180°.
 
-```example Derive the all-pass
-:::given
-The circuit above.
-:::find
-$V_o/V_{in}$ and its phase range.
-:::idea Numerator and denominator are equally long at each frequency; only their angles differ.
-:::step + input: an RC divider (C to ground)
-$V_+ = V_{in}\dfrac{1}{1 + sRC}$
-:::step Equal $R_1$''s: $V_o = 2V_- - V_{in}$, and $V_- = V_+$
-$V_o = \dfrac{2V_{in}}{1 + sRC} - V_{in}$
-:::step Common denominator
-$V_o = V_{in}\dfrac{2 - 1 - sRC}{1 + sRC} = V_{in}\dfrac{1 - sRC}{1 + sRC}$
-:::step Magnitude: $|1 - j\omega RC| = |1 + j\omega RC|$
-$1$ at every frequency
-:::step Phase $= -2\tan^{-1}(\omega RC)$
-$0^\circ$ at $\omega = 0$, $-90^\circ$ at $\omega = 1/RC$, $-180^\circ$ as $\omega \to \infty$
-:::answer
-$H = \dfrac{1 - sRC}{1 + sRC}$; gain 1, phase from 0 to 180° (maximum shift 180°). Swapping $R$ and $C$ gives the phase-lead version.
-:::remember **All-pass: gain 1, phase −2 tan⁻¹ωRC.**
+**Now exactly.** $V_+ = \dfrac{V_{in}}{1 + sRC}$. From the equal resistors, − is the middle between $V_{in}$ and $V_o$: $V_o = 2V_+ - V_{in}$.
+
+```formula
+$$H = \frac{1 - sRC}{1 + sRC}$$
+$$|H| = 1$$
+$$\text{phase} = -2\tan^{-1}(\omega RC)$$
+```
+
+Top and bottom are mirror images: the same length, opposite angles. So the length cancels and the angle doubles. At $\omega = 1/RC$ the phase is $-90°$. The greatest shift is 180° (GATE 2003).
+
+## The reason behind each result
+
+```remember
+- **Integrator:** the virtual ground keeps the filling current independent of the level.
+- **Triangle from square:** constant current, constant slope.
+- **Differentiator is noisy:** noise changes fast.
+- **All-pass:** numerator and denominator are mirror images.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $-Z_f/Z_1$ works with any impedances.
-- Integrator: $-\frac{1}{RC}\int v_i\,dt$; gain falls with frequency; saturates on DC.
-- Differentiator: $-RC\,dv_i/dt$; gain **rises linearly** with frequency; noisy.
-- All-pass: $\frac{1 - sRC}{1 + sRC}$; |gain| = 1; phase 0 → 180°.
+- Output wave of an integrator or differentiator.
+- Which one has the capacitor in the feedback.
 ```
 
-```watchout
-- Do not mix up the two: capacitor in **feedback** = integrator; capacitor at the **input** = differentiator.
-- An all-pass does not change the amplitude at any frequency.
+### What GATE asks
+
+```remember
+- Integrator with dc or with finite gain.
+- Largest phase shift of an all-pass.
 ```
 
 **Typical GATE-style question:** A square wave is applied to an op-amp integrator. The output is (A) a square wave (B) a triangular wave (C) a sine wave (D) spikes. Answer: (B)
@@ -7116,134 +7464,523 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="310.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">vout = −(1 / RC) ∫ vin dt: a constant input gives a straight ramp, going down while vin is positive</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-filters-oscillators'), 1, 'Active filters and oscillators', '## Filters: passing some frequencies, stopping others
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-filters-oscillators'), 1, 'Active filters and oscillators', '## The idea: a capacitor that opens and shuts with frequency
+
+For slow signals a capacitor is a gap. For fast ones it is a wire. Put it at the right place and the circuit treats low and high tones differently: a **filter**. For nearly every filter question you need no formula. **Look at the two ends:** what happens at $f = 0$, what at $f = \infty$?
+
+## Filters: passing some frequencies, stopping others
 
 ```definition
-A **filter** passes signals in one band of frequencies (the **pass band**) and weakens others (the **stop band**). The **cut-off frequency** $f_c$ is where the gain falls to $1/\sqrt2$ (−3 dB) of its pass-band value.
-- **Low-pass (LPF):** passes below $f_c$.
-- **High-pass (HPF):** passes above $f_c$.
-- **Band-pass (BPF):** passes between $f_L$ and $f_H$.
-- **Band-stop (BSF, notch):** stops between $f_L$ and $f_H$.
-- **All-pass:** passes all, only shifts phase (topic 4).
+**Cut-off frequency** $f_c$: the gain has fallen to $1/\sqrt2$ of its full value (−3 dB: half the power).
+- **Low-pass:** passes below $f_c$. **High-pass:** passes above.
+- **Band-pass:** passes a band. **Band-stop (notch):** stops a band.
+- **All-pass:** passes everything, only turns the phase.
 ```
 
 ## Why active filters
 
-A **passive** filter uses only R, L and C. An **active** filter adds an op-amp. Its advantages:
+A passive filter has only R, L and C. An active one has an op-amp too.
 
 ```remember
-- **No inductors needed** (inductors are bulky, costly, lossy and pick up magnetic noise, especially at low frequencies). Op-amp + R + C can do the same job.
-- It can give **gain** in the pass band.
-- Very high input and very low output impedance, so stages can be cascaded without loading each other.
-- Drawbacks: needs a power supply; limited by the op-amp''s bandwidth (not for very high frequencies).
+- **No coils.** At low frequency coils are large, heavy and expensive. Op-amp, R and C do the same.
+- **Gain** is possible.
+- High input, low output resistance: stages in a row don''t disturb each other.
+- Limits: it needs a supply, and it does not work at very high frequency.
 ```
 
 ## First-order active low-pass filter
 
-Inverting amplifier with $R_1$ at the input and $R_f$ **in parallel with** $C$ in the feedback.
-- At low frequency $C$ is an open circuit: gain $= -R_f/R_1$.
-- At high frequency $C$ shorts $R_f$: feedback impedance → 0, gain → 0.
+Inverting amplifier, $R_1$ at the input, $R_f$ parallel to $C$ in the feedback.
+
+- $f = 0$: $C$ is a gap. Gain $-R_f/R_1$.
+- $f = \infty$: $C$ is a wire. The feedback is a short, gain 0. **Low-pass.**
 
 ```formula
-$$H(j\omega) = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac{1}{2\pi R_fC}$$
+$$H = -\frac{R_f/R_1}{1 + j\omega R_fC}, \qquad f_c = \frac1{2\pi R_fC}$$
 ```
 
-```example Output at 2 kHz
-:::given
-Input 1 kΩ; feedback 1 kΩ ∥ 0.1 µF; $v_i = 2\sin(2\pi\cdot2000t)$.
-:::find
-Output amplitude.
-:::idea At high frequency the capacitor lets the feedback through and the gain falls.
-:::step $f_c = 1/(2\pi\times1000\times0.1\times10^{-6})$
-$1/(6.283\times10^{-4}) = 1592$ Hz
-:::step $f/f_c = 2000/1592$
-$1.256$
-:::step $|H| = \dfrac{1}{\sqrt{1 + 1.256^2}}$
-$\dfrac{1}{\sqrt{2.578}} = \dfrac{1}{1.606} = 0.623$
-:::step Output
-$2\times0.623 = 1.25$ V
-:::answer
-About 1.25 V. Sense check: just above $f_c$ the gain must be a little below 0.707 ✓.
-:::remember **f_c = 1/2πRC, there 0.707.**
+```example Worked example 1: output at 2 kHz (GATE 2015)
+1 kΩ at the input, 1 kΩ parallel to 0.1 µF in the feedback. $v_i = 2\sin(2\pi\cdot2000t)$. Find the output amplitude.
+:::given $\given{1\ \text{k}\Omega},\ \given{0.1\ \mu\text{F}},\ \given{2\ \text{V}},\ \given{2\ \text{kHz}}$
+:::find $|V_o|$
+:::idea How far above the corner are we?
+:::step Corner.
+$1/(2\pi\times10^{-4}) = 1592$ Hz
+:::step Ratio.
+$2000/1592 = 1.256$
+:::step Gain.
+$1/\sqrt{1 + 1.256^2} = 0.623$
+:::answer $\ans{|V_o| = 1.25\ \text{V}}$
+:::remember **At the corner 0.707. A bit above it, a bit less.**
+```
+
+```example Worked example 2: C in series with R₁ (GATE 2012)
+The input goes through $C$ and $R_1$ in series to −. $R_2$ is the feedback. Which filter is it?
+:::given $C$ in series with the input
+:::find type
+:::idea The two ends.
+:::step $f = 0$: gap, no input.
+0
+:::step $f = \infty$: wire.
+$-R_2/R_1$
+:::answer $\ans{\text{high-pass with corner } 1/(R_1C)}$
+:::remember **C in series with the input: high-pass. C across the feedback: low-pass.**
+```
+
+```example Worked example 3: don''t trust the look (GATE 2008)
+$v_i$ goes through $R_A$ to − and through $R_A$ to +. $R_B$ from + to ground. $R_B$ parallel to $C$ in the feedback. Which filter?
+:::given a difference amplifier with the same signal at both inputs
+:::find type
+:::idea The two ends, not the position of $C$.
+:::step $f = 0$: difference of two equal signals.
+0
+:::step $f = \infty$: $C$ is a wire, a follower of +.
+$\dfrac{R_B}{R_A + R_B}$
+:::answer $\ans{\text{high-pass}}$
+:::remember **"C in the feedback, so low-pass" is the trap.**
 ```
 
 ## Combining filters
 
 ```remember
-- **Cascading** (one after the other) an LPF with cut-off $f_L$ and an HPF with cut-off $f_H$: a frequency must pass **both**. If $f_H < f_L$, the result is a **band-pass** from $f_H$ to $f_L$. Example: LPF 30 Hz + HPF 20 Hz → passes 20–30 Hz.
-- **Adding** (in parallel, outputs summed) an LPF ($f_L$) and an HPF ($f_H$) with $f_L < f_H$ → frequencies between are stopped → **band-stop**.
+- **One after the other:** a tone must get through **both**. Low-pass 30 Hz and high-pass 20 Hz: 20 to 30 Hz pass: **band-pass**.
+- **Side by side, added:** a tone needs only **one** of them. Low-pass at $f_1$ and high-pass at $f_2 > f_1$: what lies between finds no way: **band-stop**.
 ```
+
+![In a row both must agree, side by side one is enough](fig:ad7-filters)
 
 ## Oscillators: amplifiers that feed themselves
 
-An **oscillator** makes a sine wave with no input. It is an amplifier whose output is fed back to its input **in phase** (positive feedback) through a frequency-selective network, so the signal keeps itself going at one frequency.
+A microphone near its loudspeaker howls. A small noise goes in, comes out louder, and enters again. If once round the loop it comes back **with the same size and in step**, it goes on for ever. That is an oscillator. A network that depends on frequency takes care that this is true for only **one** tone.
 
 ```definition
-**Barkhausen criterion:** a circuit oscillates steadily at the frequency where
-1. the **loop gain** $|A\beta| = 1$, and
-2. the total **phase shift** round the loop is 0° (or 360°).
-(In practice $|A\beta|$ is set slightly above 1 to start the oscillation, and amplitude is limited by non-linearity.)
+**Barkhausen:** steady oscillation where
+1. $|A\beta| = 1$ (same size after one round),
+2. phase round the loop 0° or 360° (in step).
 ```
+
+If $|A\beta|$ is larger, the oscillation grows. If smaller, it dies. So real circuits start a little above 1, and something (a lamp, diodes) brings it down to 1.
+
+**Where does the first signal come from?** From the noise that is in every resistor. It contains all frequencies. The loop picks out its own.
 
 ## Wien-bridge oscillator
 
-The feedback network is a **series RC** ($R_1$, $C_1$) followed by a **parallel RC** ($R_2$, $C_2$) to ground, feeding the **+** input of a non-inverting amplifier ($R_3$ feedback, $R_4$ to ground).
+$R_1, C_1$ in series from the output to +, then $R_2, C_2$ parallel to ground. $C_1$ stops low tones, $C_2$ shorts high ones. In between one frequency gets through best, and there the phase is exactly 0.
 
-The RC network gives **zero phase shift** at one frequency, and there its gain is
+**Derive it.** $\beta = \dfrac{Z_2}{Z_1 + Z_2} = \dfrac1{1 + Z_1/Z_2}$, with $Z_1 = R_1 + \dfrac1{j\omega C_1}$ and $\dfrac1{Z_2} = \dfrac1{R_2} + j\omega C_2$. Multiply out:
 
-$$\beta = \frac{1}{1 + \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}}$$
+$$\frac{Z_1}{Z_2} = \frac{R_1}{R_2} + \frac{C_2}{C_1} + j\left(\omega R_1C_2 - \frac1{\omega R_2C_1}\right)$$
+
+In step means: no imaginary part. That gives the frequency. What is left gives $\beta$, and the amplifier must make up for it: $1 + \dfrac{R_3}{R_4} = \dfrac1\beta$.
 
 ```formula
-$$\omega_0 = \frac{1}{\sqrt{R_1C_1R_2C_2}}, \qquad \text{oscillation (bridge balance): } \frac{R_3}{R_4} = \frac{R_1}{R_2} + \frac{C_2}{C_1}$$
-Equal $R$ and equal $C$: $f_0 = \dfrac{1}{2\pi RC}$, $\beta = \dfrac13$, so the amplifier gain must be **3** ($R_3 = 2R_4$).
+$$\omega_0 = \frac1{\sqrt{R_1R_2C_1C_2}}$$
+$$\frac{R_3}{R_4} = \frac{R_1}{R_2} + \frac{C_2}{C_1}$$
+Equal parts: $f_0 = \dfrac1{2\pi RC}$, $\beta = \dfrac13$, gain **3**.
 ```
 
-```example Wien bridge with equal parts
-:::given
-$R = 10$ kΩ, $C = 10$ nF (both pairs equal).
-:::find
-Frequency and amplifier gain needed.
-:::idea The bridge sends back a third of the output, in step, at one frequency only. The amplifier must make this good.
-:::step $RC = 10^4\times10^{-8}$
-$10^{-4}$ s
-:::step $f_0 = 1/(2\pi\times10^{-4})$
-$1592$ Hz
-:::step $\beta = 1/3$ → gain $1/\beta$
-$3$
-:::answer
-About 1.6 kHz; gain 3 ($R_3/R_4 = 2$).
-:::remember **f = 1/2πRC, gain 3.**
+```example Worked example 4: Wien with equal parts
+$R = 10$ kΩ, $C = 10$ nF. Find the frequency and the gain needed.
+:::given $\given{RC = 10^{-4}\ \text{s}}$
+:::find $f_0$, gain
+:::idea A third comes back.
+:::step Frequency.
+$1/(2\pi\times10^{-4}) = 1592$ Hz
+:::answer $\ans{1.6\ \text{kHz},\ \text{gain } 3\ (R_3 = 2R_4)}$
+:::remember **1/2πRC and 3.**
 ```
 
 ## Other oscillators
 
-```formula
-| Oscillator | Frequency | Gain needed | Range |
-|---|---|---|---|
-| Wien bridge | $\dfrac{1}{2\pi RC}$ | 3 | audio |
-| RC phase shift (3 RC sections, 60° each) | $\dfrac{1}{2\pi RC\sqrt6}$ | 29 | audio |
-| Colpitts (tapped C) | $\dfrac{1}{2\pi\sqrt{LC_{eq}}}$, $C_{eq} = \dfrac{C_1C_2}{C_1 + C_2}$ | | radio |
-| Hartley (tapped L) | $\dfrac{1}{2\pi\sqrt{(L_1 + L_2)C}}$ | | radio |
-| Crystal | crystal''s resonance | | most **stable** |
+**RC phase shift.** An inverting amplifier already turns by 180°. Three RC sections must turn by the other 180°. The calculation gives $\omega = \dfrac1{\sqrt6RC}$, and there only $\dfrac1{29}$ gets through, so the gain must be 29. (Each section loads the one before, which is why it is not simply 60° and $\left(\frac12\right)^3$.)
+
+**LC oscillators.** At radio frequency a coil and a capacitor swing by themselves, the energy going to and fro. The amplifier only replaces the losses.
+
+**Crystal.** A piece of quartz vibrates mechanically, with hardly any loss. So its frequency is extremely stable: every watch has one.
+
+```remember
+| Oscillator | Frequency | Gain |
+|---|---|---|
+| Wien bridge | $\dfrac1{2\pi RC}$ | 3 |
+| RC phase shift | $\dfrac1{2\pi\sqrt6RC}$ | 29 |
+| Colpitts (tapped C) | $\dfrac1{2\pi\sqrt{LC_{eq}}}$, $C_1, C_2$ in series | |
+| Hartley (tapped L) | $\dfrac1{2\pi\sqrt{(L_1 + L_2)C}}$ | |
+| Crystal | its own | most stable |
+```
+
+Square and triangle waves are made in another way: with a comparator. See the next lesson.
+
+## The reason behind each result
+
+```remember
+- **Test the two ends:** C is a gap, then a wire.
+- **In a row: and. Side by side: or.**
+- **Barkhausen:** the signal must meet itself again unchanged.
+- **Wien gain 3:** the network gives back a third.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Active filters need no inductors; can give gain.
-- LPF: $R_f \parallel C$ in feedback, $f_c = 1/2\pi R_fC$.
-- Cascade LPF($f_L$) + HPF($f_H < f_L$) → band-pass.
-- Barkhausen: $|A\beta| = 1$, phase 0°.
-- Wien: $f = 1/2\pi RC$, gain 3; balance $R_3/R_4 = R_1/R_2 + C_2/C_1$. Phase shift: gain 29.
+- Barkhausen criterion. Frequency of Wien and phase shift oscillators.
+- Most stable oscillator: crystal.
 ```
 
-```watchout
-- Cascaded LPF + HPF is band-**pass**, not band-stop.
-- The general Wien frequency has a square root of the product of all four.
+### What GATE asks
+
+```remember
+- Type of filter, amplitude at a frequency.
+- Low-pass and high-pass combined.
+- Balance of the Wien bridge with unequal parts.
 ```
 
 **Typical GATE-style question:** In a Wien-bridge oscillator the frequency of oscillation is (A) 1/(2πRC) (B) 1/(2π√6 RC) (C) 1/(RC) (D) 2πRC. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-filters-oscillators') AND cs.slug = 'main'), 'ad7-filters', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 230">
+<line x1="20.0" y1="170.0" x2="183.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="190.0,170.0 183.0,173.2 183.0,166.8" fill="currentColor"/><line x1="20.0" y1="170.0" x2="20.0" y2="47.0" stroke="currentColor" stroke-width="1.3"/><polygon points="20.0,40.0 23.1,47.0 16.9,47.0" fill="currentColor"/><text x="196.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text><text x="28.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic"></text>
+<polyline points="20.0,80.0 22.0,80.0 24.0,80.0 26.0,80.0 28.0,80.0 30.0,80.0 32.0,80.0 34.0,80.0 36.0,80.0 38.0,80.0 40.0,80.0 42.0,80.0 44.0,80.0 46.0,80.0 48.0,80.0 50.0,80.0 52.0,80.0 54.0,80.0 56.0,80.0 58.0,80.0 60.0,80.0 62.0,80.0 64.0,80.0 66.0,80.0 68.0,80.0 70.0,80.0 72.0,80.0 74.0,80.0 76.0,80.0 78.0,80.1 80.0,80.1 82.0,80.1 84.0,80.2 86.0,80.2 88.0,80.3 90.0,80.5 92.0,80.6 94.0,80.9 96.0,81.2 98.0,81.7 100.0,82.3 102.0,83.2 104.0,84.3 106.0,85.9 108.0,87.9 110.0,90.6 112.0,94.0 114.0,98.3 116.0,103.5 118.0,109.6 120.0,116.3 122.0,123.5 124.0,130.8 126.0,137.8 128.0,144.2 130.0,149.7 132.0,154.4 134.0,158.1 136.0,161.1 138.0,163.4 140.0,165.1 142.0,166.4 144.0,167.4 146.0,168.1 148.0,168.6 150.0,169.0 152.0,169.3 154.0,169.5 156.0,169.6 158.0,169.7 160.0,169.8 162.0,169.9 164.0,169.9 166.0,169.9 168.0,169.9 170.0,170.0 172.0,170.0 174.0,170.0 176.0,170.0 178.0,170.0 180.0,170.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="20.0,170.0 22.0,170.0 24.0,170.0 26.0,170.0 28.0,170.0 30.0,169.9 32.0,169.9 34.0,169.9 36.0,169.8 38.0,169.8 40.0,169.7 42.0,169.5 44.0,169.4 46.0,169.1 48.0,168.8 50.0,168.3 52.0,167.7 54.0,166.8 56.0,165.7 58.0,164.1 60.0,162.1 62.0,159.4 64.0,156.0 66.0,151.7 68.0,146.5 70.0,140.4 72.0,133.7 74.0,126.5 76.0,119.2 78.0,112.2 80.0,105.8 82.0,100.3 84.0,95.6 86.0,91.9 88.0,88.9 90.0,86.6 92.0,84.9 94.0,83.6 96.0,82.6 98.0,81.9 100.0,81.4 102.0,81.0 104.0,80.7 106.0,80.5 108.0,80.4 110.0,80.3 112.0,80.2 114.0,80.1 116.0,80.1 118.0,80.1 120.0,80.1 122.0,80.0 124.0,80.0 126.0,80.0 128.0,80.0 130.0,80.0 132.0,80.0 134.0,80.0 136.0,80.0 138.0,80.0 140.0,80.0 142.0,80.0 144.0,80.0 146.0,80.0 148.0,80.0 150.0,80.0 152.0,80.0 154.0,80.0 156.0,80.0 158.0,80.0 160.0,80.0 162.0,80.0 164.0,80.0 166.0,80.0 168.0,80.0 170.0,80.0 172.0,80.0 174.0,80.0 176.0,80.0 178.0,80.0 180.0,80.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="20.0,168.0 22.0,168.0 24.0,168.0 26.0,168.0 28.0,168.0 30.0,167.9 32.0,167.9 34.0,167.9 36.0,167.8 38.0,167.8 40.0,167.7 42.0,167.5 44.0,167.4 46.0,167.1 48.0,166.8 50.0,166.3 52.0,165.7 54.0,164.8 56.0,163.7 58.0,162.1 60.0,160.1 62.0,157.4 64.0,154.0 66.0,149.7 68.0,144.5 70.0,138.4 72.0,131.7 74.0,124.5 76.0,117.2 78.0,110.2 80.0,103.9 82.0,98.4 84.0,93.8 86.0,90.1 88.0,87.2 90.0,85.0 92.0,83.5 94.0,82.4 96.0,81.8 98.0,81.5 100.0,81.6 102.0,82.1 104.0,83.0 106.0,84.3 108.0,86.3 110.0,88.8 112.0,92.2 114.0,96.4 116.0,101.6 118.0,107.6 120.0,114.4 122.0,121.6 124.0,128.8 126.0,135.8 128.0,142.2 130.0,147.7 132.0,152.4 134.0,156.1 136.0,159.1 138.0,161.4 140.0,163.1 142.0,164.4 144.0,165.4 146.0,166.1 148.0,166.6 150.0,167.0 152.0,167.3 154.0,167.5 156.0,167.6 158.0,167.7 160.0,167.8 162.0,167.9 164.0,167.9 166.0,167.9 168.0,167.9 170.0,168.0 172.0,168.0 174.0,168.0 176.0,168.0 178.0,168.0 180.0,168.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="240.0" y1="170.0" x2="403.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="410.0,170.0 403.0,173.2 403.0,166.8" fill="currentColor"/><line x1="240.0" y1="170.0" x2="240.0" y2="47.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,40.0 243.2,47.0 236.8,47.0" fill="currentColor"/><text x="416.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text><text x="248.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic"></text>
+<polyline points="240.0,80.0 242.0,80.1 244.0,80.1 246.0,80.1 248.0,80.1 250.0,80.2 252.0,80.3 254.0,80.4 256.0,80.5 258.0,80.7 260.0,80.9 262.0,81.3 264.0,81.8 266.0,82.5 268.0,83.4 270.0,84.6 272.0,86.2 274.0,88.4 276.0,91.2 278.0,94.8 280.0,99.3 282.0,104.6 284.0,110.9 286.0,117.8 288.0,125.0 290.0,132.2 292.0,139.1 294.0,145.4 296.0,150.7 298.0,155.2 300.0,158.8 302.0,161.6 304.0,163.8 306.0,165.4 308.0,166.6 310.0,167.5 312.0,168.2 314.0,168.7 316.0,169.1 318.0,169.3 320.0,169.5 322.0,169.6 324.0,169.7 326.0,169.8 328.0,169.9 330.0,169.9 332.0,169.9 334.0,169.9 336.0,170.0 338.0,170.0 340.0,170.0 342.0,170.0 344.0,170.0 346.0,170.0 348.0,170.0 350.0,170.0 352.0,170.0 354.0,170.0 356.0,170.0 358.0,170.0 360.0,170.0 362.0,170.0 364.0,170.0 366.0,170.0 368.0,170.0 370.0,170.0 372.0,170.0 374.0,170.0 376.0,170.0 378.0,170.0 380.0,170.0 382.0,170.0 384.0,170.0 386.0,170.0 388.0,170.0 390.0,170.0 392.0,170.0 394.0,170.0 396.0,170.0 398.0,170.0 400.0,170.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="240.0,170.0 242.0,170.0 244.0,170.0 246.0,170.0 248.0,170.0 250.0,170.0 252.0,170.0 254.0,170.0 256.0,170.0 258.0,170.0 260.0,170.0 262.0,170.0 264.0,170.0 266.0,170.0 268.0,170.0 270.0,170.0 272.0,170.0 274.0,170.0 276.0,170.0 278.0,170.0 280.0,170.0 282.0,170.0 284.0,170.0 286.0,170.0 288.0,170.0 290.0,170.0 292.0,170.0 294.0,170.0 296.0,170.0 298.0,170.0 300.0,169.9 302.0,169.9 304.0,169.9 306.0,169.9 308.0,169.8 310.0,169.7 312.0,169.6 314.0,169.5 316.0,169.3 318.0,169.0 320.0,168.6 322.0,168.1 324.0,167.4 326.0,166.4 328.0,165.1 330.0,163.4 332.0,161.1 334.0,158.1 336.0,154.4 338.0,149.7 340.0,144.2 342.0,137.8 344.0,130.8 346.0,123.5 348.0,116.3 350.0,109.6 352.0,103.5 354.0,98.3 356.0,94.0 358.0,90.6 360.0,87.9 362.0,85.9 364.0,84.3 366.0,83.2 368.0,82.3 370.0,81.7 372.0,81.2 374.0,80.9 376.0,80.6 378.0,80.5 380.0,80.3 382.0,80.2 384.0,80.2 386.0,80.1 388.0,80.1 390.0,80.1 392.0,80.0 394.0,80.0 396.0,80.0 398.0,80.0 400.0,80.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="240.0,78.0 242.0,78.1 244.0,78.1 246.0,78.1 248.0,78.1 250.0,78.2 252.0,78.3 254.0,78.4 256.0,78.5 258.0,78.7 260.0,78.9 262.0,79.3 264.0,79.8 266.0,80.5 268.0,81.4 270.0,82.6 272.0,84.2 274.0,86.4 276.0,89.2 278.0,92.8 280.0,97.3 282.0,102.6 284.0,108.9 286.0,115.7 288.0,123.0 290.0,130.2 292.0,137.1 294.0,143.3 296.0,148.7 298.0,153.2 300.0,156.7 302.0,159.5 304.0,161.7 306.0,163.3 308.0,164.4 310.0,165.3 312.0,165.8 314.0,166.2 316.0,166.3 318.0,166.3 320.0,166.1 322.0,165.7 324.0,165.1 326.0,164.2 328.0,163.0 330.0,161.3 332.0,159.0 334.0,156.1 336.0,152.3 338.0,147.7 340.0,142.2 342.0,135.8 344.0,128.8 346.0,121.5 348.0,114.3 350.0,107.6 352.0,101.5 354.0,96.3 356.0,92.0 358.0,88.6 360.0,85.9 362.0,83.9 364.0,82.3 366.0,81.2 368.0,80.3 370.0,79.7 372.0,79.2 374.0,78.9 376.0,78.6 378.0,78.5 380.0,78.3 382.0,78.2 384.0,78.2 386.0,78.1 388.0,78.1 390.0,78.1 392.0,78.0 394.0,78.0 396.0,78.0 398.0,78.0 400.0,78.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="100.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">in a row</text>
+<text x="320.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">side by side</text>
+<text x="100.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both must agree:</text>
+<text x="100.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">band-pass</text>
+<text x="320.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one is enough:</text>
+<text x="320.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">band-stop</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-comparators'), 1, 'Comparators, Schmitt triggers and timers', '## The idea: a switch that makes up its mind
+
+A light should go on at dusk. A comparator compares the light sensor with a set value. But at dusk a cloud passes, the value trembles around the limit, and the lamp flickers. What would a sensible person do? Switch **on** when it is clearly dark, and **off** only when it is clearly bright again. Two limits, not one. This is the **Schmitt trigger**, and it is made by positive feedback.
+
+In this whole lesson the output is always at $+V_{sat}$ or $-V_{sat}$. **The virtual short doesn''t hold.**
+
+## Schmitt trigger
+
+The signal goes to −. A divider leads a part $\beta = \dfrac{R_1}{R_1 + R_2}$ of the **output** to +. So the limit depends on the output itself:
+
+- Output high: the limit is $+\beta V_{sat}$. The input must climb above it. Then the output falls, and at once the limit jumps **down** to $-\beta V_{sat}$.
+- Now the input must go all the way down to $-\beta V_{sat}$ before the output changes back.
+
+![Schmitt trigger: two limits, so a trembling input can''t make it flicker](fig:ad7-schmitt)
+
+```formula
+Limits $\pm\beta V_{sat}$. **Hysteresis** = distance of the limits $= 2\beta V_{sat}$.
+```
+
+And it switches **fast**: as soon as the output begins to move, the + input moves the same way and pushes further.
+
+```example Worked example 1: unequal supplies (GATE 2009)
+An op-amp on $+6$ V and $-3$ V. The divider is 2 kΩ and 1 kΩ to ground, its tap at +. A sine of 3 V peak goes to −. When does the output switch?
+:::given $\given{\beta = 1/3},\ \given{+6,\ -3\ \text{V}}$
+:::find the limits
+:::idea A third of the present output.
+:::step Output at +6.
+limit $+2$ V
+:::step Output at −3.
+limit $-1$ V
+:::answer $\ans{\text{falls to } -3\ \text{V when the input rises past } 2\ \text{V},\ \text{returns to } 6\ \text{V below } -1\ \text{V}}$
+:::remember **The upper limit counts on the way up, the lower one on the way down.**
+```
+
+## Square wave from one op-amp: the astable
+
+Let the Schmitt trigger watch a capacitor, and let the **output** charge this capacitor through $R$.
+
+1. Output $+V_{sat}$: the capacitor charges towards $+V_{sat}$.
+2. When it reaches $+\beta V_{sat}$, the trigger flips: output $-V_{sat}$.
+3. Now it charges the other way, until $-\beta V_{sat}$. Flip. And so on for ever.
+
+![The capacitor runs between the two limits, the output jumps](fig:ad7-astable)
+
+**The period.** For every exponential: time $= \tau\ln\dfrac{\text{distance to the goal at the start}}{\text{distance to the goal at the end}}$. Start $-\beta V$, end $+\beta V$, goal $V$:
+
+```formula
+$$T = 2RC\ln\frac{1 + \beta}{1 - \beta}$$
+$\beta = \tfrac12$: $T = 2RC\ln3 = 2.2RC$.
+```
+
+The formula in words, "distance at the start over distance at the end", solves every question of this kind. Keep it.
+
+```example Worked example 2: period (GATE 2015)
+$V_{sat} = \pm10$ V, $R = 1$ kΩ, $C = 0.25$ µF, divider of two 2 kΩ. Describe the output.
+:::given $\given{RC = 0.25\ \text{ms}},\ \given{\beta = 0.5}$
+:::find wave, period
+:::idea The capacitor runs between ±5 V.
+:::step Half period: distance 15, then 5.
+$0.25\ln3 = 0.275$ ms
+:::answer $\ans{\text{square wave } \pm10\ \text{V},\ T = 0.55\ \text{ms}}$
+:::remember **15 over 5: ln 3.**
+```
+
+```example Worked example 3: a Schmitt inverter (GATE 2021)
+A CMOS Schmitt inverter (0 V and 5 V, limits 1.6 and 2.4 V) has 10 kΩ from output to input and 47 nF from input to ground. Find the frequency.
+:::given $\given{\tau = 0.47\ \text{ms}},\ \given{1.6,\ 2.4\ \text{V}},\ \given{0,\ 5\ \text{V}}$
+:::find $f$
+:::idea Up towards 5, down towards 0. Distances at start and end.
+:::step Up: from 1.6 to 2.4, goal 5.
+$\ln(3.4/2.6) = 0.268$
+:::step Down: from 2.4 to 1.6, goal 0.
+$\ln(2.4/1.6) = 0.405$
+:::step Period.
+$0.47\times0.674 = 0.317$ ms
+:::answer $\ans{f = 3158\ \text{Hz}}$
+:::remember **Up and down are not equal when the limits are not in the middle.**
+```
+
+```example Worked example 4: only the low time (GATE 2014)
+A TTL Schmitt inverter has limits 0.9 and 1.7 V, 10 kΩ and 0.1 µF. For how long is the output low (0 V) in each period?
+:::given $\given{\tau = 1\ \text{ms}},\ \given{0.9,\ 1.7\ \text{V}}$
+:::find low time
+:::idea Output low: the capacitor empties from 1.7 to 0.9 towards 0.
+:::step Logarithm.
+$\ln(1.7/0.9)$
+:::answer $\ans{0.64\ \text{ms}}$
+:::remember **Output low = input falling.**
+```
+
+```example Worked example 5: two different limits (GATE 2014)
+Supply ±5 V. When the output is positive, + gets it through 3 kΩ, when negative through 1 kΩ (diodes), with 1 kΩ to ground. $R$ and $C$ at −. Find $e^{(\Delta t_1 - \Delta t_2)/RC}$ for the positive and negative times.
+:::given limits $\given{5\cdot\tfrac14 = 1.25\ \text{V}}$ and $\given{-5\cdot\tfrac12 = -2.5\ \text{V}}$
+:::find the ratio
+:::idea $e^{\Delta t/RC}$ is just the ratio of the distances.
+:::step Positive: from −2.5 to 1.25, goal 5.
+$7.5/3.75 = 2$
+:::step Negative: from 1.25 to −2.5, goal −5.
+$6.25/2.5 = 2.5$
+:::step Divide.
+$2/2.5$
+:::answer $\ans{0.8}$
+:::remember **No logarithm needed.**
+```
+
+## Triangle wave: Schmitt trigger and integrator
+
+An integrator turns the square wave into a ramp. The Schmitt trigger watches the ramp and turns it round at each limit. **The trigger sets the peaks, the integrator sets the slopes.**
+
+If a dc voltage is added at the integrator, the peaks stay where they are, but one slope gets steeper and the other flatter: a sawtooth (GATE 2008).
+
+## The 555 timer
+
+Inside: three equal resistors divide the supply into $\tfrac13V_{CC}$ and $\tfrac23V_{CC}$. Two comparators watch these marks, a flip-flop remembers, and a transistor can empty the capacitor.
+
+- Charging through $R_A + R_B$ from $\tfrac13$ to $\tfrac23$. Goal $V_{CC}$: distance $\tfrac23$, then $\tfrac13$: $\ln2$.
+- At $\tfrac23$ the transistor closes: discharging through $R_B$ alone from $\tfrac23$ to $\tfrac13$, goal 0: again $\ln2$.
+
+```formula
+$$t_{high} = 0.693(R_A + R_B)C$$
+$$t_{low} = 0.693R_BC$$
+$$f = \frac{1.44}{(R_A + 2R_B)C}, \qquad D = \frac{R_A + R_B}{R_A + 2R_B}$$
+```
+
+**The supply voltage does not appear:** both marks and the goal grow with it. That is the beauty of the 555. Since the charging path is always longer, $D$ is above 50 %, unless a diode bypasses $R_B$ while charging.
+
+As a **monostable** (one pulse) it charges from 0 to $\tfrac23$: $t = RC\ln3 = 1.1RC$.
+
+```example Worked example 6: design a 555 (GATE 2003)
+$C = 10$ nF, 10 kHz, duty cycle 0.75. Find $R_A$ and $R_B$.
+:::given $\given{10\ \text{nF}},\ \given{T = 0.1\ \text{ms}},\ \given{D = 0.75}$
+:::find $R_A$, $R_B$
+:::idea Low time is a quarter.
+:::step Low time.
+$25\ \mu\text{s} = 0.693R_BC$
+:::step Solve.
+$R_B = 3.6$ kΩ
+:::step High time is three times as long.
+$R_A + R_B = 3R_B$
+:::answer $\ans{R_B = 3.6\ \text{k}\Omega,\ R_A = 7.2\ \text{k}\Omega}$
+:::remember **D = 0.75: R_A = 2R_B.**
+```
+
+```example Worked example 7: a comparator with a delay (GATE 2007)
+A comparator with Zeners at the output (±5 V). A divider 10 kΩ and 100 kΩ gives $\tfrac{100}{110}$ of it to +. At − a capacitor starts at −10 V and charges towards +10 V with $\tau = 10\ \mu$s. When does the output switch?
+:::given $\given{-10 \to +10\ \text{V}},\ \given{\tau = 10\ \mu\text{s}}$
+:::find $t$
+:::idea First the limit, then the distances.
+:::step At the start − is lowest, so the output is +5. The limit is
+$4.55$ V
+:::step Distances to the goal +10.
+$20$ and $5.45$
+:::step Time.
+$10\ln(20/5.45)$
+:::answer $\ans{t = 13\ \mu\text{s},\ \text{from } +5\ \text{to } -5\ \text{V}}$
+:::remember **Time = τ ln(start distance / end distance).**
+```
+
+## Precision rectifiers
+
+A diode needs 0.7 V. A signal of 0.1 V never opens it. The cure: put the diode **inside** the feedback loop. Then the op-amp simply gives 0.7 V more, and the output is exact.
+
+**Half wave:** signal at +, diode from the op-amp to the output, output led back to −, $R$ to ground. Positive input: a follower, $v_o = v_i$. Negative input: the diode is shut, the loop is open, and $R$ pulls the output to 0.
+
+![The diode sits inside the loop, so the op-amp makes up for its drop](fig:ad7-prec)
+
+```example Worked example 8: one way for each sign (GATE 2023)
+An inverting amplifier with 1 kΩ at the input. For positive inputs the feedback is 1 kΩ (through a diode). For negative inputs it is a 5 V Zener (through a diode). The input is a sine of 10 V peak. Find the limits of the output.
+:::given two feedback ways, ideal diodes
+:::find highest and lowest output
+:::idea Which way is open for each sign?
+:::step Input positive: gain −1.
+down to $-10$ V
+:::step Input negative: only the Zener carries the current. It holds 5 V.
+$+5$ V
+:::answer $\ans{+5\ \text{V and}\ -10\ \text{V}}$
+:::remember **Treat each sign as a circuit of its own.**
+```
+
+## The reason behind each result
+
+```remember
+- **Two limits:** the output moves the limit away from the signal.
+- **Period:** ratio of the distances to the goal.
+- **555 does not depend on the supply:** all its voltages are parts of it.
+- **Precision rectifier:** the drop is inside the loop, so it is divided by the huge gain.
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- Use of a Schmitt trigger: sine to square, without flicker.
+- 555 as astable and monostable.
+```
+
+### What GATE asks
+
+```remember
+- Limits, period, duty cycle, always by the distance rule.
+- Transfer curves of rectifiers and limiters.
+```
+
+**Typical GATE-style question:** A Schmitt trigger has limits of +2 V and −2 V. The input is at 0 V and the output is high (inverting type). The output will go low when the input (A) rises above 0 V (B) rises above +2 V (C) falls below −2 V (D) falls below 0 V. Answer: (B)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-comparators') AND cs.slug = 'main'), 'ad7-schmitt', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 220">
+<line x1="20.0" y1="110.0" x2="190.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="184.0" y1="110.0" x2="188.0" y2="110.0" stroke="currentColor" stroke-width="1.8"/><polygon points="196.0,110.0 188.0,113.6 188.0,106.4" fill="currentColor"/>
+<line x1="105.0" y1="200.0" x2="105.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="105.0" y1="30.0" x2="105.0" y2="26.0" stroke="currentColor" stroke-width="1.8"/><polygon points="105.0,18.0 108.6,26.0 101.4,26.0" fill="currentColor"/>
+<text x="206.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan dy="4" font-size="78%">i</tspan></text>
+<text x="118.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan dy="4" font-size="78%">o</tspan></text>
+<line x1="30.0" y1="45.0" x2="145.0" y2="45.0" stroke="#2f6bff" stroke-width="2.8"/>
+<line x1="145.0" y1="45.0" x2="145.0" y2="164.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="145.0,172.0 141.4,164.0 148.6,164.0" fill="#2f6bff"/>
+<line x1="145.0" y1="175.0" x2="185.0" y2="175.0" stroke="#2f6bff" stroke-width="2.8"/>
+<line x1="145.0" y1="175.0" x2="65.0" y2="175.0" stroke="#e5484d" stroke-width="2.8"/>
+<line x1="65.0" y1="175.0" x2="65.0" y2="56.0" stroke="#e5484d" stroke-width="2.8"/><polygon points="65.0,48.0 68.6,56.0 61.4,56.0" fill="#e5484d"/>
+<text x="160.0" y="98.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+βV</text>
+<text x="50.0" y="124.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−βV</text>
+<line x1="250.0" y1="80.0" x2="430.0" y2="80.0" stroke="#9aa0b0" stroke-width="1"/>
+<polyline points="250.0,80.0 250.9,76.6 251.7,73.4 252.6,70.5 253.5,68.1 254.3,66.2 255.2,64.9 256.0,64.1 256.9,63.9 257.8,64.1 258.6,64.6 259.5,65.3 260.4,66.0 261.2,66.6 262.1,66.8 263.0,66.6 263.8,66.0 264.7,64.7 265.6,62.9 266.4,60.7 267.3,58.0 268.1,55.1 269.0,52.1 269.9,49.1 270.7,46.4 271.6,44.0 272.5,42.2 273.3,40.9 274.2,40.2 275.1,40.1 275.9,40.6 276.8,41.5 277.6,42.8 278.5,44.2 279.4,45.6 280.2,46.8 281.1,47.8 282.0,48.3 282.8,48.3 283.7,47.8 284.6,46.8 285.4,45.3 286.3,43.5 287.2,41.4 288.0,39.3 288.9,37.3 289.7,35.6 290.6,34.3 291.5,33.5 292.3,33.3 293.2,33.7 294.1,34.8 294.9,36.3 295.8,38.3 296.7,40.6 297.5,43.1 298.4,45.5 299.2,47.7 300.1,49.6 301.0,51.0 301.8,52.0 302.7,52.3 303.6,52.2 304.4,51.7 305.3,50.8 306.2,49.7 307.0,48.6 307.9,47.6 308.8,46.9 309.6,46.6 310.5,46.8 311.3,47.6 312.2,49.0 313.1,51.0 313.9,53.5 314.8,56.4 315.7,59.6 316.5,62.8 317.4,65.9 318.3,68.8 319.1,71.4 320.0,73.4 320.8,74.9 321.7,75.8 322.6,76.2 323.4,76.1 324.3,75.8 325.2,75.2 326.0,74.5 326.9,74.0 327.8,73.8 328.6,74.0 329.5,74.7 330.4,75.9 331.2,77.7 332.1,80.1 332.9,82.9 333.8,86.0 334.7,89.4 335.5,92.7 336.4,95.9 337.3,98.8 338.1,101.2 339.0,103.1 339.9,104.5 340.7,105.2 341.6,105.4 342.4,105.1 343.3,104.4 344.2,103.6 345.0,102.7 345.9,101.9 346.8,101.4 347.6,101.3 348.5,101.7 349.4,102.7 350.2,104.1 351.1,106.1 352.0,108.4 352.8,111.0 353.7,113.8 354.5,116.5 355.4,119.0 356.3,121.1 357.1,122.8 358.0,123.9 358.9,124.4 359.7,124.2 360.6,123.5 361.5,122.4 362.3,120.8 363.2,119.1 364.0,117.4 364.9,115.8 365.8,114.4 366.6,113.5 367.5,113.0 368.4,113.1 369.2,113.7 370.1,114.8 371.0,116.2 371.8,117.9 372.7,119.6 373.6,121.3 374.4,122.7 375.3,123.8 376.1,124.3 377.0,124.3 377.9,123.6 378.7,122.4 379.6,120.6 380.5,118.3 381.3,115.7 382.2,113.0 383.1,110.3 383.9,107.7 384.8,105.5 385.6,103.6 386.5,102.3 387.4,101.6 388.2,101.3 389.1,101.5 390.0,102.1 390.8,103.0 391.7,103.8 392.6,104.6 393.4,105.2 394.3,105.4 395.2,105.0 396.0,104.1 396.9,102.6 397.7,100.5 398.6,98.0 399.5,95.0 400.3,91.7 401.2,88.4 402.1,85.1 402.9,82.0 403.8,79.4 404.7,77.2 405.5,75.5 406.4,74.4 407.2,73.9 408.1,73.8 409.0,74.1 409.8,74.7 410.7,75.3 411.6,75.9 412.4,76.2 413.3,76.1 414.2,75.6 415.0,74.5 415.9,72.8 416.8,70.7 417.6,68.0 418.5,65.0 419.3,61.9 420.2,58.6 421.1,55.6 421.9,52.8 422.8,50.4" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="250.0" y1="56.0" x2="430.0" y2="56.0" stroke="#2f6bff" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="250.0" y1="104.0" x2="430.0" y2="104.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="250.0,145.0 250.4,145.0 250.7,145.0 251.1,145.0 251.4,145.0 251.8,145.0 252.2,145.0 252.5,145.0 252.9,145.0 253.2,145.0 253.6,145.0 254.0,145.0 254.3,145.0 254.7,145.0 255.0,145.0 255.4,145.0 255.8,145.0 256.1,145.0 256.5,145.0 256.8,145.0 257.2,145.0 257.6,145.0 257.9,145.0 258.3,145.0 258.6,145.0 259.0,145.0 259.4,145.0 259.7,145.0 260.1,145.0 260.4,145.0 260.8,145.0 261.2,145.0 261.5,145.0 261.9,145.0 262.2,145.0 262.6,145.0 263.0,145.0 263.3,145.0 263.7,145.0 264.0,145.0 264.4,145.0 264.8,145.0 265.1,145.0 265.5,145.0 265.8,145.0 266.2,145.0 266.6,145.0 266.9,145.0 267.3,145.0 267.6,145.0 268.0,145.0 268.0,190.0 268.0,190.0 268.4,190.0 268.7,190.0 269.1,190.0 269.4,190.0 269.8,190.0 270.2,190.0 270.5,190.0 270.9,190.0 271.2,190.0 271.6,190.0 272.0,190.0 272.3,190.0 272.7,190.0 273.0,190.0 273.4,190.0 273.8,190.0 274.1,190.0 274.5,190.0 274.8,190.0 275.2,190.0 275.6,190.0 275.9,190.0 276.3,190.0 276.6,190.0 277.0,190.0 277.4,190.0 277.7,190.0 278.1,190.0 278.4,190.0 278.8,190.0 279.2,190.0 279.5,190.0 279.9,190.0 280.2,190.0 280.6,190.0 281.0,190.0 281.3,190.0 281.7,190.0 282.0,190.0 282.4,190.0 282.8,190.0 283.1,190.0 283.5,190.0 283.8,190.0 284.2,190.0 284.6,190.0 284.9,190.0 285.3,190.0 285.6,190.0 286.0,190.0 286.4,190.0 286.7,190.0 287.1,190.0 287.4,190.0 287.8,190.0 288.2,190.0 288.5,190.0 288.9,190.0 289.2,190.0 289.6,190.0 290.0,190.0 290.3,190.0 290.7,190.0 291.0,190.0 291.4,190.0 291.8,190.0 292.1,190.0 292.5,190.0 292.8,190.0 293.2,190.0 293.6,190.0 293.9,190.0 294.3,190.0 294.6,190.0 295.0,190.0 295.4,190.0 295.7,190.0 296.1,190.0 296.4,190.0 296.8,190.0 297.2,190.0 297.5,190.0 297.9,190.0 298.2,190.0 298.6,190.0 299.0,190.0 299.3,190.0 299.7,190.0 300.0,190.0 300.4,190.0 300.8,190.0 301.1,190.0 301.5,190.0 301.8,190.0 302.2,190.0 302.6,190.0 302.9,190.0 303.3,190.0 303.6,190.0 304.0,190.0 304.4,190.0 304.7,190.0 305.1,190.0 305.4,190.0 305.8,190.0 306.2,190.0 306.5,190.0 306.9,190.0 307.2,190.0 307.6,190.0 308.0,190.0 308.3,190.0 308.7,190.0 309.0,190.0 309.4,190.0 309.8,190.0 310.1,190.0 310.5,190.0 310.8,190.0 311.2,190.0 311.6,190.0 311.9,190.0 312.3,190.0 312.6,190.0 313.0,190.0 313.4,190.0 313.7,190.0 314.1,190.0 314.4,190.0 314.8,190.0 315.2,190.0 315.5,190.0 315.9,190.0 316.2,190.0 316.6,190.0 317.0,190.0 317.3,190.0 317.7,190.0 318.0,190.0 318.4,190.0 318.8,190.0 319.1,190.0 319.5,190.0 319.8,190.0 320.2,190.0 320.6,190.0 320.9,190.0 321.3,190.0 321.6,190.0 322.0,190.0 322.4,190.0 322.7,190.0 323.1,190.0 323.4,190.0 323.8,190.0 324.2,190.0 324.5,190.0 324.9,190.0 325.2,190.0 325.6,190.0 326.0,190.0 326.3,190.0 326.7,190.0 327.0,190.0 327.4,190.0 327.8,190.0 328.1,190.0 328.5,190.0 328.8,190.0 329.2,190.0 329.6,190.0 329.9,190.0 330.3,190.0 330.6,190.0 331.0,190.0 331.4,190.0 331.7,190.0 332.1,190.0 332.4,190.0 332.8,190.0 333.2,190.0 333.5,190.0 333.9,190.0 334.2,190.0 334.6,190.0 335.0,190.0 335.3,190.0 335.7,190.0 336.0,190.0 336.4,190.0 336.8,190.0 337.1,190.0 337.5,190.0 337.8,190.0 338.2,190.0 338.6,190.0 338.9,190.0 339.3,190.0 339.6,190.0 339.6,145.0 339.6,145.0 340.0,145.0 340.4,145.0 340.7,145.0 341.1,145.0 341.4,145.0 341.8,145.0 342.2,145.0 342.5,145.0 342.9,145.0 343.2,145.0 343.6,145.0 344.0,145.0 344.3,145.0 344.7,145.0 345.0,145.0 345.4,145.0 345.8,145.0 346.1,145.0 346.5,145.0 346.8,145.0 347.2,145.0 347.6,145.0 347.9,145.0 348.3,145.0 348.6,145.0 349.0,145.0 349.4,145.0 349.7,145.0 350.1,145.0 350.4,145.0 350.8,145.0 351.2,145.0 351.5,145.0 351.9,145.0 352.2,145.0 352.6,145.0 353.0,145.0 353.3,145.0 353.7,145.0 354.0,145.0 354.4,145.0 354.8,145.0 355.1,145.0 355.5,145.0 355.8,145.0 356.2,145.0 356.6,145.0 356.9,145.0 357.3,145.0 357.6,145.0 358.0,145.0 358.4,145.0 358.7,145.0 359.1,145.0 359.4,145.0 359.8,145.0 360.2,145.0 360.5,145.0 360.9,145.0 361.2,145.0 361.6,145.0 362.0,145.0 362.3,145.0 362.7,145.0 363.0,145.0 363.4,145.0 363.8,145.0 364.1,145.0 364.5,145.0 364.8,145.0 365.2,145.0 365.6,145.0 365.9,145.0 366.3,145.0 366.6,145.0 367.0,145.0 367.4,145.0 367.7,145.0 368.1,145.0 368.4,145.0 368.8,145.0 369.2,145.0 369.5,145.0 369.9,145.0 370.2,145.0 370.6,145.0 371.0,145.0 371.3,145.0 371.7,145.0 372.0,145.0 372.4,145.0 372.8,145.0 373.1,145.0 373.5,145.0 373.8,145.0 374.2,145.0 374.6,145.0 374.9,145.0 375.3,145.0 375.6,145.0 376.0,145.0 376.4,145.0 376.7,145.0 377.1,145.0 377.4,145.0 377.8,145.0 378.2,145.0 378.5,145.0 378.9,145.0 379.2,145.0 379.6,145.0 380.0,145.0 380.3,145.0 380.7,145.0 381.0,145.0 381.4,145.0 381.8,145.0 382.1,145.0 382.5,145.0 382.8,145.0 383.2,145.0 383.6,145.0 383.9,145.0 384.3,145.0 384.6,145.0 385.0,145.0 385.4,145.0 385.7,145.0 386.1,145.0 386.4,145.0 386.8,145.0 387.2,145.0 387.5,145.0 387.9,145.0 388.2,145.0 388.6,145.0 389.0,145.0 389.3,145.0 389.7,145.0 390.0,145.0 390.4,145.0 390.8,145.0 391.1,145.0 391.5,145.0 391.8,145.0 392.2,145.0 392.6,145.0 392.9,145.0 393.3,145.0 393.6,145.0 394.0,145.0 394.4,145.0 394.7,145.0 395.1,145.0 395.4,145.0 395.8,145.0 396.2,145.0 396.5,145.0 396.9,145.0 397.2,145.0 397.6,145.0 398.0,145.0 398.3,145.0 398.7,145.0 399.0,145.0 399.4,145.0 399.8,145.0 400.1,145.0 400.5,145.0 400.8,145.0 401.2,145.0 401.6,145.0 401.9,145.0 402.3,145.0 402.6,145.0 403.0,145.0 403.4,145.0 403.7,145.0 404.1,145.0 404.4,145.0 404.8,145.0 405.2,145.0 405.5,145.0 405.9,145.0 406.2,145.0 406.6,145.0 407.0,145.0 407.3,145.0 407.7,145.0 408.0,145.0 408.4,145.0 408.8,145.0 409.1,145.0 409.5,145.0 409.8,145.0 410.2,145.0 410.6,145.0 410.9,145.0 411.3,145.0 411.6,145.0 412.0,145.0 412.4,145.0 412.7,145.0 413.1,145.0 413.4,145.0 413.8,145.0 414.2,145.0 414.5,145.0 414.9,145.0 415.2,145.0 415.6,145.0 416.0,145.0 416.3,145.0 416.7,145.0 417.0,145.0 417.4,145.0 417.8,145.0 418.1,145.0 418.5,145.0 418.8,145.0 419.2,145.0 419.6,145.0 419.9,145.0 420.3,145.0 420.6,145.0 421.0,145.0 421.0,190.0 421.0,190.0 421.4,190.0 421.7,190.0 422.1,190.0 422.4,190.0 422.8,190.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="340.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">trembling input</text>
+<text x="340.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">clean output</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-comparators') AND cs.slug = 'main'), 'ad7-astable', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<line x1="50.0" y1="100.0" x2="400.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="394.0" y1="100.0" x2="398.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="406.0,100.0 398.0,103.6 398.0,96.4" fill="currentColor"/>
+<line x1="50.0" y1="190.0" x2="50.0" y2="14.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="416.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="50.0,26.0 87.4,26.0 87.4,174.0 124.7,174.0 124.7,26.0 162.1,26.0 162.1,174.0 199.4,174.0 199.4,26.0 236.8,26.0 236.8,174.0 274.1,174.0 274.1,26.0 311.5,26.0 311.5,174.0 348.8,174.0 348.8,26.0 383.2,26.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="50.0,137.0 51.2,133.0 52.5,129.2 53.7,125.5 55.0,121.9 56.2,118.4 57.5,115.1 58.7,111.9 60.0,108.8 61.2,105.8 62.5,103.0 63.7,100.2 64.9,97.5 66.2,95.0 67.4,92.5 68.7,90.1 69.9,87.8 71.2,85.6 72.4,83.4 73.7,81.4 74.9,79.4 76.1,77.4 77.4,75.6 78.6,73.8 79.9,72.1 81.1,70.4 82.4,68.8 83.6,67.3 84.9,65.8 86.1,64.4 87.4,63.0 87.4,63.0 88.6,67.0 89.8,70.8 91.1,74.5 92.3,78.1 93.6,81.6 94.8,84.9 96.1,88.1 97.3,91.2 98.6,94.2 99.8,97.0 101.0,99.8 102.3,102.5 103.5,105.0 104.8,107.5 106.0,109.9 107.3,112.2 108.5,114.4 109.8,116.6 111.0,118.6 112.3,120.6 113.5,122.6 114.7,124.4 116.0,126.2 117.2,127.9 118.5,129.6 119.7,131.2 121.0,132.7 122.2,134.2 123.5,135.6 124.7,137.0 124.7,137.0 126.0,133.0 127.2,129.2 128.4,125.5 129.7,121.9 130.9,118.4 132.2,115.1 133.4,111.9 134.7,108.8 135.9,105.8 137.2,103.0 138.4,100.2 139.6,97.5 140.9,95.0 142.1,92.5 143.4,90.1 144.6,87.8 145.9,85.6 147.1,83.4 148.4,81.4 149.6,79.4 150.9,77.4 152.1,75.6 153.3,73.8 154.6,72.1 155.8,70.4 157.1,68.8 158.3,67.3 159.6,65.8 160.8,64.4 162.1,63.0 162.1,63.0 163.3,67.0 164.5,70.8 165.8,74.5 167.0,78.1 168.3,81.6 169.5,84.9 170.8,88.1 172.0,91.2 173.3,94.2 174.5,97.0 175.8,99.8 177.0,102.5 178.2,105.0 179.5,107.5 180.7,109.9 182.0,112.2 183.2,114.4 184.5,116.6 185.7,118.6 187.0,120.6 188.2,122.6 189.5,124.4 190.7,126.2 191.9,127.9 193.2,129.6 194.4,131.2 195.7,132.7 196.9,134.2 198.2,135.6 199.4,137.0 199.4,137.0 200.7,133.0 201.9,129.2 203.1,125.5 204.4,121.9 205.6,118.4 206.9,115.1 208.1,111.9 209.4,108.8 210.6,105.8 211.9,103.0 213.1,100.2 214.4,97.5 215.6,95.0 216.8,92.5 218.1,90.1 219.3,87.8 220.6,85.6 221.8,83.4 223.1,81.4 224.3,79.4 225.6,77.4 226.8,75.6 228.0,73.8 229.3,72.1 230.5,70.4 231.8,68.8 233.0,67.3 234.3,65.8 235.5,64.4 236.8,63.0 236.8,63.0 238.0,67.0 239.3,70.8 240.5,74.5 241.7,78.1 243.0,81.6 244.2,84.9 245.5,88.1 246.7,91.2 248.0,94.2 249.2,97.0 250.5,99.8 251.7,102.5 253.0,105.0 254.2,107.5 255.4,109.9 256.7,112.2 257.9,114.4 259.2,116.6 260.4,118.6 261.7,120.6 262.9,122.6 264.2,124.4 265.4,126.2 266.6,127.9 267.9,129.6 269.1,131.2 270.4,132.7 271.6,134.2 272.9,135.6 274.1,137.0 274.1,137.0 275.4,133.0 276.6,129.2 277.9,125.5 279.1,121.9 280.3,118.4 281.6,115.1 282.8,111.9 284.1,108.8 285.3,105.8 286.6,103.0 287.8,100.2 289.1,97.5 290.3,95.0 291.5,92.5 292.8,90.1 294.0,87.8 295.3,85.6 296.5,83.4 297.8,81.4 299.0,79.4 300.3,77.4 301.5,75.6 302.8,73.8 304.0,72.1 305.2,70.4 306.5,68.8 307.7,67.3 309.0,65.8 310.2,64.4 311.5,63.0 311.5,63.0 312.7,67.0 314.0,70.8 315.2,74.5 316.5,78.1 317.7,81.6 318.9,84.9 320.2,88.1 321.4,91.2 322.7,94.2 323.9,97.0 325.2,99.8 326.4,102.5 327.7,105.0 328.9,107.5 330.1,109.9 331.4,112.2 332.6,114.4 333.9,116.6 335.1,118.6 336.4,120.6 337.6,122.6 338.9,124.4 340.1,126.2 341.4,127.9 342.6,129.6 343.8,131.2 345.1,132.7 346.3,134.2 347.6,135.6 348.8,137.0 348.8,137.0 350.0,133.3 351.1,129.8 352.3,126.3 353.4,123.0 354.6,119.8 355.7,116.7 356.8,113.7 358.0,110.8 359.1,108.0 360.3,105.2 361.4,102.6 362.6,100.1 363.7,97.6 364.9,95.2 366.0,93.0 367.2,90.7 368.3,88.6 369.4,86.5 370.6,84.5 371.7,82.6 372.9,80.7 374.0,78.9 375.2,77.1 376.3,75.4 377.5,73.8 378.6,72.2 379.8,70.7 380.9,69.2 382.1,67.8 383.2,66.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="50.0" y1="63.0" x2="390.0" y2="63.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="137.0" x2="390.0" y2="137.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="44.0" y="63.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">+βV</text>
+<text x="44.0" y="137.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">−βV</text>
+<text x="44.0" y="26.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">+V</text>
+<text x="44.0" y="174.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">−V</text>
+<text x="150.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">output</text>
+<text x="270.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">capacitor</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-comparators') AND cs.slug = 'main'), 'ad7-prec', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 200">
+<polygon points="90.0,50.0 90.0,110.0 141.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><text x="100.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text><text x="100.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="50.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">i</tspan></text>
+<line x1="60.0" y1="95.0" x2="90.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="141.0" y1="80.0" x2="166.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<polygon points="166.0,71.0 166.0,89.0 184.0,80.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.35" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="184.0" y1="70.0" x2="184.0" y2="90.0" stroke="#e5484d" stroke-width="2.6"/>
+<line x1="184.0" y1="80.0" x2="250.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="220.0" cy="80.0" r="3.5" fill="currentColor"/>
+<line x1="220.0" y1="80.0" x2="220.0" y2="26.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="26.0" x2="72.0" y2="26.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="72.0" y1="26.0" x2="72.0" y2="65.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="72.0" y1="65.0" x2="90.0" y2="65.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="220.0,90.0 214.0,94.2 226.0,98.3 214.0,102.5 226.0,106.7 214.0,110.8 226.0,115.0 214.0,119.2 226.0,123.3 214.0,127.5 226.0,131.7 214.0,135.8 220.0,140.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="220.0" y1="80.0" x2="220.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="142.0" x2="230.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/><line x1="214.0" y1="146.0" x2="226.0" y2="146.0" stroke="currentColor" stroke-width="1.6"/><line x1="218.0" y1="150.0" x2="222.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="236.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="264.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<line x1="310.0" y1="130.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="414.0" y1="130.0" x2="418.0" y2="130.0" stroke="currentColor" stroke-width="1.8"/><polygon points="426.0,130.0 418.0,133.6 418.0,126.4" fill="currentColor"/>
+<line x1="365.0" y1="160.0" x2="365.0" y2="34.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="365.0" y1="40.0" x2="365.0" y2="36.0" stroke="currentColor" stroke-width="1.8"/><polygon points="365.0,28.0 368.6,36.0 361.4,36.0" fill="currentColor"/>
+<polyline points="314.0,130.0 365.0,130.0 415.0,60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="365.0,130.0 385.0,130.0 422.0,78.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="434.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan dy="4" font-size="78%">i</tspan></text>
+<text x="378.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="368.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">red: diode alone</text>
+<text x="150.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">the diode is inside the loop</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-chapter-summary'), 1, 'Chapter 7 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A huge gain is useless alone. With **negative feedback** the op-amp keeps its two inputs equal.
+2. So: no input current, $v_+ = v_-$. Every linear circuit follows from these two.
+3. Resistors: amplify, add, subtract. A capacitor: integrate, differentiate, filter.
+4. **Positive feedback** in step: a sine oscillator. Snapping: a Schmitt trigger, square and triangle waves.
+
+![The chapter as one map](fig:ad7-map)
+
+### Formulas
+
+```formula
+- Inverting $-R_f/R_1$, $R_{in} = R_1$. Non-inverting $1 + R_f/R_1$, $R_{in} = \infty$.
+- Difference $\dfrac{R_2}{R_1}(v_2 - v_1)$. Instrumentation $1 + \dfrac{2R}{R_G}$.
+- Finite gain: ideal ÷ $\left(1 + \dfrac{1 + R_f/R_1}A\right)$. Slew rate: $f = \dfrac{SR}{2\pi V_p}$.
+- Integrator $-\dfrac1{RC}\int v_i\,dt$. Differentiator $-RC\,\dfrac{dv_i}{dt}$. All-pass $\dfrac{1 - sRC}{1 + sRC}$.
+- Low-pass $f_c = \dfrac1{2\pi R_fC}$. Wien $\dfrac1{2\pi RC}$, gain 3. Phase shift $\dfrac1{2\pi\sqrt6RC}$, gain 29.
+- Time $= \tau\ln\dfrac{\text{start distance}}{\text{end distance}}$. Astable $T = 2RC\ln\dfrac{1 + \beta}{1 - \beta}$.
+- 555: $f = \dfrac{1.44}{(R_A + 2R_B)C}$, monostable $1.1RC$.
+```
+
+### Traps
+
+```watchout
+- Virtual short in a comparator: no.
+- Feedback to + with an inverter in the loop is negative.
+- Answer above the supply: the answer is the rail.
+- Integrator with dc runs to the rail.
+- $C$ in the feedback is not always a low-pass: test the two ends.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-chapter-summary') AND cs.slug = 'main'), 'ad7-map', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 250">
+<rect x="130.0" y="8.0" width="200.0" height="38.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">op-amp: huge gain</text>
+<line x1="180.0" y1="47.0" x2="117.5" y2="71.1" stroke="currentColor" stroke-width="1.8"/><polygon points="110.0,74.0 116.2,67.8 118.8,74.5" fill="currentColor"/>
+<line x1="280.0" y1="47.0" x2="342.5" y2="71.1" stroke="currentColor" stroke-width="1.8"/><polygon points="350.0,74.0 341.2,74.5 343.8,67.8" fill="currentColor"/>
+<rect x="10.0" y="76.0" width="200.0" height="42.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="88.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative feedback</text><text x="110.0" y="105.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v₊ = v₋, no input current</text>
+<rect x="250.0" y="76.0" width="200.0" height="42.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="350.0" y="88.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive feedback</text><text x="350.0" y="105.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">it swings or it snaps</text>
+<rect x="10.0" y="148.0" width="96.0" height="44.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="58.0" y="161.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R only</text><text x="58.0" y="178.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+ − ×</text>
+<line x1="80.0" y1="119.0" x2="63.1" y2="139.8" stroke="currentColor" stroke-width="1.8"/><polygon points="58.0,146.0 60.3,137.5 65.8,142.1" fill="currentColor"/>
+<rect x="116.0" y="148.0" width="96.0" height="44.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="164.0" y="161.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">with C</text><text x="164.0" y="178.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∫, d/dt, filter</text>
+<line x1="140.0" y1="119.0" x2="158.7" y2="140.0" stroke="currentColor" stroke-width="1.8"/><polygon points="164.0,146.0 156.0,142.4 161.4,137.6" fill="currentColor"/>
+<rect x="250.0" y="148.0" width="96.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="298.0" y="161.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in step</text><text x="298.0" y="178.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Wien: sine</text>
+<line x1="320.0" y1="119.0" x2="303.1" y2="139.8" stroke="currentColor" stroke-width="1.8"/><polygon points="298.0,146.0 300.3,137.5 305.8,142.1" fill="currentColor"/>
+<rect x="354.0" y="148.0" width="96.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="402.0" y="161.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">snaps</text><text x="402.0" y="178.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Schmitt, 555</text>
+<line x1="380.0" y1="119.0" x2="396.9" y2="139.8" stroke="currentColor" stroke-width="1.8"/><polygon points="402.0,146.0 394.2,142.1 399.7,137.5" fill="currentColor"/>
+<text x="230.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">first question for every circuit: where does the feedback go?</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';

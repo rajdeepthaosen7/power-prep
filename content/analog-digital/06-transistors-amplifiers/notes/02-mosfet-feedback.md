@@ -22,9 +22,9 @@ The gate is one plate of a capacitor. **No current flows into it** (except for c
 
 ### The current: derive it once
 
-Let $V(x)$ be the voltage in the channel at the place $x$: 0 at the source, $V_{DS}$ at the drain. The charge that the gate holds at $x$ depends on what is above the threshold **there**:
+Let $V(x)$ be the voltage in the channel at the place $x$: 0 at the source, $V_{DS}$ at the drain. The charge for each metre that the gate holds at $x$ depends on what is above the threshold **there**:
 
-$$q(x) = C_{ox}W\,[V_{GS} - V_{TH} - V(x)] \quad\text{for each metre}$$
+$$q(x) = C_{ox}W\,[V_{GS} - V_{TH} - V(x)]$$
 
 Current = charge for each metre × speed, and speed = mobility × field = $\mu\dfrac{dV}{dx}$. So $I_D\,dx = \mu C_{ox}W[V_{GS} - V_{TH} - V]\,dV$. The current is the same everywhere. Add up from source to drain (length $L$):
 
@@ -111,7 +111,8 @@ $+Q - Q$
 
 As with the BJT, look only at the wiggles. The slope of the square law:
 
-$$g_m = \frac{dI_D}{dV_{GS}} = k(V_{GS} - V_{TH}) = \sqrt{2kI_D} = \frac{2I_D}{V_{GS} - V_{TH}}$$
+$$g_m = \frac{dI_D}{dV_{GS}} = k(V_{GS} - V_{TH})$$
+$$g_m = \sqrt{2kI_D} = \frac{2I_D}{V_{GS} - V_{TH}}$$
 
 The model is even simpler than before: the gate is **open** ($r_\pi = \infty$), and a current source $g_mv_{gs}$ lies from drain to source. In reality the flat part rises a little, so a large resistance $r_{ds}$ lies parallel to the source.
 

@@ -32,7 +32,9 @@ So the share that arrives is $\alpha\approx0.99$. The collector current is 99 pa
 
 ```formula
 $$I_E = I_C + I_B$$
-$$\alpha = \frac{I_C}{I_E}, \qquad \beta = \frac{I_C}{I_B} = \frac{\alpha}{1 - \alpha}, \qquad \alpha = \frac{\beta}{1 + \beta}$$
+$$\alpha = \frac{I_C}{I_E}$$
+$$\beta = \frac{I_C}{I_B} = \frac{\alpha}{1 - \alpha}$$
+$$\alpha = \frac{\beta}{1 + \beta}$$
 $$I_E = (\beta + 1)I_B$$
 ```
 
@@ -166,7 +168,9 @@ Suppose $I_C$ rises for some reason. Then the drop over $R_E$ rises and lifts th
 
 To hold the base voltage, use a **voltage divider**. If the divider current is much larger than $I_B$:
 
-$$V_B = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad V_E = V_B - 0.7, \qquad I_E = \frac{V_E}{R_E}$$
+$$V_B = V_{CC}\frac{R_2}{R_1 + R_2}$$
+$$V_E = V_B - 0.7$$
+$$I_E = \frac{V_E}{R_E}$$
 
 $\beta$ does not appear at all! If the divider is weak, use its Thevenin source and the formula above.
 
