@@ -62,6 +62,7 @@ chapters:
       - {slug: ef4-faraday, name: "Faraday's law and induced emf", note: 01-faraday.md}
       - {slug: ef4-maxwell, name: "Displacement current and Maxwell's equations", note: 02-maxwell.md}
       - {slug: ef4-waves, name: "Electromagnetic waves and skin effect", note: 03-waves.md}
+      - {slug: ef4-chapter-summary, name: "Chapter 4 at a glance", note: 04-chapter-summary.md}
     name: Time-varying fields and Maxwell's equations
     sort: 4
     description: Faraday's law and induced emf, displacement current, Maxwell's equations in point and integral form, continuity equation.
