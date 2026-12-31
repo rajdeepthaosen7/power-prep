@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 280">
+<line x1="60.0" y1="24.0" x2="220.0" y2="24.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="234.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">CC</tspan></text>
+<line x1="80.0" y1="24.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="80.0,40.0 74.0,45.0 86.0,50.0 74.0,55.0 86.0,60.0 74.0,65.0 86.0,70.0 74.0,75.0 86.0,80.0 74.0,85.0 86.0,90.0 74.0,95.0 80.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="62.0" y="70.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="80.0" y1="100.0" x2="80.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="80.0" cy="130.0" r="3.5" fill="currentColor"/>
+<polyline points="80.0,160.0 74.0,165.0 86.0,170.0 74.0,175.0 86.0,180.0 74.0,185.0 86.0,190.0 74.0,195.0 86.0,200.0 74.0,205.0 86.0,210.0 74.0,215.0 80.0,220.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="62.0" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="80.0" y1="220.0" x2="80.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="240.0" x2="90.0" y2="240.0" stroke="currentColor" stroke-width="2.2"/><line x1="74.0" y1="244.0" x2="86.0" y2="244.0" stroke="currentColor" stroke-width="1.6"/><line x1="78.0" y1="248.0" x2="82.0" y2="248.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="80.0" y1="130.0" x2="164.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="114.0" x2="180.0" y2="146.0" stroke="currentColor" stroke-width="3"/><line x1="164.0" y1="130.0" x2="180.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/><line x1="180.0" y1="122.0" x2="200.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/><line x1="200.0" y1="108.0" x2="200.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="180.0" y1="138.0" x2="194.3" y2="148.0" stroke="currentColor" stroke-width="1.6"/><polygon points="200.0,152.0 192.5,150.6 196.1,145.4" fill="currentColor"/><line x1="200.0" y1="152.0" x2="200.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="100.0" x2="200.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="200.0,34.0 194.0,38.7 206.0,43.3 194.0,48.0 206.0,52.7 194.0,57.3 206.0,62.0 194.0,66.7 206.0,71.3 194.0,76.0 206.0,80.7 194.0,85.3 200.0,90.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="200.0" y1="24.0" x2="200.0" y2="34.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="216.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">C</tspan></text>
+<polyline points="200.0,164.0 194.0,168.7 206.0,173.3 194.0,178.0 206.0,182.7 194.0,187.3 206.0,192.0 194.0,196.7 206.0,201.3 194.0,206.0 206.0,210.7 194.0,215.3 200.0,220.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="220.0" x2="200.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="240.0" x2="210.0" y2="240.0" stroke="currentColor" stroke-width="2.2"/><line x1="194.0" y1="244.0" x2="206.0" y2="244.0" stroke="currentColor" stroke-width="1.6"/><line x1="198.0" y1="248.0" x2="202.0" y2="248.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="216.0" y="192.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">E</tspan></text>
+<text x="122.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">held</text>
+<text x="270.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I<tspan dy="4" font-size="78%">C</tspan><tspan dy="-4"> rises</tspan></text><text x="270.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ emitter rises</text><text x="270.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ V<tspan dy="4" font-size="78%">BE</tspan><tspan dy="-4"> falls</tspan></text><text x="270.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ I<tspan dy="4" font-size="78%">C</tspan><tspan dy="-4"> falls back</tspan></text>
+</svg>

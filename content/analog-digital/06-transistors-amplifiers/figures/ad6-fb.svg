@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="24.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">x<tspan dy="4" font-size="78%">i</tspan></text>
+<line x1="40.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="98.0,60.0 90.0,63.6 90.0,56.4" fill="currentColor"/>
+<circle cx="112.0" cy="60.0" r="13.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="112.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Σ</text>
+<text x="94.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="126.0" y="84.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<line x1="126.0" y1="60.0" x2="168.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="176.0,60.0 168.0,63.6 168.0,56.4" fill="currentColor"/>
+<text x="150.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">d</tspan></text>
+<rect x="178.0" y="38.0" width="90.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="223.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="268.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="60.0" x2="382.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="390.0,60.0 382.0,63.6 382.0,56.4" fill="currentColor"/>
+<text x="410.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">x<tspan dy="4" font-size="78%">o</tspan></text>
+<circle cx="330.0" cy="60.0" r="3.5" fill="currentColor"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="330.0" y1="134.0" x2="278.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/><polygon points="270.0,134.0 278.0,130.4 278.0,137.6" fill="currentColor"/>
+<rect x="178.0" y="112.0" width="90.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="223.0" y="134.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β</text>
+<line x1="178.0" y1="134.0" x2="112.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="134.0" x2="112.0" y2="83.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="112.0,75.0 115.6,83.0 108.4,83.0" fill="#e5484d"/>
+<text x="94.0" y="116.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">βx<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="220.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">the amplifier works only on the difference</text>
+</svg>
