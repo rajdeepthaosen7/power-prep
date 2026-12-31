@@ -16162,18 +16162,29 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', '**Answer: (B) 0.24.**
 
 ### The idea
-The answer to an impulse, taken to $s$, **is** the transfer function. DC gain: put $s = 0$.
+Hit a system with a very short, sharp blow (an impulse), and it answers with its own natural sound, the **impulse response** $g(t)$. Its Laplace transform is the **transfer function** $G(s)$.
+
+The **dc gain** says how much the system amplifies a constant input. For a constant nothing oscillates, so $s = 0$:
+
+```formula
+$$\text{dc gain} = G(0)$$
+```
+
+Two transforms are needed. The factor $e^{-2t}$ only replaces $s$ by $s + 2$:
+$$e^{-at}\sin\omega t \to \frac{\omega}{(s+a)^2 + \omega^2} \qquad e^{-at}\cos\omega t \to \frac{s+a}{(s+a)^2 + \omega^2}$$
 
 ### This question, step by step
-1. $G = \dfrac{5+(s+2)}{(s+2)^2+25}$
-2. $G(0) = \dfrac{7}{29} = 0.24$. Option **(B)**.
+1. $a = 2$ and $\omega = 5$. Add both: $G(s) = \dfrac{5 + (s + 2)}{(s+2)^2 + 25}$.
+2. Put $s = 0$: $G(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29}$.
+3. $7/28$ would be 0.25, so it is a little less: **0.24**, option **(B)**.
 
 ### Why not the others
-- **(C) 0.28** $= \dfrac{7}{25}$ forgets the $2^2$. The great trap.
-- **(A)** only the sine or cosine. **(D)** the value at $t = 0$.
+- **(C) 0.28** is $7/25$: the 4 below was forgotten. This is the main trap.
+- **(A) 0.20** is $5/25$.
+- **(D) 1.00** is $g(0) = \sin0 + \cos0$, the response at the time zero. But $s = 0$ and $t = 0$ are different things.
 
 ```remember
-**DC gain = area under the impulse response.**
+dc gain: $s = 0$. It is also the **area** under the impulse response.
 ```
 ', 'READY', 'NAT', 0.23, 0.25, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16181,18 +16192,29 @@ The answer to an impulse, taken to $s$, **is** the transfer function. DC gain: p
 ', solution_md = '**Answer: (B) 0.24.**
 
 ### The idea
-The answer to an impulse, taken to $s$, **is** the transfer function. DC gain: put $s = 0$.
+Hit a system with a very short, sharp blow (an impulse), and it answers with its own natural sound, the **impulse response** $g(t)$. Its Laplace transform is the **transfer function** $G(s)$.
+
+The **dc gain** says how much the system amplifies a constant input. For a constant nothing oscillates, so $s = 0$:
+
+```formula
+$$\text{dc gain} = G(0)$$
+```
+
+Two transforms are needed. The factor $e^{-2t}$ only replaces $s$ by $s + 2$:
+$$e^{-at}\sin\omega t \to \frac{\omega}{(s+a)^2 + \omega^2} \qquad e^{-at}\cos\omega t \to \frac{s+a}{(s+a)^2 + \omega^2}$$
 
 ### This question, step by step
-1. $G = \dfrac{5+(s+2)}{(s+2)^2+25}$
-2. $G(0) = \dfrac{7}{29} = 0.24$. Option **(B)**.
+1. $a = 2$ and $\omega = 5$. Add both: $G(s) = \dfrac{5 + (s + 2)}{(s+2)^2 + 25}$.
+2. Put $s = 0$: $G(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29}$.
+3. $7/28$ would be 0.25, so it is a little less: **0.24**, option **(B)**.
 
 ### Why not the others
-- **(C) 0.28** $= \dfrac{7}{25}$ forgets the $2^2$. The great trap.
-- **(A)** only the sine or cosine. **(D)** the value at $t = 0$.
+- **(C) 0.28** is $7/25$: the 4 below was forgotten. This is the main trap.
+- **(A) 0.20** is $5/25$.
+- **(D) 1.00** is $g(0) = \sin0 + \cos0$, the response at the time zero. But $s = 0$ and $t = 0$ are different things.
 
 ```remember
-**DC gain = area under the impulse response.**
+dc gain: $s = 0$. It is also the **area** under the impulse response.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.23, nat_max = 0.25, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17246,19 +17268,27 @@ See: $E$ and the feedback signal must add up to $R$. $\dfrac{1}{1+GH} + \dfrac{G
 ', '**Answer: (B) $\dfrac{3s + 2}{s - 1}$.**
 
 ### The idea
-When it is tangled: one equation for each summing point. And look at each **sign**: here the feedback is plus.
+When a diagram is tangled, do not try to redraw it. Write **one equation for each summing point**: what comes out is the sum of what goes in, each with its sign. Then remove the inner variable, as with ordinary equations.
 
 ### This question, step by step
-1. $x = 2R+Y$
-2. $Y = \dfrac xs+3R$
-3. $sY = 2R+Y+3sR\Rightarrow Y(s-1) = (3s+2)R$. Option **(B)**.
+Call the output of the first summing point $x$.
+
+1. First summing point: $2R$ comes in with plus. $Y$ comes back through the block 1, also with **plus**. So $x = 2R + Y$.
+2. Second summing point: $x$ comes through $\frac1s$, and $3R$ comes directly. So $Y = \dfrac xs + 3R$.
+3. Put the first into the second: $Y = \dfrac{2R + Y}{s} + 3R$.
+4. Multiply by $s$: $sY = 2R + Y + 3sR$.
+5. All $Y$ to the left: $Y(s - 1) = R\,(3s + 2)$.
+6. $\dfrac YR = \dfrac{3s + 2}{s - 1}$, option **(B)**.
 
 ### Why not the others
-- **(D)** $s+1$: feedback taken as minus by habit. The great trap.
-- **(A)** 2 and 3 exchanged. **(C)** upside down.
+- **(D)** $\dfrac{3s+2}{s+1}$ takes the feedback as negative, out of habit. This is the main trap. Always read the sign at the summing point.
+- **(A)** exchanges the 2 and the 3. The branch that goes **through** the integrator is the 2, so it does not get an $s$.
+- **(C)** is upside down.
+
+The pole lies at $s = +1$. So this system runs away: positive feedback around an integrator is unstable.
 
 ```remember
-**Plus feedback → 1 − loop.** Pole at +1: unstable.
+One equation for each summing point. **Read the sign** before anything else.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17268,19 +17298,27 @@ When it is tangled: one equation for each summing point. And look at each **sign
 ', solution_md = '**Answer: (B) $\dfrac{3s + 2}{s - 1}$.**
 
 ### The idea
-When it is tangled: one equation for each summing point. And look at each **sign**: here the feedback is plus.
+When a diagram is tangled, do not try to redraw it. Write **one equation for each summing point**: what comes out is the sum of what goes in, each with its sign. Then remove the inner variable, as with ordinary equations.
 
 ### This question, step by step
-1. $x = 2R+Y$
-2. $Y = \dfrac xs+3R$
-3. $sY = 2R+Y+3sR\Rightarrow Y(s-1) = (3s+2)R$. Option **(B)**.
+Call the output of the first summing point $x$.
+
+1. First summing point: $2R$ comes in with plus. $Y$ comes back through the block 1, also with **plus**. So $x = 2R + Y$.
+2. Second summing point: $x$ comes through $\frac1s$, and $3R$ comes directly. So $Y = \dfrac xs + 3R$.
+3. Put the first into the second: $Y = \dfrac{2R + Y}{s} + 3R$.
+4. Multiply by $s$: $sY = 2R + Y + 3sR$.
+5. All $Y$ to the left: $Y(s - 1) = R\,(3s + 2)$.
+6. $\dfrac YR = \dfrac{3s + 2}{s - 1}$, option **(B)**.
 
 ### Why not the others
-- **(D)** $s+1$: feedback taken as minus by habit. The great trap.
-- **(A)** 2 and 3 exchanged. **(C)** upside down.
+- **(D)** $\dfrac{3s+2}{s+1}$ takes the feedback as negative, out of habit. This is the main trap. Always read the sign at the summing point.
+- **(A)** exchanges the 2 and the 3. The branch that goes **through** the integrator is the 2, so it does not get an $s$.
+- **(C)** is upside down.
+
+The pole lies at $s = +1$. So this system runs away: positive feedback around an integrator is unstable.
 
 ```remember
-**Plus feedback → 1 − loop.** Pole at +1: unstable.
+One equation for each summing point. **Read the sign** before anything else.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17352,19 +17390,28 @@ When it is tangled: one equation for each summing point. And look at each **sign
 ', '**Answer: (D) $-\dfrac{G(s)}{1 - 2G(s)}$.**
 
 ### The idea
-Again: an equation for each summing point, signs exactly as drawn.
+When a diagram is tangled, do not try to redraw it. Write **one equation for each summing point**: what comes out is the sum of what goes in, each with its sign. Then remove the inner variable, as with ordinary equations.
 
 ### This question, step by step
-1. $e_1 = R-C$
-2. $e_2 = -e_1+C = -R+2C$
-3. $C = Ge_2 = -GR+2GC\Rightarrow\dfrac CR = \dfrac{-G}{1-2G}$. Option **(D)**.
+Call the output of the first summing point $e_1$ and of the second $e_2$.
+
+1. First point: $R$ with plus, $C$ with minus: $e_1 = R - C$.
+2. Second point: $e_1$ with **minus**, $C$ with plus: $e_2 = -e_1 + C$.
+3. The block: $C = G\,e_2$.
+4. Put step 1 into step 2: $e_2 = -(R - C) + C = -R + 2C$.
+5. So $C = G(-R + 2C) = -GR + 2GC$.
+6. All $C$ to the left: $C(1 - 2G) = -GR$.
+7. $\dfrac CR = -\dfrac{G}{1 - 2G}$, option **(D)**.
 
 ### Why not the others
-- **(C)** loses the minus in front. The great trap.
-- **(A)**, **(B)** take the feedback as minus: but minus times minus is plus.
+- **(B)** has the right sign in front, but $1 + 2G$ below. The first feedback looks negative at its own summing point. But on the way it meets the second minus, and minus times minus is **plus**. This is the main trap.
+- **(C)** forgets the minus on the way of $R$.
+- **(A)** forgets both.
+
+A test: let $G$ be very large. Then $e_2$ must be nearly zero, so $C = R/2$. Option (D) gives $-G/(-2G) = \frac12$ ✓. Option (B) gives $-\frac12$ ✗.
 
 ```remember
-**Way from C back to G: over the first: (−)(−) = +; over the second: +.** Together $+2G$.
+Follow the signs **around the whole loop**. Two minus signs in a loop make positive feedback.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17374,19 +17421,28 @@ Again: an equation for each summing point, signs exactly as drawn.
 ', solution_md = '**Answer: (D) $-\dfrac{G(s)}{1 - 2G(s)}$.**
 
 ### The idea
-Again: an equation for each summing point, signs exactly as drawn.
+When a diagram is tangled, do not try to redraw it. Write **one equation for each summing point**: what comes out is the sum of what goes in, each with its sign. Then remove the inner variable, as with ordinary equations.
 
 ### This question, step by step
-1. $e_1 = R-C$
-2. $e_2 = -e_1+C = -R+2C$
-3. $C = Ge_2 = -GR+2GC\Rightarrow\dfrac CR = \dfrac{-G}{1-2G}$. Option **(D)**.
+Call the output of the first summing point $e_1$ and of the second $e_2$.
+
+1. First point: $R$ with plus, $C$ with minus: $e_1 = R - C$.
+2. Second point: $e_1$ with **minus**, $C$ with plus: $e_2 = -e_1 + C$.
+3. The block: $C = G\,e_2$.
+4. Put step 1 into step 2: $e_2 = -(R - C) + C = -R + 2C$.
+5. So $C = G(-R + 2C) = -GR + 2GC$.
+6. All $C$ to the left: $C(1 - 2G) = -GR$.
+7. $\dfrac CR = -\dfrac{G}{1 - 2G}$, option **(D)**.
 
 ### Why not the others
-- **(C)** loses the minus in front. The great trap.
-- **(A)**, **(B)** take the feedback as minus: but minus times minus is plus.
+- **(B)** has the right sign in front, but $1 + 2G$ below. The first feedback looks negative at its own summing point. But on the way it meets the second minus, and minus times minus is **plus**. This is the main trap.
+- **(C)** forgets the minus on the way of $R$.
+- **(A)** forgets both.
+
+A test: let $G$ be very large. Then $e_2$ must be nearly zero, so $C = R/2$. Option (D) gives $-G/(-2G) = \frac12$ ✓. Option (B) gives $-\frac12$ ✗.
 
 ```remember
-**Way from C back to G: over the first: (−)(−) = +; over the second: +.** Together $+2G$.
+Follow the signs **around the whole loop**. Two minus signs in a loop make positive feedback.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17444,17 +17500,26 @@ Again: an equation for each summing point, signs exactly as drawn.
 ', '**Answer: (B) $\dfrac{s^2 + s + 1}{s^2}$.**
 
 ### The idea
-No loop here, only three ways from in to out. They simply add.
+Look first for loops. Does any signal come back to an earlier point? Here not. All arrows run forward. So there is nothing to divide, and the ways only **add**. Blocks one after another **multiply**.
 
-### This question
-Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1. Sum: $\dfrac{1+s+s^2}{s^2}$. Option **(B)**.
+### This question, step by step
+How can $R$ reach the output $C$? There are three ways:
+
+1. Through both integrators: $\dfrac1s\times\dfrac1s = \dfrac{1}{s^2}$.
+2. Past the first one, then through the second: $\dfrac1s$.
+3. Directly to the last summing point: $1$.
+4. Add: $\dfrac CR = \dfrac{1}{s^2} + \dfrac1s + 1$.
+5. Common denominator $s^2$: $\dfrac{1 + s + s^2}{s^2}$, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the middle way. The great trap.
-- **(C)** looks like a loop. **(D)** wrong bottom.
+- **(A)** $\dfrac{s^2 + 1}{s^2}$ overlooks the middle way. This is the main trap: follow **every** line that starts at $R$.
+- **(C)** is upside down, with a denominator $s^2 + s + 1$. That would need a feedback loop, but there is none.
+- **(D)** divides by $s$ instead of $s^2$.
+
+A check without the diagram: two integrators give the denominator $s^2$, two poles at zero ✓.
 
 ```remember
-**No arrow backwards → no 1 + GH.** Just add the ways.
+No loop: **only add the paths**. The denominator comes only from the blocks themselves.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-72', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17464,17 +17529,26 @@ Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1.
 ', solution_md = '**Answer: (B) $\dfrac{s^2 + s + 1}{s^2}$.**
 
 ### The idea
-No loop here, only three ways from in to out. They simply add.
+Look first for loops. Does any signal come back to an earlier point? Here not. All arrows run forward. So there is nothing to divide, and the ways only **add**. Blocks one after another **multiply**.
 
-### This question
-Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1. Sum: $\dfrac{1+s+s^2}{s^2}$. Option **(B)**.
+### This question, step by step
+How can $R$ reach the output $C$? There are three ways:
+
+1. Through both integrators: $\dfrac1s\times\dfrac1s = \dfrac{1}{s^2}$.
+2. Past the first one, then through the second: $\dfrac1s$.
+3. Directly to the last summing point: $1$.
+4. Add: $\dfrac CR = \dfrac{1}{s^2} + \dfrac1s + 1$.
+5. Common denominator $s^2$: $\dfrac{1 + s + s^2}{s^2}$, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the middle way. The great trap.
-- **(C)** looks like a loop. **(D)** wrong bottom.
+- **(A)** $\dfrac{s^2 + 1}{s^2}$ overlooks the middle way. This is the main trap: follow **every** line that starts at $R$.
+- **(C)** is upside down, with a denominator $s^2 + s + 1$. That would need a feedback loop, but there is none.
+- **(D)** divides by $s$ instead of $s^2$.
+
+A check without the diagram: two integrators give the denominator $s^2$, two poles at zero ✓.
 
 ```remember
-**No arrow backwards → no 1 + GH.** Just add the ways.
+No loop: **only add the paths**. The denominator comes only from the blocks themselves.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17537,19 +17611,34 @@ Through two integrators: $\dfrac{1}{s^2}$. Through one: $\dfrac1s$. Straight: 1.
 ', '**Answer: (B) $\dfrac{1}{27\left(1 + \frac{s}{6}\right)\left(1 + \frac{s}{9}\right)}$.**
 
 ### The idea
-From inside to outside. An integrator with feedback $a$ becomes $\dfrac{1}{s+a}$. Then the outer loop.
+A **feedback loop** sends part of the output back to the input. With $G$ on the way forward and $H$ on the way back:
+
+```formula
+Negative feedback: $\dfrac{G}{1 + GH}$
+
+Positive feedback: $\dfrac{G}{1 - GH}$
+```
+
+Where does it come from? The output is $Y = G\,(R - HY)$. Bring all $Y$ to one side: $Y(1 + GH) = GR$.
+
+An integrator is $\frac1s$. With a feedback $a$ around it: $\dfrac{1/s}{1 + a/s} = \dfrac{1}{s + a}$. It is worth knowing by heart.
+
+Work from the **inside to the outside**: first the two small loops, then the large one.
 
 ### This question, step by step
-1. $\dfrac{1}{s+3}$, 2, $\dfrac{1}{s+12}$: forward $\dfrac{2}{(s+3)(s+12)}$
-2. Outer loop 9: $\dfrac{2}{s^2+15s+36+18} = \dfrac{2}{(s+6)(s+9)}$
-3. $= \dfrac{2}{54(1+\frac s6)(1+\frac s9)}$. Option **(B)**.
+1. First integrator with feedback 3: $\dfrac{1}{s + 3}$.
+2. Second integrator with feedback 12: $\dfrac{1}{s + 12}$.
+3. Between them a gain of 2. The way forward: $\dfrac{2}{(s + 3)(s + 12)}$.
+4. The large loop with feedback 9: the denominator grows by $2\times9 = 18$: $\dfrac{2}{(s+3)(s+12) + 18}$.
+5. Multiply out: $s^2 + 15s + 36 + 18 = s^2 + 15s + 54 = (s + 6)(s + 9)$.
+6. The options have the form $1 + \frac s6$. So take out $6\times9 = 54$: $\dfrac{2}{54\left(1 + \frac s6\right)\left(1 + \frac s9\right)}$. $\frac{2}{54} = \frac{1}{27}$: option **(B)**.
 
 ### Why not the others
-- **(A)** keeps the poles 3 and 12: forgets that feedback **moves** them. The great trap.
-- **(C)**, **(D)** half of each.
+- **(A)** has the poles 3 and 12: the outer loop was forgotten. This is the main trap.
+- **(C)** and **(D)** mix the right 9 with a wrong partner. Check: the poles must add up to 15 and multiply to 54.
 
 ```remember
-**DC check:** $\dfrac{2/36}{1+9\cdot2/36} = \dfrac1{27}$ ✓: strikes out (A) at once.
+Integrator with feedback $a$: $\dfrac{1}{s + a}$. **Inner loops first.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2003-77', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17559,19 +17648,34 @@ From inside to outside. An integrator with feedback $a$ becomes $\dfrac{1}{s+a}$
 ', solution_md = '**Answer: (B) $\dfrac{1}{27\left(1 + \frac{s}{6}\right)\left(1 + \frac{s}{9}\right)}$.**
 
 ### The idea
-From inside to outside. An integrator with feedback $a$ becomes $\dfrac{1}{s+a}$. Then the outer loop.
+A **feedback loop** sends part of the output back to the input. With $G$ on the way forward and $H$ on the way back:
+
+```formula
+Negative feedback: $\dfrac{G}{1 + GH}$
+
+Positive feedback: $\dfrac{G}{1 - GH}$
+```
+
+Where does it come from? The output is $Y = G\,(R - HY)$. Bring all $Y$ to one side: $Y(1 + GH) = GR$.
+
+An integrator is $\frac1s$. With a feedback $a$ around it: $\dfrac{1/s}{1 + a/s} = \dfrac{1}{s + a}$. It is worth knowing by heart.
+
+Work from the **inside to the outside**: first the two small loops, then the large one.
 
 ### This question, step by step
-1. $\dfrac{1}{s+3}$, 2, $\dfrac{1}{s+12}$: forward $\dfrac{2}{(s+3)(s+12)}$
-2. Outer loop 9: $\dfrac{2}{s^2+15s+36+18} = \dfrac{2}{(s+6)(s+9)}$
-3. $= \dfrac{2}{54(1+\frac s6)(1+\frac s9)}$. Option **(B)**.
+1. First integrator with feedback 3: $\dfrac{1}{s + 3}$.
+2. Second integrator with feedback 12: $\dfrac{1}{s + 12}$.
+3. Between them a gain of 2. The way forward: $\dfrac{2}{(s + 3)(s + 12)}$.
+4. The large loop with feedback 9: the denominator grows by $2\times9 = 18$: $\dfrac{2}{(s+3)(s+12) + 18}$.
+5. Multiply out: $s^2 + 15s + 36 + 18 = s^2 + 15s + 54 = (s + 6)(s + 9)$.
+6. The options have the form $1 + \frac s6$. So take out $6\times9 = 54$: $\dfrac{2}{54\left(1 + \frac s6\right)\left(1 + \frac s9\right)}$. $\frac{2}{54} = \frac{1}{27}$: option **(B)**.
 
 ### Why not the others
-- **(A)** keeps the poles 3 and 12: forgets that feedback **moves** them. The great trap.
-- **(C)**, **(D)** half of each.
+- **(A)** has the poles 3 and 12: the outer loop was forgotten. This is the main trap.
+- **(C)** and **(D)** mix the right 9 with a wrong partner. Check: the poles must add up to 15 and multiply to 54.
 
 ```remember
-**DC check:** $\dfrac{2/36}{1+9\cdot2/36} = \dfrac1{27}$ ✓: strikes out (A) at once.
+Integrator with feedback $a$: $\dfrac{1}{s + a}$. **Inner loops first.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2003-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18039,19 +18143,33 @@ Block diagram and signal flow graph do the same work. In the graph there is no s
 ', '**Answer: (A) $\dfrac{s + 1}{5s^2 + 6s + 2}$.**
 
 ### The idea
-From $n_2$ to $n_3$ there are **two** roads: $\frac1s$ and 1. So each path and each loop over this stretch exists twice. Take both roads as one: $\left(\dfrac1s+1\right)$.
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
 
 ### This question, step by step
-1. Forward: $\dfrac1s\cdot\dfrac{1+s}{s}$
-2. Loops: $-4\cdot\dfrac{1+s}{s}$ and $-2\cdot\dfrac{1+s}{s^2}$
-3. Times $s^2$: $\dfrac{s+1}{s^2+4s+4s^2+2+2s}$. Option **(A)**.
+Between $n_2$ and $n_3$ there are **two** branches side by side: $\frac1s$ and 1. So every path and loop that passes there exists twice. It is easiest to add them: together they are $\frac1s + 1$.
+
+1. Forward: $1\times\dfrac1s\times\left(\dfrac1s + 1\right)\times1 = \dfrac{1}{s^2} + \dfrac1s$.
+2. Loop from $n_3$ back to $n_2$: $-4\left(\dfrac1s + 1\right) = -\dfrac4s - 4$.
+3. Loop from $n_3$ back to $n_1$: $-2\times\dfrac1s\left(\dfrac1s + 1\right) = -\dfrac{2}{s^2} - \dfrac2s$.
+4. All loops touch each other: $\Delta = 1 + \dfrac4s + 4 + \dfrac{2}{s^2} + \dfrac2s = 5 + \dfrac6s + \dfrac{2}{s^2}$.
+5. The path touches all loops, so $\Delta_1 = 1$.
+6. Multiply top and bottom by $s^2$: $\dfrac{1 + s}{5s^2 + 6s + 2}$, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** forget the loop over the road 1 (it gives $4s^2$). The great trap.
-- **(D)** forgets the second forward path.
+- **(B)** has $s^2$ in place of $5s^2$: the loop $1\times(-4)$ over the plain branch was missed. This is the main trap.
+- **(D)** forgets the second forward path, so there is no $s$ on top.
+- **(C)** misses two loops.
 
 ```remember
-**Parallel branches first melt into one.**
+Two branches in parallel: **add them to one** first. Then nothing is forgotten.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2013-40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18061,19 +18179,33 @@ From $n_2$ to $n_3$ there are **two** roads: $\frac1s$ and 1. So each path and e
 ', solution_md = '**Answer: (A) $\dfrac{s + 1}{5s^2 + 6s + 2}$.**
 
 ### The idea
-From $n_2$ to $n_3$ there are **two** roads: $\frac1s$ and 1. So each path and each loop over this stretch exists twice. Take both roads as one: $\left(\dfrac1s+1\right)$.
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
 
 ### This question, step by step
-1. Forward: $\dfrac1s\cdot\dfrac{1+s}{s}$
-2. Loops: $-4\cdot\dfrac{1+s}{s}$ and $-2\cdot\dfrac{1+s}{s^2}$
-3. Times $s^2$: $\dfrac{s+1}{s^2+4s+4s^2+2+2s}$. Option **(A)**.
+Between $n_2$ and $n_3$ there are **two** branches side by side: $\frac1s$ and 1. So every path and loop that passes there exists twice. It is easiest to add them: together they are $\frac1s + 1$.
+
+1. Forward: $1\times\dfrac1s\times\left(\dfrac1s + 1\right)\times1 = \dfrac{1}{s^2} + \dfrac1s$.
+2. Loop from $n_3$ back to $n_2$: $-4\left(\dfrac1s + 1\right) = -\dfrac4s - 4$.
+3. Loop from $n_3$ back to $n_1$: $-2\times\dfrac1s\left(\dfrac1s + 1\right) = -\dfrac{2}{s^2} - \dfrac2s$.
+4. All loops touch each other: $\Delta = 1 + \dfrac4s + 4 + \dfrac{2}{s^2} + \dfrac2s = 5 + \dfrac6s + \dfrac{2}{s^2}$.
+5. The path touches all loops, so $\Delta_1 = 1$.
+6. Multiply top and bottom by $s^2$: $\dfrac{1 + s}{5s^2 + 6s + 2}$, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** forget the loop over the road 1 (it gives $4s^2$). The great trap.
-- **(D)** forgets the second forward path.
+- **(B)** has $s^2$ in place of $5s^2$: the loop $1\times(-4)$ over the plain branch was missed. This is the main trap.
+- **(D)** forgets the second forward path, so there is no $s$ on top.
+- **(C)** misses two loops.
 
 ```remember
-**Parallel branches first melt into one.**
+Two branches in parallel: **add them to one** first. Then nothing is forgotten.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2013-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18138,19 +18270,36 @@ Assuming, $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$, the input-output transfer functi
 ', '**Answer: (C) $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$.**
 
 ### The idea
-Two ways in: $h_0$ from the front, $h_1$ later. The second way does not touch the $a_1$ loop. Mason then multiplies it by (1 + that loop).
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
+
+This graph shows why $\Delta_k$ is needed: one path jumps over a loop and does not touch it.
 
 ### This question, step by step
-1. Below: $1+\dfrac{a_1}s+\dfrac{a_0}{s^2}$
-2. Above: $\dfrac{h_0}{s^2}+\dfrac{h_1}{s}\left(1+\dfrac{a_1}s\right)$
-3. Times $s^2$: $h_0+h_1s+h_1a_1 = b_1s+b_0$. Option **(C)**.
+1. First path, straight through: $P_1 = h_0\times\dfrac1s\times\dfrac1s = \dfrac{h_0}{s^2}$.
+2. Second path, by the branch $h_1$ to $n_4$, then through the last integrator: $P_2 = \dfrac{h_1}{s}$.
+3. Loops: $L_1 = -\dfrac{a_1}{s}$ over $n_1, n_2, n_3$, and $L_2 = -\dfrac{a_0}{s^2}$ over all nodes. They touch.
+4. $\Delta = 1 + \dfrac{a_1}{s} + \dfrac{a_0}{s^2}$.
+5. $P_1$ touches both loops: $\Delta_1 = 1$. $P_2$ uses only $n_4$ and $n_5$, so it does **not** touch $L_1$: $\Delta_2 = 1 + \dfrac{a_1}{s}$.
+6. Top, times $s^2$: $h_0 + h_1s\left(1 + \dfrac{a_1}{s}\right) = h_1s + h_0 + h_1a_1$.
+7. Put in $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$. The $b_1a_1$ cancels: $b_1s + b_0$.
+8. $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$, option **(C)**.
 
 ### Why not the others
-- **(A)** exchanges the indices. The great trap.
-- **(B)**, **(D)** $a$ above, $b$ below.
+The denominator throws out all others: the feedback values are the $a$''s, and $a_1$ belongs to **one** integrator, so to $s^1$.
+
+- **(A)** has $a_0$ and $a_1$ exchanged: the main trap.
+- **(B)** and **(D)** have the $b$''s below.
 
 ```remember
-**The strange $h_0 = b_0-b_1a_1$ is there just to cancel $h_1a_1$.** Good check.
+A path that **does not touch** a loop keeps that loop in its $\Delta_k$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18162,19 +18311,36 @@ Assuming, $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$, the input-output transfer functi
 ', solution_md = '**Answer: (C) $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$.**
 
 ### The idea
-Two ways in: $h_0$ from the front, $h_1$ later. The second way does not touch the $a_1$ loop. Mason then multiplies it by (1 + that loop).
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
+
+This graph shows why $\Delta_k$ is needed: one path jumps over a loop and does not touch it.
 
 ### This question, step by step
-1. Below: $1+\dfrac{a_1}s+\dfrac{a_0}{s^2}$
-2. Above: $\dfrac{h_0}{s^2}+\dfrac{h_1}{s}\left(1+\dfrac{a_1}s\right)$
-3. Times $s^2$: $h_0+h_1s+h_1a_1 = b_1s+b_0$. Option **(C)**.
+1. First path, straight through: $P_1 = h_0\times\dfrac1s\times\dfrac1s = \dfrac{h_0}{s^2}$.
+2. Second path, by the branch $h_1$ to $n_4$, then through the last integrator: $P_2 = \dfrac{h_1}{s}$.
+3. Loops: $L_1 = -\dfrac{a_1}{s}$ over $n_1, n_2, n_3$, and $L_2 = -\dfrac{a_0}{s^2}$ over all nodes. They touch.
+4. $\Delta = 1 + \dfrac{a_1}{s} + \dfrac{a_0}{s^2}$.
+5. $P_1$ touches both loops: $\Delta_1 = 1$. $P_2$ uses only $n_4$ and $n_5$, so it does **not** touch $L_1$: $\Delta_2 = 1 + \dfrac{a_1}{s}$.
+6. Top, times $s^2$: $h_0 + h_1s\left(1 + \dfrac{a_1}{s}\right) = h_1s + h_0 + h_1a_1$.
+7. Put in $h_1 = b_1$ and $h_0 = b_0 - b_1a_1$. The $b_1a_1$ cancels: $b_1s + b_0$.
+8. $G(s) = \dfrac{b_1s + b_0}{s^2 + a_1s + a_0}$, option **(C)**.
 
 ### Why not the others
-- **(A)** exchanges the indices. The great trap.
-- **(B)**, **(D)** $a$ above, $b$ below.
+The denominator throws out all others: the feedback values are the $a$''s, and $a_1$ belongs to **one** integrator, so to $s^1$.
+
+- **(A)** has $a_0$ and $a_1$ exchanged: the main trap.
+- **(B)** and **(D)** have the $b$''s below.
 
 ```remember
-**The strange $h_0 = b_0-b_1a_1$ is there just to cancel $h_1a_1$.** Good check.
+A path that **does not touch** a loop keeps that loop in its $\Delta_k$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18245,19 +18411,33 @@ Two ways in: $h_0$ from the front, $h_1$ later. The second way does not touch th
 ', '**Answer: (B) $\dfrac{G_2}{1 + G_1(1 + G_2)}$.**
 
 ### The idea
-Input at the middle ($n_3$). Forward from there is only $G_2$. The loops stay all, no matter where one enters.
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
+
+There are two inputs. The question sets $X_1 = 0$. So forget it, and take $X_2$, which enters at $n_3$, as the only input. The **loops stay** the same, whatever the input is.
 
 ### This question, step by step
-1. Path: $G_2$
-2. Loops: $-G_1$ and $-G_1G_2$, touching
-3. $\dfrac{G_2}{1+G_1+G_1G_2}$. Option **(B)**.
+1. The path from $n_3$ to $Y$: only $G_2$. So $P_1 = G_2$.
+2. First loop $n_1\to n_2\to n_3\to n_1$: $1\times G_1\times(-1) = -G_1$.
+3. Second loop $n_2\to n_3\to n_4\to n_2$: $G_1\times G_2\times(-1) = -G_1G_2$.
+4. Both loops contain $n_2$ and $n_3$, so they touch: $\Delta = 1 + G_1 + G_1G_2$.
+5. The path starts at $n_3$, which lies in both loops: $\Delta_1 = 1$.
+6. $\dfrac{Y}{X_2} = \dfrac{G_2}{1 + G_1 + G_1G_2} = \dfrac{G_2}{1 + G_1(1 + G_2)}$, option **(B)**.
 
 ### Why not the others
-- **(D)** forgets the loop $G_1$. The great trap.
-- **(A)**, **(C)** $G_1$ above: not on the way.
+- **(D)** misses the first loop. It does not lie on the way from $X_2$ to $Y$, but it still acts. This is the main trap.
+- **(A)** has $G_1$ and $G_2$ exchanged.
+- **(C)** has the wrong path **and** misses a loop. $G_1$ lies before $n_3$, so $X_2$ does not pass it.
 
 ```remember
-**The bottom belongs to the graph, the top to the chosen input and output.**
+Another input changes the **paths**, but never the loops. $\Delta$ belongs to the graph.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18267,19 +18447,33 @@ Input at the middle ($n_3$). Forward from there is only $G_2$. The loops stay al
 ', solution_md = '**Answer: (B) $\dfrac{G_2}{1 + G_1(1 + G_2)}$.**
 
 ### The idea
-Input at the middle ($n_3$). Forward from there is only $G_2$. The loops stay all, no matter where one enters.
+A signal flow graph can be read with **Mason''s formula**, without any reduction:
+
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta} \qquad \Delta = 1 - (\text{sum of all loops}) + (\text{products of two loops that do not touch}) - \dots$$
+```
+
+- $P_k$: a **forward path**, all gains from input to output multiplied. No node may be passed twice.
+- A **loop** runs from a node back to itself.
+- $\Delta_k$: what is left of $\Delta$ when you cross out every loop that **touches** path $k$.
+
+There are two inputs. The question sets $X_1 = 0$. So forget it, and take $X_2$, which enters at $n_3$, as the only input. The **loops stay** the same, whatever the input is.
 
 ### This question, step by step
-1. Path: $G_2$
-2. Loops: $-G_1$ and $-G_1G_2$, touching
-3. $\dfrac{G_2}{1+G_1+G_1G_2}$. Option **(B)**.
+1. The path from $n_3$ to $Y$: only $G_2$. So $P_1 = G_2$.
+2. First loop $n_1\to n_2\to n_3\to n_1$: $1\times G_1\times(-1) = -G_1$.
+3. Second loop $n_2\to n_3\to n_4\to n_2$: $G_1\times G_2\times(-1) = -G_1G_2$.
+4. Both loops contain $n_2$ and $n_3$, so they touch: $\Delta = 1 + G_1 + G_1G_2$.
+5. The path starts at $n_3$, which lies in both loops: $\Delta_1 = 1$.
+6. $\dfrac{Y}{X_2} = \dfrac{G_2}{1 + G_1 + G_1G_2} = \dfrac{G_2}{1 + G_1(1 + G_2)}$, option **(B)**.
 
 ### Why not the others
-- **(D)** forgets the loop $G_1$. The great trap.
-- **(A)**, **(C)** $G_1$ above: not on the way.
+- **(D)** misses the first loop. It does not lie on the way from $X_2$ to $Y$, but it still acts. This is the main trap.
+- **(A)** has $G_1$ and $G_2$ exchanged.
+- **(C)** has the wrong path **and** misses a loop. $G_1$ lies before $n_3$, so $X_2$ does not pass it.
 
 ```remember
-**The bottom belongs to the graph, the top to the chosen input and output.**
+Another input changes the **paths**, but never the loops. $\Delta$ belongs to the graph.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18527,18 +18721,42 @@ Same direction: add. One after the other: multiply. Loop: forward ÷ (1 − loop
 ', '**Answer: (A) 10 ± 1%.**
 
 ### The idea
-Feedback gives away gain and buys calm. Loop gain 9: the gain falls to a tenth, and so does its uncertainty.
+An amplifier alone is not very reliable: its gain changes with temperature and age. **Negative feedback** cures this. It compares the output with the input and corrects the error. The price is a smaller gain, the prize is a steady one.
+
+A **feedback loop** sends part of the output back to the input. With $G$ on the way forward and $H$ on the way back:
+
+```formula
+Negative feedback: $\dfrac{G}{1 + GH}$
+
+Positive feedback: $\dfrac{G}{1 - GH}$
+```
+
+Where does it come from? The output is $Y = G\,(R - HY)$. Bring all $Y$ to one side: $Y(1 + GH) = GR$.
+
+How strongly does a change of $G$ show in the result? Only with the fraction
+
+```formula
+$$\text{sensitivity} = \frac{1}{1 + GH}$$
+```
 
 ### This question, step by step
-1. $\dfrac{100}{1+9} = 10$
-2. $\dfrac{10\%}{10} = 1\%$. Option **(A)**.
+1. Loop gain: $GH = 100\times\dfrac{9}{100} = 9$.
+2. Overall gain: $\dfrac{100}{1 + 9} = 10$.
+3. Sensitivity: $\dfrac{1}{1 + 9} = 0.1$.
+4. The ±10% of the amplifier shrinks to $0.1\times10\% = $ **1%**.
+5. The gain is **10 ± 1%**, option **(A)**.
+
+### Check
+Take $G = 110$: $\dfrac{110}{1 + 9.9} = 10.09$. About 1% more ✓.
 
 ### Why not the others
-- **(D) ±10%** thinks the error stays. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 10 ± 10%** is the main trap: the uncertainty is simply passed on. That happens without feedback.
+- **(B)** and **(C)** would belong to loop gains of 4 and 1.
+
+If $GH$ is very large, the gain is just $1/H$. Then only the attenuator matters, made of two precise resistors.
 
 ```remember
-**Both ÷ (1+GH).** Test: $G = 110$: $\dfrac{110}{10.9} = 10.09$ ✓. The attenuator''s own error would pass on in full.
+Feedback divides **both** by $1 + GH$: the gain and its uncertainty.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18548,18 +18766,42 @@ Feedback gives away gain and buys calm. Loop gain 9: the gain falls to a tenth, 
 ', solution_md = '**Answer: (A) 10 ± 1%.**
 
 ### The idea
-Feedback gives away gain and buys calm. Loop gain 9: the gain falls to a tenth, and so does its uncertainty.
+An amplifier alone is not very reliable: its gain changes with temperature and age. **Negative feedback** cures this. It compares the output with the input and corrects the error. The price is a smaller gain, the prize is a steady one.
+
+A **feedback loop** sends part of the output back to the input. With $G$ on the way forward and $H$ on the way back:
+
+```formula
+Negative feedback: $\dfrac{G}{1 + GH}$
+
+Positive feedback: $\dfrac{G}{1 - GH}$
+```
+
+Where does it come from? The output is $Y = G\,(R - HY)$. Bring all $Y$ to one side: $Y(1 + GH) = GR$.
+
+How strongly does a change of $G$ show in the result? Only with the fraction
+
+```formula
+$$\text{sensitivity} = \frac{1}{1 + GH}$$
+```
 
 ### This question, step by step
-1. $\dfrac{100}{1+9} = 10$
-2. $\dfrac{10\%}{10} = 1\%$. Option **(A)**.
+1. Loop gain: $GH = 100\times\dfrac{9}{100} = 9$.
+2. Overall gain: $\dfrac{100}{1 + 9} = 10$.
+3. Sensitivity: $\dfrac{1}{1 + 9} = 0.1$.
+4. The ±10% of the amplifier shrinks to $0.1\times10\% = $ **1%**.
+5. The gain is **10 ± 1%**, option **(A)**.
+
+### Check
+Take $G = 110$: $\dfrac{110}{1 + 9.9} = 10.09$. About 1% more ✓.
 
 ### Why not the others
-- **(D) ±10%** thinks the error stays. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 10 ± 10%** is the main trap: the uncertainty is simply passed on. That happens without feedback.
+- **(B)** and **(C)** would belong to loop gains of 4 and 1.
+
+If $GH$ is very large, the gain is just $1/H$. Then only the attenuator matters, made of two precise resistors.
 
 ```remember
-**Both ÷ (1+GH).** Test: $G = 110$: $\dfrac{110}{10.9} = 10.09$ ✓. The attenuator''s own error would pass on in full.
+Feedback divides **both** by $1 + GH$: the gain and its uncertainty.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23351,18 +23593,30 @@ $\zeta = \dfrac{b}{2\sqrt c}$. **Two equal real roots = critical.** Start with t
 ', '**Answer: (B) Settling time of System 2 is more than that of System 1.**
 
 ### The idea
-How fast it dies is told by the **real part** alone: distance × cos of the angle.
+The poles tell everything about the swing. Draw the line from the origin to a pole:
+
+- its **length** is $\omega_n$,
+- its angle θ with the negative real axis gives the damping: $\zeta = \cos\theta$,
+- its distance from the vertical axis, $\sigma = \omega_n\cos\theta$, tells how fast the swing **dies**.
+
+```formula
+$$T_s \approx \frac{4}{\sigma} = \frac{4}{\omega_n\cos\theta}$$
+```
 
 ### This question, step by step
-1. System 1: $3\cos60° = 1.5$
-2. System 2: $1\cos70° = 0.34$. Slower. Option **(B)**.
+1. System 1: $\sigma = 3\cos60^\circ = 1.5$. $T_s = 4/1.5 = 2.7$ s.
+2. System 2: $\sigma = 1\times\cos70^\circ = 0.34$. $T_s = 4/0.34 = 11.7$ s.
+3. System 2 needs longer, option **(B)**.
 
 ### Why not the others
-- **(A)** turned round. **(C)** no.
-- **(D)** *not enough data*: the great trap: $\omega_n$ and θ are quite enough.
+- **(A)** is the wrong way round. Perhaps one thinks: larger $\omega_n$, more swinging, so longer. But a larger $\omega_n$ also makes it die sooner.
+- **(D)** is the main trap for the careful: "ζ is not given". It is, through the angle.
+- **(C)** would need equal σ.
+
+A picture: the further **left** a pole lies, the faster its part disappears.
 
 ```remember
-$T_s\approx\dfrac{4}{\text{real part}}$: 2.7 s and 11.7 s. Near the axis = lazy.
+Settling time: only the **real part** counts. The angle alone gives the overshoot.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23370,18 +23624,30 @@ $T_s\approx\dfrac{4}{\text{real part}}$: 2.7 s and 11.7 s. Near the axis = lazy.
 ', solution_md = '**Answer: (B) Settling time of System 2 is more than that of System 1.**
 
 ### The idea
-How fast it dies is told by the **real part** alone: distance × cos of the angle.
+The poles tell everything about the swing. Draw the line from the origin to a pole:
+
+- its **length** is $\omega_n$,
+- its angle θ with the negative real axis gives the damping: $\zeta = \cos\theta$,
+- its distance from the vertical axis, $\sigma = \omega_n\cos\theta$, tells how fast the swing **dies**.
+
+```formula
+$$T_s \approx \frac{4}{\sigma} = \frac{4}{\omega_n\cos\theta}$$
+```
 
 ### This question, step by step
-1. System 1: $3\cos60° = 1.5$
-2. System 2: $1\cos70° = 0.34$. Slower. Option **(B)**.
+1. System 1: $\sigma = 3\cos60^\circ = 1.5$. $T_s = 4/1.5 = 2.7$ s.
+2. System 2: $\sigma = 1\times\cos70^\circ = 0.34$. $T_s = 4/0.34 = 11.7$ s.
+3. System 2 needs longer, option **(B)**.
 
 ### Why not the others
-- **(A)** turned round. **(C)** no.
-- **(D)** *not enough data*: the great trap: $\omega_n$ and θ are quite enough.
+- **(A)** is the wrong way round. Perhaps one thinks: larger $\omega_n$, more swinging, so longer. But a larger $\omega_n$ also makes it die sooner.
+- **(D)** is the main trap for the careful: "ζ is not given". It is, through the angle.
+- **(C)** would need equal σ.
+
+A picture: the further **left** a pole lies, the faster its part disappears.
 
 ```remember
-$T_s\approx\dfrac{4}{\text{real part}}$: 2.7 s and 11.7 s. Near the axis = lazy.
+Settling time: only the **real part** counts. The angle alone gives the overshoot.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23852,17 +24118,25 @@ Step (0) and type 1: $1>0$ → zero. Option **(A)**.
 ', '**Answer: (C) $x = 2.4$.**
 
 ### The idea
-After a long time all is calm: nothing changes, so both derivatives are 0, and $e^{-2t}$ is gone too.
+"As $t \to \infty$" asks where the system comes to rest. At rest nothing changes: all derivatives are zero. So we need not solve the differential equation at all.
 
-### This question
-$5x = 12\Rightarrow x = 2.4$. Option **(C)**.
+But first one question: does it come to rest at all? Only if it is stable.
+
+### This question, step by step
+1. Stable? $s^2 + 6s + 5 = (s + 1)(s + 5)$. Both roots are negative ✓.
+2. Right side for $t \to \infty$: $e^{-2t} \to 0$, so 12 is left.
+3. Left side: $\dfrac{d^2x}{dt^2} = 0$ and $\dfrac{dx}{dt} = 0$. What is left is $5x$.
+4. $5x = 12$, so $x = $ **2.4**, option **(C)**.
 
 ### Why not the others
-- **(B) 2** divides by 6. The trap.
-- **(A)**, **(D)** no.
+- **(B) 2** is $12/6$: divided by the wrong coefficient. This is the main trap. The 6 stands with the derivative, which is zero.
+- **(A) 6** is $12/2$.
+- **(D) −2** has the wrong sign. A positive push gives a positive position.
+
+A picture: a spring with a constant load. The number 5 is the stiffness. In the end only the spring carries the load, the damper (6) does nothing any more.
 
 ```remember
-**First make sure it is stable** ($s^2+6s+5$: −1, −5 ✓). Then: derivatives to zero, done.
+Final value: set all **derivatives to zero**. But check stability first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23870,17 +24144,25 @@ $5x = 12\Rightarrow x = 2.4$. Option **(C)**.
 ', solution_md = '**Answer: (C) $x = 2.4$.**
 
 ### The idea
-After a long time all is calm: nothing changes, so both derivatives are 0, and $e^{-2t}$ is gone too.
+"As $t \to \infty$" asks where the system comes to rest. At rest nothing changes: all derivatives are zero. So we need not solve the differential equation at all.
 
-### This question
-$5x = 12\Rightarrow x = 2.4$. Option **(C)**.
+But first one question: does it come to rest at all? Only if it is stable.
+
+### This question, step by step
+1. Stable? $s^2 + 6s + 5 = (s + 1)(s + 5)$. Both roots are negative ✓.
+2. Right side for $t \to \infty$: $e^{-2t} \to 0$, so 12 is left.
+3. Left side: $\dfrac{d^2x}{dt^2} = 0$ and $\dfrac{dx}{dt} = 0$. What is left is $5x$.
+4. $5x = 12$, so $x = $ **2.4**, option **(C)**.
 
 ### Why not the others
-- **(B) 2** divides by 6. The trap.
-- **(A)**, **(D)** no.
+- **(B) 2** is $12/6$: divided by the wrong coefficient. This is the main trap. The 6 stands with the derivative, which is zero.
+- **(A) 6** is $12/2$.
+- **(D) −2** has the wrong sign. A positive push gives a positive position.
+
+A picture: a spring with a constant load. The number 5 is the stiffness. In the end only the spring carries the load, the damper (6) does nothing any more.
 
 ```remember
-**First make sure it is stable** ($s^2+6s+5$: −1, −5 ✓). Then: derivatives to zero, done.
+Final value: set all **derivatives to zero**. But check stability first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23978,17 +24260,26 @@ Option **(B)**.
 ', '**Answer: (C) $c(t-1)\,u(t-1)$.**
 
 ### The idea
-$e^{-s}$ is a waiting room of one second. The system does not care whether the input comes now or later: it gives the same answer, one second later.
+The block $e^{-s}$ is a pure **delay** of 1 second. Nothing else happens to the signal. And a time-invariant system does not care whether you start today or tomorrow: if the input comes 1 s later, the same output comes 1 s later.
 
-### This question
-Option **(C)**.
+```formula
+$$e^{-sT}F(s) \;\leftrightarrow\; f(t - T)\,u(t - T)$$
+```
+
+### This question, step by step
+1. New input: $r(t - 1)\,u(t - 1)$.
+2. New output: the old curve, moved 1 s to the right: $c(t - 1)\,u(t - 1)$. Option **(C)**.
+
+The factor $u(t - 1)$ says: before 1 s there is nothing.
 
 ### Why not the others
-- **(D)** only cuts off the first second, but does not shift. The great trap.
-- **(A)**, **(B)** treat $e^{-s}$ as a function of time.
+- **(D)** $c(t)\,u(t - 1)$ is the main trap. It does not move the curve. It only cuts off its first second. The rest stays where it was.
+- **(A)** and **(B)** have $e^t$ in the denominator. They mix up $e^{-s}$, which is a sign in the **s** domain, with a function of time. Such expressions never come from a delay.
+
+A picture: a film that starts one hour later (C). Or you come one hour late to the film (D).
 
 ```remember
-**Shifted: $t-1$ in both places.**
+Delay: $t$ changes **inside** $c$, too. $c(t)\,u(t - 1)$ is only a cut.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23996,17 +24287,26 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) $c(t-1)\,u(t-1)$.**
 
 ### The idea
-$e^{-s}$ is a waiting room of one second. The system does not care whether the input comes now or later: it gives the same answer, one second later.
+The block $e^{-s}$ is a pure **delay** of 1 second. Nothing else happens to the signal. And a time-invariant system does not care whether you start today or tomorrow: if the input comes 1 s later, the same output comes 1 s later.
 
-### This question
-Option **(C)**.
+```formula
+$$e^{-sT}F(s) \;\leftrightarrow\; f(t - T)\,u(t - T)$$
+```
+
+### This question, step by step
+1. New input: $r(t - 1)\,u(t - 1)$.
+2. New output: the old curve, moved 1 s to the right: $c(t - 1)\,u(t - 1)$. Option **(C)**.
+
+The factor $u(t - 1)$ says: before 1 s there is nothing.
 
 ### Why not the others
-- **(D)** only cuts off the first second, but does not shift. The great trap.
-- **(A)**, **(B)** treat $e^{-s}$ as a function of time.
+- **(D)** $c(t)\,u(t - 1)$ is the main trap. It does not move the curve. It only cuts off its first second. The rest stays where it was.
+- **(A)** and **(B)** have $e^t$ in the denominator. They mix up $e^{-s}$, which is a sign in the **s** domain, with a function of time. Such expressions never come from a delay.
+
+A picture: a film that starts one hour later (C). Or you come one hour late to the film (D).
 
 ```remember
-**Shifted: $t-1$ in both places.**
+Delay: $t$ changes **inside** $c$, too. $c(t)\,u(t - 1)$ is only a cut.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

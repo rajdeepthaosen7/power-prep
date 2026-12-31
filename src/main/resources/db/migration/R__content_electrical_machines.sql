@@ -21412,18 +21412,39 @@ The current in the inductor is
 ', '**Answer: (D) 2.28 A.**
 
 ### The idea
-Iron is neglected: all the reluctance is in the 1 mm of air. Then $L$, then $X$, then Ohm.
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+Here the iron is neglected, so only the 1 mm of air counts. The **inductance** says how much flux linkage one ampere makes. The more turns, the more ampere-turns push **and** the more turns feel the flux. That is why $N$ is squared:
+
+```formula
+$$L = \frac{N^2}{S} = \frac{\mu_0N^2A}{l_g} \qquad I = \frac{V}{2\pi fL}$$
+```
 
 ### This question, step by step
-1. $L = \dfrac{\mu_0N^2A}{l_g} = \dfrac{4\pi\times10^{-7}\cdot160000\cdot16\times10^{-4}}{10^{-3}} = 0.32$ H
-2. $X = 314\cdot0.32 = 101\ \Omega$
-3. $\dfrac{230}{101} = 2.28$ A. Option **(D)**.
+1. Units: $A = 16\times10^{-4}$ m², $l_g = 10^{-3}$ m, $N^2 = 1.6\times10^5$.
+2. $\mu_0N^2A = 4\pi\times10^{-7}\times1.6\times10^5\times16\times10^{-4} = 3.217\times10^{-4}$.
+3. $L = 3.217\times10^{-4}/10^{-3} = 0.3217$ H.
+4. $X = 314.16\times0.3217 = 101$ Ω.
+5. $I = 230/101 = $ **2.28 A**, option **(D)**.
 
 ### Why not the others
-**(C)** double, **(B)** four, **(A)** eight times: a factor 2 lost somewhere. The trap: cm² to m² and N².
+The other options are 2, 4 and 8 times larger:
+
+- **(C) 4.56** comes from half the inductance, for example with a factor $\frac12$ that belongs to the **energy** $\frac12LI^2$. This is the main trap.
+- **(B) 9.04** and **(A) 18.08** contain further slips of this kind.
+
+### Check
+230 V over about 100 Ω must give about 2.3 A ✓. Such a rough estimate is enough to choose.
 
 ```remember
-**1 mm of air weighs more than half a metre of iron.**
+Air gap: $L = \mu_0N^2A/l_g$. A larger gap means a **smaller** $L$ and a larger current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-76', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21433,18 +21454,39 @@ The current in the inductor is
 ', solution_md = '**Answer: (D) 2.28 A.**
 
 ### The idea
-Iron is neglected: all the reluctance is in the 1 mm of air. Then $L$, then $X$, then Ohm.
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+Here the iron is neglected, so only the 1 mm of air counts. The **inductance** says how much flux linkage one ampere makes. The more turns, the more ampere-turns push **and** the more turns feel the flux. That is why $N$ is squared:
+
+```formula
+$$L = \frac{N^2}{S} = \frac{\mu_0N^2A}{l_g} \qquad I = \frac{V}{2\pi fL}$$
+```
 
 ### This question, step by step
-1. $L = \dfrac{\mu_0N^2A}{l_g} = \dfrac{4\pi\times10^{-7}\cdot160000\cdot16\times10^{-4}}{10^{-3}} = 0.32$ H
-2. $X = 314\cdot0.32 = 101\ \Omega$
-3. $\dfrac{230}{101} = 2.28$ A. Option **(D)**.
+1. Units: $A = 16\times10^{-4}$ m², $l_g = 10^{-3}$ m, $N^2 = 1.6\times10^5$.
+2. $\mu_0N^2A = 4\pi\times10^{-7}\times1.6\times10^5\times16\times10^{-4} = 3.217\times10^{-4}$.
+3. $L = 3.217\times10^{-4}/10^{-3} = 0.3217$ H.
+4. $X = 314.16\times0.3217 = 101$ Ω.
+5. $I = 230/101 = $ **2.28 A**, option **(D)**.
 
 ### Why not the others
-**(C)** double, **(B)** four, **(A)** eight times: a factor 2 lost somewhere. The trap: cm² to m² and N².
+The other options are 2, 4 and 8 times larger:
+
+- **(C) 4.56** comes from half the inductance, for example with a factor $\frac12$ that belongs to the **energy** $\frac12LI^2$. This is the main trap.
+- **(B) 9.04** and **(A) 18.08** contain further slips of this kind.
+
+### Check
+230 V over about 100 Ω must give about 2.3 A ✓. Such a rough estimate is enough to choose.
 
 ```remember
-**1 mm of air weighs more than half a metre of iron.**
+Air gap: $L = \mu_0N^2A/l_g$. A larger gap means a **smaller** $L$ and a larger current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21549,18 +21591,37 @@ $M = \dfrac{N_1N_2}{S}$, S = the whole road: unchanged. Option **(B)**.
 ', '**Answer: (A) 0.833.**
 
 ### The idea
-Turn the iron into air: 40 cm with $\mu_r = 1000$ count like 0.04 cm of air. The same ampere-turns must now also pass this piece.
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+A useful trick: express the iron as a piece of air with the same resistance. 40 cm of iron with $\mu_r = 1000$ resist as much as $40/1000 = 0.04$ cm of air.
+
+```formula
+$$\text{equivalent air length} = l_g + \frac{l_{iron}}{\mu_r} \qquad B = \frac{\mu_0NI}{\text{equivalent air length}}$$
+```
+
+The ampere-turns stay the same. So $B$ falls in the same ratio as the length grows.
 
 ### This question, step by step
-1. Before: 0.2 cm. Now: 0.24 cm
-2. $\dfrac{0.2}{0.24} = 0.833$ T. Option **(A)**.
+1. With ideal iron: length 0.2 cm, $B = 1$ T.
+2. With real iron: length $0.2 + \dfrac{40}{1000} = 0.24$ cm.
+3. $B = 1\times\dfrac{0.2}{0.24} = \dfrac56 = $ **0.833 T**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.995** and **(B)** think iron does not matter. The trap.
-- **(D) 0.167** the lost part.
+- **(B) 1.000** takes the iron as ideal in both cases.
+- **(C) 0.995** comes from adding 0.001 instead of 0.04: a mix of units, or a slip in $\mu_r$. This is the main trap. Keep all lengths in cm, or all in m.
+- **(D) 0.167** is the **loss**, $1 - 0.833$.
+
+You see: the iron path is 200 times longer than the gap, and still it takes only one sixth of the ampere-turns.
 
 ```remember
-**Iron length ÷ μ_r = equal air length.** Then only a ratio.
+Divide the iron length by $\mu_r$ and add it to the gap. Same ampere-turns: $B \propto \dfrac{1}{\text{length}}$.
 ```
 ', 'READY', 'NAT', 0.83, 0.84, 2, 'UNVERIFIED', 'gate-2019-44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21570,18 +21631,37 @@ Turn the iron into air: 40 cm with $\mu_r = 1000$ count like 0.04 cm of air. The
 ', solution_md = '**Answer: (A) 0.833.**
 
 ### The idea
-Turn the iron into air: 40 cm with $\mu_r = 1000$ count like 0.04 cm of air. The same ampere-turns must now also pass this piece.
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+A useful trick: express the iron as a piece of air with the same resistance. 40 cm of iron with $\mu_r = 1000$ resist as much as $40/1000 = 0.04$ cm of air.
+
+```formula
+$$\text{equivalent air length} = l_g + \frac{l_{iron}}{\mu_r} \qquad B = \frac{\mu_0NI}{\text{equivalent air length}}$$
+```
+
+The ampere-turns stay the same. So $B$ falls in the same ratio as the length grows.
 
 ### This question, step by step
-1. Before: 0.2 cm. Now: 0.24 cm
-2. $\dfrac{0.2}{0.24} = 0.833$ T. Option **(A)**.
+1. With ideal iron: length 0.2 cm, $B = 1$ T.
+2. With real iron: length $0.2 + \dfrac{40}{1000} = 0.24$ cm.
+3. $B = 1\times\dfrac{0.2}{0.24} = \dfrac56 = $ **0.833 T**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.995** and **(B)** think iron does not matter. The trap.
-- **(D) 0.167** the lost part.
+- **(B) 1.000** takes the iron as ideal in both cases.
+- **(C) 0.995** comes from adding 0.001 instead of 0.04: a mix of units, or a slip in $\mu_r$. This is the main trap. Keep all lengths in cm, or all in m.
+- **(D) 0.167** is the **loss**, $1 - 0.833$.
+
+You see: the iron path is 200 times longer than the gap, and still it takes only one sixth of the ampere-turns.
 
 ```remember
-**Iron length ÷ μ_r = equal air length.** Then only a ratio.
+Divide the iron length by $\mu_r$ and add it to the gap. Same ampere-turns: $B \propto \dfrac{1}{\text{length}}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.84, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22501,20 +22581,39 @@ Secondary open: just an inductor. $L$ from the ring, and $V = \omega LI$. Solve 
 ', '**Answer: (A) 2199.8.**
 
 ### The idea
-Self-inductance = what goes round the core + what leaks. Both belong to the winding.
+The flux of a winding has two parts. Most of it runs through the core and also links the other winding: the **mutual** flux. A little closes through the air around the winding itself: the **leakage** flux. The **self-inductance** counts both.
+
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+```formula
+$$L_{ab} = \frac{N^2}{S} + L_{leakage}$$
+```
+
+We do not know the turns $N$. The rated voltage gives them: $E = 4.44fNB_mA$.
 
 ### This question, step by step
-1. Turns: $200 = 4.44\cdot50\cdot N\cdot1\cdot0.005\Rightarrow N = 180.2$
-2. $S = \dfrac{0.5}{\mu_0\cdot5000\cdot0.005} = 15\,915$
-3. $\dfrac{N^2}{S} = 2039.8$ mH
-4. Plus leakage 160 mH: 2199.8. Option **(A)**.
+1. $A = 5000$ mm² $= 5\times10^{-3}$ m². Peak flux: $1\times5\times10^{-3} = 5\times10^{-3}$ Wb.
+2. Volts per turn: $4.44\times50\times5\times10^{-3} = 1.11$ V.
+3. Turns: $200/1.11 = 180$.
+4. Reluctance: $S = \dfrac{0.5}{4\pi\times10^{-7}\times5000\times5\times10^{-3}} = 15915$.
+5. Core part: $\dfrac{180.1^2}{15915} = 2.0398$ H.
+6. The leakage impedance $j100\pi\times0.16$ is $\omega L$ with $L = 0.16$ H.
+7. Sum: $2.0398 + 0.16 = 2.1998$ H = **2199.8 mH**, option **(A)**.
 
 ### Why not the others
-- **(B)** forgets the leakage. The great trap.
-- **(C)** adds it twice. **(D)** only leakage.
+- **(B) 2039.8** forgets the leakage. This is the main trap: "self" means **all** the flux of the winding.
+- **(D) 160** is the leakage alone.
+- **(C) 2359.8** adds the 0.16 H twice.
 
 ```remember
-$j100\pi\times0.16$: **the 0.16 is just the henry.** Winding c-d is not needed.
+Self = **mutual (magnetising) part + own leakage**. The other winding does not matter.
 ```
 ', 'READY', 'NAT', 2195, 2205, 3, 'UNVERIFIED', 'gate-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22524,20 +22623,39 @@ $j100\pi\times0.16$: **the 0.16 is just the henry.** Winding c-d is not needed.
 ', solution_md = '**Answer: (A) 2199.8.**
 
 ### The idea
-Self-inductance = what goes round the core + what leaks. Both belong to the winding.
+The flux of a winding has two parts. Most of it runs through the core and also links the other winding: the **mutual** flux. A little closes through the air around the winding itself: the **leakage** flux. The **self-inductance** counts both.
+
+A magnetic circuit works like an electric one. The ampere-turns $NI$ push, as a voltage does. The flux $\Phi$ flows, like a current. The **reluctance** $S$ resists, like a resistance:
+
+```formula
+$$\Phi = \frac{NI}{S} \qquad S = \frac{l}{\mu_0\mu_rA}$$
+```
+$l$ = length of the path, $A$ = its cross-section.
+
+Iron with $\mu_r$ of some thousands resists very little. Air has $\mu_r = 1$. So one millimetre of air can resist as much as metres of iron.
+
+```formula
+$$L_{ab} = \frac{N^2}{S} + L_{leakage}$$
+```
+
+We do not know the turns $N$. The rated voltage gives them: $E = 4.44fNB_mA$.
 
 ### This question, step by step
-1. Turns: $200 = 4.44\cdot50\cdot N\cdot1\cdot0.005\Rightarrow N = 180.2$
-2. $S = \dfrac{0.5}{\mu_0\cdot5000\cdot0.005} = 15\,915$
-3. $\dfrac{N^2}{S} = 2039.8$ mH
-4. Plus leakage 160 mH: 2199.8. Option **(A)**.
+1. $A = 5000$ mm² $= 5\times10^{-3}$ m². Peak flux: $1\times5\times10^{-3} = 5\times10^{-3}$ Wb.
+2. Volts per turn: $4.44\times50\times5\times10^{-3} = 1.11$ V.
+3. Turns: $200/1.11 = 180$.
+4. Reluctance: $S = \dfrac{0.5}{4\pi\times10^{-7}\times5000\times5\times10^{-3}} = 15915$.
+5. Core part: $\dfrac{180.1^2}{15915} = 2.0398$ H.
+6. The leakage impedance $j100\pi\times0.16$ is $\omega L$ with $L = 0.16$ H.
+7. Sum: $2.0398 + 0.16 = 2.1998$ H = **2199.8 mH**, option **(A)**.
 
 ### Why not the others
-- **(B)** forgets the leakage. The great trap.
-- **(C)** adds it twice. **(D)** only leakage.
+- **(B) 2039.8** forgets the leakage. This is the main trap: "self" means **all** the flux of the winding.
+- **(D) 160** is the leakage alone.
+- **(C) 2359.8** adds the 0.16 H twice.
 
 ```remember
-$j100\pi\times0.16$: **the 0.16 is just the henry.** Winding c-d is not needed.
+Self = **mutual (magnetising) part + own leakage**. The other winding does not matter.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2195, nat_max = 2205, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22594,18 +22712,27 @@ The peak voltage across A and B, with S open is
 ', '**Answer: (D) $800/\pi$ V.**
 
 ### The idea
-S open: all the current magnetises. $v = L\dfrac{di}{dt}$: only the **slope** of the current counts, and it is the same everywhere.
+A coil does not care how large the current is. It cares how fast the current **changes**. When the current changes, the flux changes, and a voltage is induced:
+
+```formula
+$$v = L\,\frac{di}{dt}$$
+```
+
+With the switch S open, the secondary carries no current. So the whole source current is magnetising current. It flows in the magnetising inductance $L_m = \dfrac{400}{\pi}$ mH. The transformer is 1 : 1, so the same voltage appears at A-B.
 
 ### This question, step by step
-1. Slope: $\dfrac{10}{5\text{ ms}} = 2000$ A/s
-2. $\dfrac{400}{\pi}\times10^{-3}\cdot2000 = \dfrac{800}{\pi}$ V. Option **(D)**.
+1. The current climbs in a straight line from 0 to 10 A in 5 ms: $\dfrac{di}{dt} = \dfrac{10}{0.005} = 2000$ A/s.
+2. $L_m = \dfrac{0.4}{\pi}$ H.
+3. $v = \dfrac{0.4}{\pi}\times2000 = $ **$\dfrac{800}{\pi}$ V**, about 255 V, option **(D)**.
+4. On the falling side the slope is −2000 A/s, so the voltage is $-\dfrac{800}{\pi}$. A triangular current makes a **square** voltage.
 
 ### Why not the others
-- **(A)** 1000 A/s: takes 10 ms. The great trap: from 0 to the peak are 5 ms.
-- **(B)** forgets the π. **(C)** no.
+- **(C) $4000/\pi$** multiplies $L_m$ (400) by the peak current 10. This is the main trap: the height of the current does not matter, only its slope.
+- **(B) 800** has lost the $\pi$.
+- **(A) $400/\pi$** takes 10 ms for the rise. From 0 to the peak it is 5 ms.
 
 ```remember
-**Triangle current → square voltage.** 1:1, so the same on the other side.
+Triangle current → square voltage. It is the **slope** that counts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22619,18 +22746,27 @@ The peak voltage across A and B, with S open is
 ', solution_md = '**Answer: (D) $800/\pi$ V.**
 
 ### The idea
-S open: all the current magnetises. $v = L\dfrac{di}{dt}$: only the **slope** of the current counts, and it is the same everywhere.
+A coil does not care how large the current is. It cares how fast the current **changes**. When the current changes, the flux changes, and a voltage is induced:
+
+```formula
+$$v = L\,\frac{di}{dt}$$
+```
+
+With the switch S open, the secondary carries no current. So the whole source current is magnetising current. It flows in the magnetising inductance $L_m = \dfrac{400}{\pi}$ mH. The transformer is 1 : 1, so the same voltage appears at A-B.
 
 ### This question, step by step
-1. Slope: $\dfrac{10}{5\text{ ms}} = 2000$ A/s
-2. $\dfrac{400}{\pi}\times10^{-3}\cdot2000 = \dfrac{800}{\pi}$ V. Option **(D)**.
+1. The current climbs in a straight line from 0 to 10 A in 5 ms: $\dfrac{di}{dt} = \dfrac{10}{0.005} = 2000$ A/s.
+2. $L_m = \dfrac{0.4}{\pi}$ H.
+3. $v = \dfrac{0.4}{\pi}\times2000 = $ **$\dfrac{800}{\pi}$ V**, about 255 V, option **(D)**.
+4. On the falling side the slope is −2000 A/s, so the voltage is $-\dfrac{800}{\pi}$. A triangular current makes a **square** voltage.
 
 ### Why not the others
-- **(A)** 1000 A/s: takes 10 ms. The great trap: from 0 to the peak are 5 ms.
-- **(B)** forgets the π. **(C)** no.
+- **(C) $4000/\pi$** multiplies $L_m$ (400) by the peak current 10. This is the main trap: the height of the current does not matter, only its slope.
+- **(B) 800** has lost the $\pi$.
+- **(A) $400/\pi$** takes 10 ms for the rise. From 0 to the peak it is 5 ms.
 
 ```remember
-**Triangle current → square voltage.** 1:1, so the same on the other side.
+Triangle current → square voltage. It is the **slope** that counts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22836,18 +22972,30 @@ The average force on the core to reduce the air gap will be
 ', '**Answer: (A) 832.29 N.**
 
 ### The idea
-The pull goes with $B^2$, so with AC it swings between 0 and a peak, 100 times a second. The **average** is half the peak.
+An electromagnet pulls its two iron faces together, to shorten the air gap. The energy is stored in the gap, and each cubic metre of the field holds $\frac{B^2}{2\mu_0}$ joules. If the gap closes a little, this energy is set free as mechanical work. So the pull is
+
+```formula
+$$F = \frac{B^2A}{2\mu_0}$$
+```
+
+With ac, $B$ swings like a sine. $B^2$ then swings between 0 and its peak, with the average at **half**: $F_{av} = \dfrac{B_m^2A}{4\mu_0}$.
 
 ### This question, step by step
-1. $B_m = \dfrac{230}{4.44\cdot50\cdot400\cdot16\times10^{-4}} = 1.62$ T
-2. Average: $\dfrac{B_m^2A}{4\mu_0} = \dfrac{2.62\cdot16\times10^{-4}}{4\cdot4\pi\times10^{-7}}\approx832$ N. Option **(A)**.
+1. The supply fixes the flux: $\Phi_m = \dfrac{V}{4.44fN} = \dfrac{230}{4.44\times50\times400} = 2.59\times10^{-3}$ Wb.
+2. $B_m = \dfrac{2.59\times10^{-3}}{16\times10^{-4}} = 1.62$ T.
+3. $B_m^2A = 2.62\times16\times10^{-4} = 4.19\times10^{-3}$.
+4. $4\mu_0 = 5.03\times10^{-6}$.
+5. $F_{av} = \dfrac{4.19\times10^{-3}}{5.03\times10^{-6}} \approx $ **832 N**, option **(A)**.
+
+### Check
+With $L$ and $I$ of the coil: $F = \frac12I^2\dfrac{L}{l_g} = 0.5\times2.28^2\times322 = 836$ N. The same, apart from rounding ✓.
 
 ### Why not the others
-- **(B) 1666** the peak. The great trap: *average* is asked.
-- **(C)**, **(D)** further factors of 2.
+- **(B) 1666** is the **peak** force, twice as large. The word "average" is the key: the main trap.
+- **(C)** and **(D)** are 4 and 8 times too large.
 
 ```remember
-**DC: B²A/2μ₀. AC average: B_m²A/4μ₀.** So AC contactors hum and need a shading ring.
+dc: $\dfrac{B^2A}{2\mu_0}$. ac average: **half** of the peak value.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-77', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22857,18 +23005,30 @@ The average force on the core to reduce the air gap will be
 ', solution_md = '**Answer: (A) 832.29 N.**
 
 ### The idea
-The pull goes with $B^2$, so with AC it swings between 0 and a peak, 100 times a second. The **average** is half the peak.
+An electromagnet pulls its two iron faces together, to shorten the air gap. The energy is stored in the gap, and each cubic metre of the field holds $\frac{B^2}{2\mu_0}$ joules. If the gap closes a little, this energy is set free as mechanical work. So the pull is
+
+```formula
+$$F = \frac{B^2A}{2\mu_0}$$
+```
+
+With ac, $B$ swings like a sine. $B^2$ then swings between 0 and its peak, with the average at **half**: $F_{av} = \dfrac{B_m^2A}{4\mu_0}$.
 
 ### This question, step by step
-1. $B_m = \dfrac{230}{4.44\cdot50\cdot400\cdot16\times10^{-4}} = 1.62$ T
-2. Average: $\dfrac{B_m^2A}{4\mu_0} = \dfrac{2.62\cdot16\times10^{-4}}{4\cdot4\pi\times10^{-7}}\approx832$ N. Option **(A)**.
+1. The supply fixes the flux: $\Phi_m = \dfrac{V}{4.44fN} = \dfrac{230}{4.44\times50\times400} = 2.59\times10^{-3}$ Wb.
+2. $B_m = \dfrac{2.59\times10^{-3}}{16\times10^{-4}} = 1.62$ T.
+3. $B_m^2A = 2.62\times16\times10^{-4} = 4.19\times10^{-3}$.
+4. $4\mu_0 = 5.03\times10^{-6}$.
+5. $F_{av} = \dfrac{4.19\times10^{-3}}{5.03\times10^{-6}} \approx $ **832 N**, option **(A)**.
+
+### Check
+With $L$ and $I$ of the coil: $F = \frac12I^2\dfrac{L}{l_g} = 0.5\times2.28^2\times322 = 836$ N. The same, apart from rounding ✓.
 
 ### Why not the others
-- **(B) 1666** the peak. The great trap: *average* is asked.
-- **(C)**, **(D)** further factors of 2.
+- **(B) 1666** is the **peak** force, twice as large. The word "average" is the key: the main trap.
+- **(C)** and **(D)** are 4 and 8 times too large.
 
 ```remember
-**DC: B²A/2μ₀. AC average: B_m²A/4μ₀.** So AC contactors hum and need a shading ring.
+dc: $\dfrac{B^2A}{2\mu_0}$. ac average: **half** of the peak value.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23081,19 +23241,29 @@ voltage of 1 V across it, should be __________.
 ', '**Answer: (A) 9.55.**
 
 ### The idea
-$e = Blv$. All three stand upright to each other here. So find the speed, then the turns.
+When a wire cuts through field lines, a voltage appears between its ends. The faster it moves, the more:
+
+```formula
+$$e = B\,l\,v$$
+```
+It holds when the field, the wire and the motion stand at right angles to each other.
+
+Check this here. The field points straight outward from the axis. The wire stands parallel to the axis. It moves along a circle, so sideways. All three are at right angles ✓.
+
+A point at the distance $r$ from the axis has the speed $v = \omega r$, with $\omega$ in **radians per second**.
 
 ### This question, step by step
-1. $1 = 1\cdot1\cdot v$: 1 m/s
-2. Radius 1 m: 1 rad/s
-3. $\dfrac{60}{2\pi} = 9.55$ rpm. Option **(A)**.
+1. $e = B\,l\,\omega\,r$.
+2. $1 = 1\times1\times\omega\times1$, so $\omega = 1$ rad/s.
+3. One turn is $2\pi$ radians, one minute has 60 seconds: $\text{rpm} = \dfrac{60\,\omega}{2\pi} = \dfrac{60}{6.283} = $ **9.55**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** rad/s. The great trap.
-- **(D) 0.159** turns per second. **(C) 60** forgets 2π.
+- **(B) 1** is in rad/s. The question asks for rpm. This is the main trap.
+- **(D) 0.159** is $\dfrac{1}{2\pi}$, the turns per **second**.
+- **(C) 60** forgets the $2\pi$.
 
 ```remember
-**1 rad/s = 9.55 rpm.** Keep this number. A homopolar machine: gives DC.
+1 rad/s = **9.55 rpm**. The number 9.55 appears often in machines: $T = 9.55\,\dfrac{P}{N}$.
 ```
 ', 'READY', 'NAT', 9.4, 9.7, 2, 'OFFICIAL_KEY', 'gate2016-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23105,19 +23275,29 @@ voltage of 1 V across it, should be __________.
 ', solution_md = '**Answer: (A) 9.55.**
 
 ### The idea
-$e = Blv$. All three stand upright to each other here. So find the speed, then the turns.
+When a wire cuts through field lines, a voltage appears between its ends. The faster it moves, the more:
+
+```formula
+$$e = B\,l\,v$$
+```
+It holds when the field, the wire and the motion stand at right angles to each other.
+
+Check this here. The field points straight outward from the axis. The wire stands parallel to the axis. It moves along a circle, so sideways. All three are at right angles ✓.
+
+A point at the distance $r$ from the axis has the speed $v = \omega r$, with $\omega$ in **radians per second**.
 
 ### This question, step by step
-1. $1 = 1\cdot1\cdot v$: 1 m/s
-2. Radius 1 m: 1 rad/s
-3. $\dfrac{60}{2\pi} = 9.55$ rpm. Option **(A)**.
+1. $e = B\,l\,\omega\,r$.
+2. $1 = 1\times1\times\omega\times1$, so $\omega = 1$ rad/s.
+3. One turn is $2\pi$ radians, one minute has 60 seconds: $\text{rpm} = \dfrac{60\,\omega}{2\pi} = \dfrac{60}{6.283} = $ **9.55**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** rad/s. The great trap.
-- **(D) 0.159** turns per second. **(C) 60** forgets 2π.
+- **(B) 1** is in rad/s. The question asks for rpm. This is the main trap.
+- **(D) 0.159** is $\dfrac{1}{2\pi}$, the turns per **second**.
+- **(C) 60** forgets the $2\pi$.
 
 ```remember
-**1 rad/s = 9.55 rpm.** Keep this number. A homopolar machine: gives DC.
+1 rad/s = **9.55 rpm**. The number 9.55 appears often in machines: $T = 9.55\,\dfrac{P}{N}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.4, nat_max = 9.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23630,17 +23810,29 @@ Voltage = turns × **slope** of the flux. Up: plus; level: nothing; down twice a
 ', '**Answer: (C) 115 V.**
 
 ### The idea
-Same flux means: same V/f. At half the frequency the flux has twice the time to grow, so only half the voltage is allowed.
+The supply decides the flux in a transformer, not the load. The voltage of a winding is $V = 4.44\,f\,N\,\Phi_m$. So the peak flux follows
 
-### This question
-$230\cdot\dfrac{25}{50} = 115$ V. Option **(C)**.
+```formula
+$$\Phi_m \propto \frac Vf$$
+```
+
+Why? At a lower frequency each half-cycle lasts longer. The voltage has more time to build up flux. So less voltage is enough for the same flux. The magnetising current belongs to the flux, so it stays the same when V/f stays the same.
+
+### This question, step by step
+1. The low-voltage winding is made for 230 V at 50 Hz: $230/50 = 4.6$ V per hertz.
+2. At 25 Hz: $4.6\times25 = $ **115 V**, option **(C)**.
 
 ### Why not the others
-- **(A) 230** the flux would double: saturation, the winding burns. The great trap.
-- **(B)** turned round. **(D)** no.
+- **(A) 230 V** is the main trap: "the rated voltage must be right". At half the frequency it would double the flux. The iron would be deep in saturation, and the current would become huge.
+- **(B) 460 V** doubles instead of halving.
+- **(D) 65 V** is about a quarter, as if the square of the frequency counted.
+
+```watchout
+A line is lost in the printed paper. The words "in order to keep the magnetization current at the same level" are ours. The options are those of the paper.
+```
 
 ```remember
-**Flux ∝ V/f.** The same rule in the V/f control of motors.
+Half the frequency: **half the voltage**. The same rule, V/f constant, is used to control the speed of induction motors.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-half-frequency', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23648,17 +23840,29 @@ $230\cdot\dfrac{25}{50} = 115$ V. Option **(C)**.
 ', solution_md = '**Answer: (C) 115 V.**
 
 ### The idea
-Same flux means: same V/f. At half the frequency the flux has twice the time to grow, so only half the voltage is allowed.
+The supply decides the flux in a transformer, not the load. The voltage of a winding is $V = 4.44\,f\,N\,\Phi_m$. So the peak flux follows
 
-### This question
-$230\cdot\dfrac{25}{50} = 115$ V. Option **(C)**.
+```formula
+$$\Phi_m \propto \frac Vf$$
+```
+
+Why? At a lower frequency each half-cycle lasts longer. The voltage has more time to build up flux. So less voltage is enough for the same flux. The magnetising current belongs to the flux, so it stays the same when V/f stays the same.
+
+### This question, step by step
+1. The low-voltage winding is made for 230 V at 50 Hz: $230/50 = 4.6$ V per hertz.
+2. At 25 Hz: $4.6\times25 = $ **115 V**, option **(C)**.
 
 ### Why not the others
-- **(A) 230** the flux would double: saturation, the winding burns. The great trap.
-- **(B)** turned round. **(D)** no.
+- **(A) 230 V** is the main trap: "the rated voltage must be right". At half the frequency it would double the flux. The iron would be deep in saturation, and the current would become huge.
+- **(B) 460 V** doubles instead of halving.
+- **(D) 65 V** is about a quarter, as if the square of the frequency counted.
+
+```watchout
+A line is lost in the printed paper. The words "in order to keep the magnetization current at the same level" are ours. The options are those of the paper.
+```
 
 ```remember
-**Flux ∝ V/f.** The same rule in the V/f control of motors.
+Half the frequency: **half the voltage**. The same rule, V/f constant, is used to control the speed of induction motors.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-half-frequency', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23746,18 +23950,29 @@ The flux is ruled by $E_1$. In an ideal transformer $E_1 = V_1$, always. In a re
 ', '**Answer: (C) 2.**
 
 ### The idea
-Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ must stay.
+At no load a transformer is just a coil on a core. The current it draws depends on its inductance:
+
+```formula
+$$I = \frac{V}{\omega L} \qquad L = \frac{\mu N^2A}{l}$$
+```
+$N$ = turns, $A$ = cross-section of the core, $l$ = length of the path.
+
+$V$ and the frequency are fixed. So the same current needs the same $L$, and therefore the same product $N^2A$.
 
 ### This question, step by step
-1. Radius half: area a quarter
-2. So $N^2$ four times: $N$ twice. Option **(C)**.
+1. The radius is halved. The area of a circle grows with the **square** of the radius: the new area is $\frac14$ of the old.
+2. $N^2$ must become 4 times larger, to make up for it.
+3. So $N$ must become $\sqrt4 = 2$ times larger: **2**, option **(C)**.
+
+### Check
+$(2N)^2\times\dfrac A4 = 4N^2\times\dfrac A4 = N^2A$ ✓.
 
 ### Why not the others
-- **(D) 4** forgets the square: that keeps $B$, not the current. The great trap.
-- **(A)**, **(B)** fewer turns: wrong way.
+- **(D) 4** forgets the root in step 3. This is the main trap: the area is squared in the radius, and $N$ is squared in $L$, so both squares cancel.
+- **(B) 1/2** and **(A) 1/4** go the wrong way. A thinner core needs **more** turns.
 
 ```remember
-**Smaller core → more turns.** L ∝ N²A/l.
+$L \propto N^2r^2 = (N\,r)^2$. Keep the product **$N\times r$** the same: half the radius, twice the turns.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s1-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23765,18 +23980,29 @@ Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ 
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ must stay.
+At no load a transformer is just a coil on a core. The current it draws depends on its inductance:
+
+```formula
+$$I = \frac{V}{\omega L} \qquad L = \frac{\mu N^2A}{l}$$
+```
+$N$ = turns, $A$ = cross-section of the core, $l$ = length of the path.
+
+$V$ and the frequency are fixed. So the same current needs the same $L$, and therefore the same product $N^2A$.
 
 ### This question, step by step
-1. Radius half: area a quarter
-2. So $N^2$ four times: $N$ twice. Option **(C)**.
+1. The radius is halved. The area of a circle grows with the **square** of the radius: the new area is $\frac14$ of the old.
+2. $N^2$ must become 4 times larger, to make up for it.
+3. So $N$ must become $\sqrt4 = 2$ times larger: **2**, option **(C)**.
+
+### Check
+$(2N)^2\times\dfrac A4 = 4N^2\times\dfrac A4 = N^2A$ ✓.
 
 ### Why not the others
-- **(D) 4** forgets the square: that keeps $B$, not the current. The great trap.
-- **(A)**, **(B)** fewer turns: wrong way.
+- **(D) 4** forgets the root in step 3. This is the main trap: the area is squared in the radius, and $N$ is squared in $L$, so both squares cancel.
+- **(B) 1/2** and **(A) 1/4** go the wrong way. A thinner core needs **more** turns.
 
 ```remember
-**Smaller core → more turns.** L ∝ N²A/l.
+$L \propto N^2r^2 = (N\,r)^2$. Keep the product **$N\times r$** the same: half the radius, twice the turns.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23806,16 +24032,22 @@ Magnetising current = voltage ÷ (ωL), and $L\propto N^2A$. To keep it, $N^2A$ 
 ', '**Answer: (A) 3rd harmonic.**
 
 ### The idea
-The flux must be a sine. But near the top iron saturates and demands much more current: so the current gets a sharp peak. A peaky wave contains above all the third.
+The supply voltage is a sine, so the flux must be a sine as well. But iron **saturates**: near the peak of the flux it is almost full, and a lot of extra current is needed for the last bit. So the current has a sharp **peak** in the middle of each half-cycle.
 
-### This question
-Option **(A)**.
+What does such a peaked wave consist of? Take a sine and add a small wave with three times the frequency, so that it helps in the middle and works against the sides. The result is narrow and high, just the shape we need.
+
+### This question, step by step
+1. The positive and the negative half look alike. So there are only **odd** harmonics: 3, 5, 7, …
+2. The higher the harmonic, the smaller it is.
+3. The largest one is the **3rd**, option **(A)**. It can reach 40% of the fundamental at rated voltage.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** are there too, but smaller and smaller. The trap: *rich* asks for the largest.
+**(B) 5th**, **(C) 7th** and **(D) 13th** are present too, but much smaller. The trap is a mix-up with **converters**: a six-pulse rectifier has the 5th and 7th as its largest harmonics, and no 3rd.
+
+Why it matters: in a three-phase star without a neutral, the third-harmonic currents cannot flow, because all three are in phase. Then the voltages are distorted. A **delta** winding gives them a closed path.
 
 ```remember
-**Delta winding: lets the third run in a circle,** so that flux and voltage stay sine.
+Saturated iron: **3rd**. Six-pulse converter: 5th and 7th.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-magnetising-harmonic', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23823,16 +24055,22 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) 3rd harmonic.**
 
 ### The idea
-The flux must be a sine. But near the top iron saturates and demands much more current: so the current gets a sharp peak. A peaky wave contains above all the third.
+The supply voltage is a sine, so the flux must be a sine as well. But iron **saturates**: near the peak of the flux it is almost full, and a lot of extra current is needed for the last bit. So the current has a sharp **peak** in the middle of each half-cycle.
 
-### This question
-Option **(A)**.
+What does such a peaked wave consist of? Take a sine and add a small wave with three times the frequency, so that it helps in the middle and works against the sides. The result is narrow and high, just the shape we need.
+
+### This question, step by step
+1. The positive and the negative half look alike. So there are only **odd** harmonics: 3, 5, 7, …
+2. The higher the harmonic, the smaller it is.
+3. The largest one is the **3rd**, option **(A)**. It can reach 40% of the fundamental at rated voltage.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** are there too, but smaller and smaller. The trap: *rich* asks for the largest.
+**(B) 5th**, **(C) 7th** and **(D) 13th** are present too, but much smaller. The trap is a mix-up with **converters**: a six-pulse rectifier has the 5th and 7th as its largest harmonics, and no 3rd.
+
+Why it matters: in a three-phase star without a neutral, the third-harmonic currents cannot flow, because all three are in phase. Then the voltages are distorted. A **delta** winding gives them a closed path.
 
 ```remember
-**Delta winding: lets the third run in a circle,** so that flux and voltage stay sine.
+Saturated iron: **3rd**. Six-pulse converter: 5th and 7th.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-magnetising-harmonic', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23915,36 +24153,60 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the...', 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the transformer from the supply will have the waveform
-', '**Answer: (C) A pure sine wave.**
+', '**Answer: (C).**
 
 ### The idea
-**Air** core: air never saturates and has no memory. Double flux, double current: a straight line. So a sine stays a sine.
+The supply voltage is a sine. Therefore the flux in the transformer must be a sine too, because the voltage is just the rate at which the flux changes. The question is which **current** is needed to make this flux. That depends on the core.
 
-### This question
-Option **(C)**.
+- **Iron** is like a sponge. At first it takes up flux easily, then it becomes full (saturation). For the last bit of flux much more current is needed, so the current has sharp peaks. And iron remembers its last state (hysteresis), which makes the curve lopsided.
+- **Air** never saturates and remembers nothing. Twice the current gives twice the flux, always.
+
+```formula
+$$B = \mu_0H\quad\text{(air: a straight line)}$$
+```
+
+### This question, step by step
+1. Sine voltage → sine flux.
+2. Air core: the current is proportional to the flux.
+3. So the current is a **pure sine wave**, option **(C)**.
 
 ### Why not the others
-**(D)** the peaky wave belongs to **iron**. The great trap: one reads only *magnetizing current*. **(A)**, **(B)** likewise with hysteresis.
+- **(D) peaky** is the current of a saturated **iron** core. This is the main trap, because it is the picture shown in every machine book.
+- **(A)** and **(B)** are lopsided: iron with hysteresis and saturation together.
+
+The price for the clean shape: an air core needs a very **large** magnetising current.
 
 ```remember
-**The waveform is spoilt by the iron.** Price of air: much larger current.
+Iron: peaked current, full of third harmonic. Air: **pure sine**. Read the word "air core".
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the...'), stem_md = 'A single-phase air core transformer, fed from a rated sinusoidal supply, is operating at no load. The steady state magnetizing current drawn by the transformer from the supply will have the waveform
-', solution_md = '**Answer: (C) A pure sine wave.**
+', solution_md = '**Answer: (C).**
 
 ### The idea
-**Air** core: air never saturates and has no memory. Double flux, double current: a straight line. So a sine stays a sine.
+The supply voltage is a sine. Therefore the flux in the transformer must be a sine too, because the voltage is just the rate at which the flux changes. The question is which **current** is needed to make this flux. That depends on the core.
 
-### This question
-Option **(C)**.
+- **Iron** is like a sponge. At first it takes up flux easily, then it becomes full (saturation). For the last bit of flux much more current is needed, so the current has sharp peaks. And iron remembers its last state (hysteresis), which makes the curve lopsided.
+- **Air** never saturates and remembers nothing. Twice the current gives twice the flux, always.
+
+```formula
+$$B = \mu_0H\quad\text{(air: a straight line)}$$
+```
+
+### This question, step by step
+1. Sine voltage → sine flux.
+2. Air core: the current is proportional to the flux.
+3. So the current is a **pure sine wave**, option **(C)**.
 
 ### Why not the others
-**(D)** the peaky wave belongs to **iron**. The great trap: one reads only *magnetizing current*. **(A)**, **(B)** likewise with hysteresis.
+- **(D) peaky** is the current of a saturated **iron** core. This is the main trap, because it is the picture shown in every machine book.
+- **(A)** and **(B)** are lopsided: iron with hysteresis and saturation together.
+
+The price for the clean shape: an air core needs a very **large** magnetising current.
 
 ```remember
-**The waveform is spoilt by the iron.** Price of air: much larger current.
+Iron: peaked current, full of third harmonic. Air: **pure sine**. Read the word "air core".
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24073,38 +24335,66 @@ I ✓, II ✓. But inrush is no reason for harmonics; both are children of the s
     VALUES (subj, tid, 'THEORY', 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a...', 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a 110V/6V transformer at 60 Hz.
 
 Which of the following statements is/are correct?
-', '**Answer: (A) No-load current drawn would be smaller for operation in the USA.**
+', '**Answer: (A) No-load current drawn would be smaller for operation in the USA compared to that in India.**
 
 ### The idea
-Flux ∝ V/f. India: $\dfrac{220}{50} = 4.4$. USA: $\dfrac{110}{60} = 1.83$. Much less flux, so much less magnetising current.
+The supply forces the flux on the core. The voltage equation is $V = 4.44\,f\,N\,\Phi_m$, so the peak flux density follows
 
-### This question
-(A) ✓. (B) ✗: copper loss the same, iron loss smaller. (C) ✗: smaller. (D) ✗: eddy loss ∝ V²: only a **quarter**. Option **(A)**.
+```formula
+$$B_m \propto \frac Vf$$
+```
+
+A high $B_m$ needs a large no-load current and heats the core. The eddy-current loss follows the square of the voltage that is induced in the iron, so $P_e \propto V^2$, whatever the frequency.
+
+### This question, step by step
+1. India: $220/50 = 4.4$. USA: $110/60 = 1.83$. So $B_m$ in the USA is only $1.83/4.4 = 42\%$.
+2. **(A)** Less flux needs less magnetising current. True ✓.
+3. **(C)** says $B_m$ is higher. False ✗.
+4. **(D)** Eddy loss: $(110/220)^2 = \frac14$. It falls to a quarter, it does not rise. False ✗.
+5. **(B)** The same load current gives the same copper loss, and the core loss is smaller. Together less, not more. False ✗.
+
+Only **(A)** is correct.
 
 ### Why not the others
-**(D) 44%** = $\left(\frac{60}{50}\right)^2$: true only at the same flux density. The great trap.
+**(D)** is the main trap. $60/50 = 1.2$ and $1.2^2 = 1.44$, so 44% looks perfect. But this holds only if $B_m$ stays the same. Here the voltage is halved, too.
+
+(The transformer is safe in the USA, but it can deliver only half of its power, since the current limit of the windings stays the same.)
 
 ```remember
-**Eddy loss ∝ (B f)² ∝ V².** The frequency drops out.
+Look at **V/f** first. It decides about flux, no-load current and hysteresis.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a...'), stem_md = 'A 220V/12V single-phase transformer is designed for use in India and rated 100 VA at 50 Hz. Later, this unit is shipped to the USA where it is used as a 110V/6V transformer at 60 Hz.
 
 Which of the following statements is/are correct?
-', solution_md = '**Answer: (A) No-load current drawn would be smaller for operation in the USA.**
+', solution_md = '**Answer: (A) No-load current drawn would be smaller for operation in the USA compared to that in India.**
 
 ### The idea
-Flux ∝ V/f. India: $\dfrac{220}{50} = 4.4$. USA: $\dfrac{110}{60} = 1.83$. Much less flux, so much less magnetising current.
+The supply forces the flux on the core. The voltage equation is $V = 4.44\,f\,N\,\Phi_m$, so the peak flux density follows
 
-### This question
-(A) ✓. (B) ✗: copper loss the same, iron loss smaller. (C) ✗: smaller. (D) ✗: eddy loss ∝ V²: only a **quarter**. Option **(A)**.
+```formula
+$$B_m \propto \frac Vf$$
+```
+
+A high $B_m$ needs a large no-load current and heats the core. The eddy-current loss follows the square of the voltage that is induced in the iron, so $P_e \propto V^2$, whatever the frequency.
+
+### This question, step by step
+1. India: $220/50 = 4.4$. USA: $110/60 = 1.83$. So $B_m$ in the USA is only $1.83/4.4 = 42\%$.
+2. **(A)** Less flux needs less magnetising current. True ✓.
+3. **(C)** says $B_m$ is higher. False ✗.
+4. **(D)** Eddy loss: $(110/220)^2 = \frac14$. It falls to a quarter, it does not rise. False ✗.
+5. **(B)** The same load current gives the same copper loss, and the core loss is smaller. Together less, not more. False ✗.
+
+Only **(A)** is correct.
 
 ### Why not the others
-**(D) 44%** = $\left(\frac{60}{50}\right)^2$: true only at the same flux density. The great trap.
+**(D)** is the main trap. $60/50 = 1.2$ and $1.2^2 = 1.44$, so 44% looks perfect. But this holds only if $B_m$ stays the same. Here the voltage is halved, too.
+
+(The transformer is safe in the USA, but it can deliver only half of its power, since the current limit of the windings stays the same.)
 
 ```remember
-**Eddy loss ∝ (B f)² ∝ V².** The frequency drops out.
+Look at **V/f** first. It decides about flux, no-load current and hysteresis.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24138,18 +24428,27 @@ Flux ∝ V/f. India: $\dfrac{220}{50} = 4.4$. USA: $\dfrac{110}{60} = 1.83$. Muc
 ', '**Answer: (C) 25 W.**
 
 ### The idea
-Here the axes are flux and ampere-turns (not B and H): the area is at once the energy per cycle of the **whole** core. No volume needed.
+Iron that is magnetised back and forth does not go back on the same way. The curve makes a **loop**. The area inside the loop is energy that turns into heat in **every cycle**.
+
+Why is an area an energy? The axes here are ampere-turns and webers. Their product: $\text{A}\times\text{Wb} = \text{A}\times\text{V s} = $ joule ✓.
+
+```formula
+loss = (energy of one loop) × (loops per second)
+```
 
 ### This question, step by step
-1. 1 cm² $= 2\cdot0.05 = 0.1$ J
-2. 5 cm²: 0.5 J
-3. $\cdot50 = 25$ W. Option **(C)**.
+1. One square centimetre stands for $2\ \text{AT}\times50\ \text{mWb} = 2\times0.05 = 0.1$ J.
+2. The loop has 5 cm²: $5\times0.1 = 0.5$ J per cycle.
+3. 50 cycles per second: $0.5\times50 = $ **25 W**, option **(C)**.
 
 ### Why not the others
-**(D) 50** a factor 2. **(A)**, **(B)** slips. The trap: looking for a volume that is not given.
+- **(D) 50 W** has a factor 2 too many, for example from counting 100 half-cycles. But the loop is run through once per full cycle. This is the main trap.
+- **(A) 15** and **(B) 20** fit no correct step.
+
+If the axes were $B$ and $H$, the area would give joules **per cubic metre**, and you would have to multiply by the volume. With flux and ampere-turns the size of the core is already included.
 
 ```remember
-**B-H loop: per m³. Φ-AT loop: whole core.**
+Φ–AT loop: joules for the **whole core**. B–H loop: joules **per m³**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-hysteresis-loop', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24157,18 +24456,27 @@ Here the axes are flux and ampere-turns (not B and H): the area is at once the e
 ', solution_md = '**Answer: (C) 25 W.**
 
 ### The idea
-Here the axes are flux and ampere-turns (not B and H): the area is at once the energy per cycle of the **whole** core. No volume needed.
+Iron that is magnetised back and forth does not go back on the same way. The curve makes a **loop**. The area inside the loop is energy that turns into heat in **every cycle**.
+
+Why is an area an energy? The axes here are ampere-turns and webers. Their product: $\text{A}\times\text{Wb} = \text{A}\times\text{V s} = $ joule ✓.
+
+```formula
+loss = (energy of one loop) × (loops per second)
+```
 
 ### This question, step by step
-1. 1 cm² $= 2\cdot0.05 = 0.1$ J
-2. 5 cm²: 0.5 J
-3. $\cdot50 = 25$ W. Option **(C)**.
+1. One square centimetre stands for $2\ \text{AT}\times50\ \text{mWb} = 2\times0.05 = 0.1$ J.
+2. The loop has 5 cm²: $5\times0.1 = 0.5$ J per cycle.
+3. 50 cycles per second: $0.5\times50 = $ **25 W**, option **(C)**.
 
 ### Why not the others
-**(D) 50** a factor 2. **(A)**, **(B)** slips. The trap: looking for a volume that is not given.
+- **(D) 50 W** has a factor 2 too many, for example from counting 100 half-cycles. But the loop is run through once per full cycle. This is the main trap.
+- **(A) 15** and **(B) 20** fit no correct step.
+
+If the axes were $B$ and $H$, the area would give joules **per cubic metre**, and you would have to multiply by the volume. With flux and ampere-turns the size of the core is already included.
 
 ```remember
-**B-H loop: per m³. Φ-AT loop: whole core.**
+Φ–AT loop: joules for the **whole core**. B–H loop: joules **per m³**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-hysteresis-loop', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24927,18 +25235,36 @@ First compare $V/f$. If it is unchanged: hysteresis $\propto f$, eddy $\propto f
 ', '**Answer: (A) 508 W and 542 W.**
 
 ### The idea
-Check V/f first: $\dfrac{230}{50} = \dfrac{138}{30} = 4.6$: same flux. So loss ÷ f is a straight line.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
+
+So two measurements at the same V/f are enough to separate the two losses.
 
 ### This question, step by step
-1. $21 = A+50B$; $16.67 = A+30B$
-2. $B = 0.2167$, $A = 10.17$
-3. Hysteresis $50A = 508$ W, eddy 542 W. Option **(A)**.
+1. Check: $230/50 = 4.6$ and $138/30 = 4.6$ ✓. The flux density is the same.
+2. Divide each loss by its frequency: $1050/50 = 21$ and $500/30 = 16.667$.
+3. $21 = A + 50B$ and $16.667 = A + 30B$.
+4. Subtract: $4.333 = 20B$, so $B = 0.2167$.
+5. $A = 21 - 10.833 = 10.167$.
+6. At 50 Hz: hysteresis $10.167\times50 = 508$ W, eddy $0.2167\times2500 = 542$ W.
+7. **508 W and 542 W**, option **(A)**.
+
+### Check
+$508 + 542 = 1050$ ✓. At 30 Hz: $305 + 195 = 500$ ✓.
 
 ### Why not the others
-All sum to 1050. The trap: they can only be told apart by reckoning exactly.
+All four options add up to 1050 W, so the sum does not help. Test them with the second measurement: at 30 Hz the hysteresis part falls to 0.6 and the eddy part to 0.36. **(B)**: $281 + 210 = 491$ ✗. **(C)**: $299 + 199 = 498$, close, but not 500. **(D)**: $293 + 202 = 495$ ✗. The trap is rounding $16.667$ too early.
 
 ```remember
-**Order in the question: hysteresis first.** Eddy = 2500 × B.
+Divide by $f$. Then it is a straight line: **start** = hysteresis, **slope** = eddy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24946,18 +25272,36 @@ All sum to 1050. The trap: they can only be told apart by reckoning exactly.
 ', solution_md = '**Answer: (A) 508 W and 542 W.**
 
 ### The idea
-Check V/f first: $\dfrac{230}{50} = \dfrac{138}{30} = 4.6$: same flux. So loss ÷ f is a straight line.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
+
+So two measurements at the same V/f are enough to separate the two losses.
 
 ### This question, step by step
-1. $21 = A+50B$; $16.67 = A+30B$
-2. $B = 0.2167$, $A = 10.17$
-3. Hysteresis $50A = 508$ W, eddy 542 W. Option **(A)**.
+1. Check: $230/50 = 4.6$ and $138/30 = 4.6$ ✓. The flux density is the same.
+2. Divide each loss by its frequency: $1050/50 = 21$ and $500/30 = 16.667$.
+3. $21 = A + 50B$ and $16.667 = A + 30B$.
+4. Subtract: $4.333 = 20B$, so $B = 0.2167$.
+5. $A = 21 - 10.833 = 10.167$.
+6. At 50 Hz: hysteresis $10.167\times50 = 508$ W, eddy $0.2167\times2500 = 542$ W.
+7. **508 W and 542 W**, option **(A)**.
+
+### Check
+$508 + 542 = 1050$ ✓. At 30 Hz: $305 + 195 = 500$ ✓.
 
 ### Why not the others
-All sum to 1050. The trap: they can only be told apart by reckoning exactly.
+All four options add up to 1050 W, so the sum does not help. Test them with the second measurement: at 30 Hz the hysteresis part falls to 0.6 and the eddy part to 0.36. **(B)**: $281 + 210 = 491$ ✗. **(C)**: $299 + 199 = 498$, close, but not 500. **(D)**: $293 + 202 = 495$ ✗. The trap is rounding $16.667$ too early.
 
 ```remember
-**Order in the question: hysteresis first.** Eddy = 2500 × B.
+Divide by $f$. Then it is a straight line: **start** = hysteresis, **slope** = eddy.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24987,17 +25331,31 @@ All sum to 1050. The trap: they can only be told apart by reckoning exactly.
 ', '**Answer: (A) 10 and 21.**
 
 ### The idea
-Voltage and frequency both +10%: V/f stays, so the flux stays. Then hysteresis grows with $f$, eddy with $f^2$.
+Iron in an alternating field becomes warm, for two reasons:
 
-### This question
-1.1 and 1.21: +10% and +21%. Option **(A)**.
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
+
+### This question, step by step
+1. Both $V$ and $f$ grow by 10%. So $\dfrac{1.1\,V}{1.1\,f}$ is unchanged, and $B_m$ stays the same.
+2. Hysteresis grows with $f$: factor 1.1, that is **+10%**.
+3. Eddy grows with $f^2$: factor $1.1^2 = 1.21$, that is **+21%**.
+4. **10 and 21**, option **(A)**.
 
 ### Why not the others
-- **(C)** exchanged. The great trap.
-- **(B)**, **(D)** a minus: no.
+- **(C) 21 and 10** has the two exchanged. This is the main trap. The question says "respectively", so watch the order.
+- **(B)** and **(D)** let the hysteresis loss fall. That could happen only if the frequency rose while the voltage stayed the same. Then $B_m$ would become smaller.
+
+A picture to remember: **turning** the tiny magnets costs the same each time, so only the number of turns counts (once $f$). An **eddy current** is driven by a voltage that itself grows with $f$, and heat goes with the square.
 
 ```remember
-**First look at V/f. If it stays, all is simple.**
+V/f constant: hysteresis once $f$, eddy **twice**. 10% more makes 10% and 21%.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25005,17 +25363,31 @@ Voltage and frequency both +10%: V/f stays, so the flux stays. Then hysteresis g
 ', solution_md = '**Answer: (A) 10 and 21.**
 
 ### The idea
-Voltage and frequency both +10%: V/f stays, so the flux stays. Then hysteresis grows with $f$, eddy with $f^2$.
+Iron in an alternating field becomes warm, for two reasons:
 
-### This question
-1.1 and 1.21: +10% and +21%. Option **(A)**.
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
+
+### This question, step by step
+1. Both $V$ and $f$ grow by 10%. So $\dfrac{1.1\,V}{1.1\,f}$ is unchanged, and $B_m$ stays the same.
+2. Hysteresis grows with $f$: factor 1.1, that is **+10%**.
+3. Eddy grows with $f^2$: factor $1.1^2 = 1.21$, that is **+21%**.
+4. **10 and 21**, option **(A)**.
 
 ### Why not the others
-- **(C)** exchanged. The great trap.
-- **(B)**, **(D)** a minus: no.
+- **(C) 21 and 10** has the two exchanged. This is the main trap. The question says "respectively", so watch the order.
+- **(B)** and **(D)** let the hysteresis loss fall. That could happen only if the frequency rose while the voltage stayed the same. Then $B_m$ would become smaller.
+
+A picture to remember: **turning** the tiny magnets costs the same each time, so only the number of turns counts (once $f$). An **eddy current** is driven by a voltage that itself grows with $f$, and heat goes with the square.
 
 ```remember
-**First look at V/f. If it stays, all is simple.**
+V/f constant: hysteresis once $f$, eddy **twice**. 10% more makes 10% and 21%.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25198,19 +25570,36 @@ All three have V/f = 4: same flux. So two measurements give A and B, and with th
 ', '**Answer: (B) 900 W and 1600 W.**
 
 ### The idea
-V/f the same ($8.8$). Loss ÷ f: a straight line.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
 
 ### This question, step by step
-1. $50 = A+50B$; $34 = A+25B$
-2. $B = 0.64$, $A = 18$
-3. $900$ W and $1600$ W. Option **(B)**.
+1. Check: $440/50 = 8.8$ and $220/25 = 8.8$ ✓.
+2. Divide by the frequency: $2500/50 = 50$ and $850/25 = 34$.
+3. $50 = A + 50B$ and $34 = A + 25B$.
+4. Subtract: $16 = 25B$, so $B = 0.64$ and $A = 34 - 16 = 18$.
+5. At 50 Hz: hysteresis $18\times50 = 900$ W, eddy $0.64\times50^2 = 1600$ W.
+6. **900 W and 1600 W**, option **(B)**.
+
+### Check
+At 25 Hz: hysteresis is halved, 450 W, and eddy is a quarter, 400 W. Together 850 W ✓.
 
 ### Why not the others
-- **(A)** exchanged. The great trap.
-- **(C)**, **(D)** sum 850: the values at 25 Hz.
+- **(A) 1600 and 900** has the two exchanged: the main trap. Test it: $800 + 225 = 1025$ W at 25 Hz, not 850 ✗.
+- **(C)** and **(D)** add up to 850 W. They belong to the lower voltage, but the question asks for the **nominal** one. The sum must be 2500 W.
+
+A short way: at half the frequency, $P_h/2 + P_e/4 = 850$ and $P_h + P_e = 2500$. Multiply the first by 4: $2P_h + P_e = 3400$. The difference gives $P_h = 900$ at once.
 
 ```remember
-**At half f: hysteresis ½, eddy ¼.** $450+400 = 850$ ✓.
+Half frequency: hysteresis **half**, eddy a **quarter**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2021-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25218,19 +25607,36 @@ V/f the same ($8.8$). Loss ÷ f: a straight line.
 ', solution_md = '**Answer: (B) 900 W and 1600 W.**
 
 ### The idea
-V/f the same ($8.8$). Loss ÷ f: a straight line.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
 
 ### This question, step by step
-1. $50 = A+50B$; $34 = A+25B$
-2. $B = 0.64$, $A = 18$
-3. $900$ W and $1600$ W. Option **(B)**.
+1. Check: $440/50 = 8.8$ and $220/25 = 8.8$ ✓.
+2. Divide by the frequency: $2500/50 = 50$ and $850/25 = 34$.
+3. $50 = A + 50B$ and $34 = A + 25B$.
+4. Subtract: $16 = 25B$, so $B = 0.64$ and $A = 34 - 16 = 18$.
+5. At 50 Hz: hysteresis $18\times50 = 900$ W, eddy $0.64\times50^2 = 1600$ W.
+6. **900 W and 1600 W**, option **(B)**.
+
+### Check
+At 25 Hz: hysteresis is halved, 450 W, and eddy is a quarter, 400 W. Together 850 W ✓.
 
 ### Why not the others
-- **(A)** exchanged. The great trap.
-- **(C)**, **(D)** sum 850: the values at 25 Hz.
+- **(A) 1600 and 900** has the two exchanged: the main trap. Test it: $800 + 225 = 1025$ W at 25 Hz, not 850 ✗.
+- **(C)** and **(D)** add up to 850 W. They belong to the lower voltage, but the question asks for the **nominal** one. The sum must be 2500 W.
+
+A short way: at half the frequency, $P_h/2 + P_e/4 = 850$ and $P_h + P_e = 2500$. Multiply the first by 4: $2P_h + P_e = 3400$. The difference gives $P_h = 900$ at once.
 
 ```remember
-**At half f: hysteresis ½, eddy ¼.** $450+400 = 850$ ✓.
+Half frequency: hysteresis **half**, eddy a **quarter**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25753,17 +26159,34 @@ The transformer works both ways. The potentiometer does not: fed from the ends i
 ', '**Answer: (A) $2\sin(\omega t)$, 4 Ω.**
 
 ### The idea
-Carry all to the other side: voltage times the ratio, impedance times the ratio **squared**.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
 
-### This question
-$1\cdot2 = 2$ V; $1\cdot2^2 = 4\ \Omega$. Option **(A)**.
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+**Thevenin** says: whatever is behind two terminals can be replaced by one voltage source with one impedance. We need two numbers:
+
+- the voltage at the open terminals,
+- the impedance seen from the terminals when the source is set to zero (a source voltage of zero is a plain wire).
+
+### This question, step by step
+1. The terminals are open, so no current flows on either side. Then the 1 Ω has no voltage drop, and the primary gets the full $\sin\omega t$.
+2. The ratio is 1 : 2, so the secondary has $2\sin(\omega t)$.
+3. Set the source to zero. From the secondary we see the 1 Ω through the transformer. The secondary has 2 times more turns: $1\times2^2 = 4$ Ω.
+4. **$2\sin(\omega t)$, 4 Ω**, option **(A)**.
 
 ### Why not the others
-- **(D)** 0.5: divides. The great trap: towards **more** turns the impedance grows.
-- **(C)** without the square. **(B)** nothing carried over.
+- **(D) $2\sin(\omega t)$, 0.5 Ω** has the right voltage, but takes the impedance down. This is the main trap. Voltage up means impedance **up**.
+- **(C)** uses the ratio 2 without the square, and forgets the voltage.
+- **(B)** forgets the transformer completely.
 
 ```remember
-**More volts, fewer amperes: so more ohms, twice over.**
+To the side with **more** turns: voltage × $n$, impedance × $n^2$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25773,17 +26196,34 @@ $1\cdot2 = 2$ V; $1\cdot2^2 = 4\ \Omega$. Option **(A)**.
 ', solution_md = '**Answer: (A) $2\sin(\omega t)$, 4 Ω.**
 
 ### The idea
-Carry all to the other side: voltage times the ratio, impedance times the ratio **squared**.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
 
-### This question
-$1\cdot2 = 2$ V; $1\cdot2^2 = 4\ \Omega$. Option **(A)**.
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+**Thevenin** says: whatever is behind two terminals can be replaced by one voltage source with one impedance. We need two numbers:
+
+- the voltage at the open terminals,
+- the impedance seen from the terminals when the source is set to zero (a source voltage of zero is a plain wire).
+
+### This question, step by step
+1. The terminals are open, so no current flows on either side. Then the 1 Ω has no voltage drop, and the primary gets the full $\sin\omega t$.
+2. The ratio is 1 : 2, so the secondary has $2\sin(\omega t)$.
+3. Set the source to zero. From the secondary we see the 1 Ω through the transformer. The secondary has 2 times more turns: $1\times2^2 = 4$ Ω.
+4. **$2\sin(\omega t)$, 4 Ω**, option **(A)**.
 
 ### Why not the others
-- **(D)** 0.5: divides. The great trap: towards **more** turns the impedance grows.
-- **(C)** without the square. **(B)** nothing carried over.
+- **(D) $2\sin(\omega t)$, 0.5 Ω** has the right voltage, but takes the impedance down. This is the main trap. Voltage up means impedance **up**.
+- **(C)** uses the ratio 2 without the square, and forgets the voltage.
+- **(B)** forgets the transformer completely.
 
 ```remember
-**More volts, fewer amperes: so more ohms, twice over.**
+To the side with **more** turns: voltage × $n$, impedance × $n^2$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25897,17 +26337,33 @@ Dot rule: at the same moment all dotted ends have the **same** sign. Here the do
 ', '**Answer: (B) $n^2L$.**
 
 ### The idea
-Seen through a transformer an impedance changes with the **square** of the ratio. An inductor is an impedance $\omega L$.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
 
-### This question
-Port 1 has $n$ turns to 1: $n^2L$. Option **(B)**.
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+### This question, step by step
+1. Port 2 has the coil: $Z_2 = j\omega L$.
+2. Port 1 is on the side with $n$ turns against 1. So it has $n$ times more turns.
+3. Seen from there: $Z_1 = n^2\times j\omega L = j\omega\,(n^2L)$.
+4. This is again a coil, with the inductance **$n^2L$**, option **(B)**.
+
+### Check
+Follow it step by step. Put a voltage $V$ on port 1. Port 2 gets $V/n$. The coil takes the current $\dfrac{V/n}{\omega L}$. On port 1 the current is $n$ times smaller: $\dfrac{V}{n^2\omega L}$. So $V/I = \omega\,n^2L$ ✓.
 
 ### Why not the others
-- **(A) nL** without the square. The great trap.
-- **(C)**, **(D)** L below: that would be a capacitor''s fate.
+- **(A) $nL$** uses the ratio only once. This is the main trap. The voltage **and** the current both change by $n$.
+- **(C)** and **(D)** have $L$ below. They have the wrong unit and cannot be an inductance at all.
+
+What about a capacitor? Its impedance is $\dfrac{1}{\omega C}$. If it becomes $n^2$ times larger, the capacitance looks $n^2$ times **smaller**, $C/n^2$.
 
 ```remember
-**L and R: × n². C: ÷ n²** (seen from the side with more turns).
+Through an $n:1$ transformer: $R \to n^2R$, $L \to n^2L$, $C \to C/n^2$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25917,17 +26373,33 @@ Port 1 has $n$ turns to 1: $n^2L$. Option **(B)**.
 ', solution_md = '**Answer: (B) $n^2L$.**
 
 ### The idea
-Seen through a transformer an impedance changes with the **square** of the ratio. An inductor is an impedance $\omega L$.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
 
-### This question
-Port 1 has $n$ turns to 1: $n^2L$. Option **(B)**.
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+### This question, step by step
+1. Port 2 has the coil: $Z_2 = j\omega L$.
+2. Port 1 is on the side with $n$ turns against 1. So it has $n$ times more turns.
+3. Seen from there: $Z_1 = n^2\times j\omega L = j\omega\,(n^2L)$.
+4. This is again a coil, with the inductance **$n^2L$**, option **(B)**.
+
+### Check
+Follow it step by step. Put a voltage $V$ on port 1. Port 2 gets $V/n$. The coil takes the current $\dfrac{V/n}{\omega L}$. On port 1 the current is $n$ times smaller: $\dfrac{V}{n^2\omega L}$. So $V/I = \omega\,n^2L$ ✓.
 
 ### Why not the others
-- **(A) nL** without the square. The great trap.
-- **(C)**, **(D)** L below: that would be a capacitor''s fate.
+- **(A) $nL$** uses the ratio only once. This is the main trap. The voltage **and** the current both change by $n$.
+- **(C)** and **(D)** have $L$ below. They have the wrong unit and cannot be an inductance at all.
+
+What about a capacitor? Its impedance is $\dfrac{1}{\omega C}$. If it becomes $n^2$ times larger, the capacitance looks $n^2$ times **smaller**, $C/n^2$.
 
 ```remember
-**L and R: × n². C: ÷ n²** (seen from the side with more turns).
+Through an $n:1$ transformer: $R \to n^2R$, $L \to n^2L$, $C \to C/n^2$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25962,19 +26434,34 @@ primary voltage is 100 V (rms), 50 Hz, AC. The rms value of the current $I$, in 
 ', '**Answer: (A) 10.**
 
 ### The idea
-Bring all to one side. From the side with 100 turns to that with 1 the impedance shrinks by $100^2 = 10\,000$.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
+
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+So we can remove the transformer: bring the load of the secondary to the primary side. What is left is one simple series circuit.
 
 ### This question, step by step
-1. $\dfrac{80\,000-j40\,000}{10\,000} = 8-j4$
-2. Plus $j10$: $8+j6$, size 10
-3. $\dfrac{100}{10} = 10$ A. Option **(A)**.
+1. The load: $80 - j40$ kΩ. (A capacitor counts with $-j$.)
+2. The primary has 100 times **fewer** turns, so the load looks $100^2 = 10000$ times smaller: $\dfrac{80000 - j40000}{10000} = 8 - j4$ Ω.
+3. In series with the 10 Ω reactance of the coil: $j10 + 8 - j4 = 8 + j6$ Ω.
+4. The size: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ Ω.
+5. $I = 100/10 = $ **10 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.5** forgets the reactances. **(C)** adds $j14$: sign of the capacitor. The great trap.
-- **(D)** the secondary current.
+- **(C) 7.8** leaves out the capacitor: $|8 + j10| = 12.8$ Ω. This is the main trap. Coil and capacitor work **against** each other.
+- **(B) 12.5** counts only the 8 Ω: $100/8$.
+- **(D) 0.1** is the current of the **secondary**, 100 times smaller.
+
+6, 8, 10 is the triangle 3, 4, 5 made twice as large. GATE likes it, since the root can be taken by heart.
 
 ```remember
-**6, 8, 10 again.** Coil and capacitor partly cancel: 10 − 4 = 6.
+Bring everything to **one side**, then add the $j$ parts with their signs.
 ```
 ', 'READY', 'NAT', 9.5, 10.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25985,19 +26472,34 @@ primary voltage is 100 V (rms), 50 Hz, AC. The rms value of the current $I$, in 
 ', solution_md = '**Answer: (A) 10.**
 
 ### The idea
-Bring all to one side. From the side with 100 turns to that with 1 the impedance shrinks by $100^2 = 10\,000$.
+An ideal transformer changes voltage and current like a gear. With $n$ times more turns on one side, that side has $n$ times the voltage and $\frac1n$ of the current. The power stays the same.
+
+What about an impedance, $V/I$? The voltage changes by $n$ and the current by $\frac1n$, so the ratio changes by $n\times n$:
+
+```formula
+Seen from the side with $n$ times **more** turns, an impedance looks $n^2$ times **larger**.
+
+Seen from the side with fewer turns, it looks $n^2$ times smaller.
+```
+
+So we can remove the transformer: bring the load of the secondary to the primary side. What is left is one simple series circuit.
 
 ### This question, step by step
-1. $\dfrac{80\,000-j40\,000}{10\,000} = 8-j4$
-2. Plus $j10$: $8+j6$, size 10
-3. $\dfrac{100}{10} = 10$ A. Option **(A)**.
+1. The load: $80 - j40$ kΩ. (A capacitor counts with $-j$.)
+2. The primary has 100 times **fewer** turns, so the load looks $100^2 = 10000$ times smaller: $\dfrac{80000 - j40000}{10000} = 8 - j4$ Ω.
+3. In series with the 10 Ω reactance of the coil: $j10 + 8 - j4 = 8 + j6$ Ω.
+4. The size: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ Ω.
+5. $I = 100/10 = $ **10 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.5** forgets the reactances. **(C)** adds $j14$: sign of the capacitor. The great trap.
-- **(D)** the secondary current.
+- **(C) 7.8** leaves out the capacitor: $|8 + j10| = 12.8$ Ω. This is the main trap. Coil and capacitor work **against** each other.
+- **(B) 12.5** counts only the 8 Ω: $100/8$.
+- **(D) 0.1** is the current of the **secondary**, 100 times smaller.
+
+6, 8, 10 is the triangle 3, 4, 5 made twice as large. GATE likes it, since the root can be taken by heart.
 
 ```remember
-**6, 8, 10 again.** Coil and capacitor partly cancel: 10 − 4 = 6.
+Bring everything to **one side**, then add the $j$ parts with their signs.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26030,18 +26532,33 @@ loss is 2000 W. When operated at 416 V, 52 Hz, the value of the hysteresis loss 
 ', '**Answer: (A) 1.44.**
 
 ### The idea
-V/f = 8 in all three cases. So hysteresis ÷ eddy $= \dfrac{Af}{Bf^2} = \dfrac{A}{Bf}$.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
 
 ### This question, step by step
-1. $100 = A+50B$; $80 = A+25B$: $B = 0.8$, $A = 60$
-2. $\dfrac{60}{0.8\cdot52} = 1.44$. Option **(A)**.
+1. Check V/f: $400/50 = 200/25 = 416/52 = 8$. All three are the same ✓, so the rule holds for all.
+2. $\dfrac{5000}{50} = 100 = A + 50B$ and $\dfrac{2000}{25} = 80 = A + 25B$.
+3. Subtract: $20 = 25B$, so $B = 0.8$ and $A = 60$.
+4. The ratio of the losses: $\dfrac{P_h}{P_e} = \dfrac{Af}{Bf^2} = \dfrac{A}{Bf} = \dfrac{60}{0.8f} = \dfrac{75}{f}$.
+5. At 52 Hz: $75/52 = $ **1.44**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.5** at 50 Hz. The great trap.
-- **(C)** upside down. **(D)** no.
+- **(B) 1.5** is the ratio at 50 Hz, $3000/2000$. This is the main trap: the question asks for 52 Hz.
+- **(C) 0.69** is the ratio upside down, eddy divided by hysteresis.
+- **(D) 2.31** fits no correct step.
+
+You see that a higher frequency makes the eddy part more important: the ratio falls. That is why high-frequency transformers use very thin sheets, or ferrite, which hardly conducts at all.
 
 ```remember
-**The higher the frequency, the more the eddies rule.**
+$P_h/P_e = \dfrac{A}{B\,f}$: it falls as the frequency rises.
 ```
 ', 'READY', 'NAT', 1.4, 1.5, 2, 'OFFICIAL_KEY', 'gate2016-s1-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26050,18 +26567,33 @@ loss is 2000 W. When operated at 416 V, 52 Hz, the value of the hysteresis loss 
 ', solution_md = '**Answer: (A) 1.44.**
 
 ### The idea
-V/f = 8 in all three cases. So hysteresis ÷ eddy $= \dfrac{Af}{Bf^2} = \dfrac{A}{Bf}$.
+Iron in an alternating field becomes warm, for two reasons:
+
+- **Hysteresis**: the tiny magnets in the iron are turned round and round, and this costs a fixed amount of energy in **every cycle**. More cycles per second, more loss: $P_h \propto f$.
+- **Eddy currents**: the changing flux induces voltages in the iron itself, and small currents run in circles. The voltage grows with $f$, and the loss with its square: $P_e \propto f^2$.
+
+This holds as long as the peak flux density $B_m$ stays the same. It does when **V/f** is constant, because $B_m \propto \dfrac Vf$.
+
+```formula
+$$P = Af + Bf^2 \quad\Rightarrow\quad \frac Pf = A + Bf \qquad (V/f \text{ constant})$$
+```
 
 ### This question, step by step
-1. $100 = A+50B$; $80 = A+25B$: $B = 0.8$, $A = 60$
-2. $\dfrac{60}{0.8\cdot52} = 1.44$. Option **(A)**.
+1. Check V/f: $400/50 = 200/25 = 416/52 = 8$. All three are the same ✓, so the rule holds for all.
+2. $\dfrac{5000}{50} = 100 = A + 50B$ and $\dfrac{2000}{25} = 80 = A + 25B$.
+3. Subtract: $20 = 25B$, so $B = 0.8$ and $A = 60$.
+4. The ratio of the losses: $\dfrac{P_h}{P_e} = \dfrac{Af}{Bf^2} = \dfrac{A}{Bf} = \dfrac{60}{0.8f} = \dfrac{75}{f}$.
+5. At 52 Hz: $75/52 = $ **1.44**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.5** at 50 Hz. The great trap.
-- **(C)** upside down. **(D)** no.
+- **(B) 1.5** is the ratio at 50 Hz, $3000/2000$. This is the main trap: the question asks for 52 Hz.
+- **(C) 0.69** is the ratio upside down, eddy divided by hysteresis.
+- **(D) 2.31** fits no correct step.
+
+You see that a higher frequency makes the eddy part more important: the ratio falls. That is why high-frequency transformers use very thin sheets, or ferrite, which hardly conducts at all.
 
 ```remember
-**The higher the frequency, the more the eddies rule.**
+$P_h/P_e = \dfrac{A}{B\,f}$: it falls as the frequency rises.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.4, nat_max = 1.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
