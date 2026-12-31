@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<text x="28.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="28.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<path d="M100 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M94 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="84.0" y1="40.0" x2="98.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="84.0" y1="60.0" x2="98.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="144.0" y1="50.0" x2="160.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="40.0,40.0 84.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,60.0 84.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M220 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M214 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="204.0" y1="40.0" x2="218.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="204.0" y1="60.0" x2="218.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="264.0" y1="50.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="160.0,50.0 168.0,50.0 168.0,40.0 204.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="180.0,110.0 180.0,60.0 204.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="180.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<path d="M340 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M334 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="324.0" y1="40.0" x2="338.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="324.0" y1="60.0" x2="338.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="384.0" y1="50.0" x2="400.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="280.0,50.0 288.0,50.0 288.0,40.0 324.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="300.0,110.0 300.0,60.0 324.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="300.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="406.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">odd?</text>
+</svg>

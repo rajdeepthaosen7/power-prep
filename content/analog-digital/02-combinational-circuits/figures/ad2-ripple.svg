@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 190">
+<rect x="360.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="392.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="378.0" y1="38.0" x2="378.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="378.0,64.0 374.4,56.0 381.6,56.0" fill="currentColor"/>
+<line x1="406.0" y1="38.0" x2="406.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="406.0,64.0 402.4,56.0 409.6,56.0" fill="currentColor"/>
+<text x="376.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="408.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="392.0" y1="121.0" x2="392.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="392.0,146.0 388.4,138.0 395.6,138.0" fill="currentColor"/>
+<text x="392.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="456.0" y1="93.0" x2="434.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="426.0,93.0 434.0,89.4 434.0,96.6" fill="#e5484d"/>
+<text x="443.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">0</tspan></text>
+<rect x="260.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="292.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="278.0" y1="38.0" x2="278.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="278.0,64.0 274.4,56.0 281.6,56.0" fill="currentColor"/>
+<line x1="306.0" y1="38.0" x2="306.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="306.0,64.0 302.4,56.0 309.6,56.0" fill="currentColor"/>
+<text x="276.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="308.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="292.0" y1="121.0" x2="292.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="292.0,146.0 288.4,138.0 295.6,138.0" fill="currentColor"/>
+<text x="292.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="360.0" y1="93.0" x2="334.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="326.0,93.0 334.0,89.4 334.0,96.6" fill="#e5484d"/>
+<text x="343.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="160.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="192.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="178.0" y1="38.0" x2="178.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="178.0,64.0 174.4,56.0 181.6,56.0" fill="currentColor"/>
+<line x1="206.0" y1="38.0" x2="206.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="206.0,64.0 202.4,56.0 209.6,56.0" fill="currentColor"/>
+<text x="176.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="208.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="192.0" y1="121.0" x2="192.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="192.0,146.0 188.4,138.0 195.6,138.0" fill="currentColor"/>
+<text x="192.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="260.0" y1="93.0" x2="234.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="226.0,93.0 234.0,89.4 234.0,96.6" fill="#e5484d"/>
+<text x="243.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">2</tspan></text>
+<rect x="60.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="92.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="78.0" y1="38.0" x2="78.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="78.0,64.0 74.4,56.0 81.6,56.0" fill="currentColor"/>
+<line x1="106.0" y1="38.0" x2="106.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="106.0,64.0 102.4,56.0 109.6,56.0" fill="currentColor"/>
+<text x="76.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">3</tspan></text>
+<text x="108.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="92.0" y1="121.0" x2="92.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="92.0,146.0 88.4,138.0 95.6,138.0" fill="currentColor"/>
+<text x="92.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="160.0" y1="93.0" x2="134.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="126.0,93.0 134.0,89.4 134.0,96.6" fill="#e5484d"/>
+<text x="143.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="60.0" y1="93.0" x2="34.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="26.0,93.0 34.0,89.4 34.0,96.6" fill="#e5484d"/>
+<text x="40.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">4</tspan></text>
+<text x="240.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">each stage waits for the carry from its right</text>
+</svg>

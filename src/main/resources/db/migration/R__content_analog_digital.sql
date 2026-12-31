@@ -59,6 +59,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Adders and subtractors', 'ad2-adders', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Multiplexers, demultiplexers and decoders', 'ad2-mux', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Comparators and parity', 'ad2-comparator', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), 'Chapter 2 at a glance', 'ad2-chapter-summary', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('combinational-logic-adders-13', 'combinational-logic-comparator-127', 'combinational-logic-decoder-211', 'multiplexer-14');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Latches and flip-flops', 'ad3-flip-flops', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Counters, registers and sequence detectors', 'ad3-counters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -1528,263 +1529,936 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Breaking a bar changes AND into OR.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders'), 1, 'Adders and subtractors', '## Combinational vs sequential
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders'), 1, 'Adders and subtractors', '## The idea: teach gates to add
+
+Chapter 1 gave us gates, and binary numbers. Now we join the two and make a circuit that **adds**. You already know how: you add on paper column by column, from the right, and you carry. A circuit does exactly the same. So we need one small circuit for one column, and then we copy it as often as there are columns.
+
+This way of working is the whole chapter: **write what you want as a truth table, read the gates from it, then build big things from small blocks.**
+
+## Combinational vs sequential
 
 ```definition
-- A **combinational circuit**: the outputs depend **only on the present inputs** (no memory). Built from gates. Examples: adders, multiplexers, decoders, comparators.
-- A **sequential circuit**: outputs depend on present inputs **and past history** (it has memory: flip-flops). Next chapter.
+- **Combinational circuit:** the output depends **only on the inputs now**. It has no memory. Examples: adders, multiplexers, decoders, comparators.
+- **Sequential circuit:** the output depends on the inputs **and on what happened before**. It has memory (flip-flops). That is the next chapter.
 ```
+
+A lamp with a plain switch is combinational: look at the switch, and you know the lamp. A lamp with a push button (press: on, press again: off) is sequential: to know what the next press does, you must know the state now.
 
 ## Half adder
 
-Adds two bits A and B.
+Take the simplest column: two bits, $A$ and $B$. There are only four cases. Do them on paper: $0+0=0$, $0+1=1$, $1+0=1$, and $1+1=2$, which is written $10$: put down 0, carry 1.
 
-```formula
-| A | B | Sum S | Carry C |
+| A | B | Carry C | Sum S |
 |---|---|---|---|
 | 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+Now read the columns. The sum is 1 when the inputs are **different**: that is XOR. The carry is 1 when **both** are 1: that is AND.
+
+```formula
 $$S = A\oplus B, \qquad C = AB$$
-One XOR gate + one AND gate.
+One XOR gate and one AND gate.
 ```
+
+![A half adder: XOR makes the sum, AND makes the carry](fig:ad2-half)
+
+**Its limitation:** it has no place for a carry that comes from the column on its right. So it can only be used for the last column. That is why it is called "half".
 
 ## Full adder
 
-Adds three bits: A, B and a carry-in $C_{in}$ from the previous stage.
+A real column has three bits to add: $A$, $B$, and the carry $C_{in}$ from the right. The total can be 0, 1, 2 or 3.
+
+- The **sum bit** is 1 when the total is 1 or 3, that is when the number of ones is **odd**. XOR of three bits says exactly this.
+- The **carry** is 1 when the total is 2 or 3, that is when **at least two** inputs are 1. This is a **majority vote** of three.
 
 ```formula
-$$S = A\oplus B\oplus C_{in}, \qquad C_{out} = AB + C_{in}(A\oplus B) = AB + BC_{in} + AC_{in}$$
+$$S = A\oplus B\oplus C_{in}$$
+$$C_{out} = AB + BC_{in} + AC_{in}$$
+$$C_{out} = AB + C_{in}(A\oplus B)$$
 ```
+
+**Why are the two forms of the carry the same?** The second says: a carry comes out if this column makes one itself ($A$ and $B$ both 1), or if it passes on the one that came in (exactly one of $A$, $B$ is 1, and $C_{in}$ is 1). The case "all three are 1" is already in $AB$. So nothing is missing.
+
+### Two half adders and an OR
+
+Add three numbers as you would in your head: first $A + B$, then add $C_{in}$ to the result.
+
+1. The first half adder gives $A\oplus B$ and the carry $AB$.
+2. The second adds $C_{in}$: it gives $S = A\oplus B\oplus C_{in}$ and the carry $C_{in}(A\oplus B)$.
+3. Can both carries be 1 together? If the first carry is 1, then $A = B = 1$, so $A\oplus B = 0$, and the second carry is 0. So never both. A simple OR joins them.
+
+![A full adder is two half adders and one OR gate](fig:ad2-full)
 
 ```remember
-- A full adder = **two half adders + one OR gate**.
-- $S = 1$ when an **odd** number of inputs are 1; $C_{out} = 1$ when **two or more** inputs are 1 (majority function).
-- An $n$-bit **ripple-carry adder** chains $n$ full adders; the carry ripples through, so its delay grows with $n$. A **carry look-ahead** adder computes carries in parallel to be faster.
+- Full adder = **2 half adders + 1 OR gate**.
+- $S = 1$: an **odd** number of ones. $C_{out} = 1$: **two or more** ones.
+- With NAND gates only: half adder 5, full adder 9.
 ```
 
-```example Full adder outputs
-:::given
-$A = 1$, $B = 1$, $C_{in} = 1$.
-:::find
-S and $C_{out}$.
-:::idea Count the ones. An odd number leaves a sum bit, two or more give a carry.
-:::step Count of 1s
-3 (odd) → $S = 1$
-:::step Two or more 1s
+```example Worked example 1: read a full adder
+$A = 1$, $B = 1$, $C_{in} = 1$. Find the outputs.
+:::given $\given{A = B = C_{in} = 1}$
+:::find $S$, $C_{out}$
+:::idea Don''t use the formulas. Count the ones.
+:::step The number of ones is 3, which is odd.
+$S = 1$
+:::step It is two or more.
 $C_{out} = 1$
-:::answer
-$S = 1$, $C_{out} = 1$ (1 + 1 + 1 = 11 in binary).
-:::remember **S = odd, C = at least two.**
+:::answer $\ans{C_{out}S = 11}$, which is 3 in binary. Correct: $1 + 1 + 1 = 3$.
+:::remember **S = odd. C = at least two. Together $C_{out}S$ is just the count of ones.**
 ```
+
+```example Worked example 2: the sum of a full adder in minterms (GATE type)
+Write $S$ and $C_{out}$ as lists of minterms of $A, B, C_{in}$.
+:::given $\given{S = A\oplus B\oplus C_{in}},\ \given{C_{out} = \text{majority}}$
+:::find $\Sigma$ form
+:::idea Go through the numbers 0 to 7 and count the ones in each.
+:::step Odd number of ones: 001, 010, 100, 111.
+$S = \Sigma(1, 2, 4, 7)$
+:::step Two or more ones: 011, 101, 110, 111.
+$C_{out} = \Sigma(3, 5, 6, 7)$
+:::answer $\ans{S = \Sigma(1,2,4,7),\quad C_{out} = \Sigma(3,5,6,7)}$
+:::remember **These two lists come again and again: with decoders, with multiplexers, with K-maps.**
+```
+
+## Adding whole numbers
+
+### Ripple carry adder
+
+Put $n$ full adders in a row. The carry out of each goes to the next on the left, just as on paper.
+
+![Four full adders in a row: the carry runs from right to left](fig:ad2-ripple)
+
+It works, but it is slow. The last adder cannot finish until the carry from the one before arrives, and that one waits for the one before it. The carry **ripples** through like a message passed along a queue.
+
+If each stage needs $t_c$ to make its carry and $t_s$ to make its sum, the last sum is ready after
+
+$$t = (n - 1)t_c + t_s$$
+
+The carry passes through $n - 1$ stages, and then the last stage makes its sum.
+
+```example Worked example 3: how long does the addition take? (GATE type)
+In a full adder the carry takes 12 ns and the sum 15 ns. Four of them make a 4-bit ripple adder. How many additions per second are possible?
+:::given $\given{t_c = 12\ \text{ns}},\ \given{t_s = 15\ \text{ns}},\ \given{n = 4}$
+:::find the rate
+:::idea Follow the slowest road: the carry runs through three stages, then the last stage makes the sum or its own carry, whichever is later.
+:::step Carry into the last stage.
+$3\times12 = 36$ ns
+:::step The last sum. It is later than the last carry (48 ns).
+$36 + 15 = 51$ ns
+:::step One addition every 51 ns.
+$1/(51\times10^{-9}) = 19.6\times10^6$
+:::answer $\ans{\approx 19.6\times10^6\ \text{additions per second}}$
+:::remember **$(n-1)$ carries, then the larger of $t_s$ and $t_c$.**
+```
+
+### Carry look-ahead: don''t wait, calculate
+<!-- exam: gate -->
+
+The limitation of the ripple adder is waiting. Can we know the carry early? Look at one column. There are only two ways to get a carry out:
+
+- the column **generates** one: $G_i = A_iB_i$,
+- or it **propagates** the one that came: $P_i = A_i\oplus B_i$ and $C_i = 1$.
+
+So $C_{i+1} = G_i + P_iC_i$. Now put each into the next:
+
+$$C_1 = G_0 + P_0C_0$$
+$$C_2 = G_1 + P_1C_1 = G_1 + P_1G_0 + P_1P_0C_0$$
+
+$C_2$ now needs only $G$, $P$ and $C_0$. All of these are ready at the start. So every carry can be made in two gate levels at the same time, and nobody waits. This is the **carry look-ahead adder**. The price is more and larger gates, so it is done in groups of 4 bits.
 
 ## Subtractors
 
+You can make a subtractor in the same way as an adder, from its table. For $A - B$: if $A = 0$ and $B = 1$, we must borrow.
+
 ```formula
-Half subtractor ($A - B$): Difference $D = A\oplus B$, Borrow $B_o = \bar AB$.
+Half subtractor: $D = A\oplus B$, borrow $B_o = \bar AB$.
 Full subtractor: $D = A\oplus B\oplus B_{in}$, $B_{out} = \bar AB + \bar AB_{in} + BB_{in}$.
 ```
 
-In practice subtraction is done with an adder using **2''s complement**: $A - B = A + \bar B + 1$ (invert B, set the carry-in to 1).
+The difference is the same as the sum, because in one bit $+1$ and $-1$ do the same thing: they flip it. Only the borrow is different: it is needed when what we take away ($B$, $B_{in}$) is more than what we have ($A$). So it is a majority vote of $\bar A$, $B$ and $B_{in}$.
+
+### One circuit for both
+
+Nobody builds separate subtractors. In Chapter 1 we saw that $A - B = A + \bar B + 1$ (2''s complement). So the same adder can subtract, if we can **invert $B$** and **add 1**.
+
+XOR can do the first: $B\oplus0 = B$ and $B\oplus1 = \bar B$. So XOR is an inverter with a switch. Connect a control line $M$ to all these XOR gates and also to the first carry input.
+
+![M = 0: the adder gets B. M = 1: it gets NOT B and a carry of 1, so it subtracts](fig:ad2-addsub)
+
+- $M = 0$: $A + B + 0$. It adds.
+- $M = 1$: $A + \bar B + 1 = A - B$. It subtracts.
+
+One wire changes the job. This is the heart of every processor.
+
+```example Worked example 4: subtract with the adder
+In a 4-bit adder with control $M = 1$, $A = 0110$ and $B = 1001$. What comes out?
+:::given $\given{A = 6},\ \given{B = 9},\ \given{M = 1}$
+:::find the output and its meaning
+:::idea It makes $A + \bar B + 1$. The answer should be $-3$ in 2''s complement.
+:::step Invert $B$.
+$\bar B = 0110$
+:::step Add with the carry of 1.
+$0110 + 0110 + 1 = 1101$, no carry out
+:::step Read it as 2''s complement.
+$1101 = -8 + 5 = -3$
+:::answer $\ans{1101 = -3}$
+:::remember **In subtraction, carry out = 1 means "no borrow" ($A \ge B$). Carry out = 0 means $A < B$.**
+```
+
+### BCD adder
+<!-- exam: gate -->
+
+In BCD each digit has its own 4 bits and may only go up to 9. Add 5 and 8 with a binary adder: $0101 + 1000 = 1101$. That is 13, right in binary, but not a BCD digit. Four bits can count 16 values and BCD uses 10, so **6 are to be skipped**. So when the result is above 9, or a carry comes out, add 6 ($0110$): $1101 + 0110 = 1\,0011$, a carry and a 3. That is 13 in BCD.
+
+The test "above 9 or carry" is $C + S_3S_2 + S_3S_1$.
+
+## The reason behind each result
+
+```remember
+- **XOR for the sum:** the sum bit is 1 when the count of ones is odd.
+- **Majority for the carry:** two ones already make 10.
+- **OR is enough for the two carries:** they are never 1 together.
+- **Ripple is slow:** each stage waits for the one before.
+- **Look-ahead is fast:** $C_{i+1} = G_i + P_iC_i$, opened out to the first carry.
+- **XOR with $M$:** it passes or inverts, so one adder can add and subtract.
+- **Add 6 in BCD:** to jump over the 6 codes that BCD does not use.
+```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Half adder: $S = A\oplus B$, $C = AB$.
-- Full adder: $S = A\oplus B\oplus C_{in}$; $C_{out}$ = majority; = 2 half adders + OR.
-- Subtract with 2''s complement.
+- Half adder: $S = A\oplus B$, $C = AB$. Outputs for given inputs.
+- Full adder: 2 half adders + 1 OR.
+- Combinational has no memory, sequential has.
 ```
 
 ```watchout
-- Half subtractor borrow is $\bar AB$, not $A\bar B$.
+- The borrow of the half subtractor is $\bar AB$, not $A\bar B$.
+```
+
+### What GATE asks
+
+```remember
+- $S = \Sigma(1,2,4,7)$, $C_{out} = \Sigma(3,5,6,7)$.
+- Delay of a ripple carry adder.
+- What a chain of full adders with XOR gates does for $M = 0$ and $M = 1$.
+- Subtraction with 2''s complement.
 ```
 
 **Typical GATE-style question:** The carry output of a full adder with inputs A, B and carry-in C is (A) A ⊕ B ⊕ C (B) AB + BC + CA (C) ABC (D) A + B + C. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux'), 1, 'Multiplexers, demultiplexers and decoders', '## The multiplexer (data selector)
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders') AND cs.slug = 'main'), 'ad2-half', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 170">
+<path d="M190 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M184 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="174.0" y1="40.0" x2="188.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="174.0" y1="60.0" x2="188.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="234.0" y1="50.0" x2="250.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M190 107 h22 a18 18 0 0 1 0 36 h-22 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="174.0" y1="115.0" x2="190.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/><line x1="174.0" y1="135.0" x2="190.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="125.0" x2="246.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="40.0,40.0 174.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,60.0 174.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,40.0 90.0,115.0 174.0,115.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/><circle cx="90.0" cy="40.0" r="3" fill="currentColor"/>
+<polyline points="120.0,60.0 120.0,135.0 174.0,135.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/><circle cx="120.0" cy="60.0" r="3" fill="currentColor"/>
+<text x="26.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="26.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polyline points="250.0,50.0 270.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="246.0,125.0 270.0,125.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="280.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S: different?</text>
+<text x="280.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">C: both 1?</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders') AND cs.slug = 'main'), 'ad2-full', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 210">
+<rect x="80.0" y="60.0" width="110.0" height="80.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="135.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">half adder</text>
+<text x="135.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">A + B</text>
+<rect x="270.0" y="30.0" width="110.0" height="80.0" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="2"/>
+<text x="325.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">half adder</text>
+<text x="325.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">… + C<tspan dy="4" font-size="78%">in</tspan></text>
+<line x1="30.0" y1="80.0" x2="80.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="30.0" y1="120.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="20.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="20.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polyline points="190.0,80.0 240.0,80.0 240.0,90.0 270.0,90.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="222.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A⊕B</text>
+<polyline points="30.0,24.0 230.0,24.0 230.0,50.0 270.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C<tspan dy="4" font-size="78%">in</tspan></text>
+<line x1="380.0" y1="50.0" x2="450.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="458.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">S</text>
+<path d="M410 142 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="394.0" y1="150.0" x2="414.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><line x1="394.0" y1="170.0" x2="414.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="454.0" y1="160.0" x2="470.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="380.0,90.0 388.0,90.0 388.0,150.0 394.0,150.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="190.0,120.0 220.0,120.0 220.0,170.0 394.0,170.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="300.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB: this column makes a carry</text>
+<text x="300.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">or it passes one on</text>
+<text x="476.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">C<tspan dy="4" font-size="78%">out</tspan></text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders') AND cs.slug = 'main'), 'ad2-ripple', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 190">
+<rect x="360.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="392.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="378.0" y1="38.0" x2="378.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="378.0,64.0 374.4,56.0 381.6,56.0" fill="currentColor"/>
+<line x1="406.0" y1="38.0" x2="406.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="406.0,64.0 402.4,56.0 409.6,56.0" fill="currentColor"/>
+<text x="376.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="408.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="392.0" y1="121.0" x2="392.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="392.0,146.0 388.4,138.0 395.6,138.0" fill="currentColor"/>
+<text x="392.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="456.0" y1="93.0" x2="434.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="426.0,93.0 434.0,89.4 434.0,96.6" fill="#e5484d"/>
+<text x="443.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">0</tspan></text>
+<rect x="260.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="292.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="278.0" y1="38.0" x2="278.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="278.0,64.0 274.4,56.0 281.6,56.0" fill="currentColor"/>
+<line x1="306.0" y1="38.0" x2="306.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="306.0,64.0 302.4,56.0 309.6,56.0" fill="currentColor"/>
+<text x="276.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="308.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="292.0" y1="121.0" x2="292.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="292.0,146.0 288.4,138.0 295.6,138.0" fill="currentColor"/>
+<text x="292.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="360.0" y1="93.0" x2="334.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="326.0,93.0 334.0,89.4 334.0,96.6" fill="#e5484d"/>
+<text x="343.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="160.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="192.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="178.0" y1="38.0" x2="178.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="178.0,64.0 174.4,56.0 181.6,56.0" fill="currentColor"/>
+<line x1="206.0" y1="38.0" x2="206.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="206.0,64.0 202.4,56.0 209.6,56.0" fill="currentColor"/>
+<text x="176.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="208.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="192.0" y1="121.0" x2="192.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="192.0,146.0 188.4,138.0 195.6,138.0" fill="currentColor"/>
+<text x="192.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="260.0" y1="93.0" x2="234.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="226.0,93.0 234.0,89.4 234.0,96.6" fill="#e5484d"/>
+<text x="243.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">2</tspan></text>
+<rect x="60.0" y="66.0" width="64.0" height="54.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="92.0" y="93.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">FA</text>
+<line x1="78.0" y1="38.0" x2="78.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="78.0,64.0 74.4,56.0 81.6,56.0" fill="currentColor"/>
+<line x1="106.0" y1="38.0" x2="106.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="106.0,64.0 102.4,56.0 109.6,56.0" fill="currentColor"/>
+<text x="76.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">3</tspan></text>
+<text x="108.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="92.0" y1="121.0" x2="92.0" y2="138.0" stroke="currentColor" stroke-width="1.8"/><polygon points="92.0,146.0 88.4,138.0 95.6,138.0" fill="currentColor"/>
+<text x="92.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="160.0" y1="93.0" x2="134.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="126.0,93.0 134.0,89.4 134.0,96.6" fill="#e5484d"/>
+<text x="143.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="60.0" y1="93.0" x2="34.0" y2="93.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="26.0,93.0 34.0,89.4 34.0,96.6" fill="#e5484d"/>
+<text x="40.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">C<tspan dy="4" font-size="78%">4</tspan></text>
+<text x="240.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">each stage waits for the carry from its right</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-adders') AND cs.slug = 'main'), 'ad2-addsub', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 230">
+<rect x="60.0" y="130.0" width="360.0" height="56.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="240.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">4-bit adder</text>
+<rect x="354.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="371.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="364.0" y1="36.0" x2="364.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="364.0,64.0 360.4,56.0 367.6,56.0" fill="currentColor"/>
+<text x="364.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="371.0" y1="95.0" x2="371.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="371.0,128.0 367.4,120.0 374.6,120.0" fill="currentColor"/>
+<line x1="380.0" y1="48.0" x2="380.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="380.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="336.0" y1="106.0" x2="336.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="336.0,128.0 332.4,120.0 339.6,120.0" fill="currentColor"/>
+<text x="336.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">0</tspan></text>
+<rect x="270.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="287.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="280.0" y1="36.0" x2="280.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,64.0 276.4,56.0 283.6,56.0" fill="currentColor"/>
+<text x="280.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="287.0" y1="95.0" x2="287.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="287.0,128.0 283.4,120.0 290.6,120.0" fill="currentColor"/>
+<line x1="296.0" y1="48.0" x2="296.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="296.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="252.0" y1="106.0" x2="252.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="252.0,128.0 248.4,120.0 255.6,120.0" fill="currentColor"/>
+<text x="252.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="186.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="203.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="196.0" y1="36.0" x2="196.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="196.0,64.0 192.4,56.0 199.6,56.0" fill="currentColor"/>
+<text x="196.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="203.0" y1="95.0" x2="203.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="203.0,128.0 199.4,120.0 206.6,120.0" fill="currentColor"/>
+<line x1="212.0" y1="48.0" x2="212.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="212.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="168.0" y1="106.0" x2="168.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="168.0,128.0 164.4,120.0 171.6,120.0" fill="currentColor"/>
+<text x="168.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">2</tspan></text>
+<rect x="102.0" y="66.0" width="34.0" height="28.0" rx="5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.8"/>
+<text x="119.0" y="80.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⊕</text>
+<line x1="112.0" y1="36.0" x2="112.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/><polygon points="112.0,64.0 108.4,56.0 115.6,56.0" fill="currentColor"/>
+<text x="112.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="119.0" y1="95.0" x2="119.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="119.0,128.0 115.4,120.0 122.6,120.0" fill="currentColor"/>
+<line x1="128.0" y1="48.0" x2="128.0" y2="66.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="128.0" cy="48.0" r="3" fill="#e5484d"/>
+<line x1="84.0" y1="106.0" x2="84.0" y2="120.0" stroke="currentColor" stroke-width="1.8"/><polygon points="84.0,128.0 80.4,120.0 87.6,120.0" fill="currentColor"/>
+<text x="84.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A<tspan dy="4" font-size="78%">3</tspan></text>
+<line x1="128.0" y1="48.0" x2="448.0" y2="48.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="448.0" y1="48.0" x2="448.0" y2="158.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="448.0" y1="158.0" x2="430.0" y2="158.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="422.0,158.0 430.0,154.4 430.0,161.6" fill="#e5484d"/>
+<text x="448.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">M</text>
+<text x="448.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">first carry</text>
+<line x1="240.0" y1="187.0" x2="240.0" y2="198.0" stroke="currentColor" stroke-width="1.8"/><polygon points="240.0,206.0 236.4,198.0 243.6,198.0" fill="currentColor"/>
+<text x="100.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">M = 0: A + B</text>
+<text x="350.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">M = 1: A + NOT B + 1 = A − B</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux'), 1, 'Multiplexers, demultiplexers and decoders', '## The idea: many wires, one road
+
+Eight rooms want to speak over one telephone line. We need a switch at one end that picks **which room speaks**, and a switch at the other end that picks **which room listens**. The first is a **multiplexer**, the second a **demultiplexer**. Instead of turning them by hand, we give the number of the room in binary.
+
+And here comes a nice surprise. The circuit that picks a wire by its number can also make **any Boolean function**. That is what GATE asks most.
+
+## The multiplexer (data selector)
 
 ```definition
-A **multiplexer (MUX)** has $2^n$ data inputs, $n$ **select lines** and one output. The binary number on the select lines chooses which input reaches the output. Think of it as a rotary switch controlled by bits.
-```
-
-```formula
-4:1 MUX with select lines $S_1$ (MSB), $S_0$:
-$$Y = \bar S_1\bar S_0I_0 + \bar S_1S_0I_1 + S_1\bar S_0I_2 + S_1S_0I_3$$
-Select lines needed: $n = \log_2(\text{number of inputs})$ — 4:1 → 2, 8:1 → 3, 16:1 → 4.
+A **multiplexer (MUX)** has $2^n$ data inputs, $n$ **select lines** and one output. The binary number on the select lines says which input goes to the output.
 ```
 
 ![A 4-to-1 multiplexer: the select bits choose which input reaches the output](fig:ad2-mux)
 
+### What is inside
+
+Begin with two inputs, $I_0$ and $I_1$, and one select line $S$. We want: if $S = 0$ then $Y = I_0$, if $S = 1$ then $Y = I_1$.
+
+An AND gate works as a door: with a 1 on one input the data passes, with a 0 the output stays 0. So give each data line its own door. Door 0 opens with $\bar S$, door 1 opens with $S$. Only one is open at a time, so an OR can join them:
+
+$$Y = \bar SI_0 + SI_1$$
+
+![Inside a 2-to-1 multiplexer: two AND gates are doors, and the select line opens one](fig:ad2-mux-inside)
+
+For four inputs we need four doors, each opened by one of the four combinations of two select lines:
+
+```formula
+$$Y = \bar S_1\bar S_0I_0 + \bar S_1S_0I_1 + S_1\bar S_0I_2 + S_1S_0I_3$$
+Select lines: $n = \log_2(\text{inputs})$. 4:1 needs 2, 8:1 needs 3, 16:1 needs 4.
+```
+
+**Read it:** each $I$ stands next to the minterm of its own number. Remember this sentence, the next part comes from it.
+
 ## Building bigger MUXes
 
+Suppose we have only 2:1 MUXes and need a 16:1. Think of a knock-out tournament: 16 players, each match sends one on. First round 8 matches, then 4, 2, 1. In all $8 + 4 + 2 + 1 = 15$. In general every match throws out one player, and $N - 1$ must go. So $N - 1$ matches.
+
+![A 4-to-1 multiplexer from three 2-to-1: the lowest select bit works in the first round](fig:ad2-mux-tree)
+
 ```remember
-- With 2:1 MUXes, an $N$:1 MUX needs $N - 1$ of them (a tree): 16:1 → 8 + 4 + 2 + 1 = **15**.
-- Two 16:1 MUXes + one 2:1 MUX (driven by a fifth select bit) = a **32:1** MUX.
-- With 4:1 MUXes, a 16:1 needs 4 + 1 = 5.
+- $N$:1 from 2:1 MUXes: **$N - 1$**. For 16:1 it is 15.
+- 16:1 from 4:1 MUXes: $4 + 1 = 5$. 64:1 from 4:1: $16 + 4 + 1 = 21$. From 8:1: $8 + 1 = 9$.
+- Two 16:1 and one 2:1 make a **32:1** (5 select lines).
+- The **lowest** select bit works in the first round, the highest in the final.
 ```
 
 ## Implementing a function with a MUX
 
-Any Boolean function of $n$ variables can be made with a $2^n$:1 MUX: put the variables on the select lines and the **truth table output** on the data inputs.
+Put the truth table of a function next to the formula of the MUX. The function is "1 at these minterms". The MUX gives "$I_k$ at minterm $k$". So connect the variables to the select lines, and tie each $I_k$ to the value that the table has in row $k$. The MUX then **looks up** the table. No simplification is needed.
 
-```example XOR with a 4:1 MUX
-:::given
-$F = A\oplus B$; $S_1 = A$ (MSB), $S_0 = B$.
-:::find
-$I_3I_2I_1I_0$.
-:::idea A MUX is a table with a pointer: put the truth table on its inputs.
-:::step $AB = 00$ → $F = 0$
-$I_0 = 0$
-:::step $AB = 01$ → 1
-$I_1 = 1$
-:::step $AB = 10$ → 1
-$I_2 = 1$
-:::step $AB = 11$ → 0
-$I_3 = 0$
-:::answer
-$I_3I_2I_1I_0 = 0110$.
-:::remember **I_n = value of F in row n.** Mind the order asked.
+```example Worked example 1: XOR with a 4:1 MUX (GATE 2015)
+$S_1 = A$ (MSB), $S_0 = B$. The output must be $F = A\oplus B$. Find $I_3I_2I_1I_0$.
+:::given $\given{F = A\oplus B},\ \given{S_1 = A},\ \given{S_0 = B}$
+:::find $I_3I_2I_1I_0$
+:::idea The MUX is a table with a pointer. Write the table on its inputs.
+:::step Rows $AB = 00, 01, 10, 11$.
+$F = 0, 1, 1, 0$, so $I_0 = 0$, $I_1 = 1$, $I_2 = 1$, $I_3 = 0$
+:::step Write them in the order that is asked, $I_3$ first.
+$0110$
+:::answer $\ans{I_3I_2I_1I_0 = 0110}$
+:::remember **$I_k$ = value of F in row k. Watch the order of writing.**
 ```
 
-```example Another function
-:::given
-$F = X\bar Y + \bar X$; $S_1 = X$, $S_0 = Y$; inputs 0–3 are P, Q, R, S.
-:::find
-PQRS.
-:::idea Go through the four rows and write down F.
-:::step $XY = 00$: $F = 0 + 1$
-$P = 1$
-:::step $XY = 01$: $F = 0 + 1$
-$Q = 1$
-:::step $XY = 10$: $F = 1 + 0$
-$R = 1$
-:::step $XY = 11$: $F = 0 + 0$
-$S = 0$
-:::answer
-PQRS = 1110 (the function is NAND).
-:::remember **First input = row 00.**
+```example Worked example 2: another table (GATE 2024)
+$F = X\bar Y + \bar X$, $S_1 = X$, $S_0 = Y$. Inputs 0, 1, 2, 3 are called P, Q, R, S. Find PQRS.
+:::given $\given{F = X\bar Y + \bar X}$
+:::find PQRS
+:::idea Go through the four rows.
+:::step $X = 0$: $\bar X = 1$, so $F = 1$ for both values of $Y$.
+$P = 1$, $Q = 1$
+:::step $X = 1$: $F = \bar Y$.
+$Y = 0$ gives $R = 1$; $Y = 1$ gives $S = 0$
+:::answer $\ans{PQRS = 1110}$. The function is NAND.
+:::remember **P is row 00, S is row 11.**
 ```
 
-A function of $n + 1$ variables can also fit a $2^n$:1 MUX: use $n$ variables as selects, and feed each data input with 0, 1, the last variable, or its complement.
+### One variable more than the select lines
+
+A 3-variable function has 8 rows. Must we use an 8:1 MUX? No. Put two variables on the select lines. Each data input then stands for **two** rows, which differ only in the third variable, say $C$. In these two rows $F$ can be:
+
+| F for C = 0 | F for C = 1 | give the input |
+|---|---|---|
+| 0 | 0 | 0 |
+| 1 | 1 | 1 |
+| 0 | 1 | $C$ |
+| 1 | 0 | $\bar C$ |
+
+There is no other case. So **a $2^n$:1 MUX makes any function of $n + 1$ variables**, with at most one inverter.
+
+![Three variables on a 4-to-1 multiplexer: every input stands for two rows of the table](fig:ad2-shannon)
+
+```example Worked example 3: sum of a full adder on a 4:1 MUX (GATE 2003)
+$P$ and $Q$ are on the select lines. The data inputs may be 0, 1, $C_{in}$ or $\bar C_{in}$. Make $S = P\oplus Q\oplus C_{in}$.
+:::given $\given{S = P\oplus Q\oplus C_{in}},\ \given{S_1 = P,\ S_0 = Q}$
+:::find $I_0, I_1, I_2, I_3$
+:::idea Fix $P$ and $Q$. What is left of the XOR is either $C_{in}$ or its opposite.
+:::step $PQ = 00$ or $11$: $P\oplus Q = 0$, and $0\oplus C_{in} = C_{in}$.
+$I_0 = I_3 = C_{in}$
+:::step $PQ = 01$ or $10$: $P\oplus Q = 1$, and $1\oplus C_{in} = \bar C_{in}$.
+$I_1 = I_2 = \bar C_{in}$
+:::answer $\ans{I_0 = C_{in},\ I_1 = \bar C_{in},\ I_2 = \bar C_{in},\ I_3 = C_{in}}$
+:::remember **Fix the select variables, and simplify what is left.**
+```
+
+```example Worked example 4: back from the MUX to the function (GATE 2006)
+A 4:1 MUX has $S_1 = B$, $S_0 = C$ and inputs $I_0 = A$, $I_1 = \bar A$, $I_2 = 1$, $I_3 = 0$. Find $F(A, B, C)$ in minterms.
+:::given $\given{S_1 = B,\ S_0 = C},\ \given{I = A, \bar A, 1, 0}$
+:::find $F = \Sigma(\ldots)$
+:::idea Each input gives the rows where $B, C$ are fixed. Then ask which $A$ makes a 1. Remember that $A$ is the MSB of the row number.
+:::step $I_0$: $BC = 00$, $F = 1$ if $A = 1$.
+$100 = 4$
+:::step $I_1$: $BC = 01$, $F = 1$ if $A = 0$.
+$001 = 1$
+:::step $I_2$: $BC = 10$, always 1.
+$010 = 2$ and $110 = 6$
+:::answer $\ans{F = \Sigma(1, 2, 4, 6)}$
+:::remember **The select lines here are B and C, not A and B. Always look which variables sit there.**
+```
+
+```example Worked example 5: four variables on an 8:1 MUX (GATE 2015)
+$f(A,B,C,D) = \Pi(1, 5, 12, 15)$, with $ABC$ on the select lines $S_2S_1S_0$. Find the eight inputs.
+:::given $\given{f = \Pi(1,5,12,15)}$: it is **0** in rows 1, 5, 12, 15 and 1 in all others
+:::find $I_0 \ldots I_7$
+:::idea Input $I_k$ stands for rows $2k$ ($D = 0$) and $2k + 1$ ($D = 1$). Look only at the pairs that contain a zero.
+:::step Row 1 is the $D = 1$ row of $I_0$. Row 5 is the $D = 1$ row of $I_2$.
+$I_0 = \bar D$, $I_2 = \bar D$
+:::step Row 12 is the $D = 0$ row of $I_6$.
+$I_6 = D$
+:::step Row 15 is the $D = 1$ row of $I_7$.
+$I_7 = \bar D$
+:::answer $\ans{I_0\ldots I_7 = \bar D, 1, \bar D, 1, 1, 1, D, \bar D}$
+:::remember **Rows $2k$ and $2k + 1$ belong to $I_k$. With Π you are given the zeros.**
+```
+
+```remember
+A 2:1 MUX can make every gate, so it is **universal**: NOT ($I_0 = 1$, $I_1 = 0$), AND ($I_0 = 0$, $I_1 = B$), OR ($I_0 = B$, $I_1 = 1$), XOR ($I_0 = B$, $I_1 = \bar B$), each with $S = A$.
+```
 
 ## Demultiplexer
 
 ```definition
-A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n$ outputs** chosen by $n$ select lines. A 1:16 DEMUX needs 4 select lines.
+A **demultiplexer (DEMUX)** does the reverse: one input is sent to **one of $2^n$ outputs**, chosen by $n$ select lines. A 1:16 DEMUX needs 4 select lines.
 ```
+
+It has the same doors, but now one input goes to all of them, and there is no OR at the end: $Y_0 = \bar S_1\bar S_0D$, $Y_1 = \bar S_1S_0D$ and so on. All outputs that are not chosen stay 0.
 
 ## Decoder and encoder
 
+### Decoder: from a number to one wire
+
+Take the DEMUX and tie its data input to 1. Then exactly one output is 1, the one whose number is on the inputs. This is a **decoder**. It turns the number 101 into "wire 5 is on". A computer uses it to pick one memory chip out of many.
+
 ```definition
-- **Decoder** ($n$-to-$2^n$): exactly one of $2^n$ outputs is active for each input code. A 3-to-8 decoder has 3 inputs, 8 outputs. Each output is one **minterm**, so a decoder + OR gate can make any function.
-- A decoder with an enable input works as a DEMUX.
-- **Encoder** ($2^n$-to-$n$): the reverse; gives the binary code of the one active input. A **priority encoder** gives the code of the highest-priority active input when several are active.
+- **Decoder** ($n$ to $2^n$): for each input code exactly one output is active. A 3-to-8 decoder has 3 inputs and 8 outputs.
+- With an **enable** input it can also work as a DEMUX: use the enable as the data input.
+```
+
+Look at one output: $Y_5$ is 1 only for $ABC = 101$. So $Y_5 = A\bar BC$. **Each output is one minterm.** A sum of minterms is any function we like, so
+
+$$\text{decoder} + \text{OR gate} = \text{any function}$$
+
+One decoder can serve several functions at once: a full adder needs one 3-to-8 decoder and two OR gates, on outputs 1, 2, 4, 7 and on 3, 5, 6, 7.
+
+![A full adder from one decoder: join the minterms of S and of the carry](fig:ad2-decoder)
+
+**Active-low decoders.** Many chips (74138) give a **0** at the chosen output and 1 at the others. So the outputs are $\bar m_0, \bar m_1, \ldots$ Then:
+
+- a **NAND** gate on them gives $\overline{\bar m_1\bar m_2} = m_1 + m_2$: a sum of minterms,
+- an **AND** gate gives $\bar m_1\bar m_2$: the function is **0** at these rows and 1 at all others.
+
+```example Worked example 6: active-low decoder (GATE 2008 idea)
+Outputs 0, 2 and 4 of an active-low 3-to-8 decoder (inputs $A, B, C$, $A$ is MSB) go to an AND gate. Find $F$ in simplest form.
+:::given $\given{\text{outputs } 0, 2, 4},\ \given{\text{active low}},\ \given{\text{AND gate}}$
+:::find $F$
+:::idea The AND falls to 0 as soon as one of its inputs is 0. That happens in rows 0, 2, 4. So these are the **zeros** of $F$.
+:::step Write the zeros.
+$F = \Pi(0, 2, 4)$, rows 000, 010, 100
+:::step Join 000 with 010: $A = 0$, $C = 0$ stay.
+factor $(A + C)$
+:::step Join 000 with 100: $B = 0$, $C = 0$ stay.
+factor $(B + C)$
+:::answer $\ans{F = (A + C)(B + C)}$, the same as $AB + C$
+:::remember **Active low + NAND: ones. Active low + AND: zeros.**
+```
+
+**Bigger decoders.** To make a 4-to-16 from two 3-to-8, give the three low bits to both, and use the highest bit to enable the first one or the second one. For a 6-to-64 from 3-to-8 decoders: 8 at the end and 1 to choose among them, 9 in all.
+
+### Encoder: from one wire to a number
+
+```definition
+- **Encoder** ($2^n$ to $n$): the reverse of a decoder. It gives the number of the input that is active. Example: a keypad, one key down, and its number comes out.
+- **Priority encoder:** if several inputs are active, it gives the number of the **highest** one.
+```
+
+The plain encoder has a limitation. Press keys 1 and 2 together and it gives $01$ OR $10 = 11$, that is key 3, which nobody pressed. The priority encoder solves this: the highest key wins and the lower ones are ignored. It is used in flash ADCs and for interrupts in a processor.
+
+## The reason behind each result
+
+```remember
+- **AND is a door:** 1 opens it, 0 closes it.
+- **$n = \log_2N$ select lines:** $n$ bits can name $2^n$ inputs.
+- **$N - 1$ small MUXes:** each one removes one input.
+- **MUX makes any function:** it looks up the truth table.
+- **$n + 1$ variables:** the two rows of one input can only be 0, 1, $C$ or $\bar C$.
+- **Decoder + OR makes any function:** its outputs are the minterms.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $2^n$:1 MUX ↔ $n$ select lines.
-- $N$:1 from 2:1 MUXes: $N - 1$ needed.
-- Function → MUX: truth table on the data inputs.
-- Decoder outputs are minterms.
+- Select lines of a $2^n$:1 MUX: $n$. A 16:1 needs 4.
+- 16:1 from 2:1 MUXes: 15.
+- Two 16:1 and one 2:1: a 32:1.
+- MUX = data selector, DEMUX = data distributor.
+```
+
+### What GATE asks
+
+```remember
+- The data inputs for a given function, or the function for given inputs.
+- A function with one variable more than the select lines.
+- Decoder with active-low outputs and an AND or NAND gate.
+- A MUX driven by a counter: read the output as a list over time.
 ```
 
 ```watchout
-- Read the MSB/LSB of the select lines carefully; $I_3$ corresponds to "11".
+- Read carefully which variable is the MSB of the select lines. $I_3$ belongs to 11.
+- $\Sigma$ lists the ones, $\Pi$ lists the zeros.
 ```
 
 **Typical GATE-style question:** The number of select lines needed for a 16-to-1 multiplexer is (A) 2 (B) 4 (C) 8 (D) 16. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-mux', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 320">
-<polygon points="230,50 320,85 320,215 230,250" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="150.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="140.0" y="84.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I0</text>
-<text x="238.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="150.0" y1="125.0" x2="230.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="140.0" y="129.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I1</text>
-<text x="238.0" y="129.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">1</text>
-<line x1="150.0" y1="170.0" x2="230.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="140.0" y="174.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I2</text>
-<text x="238.0" y="174.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
-<line x1="150.0" y1="215.0" x2="230.0" y2="215.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="140.0" y="219.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I3</text>
-<text x="238.0" y="219.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">3</text>
-<line x1="320.0" y1="150.0" x2="400.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="408.0" y="154.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
-<line x1="260.0" y1="238.3" x2="260.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="260.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S1</text>
-<line x1="295.0" y1="224.7" x2="295.0" y2="290.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="295.0" y="306.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S0</text>
-<text x="275.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">4 : 1 MUX</text>
-<text x="450.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the select bits S1 S0 pick</text>
-<text x="450.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">which input reaches Y:</text>
-<text x="450.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S1 S0 = 10 → Y = I2</text>
-<text x="450.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2ⁿ inputs need n select lines</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-mux', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 250">
+<polygon points="140.0,20.0 230.0,50.6 230.0,159.4 140.0,190.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/><text x="185.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">4 : 1</text>
+<line x1="60.0" y1="44.0" x2="140.0" y2="44.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="44.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="152.0" y="44.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
+<line x1="60.0" y1="84.0" x2="140.0" y2="84.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="44.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="152.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">01</text>
+<line x1="60.0" y1="124.0" x2="140.0" y2="124.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="44.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">I<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="152.0" y="124.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">10</text>
+<line x1="60.0" y1="164.0" x2="140.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="44.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">3</tspan></text>
+<text x="152.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<line x1="230.0" y1="105.0" x2="300.0" y2="105.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="312.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">Y = I<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="170.0" y1="182.0" x2="170.0" y2="216.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="200.0" y1="176.0" x2="200.0" y2="216.0" stroke="#e5484d" stroke-width="2"/>
+<text x="162.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">S<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> = 1</tspan></text>
+<text x="206.0" y="230.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">S<tspan dy="4" font-size="78%">0</tspan><tspan dy="-4"> = 0</tspan></text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator'), 1, 'Comparators and parity', '## Magnitude comparator
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-mux-inside', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<path d="M200 32 h22 a18 18 0 0 1 0 36 h-22 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="240.0" y1="50.0" x2="256.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M200 112 h22 a18 18 0 0 1 0 36 h-22 z" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="184.0" y1="120.0" x2="200.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="140.0" x2="200.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="240.0" y1="130.0" x2="256.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M310 72 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="294.0" y1="80.0" x2="314.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="294.0" y1="100.0" x2="314.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="354.0" y1="90.0" x2="370.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M110 47 L134 60 L110 73 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="138.0" cy="60.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="94.0" y1="60.0" x2="110.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="142.0" y1="60.0" x2="158.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="40.0,40.0 184.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="158.0,60.0 184.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,60.0 94.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,60.0 60.0,140.0 184.0,140.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/><circle cx="60.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="40.0,120.0 184.0,120.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="36.0,60.0 60.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="256.0,50.0 275.0,50.0 275.0,80.0 294.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="256.0,130.0 275.0,130.0 275.0,100.0 294.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="26.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="24.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">S</text>
+<text x="26.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="378.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<text x="222.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">door 0: open when S = 0</text>
+<text x="222.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">door 1: open when S = 1</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-mux-tree', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<polygon points="100.0,20.0 160.0,32.6 160.0,77.4 100.0,90.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/><text x="130.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">2:1</text>
+<polygon points="100.0,116.0 160.0,128.6 160.0,173.4 100.0,186.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/><text x="130.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">2:1</text>
+<polygon points="260.0,66.0 320.0,79.3 320.0,126.7 260.0,140.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/><text x="290.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">2:1</text>
+<line x1="50.0" y1="38.0" x2="100.0" y2="38.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="36.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="50.0" y1="72.0" x2="100.0" y2="72.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="36.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="50.0" y1="134.0" x2="100.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="36.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="50.0" y1="168.0" x2="100.0" y2="168.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="36.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan dy="4" font-size="78%">3</tspan></text>
+<polyline points="160.0,55.0 210.0,55.0 210.0,86.0 260.0,86.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="160.0,151.0 210.0,151.0 210.0,120.0 260.0,120.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="320.0" y1="103.0" x2="370.0" y2="103.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="380.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<line x1="130.0" y1="85.0" x2="130.0" y2="100.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="130.0" y1="180.0" x2="130.0" y2="200.0" stroke="#e5484d" stroke-width="2"/>
+<text x="140.0" y="103.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">S<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="130.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S<tspan dy="4" font-size="78%">0</tspan><tspan dy="-4">: first round</tspan></text>
+<line x1="290.0" y1="134.0" x2="290.0" y2="160.0" stroke="#e5484d" stroke-width="2"/>
+<text x="290.0" y="174.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4">: final</tspan></text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-shannon', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 280">
+<text x="24.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="50.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="76.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="108.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">F</text>
+<rect x="10.0" y="31.0" width="116.0" height="53.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<line x1="128.0" y1="57.0" x2="182.0" y2="57.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="190.0,57.0 182.0,60.6 182.0,53.4" fill="#2f6bff"/>
+<text x="200.0" y="58.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="700">C</text>
+<line x1="256.0" y1="57.0" x2="300.0" y2="57.0" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="312.0" y="57.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="24.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="50.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="76.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">0</text>
+<text x="24.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="50.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="76.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="108.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<rect x="10.0" y="85.0" width="116.0" height="53.0" rx="6" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<line x1="128.0" y1="111.0" x2="182.0" y2="111.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="190.0,111.0 182.0,114.6 182.0,107.4" fill="#e5484d"/>
+<text x="200.0" y="112.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT C</text>
+<line x1="256.0" y1="111.0" x2="300.0" y2="111.0" stroke="#e5484d" stroke-width="1.8"/>
+<text x="312.0" y="111.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="24.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="50.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="76.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<text x="24.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="50.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="76.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="108.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">0</text>
+<rect x="10.0" y="139.0" width="116.0" height="53.0" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="1.6"/>
+<line x1="128.0" y1="165.0" x2="182.0" y2="165.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="190.0,165.0 182.0,168.6 182.0,161.4" fill="#1f9d55"/>
+<text x="200.0" y="166.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<line x1="256.0" y1="165.0" x2="300.0" y2="165.0" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="312.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="24.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="50.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="76.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<text x="24.0" y="179.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="50.0" y="179.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="76.0" y="179.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="108.0" y="179.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<rect x="10.0" y="193.0" width="116.0" height="53.0" rx="6" stroke="#d9822b" fill="#d9822b" fill-opacity="0.1" stroke-width="1.6"/>
+<line x1="128.0" y1="219.0" x2="182.0" y2="219.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="190.0,219.0 182.0,222.6 182.0,215.4" fill="#d9822b"/>
+<text x="200.0" y="220.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="700">0</text>
+<line x1="256.0" y1="219.0" x2="300.0" y2="219.0" stroke="#d9822b" stroke-width="1.8"/>
+<text x="312.0" y="219.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I<tspan dy="4" font-size="78%">3</tspan></text>
+<text x="24.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="50.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="76.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">0</text>
+<text x="24.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="50.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="76.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="108.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">0</text>
+<polygon points="300.0,34.0 390.0,66.0 390.0,224.0 300.0,256.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<text x="366.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">4:1</text>
+<line x1="390.0" y1="145.0" x2="440.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="450.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">F</text>
+<line x1="330.0" y1="246.0" x2="330.0" y2="264.0" stroke="currentColor" stroke-width="2"/>
+<line x1="360.0" y1="236.0" x2="360.0" y2="264.0" stroke="currentColor" stroke-width="2"/>
+<text x="330.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="360.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-mux') AND cs.slug = 'main'), 'ad2-decoder', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 270">
+<rect x="110.0" y="20.0" width="100.0" height="226.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="2"/>
+<text x="146.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">3 to 8</text>
+<text x="146.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">decoder</text>
+<line x1="60.0" y1="80.0" x2="110.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="40.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="60.0" y1="130.0" x2="110.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="40.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="60.0" y1="180.0" x2="110.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="40.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C<tspan dy="4" font-size="78%">in</tspan></text>
+<text x="198.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="210.0" y1="36.0" x2="226.0" y2="36.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="198.0" y="63.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="198.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="198.0" y="117.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="198.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="198.0" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="198.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="198.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<polyline points="210.0,63.0 250.0,63.0 250.0,66.0 362.0,66.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,90.0 262.0,90.0 262.0,76.0 362.0,76.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,144.0 274.0,144.0 274.0,86.0 362.0,86.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,225.0 286.0,225.0 286.0,96.0 362.0,96.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,117.0 304.0,117.0 304.0,176.0 362.0,176.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,171.0 316.0,171.0 316.0,186.0 362.0,186.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,198.0 328.0,198.0 328.0,196.0 362.0,196.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="210.0,225.0 340.0,225.0 340.0,206.0 362.0,206.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="286.0" cy="225.0" r="3" fill="currentColor"/>
+<path d="M356 60 q30 0 50 21 q-20 21 -50 21 q12 -21 0 -42 z" stroke="#1f9d55" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<path d="M356 170 q30 0 50 21 q-20 21 -50 21 q12 -21 0 -42 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<line x1="406.0" y1="81.0" x2="424.0" y2="81.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="406.0" y1="191.0" x2="424.0" y2="191.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="430.0" y="81.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="700">S</text>
+<text x="428.0" y="191.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">C<tspan dy="4" font-size="78%">out</tspan></text>
+<text x="376.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">1, 2, 4, 7</text>
+<text x="376.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3, 5, 6, 7</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator'), 1, 'Comparators and parity', '## The idea: which number is larger?
+
+Which is larger, 582 or 579? You did not subtract. You looked at the first digits: 5 and 5, equal. Then the next: 8 against 7. Decided. You did not even look at the last digit.
+
+A digital comparator works in the same way. That is the whole lesson: **begin at the highest bit, go down only while the bits are equal.**
+
+## Magnitude comparator
 
 ```definition
-A **magnitude comparator** compares two binary numbers A and B and gives three outputs: $A > B$, $A = B$, $A < B$.
+A **magnitude comparator** compares two binary numbers $A$ and $B$. It has three outputs: $A > B$, $A = B$, $A < B$. Exactly one of them is 1.
 ```
 
 ## One-bit comparator
 
+With one bit each there is not much to say. $A$ is larger only if $A = 1$ and $B = 0$. It is smaller only if $A = 0$ and $B = 1$. In the other two cases they are equal.
+
 ```formula
-$$(A > B) = A\bar B, \qquad (A < B) = \bar AB, \qquad (A = B) = \overline{A\oplus B} = AB + \bar A\bar B \ \text{(XNOR)}$$
+$$(A > B) = A\bar B, \qquad (A < B) = \bar AB$$
+$$(A = B) = AB + \bar A\bar B = \overline{A\oplus B}\quad\text{(XNOR)}$$
 ```
+
+So **XNOR is the "are they equal?" gate**, and XOR is the "are they different?" gate.
 
 ## Two-bit comparator
 
-For $A = A_1A_0$ and $B = B_1B_0$: compare the MSBs first; only if they are equal, compare the LSBs.
+$A = A_1A_0$ and $B = B_1B_0$. Say it in words first. $A$ is larger if
+
+- the high bit of $A$ is larger, **or**
+- the high bits are equal **and** the low bit of $A$ is larger.
+
+Now replace the words by gates ($\odot$ is XNOR):
 
 ```formula
 $$(A > B) = A_1\bar B_1 + (A_1\odot B_1)A_0\bar B_0$$
 $$(A = B) = (A_1\odot B_1)(A_0\odot B_0)$$
-($\odot$ = XNOR)
 ```
 
-```example Counting A > B
-:::given
-2-bit A and B (each 0–3).
-:::find
-Number of input combinations with $A > B$.
-:::idea All pairs less the equal ones, and by symmetry half of the rest.
-:::step Total combinations
+![Compare the high bits first; go down only if they are equal](fig:ad2-compare)
+
+For more bits just go on: three bits need "first two equal and the third larger". And you never need all three outputs separately: if it is not equal and not larger, it must be smaller.
+
+```example Worked example 1: how often is A larger? (GATE 2012)
+$A$ and $B$ are 2-bit numbers. For how many input combinations is $A > B$?
+:::given $\given{A, B = 0, 1, 2, 3}$
+:::find number of rows with $A > B$
+:::idea Think of all pairs in a square. The diagonal is "equal". The rest is split in two equal halves.
+:::step All pairs.
 $4\times4 = 16$
-:::step Equal pairs
-4
-:::step The rest split equally between A > B and A < B
+:::step Take away the equal ones and halve.
 $(16 - 4)/2 = 6$
-:::answer
-6. (Direct count: A=1 → 1, A=2 → 2, A=3 → 3.)
-:::remember **A > B: (4ⁿ − 2ⁿ)/2.**
+:::answer $\ans{6}$
+:::remember **$n$ bits: $\dfrac{4^n - 2^n}{2}$.** For 3 bits: $(64 - 8)/2 = 28$.
 ```
+
+```example Worked example 2: two numbers through XNOR gates (GATE 2004 idea)
+Each bit pair $A_i, B_i$ of two 4-bit numbers goes into an XNOR gate. The four outputs go to a NAND gate with output $Y$. When is $Y = 0$?
+:::given $\given{4\ \text{XNOR gates}},\ \given{\text{NAND}}$
+:::find condition for $Y = 0$
+:::idea Read each gate as a question. XNOR asks "are these two bits equal?". NAND is 0 only if all answers are yes.
+:::step NAND = 0 needs all its inputs at 1.
+all four XNOR outputs are 1
+:::step So all four pairs are equal.
+$A = B$, for example $1010$ and $1010$
+:::answer $\ans{Y = 0 \text{ only when } A = B}$
+:::remember **XNOR gates into an AND: equality test.**
+```
+
+### Comparing by subtracting
+
+A processor has no separate comparator. It subtracts and looks at the result. For numbers without sign: a borrow means $A < B$, a zero result means $A = B$. This is exactly what the CMP instruction does.
 
 ## Comparators in analog-to-digital conversion
 
-An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a high output if $V_+ > V_-$ and a low output otherwise: it turns an analog voltage into **one bit**, so it is a **1-bit quantizer**.
+There is another device with the same name. Don''t mix them up. An **analog comparator** compares two **voltages**. It is an op-amp without feedback. Its gain is so large that even a tiny difference drives the output to one end: high if $V_+ > V_-$, low if $V_+ < V_-$.
+
+![An analog comparator answers only yes or no: is the input above the reference?](fig:ad2-analog)
+
+So a smooth voltage goes in, and one yes-or-no answer comes out. That is **one bit**. So the analog comparator is a **1-bit quantizer**, the smallest ADC.
+
+Now how do we get more bits? Ask more questions at once. For 2 bits we must tell 4 levels apart. To tell 4 levels apart you need 3 marks, just as 3 fences divide a field in 4 parts. In general
 
 ```remember
-- A **flash (parallel) ADC** of $n$ bits uses $2^n - 1$ comparators and a priority encoder: the fastest ADC.
-- 3-bit flash ADC → 7 comparators; 8-bit → 255.
+- A **flash (parallel) ADC** of $n$ bits needs $2^n - 1$ comparators and a priority encoder. It is the fastest ADC, because all ask at the same time.
+- 3 bits: 7 comparators. 8 bits: 255.
 ```
 
 ## Parity generator and checker
 
+A message of bits travels along a noisy line. One bit flips. How can the receiver notice? The idea: add one more bit, so that the number of ones is always **even**. If the receiver counts an odd number, something went wrong.
+
+How do we count odd or even with gates? We already know a gate that says "odd": XOR. So put all bits through a chain of XOR gates.
+
+![A chain of XOR gates tells whether the number of ones is odd](fig:ad2-parity)
+
 ```remember
-- **Even parity generator**: parity bit $P = A\oplus B\oplus C\oplus\cdots$ (makes the total number of 1s even).
-- A parity checker XORs all received bits: 0 means no (single-bit) error for even parity.
+- **Even parity bit:** $P = A\oplus B\oplus C\oplus\cdots$ (it is 1 when the data has an odd number of ones, and so makes the total even).
+- **Odd parity bit:** the inverse of it.
+- **Checker (even parity):** XOR of all received bits. 0 means fine, 1 means an error.
+- Parity finds one wrong bit (or any odd number of them). It misses two wrong bits, and it cannot say **which** bit is wrong.
+```
+
+```example Worked example 3: find the parity bit
+The data 1011010 is sent with even parity. Find the parity bit. Then the receiver gets 1001010 and the same parity bit. What does the checker say?
+:::given $\given{\text{data } 1011010},\ \given{\text{even parity}}$
+:::find $P$, and the checker output
+:::idea Count the ones. The total must be even.
+:::step Ones in the data: 4, already even.
+$P = 0$
+:::step Ones received: 1001010 has 3, plus $P = 0$.
+3 is odd, so XOR gives 1
+:::answer $\ans{P = 0;\ \text{the checker gives 1: error}}$
+:::remember **XOR of everything = 1 means an odd number of ones.**
+```
+
+## Code converters: binary and Gray
+<!-- exam: gate -->
+
+In **Gray code** only one bit changes from one number to the next. Why would anybody want that? Think of a disc on a shaft, with contacts that read its angle in binary. From 3 to 4 the code goes from 011 to 100: three bits change. They never change at exactly the same moment, so for an instant the disc may read 111 or 000. With Gray code only one bit changes, so the reading is either the old or the new one, never nonsense.
+
+A Gray bit says "has the binary changed from the bit on my left?". That is XOR.
+
+```formula
+- **Binary to Gray:** first bit the same, then $G_i = B_{i+1}\oplus B_i$ (each bit XOR its left neighbour).
+- **Gray to binary:** first bit the same, then $B_i = B_{i+1}\oplus G_i$ (use the binary bit that you **just found**).
+```
+
+```example Worked example 4: both ways
+Write binary 1011 in Gray code, and then go back.
+:::given $\given{B = 1011}$
+:::find Gray code
+:::idea XOR each bit with its left neighbour. On the way back use the answer bits as you go.
+:::step Binary to Gray: $1;\ 1\oplus0;\ 0\oplus1;\ 1\oplus1$.
+$1, 1, 1, 0$
+:::step Back: $1;\ 1\oplus1;\ 0\oplus1;\ 1\oplus0$.
+$1, 0, 1, 1$
+:::answer $\ans{1011 \to 1110 \to 1011}$
+:::remember **Going back, each bit needs the one before it, so the delay ripples. Going to Gray, all bits are ready at once.**
+```
+
+## The reason behind each result
+
+```remember
+- **High bit first:** one high bit is worth more than all lower bits together.
+- **XNOR:** 1 when equal. **XOR:** 1 when different, or when the count is odd.
+- **$(4^n - 2^n)/2$:** all pairs less the equal ones, halved.
+- **$2^n - 1$ comparators:** that many marks divide the scale into $2^n$ parts.
+- **Gray code:** one change at a time, so no false reading.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
 - 1-bit: $A\bar B$, $\bar AB$, XNOR.
-- 2-bit: 16 combinations — 4 equal, 6 greater, 6 less.
-- Analog comparator = 1-bit quantizer; flash ADC uses $2^n - 1$ comparators.
+- 2-bit comparator: 16 rows, 4 equal, 6 greater, 6 less.
+- Analog comparator = 1-bit quantizer.
+```
+
+### What GATE asks
+
+```remember
+- Number of rows with $A > B$.
+- What a set of XNOR gates and an AND or NAND does.
+- Comparators in a flash ADC: $2^n - 1$.
+- Binary and Gray code.
 ```
 
 ```watchout
@@ -1793,6 +2467,129 @@ An **analog comparator** (an op-amp without feedback, Op-amps chapter) gives a h
 
 **Typical GATE-style question:** For one-bit inputs A and B, the output A > B of a comparator is (A) A''B (B) AB'' (C) A ⊕ B (D) (A ⊕ B)''. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator') AND cs.slug = 'main'), 'ad2-compare', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 230">
+<rect x="150.0" y="10.0" width="160.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compare A<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> and B</tspan><tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="150.0" y="104.0" width="160.0" height="44.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compare A<tspan dy="4" font-size="78%">0</tspan><tspan dy="-4"> and B</tspan><tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="230.0" y1="55.0" x2="230.0" y2="94.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,102.0 226.4,94.0 233.6,94.0" fill="currentColor"/>
+<text x="240.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">equal</text>
+<line x1="230.0" y1="149.0" x2="230.0" y2="180.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,188.0 226.4,180.0 233.6,180.0" fill="currentColor"/>
+<text x="240.0" y="168.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">equal</text>
+<text x="230.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A = B</text>
+<text x="60.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">A &gt; B</text>
+<text x="400.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">A &lt; B</text>
+<line x1="149.0" y1="32.0" x2="77.2" y2="66.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.0,70.0 75.6,63.3 78.8,69.8" fill="#e5484d"/>
+<line x1="149.0" y1="126.0" x2="77.4" y2="97.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.0,94.0 78.8,93.7 76.1,100.3" fill="#e5484d"/>
+<line x1="311.0" y1="32.0" x2="382.8" y2="66.5" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="390.0,70.0 381.2,69.8 384.4,63.3" fill="#8e4ec6"/>
+<line x1="311.0" y1="126.0" x2="382.6" y2="97.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="390.0,94.0 383.9,100.3 381.2,93.7" fill="#8e4ec6"/>
+<text x="90.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1, 0</text>
+<text x="370.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0, 1</text>
+<text x="90.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1, 0</text>
+<text x="370.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0, 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator') AND cs.slug = 'main'), 'ad2-analog', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 200">
+<polygon points="80.0,40.0 80.0,140.0 160.0,90.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="42.0" y1="66.0" x2="80.0" y2="66.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="42.0" y1="114.0" x2="80.0" y2="114.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="20.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">in</tspan></text>
+<text x="20.0" y="114.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">ref</tspan></text>
+<text x="92.0" y="66.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="92.0" y="114.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="160.0" y1="90.0" x2="190.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="206.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">o</tspan></text>
+<polyline points="250.0,60.0 252.0,57.6 254.0,55.2 256.0,52.8 258.0,50.4 260.0,48.1 262.0,45.9 264.0,43.7 266.0,41.6 268.0,39.6 270.0,37.7 272.0,36.0 274.0,34.3 276.0,32.8 278.0,31.4 280.0,30.2 282.0,29.1 284.0,28.1 286.0,27.4 288.0,26.8 290.0,26.3 292.0,26.1 294.0,26.0 296.0,26.1 298.0,26.3 300.0,26.8 302.0,27.4 304.0,28.2 306.0,29.1 308.0,30.2 310.0,31.4 312.0,32.8 314.0,34.3 316.0,36.0 318.0,37.8 320.0,39.7 322.0,41.6 324.0,43.7 326.0,45.9 328.0,48.2 330.0,50.5 332.0,52.8 334.0,55.2 336.0,57.6 338.0,60.0 340.0,62.5 342.0,64.9 344.0,67.3 346.0,69.6 348.0,71.9 350.0,74.2 352.0,76.3 354.0,78.4 356.0,80.4 358.0,82.3 360.0,84.1 362.0,85.7 364.0,87.3 366.0,88.6 368.0,89.9 370.0,91.0 372.0,91.9 374.0,92.6 376.0,93.2 378.0,93.7 380.0,93.9 382.0,94.0 384.0,93.9 386.0,93.6 388.0,93.2 390.0,92.6 392.0,91.8 394.0,90.9 396.0,89.8 398.0,88.6 400.0,87.2 402.0,85.6 404.0,84.0 406.0,82.2 408.0,80.3 410.0,78.3 412.0,76.2 414.0,74.1 416.0,71.8 418.0,69.5 420.0,67.1 422.0,64.8 424.0,62.3 426.0,59.9 428.0,57.5 430.0,55.1 432.0,52.7 434.0,50.3 436.0,48.0 438.0,45.8 440.0,43.6" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="250.0" y1="50.0" x2="442.0" y2="50.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="440.0" y="28.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">ref</tspan></text>
+<polyline points="250.0,160.0 260.0,160.0 260.0,120.0 330.0,120.0 330.0,160.0 436.0,160.0 436.0,120.0 442.0,120.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="238.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">1</text>
+<text x="238.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0</text>
+<text x="346.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">one answer, one bit</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-comparator') AND cs.slug = 'main'), 'ad2-parity', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<text x="28.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="28.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<path d="M100 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M94 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="84.0" y1="40.0" x2="98.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="84.0" y1="60.0" x2="98.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="144.0" y1="50.0" x2="160.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="40.0,40.0 84.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,60.0 84.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M220 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M214 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="204.0" y1="40.0" x2="218.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="204.0" y1="60.0" x2="218.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="264.0" y1="50.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="160.0,50.0 168.0,50.0 168.0,40.0 204.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="180.0,110.0 180.0,60.0 204.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="180.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<path d="M340 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M334 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="324.0" y1="40.0" x2="338.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="324.0" y1="60.0" x2="338.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="384.0" y1="50.0" x2="400.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="280.0,50.0 288.0,50.0 288.0,40.0 324.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="300.0,110.0 300.0,60.0 324.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="300.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="406.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">odd?</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-chapter-summary'), 1, 'Chapter 2 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. Write the table, read the gates: that gives the **half adder**. It has no place for a carry, so we make the **full adder**.
+2. Copy it in a row: **ripple adder**. It waits for the carry, so we calculate the carry ahead: **look-ahead**.
+3. AND gates as doors, opened by a number: **multiplexer**. The same doors turned round: **demultiplexer**. With a fixed 1 at the input: **decoder**.
+4. A MUX looks up a truth table and a decoder gives minterms. So both can make **any function**.
+5. XNOR asks "equal?", XOR asks "odd?": **comparator** and **parity**.
+
+![The blocks of this chapter and how one leads to the next](fig:ad2-map)
+
+### Formulas
+
+```formula
+- Half adder: $S = A\oplus B$, $C = AB$. Half subtractor: $D = A\oplus B$, $B_o = \bar AB$.
+- Full adder: $S = A\oplus B\oplus C_{in} = \Sigma(1,2,4,7)$; $C_{out} = AB + BC_{in} + AC_{in} = \Sigma(3,5,6,7)$.
+- Ripple adder: $t = (n - 1)t_c + t_s$. Look-ahead: $C_{i+1} = G_i + P_iC_i$, $G = AB$, $P = A\oplus B$.
+- Subtract: $A + \bar B + 1$.
+- MUX: $Y = \sum m_kI_k$; $\log_2N$ select lines; $N - 1$ of 2:1 for $N$:1.
+- Comparator: $A > B$ in $(4^n - 2^n)/2$ rows. Flash ADC: $2^n - 1$ comparators.
+- Even parity bit: XOR of all data bits. Gray: $G_i = B_{i+1}\oplus B_i$.
+```
+
+### Facts that are asked again and again
+
+```remember
+- Full adder = 2 half adders + 1 OR; 9 NAND gates.
+- A $2^n$:1 MUX makes any function of $n + 1$ variables (with one inverter).
+- Decoder + OR: any function. Active-low decoder + NAND: sum of minterms. Active-low + AND: the listed rows are zeros.
+- A 2:1 MUX is universal.
+- Priority encoder: the highest active input wins.
+- Analog comparator = 1-bit quantizer.
+```
+
+### Traps
+
+```watchout
+- Borrow is $\bar AB$, not $A\bar B$.
+- Which variable is the MSB of the select lines?
+- $\Sigma$ = ones, $\Pi$ = zeros.
+- Inputs asked as $I_3I_2I_1I_0$ are written with $I_3$ first.
+- 2-bit comparator: $A > B$ is 6, $A \ge B$ is 10.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad2-chapter-summary') AND cs.slug = 'main'), 'ad2-map', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 290">
+<rect x="10.0" y="14.0" width="130.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="75.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half adder</text>
+<rect x="170.0" y="14.0" width="130.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="235.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full adder</text>
+<rect x="330.0" y="14.0" width="130.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="395.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ripple, look-ahead</text>
+<line x1="141.0" y1="34.0" x2="160.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="168.0,34.0 160.0,37.6 160.0,30.4" fill="currentColor"/>
+<line x1="301.0" y1="34.0" x2="320.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="328.0,34.0 320.0,37.6 320.0,30.4" fill="currentColor"/>
+<text x="155.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">room for a carry</text>
+<text x="315.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">copy it, then speed it up</text>
+<rect x="10.0" y="104.0" width="130.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="75.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">multiplexer</text>
+<rect x="170.0" y="104.0" width="130.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="235.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">demultiplexer</text>
+<rect x="330.0" y="104.0" width="130.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="395.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">decoder</text>
+<line x1="141.0" y1="124.0" x2="160.0" y2="124.0" stroke="currentColor" stroke-width="1.8"/><polygon points="168.0,124.0 160.0,127.6 160.0,120.4" fill="currentColor"/>
+<line x1="301.0" y1="124.0" x2="320.0" y2="124.0" stroke="currentColor" stroke-width="1.8"/><polygon points="328.0,124.0 320.0,127.6 320.0,120.4" fill="currentColor"/>
+<text x="155.0" y="158.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turn it round</text>
+<text x="315.0" y="158.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tie the input to 1</text>
+<rect x="130.0" y="186.0" width="210.0" height="36.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="235.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">any Boolean function</text>
+<line x1="75.0" y1="146.0" x2="142.9" y2="180.4" stroke="currentColor" stroke-width="1.8"/><polygon points="150.0,184.0 141.2,183.6 144.5,177.2" fill="currentColor"/>
+<line x1="395.0" y1="146.0" x2="327.1" y2="180.4" stroke="currentColor" stroke-width="1.8"/><polygon points="320.0,184.0 325.5,177.2 328.8,183.6" fill="currentColor"/>
+<rect x="10.0" y="244.0" width="200.0" height="36.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XNOR: equal? comparator</text>
+<rect x="260.0" y="244.0" width="200.0" height="36.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="360.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR: odd? parity, Gray</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', 'A gate forgets everything the moment its inputs change. A flip-flop remembers: it holds one bit until the clock tells it to look again. Every counter, register and memory is built from these one-bit memories, and almost every exam question here is just reading a truth table carefully, one clock edge at a time.
 
 ## Combinational versus sequential

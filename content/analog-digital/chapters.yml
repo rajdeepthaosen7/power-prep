@@ -28,6 +28,7 @@ chapters:
       - {slug: ad2-adders, name: "Adders and subtractors", note: 01-adders.md}
       - {slug: ad2-mux, name: "Multiplexers, demultiplexers and decoders", note: 02-mux-decoder.md}
       - {slug: ad2-comparator, name: "Comparators and parity", note: 03-comparator.md}
+      - {slug: ad2-chapter-summary, name: "Chapter 2 at a glance", note: 04-chapter-summary.md}
     name: Combinational circuits
     sort: 2
     description: Adders and subtractors, comparators, decoders and encoders, multiplexers and demultiplexers.
