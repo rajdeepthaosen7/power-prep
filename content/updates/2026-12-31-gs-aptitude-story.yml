@@ -1,0 +1,11 @@
+title: Aptitude rewritten, all 4 lessons, with the reason behind every shortcut
+lines:
+  - Work is bricks in a day, a leak is a thief, average is levelling jars of sweets, clock hands are two runners on a round track. Every shortcut comes out of a small story, so it can be rebuilt in the hall.
+  - The APSC aptitude questions of 2023 are solved inside the lessons at the place where the idea is born.
+  - Speed first, as it had the most questions. Then percent and ratio.
+links:
+  - lesson: general-studies/aptitude-arithmetic/gs-apt-speed
+  - lesson: general-studies/aptitude-arithmetic/gs-apt-basics
+  - lesson: general-studies/aptitude-arithmetic/gs-apt-work
+  - lesson: general-studies/aptitude-arithmetic/gs-apt-numbers
+prs: [240]

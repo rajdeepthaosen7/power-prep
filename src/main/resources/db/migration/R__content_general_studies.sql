@@ -3874,152 +3874,231 @@ Mridul''s **plagiarism**, his **remorse** and **contrite**, **penitent** voice, 
 - *School* of fish, *troupe* of actors, *troop* of soldiers, *pack* of wolves, *pride* of lions, *parliament* of owls, *dray* of squirrels.
 - Build it: *re-hear-sal, dans-euse, sanctimon-ious, Fahr-en-heit, ten-ta-tive, mass-acre*. *Benefited*, and also *benefitted*.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed'), 1, 'Speed, distance and time', 'Almost every speed question is the same story told in a new costume: two things moving, and you need when or where they meet. Fix one formula in your head, convert units before anything else, and draw a quick line diagram. Most of these can then be done in under a minute.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-speed'), 1, 'Speed, distance and time', 'Speed questions look like twenty different types: trains, boats, races, a monkey on a pole. They are one idea wearing twenty shirts. In this lesson we follow Dhruba, who delivers parcels on a scooter, and each day gives him one new problem that yesterday''s idea could not solve.
 
-## The one formula
+## Part 1: What does "40 km/h" really say?
 
-```formula
-$$\text{Distance} = \text{Speed}\times\text{Time}$$
-- km/h → m/s: multiply by $\frac{5}{18}$; m/s → km/h: multiply by $\frac{18}{5}$.
-- Minutes → hours: divide by 60 (40 min = $\frac23$ h; 1 h 40 min 48 s = 1.68 h).
+It says: *in one hour, 40 km go by.* That is all. So in 3 hours, 40 + 40 + 40. From this one picture you get
+
+$$\text{distance} = \text{speed}\times\text{time}$$
+
+You don''t need to learn the other two forms. If 120 km went by at 40 in every hour, you ask how many forties are in 120. That is time. If 120 km went by in 3 hours, you share it among 3 hours. That is speed.
+
+**First trouble: units.** Dhruba''s speed is in km/h, but the length of a train is in metres. They cannot talk to each other. So bring both to one language. One km is 1000 m, one hour is 3600 s, so
+
+$$1\ \text{km/h} = \frac{1000}{3600} = \frac{5}{18}\ \text{m/s}$$
+
+*Which way round?* A car at 36 km/h moves 10 m each second. **The number in m/s is always smaller.** So going to m/s, multiply by the small fraction $\frac5{18}$. Coming back, multiply by $\frac{18}5$. Keep **36 ↔ 10** and **72 ↔ 20** in your head as a check.
+
+Minutes too: 40 min is $\frac{40}{60}=\frac23$ hour.
+
+```example Letters in place of numbers (AEGCL 2023)
+In A hours and B minutes a man travels C miles. Find his speed in miles per hour.
+:::given A hours, B minutes, C miles
+:::find miles in one hour
+:::idea Letters frighten us, but the job is the same. The answer must be *per hour*, so first turn the whole time into hours.
+:::step B minutes in hours.
+$\dfrac{B}{60}$
+:::step Total time.
+$A + \dfrac{B}{60} = \dfrac{60A + B}{60}$ hours
+:::step Speed = distance ÷ time. Dividing by a fraction turns it over.
+$\dfrac{60C}{60A + B}$
+:::answer $\dfrac{60C}{60A + B}$
+:::remember If letters confuse you, put easy numbers: A = 1, B = 30, C = 45 must give 30.
 ```
 
-## Average speed
+## Part 2: Half the journey is gone. What now?
 
-```formula
-Average speed = **total distance ÷ total time** (never the plain average of speeds).
-Same distance at $a$ and $b$: $$v_{avg} = \frac{2ab}{a + b}$$
-```
+> Dhruba must reach a town 500 km away in 10 hours. He drives the first 3 hours at 60. Then the road is bad, and he does the next 200 km at 50. He stops for petrol and thinks: how fast must I go now?
 
-```example Speed to finish on time
-:::given
-500 km in 10 h. First 3 h at 60 km/h, next 200 km at 50 km/h.
-:::find
-Speed for the rest.
-:::step Distance in first part $= 60\times3$
-180 km
-:::step Time for next 200 km $= 200/50$
-4 h
-:::step Used: 7 h and 380 km; left
-3 h and 120 km
-:::step Speed $= 120/3$
+He does not think about the past speeds any more. He asks two things only: **how much road is left, and how much time is left?**
+
+```example Two things left (APGCL 2023)
+500 km in 10 hours. First 3 hours at 60 km/h, next 200 km at 50 km/h. What speed is needed for the rest?
+:::given total 500 km in 10 h; two parts already done
+:::find speed for the last part
+:::idea Speed for the rest = road left ÷ time left.
+:::step First part: 3 hours at 60.
+180 km gone, 3 h gone
+:::step Second part: 200 km at 50.
+200 km gone, 4 h gone
+:::step Left: 500 − 380 and 10 − 7.
+120 km, 3 h
+:::step 120 ÷ 3
 40 km/h
-:::answer
-**40 km/h.**
+:::answer **40 km/h**
+:::remember Make two small columns, *km* and *hours*. Fill each part. Then subtract from the total.
 ```
 
-## Relative speed
+AEGCL asked the same thing in 2023 with a cyclist: 30 miles at 15 mph takes 2 hours, the full trip is $2\frac12$ hours, so only half an hour is left for 30 miles, and the speed must be **60 mph**.
 
-```remember
-- Moving in **opposite** directions (towards or away): speeds **add**.
-- Same direction: speeds **subtract**.
-- Train passing a **pole/man**: distance = length of train. Passing a **platform/bridge**: distance = train + platform.
-- Two people start together from A and B towards each other; after meeting they take $t_1$ and $t_2$ to finish: $$\frac{v_A}{v_B} = \sqrt{\frac{t_2}{t_1}}$$
+## Part 3: The average that is not the middle
+
+Dhruba goes to a village at 40 km/h and comes back at 60. What is his average speed? Everyone says 50. **It is not 50.**
+
+Why? Because he spent **more time** being slow. Say the village is 120 km away. Going takes 3 hours, coming takes 2 hours. So for 3 hours out of 5 he was slow. The average is pulled towards 40.
+
+$$\frac{\text{total distance}}{\text{total time}} = \frac{240}{5} = 48$$
+
+That is the only true meaning of average speed: **total road ÷ total time**. For two equal distances at speeds $a$ and $b$, do the same with letters, with distance $d$ each way:
+
+$$\frac{2d}{\frac da + \frac db} = \frac{2ab}{a+b}$$
+
+Check: $\frac{2\times40\times60}{100}=48$.
+
+*When is the plain middle correct?* When the **times** are equal: one hour at 40 and one hour at 60.
+
+> Short check in the hall: the answer must be a little **below** the middle, towards the slower speed.
+
+## Part 4: Slower car, longer time
+
+One day the engine is weak and the scooter runs at only $\frac57$ of its usual speed. How much longer will the same road take?
+
+Think of a queue. If the counter works at half speed, the queue takes double the time. Half becomes double, one-third becomes three times. So $\frac57$ becomes $\frac75$. **For the same road, time turns the fraction upside down.**
+
+```example A sick car (APGCL 2023)
+Running at 5/7 of its real speed, a car covers 42 km in 1 h 40 min 48 s. Find the real speed.
+:::given 42 km; time 1 h 40 min 48 s; running at 5/7
+:::find the usual speed
+:::idea Find today''s speed first. Then the usual speed is bigger, so turn 5/7 over.
+:::step Seconds to minutes: 48 s is 0.8 min, so 40.8 min. In hours: 40.8 ÷ 60 = 0.68.
+1.68 h
+:::step Today''s speed: 42 ÷ 1.68
+25 km/h
+:::step 25 is five parts out of seven. One part is 5, seven parts are 35.
+35 km/h
+:::answer **35 km/h**
+:::remember "5/7 is 25" → one part is 5 → full is 35. No formula needed.
 ```
 
-```example After meeting
-:::given
-A (Jammu → Delhi) and B (Delhi → Jammu) start together. After meeting, A takes 361 h and B 289 h to finish.
-:::find
-$v_A : v_B$.
-:::step $\dfrac{v_A}{v_B} = \sqrt{\dfrac{t_B}{t_A}} = \sqrt{\dfrac{289}{361}}$
-$\dfrac{17}{19}$
-:::answer
-**17 : 19.**
+The same idea solves AEGCL 2023: a car takes 50 minutes at 48 km/h. To do it in 40 minutes, the time becomes $\frac45$, so the speed becomes $\frac54$ of 48, that is **60 km/h**.
+
+## Part 5: Always late, but by different amounts
+
+> At 30 km/h Rohan reaches his bank 20 minutes late. Next day, at 45 km/h, he is still 8 minutes late.
+
+We don''t know the right time. It does not matter! Both days have the **same** right time, so look only at the **difference** between the two trips: 20 − 8 = **12 minutes**. The faster trip saved 12 minutes.
+
+```example How far is the bank? (APGCL 2023)
+30 km/h: 20 min late. 45 km/h: 8 min late. Find the distance.
+:::given two speeds and two late times
+:::find the distance
+:::idea Take a road that both speeds divide easily, see how much time is saved on it, and then scale.
+:::step Take 90 km. At 30 it needs 3 h, at 45 it needs 2 h.
+saved 1 h = 60 min
+:::step But the real saving is 12 min, which is one-fifth of 60.
+so the road is one-fifth of 90
+:::step 90 ÷ 5
+18 km
+:::answer **18 km**
+:::remember **Late and late: subtract.** One day late and one day *early*: add the two, because the right time is in between.
 ```
+
+## Part 6: Two things moving
+
+Until now only Dhruba moved. Now a friend comes from the other side.
+
+**Face to face.** You walk at 4 and your friend walks at 5 towards you. Each hour the gap becomes smaller by 4 *and* by 5. So the gap closes at **9**. It is the same if you walk **away** from each other: the gap grows at 9.
+
+**Same direction.** A thief runs at 5 and a policeman at 8. The policeman comes nearer by 8 but the thief takes back 5. The gap closes at only **3**.
+
+That is all of *relative speed*: **opposite, add; same direction, subtract.**
 
 ![Relative speed: subtract for the same direction, add for opposite directions](fig:gs4-relspeed)
 
-## Same distance, two speeds (late/early)
+In AEGCL 2023 two trains leave the same station in opposite directions at 30 and 50 mph. The gap grows at 80 in an hour, so 240 miles take **3 hours**.
 
-```example How far is the bank?
-:::given
-At 30 km/h Rohan is 20 min late; at 45 km/h he is 8 min late.
-:::find
-Distance.
-:::step Time difference between the two trips
-$20 - 8 = 12$ min $= 0.2$ h
-:::step $\dfrac{d}{30} - \dfrac{d}{45} = 0.2$; LCM 90
-$\dfrac{3d - 2d}{90} = 0.2$
-:::step Solve
-$d = 18$ km
-:::answer
-**18 km.**
-```
+**How far does a train go to "pass" something?** Sit at the window of the *last* coach. You have passed the pole when *you* pass it. So the train must move its whole length.
 
-## Races and proportional speed
+- A **pole** or a man: the train moves its own **length L**.
+- A **platform** or bridge: the last coach must leave the far end, so **L + P**.
+- **Another train**: both lengths, **L₁ + L₂**, at the relative speed.
 
-```remember
-- If a car runs at $\frac57$ of its speed, it takes $\frac75$ of the time — speed and time are **inversely** proportional for a fixed distance.
-- Race: when the faster runner finishes, the others have covered (their speed ÷ winner''s speed) × race length.
-```
-
-```example Cycle race
-:::given
-4500 m race. P is twice as fast as Q; R is ⅓ as fast as Q; R takes 45 min.
-:::find
-Where is Q when P finishes?
-:::step R''s speed $= 4500/45$
-100 m/min
-:::step Q = 3 × R; P = 2 × Q
-Q = 300, P = 600 m/min
-:::step P finishes in $4500/600$
-7.5 min
-:::step Q covers $300\times7.5$
-2250 m → 2250 m from the finish
-:::answer
-**2250 m from the finish.**
-```
-
-## Climbing with slip
-
-```example Monkey on a pole
-:::given
-12 m pole; climbs 1 m in a minute, slips 0.5 m the next minute.
-:::find
-Time to reach the top.
-:::step Net gain per 2 minutes
-0.5 m
-:::step The last climb of 1 m needs no slip; it must start from 11 m: $11/0.5$ cycles
-22 cycles = 44 min
-:::step Final minute of climbing
-44 + 1 = 45 min
-:::answer
-**45 minutes** (not 48 — the last climb has no slip).
-```
-
-## Trains and boats
-
-**Trains.** A train of length $L$ has passed a pole when its **back** reaches the pole, so it covers its own length $L$. To pass a platform of length $P$, the front must go from the start of the platform until the back leaves the far end: $L + P$. Two trains passing each other cover $L_1 + L_2$ at their **relative** speed.
-
-```formula
-- Pole or man: $t = \dfrac{L}{v}$. Platform or bridge: $t = \dfrac{L + P}{v}$.
-- Two trains, lengths $L_1$, $L_2$: $t = \dfrac{L_1 + L_2}{v_1 \pm v_2}$ (+ opposite directions, − same direction).
-```
-
-**Boats and streams.** A boat with speed $b$ in still water, on a stream flowing at $s$, goes downstream at $b + s$ (the water helps) and upstream at $b - s$ (the water pushes back). Adding and subtracting these two:
-
-$$b = \frac{\text{down} + \text{up}}{2},\qquad s = \frac{\text{down} - \text{up}}{2}$$
-
-```example Train crossing a platform
-:::given
-A 150 m train at 54 km/h crosses a 300 m platform.
-:::find
-Time taken.
-:::step Speed $54\times\frac5{18}$
+```example The last coach
+A 150 m train at 54 km/h crosses a 300 m platform. How long does it take?
+:::given length 150 m, platform 300 m, speed 54 km/h
+:::find the time in seconds
+:::idea Stand in the last coach. How much road must it cover until it leaves the platform?
+:::step Metres need m/s: 54 × 5/18
 15 m/s
-:::step Distance $150 + 300$
+:::step Road: 150 + 300
 450 m
-:::answer
-**30 seconds.**
+:::step 450 ÷ 15
+30 s
+:::answer **30 seconds**
+:::remember First ask *how many metres*, and only then divide.
 ```
 
-## How the exam asks it
+**The river does the same.** A boat goes 12 in still water. The stream runs at 4. Going down, the water helps: 12 + 4 = 16. Going up, it pushes back: 12 − 4 = 8. If a question gives 16 and 8, the boat is in the middle: $\frac{16+8}2=12$. The stream is half of the gap: $\frac{16-8}2=4$.
+
+## Part 7: They met. Who reaches first?
+
+> A starts from Jammu and B from Delhi at the same time, towards each other. After they meet, A walks 361 hours more and B 289 hours more. Who is faster?
+
+Think before any formula. After meeting, A walks the piece that B has already done, and B walks A''s piece. The faster one did a bigger piece before, so he has a *smaller* piece left, *and* he is faster on it. Both effects help him. So the difference in time comes **twice**, once from the road and once from the speed. That is why the times are like the **square** of the speeds. To come back to speeds we take the **square root**:
+
+$$\frac{v_A}{v_B}=\sqrt{\frac{t_B}{t_A}}$$
+
+```example After they meet (APGCL 2023)
+After meeting, A takes 361 h and B takes 289 h. Find the ratio of speed of A to B.
+:::given $t_A = 361$, $t_B = 289$
+:::find $v_A : v_B$
+:::idea The one who takes less time is faster. So B must have the bigger number. Then take square roots.
+:::step Square roots: 361 = 19², 289 = 17².
+19 and 17
+:::step B took less time, so B gets 19 and A gets 17.
+cross over
+:::answer **17 : 19**
+:::remember Take roots, then **cross**. The option 19 : 17 is always there as a trap.
+```
+
+## Part 8: The race and the pole
+
+**A race.** When the winner touches the rope, the clock stops for everybody. All ran for the **same time**. So distances are like speeds.
+
+```example Where is Q? (APGCL 2023)
+A 4500 m race. P is twice as fast as Q, and R is 1/3 as fast as Q. R needs 45 minutes. When P finishes, how far is Q from the end?
+:::given P = 2 × Q; R = Q ÷ 3; R''s time is 45 min
+:::find the road left for Q when P finishes
+:::idea In the same time, somebody with half the speed covers half the road.
+:::step Q is half as fast as P. P has done 4500, so Q has done half.
+2250 m
+:::step Left for Q: 4500 − 2250
+2250 m
+:::answer **2250 m**
+:::remember R and the 45 minutes were not needed at all. Extra data is a common trick, so ask first what you really need.
+```
+
+**The monkey.** A pole is 12 m. In one minute the monkey climbs 1 m, in the next minute it slips ½ m. People say: ½ m in every 2 minutes, so 12 m needs 48 minutes. Wrong, and here is why. **When it touches the top, it does not slip any more.** So the last climb is different.
+
+```example The last climb (AEGCL 2023)
+12 m pole; up 1 m in one minute, down ½ m in the next. In how many minutes does it reach the top?
+:::given climb 1 m, slip ½ m, in turns
+:::find the minute when it first touches 12 m
+:::idea Leave the last climb aside. First bring the monkey to the place from where one climb is enough.
+:::step One climb is 1 m, so it must first be at 12 − 1.
+11 m
+:::step Gain is ½ m in 2 minutes. For 11 m it needs 22 such pairs.
+44 min
+:::step Now one last climb.
+1 min
+:::answer **45 minutes**
+:::remember **Top minus one climb first, then add the last climb.** The same works for a frog in a well.
+```
+
+## Short summary for the exam
 
 ```remember
-- Distance = speed × time; km/h × 5/18 = m/s.
-- Average speed for equal distances at a and b: 2ab / (a + b).
-- Same direction: subtract speeds; opposite: add.
+- Distance = speed × time. km/h → m/s: × 5/18 (**36 is 10, 72 is 20**).
+- For the rest of a journey: **road left ÷ time left**.
+- Average speed = total road ÷ total time. Equal distances: $\frac{2ab}{a+b}$, a little below the middle.
+- Same road: speed $\frac57$ → time $\frac75$.
+- Late and late: subtract the times. Late and early: add.
+- Opposite directions: add speeds. Same direction: subtract.
+- Train: pole → L. Platform → L + P. Another train → L₁ + L₂.
+- Boat: half the sum of down and up. Stream: half the difference.
+- After meeting: $\frac{v_A}{v_B}=\sqrt{\frac{t_B}{t_A}}$. Roots, then cross.
+- Climb and slip: keep the last climb aside.
 ```
 
 **Typical APSC question:** A man goes to a place at 40 km/h and comes back at 60 km/h. His average speed is (A) 50 km/h (B) 48 km/h (C) 45 km/h (D) 52 km/h. Answer: (B)
@@ -4045,393 +4124,477 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="243.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">km/h × 5/18 = m/s</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-basics'), 1, 'Percentages, profit, ratio and averages', 'Percentages, profit, ratio and averages are all the same idea: **compare one quantity with another**. If you can turn every sentence into "what is the base, what is the part", these questions become one-line sums. Below, every shortcut is first worked out from scratch, so you know why it is true and can rebuild it in the hall if you forget it.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-basics'), 1, 'Percentages, profit, ratio and averages', 'Percent, profit, ratio, average, age, mixture: six chapters in a school book. But all six do one thing, they **compare one quantity with another**. The only question that matters is: *compared with what?* That "what" is called the **base**, and nearly every wrong answer in this chapter is a wrong base.
 
-## Percentages: "out of 100"
+We will spend the lesson in one small shop. Moni has just opened it in Nagaon, and her uncle Tarun teaches her the trade.
 
-```definition
-**Per cent** means "per hundred". $x\%$ of a number $N$ is $\dfrac{x}{100}\times N$.
+## Part 1: Why "out of 100"?
+
+Moni''s shop sold 18 of its 24 umbrellas. The next shop sold 30 of its 50. Who did better?
+
+18 of 24 and 30 of 50 cannot be compared directly, because the wholes are different. So people agreed on one common whole: **a hundred**. 18 of 24 is 75 out of 100. 30 of 50 is 60 out of 100. Now anyone can see it. *Per cent* only means **for every hundred**.
+
+**A free gift.** 8% of 25 looks hard. But $\frac{8}{100}\times25$ is the same multiplication as $\frac{25}{100}\times8$. So 8% of 25 = 25% of 8 = **2**. Whenever a percent sum looks ugly, turn it round.
+
+**Fractions are faster.** 25% is a quarter. 20% is one-fifth. Don''t learn a table. Learn it from cutting: cut 100 into 3 pieces → $33\frac13$. Into 6, half of that → $16\frac23$. Into 12, half again → $8\frac13$. Into 4 → 25, into 8 → $12\frac12$. Into 9 → $11\frac19$, into 11 → $9\frac1{11}$. (9 and 11 exchange their numbers. That one is worth a smile.)
+
+## Part 2: The base moves
+
+Tarun marks an umbrella at ₹100. Demand is good, so he raises it by 20%. It becomes 120. Then rain stops, and he cuts it by 20%.
+
+> "So we are back at 100," says Moni.
+> "Are we?" He writes: 20% of **120** is 24. 120 − 24 = **96**.
+
+The first 20% was of 100. The second 20% was of 120. **Same percent, bigger base, bigger cut.** So up 20 and down 20 is always a loss.
+
+In general, a change of $a\%$ and then $b\%$ gives
+
+$$a + b + \frac{ab}{100}$$
+
+where the small last part is *the second change working on the first change*. For a fall, use a minus sign.
+
+- +20 and −20: $0-\frac{400}{100}=-4\%$
+- Discounts of 20% and 10%: $-30+\frac{200}{100}=-28\%$. So "20% + 10% off" is 28% off and not 30.
+
+**Salary story.** A earns 25% more than B. Is B 25% less than A? Take B = 100, so A = 125. The gap is 25 both ways. But now the base is A: $\frac{25}{125}$ = **20%**. The gap is the same, the base is not.
+
+```example Sugar goes up, spoon goes down
+The price of sugar rises by 25%. By what per cent must a family cut its use so that the spending stays the same?
+:::given price up 25%, spending fixed
+:::find the cut in use, in per cent
+:::idea Take a price of 100. Now it is 125. The extra 25 must be saved, and it is saved out of 125.
+:::step New price 125, old 100.
+extra 25
+:::step Part to be cut: 25 out of 125
+one-fifth
+:::answer **20%**
+:::remember Up by ¼ → down by ⅕. Up by ⅕ → down by ⅙. The bottom number just goes up by one.
 ```
 
-**Why $x\%$ of $y$ = $y\%$ of $x$:** $\dfrac{x}{100}\times y = \dfrac{xy}{100} = \dfrac{y}{100}\times x$. So 8% of 25 is the same as 25% of 8, which is 2. Use this to swap a hard sum for an easy one.
+## Part 3: Three prices on one umbrella
 
-```remember
-Fractions worth knowing by heart (they save time in every percent question):
-- $\frac12 = 50\%$, $\frac13 = 33\frac13\%$, $\frac14 = 25\%$, $\frac15 = 20\%$, $\frac16 = 16\frac23\%$
-- $\frac18 = 12\frac12\%$, $\frac19 = 11\frac19\%$, $\frac1{10} = 10\%$, $\frac1{11} = 9\frac1{11}\%$, $\frac1{12} = 8\frac13\%$
-```
+In the evening Tarun puts three numbers on the table.
 
-### Percentage change
+- **Cost price (CP):** what *we* paid. ₹200.
+- **Marked price (MP):** what we *write* on the tag. ₹280.
+- **Selling price (SP):** what the customer *really pays*. ₹210.
 
-Change % $= \dfrac{\text{new} - \text{old}}{\text{old}}\times100$. The base is always the **old** value.
+Why write 280 if you will sell at 210? Because every customer wants a discount. So the shop leaves room for it.
 
-**Successive changes.** A price $P$ goes up by $a\%$ and then by $b\%$:
+Now which base? Ask **whose** question it is.
 
-$$P\left(1 + \tfrac{a}{100}\right)\left(1 + \tfrac{b}{100}\right) = P\left(1 + \tfrac{a + b}{100} + \tfrac{ab}{100^2}\right)$$
+- **Profit** is *our* question: how much did my money grow? My money was the cost. So profit % is on **CP**.
+- **Discount** is the *customer''s* question: how much less than the tag? So discount % is on **MP**.
 
-So the net change is $\left(a + b + \dfrac{ab}{100}\right)\%$. For a fall, put $a$ or $b$ as negative.
+Here the profit is 10 on 200 = 5%. The discount is 70 on 280 = 25%.
 
-```formula
-Net change for $+a\%$ then $+b\%$: $$a + b + \frac{ab}{100}\ \%$$
-- Up 20% then down 20%: $20 - 20 - \frac{400}{100} = -4\%$ (a loss, not zero).
-- Successive discounts 20% and 10%: $-20 - 10 + \frac{200}{100} = -28\%$, a single discount of 28%.
-```
-
-**Price up, use down (keep spending the same).** If the price rises by $r\%$, the new price is $\left(1 + \frac r{100}\right)$ times the old. To spend the same money you must use $\dfrac{1}{1 + r/100}$ of the old amount, a cut of
-
-$$\frac{r}{100 + r}\times100\ \%$$
-
-Price up 25% → cut use by $\frac{25}{125} = 20\%$.
-
-```watchout
-"A is 25% more than B" does **not** mean "B is 25% less than A". If B = 100, A = 125, and B is $\frac{25}{125} = 20\%$ less than A. The base changed.
-```
-
-## Profit, loss and discount
-
-```definition
-- **Cost price (CP):** what the seller paid. **Selling price (SP):** what the buyer pays.
-- **Marked price (MP):** the price printed on the tag. **Discount** is given on the MP.
-```
-
-```formula
-- Profit $= SP - CP$; Profit % $= \dfrac{SP - CP}{CP}\times100$ (always on **CP**).
-- Discount % $= \dfrac{MP - SP}{MP}\times100$ (always on **MP**).
-- $SP = CP\left(1 + \dfrac{p}{100}\right)$ for a profit of $p\%$.
-```
-
-**Selling two items at the same price, one at $x\%$ profit and one at $x\%$ loss.** Say each is sold for $S$. Costs are $\dfrac{S}{1 + x/100}$ and $\dfrac{S}{1 - x/100}$. Total cost $= S\cdot\dfrac{2}{1 - x^2/100^2}$, total sale $= 2S$. Total cost is bigger, so there is always a **loss** of
-
-$$\frac{x^2}{100}\ \%$$
-
-At 10% profit and 10% loss: loss $= 1\%$.
-
-**Dishonest shopkeeper.** He sells at cost price but gives 900 g for 1 kg. He gets the price of 1000 g for goods costing 900 g, so his gain is $\dfrac{100}{900}\times100 = 11\frac19\%$. Rule: gain % $= \dfrac{\text{error}}{\text{true weight given}}\times100$.
-
-```example Marked price and discount
-:::given
-A shop marks an item 40% above cost and gives a 25% discount.
-:::find
-Profit or loss %.
-:::step Take CP = 100, then MP
+```example Mark up, then discount
+A shop marks goods 40% above cost and gives a 25% discount. Profit or loss?
+:::given mark-up 40% on cost, discount 25% on the tag
+:::find profit or loss per cent
+:::idea Take the cost as 100 and walk through the three prices.
+:::step Tag: 40% above 100.
 140
-:::step SP after 25% off $= 140\times0.75$
-105
-:::answer
-**5% profit.**
+:::step Discount is on the tag: one-fourth of 140 is 35.
+140 − 35 = 105
+:::step Compare with the cost, 100.
+5 more
+:::answer **5% profit**
+:::remember 40 − 25 = 15 is the trap. The two percents have different bases, so they cannot be subtracted.
 ```
 
-## Ratio and proportion
+**The sad story of two bicycles.** Tarun sells two old bicycles at ₹3,000 each. On one he gains 20%, on the other he loses 20%. "Equal," thinks Moni. No. The one with the loss had **cost more** (₹3,750), the one with the gain had cost less (₹2,500). He paid 6,250 and got 6,000. Same selling price, same percent up and down, is **always a loss** of
 
-```definition
-A **ratio** $a : b$ compares two quantities of the same kind. It does not change when both terms are multiplied or divided by the same number ($6 : 9 = 2 : 3$).
+$$\frac{x^2}{100}\% \quad (20\% \to 4\%,\ 10\% \to 1\%)$$
+
+**The dishonest weight.** A shopkeeper says "I sell at cost price", but his 1 kg stone weighs only 800 g. He gives 800 g and takes the money of 1000 g. He gains 200 g on the **800** he really gave: $\frac{200}{800}=25\%$. The base is what left his shop.
+
+## Part 4: Ratio, the language of sharing
+
+At the end of the month Moni and her friend Rekha share ₹1,200 in the ratio 5 : 7. *Ratio* means: for every 5 spoons to Moni, 7 spoons to Rekha. So there are 12 spoons in all. One spoon is 1200 ÷ 12 = ₹100. Moni gets ₹500 and Rekha ₹700.
+
+> **Always find one spoon first.** Then everything is easy.
+
+**Joining two ratios.** A : B = 2 : 3 and B : C = 4 : 5. B is 3 in one place and 4 in the other. We cannot join them until B is the same. Make B = 12 in both: 8 : 12 and 12 : 15. So A : B : C = **8 : 12 : 15**.
+
+**Partners.** A puts ₹6,000 for 12 months and B ₹8,000 for only 6 months. Is B''s share bigger because the money is bigger? Money works like a labourer: it matters **how much and how long**. A: 6 × 12 = 72. B: 8 × 6 = 48. So 72 : 48 = **3 : 2**.
+
+**The middle number.** The mean proportional of 4 and 9 is the $x$ that sits between them in steps: $4 : x = x : 9$. So $x^2=36$ and $x$ = **6**. It is $\sqrt{ab}$, not the plain middle 6.5.
+
+## Part 5: The average is a levelling
+
+Three jars have 2, 5 and 8 sweets. Pour them level: 5 each. That is the average. **Nothing is lost and nothing is added, so the total stays the same:**
+
+$$\text{total} = \text{average}\times\text{how many}$$
+
+Now a new jar comes. Ten students have an average of 50. A new one with 72 joins. Don''t add everything. The new one brings 22 **extra** above the level. These 22 are now shared by **11** people: 2 each. The new average is **52**.
+
+```example A number read wrongly
+The average of 20 numbers was 45. Later it was seen that 64 had been read as 46. Find the correct average.
+:::given 20 numbers, average 45; 46 written in place of 64
+:::find the correct average
+:::idea Only the extra matters. Share it among all.
+:::step The total is short by 64 − 46.
+18
+:::step Share 18 among 20 numbers.
+0.9
+:::step Lift the average.
+45 + 0.9
+:::answer **45.9**
+:::remember No need to find 900 and 918. Extra ÷ number of people.
 ```
 
-**Dividing a sum in a ratio.** If $S$ is split as $a : b$, there are $a + b$ equal shares in all, each worth $\dfrac{S}{a + b}$. So the parts are $\dfrac{a}{a + b}S$ and $\dfrac{b}{a + b}S$.
+**Ages.** Every birthday comes for everybody. So in 5 years *each* person is 5 older, and the **gap between two people never changes**. APSC asked it for four persons: together they are 80 today; three years ago **each** of the four was 3 younger, so 4 × 3 = 12 less, that is **68** (EI 2024). The trap is 77.
 
-**Joining two ratios.** $A : B = 2 : 3$ and $B : C = 4 : 5$. Make $B$ the same in both: multiply the first by 4 and the second by 3. Then $A : B : C = 8 : 12 : 15$.
+```example The gap stays
+A and B are in the ratio 3 : 5. After 6 years they will be 3 : 4. How old is A now?
+:::given 3 : 5 now, 3 : 4 after 6 years
+:::find A''s age
+:::idea The gap never changes. So write both ratios with the same gap.
+:::step Now: 3 and 5, gap 2. Later: 3 and 4, gap 1.
+gaps don''t match
+:::step Double the second: 6 and 8, gap 2.
+now they match
+:::step A goes from 3 parts to 6 parts, and that is 6 years.
+one part = 2 years
+:::step A now is 3 parts.
+6
+:::answer **6 years**
+:::remember Match the gap, then see how many parts A grew.
+```
+
+## Part 6: Mixing cheap and dear
+
+Moni has rice at ₹40 and at ₹55 and wants a mixture worth ₹45. How much of each?
+
+Think of a see-saw with its middle at 45. The cheap rice sits **5** away. The dear rice sits **10** away. To balance, the one who sits near must be **heavier**. So the cheap rice has to be 10 parts and the dear 5 parts: **2 : 1**.
+
+$$\frac{\text{cheap}}{\text{dear}}=\frac{\text{dear}-\text{mean}}{\text{mean}-\text{cheap}}$$
+
+The distances cross over. This is called **alligation**, and it is only a see-saw.
+
+**Milk and water.** A can has 40 litres of milk. The seller takes out 4 litres and pours in 4 litres of water. Next day he does it again. How much milk is left? On the first day $\frac4{40}$, one-tenth of the milk, goes out, so $\frac9{10}$ stays. On the second day he takes out a *mixture*, again one-tenth of whatever milk is there. So $\frac9{10}$ stays again.
+
+$$40\times\frac9{10}\times\frac9{10}=32.4\ \text{litres}$$
+
+The trap answer is 32 (40 − 4 − 4). It forgets that on the second day some of what he took was water.
+
+## Short summary for the exam
 
 ```remember
-- Mean proportional of $a$ and $b$: $\sqrt{ab}$ (because $a : x = x : b$ gives $x^2 = ab$).
-- Partnership: profit is shared in the ratio **money × time** of each partner.
-```
-
-## Averages
-
-```definition
-**Average** = sum of the values ÷ number of values. So **sum = average × count**: this one line solves nearly every average question.
-```
-
-**A new value joins.** 10 students average 50 marks (sum 500). A new student with 72 marks joins: new sum 572, new count 11, average 52. The newcomer brings $72 - 50 = 22$ marks above the old average, and these 22 are spread over 11 people, raising the average by 2.
-
-**Average speed** is not the plain average of speeds; see the speed lesson ($\frac{2ab}{a+b}$ for equal distances).
-
-```example Wrong entry
-:::given
-The average of 20 numbers was 45. One number, 64, was read as 46.
-:::find
-Correct average.
-:::step Wrong sum $= 20\times45$
-900
-:::step Correct sum $= 900 - 46 + 64$
-918
-:::answer
-**45.9.**
-```
-
-## Ages
-
-Ages change by the same amount for everyone: in 5 years, everyone is 5 years older. So the **difference** between two people''s ages never changes.
-
-```example Ratio of ages
-:::given
-The ratio of A''s and B''s present ages is 3 : 5. After 6 years it will be 3 : 4.
-:::find
-A''s present age.
-:::step Write ages as $3x$ and $5x$; after 6 years $\dfrac{3x + 6}{5x + 6} = \dfrac34$
-$12x + 24 = 15x + 18$
-:::step Solve
-$x = 2$
-:::answer
-**A is 6 years old** (B is 10).
-```
-
-## Mixtures and alligation
-
-**Alligation** finds the ratio in which two things are mixed to get a mean value. If a cheap item costs $c$, a dear one $d$, and the mixture is worth $m$:
-
-$$\frac{\text{cheap}}{\text{dear}} = \frac{d - m}{m - c}$$
-
-**Why:** with quantities $q_1$ (cheap) and $q_2$ (dear), total cost $q_1c + q_2d = (q_1 + q_2)m$. Rearrange: $q_1(m - c) = q_2(d - m)$.
-
-```example Rice at two prices
-:::given
-Rice at ₹40/kg and ₹55/kg is mixed to sell at ₹45/kg (no profit).
-:::find
-Ratio of mixing.
-:::step Cheap : dear $= (55 - 45) : (45 - 40)$
-$10 : 5$
-:::answer
-**2 : 1.**
-```
-
-**Repeated replacement.** A vessel holds $V$ litres of milk. Take out $r$ litres and fill with water, $n$ times. Each time the milk left is multiplied by $\left(1 - \frac rV\right)$, because the same fraction of whatever milk is there goes out. So milk left $= V\left(1 - \dfrac rV\right)^n$.
-
-## How the exam asks it
-
-```remember
-- Profit % on **cost price**; discount % on **marked price**.
-- Successive changes: $a + b + \frac{ab}{100}$.
-- Same SP, $x\%$ profit and $x\%$ loss → always a loss of $\frac{x^2}{100}\%$.
-- Average: sum = average × count.
-- Ages: the difference never changes.
-- Alligation: cheap : dear $= (d - m) : (m - c)$.
+- First ask: **per cent of what?** Profit on **cost**, discount on **tag**.
+- $x\%$ of $y$ = $y\%$ of $x$.
+- Two changes: $a+b+\frac{ab}{100}$. +20, −20 → **−4%**. Discounts 20 and 10 → **28%**.
+- Price up ¼ → use down ⅕. "25% more" ↔ "20% less".
+- Same selling price, $x\%$ gain and $x\%$ loss → loss of $\frac{x^2}{100}\%$.
+- False weight: gain on what was **really given** (800 g for 1 kg → 25%).
+- Ratio: find **one spoon**. Partners: money × time. Mean proportional: $\sqrt{ab}$.
+- Total = average × how many. A newcomer''s extra is shared by all.
+- Ages: the gap never changes; $n$ persons, $t$ years → $n\times t$.
+- Mixing: see-saw, distances cross. Replacement: multiply by $\left(1-\frac{r}{V}\right)$ each time.
 ```
 
 **Typical APSC question:** If the price of sugar rises by 25%, by how much must a family cut its use to keep spending the same? (A) 25% (B) 20% (C) 15% (D) 30%. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-work'), 1, 'Time and work, pipes and interest', 'Time and work, pipes and cisterns, and interest look like three topics, but the first two are one idea: **work per day (a rate) adds up**. Interest is the third idea: money grows either by the same amount every year (simple) or by the same **fraction** every year (compound).
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-work'), 1, 'Time and work, pipes and interest', 'Work, pipes and interest look like three topics. The first two are one: **a job done bit by bit**. The third is money that grows bit by bit. In all of them the secret is the same. Don''t look at the whole job. Look at **one day**.
 
-## Time and work: think in "work per day"
+## Part 1: Why days cannot be added
 
-If A finishes a job in $a$ days, then in one day A does $\dfrac1a$ of the job. Rates add when people work together, so A and B together do $\dfrac1a + \dfrac1b$ per day, and the whole job takes
+> Ananta can plaster a wall in 10 days. Biren needs 15. The owner asks, "If both work together, 25 days?"
+> Everybody laughs. But why is it wrong?
 
-$$\frac{1}{\frac1a + \frac1b} = \frac{ab}{a + b}\ \text{days}$$
+Because "10 days" does not tell how *much* Ananta does. It tells how *slow* he is. If you add two slownesses you get something slower. What we can add is **work done in one day**.
 
-```formula
-- One person: rate $= \dfrac1{\text{days}}$.
-- Two together: $\dfrac{ab}{a + b}$ days. Three together: $\dfrac{1}{\frac1a + \frac1b + \frac1c}$ days.
-- If A and B together take $t$ days and A alone takes $a$, then B alone: $\dfrac1t - \dfrac1a = \dfrac1b$.
+How much wall is there? We may choose any number, so choose a friendly one that both 10 and 15 divide: **30 bricks**. (It is the LCM.)
+
+- Ananta: 30 bricks in 10 days → **3 bricks a day**
+- Biren: 30 bricks in 15 days → **2 bricks a day**
+- Together: **5 bricks a day** → 30 ÷ 5 = **6 days**
+
+That is the brick method, and it solves the whole chapter without fractions. The book''s formula $\frac{ab}{a+b}=\frac{150}{25}=6$ is the same thing in letters.
+
+A sense check: together they must be **faster than the faster one alone**. So the answer must be below 10. Options above 10 can be cut at once.
+
+**One is hidden.** A and B together take 8 days, A alone 12. How long for B? Bricks: 24. Together 3 a day, A 2 a day. So B does only **1** a day: **24 days**.
+
+## Part 2: Somebody leaves
+
+```example One leaves in the middle
+A can do a job in 12 days, B in 18. They start together. A leaves after 4 days. In how many days in all is the job finished?
+:::given A 12 days, B 18 days, A goes away after 4 days
+:::find total days
+:::idea Bricks first. Then make a small diary: what happened, how many bricks are left.
+:::step LCM of 12 and 18
+36 bricks; A 3 a day, B 2 a day
+:::step First 4 days, both: 4 × 5
+20 bricks done, 16 left
+:::step Now B alone at 2 a day
+8 more days
+:::step 4 + 8
+12
+:::answer **12 days**
+:::remember Read the last line: *in all* or *how many more*? 12 and 8 will both be in the options.
 ```
 
-**The LCM trick (no fractions).** Take the total work as the LCM of the days. A: 10 days, B: 15 days → total work 30 units; A does 3 units/day, B does 2 units/day; together 5 units/day → $30 \div 5 = 6$ days.
+**Who gets how much money?** Money follows bricks, not days. If A does 3 bricks a day and B 2, and they work the same days, ₹1,500 is shared as 3 : 2.
 
-```example One leaves midway
-:::given
-A can do a job in 12 days and B in 18 days. They start together, and A leaves after 4 days.
-:::find
-Total days taken.
-:::step Total work (LCM of 12, 18)
-36 units; A = 3/day, B = 2/day
-:::step Work in first 4 days $= 4\times5$
-20 units
-:::step Left for B $= 16$ units at 2/day
-8 days
-:::answer
-**12 days in all.**
+```example Three people and one payment (EI 2024)
+Naren can type 100 pages in 10 hours, Rani in 15. They work together for 5 hours. Rakhi does the rest in 2 hours. ₹2,400 is paid for the whole work. How much is for Rakhi''s part?
+:::given 10 h and 15 h; both for 5 h; the rest by Rakhi; ₹2,400 for the whole work
+:::find the money for Rakhi''s part
+:::idea Pay goes by the part of the job done. So find how big Rakhi''s part is.
+:::step Take 30 parts. Naren does 3 an hour, Rani 2. In 5 hours they do 25.
+25 parts by the two
+:::step Left for Rakhi: 30 − 25.
+5 parts of 30, one-sixth
+:::step One-sixth of 2,400.
+₹400
+:::answer **₹400**
+:::remember Rakhi''s 2 hours were not needed. And see for which part the money is given: here for the **whole** work.
 ```
 
-**Men, days and hours.** Work done = men × days × hours (when all work at the same speed). So $M_1D_1H_1 = M_2D_2H_2$ for the same job. If the jobs differ, divide each side by its work: $\dfrac{M_1D_1H_1}{W_1} = \dfrac{M_2D_2H_2}{W_2}$.
+## Part 3: More men, fewer days
 
-```example Men and days
-:::given
-12 men finish a wall in 15 days.
-:::find
-Days for 20 men.
-:::step $12\times15 = 20\times D$
-$D = 9$
-:::answer
-**9 days.**
+12 men build a wall in 15 days. Then 20 men? If one man did it all, he would need 12 × 15 = **180 days**. That is the size of the job: *180 man-days*. Share it among 20 men: **9 days**.
+
+> **Size of a job = men × days × hours.** Find the size first, then share it again.
+
+If the second job is bigger, the size grows with it. 10 men, 8 hours a day, 6 days for one wall: size 480. Two walls: 960. With 12 men and 8 hours a day: 960 ÷ 96 = **10 days**.
+
+(In letters: $\frac{M_1D_1H_1}{W_1}=\frac{M_2D_2H_2}{W_2}$. It says only that one man in one hour does the same amount in both jobs.)
+
+## Part 4: The tank with a hole
+
+A tank is a wall made of water. A pipe that fills it is a worker who puts bricks. A hole is a **thief who takes bricks away**. So only one thing is new: a **minus** sign.
+
+Pipe A fills in 4 hours, pipe B empties in 6. Take a tank of 12 buckets. A brings 3 an hour, B takes away 2. Each hour, 1 bucket stays. So the tank is full in **12 hours**.
+
+```example Find the thief
+A pipe fills a tank in 6 hours. Because of a leak it takes 8 hours. In how many hours can the leak alone empty the full tank?
+:::given 6 h without the leak, 8 h with it
+:::find time for the leak alone
+:::idea See how many buckets come in each hour with and without the leak. The gap is what the leak takes.
+:::step LCM of 6 and 8: a tank of 24 buckets.
+24
+:::step Pipe alone 4 an hour, with the leak 3 an hour.
+the leak takes 1 an hour
+:::step 24 buckets at 1 an hour
+24 h
+:::answer **24 hours**
+:::remember The leak is always slower than the pipe, or the tank would never fill. So the answer must be more than 6.
 ```
 
-**Wages** are shared in the ratio of work done, which is the ratio of rates when they work the same number of days.
+## Part 5: Why does money grow at all?
 
-## Pipes and cisterns
+> Biren needs ₹5,000 for his sister''s wedding. Moneylender Hari gives it, and says, "While it is with you, I cannot use it. So pay me a rent for it."
 
-A pipe that fills a tank in $a$ hours adds $\dfrac1a$ of the tank per hour. A pipe (or leak) that empties it in $b$ hours takes away $\dfrac1b$ per hour. So the rule is the time and work rule with a **minus** for emptying pipes.
+**Interest is the rent of money.** The money itself is the **principal** (P), and the rent on ₹100 for one year is the **rate** (R).
 
-```formula
-Fill in $a$ h, empty in $b$ h, both open: net rate $\dfrac1a - \dfrac1b$ → time $= \dfrac{ab}{b - a}$ hours (when $b > a$).
+**Simple interest** is a fixed rent. At 8%, ₹5,000 costs ₹400 a year. For 3 years, ₹1,200. The rent is always on the first ₹5,000.
+
+$$SI=\frac{P\times R\times T}{100}$$
+
+**When does it double?** When the rent collected is equal to the money itself, that is ₹100 on every ₹100. At 8% a year that needs $\frac{100}{8}$ = 12½ years. So **rate × time = 100**. If it doubles in 8 years, the rate is 12½%.
+
+## Part 6: The limit of simple interest, and the new idea
+
+After the first year Hari thinks. "Biren did not pay me the ₹400 of the first year. So that ₹400 is *also* my money with him. Why should there be no rent on it?"
+
+That thought is **compound interest**: *rent on the unpaid rent*. Every year the whole amount grows by the same fraction.
+
+₹10,000 at 10%:
+
+- after 1 year: 11,000
+- after 2 years: the 10% is now of 11,000, so 1,100 more: **12,100**
+
+So the compound interest is ₹2,100, where the simple one would be ₹2,000. In letters, multiply again and again by the same factor:
+
+$$A=P\left(1+\frac{R}{100}\right)^T$$
+
+**Where does the extra ₹100 come from?** It is exactly the interest on the first year''s interest: 10% of 1,000. That is the whole secret of the famous question.
+
+$$\text{CI}-\text{SI (2 years)}=P\left(\frac R{100}\right)^2$$
+
+```example Rent on the rent
+Find the difference between compound and simple interest on ₹5,000 for 2 years at 10%.
+:::given P = 5,000, R = 10%, 2 years
+:::find CI − SI
+:::idea The only difference is the interest on the first year''s interest.
+:::step First year''s interest: 10% of 5,000.
+500
+:::step Interest on that for the second year: 10% of 500.
+50
+:::answer **₹50**
+:::remember Take the per cent **twice**: 10% of 10% of the money. No long sum.
 ```
 
-```example A leak
-:::given
-A pipe fills a tank in 6 h. Because of a leak it takes 8 h.
-:::find
-Time for the leak alone to empty the full tank.
-:::step Leak rate $= \dfrac16 - \dfrac18$
-$\dfrac1{24}$ per hour
-:::answer
-**24 hours.**
-```
+**Twice a year.** Some banks add interest every six months. Then in each half-year only **half** the rate works, but the growing happens **twice**. ₹100 at 10%: → 105 → 110.25. The extra 25 paise is again rent on rent. For half-yearly, use half the rate and double the number of steps.
 
-## Simple interest
+**The same idea backwards.** A machine of ₹50,000 loses 10% of its value each year. It keeps $\frac9{10}$ each time: 45,000, then **40,500**. Not 40,000, because in the second year it is 10% of a smaller number. Towns, bacteria and old cars all follow this: *the same fraction, again and again.*
 
-Simple interest is paid only on the original amount (the **principal** $P$). Every year adds the same $\dfrac{R}{100}P$. So after $T$ years:
-
-```formula
-$$SI = \frac{P\times R\times T}{100},\qquad A = P + SI$$
-- A sum **doubles** in $T$ years at simple interest when $RT = 100$ (e.g. 8% → 12.5 years).
-```
-
-## Compound interest
-
-With compound interest, each year''s interest is added to the principal, and next year''s interest is on the bigger amount. Every year the amount is multiplied by the same factor $\left(1 + \dfrac R{100}\right)$:
-
-$$A = P\left(1 + \frac R{100}\right)^T,\qquad CI = A - P$$
-
-**Difference between CI and SI for 2 years.** CI for 2 years $= P\left[\left(1 + r\right)^2 - 1\right] = P(2r + r^2)$ with $r = \frac R{100}$. SI for 2 years $= 2Pr$. Subtract:
-
-$$CI - SI = Pr^2 = P\left(\frac R{100}\right)^2$$
-
-For 3 years the difference is $P r^2(3 + r)$.
-
-```formula
-- Half-yearly compounding: rate $\frac R2$, periods $2T$. Quarterly: $\frac R4$ and $4T$.
-- Population or a machine''s value works the same way: growth $\left(1 + \frac r{100}\right)^n$, depreciation $\left(1 - \frac r{100}\right)^n$.
-```
-
-```example CI minus SI
-:::given
-₹5000 at 10% per year for 2 years.
-:::find
-CI − SI.
-:::step $P\left(\frac{R}{100}\right)^2 = 5000\times0.01$
-₹50
-:::answer
-**₹50.**
-```
-
-```watchout
-"Rate per annum, compounded half-yearly" does not mean the yearly rate is halved for the whole year: it means half the rate, twice a year. ₹100 at 10% compounded half-yearly becomes $100\times1.05^2 = ₹110.25$ in one year, not ₹110.
-```
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Time and work: add the one-day rates; use the LCM as total work.
-- Emptying pipe or leak: subtract its rate.
-- $M_1D_1H_1/W_1 = M_2D_2H_2/W_2$.
-- SI $= PRT/100$; CI amount $= P(1 + R/100)^T$; 2-year CI − SI $= P(R/100)^2$.
+- Never add days. Take the **LCM as bricks**, find bricks per day, then add.
+- Two together: $\frac{ab}{a+b}$, and always less than the faster one.
+- Somebody leaves: keep a diary of bricks left.
+- Pay follows work done. See whether the money is for a part or for the **whole** job.
+- Size of a job = men × days × hours.
+- Emptying pipe or leak: **minus**.
+- SI $=\frac{PRT}{100}$. Doubles when $R\times T=100$.
+- CI: multiply by $\left(1+\frac R{100}\right)$ each year. CI − SI for 2 years $=P\left(\frac R{100}\right)^2$.
+- Half-yearly: half the rate, double the steps. Falling value: multiply by $\left(1-\frac r{100}\right)$.
 ```
 
 **Typical APSC question:** A can do a job in 10 days and B in 15 days. Working together they finish it in (A) 5 days (B) 6 days (C) 12.5 days (D) 25 days. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-numbers'), 1, 'Numbers, clocks, calendars and areas', 'These are the "small facts" questions: divisibility, remainders, the angle between clock hands, the day of the week on a date, and areas with margins or paths. Each has one rule, and each rule comes from a short piece of reasoning shown here.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-apt-numbers'), 1, 'Numbers, clocks, calendars and areas', 'This lesson has four small rooms: numbers, clocks, calendars and areas. Each has a rule that people learn like a mantra and forget in the hall. We will visit each room with Haren, the night watchman of a school, who has a lot of time to wonder *why*.
 
-## Divisibility rules (and why they work)
+## Part 1: How to see inside a number without dividing
 
-Any number can be written from its digits. For example $472 = 4\times100 + 7\times10 + 2$.
+Haren counts 472 chairs. Can they be put in rows of 9 with nothing left?
 
-- **By 3 and 9:** $10 = 9 + 1$, $100 = 99 + 1$, so every power of 10 leaves remainder 1 when divided by 9 (or 3). So $472$ leaves the same remainder as $4 + 7 + 2 = 13$. A number is divisible by 3 or 9 when its **digit sum** is.
-- **By 2, 4, 8:** $1000$ is divisible by 8, and $100$ by 4. So only the last three digits (for 8) or last two digits (for 4) matter.
-- **By 11:** $10 = 11 - 1$, so the powers of 10 leave remainders $+1, -1, +1, -1, \ldots$ when divided by 11. Take the digits from the right with alternate signs: the number is divisible by 11 when that alternating sum is 0 or a multiple of 11 (e.g. 2541: $1 - 4 + 5 - 2 = 0$ → divisible).
-- **By 6:** by 2 and by 3. **By 12:** by 3 and by 4 (two numbers with no common factor).
+He thinks of 472 as notes and coins: 4 notes of 100, 7 of 10 and 2 of 1. From each 100 he makes rows of 9: 99 chairs go, **1 is left**. From each 10: 9 go, **1 is left**. So every note, big or small, leaves exactly **one** chair. How many are left in all? 4 + 7 + 2 = 13. From 13 one more row goes, and 4 are left. Not divisible.
 
-```remember
-- Digit sum → 3, 9. Last 2 digits → 4. Last 3 digits → 8. Alternating sum → 11.
-- Number of factors of $N = p^a q^b r^c$: $(a + 1)(b + 1)(c + 1)$. E.g. $72 = 2^3\cdot3^2$ has $4\times3 = 12$ factors.
-- HCF × LCM of two numbers = product of the numbers.
-- Sum of the first $n$ natural numbers $= \frac{n(n + 1)}2$; of the first $n$ odd numbers $= n^2$.
+That is why we **add the digits** for 9, and for 3 too. It is not magic. *10, 100 and 1000 are all just one more than a pile of nines.*
+
+**For 4 and 8, look only at the tail.** 100 can be divided by 4 with nothing left. So all the hundreds go away by themselves, and only the last **two** digits matter. For 8 it is 1000 that goes away, so the last **three** digits matter.
+
+**For 11, the digits fight.** 10 is one *less* than 11, but 100 is one *more* than 99. So the digits help and spoil in turn. Give them + and − by turns. For 2541: 1 − 4 + 5 − 2 = **0**. So 11 divides it. (0 or any multiple of 11 is fine.)
+
+**For 6 and 12, use two keys.** 6 = 2 × 3, so check both. 12 = **3 × 4** and not 2 × 6. The two keys must have nothing in common, or you check the same thing twice.
+
+```example Which one can 9 divide?
+Which is divisible by 9? (A) 4521 (B) 7326 (C) 8135 (D) 9014
+:::given four numbers
+:::find the one that 9 divides
+:::idea Every note leaves one chair, so add the digits.
+:::step 4+5+2+1 = 12, no.
+out
+:::step 7+3+2+6 = 18, and 9 divides 18.
+yes
+:::step 8+1+3+5 = 17 and 9+0+1+4 = 14, no.
+both out
+:::answer **(B) 7326**
+:::remember While adding, throw away any 9 or a pair that makes 9. In 7326: 7+2 is 9, 3+6 is 9. Nothing left.
 ```
 
-**HCF × LCM = product.** Write $a = hx$ and $b = hy$ where $h$ is the HCF and $x$, $y$ share no factor. Then LCM $= hxy$, and HCF × LCM $= h\cdot hxy = (hx)(hy) = ab$.
+## Part 2: Factors, HCF and LCM
 
-## Clocks
+**How many numbers divide 72?** Break it into its smallest bricks: $72=2^3\times3^2$. To build a factor, you choose how many 2s to take: 0, 1, 2 or 3, that is **4 ways**. And how many 3s: 0, 1 or 2, **3 ways**. So 4 × 3 = **12** factors. That is why we add one to each power: *taking none is also a choice*.
 
-The minute hand goes round (360°) in 60 minutes: **6° per minute**. The hour hand goes 30° in 60 minutes: **½° per minute**. So the minute hand gains $6 - \frac12 = 5\frac12$° on the hour hand every minute.
+**HCF and LCM.** Two bells ring every 12 minutes and every 18 minutes. When do they ring together again? The first time common to both, **36**: that is the LCM. Two ropes are 12 m and 18 m, and you want to cut equal pieces, as long as possible, with nothing wasted: **6 m**, the HCF.
 
-At $H$ o''clock the hour hand is at $30H$ degrees; after $M$ more minutes it is at $30H + \frac M2$. The minute hand is at $6M$. The angle between them is
+- *Meet again, next time together* → **LCM**.
+- *Largest piece, biggest tile, cut equally* → **HCF**.
 
-$$\theta = \left|30H - \frac{11}{2}M\right|\ \text{degrees}$$
+And they are tied together: 6 × 36 = 12 × 18. **HCF × LCM = product of the two numbers.** Because the common part goes once into HCF and once into LCM, exactly as it was in both numbers. So if HCF is 12, LCM is 360 and one number is 60, the other is $\frac{12\times360}{60}$ = **72**.
 
-(if this is more than 180°, the smaller angle is $360° - \theta$).
+**Two sums to know.** Adding 1 to 10: pair the ends, 1 + 10, 2 + 9 … five pairs of 11, that is 55. So $\frac{n(n+1)}2$. And the odd numbers 1, 3, 5, 7 make squares: 1, 4, 9, 16. Each new odd number is an L-shaped border around the old square. So the first 20 odd numbers add to $20^2$ = **400**.
 
-```example Angle at 3:40
-:::given
-Time 3:40.
-:::find
-Angle between the hands.
-:::step $\left|30\times3 - \frac{11}{2}\times40\right| = |90 - 220|$
+## Part 3: Two runners on a round track
+
+At night Haren watches the clock. He sees not two hands but **two runners on a round track** of 360°.
+
+- The **minute hand** is fast: the full round in 60 minutes. That is **6° a minute**.
+- The **hour hand** is lazy: from 3 to 4, only 30°, in 60 minutes. That is **½° a minute**.
+
+They run in the same direction. So, as in the speed lesson, *subtract*. The fast one gains **5½°** each minute.
+
+Now any angle can be found. At 3:40 where are they?
+
+```example The angle at 3:40
+Find the angle between the hands at 3:40.
+:::given 3 hours 40 minutes
+:::find the angle
+:::idea Find the place of each runner from 12. Then see the gap.
+:::step Minute hand: 40 × 6.
+240° from 12
+:::step Hour hand: at 3 it stood at 90°. In 40 minutes it moved 20° more.
+110°
+:::step Gap: 240 − 110.
 130°
-:::answer
-**130°.**
+:::answer **130°**
+:::remember The common mistake is to keep the hour hand at 3. It is lazy, but it moves.
 ```
+
+In one line this is $\left|30H-\frac{11}2M\right|$. If it comes out more than 180, take it away from 360. For 7:20: $210-110=$ **100°**.
+
+**How often do they meet?** You would say once an hour, so 24 times a day. But at 12 they are together, and the next meeting is not at 1:00. By then the lazy one has moved on. The fast one must gain a full round, 360° at 5½° a minute, and it takes $65\frac5{11}$ minutes. So in 12 hours they meet only **11** times, and in a day **22**.
+
+They are **opposite** also 11 times in 12 hours. They make a **right angle** twice between two meetings, so 22 times in 12 hours and **44** in a day.
+
+*Between 4 and 5, when are they together?* At 4:00 the lazy one is 120° ahead. To gain 120 at 5½ a minute: $\frac{120}{5.5}=21\frac9{11}$ minutes. So **4:21** and a little.
+
+**In the mirror.** Haren sees the clock in a mirror: it shows 3:40. In a mirror left and right change, so the real time is what is left up to 12: take it from **11:60**. 11:60 − 3:40 = **8:20**.
+
+## Part 4: Why your birthday moves by one day
+
+Haren was on duty on 15 August 2025, a Friday. He looks at 2026: Saturday. Why always one day later?
+
+A year has 365 days. That is 52 full weeks, 364 days, and **one day left**. Full weeks change nothing: after 7 days Friday is Friday again. Only the left-over day pushes. It is called an **odd day**.
+
+- Normal year: 1 odd day → the date moves **one** weekday.
+- Leap year: 366 days → **two**, if 29 February comes in between.
+
+**Why do we have leap years?** Because the earth takes about 365 days *and a quarter* to go round the sun. Four quarters make a day, so one day is added every fourth year. **Its limit:** the quarter is really a little less than a quarter. So in 400 years we would add 3 days too many. The repair: a century year is a leap year only if **400** divides it. So **2000 was a leap year, and 1900 was not**. 2100 will not be.
+
+```example A day in the same month
+1 January 2026 was a Thursday. What day was 26 January 2026?
+:::given 1 January is a Thursday
+:::find the weekday of 26 January
+:::idea Throw away full weeks. Only the rest pushes the day.
+:::step Days from the 1st to the 26th.
+25
+:::step 25 = 3 weeks (21) and 4 more.
+4 odd days
+:::step Thursday + 4: Friday, Saturday, Sunday, Monday.
+Monday
+:::answer **Monday**
+:::remember Count the **gap** (26 − 1 = 25), not 26.
+```
+
+Months in the same way: 31 days leave **3**, 30 days leave **2**, and February leaves **0** (1 in a leap year). So 1 March and 1 February fall on the same weekday in a normal year.
+
+## Part 5: The photo and the path
+
+The principal gives Haren a sheet of paper and a photo. "Leave a margin all around."
+
+People take away the margin **once**. But look at the sheet: there is a margin on the **left and on the right**. And at the top and at the bottom. So each side loses it **twice**.
+
+```example Margin on every side (APGCL 2023)
+A picture is copied onto a sheet 8.5 inches by 10 inches. A margin of 1.5 inch is left all around. What area does the picture cover?
+:::given sheet 8.5 × 10, margin 1.5 on all sides
+:::find area of the picture
+:::idea Two margins cut each side.
+:::step Width: 8.5 − 3.
+5.5
+:::step Height: 10 − 3.
+7
+:::step 5.5 × 7
+38.5
+:::answer **38.5 square inches**
+:::remember A margin eats from **both** ends. A path outside adds at both ends.
+```
+
+**A path outside** a garden is the same story the other way: 40 × 30 with a path of 2 m all around. The big rectangle is 44 × 34 = 1496. The garden is 1200. The path is what is between: **296 m²**.
+
+**Every side grows by 10%.** How much does the area grow? Not 10, and not 20. Length grows by 10 and *then* breadth grows by 10. It is two changes, one after the other: $10+10+\frac{100}{100}$ = **21%**. The small 1% is the new corner piece, which belongs to both.
+
+**From a wire to a circle.** The circumference is 44 cm. With $\pi=\frac{22}7$: $2\pi r=44$ gives $r=7$, and the area is $\pi r^2$ = **154 cm²**. The pair *radius 7: 44 and 154* comes again and again.
+
+## Short summary for the exam
 
 ```remember
-- The hands overlap **11 times** in 12 hours (22 times a day), every $65\frac5{11}$ minutes, not every 60 minutes.
-- They are at right angles 22 times in 12 hours (44 times a day) and in a straight line (opposite) 11 times in 12 hours.
-- Mirror image of a clock time: subtract it from 11:60 (e.g. 3:40 → 8:20).
-```
-
-## Calendars: odd days
-
-A week has 7 days, so only the **remainder** of days after whole weeks changes the weekday. These leftover days are called **odd days**.
-
-- A normal year has 365 days $= 52$ weeks $+ 1$ day → **1 odd day**.
-- A leap year has 366 days → **2 odd days**.
-- A year is a leap year if it is divisible by 4; a century year (1900, 2000) only if divisible by **400**. So 2000 was a leap year and 1900 was not.
-
-So the same date moves forward by **1 weekday** in a year after a normal year, and by **2** across a 29 February.
-
-```example A date next year
-:::given
-15 August 2025 was a Friday.
-:::find
-The weekday of 15 August 2026.
-:::step Days between them: 365 (no 29 February in between)
-1 odd day
-:::answer
-**Saturday.**
-```
-
-```remember
-Months'' odd days: 31-day month → 3, 30-day month → 2, February → 0 (or 1 in a leap year).
-```
-
-## Areas and perimeters
-
-```formula
-- Rectangle $L\times W$; square $a^2$; triangle $\frac12 bh$; circle $\pi r^2$ (circumference $2\pi r$).
-- Margin $m$ all round inside a sheet $L\times W$: picture $(L - 2m)(W - 2m)$.
-- Path of width $w$ **outside** a field $L\times W$: path area $= (L + 2w)(W + 2w) - LW$.
-- If every side grows by $x\%$, area grows by $2x + \frac{x^2}{100}$ % (it is two successive $x\%$ changes).
-```
-
-**Why the margin is subtracted twice:** the margin is on both the left and the right (and both the top and the bottom), so each side loses $2m$.
-
-```example Picture with margins
-:::given
-Sheet 8.5 in × 10 in; 1.5 in margin all around.
-:::find
-Picture area.
-:::step Width $8.5 - 2\times1.5$
-5.5 in
-:::step Height $10 - 2\times1.5$
-7 in
-:::step Area $5.5\times7$
-38.5 sq in
-:::answer
-**38.5 square inches** (APGCL 2023, Q46).
-```
-
-## How the exam asks it
-
-```remember
-- Divisibility: digit sum (3, 9), last two digits (4), alternating sum (11).
-- Clock angle $|30H - 5.5M|$; hands meet every $65\frac5{11}$ min.
-- Odd days: normal year 1, leap year 2; 1900 not leap, 2000 leap.
-- Margin inside: subtract $2m$ from each side; path outside: add $2w$.
+- 3, 9: digit sum. 4: last two digits. 8: last three. 11: + and − by turns. 6 = 2 and 3. 12 = 3 and 4.
+- Factors: add 1 to each power and multiply ($72=2^3\cdot3^2$ → **12**).
+- *Meet again* → LCM. *Largest piece* → HCF. HCF × LCM = product.
+- 1 to $n$: $\frac{n(n+1)}2$. First $n$ odd numbers: $n^2$.
+- Clock: 6° and ½° a minute. Angle $\left|30H-\frac{11}2M\right|$.
+- Together 22 times a day, opposite 22, right angle **44**. Every $65\frac5{11}$ min. Mirror: 11:60 − time.
+- Odd days: year 1, leap year 2; months 3, 2, 0. Century needs **400**: 1900 no, 2000 yes.
+- Margin inside: − 2m on each side. Path outside: + 2w.
+- Each side +10% → area **+21%**. Circle with r = 7: 44 and 154.
 ```
 
 **Typical APSC question:** What is the angle between the hands of a clock at 3:40? (A) 120° (B) 130° (C) 140° (D) 125°. Answer: (B)

@@ -1,108 +1,150 @@
-These are the "small facts" questions: divisibility, remainders, the angle between clock hands, the day of the week on a date, and areas with margins or paths. Each has one rule, and each rule comes from a short piece of reasoning shown here.
+This lesson has four small rooms: numbers, clocks, calendars and areas. Each has a rule that people learn like a mantra and forget in the hall. We will visit each room with Haren, the night watchman of a school, who has a lot of time to wonder *why*.
 
-## Divisibility rules (and why they work)
+## Part 1: How to see inside a number without dividing
 
-Any number can be written from its digits. For example $472 = 4\times100 + 7\times10 + 2$.
+Haren counts 472 chairs. Can they be put in rows of 9 with nothing left?
 
-- **By 3 and 9:** $10 = 9 + 1$, $100 = 99 + 1$, so every power of 10 leaves remainder 1 when divided by 9 (or 3). So $472$ leaves the same remainder as $4 + 7 + 2 = 13$. A number is divisible by 3 or 9 when its **digit sum** is.
-- **By 2, 4, 8:** $1000$ is divisible by 8, and $100$ by 4. So only the last three digits (for 8) or last two digits (for 4) matter.
-- **By 11:** $10 = 11 - 1$, so the powers of 10 leave remainders $+1, -1, +1, -1, \ldots$ when divided by 11. Take the digits from the right with alternate signs: the number is divisible by 11 when that alternating sum is 0 or a multiple of 11 (e.g. 2541: $1 - 4 + 5 - 2 = 0$ → divisible).
-- **By 6:** by 2 and by 3. **By 12:** by 3 and by 4 (two numbers with no common factor).
+He thinks of 472 as notes and coins: 4 notes of 100, 7 of 10 and 2 of 1. From each 100 he makes rows of 9: 99 chairs go, **1 is left**. From each 10: 9 go, **1 is left**. So every note, big or small, leaves exactly **one** chair. How many are left in all? 4 + 7 + 2 = 13. From 13 one more row goes, and 4 are left. Not divisible.
 
-```remember
-- Digit sum → 3, 9. Last 2 digits → 4. Last 3 digits → 8. Alternating sum → 11.
-- Number of factors of $N = p^a q^b r^c$: $(a + 1)(b + 1)(c + 1)$. E.g. $72 = 2^3\cdot3^2$ has $4\times3 = 12$ factors.
-- HCF × LCM of two numbers = product of the numbers.
-- Sum of the first $n$ natural numbers $= \frac{n(n + 1)}2$; of the first $n$ odd numbers $= n^2$.
+That is why we **add the digits** for 9, and for 3 too. It is not magic. *10, 100 and 1000 are all just one more than a pile of nines.*
+
+**For 4 and 8, look only at the tail.** 100 can be divided by 4 with nothing left. So all the hundreds go away by themselves, and only the last **two** digits matter. For 8 it is 1000 that goes away, so the last **three** digits matter.
+
+**For 11, the digits fight.** 10 is one *less* than 11, but 100 is one *more* than 99. So the digits help and spoil in turn. Give them + and − by turns. For 2541: 1 − 4 + 5 − 2 = **0**. So 11 divides it. (0 or any multiple of 11 is fine.)
+
+**For 6 and 12, use two keys.** 6 = 2 × 3, so check both. 12 = **3 × 4** and not 2 × 6. The two keys must have nothing in common, or you check the same thing twice.
+
+```example Which one can 9 divide?
+Which is divisible by 9? (A) 4521 (B) 7326 (C) 8135 (D) 9014
+:::given four numbers
+:::find the one that 9 divides
+:::idea Every note leaves one chair, so add the digits.
+:::step 4+5+2+1 = 12, no.
+out
+:::step 7+3+2+6 = 18, and 9 divides 18.
+yes
+:::step 8+1+3+5 = 17 and 9+0+1+4 = 14, no.
+both out
+:::answer **(B) 7326**
+:::remember While adding, throw away any 9 or a pair that makes 9. In 7326: 7+2 is 9, 3+6 is 9. Nothing left.
 ```
 
-**HCF × LCM = product.** Write $a = hx$ and $b = hy$ where $h$ is the HCF and $x$, $y$ share no factor. Then LCM $= hxy$, and HCF × LCM $= h\cdot hxy = (hx)(hy) = ab$.
+## Part 2: Factors, HCF and LCM
 
-## Clocks
+**How many numbers divide 72?** Break it into its smallest bricks: $72=2^3\times3^2$. To build a factor, you choose how many 2s to take: 0, 1, 2 or 3, that is **4 ways**. And how many 3s: 0, 1 or 2, **3 ways**. So 4 × 3 = **12** factors. That is why we add one to each power: *taking none is also a choice*.
 
-The minute hand goes round (360°) in 60 minutes: **6° per minute**. The hour hand goes 30° in 60 minutes: **½° per minute**. So the minute hand gains $6 - \frac12 = 5\frac12$° on the hour hand every minute.
+**HCF and LCM.** Two bells ring every 12 minutes and every 18 minutes. When do they ring together again? The first time common to both, **36**: that is the LCM. Two ropes are 12 m and 18 m, and you want to cut equal pieces, as long as possible, with nothing wasted: **6 m**, the HCF.
 
-At $H$ o'clock the hour hand is at $30H$ degrees; after $M$ more minutes it is at $30H + \frac M2$. The minute hand is at $6M$. The angle between them is
+- *Meet again, next time together* → **LCM**.
+- *Largest piece, biggest tile, cut equally* → **HCF**.
 
-$$\theta = \left|30H - \frac{11}{2}M\right|\ \text{degrees}$$
+And they are tied together: 6 × 36 = 12 × 18. **HCF × LCM = product of the two numbers.** Because the common part goes once into HCF and once into LCM, exactly as it was in both numbers. So if HCF is 12, LCM is 360 and one number is 60, the other is $\frac{12\times360}{60}$ = **72**.
 
-(if this is more than 180°, the smaller angle is $360° - \theta$).
+**Two sums to know.** Adding 1 to 10: pair the ends, 1 + 10, 2 + 9 … five pairs of 11, that is 55. So $\frac{n(n+1)}2$. And the odd numbers 1, 3, 5, 7 make squares: 1, 4, 9, 16. Each new odd number is an L-shaped border around the old square. So the first 20 odd numbers add to $20^2$ = **400**.
 
-```example Angle at 3:40
-:::given
-Time 3:40.
-:::find
-Angle between the hands.
-:::step $\left|30\times3 - \frac{11}{2}\times40\right| = |90 - 220|$
+## Part 3: Two runners on a round track
+
+At night Haren watches the clock. He sees not two hands but **two runners on a round track** of 360°.
+
+- The **minute hand** is fast: the full round in 60 minutes. That is **6° a minute**.
+- The **hour hand** is lazy: from 3 to 4, only 30°, in 60 minutes. That is **½° a minute**.
+
+They run in the same direction. So, as in the speed lesson, *subtract*. The fast one gains **5½°** each minute.
+
+Now any angle can be found. At 3:40 where are they?
+
+```example The angle at 3:40
+Find the angle between the hands at 3:40.
+:::given 3 hours 40 minutes
+:::find the angle
+:::idea Find the place of each runner from 12. Then see the gap.
+:::step Minute hand: 40 × 6.
+240° from 12
+:::step Hour hand: at 3 it stood at 90°. In 40 minutes it moved 20° more.
+110°
+:::step Gap: 240 − 110.
 130°
-:::answer
-**130°.**
+:::answer **130°**
+:::remember The common mistake is to keep the hour hand at 3. It is lazy, but it moves.
 ```
+
+In one line this is $\left|30H-\frac{11}2M\right|$. If it comes out more than 180, take it away from 360. For 7:20: $210-110=$ **100°**.
+
+**How often do they meet?** You would say once an hour, so 24 times a day. But at 12 they are together, and the next meeting is not at 1:00. By then the lazy one has moved on. The fast one must gain a full round, 360° at 5½° a minute, and it takes $65\frac5{11}$ minutes. So in 12 hours they meet only **11** times, and in a day **22**.
+
+They are **opposite** also 11 times in 12 hours. They make a **right angle** twice between two meetings, so 22 times in 12 hours and **44** in a day.
+
+*Between 4 and 5, when are they together?* At 4:00 the lazy one is 120° ahead. To gain 120 at 5½ a minute: $\frac{120}{5.5}=21\frac9{11}$ minutes. So **4:21** and a little.
+
+**In the mirror.** Haren sees the clock in a mirror: it shows 3:40. In a mirror left and right change, so the real time is what is left up to 12: take it from **11:60**. 11:60 − 3:40 = **8:20**.
+
+## Part 4: Why your birthday moves by one day
+
+Haren was on duty on 15 August 2025, a Friday. He looks at 2026: Saturday. Why always one day later?
+
+A year has 365 days. That is 52 full weeks, 364 days, and **one day left**. Full weeks change nothing: after 7 days Friday is Friday again. Only the left-over day pushes. It is called an **odd day**.
+
+- Normal year: 1 odd day → the date moves **one** weekday.
+- Leap year: 366 days → **two**, if 29 February comes in between.
+
+**Why do we have leap years?** Because the earth takes about 365 days *and a quarter* to go round the sun. Four quarters make a day, so one day is added every fourth year. **Its limit:** the quarter is really a little less than a quarter. So in 400 years we would add 3 days too many. The repair: a century year is a leap year only if **400** divides it. So **2000 was a leap year, and 1900 was not**. 2100 will not be.
+
+```example A day in the same month
+1 January 2026 was a Thursday. What day was 26 January 2026?
+:::given 1 January is a Thursday
+:::find the weekday of 26 January
+:::idea Throw away full weeks. Only the rest pushes the day.
+:::step Days from the 1st to the 26th.
+25
+:::step 25 = 3 weeks (21) and 4 more.
+4 odd days
+:::step Thursday + 4: Friday, Saturday, Sunday, Monday.
+Monday
+:::answer **Monday**
+:::remember Count the **gap** (26 − 1 = 25), not 26.
+```
+
+Months in the same way: 31 days leave **3**, 30 days leave **2**, and February leaves **0** (1 in a leap year). So 1 March and 1 February fall on the same weekday in a normal year.
+
+## Part 5: The photo and the path
+
+The principal gives Haren a sheet of paper and a photo. "Leave a margin all around."
+
+People take away the margin **once**. But look at the sheet: there is a margin on the **left and on the right**. And at the top and at the bottom. So each side loses it **twice**.
+
+```example Margin on every side (APGCL 2023)
+A picture is copied onto a sheet 8.5 inches by 10 inches. A margin of 1.5 inch is left all around. What area does the picture cover?
+:::given sheet 8.5 × 10, margin 1.5 on all sides
+:::find area of the picture
+:::idea Two margins cut each side.
+:::step Width: 8.5 − 3.
+5.5
+:::step Height: 10 − 3.
+7
+:::step 5.5 × 7
+38.5
+:::answer **38.5 square inches**
+:::remember A margin eats from **both** ends. A path outside adds at both ends.
+```
+
+**A path outside** a garden is the same story the other way: 40 × 30 with a path of 2 m all around. The big rectangle is 44 × 34 = 1496. The garden is 1200. The path is what is between: **296 m²**.
+
+**Every side grows by 10%.** How much does the area grow? Not 10, and not 20. Length grows by 10 and *then* breadth grows by 10. It is two changes, one after the other: $10+10+\frac{100}{100}$ = **21%**. The small 1% is the new corner piece, which belongs to both.
+
+**From a wire to a circle.** The circumference is 44 cm. With $\pi=\frac{22}7$: $2\pi r=44$ gives $r=7$, and the area is $\pi r^2$ = **154 cm²**. The pair *radius 7: 44 and 154* comes again and again.
+
+## Short summary for the exam
 
 ```remember
-- The hands overlap **11 times** in 12 hours (22 times a day), every $65\frac5{11}$ minutes, not every 60 minutes.
-- They are at right angles 22 times in 12 hours (44 times a day) and in a straight line (opposite) 11 times in 12 hours.
-- Mirror image of a clock time: subtract it from 11:60 (e.g. 3:40 → 8:20).
-```
-
-## Calendars: odd days
-
-A week has 7 days, so only the **remainder** of days after whole weeks changes the weekday. These leftover days are called **odd days**.
-
-- A normal year has 365 days $= 52$ weeks $+ 1$ day → **1 odd day**.
-- A leap year has 366 days → **2 odd days**.
-- A year is a leap year if it is divisible by 4; a century year (1900, 2000) only if divisible by **400**. So 2000 was a leap year and 1900 was not.
-
-So the same date moves forward by **1 weekday** in a year after a normal year, and by **2** across a 29 February.
-
-```example A date next year
-:::given
-15 August 2025 was a Friday.
-:::find
-The weekday of 15 August 2026.
-:::step Days between them: 365 (no 29 February in between)
-1 odd day
-:::answer
-**Saturday.**
-```
-
-```remember
-Months' odd days: 31-day month → 3, 30-day month → 2, February → 0 (or 1 in a leap year).
-```
-
-## Areas and perimeters
-
-```formula
-- Rectangle $L\times W$; square $a^2$; triangle $\frac12 bh$; circle $\pi r^2$ (circumference $2\pi r$).
-- Margin $m$ all round inside a sheet $L\times W$: picture $(L - 2m)(W - 2m)$.
-- Path of width $w$ **outside** a field $L\times W$: path area $= (L + 2w)(W + 2w) - LW$.
-- If every side grows by $x\%$, area grows by $2x + \frac{x^2}{100}$ % (it is two successive $x\%$ changes).
-```
-
-**Why the margin is subtracted twice:** the margin is on both the left and the right (and both the top and the bottom), so each side loses $2m$.
-
-```example Picture with margins
-:::given
-Sheet 8.5 in × 10 in; 1.5 in margin all around.
-:::find
-Picture area.
-:::step Width $8.5 - 2\times1.5$
-5.5 in
-:::step Height $10 - 2\times1.5$
-7 in
-:::step Area $5.5\times7$
-38.5 sq in
-:::answer
-**38.5 square inches** (APGCL 2023, Q46).
-```
-
-## How the exam asks it
-
-```remember
-- Divisibility: digit sum (3, 9), last two digits (4), alternating sum (11).
-- Clock angle $|30H - 5.5M|$; hands meet every $65\frac5{11}$ min.
-- Odd days: normal year 1, leap year 2; 1900 not leap, 2000 leap.
-- Margin inside: subtract $2m$ from each side; path outside: add $2w$.
+- 3, 9: digit sum. 4: last two digits. 8: last three. 11: + and − by turns. 6 = 2 and 3. 12 = 3 and 4.
+- Factors: add 1 to each power and multiply ($72=2^3\cdot3^2$ → **12**).
+- *Meet again* → LCM. *Largest piece* → HCF. HCF × LCM = product.
+- 1 to $n$: $\frac{n(n+1)}2$. First $n$ odd numbers: $n^2$.
+- Clock: 6° and ½° a minute. Angle $\left|30H-\frac{11}2M\right|$.
+- Together 22 times a day, opposite 22, right angle **44**. Every $65\frac5{11}$ min. Mirror: 11:60 − time.
+- Odd days: year 1, leap year 2; months 3, 2, 0. Century needs **400**: 1900 no, 2000 yes.
+- Margin inside: − 2m on each side. Path outside: + 2w.
+- Each side +10% → area **+21%**. Circle with r = 7: 44 and 154.
 ```
 
 **Typical APSC question:** What is the angle between the hands of a clock at 3:40? (A) 120° (B) 130° (C) 140° (D) 125°. Answer: (B)
