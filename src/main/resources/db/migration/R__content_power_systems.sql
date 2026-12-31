@@ -11881,6 +11881,29 @@ $-0.1 \times 50 \div 10 = -0.5$ Hz/s
 :::step With $H = 2.5$ s
 $-0.1 \times 50 \div 5 = -1.0$ Hz/s
 :::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+:::more **A cyclist who loses a pedal for a moment:** the bicycle rolls on, a little slower each second: heavy wheels help.
+
+**Wrong turns**
+- 0.1 · 50/5 = 1 Hz/s for H = 5: the 2 in 2H forgotten.
+- 10% of 50 = 5 Hz.
+- H of the lost machines also counted: after the loss only the remaining inertia is there.
+
+**Where does it come from?** Energy HS = ½Jω²; power = dE/dt = 2HS · (df/dt)/f ✓.
+
+**What follows in time**
+
+| after | who helps |
+|---|---|
+| 0 to 2 s | rotating masses |
+| 2 to 30 s | governors (primary) |
+| 30 s to 10 min | AGC (secondary) |
+| 10 min on | new units (tertiary) |
+
+**At 0.5 Hz/s** the first load-shedding step (49.4 Hz in India) comes after 1.2 s if no governor acts.
+
+**Solar and wind** bring no inertia by themselves: therefore the worry about small H, and "synthetic inertia" from batteries.
+
+**Surplus:** same formula, + sign: a big load trips: frequency up.
 :::remember **df/dt = ΔP·f/(2H).**
 ```
 
@@ -11924,6 +11947,24 @@ $50 - 49.25 = 0.75$ Hz
 :::step Extra output $= 0.75\times40$
 $30$ MW
 :::answer $\ans{130\ \text{MW}}$
+:::more **A spring balance:** so many kilos for each centimetre.
+
+**Wrong turns**
+- 110 + 30 = 140: counted from the second point with the whole fall.
+- 40 · 0.5 = 20 → 120: only from 49.75.  (From there: 110 + 20 = 130 ✓ correct if begun with 110.)
+- 0.25/10.
+
+**Second way:** 0.75 is three times 0.25: three times 10 ✓.
+
+**Droop in per cent:** if the unit is rated 200 MW: 0.25 Hz = 0.5% for 5%: full range at 10%: R = 10%. The rating is needed for that.
+
+**No-load frequency:** 50 + 100/40 = 52.5 Hz.
+
+**What if the speed changer is moved?** The whole line shifts in parallel: same slope: at 49.25 Hz another output. So the droop says how it **reacts**, the changer how much it **should** give ✓.
+
+**Limits:** if the unit can give only 120 MW, the line ends there.
+
+**In India** the grid code asks large thermal units to take part with a droop of 3 to 6%.
 :::remember **Count from the 50 Hz point.**
 ```
 
@@ -11954,6 +11995,24 @@ $-0.004$ pu $= -0.2$ Hz
 :::step Shares $\Delta P_i = 0.004/R_i$
 $0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
 :::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
+:::more **Two men carry a beam;** the one with the stiffer back takes more.
+
+**Wrong turns**
+- Share ∝ R: turned round: 0.05 and 0.04.
+- R''s added: 0.18 · 0.09.
+- Δf = −0.004 Hz: pu left.
+
+**As parallel resistors:** ΔP as current, Δf as voltage, R as resistance ✓: R_parallel = 0.0444; 0.09 · 0.0444 = 0.004.
+
+**With different ratings** first change R to the common base: R_new = R_old · S_base/S_unit: a small unit has a large R on the common base.
+
+**If both have equal droop in pu of their own rating** they share by rating: this is the reason for a standard value ✓.
+
+**With D = 1:** −0.09/23.5 = −0.00383: 0.19 Hz.
+
+**R = 0** for one of them (isochronous): it takes everything, f stays; two isochronous units together fight: never.
+
+**After that** the frequency stays low by 0.2 Hz until the secondary control acts.
 :::remember **Δf = −ΔP/(D + Σ1/R), share ∝ 1/R.**
 ```
 
@@ -11975,6 +12034,23 @@ $95.2$ MW
 :::step Load relief: $40 \times 0.119$
 $4.8$ MW (95.2 + 4.8 = 100 ✓)
 :::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+:::more **When the bus is late, the driver presses the pedal, and a few passengers also get out and push:** both help.
+
+**Wrong turns**
+- 1/R = 2000/0.05 = 40,000 MW/Hz: divide by 50.
+- D = 1 MW/Hz.
+- −0.125: damping forgotten: near.
+- 95.2 + 4.8 as error.
+
+**In pu:** 1/R = 20, D = 1: β = 21; ΔP = 0.05: Δf = 0.00238 pu = 0.119 Hz ✓ shorter.
+
+**What does D = 1 mean?** 1% lower frequency: 1% less load: motors, pumps, fans turn slower; lamps and heaters do not care.
+
+**If half the units run at their limit** (no reserve): 1/R = 400: β = 440: −0.227 Hz: reserve is what counts, not size ✓ a frequent trap: "only 1000 MW take part".
+
+**In a grid of 200,000 MW** (India) β is above 10,000 MW/Hz: 100 MW move the frequency by less than 0.01 Hz: large grids are stiff.
+
+**Without governors:** 100/40 = 2.5 Hz: shows their worth.
 :::remember **β = 1/R + D in MW/Hz.**
 ```
 
@@ -11992,6 +12068,26 @@ $500\times\tfrac25 = 200$ MW and $300$ MW
 :::step Limits?
 $200 < 250$ and $300 < 400$ ✓
 :::answer $\ans{P_1 = 200\ \text{MW}}$
+:::more **Two porters of different strength bend their knees equally deep.**
+
+**Wrong turns**
+- 192.3: by rating.
+- 6 : 6.4 straight.
+- 250.
+
+**The common fall:** 200/41.67 = 4.8% ✓ and 300/62.5 = 4.8%: check.
+
+**Frequency:** if no-load is 50 Hz: 47.6: the numbers are for study; in practice the speed changers lift it back.
+
+**In MW/Hz:** the same ratio.
+
+**Load 600 MW:** 240 and 360 ✓ both below; 650: 260 > 250: unit 1 is full at 250, unit 2 takes 400: also full: just enough. For 640: by droop 256: over: so 250 and 390 ✓ limit case: a likely new variant.
+
+**If the no-load frequencies differ:** write lines: next example.
+
+**What does "6.4%, no load to full load" mean?** f falls by 6.4% of rated.
+
+**Equal per-unit loading** only for equal droop.
 :::remember **MW per per cent = rating ÷ droop.** Sharing by rating alone (192 MW) is the trap.
 ```
 
@@ -12005,6 +12101,22 @@ $(51.5 - f) + (51 - f) = 2.5$
 :::step Solve
 $2f = 100$
 :::answer $\ans{f = 50\ \text{Hz}}$ (1.5 MW and 1 MW)
+:::more **Two wells of different depth, one common water level.**
+
+**Wrong turns**
+- 1.25 each.
+- Mean 51.25 − 2.5 = 48.75: slope of two in parallel is ½: 51.25 − 1.25 = 50 ✓ second way: mean start, half slope.
+- 1 Hz/MW read as MW/Hz: same number here: luck.
+
+**Check:** 1.5 + 1.0 = 2.5 ✓.
+
+**When would unit 2 give nothing?** f = 51: unit 1 gives 0.5 MW: for loads below 0.5 MW unit 2 would even be driven as a motor (reverse power relay!).
+
+**How to share equally?** Raise unit 2''s speed changer by 0.5 Hz: both 51.5: f = 50.25, 1.25 each.
+
+**Two diesel sets of a hospital** behave just so: the operator turns the "speed" knob and the load moves from one to the other, though the speed hardly changes ✓ the same with the field: moves kVAR.
+
+**Different slopes:** solve the two lines in the same way.
 :::remember **Write each output from its own no-load point, then add.**
 ```
 
@@ -12022,6 +12134,22 @@ $2.5/15 = 0.167$ Hz per MW
 :::step 0.5 MW less than the 12 MW at 50 Hz
 $+0.5\times0.167 = +0.083$ Hz
 :::answer $\ans{f = 50.083\ \text{Hz}}$
+:::more **First count the chairs, then arrange the seating.**
+
+**Wrong turns**
+- 15.5 put into the droop: 49.42 Hz: more than the unit can give.
+- 47.5: end of the droop line: no: at 15 MW it is 49.5 Hz (from the 12 MW point 3 · 0.167 lower).
+- 50 Hz.
+
+**The course of events:** load on → frequency slides below 48 → relay throws off 4 MW → too much power → up → settles at 50.083 ✓.
+
+**No-load frequency:** 50 + 12 · 0.167 = 52 Hz; full load 49.5 ✓ 5% = 2.5 Hz.
+
+**Load shedding by frequency:** real grids: steps at 49.4, 49.2, 49.0, 48.8 Hz: always some feeders: so that the rest lives. The blackout of July 2012: too little was thrown off, too late.
+
+**If the 3.5 MW load itself had the relay:** back to 12 MW: 50 Hz.
+
+**Exam habit:** compare with the maximum before any formula.
 :::remember **First: is there enough power? Then the droop.**
 ```
 
@@ -12078,6 +12206,30 @@ $50 + 840 \times (-0.0595) = 50 - 50 = 0$
 :::step $ACE_2$ (area 2 imports 50 MW)
 $-50 - 50 = -100$ MW
 :::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+:::more **A neighbour helps to put out the fire,** but whose house it was must rebuild it.
+
+**Wrong turns**
+- Both correct 50 MW.
+- ACE₁ = 50.
+- Sign of the tie flow: export plus.
+- β of one area only: −0.119.
+
+**Table**
+
+| | primary | after secondary |
+|---|---|---|
+| Δf | −0.0595 | 0 |
+| area 1 | +50 | 0 |
+| area 2 | +50 | +100 |
+| tie | 50 to area 2 | 0 ✓ |
+
+**Why B = β?** Only then the innocent area sees exactly zero. B too large: it helps longer; too small: it takes its help back too early.
+
+**Two strategies of old:** flat frequency (one regulates all), flat tie line: both unfair: "tie-line bias" is the answer to them.
+
+**Real life:** India''s five regions run as one grid since 2013; the AGC works on such errors every 4 seconds.
+
+**With areas of unequal size:** help in proportion to β.
 :::remember **ACE = ΔP_tie + BΔf: tells whose fault it is.**
 ```
 
@@ -12325,6 +12477,33 @@ $9\times20 = 180$ MJ
 :::step Meaning: at full 20 MVA, this lasts
 $180\div20 = 9$ s
 :::answer $\ans{180\ \text{MJ}}$
+:::more **A flywheel as a savings account,** measured in seconds of full spending.
+
+**Wrong turns**
+- 9/20.
+- 180 kJ: MVA · s = MJ.
+- MW rating used instead of MVA.
+
+**Unit chain:** kW·s/kVA = MJ/MVA = s ✓ three names, one number.
+
+**J from it:** ½Jω² with 3000 rpm: J = 2 · 180 × 10⁶/314² = 3650 kg m².
+
+**M in the other form:** M = HS/(180f) = 0.02 MJ·s per electrical degree ✓ GATE sometimes asks M.
+
+**Typical H**
+
+| machine | H (s) |
+|---|---|
+| turbo-generator | 4 to 9 |
+| hydro | 2 to 4 |
+| synchronous motor | 2 |
+| wind behind a converter | about 0 |
+
+**180 MJ in daily words:** 50 kWh: a small house for a week; a car of 1 t at 2160 km/h.
+
+**Number of poles** plays no part if H is given.
+
+**At 49 Hz** 4% less: 173 MJ: that is what the grid gets when f falls.
 :::remember **KE = H·S in MJ.**
 ```
 
@@ -12346,6 +12525,22 @@ $3500$ MJ
 :::step Divide by the base
 $3500\div100 = 35$
 :::answer $\ans{H_{eq} = 35\ \text{MJ/MVA}}$ on 100 MVA
+:::more **Two weights on one cart:** in kilos you may add, in "kilos per own size" not.
+
+**Wrong turns**
+- 5 + 5 = 10.
+- 5: "same, so same": right on **their own total** of 700 MVA! ✓ On 100 MVA: 35.
+- 5 · 700/200.
+
+**Changing the base:** H_new = H · S_own/S_base: bigger base, smaller H: just the other way than reactance ✓ (X_new = X · S_base/S_own).
+
+**When do they not swing together?** Two machines far apart against each other: H = H₁H₂/(H₁ + H₂), like masses joined by a spring: 25 and 10 → 7.14 s on 100 MVA: the second GATE form: read "swing together" or "against each other".
+
+**"Infinite bus":** H → ∞: leaves H₁ alone ✓.
+
+**Check with M:** M adds for coherent machines.
+
+**With different speeds** (3000 and 125 rpm): no matter: H contains it.
 :::remember **H_eq = ΣH·S/S_base.**
 ```
 
@@ -12396,6 +12591,23 @@ $1080$ elec. deg/s²
 :::step Starting from rest (relative to the reference), angle $= \tfrac12 a t^2 = \tfrac12\times1080\times0.1^2$
 $5.4°$
 :::answer $\ans{1080\ \text{elec. deg/s}^2}$; about 5.4° gained in the first 0.1 s
+:::more **The car with the brake released on a slope:** first slowly, then faster and faster.
+
+**Wrong turns**
+- 1.0 or 0.4 as the accelerating power.
+- H and 2H mixed. In radians: πf/H · P_a = 31.4 · 0.6 = 18.85 rad/s² = 1080 °/s² ✓.
+- Angle 1080 · 0.01 = 10.8: ½ forgotten.
+- Mechanical degrees: for 4 poles half.
+
+**Speed gained in 0.1 s:** 108 el. deg/s: 0.3 Hz above synchronous: 50.3 Hz ✓ (108/360).
+
+**After 0.2 s:** 21.6°; the square law makes each further cycle costly: the breaker''s speed is all.
+
+**When P_e rises with δ** during the fault: not constant: small steps (point-by-point method) as in the old exams.
+
+**With three-phase fault at the terminals:** P_e = 0: 1800 °/s²: 9° in 0.1 s.
+
+**Damping** neglected: safe side.
 :::remember **d²δ/dt² = 180f·P_a/H in degrees.**
 ```
 
@@ -12430,6 +12642,25 @@ $7.38$ rad/s
 :::step $f_n = 7.38/2\pi$
 $1.17$ Hz (one swing about every 0.85 s)
 :::answer $\ans{f_n \approx 1.17\ \text{Hz}}$
+:::more **A ship that rocks after a wave:** calmly once per second.
+
+**Wrong turns**
+- P_max = 2 as stiffness: at δ₀ = 0 only.
+- 50 instead of 314.
+- H in place of 2H: 10.4 rad/s.
+- 7.38 given as Hz.
+
+**At 60° load angle:** P_s = 1: 0.89 Hz; at 90°: 0: no spring: falls over ✓ limit of steady-state stability. So the period lets one feel how near the limit is.
+
+**Longer line (P_max less):** softer, slower.
+
+**Real grids:** local swings 1 to 2 Hz; between regions 0.2 to 0.8 Hz: weakly damped: power system stabiliser (PSS): gives the excitation a little push in the right phase ✓.
+
+**What does one see?** Lamps do not flicker; the tie-line power waves up and down.
+
+**Damping term D:** ω_d slightly lower.
+
+**The mechanical twin:** ω = √(k/m) ✓ m = 2H/ω_s = 0.0318, k = 1.732.
 :::remember **ω_n = √(ω_s P_s/2H), P_s = P_max cos δ₀.** About 1 Hz.
 ```
 
@@ -12569,6 +12800,25 @@ $\delta_2 \approx 46.4^\circ$
 :::step Compare with the limit $\delta_{max} = 180^\circ - 30^\circ$
 $46.4^\circ$ is far below $150^\circ$
 :::answer $\ans{\text{stable}}$: the rotor rocks between 14.5° and 46.4° and settles at 30°
+:::more **A marble pushed in a bowl:** it rolls past the bottom, up the other side, and back.
+
+**Wrong turns**
+- "30° is reached, done": it arrives there with speed.
+- Mirror guess: 30 + 15.5 = 45.5°: near, but the bowl is not symmetrical ✓ 46.4.
+- Degrees in the area.
+- Limit 90°.
+
+**Reserve:** A₂ possible up to 150°: 2(0.866 + 0.866) − 2.094 = 1.37: 20 times what is needed: very stable.
+
+**How large could the step be?** From 0.5: about 1.6 pu (by trial): steady limit 2.0.
+
+**Time:** no information from areas about time: only "whether", not "when".
+
+**Smooth, slow raising** instead of a step: no overshoot, up to 90°.
+
+**What stops the rocking?** Damper windings and load: after some swings it rests at 30°.
+
+**GATE form:** "maximum swing angle" → one equation with sin and cos: options are tested by putting in: quicker than solving.
 :::remember **Overshoots, but turns before 180° − δ₁: stable.**
 ```
 
@@ -12588,6 +12838,24 @@ $\delta_1 \approx 46.4^\circ$
 :::step $P_m = P_{max}\sin46.4^\circ$
 $0.724P_{max}$
 :::answer $\ans{\text{about } 72\%\text{ of } P_{max}}$, less than the steady-state limit
+:::more **Jumping on a scale:** the needle goes far beyond your weight.
+
+**Wrong turns**
+- P_max: steady-state thinking.
+- ½P_max: spring law (linear: double deflection): here the curve bends.
+- 46.4 as per cent.
+
+**Check:** sin 46.4° · (3.1416 − 0.8098) = 0.7242 · 2.3318 = 1.6886; 1 + cos 46.4° = 1.6896 ✓.
+
+**Swings up to** 133.6°.
+
+**From an initial load P₀** the possible **step** is smaller, but the final load higher: e.g. from 0.25P_max one may end at about 0.8.
+
+**Meaning for a synchronous motor:** a press or rolling mill that suddenly takes hold: at most 72% of its pull-out torque ✓ machines chapter: the same number.
+
+**A flywheel (H)** changes nothing here! Only the time: the energy balance has no H ✓ a good MCQ.
+
+**Damping** raises the limit a little.
 :::remember **Sudden step from zero: 72 % of P_max.**
 ```
 
@@ -12636,6 +12904,21 @@ $2.0945 - 1.2294 = 0.865$ (equal, as it should be)
 :::step $\fx{t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}} = \sqrt{4\times5\times0.865/314.16}$
 $\sqrt{0.0551} = 0.235$ s
 :::answer $\ans{\delta_{cr} = 79.6^\circ,\ t_{cr} \approx 0.235\ \text{s}}$ (about 12 cycles)
+:::more **Letting go of the brake for a moment on a hill:** how long, so that you can still stop before the edge?
+
+**Wrong turns**
+- π − 2δ₀ in degrees: 120 · 0.5 = 60.
+- δ_cr = 90°.
+- t with degrees.
+- t_cr formula used though P_e ≠ 0 during the fault: only for P_e = 0 ✓.
+
+**Real breakers:** relay 1 to 2 cycles + breaker 2 to 3: 60 to 100 ms: below 235 ✓.
+
+**With P_m = 1.4** (δ₀ = 44.4°): (π − 1.551)(0.7) − 0.714 = 0.399: 66.5°: only 22° room: t = √(20 · 0.385/(314 · 1.4)) = 0.132 s: heavily loaded machines are in danger: so dispatchers limit them.
+
+**Which fault is worst?** Three-phase near the station; then double line to ground, line-line, single line. Most real faults are single line: hence single-pole reclosing.
+
+**In exams:** three numbers in chain: δ₀, δ_cr, t_cr: carry radians through.
 :::remember **cos δ_cr = (π − 2δ₀) sin δ₀ − cos δ₀. Radians!**
 ```
 
@@ -12667,6 +12950,23 @@ $1.8883 - 1.1180 - 0.4330 = 0.3372$
 :::step Divide by $P_3 - P_2 = 1.0$
 $\cos\delta_{cr} = 0.3372$
 :::answer $\ans{\delta_{cr} \approx 70.3^\circ}$
+:::more **Three roads: before, during, after the accident:** the detour is narrower than the old road.
+
+**Wrong turns**
+- δ_max = 150°: from the old curve: must be the **post-fault** curve.
+- sin⁻¹(1/1.5) = 41.8° as δ_max: the first, not the second crossing.
+- cos δ_max positive.
+- P₂ = 0 formula.
+
+**Areas as a check:** A₁ = 1 · (70.3 − 30)° in rad 0.703 − 0.5(cos 30 − cos 70.3) = 0.703 − 0.264 = 0.439; A₂ = 1.5(cos 70.3 − cos 138.2) − (138.19 − 70.3)° = 1.624 − 1.185 = 0.439 ✓.
+
+**Why no t_cr formula?** P_e changes with δ: step-by-step or simulation.
+
+**If reclosing succeeds** (line back): the curve is again 2: more room: "auto-reclosing after 0.5 s": 80% of the faults on lines are flashes that vanish.
+
+**If P₃ < P_m:** no balance at all: lost whatever the clearing time ✓ test first.
+
+**Letters:** r₁ = P₂/P₁, r₂ = P₃/P₁ in the books.
 :::remember **cos δ_cr = (P_m(δ_max − δ₀) + P₃cos δ_max − P₂cos δ₀)/(P₃ − P₂).**
 ```
 
@@ -12823,6 +13123,23 @@ $-0.1222$, so $\delta_{cr} = 97.02^\circ$
 :::step $t_{cr} = \sqrt{4\times5\times(97.02^\circ - 19.47^\circ)/314.16}$ with the angle 1.3534 rad
 $\sqrt{0.0862} = 0.294$ s
 :::answer $\ans{0.235\ \text{s} \to 0.294\ \text{s}}$: the breaker gets about 3 more cycles
+:::more **Raising the wall of the dam** and at the same time lowering the water.
+
+**Wrong turns**
+- t_cr ∝ 1/X: 0.35.
+- Same δ₀ kept.
+- Compensation "67%": it is 33%: 0.2/0.6.
+- cos δ_cr negative feared: angle above 90° is fine ✓.
+
+**What has improved?** Steady limit 2 → 3; angle 30 → 19.5°; spring stiffer: 1.73 → 2.83; time + 25%.
+
+**Other ways:** parallel line (X halved), higher voltage (V²: 400 → 765 kV: factor 3.7), quick excitation, fast valving, braking resistor, single-pole switching, HVDC beside.
+
+**Price:** series capacitors bring over-voltage at faults (MOV protection) and subsynchronous resonance with the shaft: Mohave 1970: two broken shafts. At most 70%.
+
+**With thyristors (TCSC):** X controlled within ms: damps swings: in India at Raipur and Purnea.
+
+**GATE likes:** "which does **not** improve": higher X, slow breakers.
 :::remember **Smaller X, longer t_cr.**
 ```
 
@@ -12868,6 +13185,24 @@ The machine above ($P_{max} = 2$, $P_m = 1$) has $t_{cr} = \given{0.235\ \text{s
 :::step $t_{cr}$ is proportional to $\sqrt{H}$, so multiply by $\sqrt{10/5}$
 $0.235\times1.414$
 :::answer $\ans{t_{cr} \approx 0.332\ \text{s}}$ (same $\delta_{cr} = 79.6^\circ$)
+:::more **A lorry and a bicycle at the same slope:** the lorry needs longer to get going.
+
+**Wrong turns**
+- Doubled: 0.47.
+- δ_cr changed.
+- 0.235/1.414.
+
+**Why the root?** Angle ~ t²/H ✓.
+
+**Other dependences:** at the same δ''s t ∝ 1/√P_m; frequency: 1/√f.
+
+**Is H a cure in practice?** Heavier rotors cost: 1980s machines H = 6; modern ones with better cooling are lighter: H = 3: worse; saved by quick breakers and excitation.
+
+**Synchronous condensers with flywheels** are built again (Ireland, Australia, planned in Rajasthan): they bring inertia into grids full of solar power ✓ topical.
+
+**Same question backwards:** needed t_cr = 0.3: H = 5 · (0.3/0.235)² = 8.1 s.
+
+**For small-disturbance swings:** f_n ∝ 1/√H: 0.83 Hz.
 :::remember **t_cr ∝ √H.**
 ```
 
@@ -12896,6 +13231,22 @@ $\delta_0 = 30^\circ$
 :::step Margin $= (2.0 - 1.0)/2.0$
 $50\%$
 :::answer $\ans{\delta_0 = 30^\circ;\ \text{margin } 50\%}$
+:::more **How far from the cliff do you walk?**
+
+**Wrong turns**
+- (2 − 1)/1 = 100%.
+- 30/90 = 33%: angles instead of power.
+- X in ohm.
+
+**At 80% load of the limit:** 53°: margin 20%: too little; usual ≥ 30%: δ below about 45°.
+
+**What must be in X?** Generator + transformer + line, all on one base. With X_d (sync., 1.0 and more) for slow changes; X_d′ for the transient margin ✓ different numbers for the same machine.
+
+**With automatic voltage regulator:** E rises with load: the limit goes beyond 90°: "dynamic stability".
+
+**What lowers the margin suddenly?** One of two lines trips: X grows: P_max falls: N − 1 rule: the rest must still have a margin.
+
+**Two-line check:** if P_max falls to 1.5: sin⁻¹(0.667) = 42°, margin 33% ✓ acceptable.
 :::remember **Margin = (P_max − P₀)/P_max.**
 ```
 

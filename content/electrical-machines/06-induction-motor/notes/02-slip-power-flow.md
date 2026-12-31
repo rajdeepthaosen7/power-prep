@@ -85,6 +85,29 @@ $(1500 - 1470) \div 1500 = 30 \div 1500 = 0.02$
 :::step $\fx{f_r = sf}$
 $0.02 \times 50 = 1$ Hz
 :::answer $\ans{s = 0.02,\ f_r = 1\ \text{Hz}}$. Sense check: a full-load rotor frequency of 1 to 3 Hz is normal.
+:::more **A runner a little behind the pacemaker:** what you feel is only the gap.
+
+**Wrong turns**
+- s = 30/1470 = 0.0204: divided by rotor speed.
+- f_r = 49 Hz.
+- s = 2 rpm: no unit.
+
+**Second way:** 30 rpm behind with 2 pole pairs: 30/60 · 2 = 1 cycle per second ✓.
+
+**Range**
+
+| state | s | f_r |
+|---|---|---|
+| standstill | 1 | 50 |
+| full load | 0.02 to 0.05 | 1 to 2.5 |
+| no load | 0.001 | 0.05 |
+| synchronous | 0 | 0: no torque |
+
+**Can one see it?** Yes: a needle ammeter in a slip-ring rotor swings slowly: count the swings: 60 per minute here: old way to measure slip.
+
+**Iron loss in the rotor** at 1 Hz: nothing: therefore only the stator core counts at running.
+
+**Doubling the load:** slip about double: 0.04, 1440 rpm.
 :::remember **s = (N_s − N)/N_s, f_r = sf.**
 ```
 
@@ -102,6 +125,22 @@ $1.2 \div 30 = 0.04$
 :::step $\fx{N = N_s(1 - s)}$
 $600 \times 0.96 = 576$ rpm
 :::answer $\ans{576\ \text{rpm}}$. Sense check: a little below 600 rpm, as it must be.
+:::more **A new clock in the factory:** the old times no longer hold.
+
+**Wrong turns**
+- s = 1.2/50 = 0.024: 586 rpm.
+- N = 1000 · 0.96.
+- 1.2 Hz subtracted from the speed directly: 598.8.
+
+**Second way:** rotor turns with (30 − 1.2) = 28.8 Hz electrical: 120 · 28.8/6 = 576 ✓: the neatest path: f_mech = f − f_r.
+
+**With constant V/f** the slip **speed** (24 rpm) for a given torque stays the same at every frequency: at 50 Hz: 976 rpm, at 30: 576, at 10: 176. So speed curves are parallel: basis of drives.
+
+**Efficiency limit:** 1 − 0.04 = 96%; with 10 Hz: 1.2/10 = 12% slip: 88%: slow running is less efficient.
+
+**Voltage at 30 Hz:** 415 · 0.6 = 249 V.
+
+**Regenerative:** the drive lowers f to 27 Hz: the rotor (576) is suddenly faster than the field (540): s = −0.067: brakes and gives power back.
 :::remember **s = f_r/f with the actual f.**
 ```
 
@@ -141,6 +180,22 @@ $19.6$ A
 :::step $\cos\phi_2 = 0.2 \div 0.204$
 $0.98$
 :::answer $\ans{(a)\ 98\ \text{A at pf } 0.20;\ (b)\ 19.6\ \text{A at pf } 0.98}$. At start: five times the current, almost all of it lagging. Running: a modest current, nearly in phase with its emf.
+:::more **Cycling up from standstill in top gear:** much effort, little drive.
+
+**Wrong turns**
+- X₂ = 1 Ω also at s = 0.04.
+- E₂ not multiplied by s: 490 A.
+- pf at start "good, since the current is large".
+
+**(b) finished:** Z = 0.204 Ω, I = 19.6 A, pf 0.98.
+
+**Second way:** divide all by s: I = E₂/√((R₂/s)² + X₂²) = 100/√(25 + 1) = 19.6 ✓: this trick makes the equivalent circuit.
+
+**Torque compare:** I² R₂/s: start 98² · 0.2 = 1921; running 19.6² · 5 = 1923: equal! Five times the current for the same torque: this is the whole weakness of the cage motor's start.
+
+**With 0.8 Ω added:** start: I = 100/√(1 + 1) = 70.7 A, 70.7² · 1 = 5000: more torque with less current ✓ slip rings.
+
+**Best torque** at R₂ = X₂: exactly this point.
 :::remember **I₂ = sE₂/√(R₂² + (sX₂)²).**
 ```
 
@@ -183,6 +238,24 @@ $s = 1.96$
 :::step $\fx{f_r = sf}$
 $1.96\times50 = 98$ Hz
 :::answer $\ans{s = 1.96,\ f_r = 98\ \text{Hz}}$. Between 1 and 2, so braking. The rotor currents are huge, so plugging is used only for short, sharp stops.
+:::more **Jumping on a belt that suddenly runs backward.**
+
+**Wrong turns**
+- s = 0.96 or 0.04.
+- s = −1.96.
+- 48 Hz.
+
+**Quick:** 2 − 0.04 = 1.96 ✓.
+
+**Rotor voltage:** 1.96 · E₂: twice the standstill value: insulation of slip-ring rotors is stressed.
+
+**Where does the energy go?** Air-gap power comes in from the grid **and** the kinetic energy of the shaft: both end in the rotor copper: P_cu2 = sP_g. Stopping by plugging heats the rotor with **three times** the stored energy; dc braking only once. Three starts or stops by plugging in a row can burn a cage.
+
+**Do not forget to switch off** at zero speed, or it runs up backward: a zero-speed relay.
+
+**In crane practice:** lowering a heavy load with s > 1 and large rotor resistance: also "plugging", but steady.
+
+**Compare names:** s < 0 generator, 0 to 1 motor, > 1 brake.
 :::remember **Plugging: s = 2 − s_old.**
 ```
 
@@ -202,6 +275,24 @@ $s = -0.04$
 :::step $\fx{N = N_s(1 - s)}$, and $1 - (-0.04) = 1.04$
 $1000 \times 1.04 = 1040$ rpm
 :::answer $\ans{1040\ \text{rpm}}$ (above synchronous speed, as a generator must be). The rotor frequency alone only gives the **size** of the slip; the word "generator" gives its sign.
+:::more **A child running down a hill faster than the escort:** now it pulls the escort.
+
+**Wrong turns**
+- 960: motor.
+- N_s taken as 1040.
+- "Frequency 52 Hz": the grid keeps 50.
+
+**Power directions:** shaft gives P_m; P_g = P_m/(1 − s) = P_m/1.04 goes to the stator; the difference (0.04 P_g) heats the rotor.
+
+**Example with 100 kW at the shaft:** P_g = 96.2 kW, rotor loss 3.85 kW.
+
+**What does it need?** Magnetising VARs from the grid or capacitors: it cannot make its own. Alone on an island it needs a capacitor bank ("self-excited").
+
+**Wind turbines:** first types were just this: cage machine at 1010 to 1020 rpm. Later the DFIG: rotor fed with slip frequency: speed free by ±30%.
+
+**The word decides:** "generator", "driven by a turbine", "above synchronous": all mean minus.
+
+**If the text said only "f_r = 2 Hz"**: two answers: 960 and 1040.
 :::remember **N = N_s(1 + |s|).**
 ```
 
@@ -275,6 +366,22 @@ $75 \div 1500 = 0.05$
 :::step Input = air-gap power (no stator loss); output = $P_m$ (no rotational loss). So $\fx{\eta = P_m/P_g = 1 - s}$
 $1 - 0.05 = 0.95$
 :::answer $\ans{95\ \%}$
+:::more **A toll at the gate:** of each 100 rupees the rotor keeps 5.
+
+**Wrong turns**
+- 1425/1500 not seen: the ratio is directly the answer ✓.
+- 5%.
+- 1/(1 + s) = 95.2%.
+
+**So for every real motor:** η < N/N_s: a seller who promises 97% at 1425 rpm lies.
+
+**What follows for design?** High efficiency = small slip = small rotor resistance; but then the starting torque is weak: deep bars and double cage give both.
+
+**Slip control by rotor resistance** at half speed: at most 50%: half the power in the resistors: why it died out in favour of inverters.
+
+**The same law elsewhere:** fluid coupling, eddy current clutch, car clutch while slipping: η = output speed/input speed. Torque goes through, the speed difference becomes heat.
+
+**With other losses:** e.g. stator 5%, friction 1%: 0.95 · 0.95 · 0.99 = 89%.
 :::remember **η can never be above 1 − s.**
 ```
 
@@ -300,6 +407,24 @@ $157.08$ rad/s
 :::step $\fx{T = P_g/\omega_s}$
 $24\,000 \div 157.08 = 152.8$ N·m
 :::answer $\ans{\eta = 90.2\ \%,\ T = 152.8\ \text{N·m}}$. Check the torque the other way: $P_m/\omega = 23\,040 \div (1440\times2\pi\div60) = 23\,040 \div 150.80 = 152.8$ N·m. The same, as it must be.
+:::more **A walk down the stairs with a basket of 25 apples:** on each step a few fall out.
+
+**Wrong turns**
+- Slip taken of the 25 kW: 1 kW.
+- T with rotor speed and P_g: 159.2.
+- Friction taken off before the rotor copper.
+
+**Second way for T:** P_m/ω = 23,040/150.8 = 152.8 ✓: always equal to P_g/ω_s: a good check.
+
+**Shaft torque:** 22,540/150.8 = 149.5 N·m: 3.3 lost by friction. Read the word: "developed" or "shaft".
+
+**The order in one line:** P_g : P_cu2 : P_m = 1 : s : (1 − s) = 24 : 0.96 : 23.04 ✓.
+
+**Where is the core loss?** Within the "stator losses".
+
+**Current:** at pf 0.85: 25,000/(1.732 · 415 · 0.85) = 40.9 A.
+
+**Temperature:** 2.46 kW of heat must go out through the frame: like two room heaters: the fan is not decoration.
 :::remember **P_g : P_cu2 : P_m = 1 : s : 1 − s. T = P_g/ω_s.**
 ```
 
@@ -321,6 +446,21 @@ $100.53$ rad/s
 :::step $\fx{P = T\omega}$
 $100 \times 100.53 = 10\,053$ W
 :::answer $\ans{10.05\ \text{kW}}$. With **shaft** torque, use the **rotor** speed, not $N_s$. (Using $N_s$ would give $100\times104.72 = 10.47$ kW, the trap answer.)
+:::more **A shaft knows only its own speed.**
+
+**Wrong turns**
+- 10.47 kW: N_s.
+- 120 cycles taken as Hz.
+- Slip = 120/1000.
+
+**When which speed?**
+- Air-gap power with **developed** torque: ω_s.
+- Mechanical power (developed or shaft) with torque: ω of the rotor.
+Both exist because the torque is the same on both sides of the gap, but the speeds are not: difference = rotor heat.
+
+**Continue:** with friction torque 2 N·m: developed 102 N·m: P_g = 102 · 104.72 = 10.68 kW; rotor copper 0.427 kW. With stator losses 0.8 kW: input 11.48 kW, η = 87.6%: this is the full classical question (Nagrath).
+
+**"Cycles per minute"** is an old exam costume for slip frequency. Others: "the ammeter needle makes 40 swings in 30 s"; "a stroboscope shows the rotor going back 40 turns a minute" = slip speed 40 rpm ✓.
 :::remember **P_out = T_shaft · ω, not ω_s.**
 ```
 
@@ -346,6 +486,22 @@ $995 - 960 = 35$ rpm
 :::step $\fx{(N_{nl} - N_{fl})/N_{fl} \times 100}$
 $35 \div 960 \times 100 = 3.65\ \%$
 :::answer $\ans{3.65\ \%}$. Divide by the **full-load** speed, not the no-load speed (that would give 3.52 %).
+:::more **How much does the horse slow down when the cart is loaded?**
+
+**Wrong turns**
+- 3.5%: difference of slips: near, but not asked.
+- Divided by 1000.
+- 995 forgotten: 40/960 = 4.17%.
+
+**Second way:** (s_fl − s_nl)/(1 − s_fl) = 0.035/0.96 = 3.65% ✓.
+
+**What is good?** Small for pumps, lathes; but a **large** one (8 to 13%) is wanted with a flywheel: presses, rolling mills: the motor yields at the blow and lets the flywheel work.
+
+**Compare:** synchronous motor 0%; dc shunt 5 to 10%; dc series: extremely large.
+
+**Always over full load:** also in voltage regulation of alternators and transformers: (no load − full load)/full load ✓ one definition for all.
+
+**Rotor resistance doubled:** both slips double: 1% and 8%: regulation 7.6%.
 :::remember **Below = full-load speed.**
 ```
 

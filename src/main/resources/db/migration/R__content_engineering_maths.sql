@@ -4892,7 +4892,7 @@ $E = \dfrac{0 + 10}{2}$
 
 **With uneven gaps:** buses at 0, 5, 20 (gaps 5 and 15): you hit the long gap with ¾: wait = ¼ · 2.5 + ¾ · 7.5 = 6.25: more than half of the mean gap (5): "the bus is always late" has a mathematical reason ✓.
 
-**The GATE version (2006/2017 type):** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
+**The traffic light version:** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
 
 **Chance to wait more than 7 min:** 0.3.
 
@@ -6042,6 +6042,22 @@ $\phi_x = 2xy$, $\quad \phi_y = x^2 + z^3$, $\quad \phi_z = 3yz^2$
 :::step Put in $(1, 2, 1)$.
 $\phi_x = 4$, $\quad \phi_y = 1 + 1 = 2$, $\quad \phi_z = 6$
 :::answer $\ans{\nabla\phi = 4\mathbf i + 2\mathbf j + 6\mathbf k}$
+:::more **Standing on a hillside with a compass:** one step east raises you 4, one step north 2, one step up 6.
+
+**Wrong turns**
+- 4 + 2 + 6 = 12: a gradient is an arrow, not a sum. (The sum of second derivatives would be something else.)
+- φ_y = x² only: yz³ also holds a y.
+- φ_z = z³.
+- Numbers put in before differentiating: everything 0.
+
+**Test by a small step:** x from 1 to 1.01: φ = 2.0402 + 2 = 4.0402 against 4: rise 0.04 = 4 · 0.01 ✓. This checks any partial derivative with the calculator.
+
+**What else can one read?**
+- Steepest rate: √(16 + 4 + 36) = 7.48.
+- Tangent plane at the point: 4(x − 1) + 2(y − 2) + 6(z − 1) = 0.
+- Electric field, if φ is a potential: E = −∇φ = (−4, −2, −6).
+
+**In GATE** this is always the first step of something: directional derivative, normal, field. Do it cleanly and write it as a triple (4, 2, 6): no i, j, k needed on rough paper.
 :::remember **∇φ = (φ_x, φ_y, φ_z).**
 ```
 
@@ -6064,6 +6080,24 @@ $|\mathbf a| = \sqrt{1 + 4 + 4} = 3$, $\quad \hat{\mathbf a} = \tfrac13(1, 2, 2)
 :::step Dot product.
 $\tfrac13(2 \cdot 1 + 2 \cdot 2 + 2 \cdot 2) = \tfrac{10}{3}$
 :::answer $\ans{\tfrac{10}{3} \approx 3.33}$
+:::more **Crossing a slope at an angle:** the road rises less than the direct way up.
+
+**Wrong turns**
+- 10: not divided by 3: the most common slip in this topic. Each paper has 10 among the options.
+- 10/9: divided by the square.
+- (2, 4, 4)/3 as an arrow: a rate is a number.
+
+**Compare with the maximum:** |∇φ| = √12 = 3.46; here 3.33: so nearly straight uphill: cos θ = 3.33/3.46 = 0.962: 16° beside the best way ✓ always the answer must be ≤ |∇φ|: a free check.
+
+**Other directions**
+- Opposite: −3.33.
+- At right angles to (1,1,1), e.g. (1, −1, 0): 0: along the level surface: you stay at the same height ✓.
+
+**Why a unit vector?** The rate is per metre. A longer arrow for the direction would mean "per three metres".
+
+**Shortcut** for φ = r²: ∇φ = 2r⃗: dot with unit vector: 2 r⃗ · â.
+
+**Physical:** temperature felt by a fly that moves with speed v: dT/dt = v ∇T · â.
 :::remember **∇φ · unit vector.** Divide by the length!
 ```
 
@@ -6077,6 +6111,25 @@ $\nabla\phi = 5\mathbf i + 4\mathbf j + 3\mathbf k$
 :::step Its length.
 $|\nabla\phi| = \sqrt{25 + 16 + 9} = \sqrt{50} = 5\sqrt2$
 :::answer $\ans{\text{direction } 5\mathbf i + 4\mathbf j + 3\mathbf k, \text{ maximum rate } 5\sqrt2 \approx 7.07}$
+:::more **Water runs down the hill along the same line, only the other way.**
+
+**Wrong turns**
+- 12: 5 + 4 + 3.
+- 50: root forgotten.
+- Direction (1, 2, 3): the point itself.
+- Unit direction asked: (5, 4, 3)/7.07 = (0.71, 0.57, 0.42).
+
+**Fastest decrease:** −(5, 4, 3), rate −7.07 ✓ often the second half.
+
+**No change:** each direction at right angles, e.g. (3, 0, −5): 15 − 15 = 0 ✓.
+
+**Why is the maximum just the length?** ∇φ · â = |∇φ| cos θ: largest at cos θ = 1 ✓. One line, and three question types are explained: maximum, minimum, zero.
+
+**Change one thing:** point (1, 1, 1): (2, 2, 2): rate 3.46.
+
+**Where used:** training of neural networks: "gradient descent" goes in the direction −∇ step by step; load flow and economic dispatch too.
+
+**In a field:** E is strongest where the equipotential lines lie closest ✓ map with dense height lines.
 :::remember **Maximum rate = |∇φ|.**
 ```
 
@@ -6090,6 +6143,23 @@ $\mathbf a = (3, 4)$, $\quad |\mathbf a| = 5$, $\quad \hat{\mathbf a} = (0.6, 0.
 :::step Dot product.
 $2(0.6) + 3(0.8) = 1.2 + 2.4$
 :::answer $\ans{3.6}$
+:::more **A signpost to the next village** gives the direction, not the distance.
+
+**Wrong turns**
+- Direction = (4, 5): end point itself: (8 + 15)/6.4 = 3.6!: 23/6.403 = 3.59: treacherously near: be careful.
+- 18: not divided by 5.
+- (1, 1) − (4, 5): sign: −3.6.
+- ∇f at (4, 5): at the **starting** point.
+
+**Check with a small step:** to (1.006, 1.008): f = 1.012 + 3.024 = 4.036: rise 0.036 for 0.01 ✓.
+
+**3-4-5:** GATE loves lengths that come out: 3-4-5, 1-2-2 (3), 2-3-6 (7), 1-4-8 (9), 2-1-2 (3) ✓ recognise them and save the root.
+
+**Maximum possible:** √13 = 3.606: we are walking almost exactly uphill.
+
+**Given as an angle:** "at 30° to the x axis": â = (cos 30, sin 30).
+
+**Along a curve** y = x²: direction = tangent (1, 2x).
 :::remember **3, 4 → length 5.**
 ```
 
@@ -6103,6 +6173,25 @@ $\nabla\phi = \left(\tfrac2x, \tfrac3y, \tfrac1z\right) = (2, 3, 1)$ at $(1, 1, 
 :::step Unit direction $\tfrac13(1, 2, 2)$.
 $\tfrac13(2 + 6 + 2)$
 :::answer $\ans{\tfrac{10}{3}}$
+:::more **Unpack the parcel before weighing the pieces.**
+
+**Wrong turns**
+- Derivative of the log of the whole: 2xy³z/(x²y³z): right too, but longer: gives 2/x ✓.
+- log₁₀ thought.
+- 10.
+- ln(x²y³z) = 2 ln x · 3 ln y.
+
+**In general** for ln(xᵃyᵇz^c) at (1, 1, 1): gradient (a, b, c): only read the exponents ✓ five seconds.
+
+**At another point,** (2, 1, 1): (1, 3, 1): 9/3 = 3.
+
+**Meaning:** logs measure per cent: the gradient says "1% more of y gives 3% more of the product": elasticity: also error calculus: relative errors add with the exponents ✓ measurements.
+
+**Same trick elsewhere:** derivative of products of many factors: take ln first.
+
+**With e:** φ = e^(xy): ∇ = e^(xy)(y, x, 0).
+
+**Check against the maximum:** √14 = 3.74 > 3.33 ✓.
 :::remember **ln(x²y³z) = 2 ln x + 3 ln y + ln z.**
 ```
 
@@ -6114,6 +6203,25 @@ Find the unit normal to the sphere $x^2 + y^2 + z^2 = 9$ at $(1, 2, 2)$.
 :::step At the point.
 $\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
 :::answer $\ans{\hat{\mathbf n} = \tfrac13(\mathbf i + 2\mathbf j + 2\mathbf k)}$, which points straight out from the centre, as it should.
+:::more **A hedgehog''s spines** stand straight out of its round back.
+
+**Wrong turns**
+- (1, 2, 2): not unit: length 3.
+- (2, 4, 4)/36.
+- Inner normal: −: when "outward" is asked take care; for "a unit normal" both ± are right.
+
+**For every sphere** the normal is r⃗/a: (1, 2, 2)/3 ✓ without gradient.
+
+**Other surfaces**
+- Plane 2x + 3y + 6z = 7: (2, 3, 6)/7: only the coefficients ✓.
+- Surface z = f(x, y): write φ = z − f: (−f_x, −f_y, 1).
+- Cylinder x² + y² = a²: (x, y, 0)/a.
+
+**Tangent plane here:** 1(x − 1) + 2(y − 2) + 2(z − 2) = 0 → x + 2y + 2z = 9.
+
+**Angle between two surfaces** = angle of their normals: cos θ = n₁ · n₂ ✓ common exam question.
+
+**In fields:** charge on a conductor: E stands along this n: σ/ε. The boundary conditions chapter needs n all the time.
 :::remember **n = ∇φ/|∇φ|.**
 ```
 
@@ -6129,6 +6237,27 @@ $(5, 3, 4)$
 :::step Unit vector: length $\sqrt{4 + 1 + 4} = 3$.
 $\tfrac13(5\cdot2 + 3\cdot1 + 4\cdot2) = \tfrac{21}{3}$
 :::answer $\ans{7}$
+:::more **Sort the coins before counting.**
+
+**Wrong turns**
+- Collected wrongly: x: 2 + 3 = 5; y: 2 + 1 = 3; z: 1 + 3 = 4 ✓ sum 12 = 2·2 + 2·1 + 2·3: check.
+- 21.
+- Coefficients differentiated.
+
+**Maximum rate:** √(25 + 9 + 16) = 7.07: only a little more than 7 ✓ plausible.
+
+**In the exam** this form is worth 1 mark and takes 30 seconds.
+
+**At a point other than (1, 1, 1):** divide: (5/x, 3/y, 4/z).
+
+**Why do examiners choose logs?** They test whether you first simplify. The one who differentiates each log separately writes nine fractions.
+
+**General lesson of the topic in three lines**
+- arrow: (φ_x, φ_y, φ_z)
+- rate: arrow · unit direction
+- best: length of the arrow.
+
+**Next step:** ∇ · ∇φ (Laplacian): here −5 − 3 − 4 = −12 at (1, 1, 1).
 :::remember **Collect the logs, then it is three divisions.**
 ```
 
@@ -6218,6 +6347,28 @@ Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + x
 :::step Differentiate each component by its own variable.
 $\dfrac{\partial F_1}{\partial x} = 2xy$, $\quad \dfrac{\partial F_2}{\partial y} = z$, $\quad \dfrac{\partial F_3}{\partial z} = 2xz$
 :::answer $\ans{2 + 1 + 2 = 5}$
+:::more **A room with many doors:** count who goes out minus who comes in; the rest was born inside.
+
+**Wrong turns**
+- (2, 1, 2): an arrow: divergence is a number.
+- ∂F₁/∂y and so on: wrong letters: that is curl''s business.
+- Only one of the three terms taken.
+
+**Signs**
+
+| div | meaning |
+|---|---|
+| > 0 | source: more out (positive charge) |
+| < 0 | sink |
+| 0 | what comes in goes out: magnetic field, water |
+
+**At other points** it changes: at (−1, 1, 1): −2 + 1 − 2 = −3: a sink.
+
+**Physical unit:** per volume: Gauss: ∇ · D = ρ.
+
+**Common partner question:** curl of the same field: (0 − y, 0 − z², 0 − x²) = (−1, −1, −1) at the point ✓.
+
+**Quick test for sense:** F = (x, y, z) blows outward: 3; F = (−y, x, 0) turns: 0; F = (5, 0, 0) steady wind: 0.
 :::remember **Each part by its own letter, then add.** A number.
 ```
 
@@ -6229,6 +6380,24 @@ Find $\nabla\cdot\mathbf F$ for $\mathbf F = (x\sin y)\,\mathbf i + (\cos y)\,\m
 :::step Each part.
 $\dfrac{\partial F_1}{\partial x} = \sin y$, $\quad \dfrac{\partial F_2}{\partial y} = -\sin y$, $\quad \dfrac{\partial F_3}{\partial z} = 3z^2$
 :::answer $\ans{\nabla\cdot\mathbf F = 3z^2}$. The first two cancel; GATE likes fields built this way.
+:::more **Two hands of a balance:** what one gives, the other takes.
+
+**Wrong turns**
+- cos y · x from F₁: differentiated by y.
+- + sin y for cos y''s derivative: 2 sin y + 3z².
+- 3z² + sin y.
+
+**The trick behind:** examiners build F₁ = x · g(y) and F₂ = −G(y) with G′ = g: cancels always. If your answer still holds an ugly sin y, look again ✓.
+
+**Solenoidal?** Only where z = 0; without the z³ yes.
+
+**Curl:** (0, 0, −x cos y).
+
+**With a flux question:** through the unit cube: ∭3z² = 1 ✓: thanks to the cancelling the integral is easy: this is the usual second half.
+
+**Similar:** F = (e^x sin y, e^x cos y, 0): e^x sin y − e^x sin y = 0 ✓.
+
+**Speed:** write only the three derivatives in a row, no text.
 :::remember **sin y − sin y.**
 ```
 
@@ -6242,6 +6411,26 @@ $u\,\nabla\cdot\mathbf A = 3 \times 3 = 9$
 :::step Second term.
 $\mathbf A\cdot\nabla u = 2x^2 + 2y^2 + 2z^2 = 6$
 :::answer $\ans{15}$. Direct check: $u\mathbf A = (xu, yu, zu)$ and $\sum \partial(xu)/\partial x = 3u + 2u = 5u = 15$.
+:::more **A growing crowd that also moves outward:** two reasons why the place empties.
+
+**Wrong turns**
+- u · 3 only: 9.
+- ∇u · ∇A.
+- 18.
+
+**General for a power of r:** ∇ · (rⁿ r⃗) = (n + 3)rⁿ: n = 2: 5r² = 15 ✓. The special case n = −3: 0: the field of a point charge has no divergence outside the charge ✓ the most important line of this lesson.
+
+**All product rules in one table**
+
+| | |
+|---|---|
+| ∇(uv) | u∇v + v∇u |
+| ∇ · (uA) | u∇ · A + A · ∇u |
+| ∇ × (uA) | u∇ × A + ∇u × A |
+
+**In lossy or changing materials:** ∇ · (εE) = ε∇ · E + E · ∇ε: if ε changes from place to place, charges seem to appear ✓.
+
+**Curl of this field:** ∇u × A = 2r⃗ × r⃗ = 0 ✓ radial fields do not swirl.
 :::remember **u ∇·A + A·∇u.**
 ```
 
@@ -6251,6 +6440,22 @@ Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + a
 :::find $a$ with $\nabla\cdot\mathbf F = 0$
 :::idea No source and no drain.
 :::answer $\ans{a = -2}$
+:::more **Close the books so that income and spending are equal.**
+
+**Wrong turns**
+- a = 2.
+- The other terms (3y, −2z, x) worked in: they do not count for divergence.
+- Irrotational mixed with solenoidal.
+
+**Words**
+- solenoidal: ∇ · F = 0: no beginning, no end: field lines are closed: B.
+- irrotational: ∇ × F = 0: no whirl: has a potential: static E.
+
+**Is this field irrotational?** Curl = (0 + 2, 0 − 1, 0 − 3) ≠ 0: no, for no a.
+
+**Twin question:** "find a, b, c so that F = (x + 2y + az, bx − 3y − z, 4x + cy + 2z) is irrotational": c = −1, a = 4, b = 2 ✓ symmetrical matrix: coefficients mirror each other. And solenoidal: sum of the diagonal 1 − 3 + 2 = 0 ✓.
+
+**So for linear fields F = Mr:** divergence = trace of M; curl = 0 if M is symmetric ✓ links to matrices.
 :::remember **Solenoidal: ∇·F = 0.**
 ```
 
@@ -6294,6 +6499,23 @@ Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy
 :::step The three components.
 $\mathbf i: x - x = 0$, $\quad \mathbf j: y - y = 0$, $\quad \mathbf k: z - z = 0$
 :::answer $\ans{\nabla\times\mathbf F = \mathbf 0}$, so $\mathbf F$ is irrotational with potential $\phi = xyz$ (check: $\nabla(xyz) = (yz, zx, xy)$).
+:::more **A staircase with fair steps:** up here, down there, always back at the same height.
+
+**Wrong turns**
+- Signs in the j part: F₁ by z − F₃ by x ✓: y − y.
+- "Curl zero, so the field is zero".
+- φ = 3xyz: each part integrated and added.
+
+**How to find φ safely:** integrate F₁ by x: xyz + g(y, z); compare φ_y = xz + g_y with zx: g_y = 0; φ_z: g_z = 0 ✓. Take each term once.
+
+**What follows**
+- work between two points = φ(end) − φ(start).
+- around a loop 0.
+- F = −∇V: V = −xyz.
+
+**Divergence:** 0 too: φ satisfies Laplace: a possible electric potential in charge-free space ✓.
+
+**Determinant form** of the curl is safe but long; for exam use the mirror test: ∂F_i/∂x_j = ∂F_j/∂x_i for the three pairs ✓ 10 seconds.
 :::remember **Curl 0 → a potential exists.**
 ```
 
@@ -6305,6 +6527,22 @@ Find $\nabla\times\mathbf F$ for $\mathbf F = -y\,\mathbf i + x\,\mathbf j$.
 :::step Only the $\mathbf k$ part survives.
 $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y} = 1 - (-1) = 2$
 :::answer $\ans{\nabla\times\mathbf F = 2\mathbf k}$. This field turns round the $z$-axis, like water in a bucket being stirred.
+:::more **A merry-go-round:** the seats go round, and each seat also turns on itself.
+
+**Wrong turns**
+- 0: 1 − 1: sign of −y.
+- 2: a number: curl is an arrow: 2k.
+- −2k: turning clockwise.
+
+**General:** rigid turning with ω: v = (−ωy, ωx): curl = 2ω: twice the angular speed ✓ physics of the paddle wheel.
+
+**Divergence:** 0.
+
+**Surprise:** the field (−y, x)/(x² + y²) also goes in circles, but its curl is 0 (outside the axis): each paddle keeps its direction: this is the magnetic field around a wire ✓: whirl only where the current is. So "circular lines" does not mean "curl".
+
+**And a straight flow** (y, 0): shear: curl −1k: a paddle turns though all lines are straight ✓.
+
+**Line integral round the unit circle:** 2 · π = 2π ✓ Stokes: lesson 5.
 :::remember **−y i + x j: curl 2k.**
 ```
 
@@ -6400,6 +6638,24 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\math
 :::step Put in the path.
 $t\,dt + 2t \cdot 2\,dt = 5t\,dt$
 :::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+:::more **Pushing a cart along a given path:** only the push along the way counts.
+
+**Wrong turns**
+- dy = 2 without dt, or dy = dt: 3t: 1.5.
+- F · r = x² + y² at the end: 5.
+- 5 (limits to 2).
+
+**Second way, potential:** φ = (x² + y²)/2: 5/2 ✓: here the path would not matter at all.
+
+**Other parametrisation:** x as letter: y = 2x, dy = 2dx: ∫₀¹(x + 4x)dx ✓ the same: the choice of the letter is free.
+
+**Backwards:** −5/2.
+
+**Straight line in general:** r = A + t(B − A), t from 0 to 1 ✓ works in space too: write it down as the first line of each such question.
+
+**Recipe:** (1) curve in t; (2) dx, dy, dz; (3) everything in; (4) ordinary integral with the limits of t.
+
+**In electricity:** V = −∫E · dl: the same.
 :::remember **x, y, dx, dy by t.**
 ```
 
@@ -6411,6 +6667,22 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + 
 :::step Only the $\mathbf i$ part counts, with $y = 0$.
 $\displaystyle\int_0^3 x^2\,dx$
 :::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+:::more **Walking on a wall:** what blows from the side does no work.
+
+**Wrong turns**
+- y² and xz integrated all the same.
+- (x² + y) with y = x.
+- 27: not divided by 3.
+
+**The two questions on an axis:** what is zero? (y, z) and what does not move? (dy, dz) ✓.
+
+**Along the y axis** from 0 to 3: x = z = 0: F₂ = 0: 0. **Along the z axis:** F₃ = y² = 0: 0. So a path along the axes makes most terms vanish: if a field has a potential, choose such a path freely ✓.
+
+**Broken path** (0,0,0) → (3,0,0) → (3,2,0): second piece: F₂ = xz = 0: total 9.
+
+**Is this field conservative?** ∂F₁/∂y = 1, ∂F₂/∂x = z: no: other paths give other values ✓.
+
+**A favourite trick:** each part has a factor that is zero on the path: answer 0.
 :::remember **y = z = 0, dy = dz = 0.**
 ```
 
@@ -6422,6 +6694,21 @@ Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
 :::step Put in the curve.
 $x^2\,dx - x(2x\,dx) = -x^2\,dx$
 :::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+:::more **The road is bent, so the direction changes with each step.**
+
+**Wrong turns**
+- +⅓: order of the terms.
+- dy = 2x without dx.
+- ∫x² − ∫x·x² = ⅓ − ¼.
+- Both separately with y as constant.
+
+**Path matters:** along the straight line y = x: x dx − x dx = 0; by the parabola −⅓ ✓: not conservative: test: P_y = 1, Q_x = −1.
+
+**Difference of the two paths = area between them × 2:** area between y = x and y = x²: 1/6 → ⅓ ✓ Green: a beautiful check.
+
+**Meaning of ½∫(x dy − y dx):** area swept by the arm from the origin: Kepler''s second law in this form.
+
+**In y as letter:** x = √y: longer: choose the letter that avoids roots ✓.
 :::remember **All in x.**
 ```
 
@@ -6433,6 +6720,26 @@ Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
 :::step Put in.
 $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 :::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+:::more **With the wind in the back all the way round:** you never come back "for free".
+
+**Wrong turns**
+- π: area.
+- 0: "closed curve": only for fields with a potential.
+- −2π: clockwise.
+
+**In words:** field strength 1 along the circle, way 2π ✓: F is tangential everywhere: force × length: no integral.
+
+**Radius a:** 2πa² (field a, way 2πa).
+
+**Same field divided by r²:** 2π for each radius: like the field of a wire: ∮H · dl = I ✓ Ampère.
+
+**Half circle:** π.
+
+**Why not zero?** Curl = 2 ≠ 0.
+
+**Use:** area of any closed curve by walking around: ½∮: land surveyors have an instrument for it, the planimeter.
+
+**Complex twin:** ∮dz/z = 2πi: the same 2π: next chapter ✓.
 :::remember **−y dx + x dy = 2 × area.**
 ```
 
@@ -6468,6 +6775,22 @@ Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to
 :::step Check the guess.
 $\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
 :::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+:::more **A mountain railway or a footpath:** the gain in height is the same.
+
+**Wrong turns**
+- Straight path calculated: right, 4 minutes.
+- φ = x²y + x²y + xz: doubled.
+- Lower limit forgotten: here 0 by luck.
+
+**Test first:** P_y = 2x = Q_x ✓; P_z = 1 = R_x ✓; Q_z = 0 = R_y ✓.
+
+**Finding φ:** take each different term once: from P: x²y + xz; from Q: x²y (known); from R: xz (known) ✓.
+
+**A constant** may be added: falls out.
+
+**"Exact differential"** is the same thing in the differential equation chapter ✓: the whole expression is dφ.
+
+**Alternative:** walk along the axes: (0,0,0) → (1,0,0): 0; → (1,2,0): x² · 2 = 2; → (1,2,3): x · 3 = 3: 5 ✓ also quick, and good if φ is hard to guess.
 :::remember **φ(end) − φ(start).**
 ```
 
@@ -6479,6 +6802,24 @@ $f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0)
 :::step End values.
 $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+:::more **A lift with many stops:** only the first and the last floor count for the height.
+
+**Wrong turns**
+- Three integrals.
+- 7: start forgotten.
+- 8: f(A) added.
+
+**Check by pieces:** (1,0,0) → (1,1,0): f stays 1; → (2,1,0): 4: +3; → (2,1,3): 7: +3 ✓ 6.
+
+**The long description of the path is a decoy:** the longer, the surer that there is a potential. See the word "gradient" or "∇f": stop reading the path, look for its two ends ✓.
+
+**Closed path:** 0.
+
+**Turned round:** −6.
+
+**In energy language:** work done by a conservative force = loss of potential energy: gravity, spring, static E. With friction or a changing magnetic field: not.
+
+**Time:** 15 seconds for 1 mark: such gifts must not be missed: the question tests only calm.
 :::remember **∇f → f(B) − f(A).**
 ```
 
@@ -6490,6 +6831,20 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\
 :::step Put in.
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
+:::more **A path given as a timetable:** at time t you are there.
+
+**Wrong turns**
+- dy and dz worked in: F has only an x part ✓.
+- t⁵ integrated to 1/5.
+- t² + t³.
+
+**Not conservative:** P_y = z ≠ 0 = Q_x: other path, other value: straight line (t, t, t): ∫t² = ⅓ ≠ 1/6 ✓.
+
+**If F were (yz, zx, xy):** potential xyz: 1 for every path. Of it the x part gives here 1/6, the y part zx dy = t⁴ · 2t dt = 2t⁵: ⅓; the z part xy dz = t³ · 3t² = 3t⁵: ½: sum 1/6 + ⅓ + ½ = 1 ✓ a fine check.
+
+**The twisted cubic** (t, t², t³) is the favourite curve of all textbooks.
+
+**Limits:** always those of t, not of x, y, z.
 :::remember **t²·t³ = t⁵.**
 ```
 
@@ -6507,6 +6862,31 @@ $t^3$
 :::step Integrate the sum.
 $\int_0^1(5t^2 + 11t^3)\,dt = \tfrac53 + \tfrac{11}4$
 :::answer $\ans{\tfrac{53}{12} = 4.42}$
+:::more **First ask for the short cut; if there is none, put on your boots.**
+
+**Wrong turns**
+- Potential guessed anyway.
+- dy = dt.
+- 5xz = 5t.
+- 2y = 2t: y = t²: 2t² ✓.
+
+**Test for all pairs:** P_y = 0 against Q_x = 6x: one failure is enough ✓.
+
+**Sum in decimals:** 1.667 + 2.75 = 4.417 ✓ 53/12.
+
+**NAT answer:** 4.41 to 4.42: give two decimals.
+
+**How long?** 2 minutes: three products, one integral. Write a table:
+
+| | value | × d | |
+|---|---|---|---|
+| P | 5t² | dt | 5t² |
+| Q | 5t² | 2t dt | 10t³ |
+| R | t³ | dt | t³ |
+
+So nothing is lost.
+
+**If along straight line (t, t, t):** 5t² + 3t² + 2t + t³: 8/3 + 1 + ¼ = 3.92: another value ✓ not conservative.
 :::remember **Test, then choose: ends or path.**
 ```
 
@@ -6520,6 +6900,26 @@ $\phi = xy^2 + x^2y$
 :::step Ends: at each one coordinate is 0.
 $\phi(0, 3) - \phi(3, 0) = 0 - 0$
 :::answer $\ans{0}$
+:::more **An arc as a bait:** beautiful, but not on the way.
+
+**Wrong turns**
+- x = 3 cos t, y = 3 sin t: five minutes, then also 0, if no slip.
+- Green''s theorem on an open curve: only closed ones.
+- 9 or 27.
+
+**Potential:** xy² + x²y = xy(x + y): zero on both axes ✓.
+
+**Any path** from (3,0) to (0,3): e.g. along the axes via the origin: on y = 0: P = 0; on x = 0: Q = 0: 0 ✓ second way: change the path to one where nothing happens. Allowed since Q_x = P_y.
+
+**Change one thing:** end point (1, 2): φ = 6.
+
+**With −x² in Q:** test fails: then really cos and sin.
+
+**Order of attack for each line integral**
+1. closed? → Green/Stokes or 0.
+2. test Q_x = P_y? → ends.
+3. else: parameter.
+Three questions in ten seconds: the whole lesson.
 :::remember **Never start with cos and sin before the test.**
 ```
 
@@ -6623,6 +7023,22 @@ Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred 
 :::step Divergence theorem.
 $3 \times \tfrac43\pi a^3$
 :::answer $\ans{4\pi a^3}$. Direct check: on the sphere $\mathbf r\cdot\hat{\mathbf n} = a$, and the area is $4\pi a^2$, so the flux is $a \cdot 4\pi a^2$.
+:::more **A lamp in the middle of a ball:** all its light goes through the skin.
+
+**Wrong turns**
+- 4πa²: area only.
+- (4/3)πa³: divergence taken as 1.
+- a² · 4πa²: |r|².
+
+**For any body:** flux of r⃗ = 3 × volume ✓: so ⅓∮r⃗ · dS gives a volume: used for bodies with odd shapes. Cone: ⅓ · base · height comes from it.
+
+**Off-centre sphere:** also 3V: the place does not matter.
+
+**r⃗/r³ instead:** divergence 0 outside the origin, but the flux through a sphere around it is 4π, for each radius ✓: Gauss''s law: Q/ε₀. The point source hides in the origin: here the theorem may not be used blindly: the trap of the topic.
+
+**r̂ = r⃗/r:** flux 4πa² directly.
+
+**GATE:** often "sphere x² + y² + z² = 9, F = (3x, 4y, 5z)": sum of the coefficients × 36π = 432π.
 :::remember **∮∮F·dS = ∭∇·F dV.** ∇·r = 3.
 ```
 
@@ -6632,6 +7048,28 @@ Find $\iiint_V (\nabla\cdot\mathbf F)\,dV$ for $\mathbf F = 2x\,\mathbf i + 3y\,
 :::find $6 \times$ volume
 :::idea The same source everywhere: times volume.
 :::answer $\ans{6 \times 1 = 6}$
+:::more **A cake with the same number of raisins in each piece.**
+
+**Wrong turns**
+- Values of F at one point put in.
+- 6/3.
+- Six faces one by one: right: 2 + 3 + 1 ✓ (only the far faces give).
+
+**Other bodies, same field:** sphere of radius 1: 6 · 4.19 = 25.1; tetrahedron with edges 1: 6 · 1/6 = 1; cylinder r 1, h 2: 37.7 ✓ only the volume changes.
+
+**Volumes to know**
+
+| body | volume |
+|---|---|
+| sphere | 4πa³/3 |
+| hemisphere | 2πa³/3 |
+| cylinder | πa²h |
+| cone | πa²h/3 |
+| tetrahedron | abc/6 |
+
+**Does adding (yz, sin z, x²) change something?** No: none has its own letter ✓ typical decoration: GATE puts such terms to frighten.
+
+**Units:** if F is flow in m/s, the result is m³/s.
 :::remember **Constant divergence × volume.**
 ```
 
@@ -6643,6 +7081,22 @@ Find the flux of $\mathbf F = y^2\,\mathbf i + x^2\,\mathbf j + 4\,\mathbf k$ ou
 :::step Divergence.
 $0 + 0 + 0 = 0$
 :::answer $\ans{0}$, for a sphere, a cube or any other closed surface.
+:::more **A river through a fishing net bag:** what enters, leaves.
+
+**Wrong turns**
+- 4 × area because of the 4k.
+- y² + x² integrated.
+- "Zero only for symmetrical bodies".
+
+**Look for own letters:** F₁ without x, F₂ without y, F₃ without z → 0 in two seconds ✓.
+
+**But one face alone** is not zero: top of the unit cube: +4, bottom −4.
+
+**Open surfaces:** a hemisphere without its base: flux = that through the flat disc: 4 · πa² ✓: close the surface, use 0, take the lid off: the trick for 2-mark questions.
+
+**In physics:** ∇ · B = 0: no magnetic charges: flux in = flux out for every closed surface: the reason why a transformer core''s flux is the same everywhere ✓.
+
+**Current:** ∇ · J = 0: Kirchhoff.
 :::remember **Divergence 0 → flux 0.**
 ```
 
@@ -6654,6 +7108,24 @@ Find $\oiint \mathbf F\cdot d\mathbf S$ for $\mathbf F = x^2\,\mathbf i + y^2\,\
 :::step One term at a time.
 $\displaystyle\iiint 2x\,dV = 2 \cdot \tfrac12 \cdot 1 \cdot 1 = 1$, and the same for $y$ and $z$
 :::answer $\ans{3}$
+:::more **A source that grows toward one corner:** take the mean value.
+
+**Wrong turns**
+- 6: values at (1, 1, 1).
+- 0: at the origin.
+- 2 · ½ = 1 only once.
+
+**By mean:** at the centre (½, ½, ½): divergence 3; × volume 1 = 3 ✓: for linear functions the value at the centre is the mean: no integral.
+
+**By faces:** x = 1: 1 · 1 = 1; x = 0: 0; three pairs: 3 ✓.
+
+**On a sphere around the origin:** ∭2(x + y + z) = 0: symmetry ✓.
+
+**Cube of side 2** from 0 to 2: centre 1: 6 · 8 = 48.
+
+**With x³, y³, z³ in a sphere of radius a:** ∭3r² dV = 3 · 4πa⁵/5 = 12πa⁵/5 ✓ standard result: remember the way: shells 4πr² dr.
+
+**First look for symmetry, then for the mean, then integrate.**
 :::remember **Each 2x gives 1 in the unit cube.**
 ```
 
@@ -6667,6 +7139,22 @@ $\mathbf F\cdot\mathbf k = z = 1$, so the flux $= 1 \times 1 = 1$
 :::step Whole cube.
 $\nabla\cdot\mathbf F = 3$, volume 1
 :::answer $\ans{1 \text{ through the top}, \; 3 \text{ in total}}$. The three faces through the origin give 0 (on $x = 0$, $\mathbf F\cdot(-\mathbf i) = -x = 0$), and the three far faces give 1 each.
+:::more **One window of the house, and all windows together.**
+
+**Wrong turns**
+- 3 for the one face: Gauss used on an open surface.
+- 3/6 = ½ each: field not symmetrical to the cube, since the origin is at a corner.
+- n downward.
+
+**Origin at the centre instead** (−½ to ½): each face ½ · 1 = ½: total 3 ✓: now all are equal.
+
+**With a point charge at the corner of a cube:** three touching faces 0, the other three share ⅛ of the flux: Q/24ε₀ each ✓ famous question: the same geometry.
+
+**Recipe for one face:** write n; put the face''s equation into F · n; × area or integrate.
+
+**Slanted face:** n from the gradient, dS = dx dy/|n · k|.
+
+**Check rule:** sum of all faces = Gauss: a good way to find a slip.
 :::remember **F·n × area.** Gauss is for the whole skin.
 ```
 
@@ -6676,6 +7164,22 @@ Find the flux of $\mathbf F = x\,\mathbf i + y\,\mathbf j$ out of the closed cyl
 :::find $2 \times \pi a^2 h$
 :::idea 2 × volume of the cylinder.
 :::answer $\ans{2 \times \pi \cdot 4 \cdot 3 = 24\pi}$
+:::more **A pipe that leaks only through its wall.**
+
+**Wrong turns**
+- 3 × volume.
+- 2 · 2π · 2 · 3: with circumference: 24π by luck: since on the wall F · n = 2, area 12π: 24π ✓ that is the direct way.
+- Lids counted: F has no z part: 0.
+
+**If the cylinder is open** (no lids): the same 24π here ✓; with F = (x, y, z) not: lids give: top 3 · 4π = 12π.
+
+**General:** x i + y j: 2V.
+
+**Line charge:** E = λ/(2πεr): flux through the wall λh/ε, lids 0: the same picture ✓ field theory.
+
+**F = (x³, y³, 0):** ∇ · F = 3r²: ∭ = 3 · ∫r² · 2πr dr · h = 3 · 2π · 4 · 3 = 72π: polar coordinates: dV = r dr dθ dz.
+
+**Do not forget the r** in dr dθ: the classical slip.
 :::remember **2·πa²h.**
 ```
 
@@ -6761,6 +7265,23 @@ Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times \pi \cdot 3^2 = 18\pi}$
+:::more **Many small whirls in a crowd:** inside, neighbours cancel; only the edge is left over.
+
+**Wrong turns**
+- 9π: once the area.
+- 0: P_y with wrong sign: 1 − 1.
+- 6π: circumference.
+- −18π: clockwise.
+
+**Any closed curve, any place:** 2 × area ✓: a triangle with base 4 and height 3: 12.
+
+**The formula''s order:** Q_x − P_y: "Q first": say "cue-ex minus pee-why". With P_y − Q_x the sign is wrong in each question.
+
+**Direction:** the area always on your left hand ✓.
+
+**When not allowed?** If P or Q is infinite inside: (−y, x)/(x² + y²): Q_x − P_y = 0, but the integral is 2π: because of the hole at the origin.
+
+**Special cases:** (0, x) → area; (−y, 0) → area ✓ three ways to one area.
 :::remember **∮P dx + Q dy = ∬(Q_x − P_y)dA.**
 ```
 
@@ -6772,6 +7293,22 @@ Use $\tfrac12\oint (x\,dy - y\,dx)$ to find the area inside $\dfrac{x^2}{a^2} + 
 :::step Put in.
 $x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$
 :::answer $\ans{\tfrac12 \cdot ab \cdot 2\pi = \pi ab}$
+:::more **Walking round the field tells its size.**
+
+**Wrong turns**
+- 2πab.
+- π(a + b)²/4.
+- y′ sign.
+
+**Check:** a = b: πa² ✓.
+
+**Second way:** stretching the unit circle by a and b: area × ab ✓ determinant of the matrix: linear algebra.
+
+**Use in electrical things:** current and voltage of equal frequency on an oscilloscope make an ellipse (Lissajous): its area is π · V_mI_m sin φ. The loss of a hysteresis loop is such an area: ∮H dB ✓: "area = energy per cycle".
+
+**For polygons:** ½Σ(x_iy_{i+1} − x_{i+1}y_i): the "shoelace" formula: Green for straight pieces: works for triangles from three points: (0,0), (4,0), (0,3): 6 ✓.
+
+**Polar form:** ½∫r² dθ.
 :::remember **½∮(x dy − y dx) = πab.**
 ```
 
@@ -6783,6 +7320,24 @@ Find $\oint_C (x^2 - y)\,dx + (x + y^2)\,dy$ counter-clockwise round the square 
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times 1 = 2}$. Doing the four sides one by one gives the same answer with much more work.
+:::more **One look from above** instead of a walk with four corners.
+
+**Wrong turns**
+- x² and y² integrated: they drop out: x² has no y, y² no x ✓.
+- 0.
+- Clockwise: −2.
+
+**The four sides as a check:** bottom: ∫x² = ⅓; right: ∫(1 + y²) = 4/3; top (from 1 to 0): −∫(x² − 1) = ⅔; left: −∫y² = −⅓: sum 2 ✓.
+
+**General trick:** terms f(x)dx + g(y)dy in a closed integral are always 0: cross them out at first sight ✓.
+
+**Triangle (0,0), (1,0), (0,1):** 1.
+
+**Rectangle 3 × 2:** 12.
+
+**With Q_x − P_y not constant,** e.g. Q = x²: ∬2x dA = 2 · ½ = 1 for the unit square: mean at the centre ✓.
+
+**GATE** gives curves of odd shapes with constant Q_x − P_y: then only the area is asked.
 :::remember **2 × area.**
 ```
 
@@ -6816,6 +7371,23 @@ Find $\oint_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ counter
 :::step On the disc $z = 1$, $\hat{\mathbf n} = \mathbf k$.
 $(\nabla\times\mathbf F)\cdot\mathbf k = -z = -1$
 :::answer $\ans{-1 \times \pi = -\pi}$. Line check: on $z = 1$ the integral is $\oint y\,dx = -(\text{area}) = -\pi$.
+:::more **A net held by a ring:** what goes through the net depends only on the ring.
+
+**Wrong turns**
+- +π: sign of the third part.
+- y from the j part counted: n = k: only the third ✓.
+- z = 0: gives 0.
+- 2π.
+
+**Another surface on the same ring** (a dome above): the same −π ✓: since div curl = 0. So choose always the flat disc.
+
+**Direction:** counter-clockwise seen from above ↔ n = +k: right hand ✓.
+
+**Other terms:** F = (yz, xz, 0): curl k part: z − z = 0: 0.
+
+**Tilted plane:** x + y + z = 1 cut by a cylinder: n dS = (1, 1, 1) dx dy: curl · (1, 1, 1) integrated over the shadow in the xy-plane ✓ 2-mark standard.
+
+**In electricity:** ∮E · dl = −dΦ/dt: Faraday is Stokes in action; ∮H · dl = ∬J · dS too.
 :::remember **∮F·dr = ∬curl F · dS.**
 ```
 
@@ -6825,6 +7397,25 @@ Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 :::find the circulation
 :::idea A hill: go round and you are back at the same height.
 :::answer $\ans{0}$
+:::more **A round trip in the mountains:** all metres up were also metres down.
+
+**Wrong turns**
+- Path asked for: "any": a hint.
+- 2xy + x² + 1 integrated.
+- 2π.
+
+**Two reasons:** φ(end) = φ(start) ✓; or curl grad = 0 ✓.
+
+**The two always-zero laws**
+- curl(grad φ) = 0
+- div(curl A) = 0
+By heart: they occur nearly every year as statements. **Not** zero: div grad φ = ∇²φ; curl curl A.
+
+**Converse:** curl F = 0 in a region without holes → F = ∇φ; div B = 0 → B = curl A: vector potential ✓ field theory.
+
+**The exception:** φ = angle θ: its "gradient" round the origin gives 2π: since θ is not single-valued.
+
+**Kirchhoff''s voltage law** is this statement: as long as no changing flux passes through the loop.
 :::remember **∮∇φ·dr = 0.**
 ```
 
@@ -6843,6 +7434,26 @@ Which theorem has a **curl** on one side and a **closed line integral** on the o
 :::find the name
 :::idea See what stands on both sides.
 :::answer $\ans{\text{Stokes'' theorem}}$. Look at what is integrated: a volume integral of a divergence is Gauss''s divergence theorem; $\oint f(z)\,dz$ is Cauchy.
+:::more **Family names:** each theorem joins an inside with its edge.
+
+**Wrong turns**
+- Green: also curl and closed line: but only flat: it is the special case of Stokes; if both are options and "surface" is said: Stokes.
+- Gauss for each closed sign: ∮ with a surface, not a line.
+
+**One idea, four sizes**
+
+| inside | edge | name |
+|---|---|---|
+| line | two points | φ(B) − φ(A) |
+| flat area | curve | Green |
+| curved surface | curve | Stokes |
+| volume | closed surface | Gauss |
+
+Always: ∫ (derivative) over the inside = ∫ (field) over the edge ✓. Who sees this needs to learn only one theorem, not four: the ordinary ∫f′dx = f(b) − f(a) heads the family.
+
+**Matching questions:** list the integrals'' dimensions: 3 ↔ 2 Gauss; 2 ↔ 1 Stokes; 1 ↔ 0 potential.
+
+**In Maxwell:** integral form ↔ point form by just these two.
 :::remember **Curl + closed line: Stokes. Divergence + volume: Gauss.**
 ```
 

@@ -3913,6 +3913,22 @@ $20$
 $50$ A
 :::answer
 **50 A.**
+:::more **A model of a building, scale 1 : 20:** measure the model, multiply, and you know the house.
+
+**Wrong turns**
+- 2.5/20 = 0.125 A: divided. The line carries always more than the meter.
+- 2.5 × 100 = 250 A.
+- 2.5 A read as "half of 100 A"! That is right: half scale = half of 100 = 50 A: second way ✓.
+
+**In practice** nobody multiplies: the ammeter''s scale is printed 0 to 100 A with the note "CT 100/5".
+
+**Why 5 A (or 1 A)?** One standard meter for all lines. With long leads 1 A is better: the loss I²R in the leads is 25 times less.
+
+**Why never open?** The primary current is fixed by the line. Without the secondary''s opposing ampere-turns all 100 A magnetise the core: it saturates, heats, and at each zero crossing the flux jumps: kilovolt peaks at the open terminals. To change the meter: **first** short the secondary.
+
+**And a PT?** Just the reverse: never short it.
+
+**Fuse in the CT secondary?** Never: a blown fuse is an open secondary. In a PT: yes.
 :::remember **Line = reading × ratio.** Never open the secondary.
 ```
 
@@ -3961,6 +3977,24 @@ $100$ A
 $100$ VA
 :::answer
 **100 VA.**
+:::more **A small bridge on which suddenly 20 times the lorries stand.**
+
+**Wrong turns**
+- 5² × 0.01 = 0.25 VA: rated current: this is the normal burden.
+- 20 × 0.25 = 5 VA: only the current scaled, not the square: 400 times.
+- 100 × 0.01 = 1: that is the voltage: 1 V.
+
+**Second way:** 0.25 × 20² = 100 ✓.
+
+**What does the core say?** The secondary emf must rise from 0.05 V to 1 V. If the knee of the magnetising curve lies lower, the CT saturates and the relay sees too little current, just when it matters.
+
+**Therefore two kinds**
+- **Measuring CT:** shall saturate at about 5 times rated: protects the meters ("instrument security factor").
+- **Protection CT:** e.g. 5P20: error below 5% up to 20 times rated: this example''s 20.
+
+**Change one thing:** 0.5 Ω of burden (long thin leads): 5000 VA in the fault: hopeless. So leads must be short and thick, or use 1 A secondaries.
+
+**dc part of the fault current** makes it still worse: needs a core several times larger.
 :::remember **VA = I²Z.**
 ```
 
@@ -3995,6 +4029,22 @@ $R = 559/5 = 111.8$
 $(100 - 111.8)/111.8 = -0.1056$
 :::answer $\ans{-10.56\%}$
 A real CT has a far better core. The big number is only to make the triangle easy to see. The phase error here is $\tan^{-1}(250/500) = 26.6°$.
+:::more **A man pulls a cart and at the same time leans against the wind:** the force he needs is the diagonal.
+
+**Wrong turns**
+- 500 + 250 = 750 AT: ratio 150: added in line. True only if the magnetising current were in phase.
+- Error with K_n below: −11.8/100 = −11.8%: the actual ratio stands below: −10.56 ✓.
+- +10.56%: the meter shows **too little** (500 shown when 559 flow): negative.
+
+**What does the meter show?** 5 A → "500 A", while the line has 559 A.
+
+**Exact and rough:** for small magnetising parts: ratio error comes only from the part **in phase** with the load (core loss part), phase error from the across part: with 25 AT instead of 250: √(500² + 25²) = 500.6: ratio error only −0.12%, but phase angle 2.9°. This is why a pure magnetising current hardly hurts the ammeter, but does hurt the wattmeter.
+
+**An inductive burden** turns the picture: then the magnetising part acts in line and the ratio error grows.
+
+**Cure:** turns compensation: 99 instead of 100 turns; better steel (mu-metal), large core, small burden.
+
+**For a one-turn primary** I₁ in ampere = ampere-turns ✓ easy arithmetic: bar primary questions use it.
 :::remember **√(500² + 250²). Ratio error from the core current.**
 ```
 
@@ -4125,6 +4175,23 @@ $2000$
 $800\,000$ W
 :::answer
 **800 kW.**
+:::more **A photo that is 20 times too small in width and 100 times in height:** the area is 2000 times too small.
+
+**Wrong turns**
+- 400 × 100 = 40 kW; × 20 = 8 kW: only one ratio.
+- 120: ratios added.
+- 100/5 = 20 and 11,000/110 = 100 ✓ but √3 put in: this is one wattmeter: no.
+- pf multiplied again: the wattmeter already contains it.
+
+**Full scale:** 5 A and 110 V: 550 W on the meter = 1100 kW in the line; so 73% of full load.
+
+**In three phases, two-wattmeter method:** W₁ + W₂, then × 2000.
+
+**Energy meter behind the same transformers:** units × 2000 = "multiplying factor MF": on each HT consumer''s bill.
+
+**What errors add?** The CT''s phase angle θ and the PT''s δ turn the current and voltage: the wattmeter sees φ − θ − δ (lagging load): at pf 0.5 a turn of 0.5° makes 1.5% too much; at pf 1 nothing. Low pf, large error: same story as the pressure coil.
+
+**GATE form:** true power = reading × K_CT × K_PT × cos φ/cos(φ − total error angle): the correction factor.
 :::remember **Multiply by both ratios.**
 ```
 

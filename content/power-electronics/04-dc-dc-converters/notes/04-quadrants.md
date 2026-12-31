@@ -47,6 +47,29 @@ that is quadrant III
 A: I only; C: I and II; D: I and IV; E: all four
 :::answer
 **Type E.**
+:::more **A car on a road:** forward driving, forward braking, reverse driving, reverse braking: four squares.
+
+**Wrong turns**
+- C: two quadrants, but I and II: current turns round, voltage stays.
+- D: I and IV: voltage turns round, current stays.
+- B alone: II.
+
+**With a motor in mind**
+
+| quadrant | V | I | car |
+|---|---|---|---|
+| I | + | + | drives forward |
+| II | + | − | brakes forward |
+| III | − | − | drives backward |
+| IV | − | + | brakes backward |
+
+**Which for what?** A: pump or fan; C: metro train or e-rickshaw with recovery of energy; D: a lifting magnet (quick switching off); E: lift, robot, CNC axis.
+
+**E is an H bridge:** four transistors, four diodes; half of it is C.
+
+**Memory:** "C for current changes".
+
+**Controlled rectifiers:** full converter: I and IV like D; dual converter: all four like E.
 :::remember **A: I. B: II. C: I, II. D: I, IV. E: all four.**
 ```
 
@@ -77,6 +100,19 @@ the current freewheels through $D_2$: 0 V ($S_2$'s gate pulse changes nothing)
 $20 \times 3/10$
 :::answer
 **6 V.**
+:::more **The current is the boss, the gate only a request.**
+
+**Wrong turns**
+- (20 · 3)/10 with S₂ "pulls to 0 only from 5 to 8 µs": and between 3 and 5 "half voltage" 10 V: 8 V: wrong: the 5 A must flow somewhere: through D₂.
+- 20 · 0.8.
+
+**Which part carries what?** S₁: 1.5 A mean; D₂: 3.5 A; S₂ and D₁: nothing at all, although S₂ gets its gate pulse.
+
+**If the source pushed 5 A into the point instead:** S₂ or D₁ carry: S₂ on 5 to 8: 0 V; the rest D₁: 20 V: mean 14 V ✓. With the same gate signals another voltage: this is the "dead time" error of inverters: in the gaps the direction of the current decides.
+
+**Power taken from the 20 V:** 1.5 · 20 = 30 W = 6 · 5 ✓.
+
+**Why dead time at all?** Both switches on for even 1 µs short the source.
 :::remember **The leg: top part → V, bottom part → 0.**
 ```
 

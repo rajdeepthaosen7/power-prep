@@ -55,6 +55,23 @@ $2000$
 $800\,000$ W
 :::answer
 **800 kW.**
+:::more **A photo that is 20 times too small in width and 100 times in height:** the area is 2000 times too small.
+
+**Wrong turns**
+- 400 × 100 = 40 kW; × 20 = 8 kW: only one ratio.
+- 120: ratios added.
+- 100/5 = 20 and 11,000/110 = 100 ✓ but √3 put in: this is one wattmeter: no.
+- pf multiplied again: the wattmeter already contains it.
+
+**Full scale:** 5 A and 110 V: 550 W on the meter = 1100 kW in the line; so 73% of full load.
+
+**In three phases, two-wattmeter method:** W₁ + W₂, then × 2000.
+
+**Energy meter behind the same transformers:** units × 2000 = "multiplying factor MF": on each HT consumer's bill.
+
+**What errors add?** The CT's phase angle θ and the PT's δ turn the current and voltage: the wattmeter sees φ − θ − δ (lagging load): at pf 0.5 a turn of 0.5° makes 1.5% too much; at pf 1 nothing. Low pf, large error: same story as the pressure coil.
+
+**GATE form:** true power = reading × K_CT × K_PT × cos φ/cos(φ − total error angle): the correction factor.
 :::remember **Multiply by both ratios.**
 ```
 

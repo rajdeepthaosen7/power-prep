@@ -34,6 +34,26 @@ $10 - 0.7 = 9.3$ V
 :::step Ohm.
 $9.3/1500$
 :::answer $\ans{i = 6.2\ \text{mA}}$
+:::more **A toll of 0.7 at the gate, then a road with two stretches.**
+
+**Wrong turns**
+- 10/1.5 = 6.67: toll forgotten.
+- 9.3 mA: 500 Ω forgotten.
+- 10/1.5 − 0.7.
+
+**Reading the formula:** i = (v − 0.7)/500 means v = 0.7 + 500i ✓: battery + resistor. Such translation is asked often: also for Zeners and solar cells.
+
+**Diode voltage:** 0.7 + 3.1 = 3.8 V; resistor 6.2 V ✓ 10.
+
+**Power in the diode:** 3.8 · 6.2 = 23.6 mW.
+
+**Load line view:** line from (10 V, 0) to (0, 10 mA) meets the diode's line at (3.8 V, 6.2 mA) ✓ graphical way.
+
+**500 Ω is far too much for a real diode** (1 to 20 Ω): the exam's exaggeration.
+
+**With −10 V:** current 0, the diode bears the full 10 V.
+
+**Small change of the source by 1 V:** Δi = 1/1500 = 0.67 mA: only resistances count.
 :::remember **I = (V − 0.7)/(R + r).**
 ```
 
@@ -57,6 +77,26 @@ against its arrow: guess wrong
 :::step $D_1$ off: one loop, $13$ V over 2 kΩ. X is at $5 - 6.5$.
 $-1.5$ V: $D_1$ is shut, test passed
 :::answer $\ans{I_{D1} = 0}$
+:::more **A detective who tests his suspicion:** if the facts do not fit, he drops it without regret.
+
+**Wrong turns**
+- 5 mA: "D₁ takes all".
+- −3 mA or 3 mA.
+- X = 0 kept.
+
+**The two tests**
+- Diode guessed **on**: current must be along the arrow.
+- Diode guessed **off**: voltage must be against the arrow.
+
+**Final picture:** I = 13/2 = 6.5 mA from +5 to −8, X = −1.5 V: D₁ (from X to ground) sees −1.5 V: off ✓; D₂: 6.5 mA along ✓.
+
+**When would D₁ conduct?** If X without it were above 0: lower resistor R: X = 5 − 13/(1 + R) > 0 → R > 1.6 kΩ. With 2 kΩ: 5 − 4 = 1 mA in D₁ ✓.
+
+**Number of cases:** two diodes: 4; three: 8: a good first guess saves time: ask which end is pulled up strongly.
+
+**With 0.7 V drops** the method is the same.
+
+**This is the pattern of diode gates** in DTL.
 :::remember **A negative diode current is not an answer. It is a message: guess again.**
 ```
 
@@ -72,6 +112,24 @@ $(5 - 3)/1.5 = 1.33$ mA
 :::step $D_1$ gives the rest. Both are positive: guess right.
 $3 - 1.33$
 :::answer $\ans{I_{D1} = 1.67\ \text{mA}}$
+:::more **Two brothers feed one stove:** what one does not bring, the other must.
+
+**Wrong turns**
+- Left side with 1 kΩ only: 2 mA, so D₁ 1 mA: Thevenin's 0.5 kΩ forgotten.
+- 10 V straight.
+- 3 mA all from D₁.
+
+**Test both:** D₁ +1.67 ✓; D₂ +1.33 ✓.
+
+**If D₁ were off:** N = 5 · 1/2.5 = 2 V < 3 V: so D₁ must open ✓ second way to be sure.
+
+**When does D₁ stop?** If the left side alone lifts N to 3 V: source 15 V: 7.5 · 1/2.5 = 3.
+
+**Two-supply switchover:** this is how a device with adapter and battery works: the higher voltage feeds, the other diode shuts: no flicker at a power cut ✓.
+
+**KCL at N:** 1.33 + 1.67 = 3 ✓.
+
+**Divider's middle** is then at 3 + 1.33 = 4.33 V: current from 10 V: 5.67 mA, through the lower 1 kΩ 4.33 ✓.
 :::remember **Don't forget the 0.5 kΩ inside the divider.**
 ```
 
@@ -87,6 +145,23 @@ both shut
 :::step $D_1$ carries 10 A from the source and 2.5 A from B.
 12.5 A down the arrow: right
 :::answer $\ans{D_1\ \text{on},\ D_2\ \text{off},\ D_3\ \text{off}}$
+:::more **Find the strongest man first;** the others follow.
+
+**Wrong turns**
+- All on, "10 V pushes everything".
+- D₂ on: A at 0 is below B.
+- D₃ on: it points up to B, which is at +2.5.
+- D₁'s current 10 only.
+
+**Check B:** 2.5/1 + 2.5/1 = 5 A ✓.
+
+**D₁:** from the source 10/1 = 10 A, plus 2.5 from B = 12.5 ✓.
+
+**If the 5 A were drawn out of B instead:** B = −2.5 V: then D₂ (0 → −2.5) and D₃ (0 → −2.5) both want to open: B at 0: they share 5 A: in an ideal model the split is undetermined.
+
+**8 cases,** one guess: experience: a diode from a strongly fed node directly to ground is on; its node becomes 0; then everything falls apart into easy pieces ✓.
+
+**Marks:** such a 2-mark question takes 1 minute with a good start, 6 without.
 :::remember **Begin with the diode that has the most push.**
 ```
 
@@ -131,6 +206,32 @@ $10\sqrt2 = 14.14$ V
 :::step From top to bottom.
 $2\times14.14$
 :::answer $\ans{\text{PIV} = 28.3\ \text{V}}$
+:::more **A man on a tower and one in a well:** the distance is tower plus well.
+
+**Wrong turns**
+- 14.1: right without a capacitor.
+- 20 V: rms doubled.
+- 10√2 · √2.
+
+**When?** At the negative peak: anode −14.1, cathode held at +14.1 ✓.
+
+**Table of PIV**
+
+| circuit | bare | with C |
+|---|---|---|
+| half wave | V_m | 2V_m |
+| centre tap | 2V_m | 2V_m |
+| bridge | V_m | V_m |
+
+V_m: from the centre to one end for the centre tap ✓.
+
+**Which diode to buy?** 1N4001 has 50 V: enough; for 230 V half wave: 650 V: 1N4007 (1000 V).
+
+**Load:** nearly no influence if ripple is small.
+
+**A battery as load** (charger): V_m + E: 14.1 + 12 = 26 V: same thought.
+
+**Also watch:** the switch-on current: empty capacitor = short: a few ohms or an NTC in series.
 :::remember **With capacitor: 2Vm.**
 ```
 
@@ -144,6 +245,27 @@ $230\times1.2 = 276$ V
 :::step Peak.
 $276\sqrt2$
 :::answer $\ans{390.3\ \text{V}}$
+:::more **Build the bridge for the flood year,** not for the mean year.
+
+**Wrong turns**
+- 325 V: nominal.
+- 780: doubled.
+- 230 · 0.8.
+- 276.
+
+**Why does the bridge need only once?** Two diodes share the way: when two conduct, each of the other two lies directly across the dc voltage ✓.
+
+**With drops:** 390.3 − 0.7 = 389.6: ignored.
+
+**In practice** one takes twice: 800 V, since lightning and switching bring spikes of kV; a varistor cuts them.
+
+**Capacitor:** must bear 390 V too: 400 V types are tight: 450 V.
+
+**Indian mains:** 230 ± 10% officially; ±20% in villages is real.
+
+**Three-phase bridge:** PIV = √3V_m(phase) = 1.05 V_dc.
+
+**GATE NAT:** range about 389 to 391: keep √2 with four digits.
 :::remember **Bridge once, centre tap twice.**
 ```
 
@@ -165,6 +287,26 @@ $0.5\times0.01 = 5$ mC
 :::step Over $C$.
 $5/1$
 :::answer $\ans{\Delta V = 5\ \text{V peak to peak}}$
+:::more **A water tank between two deliveries:** what is drunk until the next lorry comes lowers the level.
+
+**Wrong turns**
+- 20 ms: half wave: 10 V.
+- µF typed as mF.
+- 2.5: peak instead of peak to peak.
+
+**Is 5 V much?** With a 20 V peak: 25%: too much. For 1 V: 5000 µF.
+
+**Rule of thumb for phones and radios:** 2000 µF per ampere gives 5 V ✓; or choose a regulator behind it that swallows the ripple.
+
+**The truth is a bit better:** the capacitor is loaded a few ms before the peak: discharge only about 7 to 8 ms.
+
+**dc value:** V_m − ΔV/2.
+
+**rms of the ripple:** ΔV/(2√3) = 1.44 V (triangle) ✓.
+
+**Diode current:** short pulses, 5 to 10 times the load current: heats transformer and diodes, spoils the mains with harmonics.
+
+**At 100 kHz** (SMPS) the same job needs 2.5 µF ✓: the reason for small chargers.
 :::remember **ΔV = I·t/C.**
 ```
 
@@ -180,6 +322,22 @@ $v_1$: $-\pi/\pi = -1$ V, $v_2$: 0
 :::step Add.
 $v_1 = 0.5 - 1$, $v_2 = 0.5 + 0$
 :::answer $\ans{-0.5\ \text{V and}\ 0.5\ \text{V}}$
+:::more **A different story in each half,** then the mean of both.
+
+**Wrong turns**
+- D₁ and D₂ thought to rectify: back to back in parallel = a wire for both directions ✓.
+- V₂ negative too.
+- Mean of a half wave = V_m/2.
+
+**Finished:** v₂: +0.5 V; negative half: 0: mean 0.5. v₁: +0.5 from the positive half, −(π)/π = −1 from the negative: −0.5 V ✓. Sum v₁ + v₂ = 0 = mean of the source ✓: the best check.
+
+**Why does a circuit without a dc source have dc voltage?** The diode treats the halves differently.
+
+**Reading trick:** the amplitude π is chosen since the mean of a half sine is V_m/π: gives 1.
+
+**With real diodes** of 0.7 V: numbers change, method not.
+
+**General plan for all "find the average" questions:** (1) which diodes in each half; (2) draw; (3) area; (4) ÷ full period.
 :::remember **Sine circuits with diodes: one half at a time.**
 ```
 
@@ -205,6 +363,24 @@ $V_{max} = +4$ V
 :::step Output goes below $-4$: branch 1 opens. Now $-10$ and $-4$ are joined by two equal resistors.
 $(-10 - 4)/2$
 :::answer $\ans{+4\ \text{V and}\ -7\ \text{V}}$
+:::more **A wall of concrete and a wall of rubber.**
+
+**Wrong turns**
+- V_min = −4: rubber taken as concrete.
+- V_max as a divider: no resistor stands in that branch.
+- −10.
+
+**Finished:** V_min = (−10 − 4)/2 = −7 V.
+
+**Between −4 and +4:** output = input (no current, no drop over 10 kΩ) ✓.
+
+**Transfer picture:** slope ½ below −4, slope 1 in the middle, 0 above +4: GATE likes to show this line and ask for the circuit: slope = R₂/(R₁ + R₂); 0 means "no resistor".
+
+**Input for V_max:** from +4 V on.
+
+**Meaning:** protection of an ADC input: hard limit at the supply; soft one for rounding the sound of a guitar ("overdrive").
+
+**Another resistor in the lower branch, 5 kΩ:** (−10 · 5 − 4 · 10)/15 = −6 V.
 :::remember **Two equal resistors: the middle.**
 ```
 
@@ -218,6 +394,24 @@ $v_o = v_i/2$
 :::step So the input is twice as much.
 between $-4$ and $-2$ V
 :::answer $\ans{-4\ \text{V} < v_i < -2\ \text{V}}$
+:::more **The fence stands in the garden, but you are asked where the ball was thrown from.**
+
+**Wrong turns**
+- −2 to −1: output.
+- −1 to −0.5: divided.
+- Positive range: both fences are negative.
+
+**What happens outside?** v_i > −2: the upper diode holds −1; v_i < −4: the lower holds −2. For v_i = 0 the output is −1 V!: a surprise: the "limiter" is active even at zero input.
+
+**The middle:** v_i = −3 → −1.5 ✓ slope ½.
+
+**Without the load** the range would be −2 to −1.
+
+**With load R_L:** factor (10 + R_L)/R_L.
+
+**Thevenin** first: v_i/2 behind 5 kΩ: then an ordinary clipper with fences −2, −1: ✓ always reduce first.
+
+**Two batteries of the same sign:** the band does not contain zero: allowed.
 :::remember **The fence stands at the output. The question may ask for the input.**
 ```
 
@@ -231,6 +425,28 @@ $V_i$ comes through 1 kΩ. Across the output: a 10 V Zener (cathode on top), and
 :::step Going down: the Zener works as a plain diode.
 $-0.7$ V
 :::answer $\ans{\text{from}\ -0.7\ \text{to}\ 5.7\ \text{V}}$
+:::more **Two security guards at one door:** the one who stands nearer acts first.
+
+**Wrong turns**
+- 10 V as the upper limit.
+- 10.7.
+- −10: Zener thought to break in both directions.
+- −0.7 for 5 V diode: it is far reversed: silent.
+
+**Table**
+
+| v_o wants to be | who | limit |
+|---|---|---|
+| above 5.7 | diode + 5 V | 5.7 |
+| below −0.7 | Zener forward | −0.7 |
+
+**When would the Zener work as a Zener?** If the 5 V were above 9.3 V.
+
+**Input 20 V:** current (20 − 5.7)/1 = 14.3 mA into the 5 V source: it must be able to **take** current: ordinary supplies cannot: a weak point in practice.
+
+**This is a logic level protector:** −0.7 to 5.7 V: inside each chip such diodes sit at each pin ✓.
+
+**Two Zeners back to back:** ±(V_Z + 0.7): symmetrical clipper.
 :::remember **The first one to open rules. The Zener never sees 10 V.**
 ```
 
@@ -258,6 +474,29 @@ output = input − 10
 :::step Limits.
 $10 - 10$ and $-10 - 10$
 :::answer $\ans{0\ \text{and}\ -20\ \text{V}}$
+:::more **A lift that moves the whole house down,** without changing its height.
+
+**Wrong turns**
+- 0 and −10.
+- −10 and +10: capacitor forgotten.
+- 0 and +20: arrow up.
+- Half wave: "diode cuts": it only adjusts once.
+
+**Rule:** the diode's arrow shows where the wave is pushed: down → all below 0; up → all above ✓.
+
+**With a real diode:** +0.7 to −19.3.
+
+**With a battery of 3 V in series** (arrow down): top at 3: from 3 to −17.
+
+**Condition:** RC ≫ T, else the wave sags.
+
+**First quarter:** the capacitor must first fill: the clamp works from the first peak on.
+
+**PIV:** 20 V.
+
+**Where?** Television: "dc restorer"; the front of a voltage doubler ✓ next example; the bootstrap that drives upper MOSFETs.
+
+**The mean** goes from 0 to −10 ✓ = −V_C.
 :::remember **Peak to peak stays 20 V.**
 ```
 
@@ -275,6 +514,26 @@ $v_{C1} = 5$ V
 :::step The clamped wave runs from 0 to $-10$ V. $D_2$ passes on its lowest value.
 $v_{C2} = -10$ V
 :::answer $\ans{5\ \text{V},\ -10\ \text{V}}$
+:::more **Two buckets, one lifted on top of the other.**
+
+**Wrong turns**
+- +10: arrow of the second diode not seen.
+- C₂ = −5: only one step.
+- C₁ = −5: marks not read.
+
+**Doubler:** clamp + peak detector: 2V_m ✓.
+
+**With load:** voltage drops: it falls with I/(fC), so only for small currents.
+
+**More stages:** Cockcroft-Walton: each adds 2V_m: with it the first atom was split by machine in 1932; today in TV sets, X-ray devices, mosquito bats (400 V from 1.5 V battery + transformer).
+
+**PIV of each diode:** 2V_m = 10 V.
+
+**Both diodes turned:** +10.
+
+**How long until ready?** Several periods: C₂ gets half of the rest each time: −5, −7.5, −8.75 (for equal capacitors) ✓ without load it reaches 10.
+
+**Exam trap** is always the sign: draw the arrow, ask which plate it feeds.
 :::remember **Size is easy. Watch the arrow for the sign.**
 ```
 

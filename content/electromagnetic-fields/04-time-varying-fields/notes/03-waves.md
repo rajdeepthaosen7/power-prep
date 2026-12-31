@@ -47,6 +47,26 @@ $377/377 = 1$ A/m
 :::step The average of $\cos^2$ is one half.
 $\tfrac12\times377\times1$
 :::answer $\ans{H_0 = 1\ \text{A/m},\ P_{avg} = 188.5\ \text{W/m}^2}$
+:::more **Two sisters who always go out together, one 377 times taller.**
+
+**Wrong turns**
+- H = 377 · 377.
+- P = 377 W/m²: the peak value; average is half.
+- With E_rms given: P = E²/377 without ½.
+
+**Three equal forms:** ½EH = E²/(2η) = ½ηH² = 188.5 ✓.
+
+**What is 377?** √(µ₀/ε₀) = 120π.
+
+**Compare sunshine:** 1000 W/m²: E peak = √(2 · 377 · 1000) = 868 V/m. A mobile tower's limit in India is far below: about 1 W/m² or less: around 20 V/m.
+
+**In glass (ε_r = 4):** η = 188.5 Ω: the same E would have double H.
+
+**Direction:** E × H = way of travel: E along x, H along y → z. Often asked with signs: wave along +z, E along y: H along −x.
+
+**Power through a tilted window:** × cos.
+
+**Both equally strong:** ½ε₀E² = ½µ₀H²: the energy is shared half and half ✓.
 :::remember **E/H = 377 Ω in air.**
 ```
 
@@ -62,6 +82,25 @@ $v = f\lambda = 1.5\times10^8$ m/s
 :::step Compare with $c$.
 $\sqrt{\varepsilon_r} = 3/1.5 = 2$
 :::answer $\ans{f = 300\ \text{MHz},\ \lambda = 0.5\ \text{m},\ \varepsilon_r = 4}$
+:::more **A person's walk tells the ground:** half speed means heavy soil.
+
+**Wrong turns**
+- f = 6π × 10⁸: ω and f mixed.
+- ε_r = 2: root not squared.
+- λ = 1 m: value in air.
+- 377 Ω used for H: η = 377/2 = 188.5: H = 0.265 A/m.
+
+**Second way in one line:** √ε_r = βc/ω = 4π · 3 × 10⁸/(6π × 10⁸) = 2 ✓.
+
+**Which way?** (ωt − βx): +x; (ωt + βx): −x. H then along +z (y × z = x ✓).
+
+**What changes when it goes from air into this?** Frequency never; speed and wavelength half.
+
+**Power:** 50²/(2 · 188.5) = 6.6 W/m².
+
+**If µ_r is not 1:** β gives the product µ_rε_r = 4; the ratio E/H gives the quotient: two measurements for two unknowns: the harder GATE type.
+
+**Where?** Coaxial cable with polyethylene: v = 0.66c: 5 ns per metre.
 :::remember **$v = \omega/\beta$. Minus sign: the wave goes to $+x$.**
 ```
 
@@ -103,6 +142,27 @@ $\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7 = 11450$
 :::step One over the root.
 $1/107$
 :::answer $\ans{\delta = 9.3\ \text{mm}}$
+:::more **The crowd at the edge of the road:** at high frequency everybody walks on the outer strip.
+
+**Wrong turns**
+- δ = 9.3 cm or µm: check: 1/107 m = 9.3 mm.
+- ω instead of πf: 6.6 mm. (With ω the form is √(2/ωµσ).)
+- Root forgotten.
+
+**A number to keep:** copper: 66/√f in mm with f in Hz: 50 Hz: 9.3 ✓; 10 kHz: 0.66; 1 MHz: 0.066 mm.
+
+**After one δ** 37% is left, after five less than 1%.
+
+**Meaning at 50 Hz**
+- Wires thinner than about 18 mm: hardly any skin effect.
+- Bars of a generator (several cm): must be divided and twisted (Roebel bar).
+- Large conductors: hollow or steel core: aluminium outside carries the current: ACSR loses nothing.
+
+**Steel:** µ_r = 1000 makes δ under 1 mm: tank walls shield, and heat up.
+
+**Deep-bar motor:** uses it: high rotor resistance at start, low when running ✓ machines.
+
+**Aluminium:** σ 0.61 of copper: δ = 11.9 mm.
 :::remember **δ goes with $1/\sqrt f$: 100 times the frequency, one tenth of the depth.**
 ```
 

@@ -91,6 +91,24 @@ $\omega_0 = 1/10^{-3} = 1000$ rad/s
 :::step $f_0 = \omega_0/2\pi = 1000/6.283$
 $f_0 = 159.2$ Hz
 :::answer $\ans{\omega_0 = 1000\ \text{rad/s},\ f_0 \approx 159\ \text{Hz}}$. Sense check: at 1000 rad/s, $X_L = 1000\times0.1 = 100\ \Omega$ and $X_C = 1/(1000\times10^{-5}) = 100\ \Omega$, equal ✓. $R = 10\ \Omega$ played no part.
+:::more **A child on a swing:** the swing itself decides the rhythm, not how hard the air brakes it.
+
+**Wrong turns**
+- R put into the formula: R changes only how high the peak is.
+- 1/LC = 10⁶ given as ω₀: the root is missing.
+- 1000 Hz: rad/s and Hz mixed up.
+- 10 µF typed as 10 × 10⁻³: 5 Hz.
+
+**Second way, by equal reactances:** ωL = 1/(ωC). Put in 1000: 100 Ω and 100 Ω ✓. This is also the quickest test of a finished answer.
+
+**Change one thing**
+- C four times: ω₀ half (root!).
+- L and C both doubled: ω₀ half.
+- R doubled: no change of ω₀; Q goes from 10 to 5.
+
+**Quick form for the exam:** f₀ = 159/√(LC) with L in mH and C in mF, or f₀ = 5033/√(LC) with mH and µF: √(100 × 10) = 31.6, 5033/31.6 = 159 ✓.
+
+**Where it is met:** a radio is tuned by turning C; a filter for the 5th harmonic is an L and a C chosen for 250 Hz.
 :::remember **ω₀ = 1/√(LC).** R does not matter for it.
 ```
 
@@ -109,6 +127,20 @@ $9869.6$
 :::step $C = 1/9869.6$
 $1.013\times10^{-4}$ F
 :::answer $\ans{C \approx 101\ \mu\text{F}}$. Sense check: $X_L = 314.16\times0.1 = 31.4\ \Omega$ and $X_C = 1/(314.16\times101.3\times10^{-6}) = 31.4\ \Omega$ ✓.
+:::more **Tuning a guitar string:** the note is given, so you turn the peg until it fits.
+
+**Wrong turns**
+- ω = 50 put in: C = 4000 µF. Always 2πf first.
+- C = 1/(ωL) = 31.8 mF: the square is forgotten.
+- 101 mF: the power of ten in 10⁻⁴ read wrongly: 1.013 × 10⁻⁴ = 101 µF.
+
+**Second way:** X_L = 31.4 Ω. The capacitor needs the same: C = 1/(314 × 31.4) = 101 µF ✓. Many find this easier, since each step has a meaning.
+
+**A number worth keeping:** at 50 Hz, LC = 1/98,696 = 10.13 × 10⁻⁶. So L in henry times C in µF is always about 10.13. For 0.1 H: 101 µF; for 1 H: 10.1 µF. One line in the exam.
+
+**Change one thing:** at 60 Hz C falls to 70 µF (÷ 1.44). At 100 Hz to 25 µF.
+
+**Where it is met:** series compensation of long lines must stay far away from this value; otherwise the line resonates with the generator.
 :::remember **C = 1/(ω²L).**
 ```
 
@@ -199,6 +231,20 @@ $10$
 :::step Check with $Q = \frac1R\sqrt{L/C}$: $L/C = 0.1/10^{-5}$
 $10^4$, $\sqrt{10^4} = 100$, $100/10 = 10$ ✓
 :::answer $\ans{I_0 = 1\ \text{A},\ V_L = V_C = 100\ \text{V},\ Q = 10}$. A 10 V supply puts 100 V across the coil and 100 V across the capacitor, ten times the supply, and still $V_R = 1\times10 = 10$ V $= V$ ✓.
+:::more **Two strong men pulling a rope against each other:** the rope hardly moves, but the pull in it is huge.
+
+**Wrong turns**
+- 10 V shared: V_L = 3.3 V. In ac the parts need not be smaller than the whole.
+- V_L + V_C = 200 V: they are opposite, so the sum is 0.
+- Z = 10 + 100 + 100 = 210 Ω.
+
+**Second way:** V_L = Q · V = 10 × 10 = 100 V: once Q is known, one step.
+
+**Energy view:** the coil stores ½ · 0.1 · (1.414)² = 0.1 J at most; per period the resistor takes 1² · 10 · 6.28 ms = 0.063 J. 2π · 0.1/0.063 = 10 = Q ✓. This is the meaning of Q: stored against lost.
+
+**Change one thing:** R = 5 Ω: I = 2 A, both voltages 200 V. The better the circuit, the more dangerous.
+
+**On 230 V:** the capacitor would see 2300 V. A meter reads across L and C together 0 V, and a hand on the middle point gets the 2300 V. Therefore the voltage rating is chosen with Q, not with the supply.
 :::remember **V_L = V_C = Q·V.** Dangerous for the capacitor.
 ```
 
@@ -217,6 +263,22 @@ $22\,600$, so $|Z| = 150.3\ \Omega$
 :::step $I = V/|Z| = 10/150.3$
 $0.0665$ A
 :::answer $\ans{I \approx 0.067\ \text{A, capacitive}}$, about one fifteenth of the 1 A at resonance. Halving the frequency cut the current by a factor of 15: that is how sharply a $Q = 10$ circuit picks its own rhythm.
+:::more **Pushing a swing at the wrong moments:** much effort, little movement.
+
+**Wrong turns**
+- I = 0.5 A: "half the frequency, half the current".
+- |Z| = 10 + 150 = 160 Ω: must be added at right angles.
+- X_C = 50 Ω too: when f falls, X_C **grows**.
+
+**Second way, by Q:** |Z|/R = √(1 + Q²(ω/ω₀ − ω₀/ω)²) = √(1 + 100 · 1.5²) = 15.03 ✓. This one formula gives every point of the curve.
+
+**The mirror point:** at ω = 2000 (double) X = 200 − 50 = +150 Ω: the same current, but inductive. The curve is symmetrical in ratios (½ and 2), not in distances (500 and 1500).
+
+**The angle:** tan⁻¹(150/10) = 86°, current leads.
+
+**A lower Q:** with R = 100 Ω the current would fall only from 0.1 A to 0.055 A: a flat hill picks badly.
+
+**In a radio:** this fall is what silences the neighbouring station.
 :::remember **Below: capacitive. Above: inductive.**
 ```
 
@@ -306,6 +368,20 @@ $15.9$ Hz
 :::step Check the geometric mean: $\omega_1\omega_2 = (a - b)(a + b) = a^2 - b^2$
 $1\,002\,500 - 2500 = 1\,000\,000 = \omega_0^2$ ✓
 :::answer $\ans{\omega_1 = 951\ \text{rad/s},\ \omega_2 = 1051\ \text{rad/s},\ BW = 100\ \text{rad/s} = 15.9\ \text{Hz}}$. Also $Q = \omega_0/BW = 1000/100 = 10$, the same as $\omega_0L/R$ ✓. The arithmetic mean $(951.25 + 1051.25)/2 = 1001.25$ is within 0.13 % of $\omega_0$, because $Q$ is high.
+:::more **The width of a mountain, measured where the power is half:** 70.7% of the current.
+
+**Wrong turns**
+- Measured at half of the **current**: wider: 173 rad/s.
+- BW = 100 Hz: it is rad/s; divide by 2π.
+- ω₁ = 950, ω₂ = 1050 exactly: good enough for Q = 10, but wrong for Q = 1.
+
+**Second way:** at the edges |X| = R. At 951: X = 95.1 − 105.1 = −10 Ω ✓. So "half-power" simply means "reactance equals resistance", the angle there is 45°, the pf 0.707.
+
+**For low Q (R = 100 Ω, Q = 1):** edges at 618 and 1618: far from symmetrical, but their product is still 10⁶ ✓.
+
+**Change one thing:** only C changed: BW stays R/L, though ω₀ moves. GATE asks this in words.
+
+**Energy view:** a circuit that loses little takes long to build up its swing and is choosy about the rhythm: long time and narrow band go together. The time constant of the swing is 2L/R = 20 ms.
 :::remember **BW = ω₀/Q = R/L.**
 ```
 
@@ -318,6 +394,22 @@ $20$
 :::step $V_L = QV = 20\times10$
 $200$ V
 :::answer $\ans{V_L = 200\ \text{V}}$, twenty times the supply. Sense check: a narrow 5 Hz band out of 100 Hz means a sharp, high-Q circuit, so a large magnification is expected ✓.
+:::more **From the slimness of the peak to its height.**
+
+**Wrong turns**
+- Q = 5/100.
+- V_L = 200/√2: the 10 V is already rms and so is the answer.
+- V_L = 10 V, "at resonance L and C cancel": they cancel each other, not themselves.
+
+**Do we need L, R, C?** No. The question gives only the two things that make Q. Whoever starts looking for L loses two minutes.
+
+**The edges:** about 97.5 and 102.5 Hz.
+
+**Change one thing:** the same coil with R doubled: band 10 Hz, Q = 10, V_L = 100 V.
+
+**If the question gave** V_L = 200 V and 10 V, f₀ = 100 Hz and asked the band: 100/20 = 5 Hz: the same line backwards.
+
+**How are such data measured?** With a signal generator and a voltmeter over R: find the top, go down on both sides to 0.707, read two frequencies. This is the "Q-meter" of the measurements paper: its voltmeter over C is marked directly in Q.
 :::remember **Q = f₀/BW, V_L = Q·V.**
 ```
 
@@ -362,6 +454,25 @@ $\dfrac{5}{240}$
 :::step Invert: $Q = 240/5$
 $48$
 :::answer $\ans{Q = 48}$. Sense check: 48 is below the smaller value 60 ✓. Adding the Q values (300) or averaging them (150) is the trap.
+:::more **Two leaks in one bucket:** the water runs out faster than through either alone.
+
+**Wrong turns**
+- 300: added.
+- 150: the mean.
+- 60: "the coil decides": nearly, but not the answer.
+- 120: root of the product.
+
+**Second way:** as parallel resistors: 60 · 240/300 = 48 ✓: the product over the sum.
+
+**Why do the losses add?** Same current I in both. Coil: R_L = X/60, capacitor: R_C = X/240, with the same X at resonance. Total R = X(1/60 + 1/240), so Q = X/R = 48 ✓.
+
+**In numbers:** X = 240 Ω: 4 Ω + 1 Ω = 5 Ω: 240/5 = 48.
+
+**What improves most?** A better coil: Q_L = 120 gives 80; a perfect capacitor gives only 60. Coils are nearly always the weak part: copper resistance and core losses.
+
+**With a load on top:** a third term, the "loaded Q": 1/Q = 1/48 + 1/Q_load.
+
+**In parallel circuits** the same rule holds.
 :::remember **1/Q = 1/Q_L + 1/Q_C: less than the smaller.**
 ```
 
@@ -404,6 +515,22 @@ $0.9375$, and $\sqrt{0.9375} = 0.9682$
 :::step $V_{C,\max} = QV/0.9682 = 20/0.9682$
 $20.66$ V
 :::answer $\ans{\omega_C \approx 935\ \text{rad/s},\ V_{C,\max} \approx 20.7\ \text{V}}$, against $QV = 20$ V at $\omega_0$. Also $\omega_L = 1000/0.9354 = 1069$ rad/s. With $Q = 2$ the shift is visible; with $Q = 10$ it would be only about 0.25 %.
+:::more **The echo is loudest slightly before the note itself:** two effects compete.
+
+**Wrong turns**
+- V_C max at ω₀: 20 V.
+- ω_C above ω₀: that is the coil's voltage.
+- 1/(2Q²) = 0.25: Q not squared.
+
+**Why below?** V_C = I/(ωC). At ω₀ the current is at its flat top: a small step down costs almost no current, but 1/ω grows at once. So the product still rises a little. For the coil, V_L = IωL, the same thought goes upwards.
+
+**Check:** ω_C · ω_L = 935.4 · 1069 = 10⁶ = ω₀² ✓.
+
+**When does the peak vanish?** 1 − 1/(2Q²) = 0: Q = 0.707. Below this V_C falls right from dc: the flat "Butterworth" filter.
+
+**The control system twin:** ζ = 1/(2Q) = 0.25: resonant peak at ω_n√(1 − 2ζ²) = 935 and height 1/(2ζ√(1 − ζ²)) = 2.066 ✓: the very same formulas in the frequency-response chapter. Learn them once.
+
+**In practice** Q > 10: ignore the shift.
 :::remember **V_C peaks below ω₀, V_L above.**
 ```
 

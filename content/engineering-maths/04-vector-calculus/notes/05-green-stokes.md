@@ -25,6 +25,23 @@ Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times \pi \cdot 3^2 = 18\pi}$
+:::more **Many small whirls in a crowd:** inside, neighbours cancel; only the edge is left over.
+
+**Wrong turns**
+- 9π: once the area.
+- 0: P_y with wrong sign: 1 − 1.
+- 6π: circumference.
+- −18π: clockwise.
+
+**Any closed curve, any place:** 2 × area ✓: a triangle with base 4 and height 3: 12.
+
+**The formula's order:** Q_x − P_y: "Q first": say "cue-ex minus pee-why". With P_y − Q_x the sign is wrong in each question.
+
+**Direction:** the area always on your left hand ✓.
+
+**When not allowed?** If P or Q is infinite inside: (−y, x)/(x² + y²): Q_x − P_y = 0, but the integral is 2π: because of the hole at the origin.
+
+**Special cases:** (0, x) → area; (−y, 0) → area ✓ three ways to one area.
 :::remember **∮P dx + Q dy = ∬(Q_x − P_y)dA.**
 ```
 
@@ -36,6 +53,22 @@ Use $\tfrac12\oint (x\,dy - y\,dx)$ to find the area inside $\dfrac{x^2}{a^2} + 
 :::step Put in.
 $x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$
 :::answer $\ans{\tfrac12 \cdot ab \cdot 2\pi = \pi ab}$
+:::more **Walking round the field tells its size.**
+
+**Wrong turns**
+- 2πab.
+- π(a + b)²/4.
+- y′ sign.
+
+**Check:** a = b: πa² ✓.
+
+**Second way:** stretching the unit circle by a and b: area × ab ✓ determinant of the matrix: linear algebra.
+
+**Use in electrical things:** current and voltage of equal frequency on an oscilloscope make an ellipse (Lissajous): its area is π · V_mI_m sin φ. The loss of a hysteresis loop is such an area: ∮H dB ✓: "area = energy per cycle".
+
+**For polygons:** ½Σ(x_iy_{i+1} − x_{i+1}y_i): the "shoelace" formula: Green for straight pieces: works for triangles from three points: (0,0), (4,0), (0,3): 6 ✓.
+
+**Polar form:** ½∫r² dθ.
 :::remember **½∮(x dy − y dx) = πab.**
 ```
 
@@ -47,6 +80,24 @@ Find $\oint_C (x^2 - y)\,dx + (x + y^2)\,dy$ counter-clockwise round the square 
 :::step The integrand.
 $1 - (-1) = 2$
 :::answer $\ans{2 \times 1 = 2}$. Doing the four sides one by one gives the same answer with much more work.
+:::more **One look from above** instead of a walk with four corners.
+
+**Wrong turns**
+- x² and y² integrated: they drop out: x² has no y, y² no x ✓.
+- 0.
+- Clockwise: −2.
+
+**The four sides as a check:** bottom: ∫x² = ⅓; right: ∫(1 + y²) = 4/3; top (from 1 to 0): −∫(x² − 1) = ⅔; left: −∫y² = −⅓: sum 2 ✓.
+
+**General trick:** terms f(x)dx + g(y)dy in a closed integral are always 0: cross them out at first sight ✓.
+
+**Triangle (0,0), (1,0), (0,1):** 1.
+
+**Rectangle 3 × 2:** 12.
+
+**With Q_x − P_y not constant,** e.g. Q = x²: ∬2x dA = 2 · ½ = 1 for the unit square: mean at the centre ✓.
+
+**GATE** gives curves of odd shapes with constant Q_x − P_y: then only the area is asked.
 :::remember **2 × area.**
 ```
 
@@ -80,6 +131,23 @@ Find $\oint_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ counter
 :::step On the disc $z = 1$, $\hat{\mathbf n} = \mathbf k$.
 $(\nabla\times\mathbf F)\cdot\mathbf k = -z = -1$
 :::answer $\ans{-1 \times \pi = -\pi}$. Line check: on $z = 1$ the integral is $\oint y\,dx = -(\text{area}) = -\pi$.
+:::more **A net held by a ring:** what goes through the net depends only on the ring.
+
+**Wrong turns**
+- +π: sign of the third part.
+- y from the j part counted: n = k: only the third ✓.
+- z = 0: gives 0.
+- 2π.
+
+**Another surface on the same ring** (a dome above): the same −π ✓: since div curl = 0. So choose always the flat disc.
+
+**Direction:** counter-clockwise seen from above ↔ n = +k: right hand ✓.
+
+**Other terms:** F = (yz, xz, 0): curl k part: z − z = 0: 0.
+
+**Tilted plane:** x + y + z = 1 cut by a cylinder: n dS = (1, 1, 1) dx dy: curl · (1, 1, 1) integrated over the shadow in the xy-plane ✓ 2-mark standard.
+
+**In electricity:** ∮E · dl = −dΦ/dt: Faraday is Stokes in action; ∮H · dl = ∬J · dS too.
 :::remember **∮F·dr = ∬curl F · dS.**
 ```
 
@@ -89,6 +157,25 @@ Find $\oint_C \nabla(x^2y + z)\cdot d\mathbf r$ round any closed curve.
 :::find the circulation
 :::idea A hill: go round and you are back at the same height.
 :::answer $\ans{0}$
+:::more **A round trip in the mountains:** all metres up were also metres down.
+
+**Wrong turns**
+- Path asked for: "any": a hint.
+- 2xy + x² + 1 integrated.
+- 2π.
+
+**Two reasons:** φ(end) = φ(start) ✓; or curl grad = 0 ✓.
+
+**The two always-zero laws**
+- curl(grad φ) = 0
+- div(curl A) = 0
+By heart: they occur nearly every year as statements. **Not** zero: div grad φ = ∇²φ; curl curl A.
+
+**Converse:** curl F = 0 in a region without holes → F = ∇φ; div B = 0 → B = curl A: vector potential ✓ field theory.
+
+**The exception:** φ = angle θ: its "gradient" round the origin gives 2π: since θ is not single-valued.
+
+**Kirchhoff's voltage law** is this statement: as long as no changing flux passes through the loop.
 :::remember **∮∇φ·dr = 0.**
 ```
 
@@ -107,6 +194,26 @@ Which theorem has a **curl** on one side and a **closed line integral** on the o
 :::find the name
 :::idea See what stands on both sides.
 :::answer $\ans{\text{Stokes' theorem}}$. Look at what is integrated: a volume integral of a divergence is Gauss's divergence theorem; $\oint f(z)\,dz$ is Cauchy.
+:::more **Family names:** each theorem joins an inside with its edge.
+
+**Wrong turns**
+- Green: also curl and closed line: but only flat: it is the special case of Stokes; if both are options and "surface" is said: Stokes.
+- Gauss for each closed sign: ∮ with a surface, not a line.
+
+**One idea, four sizes**
+
+| inside | edge | name |
+|---|---|---|
+| line | two points | φ(B) − φ(A) |
+| flat area | curve | Green |
+| curved surface | curve | Stokes |
+| volume | closed surface | Gauss |
+
+Always: ∫ (derivative) over the inside = ∫ (field) over the edge ✓. Who sees this needs to learn only one theorem, not four: the ordinary ∫f′dx = f(b) − f(a) heads the family.
+
+**Matching questions:** list the integrals' dimensions: 3 ↔ 2 Gauss; 2 ↔ 1 Stokes; 1 ↔ 0 potential.
+
+**In Maxwell:** integral form ↔ point form by just these two.
 :::remember **Curl + closed line: Stokes. Divergence + volume: Gauss.**
 ```
 

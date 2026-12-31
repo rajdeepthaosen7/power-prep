@@ -67,6 +67,24 @@ $0.5 \div 0.04 = 12.5\ \Omega$
 :::step Share lost in copper $= R_2' \div (R_2'/s)$
 $0.5 \div 12.5 = 0.04$
 :::answer $\ans{12\ \Omega;\ 4\ \%}$ of the air-gap power is rotor copper loss, which is just $s$, as expected.
+:::more **An actor plays the load:** a resistor that warms up exactly as much as the shaft would work.
+
+**Wrong turns**
+- 0.5/0.04 = 12.5 called the load.
+- R₂(1 − s) = 0.48.
+- 0.5 added twice.
+
+**Check:** 12 + 0.5 = 12.5 ✓.
+
+**At other slips:** s = 1: load resistance 0: short circuit: starting; s = 0.5: 0.5 Ω; s → 0: infinite: open: no load. So the one resistor tells the motor's whole life.
+
+**Negative slip:** −0.04: −13 Ω: a negative resistor gives power: generator ✓.
+
+**Plugging 1.96:** −0.245 Ω: takes shaft power, turns it to heat.
+
+**Watt with 17.4 A:** per phase: 151 W copper, 3633 W load.
+
+**Same as a transformer** with a resistive load: therefore its test methods, its regulation and its phasor diagram carry over. That is the reason for this trick.
 :::remember **R₂(1 − s)/s = load, R₂ = copper, together R₂/s.**
 ```
 
@@ -144,6 +162,25 @@ $230.9$ V
 :::step $X_m = V_{ph}/I_m$
 $230.9 \div 5.94 = 38.9\ \Omega$
 :::answer $\ans{396\ \text{W};\ 0.144\ \text{lagging};\ 38.9\ \Omega}$. Sense check: a no-load pf of about 0.1 to 0.2 is exactly what the air gap leads us to expect.
+:::more **A car on the stand with running engine:** what it drinks, it drinks for itself.
+
+**Wrong turns**
+- V/√3 forgotten in X_m.
+- 36 · 0.5 = 18 W: for one phase.
+- Friction left inside "core loss": 546 W.
+- pf cosine used for X_m: need the across part.
+
+**Finished:** I_m = 6 · 0.99 = 5.94 A: X_m = 230.9/5.94 = 38.9 Ω.
+
+**How is friction separated?** Lower the voltage step by step, plot P against V², draw the line back to V = 0: what is left there is friction ✓.
+
+**Compare with a transformer:** 6 A of 20 A = 30%; transformer 3%: the gap.
+
+**The pf of 0.144** is why empty running motors are bad for the factory's bill.
+
+**Rotor copper at no load:** none (s ≈ 0).
+
+**More exact:** voltage behind X₁: X_m = 38.9 − 1.35 = 37.5: books differ; GATE usually says which.
 :::remember **Core = P₀ − copper − friction.** pf 0.1 to 0.2.
 ```
 
@@ -167,6 +204,25 @@ $7.333$
 :::step $X_1 + X_2' = \sqrt{7.333}$
 $2.708\ \Omega$
 :::answer $\ans{R_2' = 0.5\ \Omega,\ X_1 + X_2' = 2.708\ \Omega}$ (so $X_1 = X_2' = 1.354\ \Omega$). We use this motor again below.
+:::more **Hold the wheel and feel how hard the engine pushes.**
+
+**Wrong turns**
+- 100/20 = 5 Ω.
+- P/I² = 3 Ω: three phases at once.
+- R₂′ = 1 Ω: R₁ not taken off.
+- X = Z − R = 1.89.
+
+**In delta** the phase values: V = 100, I = 11.55: Z = 8.66 = 3 × 2.887 ✓: star value is a third: torque and powers are the same if one keeps to one picture.
+
+**What may be neglected?** The magnetising branch (39 Ω beside 1.4) and core loss at 100 V.
+
+**At full voltage:** 80 A = 4 times: example 9 ✓.
+
+**Small trap in practice:** the rotor at 50 Hz shows a higher resistance than at 2 Hz (skin effect in bars): so the test is often made at a lower frequency (15 Hz).
+
+**Split of X:** class A, D and wound: half and half; B: 0.4 : 0.6; C: 0.3 : 0.7.
+
+**Order:** dc test (R₁), no load, blocked rotor: the three together give the whole circuit.
 :::remember **R = P/3I², Z = V/I, X by Pythagoras.** Phase voltage!
 ```
 
@@ -230,6 +286,23 @@ $157.08$ rad/s
 :::step $T = P_g/\omega_s$
 $11\,340 \div 157.08 = 72.2$ N·m
 :::answer $\ans{I_2' = 17.4\ \text{A},\ T = 72.2\ \text{N·m}}$. Sense check: mechanical output $= (1 - s)P_g = 0.96\times11.34 = 10.9$ kW, a sensible rating for a motor drawing about 20 A at 400 V.
+:::more **One loop, one current, and the watts that cross the air.**
+
+**Wrong turns**
+- 400 V used: 30 A.
+- P with 0.5 Ω instead of 12.5: only copper.
+- 3 forgotten.
+- ω = 150.8.
+
+**Compact formula:** T = 3V²(R₂/s)/(ω_s[(R₁ + R₂/s)² + X²]) = 3 · 53,315 · 12.5/(157.08 · 176.33) = 72.2 ✓.
+
+**For small slips roughly:** X and R₁ left out: T ≈ 3V²s/(ω_sR₂) = 81: 13% too high: good as a rough check; shows T ~ s in the working part.
+
+**The line current** also has the magnetising 5.9 A: |17.4∠−11.8° + 5.94∠−90°| = 19.5 A: pf 0.87.
+
+**Efficiency:** in: 11.34 + stator copper 3 · 19.5² · 0.5 = 0.57 + core 0.4 = 12.31; out 10.89 − 0.15 = 10.74: 87% ✓ a normal 10 kW motor.
+
+**The thread** through examples 2 to 9: one machine, all questions.
 :::remember **T = 3I²(R₂/s)/ω_s.**
 ```
 
@@ -327,6 +400,24 @@ $24\,577$ W (this is the largest air-gap power)
 :::step Divide by $\omega_s$
 $24\,577 \div 157.08 = 156.5$ N·m
 :::answer $\ans{s_m = 0.18,\ T_{max} = 156.5\ \text{N·m}}$, about 2.2 times the torque at $s = 0.04$ (72.2 N·m). A breakdown torque of 2 to 2.5 times full-load torque is typical.
+:::more **Tuning again:** the best power goes to the load that equals what stands before it.
+
+**Wrong turns**
+- s_m = R₂/X₂ with 1.354: 0.37: stator left out.
+- T_max formula 3V²/(2ω_sX) = 188: stator resistance ignored: 20% too much.
+- R₂ put into T_max.
+
+**Maximum power transfer theorem:** R₂/s = |Z₁| ✓: the same as "resistive load on a complex source": ac-power lesson.
+
+**If R₂ is doubled:** s_m = 0.36, T_max the same 156.5; only the place moves ✓ the most asked fact about this machine.
+
+**Speed at breakdown:** 1500 · 0.818 = 1228 rpm.
+
+**As generator:** T_max = 3V²/(2ω_s(Z₁ − R₁)) = 226: larger: because R₁ changes side.
+
+**Frequency lower with V/f constant:** X shrinks, R₁ stays: T_max falls at low speed: therefore the "voltage boost" in drives.
+
+**V²:** at 90% voltage: 127 N·m.
 :::remember **s_m = R₂/√(R₁² + X²). T_max does not contain R₂.**
 ```
 
@@ -371,6 +462,30 @@ $1.04$
 :::step Divide
 $0.4 \div 1.04 = 0.385$
 :::answer $\ans{s_m = 0.2;\ T_{st} = 38.5\ \%\ \text{of}\ T_{max}}$. For maximum torque at start, make the rotor resistance equal $X_2 = 0.5\ \Omega$: add $0.4\ \Omega$ externally (slip-ring motor only).
+:::more **One number, the whole curve:** as a face can be drawn from a few lines.
+
+**Wrong turns**
+- T_st/T_max = s_m = 0.2.
+- 2 · 0.2/(1 + 0.2).
+- Added resistance 0.5: total, not extra: extra 0.4 ✓.
+
+**From the ratio back to s_m:** T_st = ½T_max: s_m² − 4s_m + 1 = 0: 0.268: a frequent exam question ("the smaller root").
+
+**Table**
+
+| s_m | T_st/T_max |
+|---|---|
+| 0.1 | 0.198 |
+| 0.2 | 0.385 |
+| 0.5 | 0.8 |
+| 1 | 1 |
+| 2 | 0.8 |
+
+So too much rotor resistance makes it worse again ✓.
+
+**When is it valid?** Stator impedance neglected. With it: factor from the full formula.
+
+**Lift and crane motors:** started with s_m = 1: full pull from the first moment, resistances cut out step by step.
 :::remember **T_st/T_max = 2s_m/(1 + s_m²).**
 ```
 
@@ -386,6 +501,21 @@ $0.0025 + 0.04 = 0.0425$
 :::step Divide
 $0.02 \div 0.0425 = 0.47$
 :::answer $\ans{T_{fl} = 0.47\,T_{max}}$, so the motor can take a sudden overload of about twice full-load torque before it stalls.
+:::more **A rope that can carry double:** the reserve before it breaks.
+
+**Wrong turns**
+- 0.05/0.2 = 0.25: the straight line drawn to the top: too steep? No: the line at the origin has the slope 2/s_m: gives 0.5 ✓ a quick estimate.
+- T_max/T_fl = 0.47.
+
+**Second way:** s/s_m = ¼: 2/(¼ + 4) = 0.47 ✓.
+
+**Overload capacity:** 2.1. Standards ask for at least 1.6.
+
+**The other slip with the same torque:** s = s_m²/s = 0.8: on the unstable side: 200 rpm (for N_s = 1000): the motor could balance there, but not stay.
+
+**Starting torque in full-load units:** 0.385/0.47 = 0.82: not enough to start at full load: needs more rotor resistance or a double cage.
+
+**With voltage 80%:** T_max 0.64: still above 0.47: it survives; slip rises to about 0.09: more current, hotter.
 :::remember **T/T_max = 2/(s/s_m + s_m/s).**
 ```
 
@@ -401,6 +531,22 @@ $0.64 \times 250 = 160$ N·m
 :::step $s_m = R_2/X_2$ has no $V$ in it
 unchanged
 :::answer $\ans{160\ \text{N·m}}$; the slip at maximum torque stays the same.
+:::more **A swimmer in thinner water:** less grip and less push at once.
+
+**Wrong turns**
+- 200 N·m: V instead of V².
+- 50 or 0.04 · 250.
+- s_m smaller.
+
+**What does the load say?** If full load is 120 N·m: margin was 2.08, now 1.33. At a dip to 69% (0.48): stall. So: V_min = √(120/250) = 0.69: a favourite follow-up.
+
+**Slip under the same load:** in the straight part s ∝ 1/V²: 0.04 → 0.0625; rotor current 1/V: +25%; rotor copper +56%: motors burn at **low** voltage, not only at high.
+
+**With frequency down too (V/f constant):** T_max stays.
+
+**Star instead of delta:** V/√3: torque a third ✓ the same rule.
+
+**In the grid:** at a dip all motors slow down, then draw more current together to recover: the voltage stays down: "voltage collapse" in summers with many air conditioners.
 :::remember **T ∝ V²; s_m unchanged.**
 ```
 
@@ -439,6 +585,31 @@ $9600$ W
 :::step $T_{st} = 9600 \div 157.08$
 $61.1$ N·m
 :::answer $\ans{I_{st} = 80\ \text{A},\ T_{st} = 61.1\ \text{N·m}}$. Compared with example 4, the motor takes $80/17.4 = 4.6$ times the running current but gives less torque (61 against 72 N·m): most of the starting current is lagging and does little useful work.
+:::more **A shout without result:** 80 A for less push than at full speed.
+
+**Wrong turns**
+- T with s = 0.04.
+- (R₁ + R₂) in the torque: 122.
+- 400 V: 139 A.
+
+**Compare with T_max:** 61.1/156.5 = 0.39; short formula with s_m = 0.182: 2 · 0.182/(1.033) = 0.352: a little off since R₁ is there.
+
+**Ways to start it**
+
+| way | line current | torque |
+|---|---|---|
+| direct | 80 A | 61 |
+| star-delta (delta motor) | ⅓ | ⅓ |
+| autotransformer 70% | 49% | 49% |
+| stator resistor to 70% | 70% | 49% |
+
+So the autotransformer is better than the resistor: current falls with the square, too ✓.
+
+**With slip rings:** 2.25 Ω added: torque at the maximum (156), current down to 55 A.
+
+**pf at start:** 1/2.887 = 0.35.
+
+**Duration matters:** a fan with great inertia: 10 s of 80 A: fuse and relay must bear it.
 :::remember **Start: I = V/Z, T = 3I²R₂/ω_s.**
 ```
 

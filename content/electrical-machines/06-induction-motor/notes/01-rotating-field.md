@@ -58,6 +58,22 @@ $239$ A-turns
 :::step Gap mmf for 1 mm: $477\,500\times0.001$
 $477$ A-turns
 :::answer $\ans{239\ \text{and}\ 477\ \text{A-turns}}$. Doubling the gap doubles the magnetising current. The motor draws more lagging current for the same flux, so its power factor (mainly at light load) becomes worse.
+:::more **A river with a short ferry in it:** kilometres of good road count little; the ferry costs the time. The iron is the road, the gap the ferry.
+
+**Wrong turns**
+- The gap counted once for a flux that crosses it twice (north and south): for a whole magnetic loop double: 478 for 0.5 mm. Read "across a gap".
+- µ_r of iron put in.
+- mm not turned into m.
+
+**Compare with the iron:** 30 cm of path at 0.6 T in steel: about 100 A/m · 0.3 = 30 A-turns: a tenth.
+
+**In the motor:** this is why it takes 30 to 50% of rated current at no load, a transformer only 2 to 5%: no gap there.
+
+**Then why not a smaller gap?** The rotor must not touch the stator: 0.3 to 2 mm for bearing wear and bending. Also the losses in the tooth surfaces grow.
+
+**Synchronous machine:** the opposite wish: a **large** gap makes X_s small and stability better; it can afford it because the rotor winding (dc) gives the ampere-turns.
+
+**Pull on the surface:** B²/2µ₀ = 143 kN/m²: if the rotor sits off-centre it is drawn further to that side.
 :::remember **mmf = B·g/μ₀. So small gaps.**
 ```
 
@@ -144,6 +160,21 @@ $6000 \div 6 = 1000$ rpm
 :::step 8 poles
 $6000 \div 8 = 750$ rpm
 :::answer $\ans{3000,\ 1500,\ 1000,\ 750\ \text{rpm}}$. Learn these by heart; half the numericals start here. At 60 Hz they become 3600, 1800, 1200, 900 rpm.
+:::more **One table that opens half the chapter.**
+
+**Wrong turns**
+- 60f/P: pole pairs and poles mixed: 1500 for 2 poles.
+- "8 poles: 1500/8".
+
+**Reading backwards:** a name plate says 1440 rpm: next higher in the table: 1500: 4 poles, slip 4% ✓. 960: 6 poles. 720: 8 poles. 2880: 2 poles. No calculation needed.
+
+**Further:** 10 poles 600, 12 poles 500, 16 poles 375 rpm.
+
+**Is there a motor for 2000 rpm at 50 Hz?** Not directly: poles are even. Only by a drive (e.g. 4 poles with 67 Hz) or gears.
+
+**Power, torque and size:** the same kW at half speed needs double torque: a larger machine. An 8-pole motor is about three times as heavy as a 2-pole one: therefore fast motors with gears.
+
+**Highest speed at 50 Hz:** 3000 rpm: turbo-generators run just at this.
 :::remember **3000, 1500, 1000, 750 rpm at 50 Hz.**
 ```
 
@@ -206,6 +237,28 @@ $960 + 40 = 1000$ rpm
 :::step Convert rpm to rad/s by multiplying by $2\pi/60$
 $1000 \times 2\pi \div 60 = 104.7$ rad/s
 :::answer $\ans{104.7\ \text{rad/s}}$, which is $N_s$. The trap answer is the rotor's own speed, 960 rpm $= 100.5$ rad/s.
+:::more **Walking backward or forward in a train:** what counts for the man on the platform is the sum.
+
+**Wrong turns**
+- 100.5 rad/s: rotor's body.
+- 4.19 rad/s: only the 40 rpm.
+- 314 rad/s: electrical: divide by 3.
+
+**All views in one table**
+
+| who looks at | from the stator | from the rotor |
+|---|---|---|
+| stator field | 1000 | 40 |
+| rotor field | 1000 | 40 |
+| rotor | 960 | 0 |
+
+So the two fields stand still to each other: only then they make a steady torque ✓. This is true for **every** machine that gives an average torque.
+
+**Relative speed of rotor field to stator field:** 0: the MCQ's favourite.
+
+**At standstill:** 1000 and 1000. In generator action (1040 rpm): rotor field runs backward on the rotor with 40: again 1000.
+
+**Rotor currents:** 2 Hz in 6 poles: 120 · 2/6 = 40 rpm ✓ second way.
 :::remember **N + sN_s = N_s, always.**
 ```
 
@@ -249,6 +302,20 @@ $1500 \div 7 = 214.3$ rpm
 :::step Direction: $7 = 6(1) + 1$
 forward
 :::answer $\ans{5\text{th}: 300\ \text{rpm backward};\ 7\text{th}: 214.3\ \text{rpm forward}}$
+:::more **Smaller wheels in the clock:** the finer the pattern, the slower it creeps.
+
+**Wrong turns**
+- 5 × 1500 = 7500: time harmonic and space harmonic mixed: a **time** 5th (250 Hz in the supply) turns at 7500 rpm backward.
+- Both forward.
+- 3rd asked: triplen: the three phases cancel: no field.
+
+**Crawling:** below 214 rpm the 7th pulls like a little motor of its own: a loaded motor can hang at about 214 rpm (slip 0.857) and never reach full speed. The 5th brakes, then crosses at −300.
+
+**Slip with respect to the harmonics at 1440 rpm:** 5th: (−300 − 1440)/(−300) = 5.8; 7th: (214 − 1440)/214 = −5.7: works as generator = brake.
+
+**Cures:** 5/6 pitch, distribution, skewed rotor bars, good slot numbers.
+
+**Memory line:** 5, 11, 17 against; 7, 13, 19 with; 3, 9, 15 none.
 :::remember **N_s/n; 6k − 1 back, 6k + 1 forward.**
 ```
 

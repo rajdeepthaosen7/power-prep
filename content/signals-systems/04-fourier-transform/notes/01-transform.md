@@ -56,6 +56,20 @@ $\given{C_1 = 0.225}$, $\;T_0C_1 = 0.900$
 $\given{C_2 = 0.1125}$, $\;T_0C_2 = 0.900$
 :::answer
 The line itself halves when the period doubles ($0.225 \to 0.1125$), because the same pulse is now shared out over a longer time. But $T_0C_n = 0.900$ in both: the same point on the same curve $X(\omega)$.
+:::more **The same comb seen from nearer and nearer:** the teeth stand closer, the outline of the hand that shaped it stays.
+
+**Wrong turns**
+- C_n equal in both trains: only T₀C_n is equal: 0.900.
+- n = 1 used in both: in train B the line at π/2 is number 2.
+- "Twice the period, half the heights, so half the spectrum": the transform describes **one** pulse; it does not know the period.
+
+**In numbers:** A: C₁ = 0.900/4 = 0.225; B: C₂ = 0.900/8 = 0.1125 ✓ half as high, but twice as many lines per hertz: the total stays.
+
+**At n = 0:** T₀C₀ = 1 = area of the pulse ✓ both.
+
+**The step to the transform:** T₀ → ∞: lines melt together: X(ω) = T₀C_n. So each Fourier series is a transform with samples taken from it: C_n = X(nω₀)/T₀. This formula saves work: find X once and you have the series for every period.
+
+**Where it is met:** a spectrum analyser shows single lines for a repeating pulse, and a smooth curve for a single one.
 :::remember **T₀C_n is the curve X(ω).**
 ```
 
@@ -182,6 +196,26 @@ $\dfrac{2j\sin\omega}{j\omega}$
 $\ans{X(\omega) = \dfrac{2\sin\omega}{\omega}}$
 :::answer
 $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega \approx \omega$, so $X(0) = 2$ = area of the pulse (height 1 × width 2) ✓. First zero at $\omega = \pi$, which is $2\pi/\tau$ with $\tau = 2$ ✓.
+:::more **A short clap contains every tone,** a long hum only one.
+
+**Wrong turns**
+- 2 sin(2ω)/ω: full width put in place of half width.
+- Zero at π/2.
+- sin ω/ω: factor 2 lost; X(0) = 1 would not be the area.
+- "sinc" with or without π: books differ: write the sine out.
+
+**General:** height A, half width c: 2A sin(cω)/ω ✓: the one form to keep.
+
+**Height and zeros:** first side lobe −0.217 · 2 = −0.43 at ω = 4.49.
+
+**Energy check:** the pulse has energy 2 · 1² = 2, so ∫|X|² dω = 4π.
+
+**Change one thing**
+- Width doubled: twice as high, half as wide.
+- Height doubled: everything doubled.
+- Moved to 0 to 2: only an extra angle.
+
+**Where?** Antenna: the same formula gives the beam of an opening; a wide dish makes a narrow beam. In optics: light behind a slit.
 :::remember **Width 2: 2 sin ω/ω. X(0) = area.**
 ```
 
@@ -197,6 +231,24 @@ $0.005$ V·s
 $1000$ Hz
 :::answer
 $X(0) = 5$ mV·s and the first zero is at 1 kHz. Most of the pulse's content lies below about 1 kHz.
+:::more **The length of a flash decides how wide the road must be** for it to pass.
+
+**Wrong turns**
+- 5 as X(0): height for area.
+- 1/2τ = 500 Hz: that is the minimum bandwidth for pulse **trains**, not the first zero.
+- 2π · 1000 given in Hz.
+
+**All zeros:** 1, 2, 3 kHz: multiples of 1/τ.
+
+**90% of the energy** lies below the first zero.
+
+**For data lines:** pulses of 1 µs need about 1 MHz, of 1 ns 1 GHz: faster data, broader line. That is the whole reason for optical fibre.
+
+**The rule of thumb for scopes:** bandwidth × rise time = 0.35: same thought.
+
+**Change one thing:** 5 ms: zeros at 200 Hz steps, X(0) = 25 mV·s: longer, higher, narrower ✓.
+
+**A lightning stroke** of 50 µs has its content below 20 kHz: therefore it crackles in medium wave radio only weakly, and strongly in the low bands.
 :::remember **First zero at 1/τ in Hz.**
 ```
 
@@ -236,6 +288,32 @@ $0.354$
 $-45^\circ$
 :::answer
 $X(0) = 0.5$ and $X(2) = 0.354\angle{-45^\circ}$. Check: the area under $e^{-2t}$ is $1/2$ ✓. At $\omega = a$ the magnitude is $1/\sqrt2$ of its peak, like the cut-off of an RC circuit (topic 3).
+:::more **A bell that dies out:** the quicker it dies, the less one can tell its tone.
+
+**Wrong turns**
+- 1/(2 + 2) = 0.25: sizes added without the right angle.
+- +45°.
+- 0.5 · 45° = 22.5: size and angle multiplied.
+
+**Real and imaginary part:** 1/(2 + j2) = 0.25 − j0.25 ✓ size 0.354.
+
+**General table (ω/a)**
+
+| ω/a | size | angle |
+|---|---|---|
+| 0 | 1/a | 0° |
+| 0.5 | 0.894/a | −26.6° |
+| 1 | 0.707/a | −45° |
+| 2 | 0.447/a | −63° |
+| 10 | 0.1/a | −84° |
+
+The same numbers as RC filter and first-order Bode plot ✓ learn once.
+
+**Condition:** a > 0. For e^(+2t)u(t) no transform; e^(+2t)u(−t) has one: 1/(2 − jω).
+
+**From Laplace:** s = jω in 1/(s + 2): allowed only when the jω axis lies in the region of convergence.
+
+**Even size, odd angle:** as for every real signal.
 :::remember **1/√(a² + ω²), −tan⁻¹(ω/a).**
 ```
 
@@ -269,6 +347,24 @@ $\dfrac{6}{18} = 0.333$
 $2\times\dfrac13 = 0.667$
 :::answer
 $X(0) = 2/3$ = the area ✓, and at $\omega = a = 3$ the spectrum is half its peak.
+:::more **A tent with a sharp top:** no left, no right preference, so no angle in the spectrum.
+
+**Wrong turns**
+- 1/(3 + jω) twice the same: 2/(3 + jω): the left half has −jω: 1/(3 + jω) + 1/(3 − jω) = 6/(9 + ω²) ✓.
+- 3/(9 + ω²).
+- X(3) = 0.47: "one over root 2": here it falls with the square: ½.
+
+**How fast does it fall?** With 1/ω²: since the signal has no jump, only a corner. A jump gives 1/ω; a corner 1/ω²; smooth: quicker: a rule for quick guesses in MCQs.
+
+**x(0) back:** (1/2π)∫6/(9 + ω²)dω = (1/2π) · 6 · π/3 = 1 ✓.
+
+**Energy:** ∫e^(−6|t|)dt = ⅓.
+
+**Its partner by duality:** 1/(1 + t²) ↔ π e^(−|ω|).
+
+**In probability** the same curve is the Laplace density.
+
+**Odd relative:** sgn(t)e^(−3|t|) ↔ −2jω/(9 + ω²).
 :::remember **2a/(a² + ω²).**
 ```
 
@@ -342,6 +438,31 @@ $2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)$
 $\ans{X(\omega) = 6\pi\delta(\omega) + 2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)}$
 :::answer
 Three impulses. Check with the Fourier series: $C_0 = 3$ and $C_{\pm1} = 1$, and $2\pi C_n$ gives $6\pi, 2\pi, 2\pi$ ✓.
+:::more **A chord on the piano:** seen as three keys.
+
+**Wrong turns**
+- 3δ(ω): 2π forgotten.
+- π at ±5: right for amplitude 1; here amplitude 2 gives 2π.
+- δ(ω) at 5 only: a real tone always has its mirror at −5.
+
+**Scheme**
+
+| signal | spectrum |
+|---|---|
+| 1 | 2πδ(ω) |
+| cos ω₀t | π at ±ω₀ |
+| sin ω₀t | −jπ at +ω₀, +jπ at −ω₀ |
+| e^(jω₀t) | 2π at ω₀ |
+
+**In hertz** the 2π vanish: 3δ(f) + δ(f ± 5/2π): easier; many like f for this.
+
+**Check by going back:** (1/2π)[6π + 2πe^(j5t) + 2πe^(−j5t)] = 3 + 2 cos 5t ✓.
+
+**Power:** 9 + 2 = 11.
+
+**After a filter that blocks below 1 rad/s:** 2 cos 5t: capacitor coupling: an amplifier's input does just that.
+
+**For cos²t:** ½ + ½ cos 2t: first change into sums.
 :::remember **DC: 2πδ(ω). Cosine: π at ±ω₀.**
 ```
 
@@ -382,6 +503,24 @@ $x = \dfrac{2W_0}{\pi^2}$ (not $\pm\dfrac1\pi$)
 the transform of $\delta(t)$
 :::answer
 $x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $x(0) = W_0/\pi$ increases with $W_0$.
+:::more **Cut a box out of the tones, and time answers with ripples** before and after.
+
+**Wrong turns**
+- x(t) = 2 sin(W₀t)/t: 1/2π of the inverse formula forgotten.
+- "W₀ → ∞: x becomes a constant": exchanged with W₀ → 0.
+- x(0) = 0/0 = 0.
+
+**Check:** area of x = X(0) = 1 for every W₀ ✓: taller and narrower with the same area: that is just how δ is made.
+
+**First zero:** t = π/W₀. Width × height = constant.
+
+**Not causal:** the ripple begins before t = 0: an ideal filter cannot be built: it would have to answer before the question.
+
+**Statement type:** GATE lists four: "x(0) grows with W₀" true; "at π/2W₀ it is ±1/π" false; "tends to an impulse" true.
+
+**Sampling theorem:** these sinc curves are the bricks with which a signal is put together from its samples: T = π/W₀.
+
+**Energy:** W₀/π (example 20 of the next lesson).
 :::remember **sin W₀t/(πt); value at 0: W₀/π.**
 ```
 
@@ -397,6 +536,24 @@ $g(t) = \displaystyle\int F(u)e^{ju(-t)}du$
 $g(t) = 2\pi f(-t)$
 :::answer
 $g(t) = 2\pi f(-t)$. It is proportional to $f(t)$ **only if $f$ is even**. "Always proportional" is the trap.
+:::more **A film copied twice in a lazy workshop:** the picture comes back, but it runs backward.
+
+**Wrong turns**
+- 2πf(t).
+- f(−t) without 2π.
+- F(−t).
+
+**Test with an unsymmetrical signal:** f = e^(−t)u(t): F = 1/(1 + jω); transform once more: 2πe^(t)u(−t) ✓: runs backward.
+
+**Four times:** (2π)² f(t): only then it is back.
+
+**In hertz:** g = f(−t) exactly, no 2π.
+
+**Use: duality.** Each pair read in the other direction gives a new one: box ↔ sinc gives sinc ↔ box. Half of the table is thus free.
+
+**If f is even:** 2πf: proportional: so the statement "g ∝ f if f is even" is right, "always" is wrong: exactly the GATE options.
+
+**For an odd f:** −2πf(t): also proportional! A finer point: f(−t) = −f(t).
 :::remember **2πf(−t).**
 ```
 

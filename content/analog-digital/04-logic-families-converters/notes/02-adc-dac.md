@@ -42,6 +42,26 @@ $8 + 2 + 1 = 11$
 :::step Times the step.
 $11\times0.5$
 :::answer $\ans{V_o = 5.5\ \text{V}}$
+:::more **Climbing stairs with a number in the hand.**
+
+**Wrong turns**
+- 1011 read as 1101 = 13: 6.5 V.
+- 8 V (full scale) · 11/15 = 5.87.
+- 0.5/11.
+
+**Parts:** weights 4, 2, 1, 0.5 V: 4 + 0 + 1 + 0.5 = 5.5 ✓ second way.
+
+**Largest output:** 15 · 0.5 = 7.5 V: one step less than 16 · 0.5 = 8 V: "full scale" in books means sometimes 7.5, sometimes 8: read.
+
+**Resolution in per cent:** 1/15 = 6.67% (or 1/16 = 6.25%).
+
+**A good DAC's error** is less than ½ step: 0.25 V.
+
+**Circuit with an R-2R ladder:** V_ref = 8 V gives this step: V_o = V_ref · N/16.
+
+**Test signals:** count 0 to 15 again and again: a staircase, smoothed: saw tooth: the easiest function generator.
+
+**If one switch is stuck at 0** (bit 1): outputs 1010 → 8: e.g. 11 shows 9: 4.5 V.
 :::remember **V = number × step.**
 ```
 
@@ -55,6 +75,33 @@ $3.5/0.014 = 250$
 :::step Nearest $2^n - 1$.
 $255 = 2^8 - 1$
 :::answer $\ans{n = 8}$
+:::more **How many marks must the ruler have?**
+
+**Wrong turns**
+- log₂(3.5/14).
+- 250 → 7 bits: 127 is too few.
+- 14 V.
+
+**Exactly:** 3.5/255 = 13.7 mV ✓ "about 14"; 7 bits: 27.6; 9 bits: 6.8.
+
+**Ladder to know**
+
+| bits | steps | in 10 V |
+|---|---|---|
+| 8 | 256 | 39 mV |
+| 10 | 1024 | 9.8 |
+| 12 | 4096 | 2.4 |
+| 16 | 65,536 | 0.15 |
+
+**Temperature example:** 95/0.1 = 950 → 1024 ✓ 10.
+
+**"Resolution better than 0.1%":** 1000 steps: 10 bits.
+
+**Accuracy is not resolution:** a 16-bit converter with a bad reference tells wrong values very finely.
+
+**In audio:** 16 bits: 98 dB; in weighing scales 24 bits.
+
+**Digital meters:** "3½ digits": 2000 counts ≈ 11 bits ✓ measurements link.
 :::remember **Range ÷ step, then up to the next power of 2.** GATE 2016: $-40$ to $55$ °C in steps of 0.1: 950 steps, so 10 bits.
 ```
 
@@ -68,6 +115,31 @@ the bits are in reverse order
 :::step 7, 5, 2, 0 look the same from both sides, so they are right.
 fits
 :::answer $\ans{\text{highest and lowest wire are swapped}}$
+:::more **A word read in a mirror:** the letters are all there, only backward.
+
+**Wrong turns**
+- "Counter counts wrong": no, all values occur once.
+- "A bit stuck at 0": then e.g. 7 would never be seen.
+- "Middle bit".
+
+**Mirror table**
+
+| in | bits | mirrored |
+|---|---|---|
+| 6 | 110 | 011 = 3 |
+| 5 | 101 | 101 = 5 |
+| 4 | 100 | 001 = 1 |
+| 3 | 011 | 110 = 6 |
+| 1 | 001 | 100 = 4 ✓ |
+
+**Other faults and their faces**
+- middle and lowest exchanged: 7, 5, 6, 4, 3, 1, 2, 0.
+- highest stuck at 0: 3, 2, 1, 0, 3, 2, 1, 0.
+- lowest stuck at 1: 7, 7, 5, 5, 3, 3, 1, 1.
+
+**Method:** never guess; write bits under bits and look at columns: each column of the output is equal to one input column ✓.
+
+**In the lab** the first thing one checks: ribbon cable plugged in turned round.
 :::remember **All values appear, only in another order: wires are swapped. A value is missing: a bit is stuck.**
 ```
 
@@ -91,6 +163,24 @@ $0, 1, 0, 1$
 :::step So $B_0 = 1$ for 001 and 111: $X_0 = 1$, and $X_2$ and $X_1$ are equal.
 $B_0 = X_0(\overline{X_2\oplus X_1})$
 :::answer $\ans{B_0 = X_0\,\overline{X_2\oplus X_1}}$
+:::more **A thermometer:** the mercury never leaves a gap below.
+
+**Wrong turns**
+- B₀ = X₀ ⊕ X₁ ⊕ X₂: gives 1, 0, 1 for 1, 2, 3 marks: also right! ✓ parity of the count: another correct form. Compare with the options.
+- B₀ = X₀.
+- X₀X₂ only.
+
+**Check of the given form:** 001: X₀ = 1, X₂ = X₁ = 0: equal: 1 ✓; 011: X₁ ≠ X₂: 0 ✓; 111: 1 ✓.
+
+**B₁** = X₁ ✓ simply the middle mark.
+
+**Don't-cares** make several forms equal: therefore GATE accepts only options that match in the four real cases: test each option with four rows: 30 seconds.
+
+**Size:** n bits: 2ⁿ − 1 comparators: 8 bits: 255: fast (GHz) but big and hot: scopes.
+
+**Half-flash:** 4 + 4 bits: 30 comparators, two steps.
+
+**Bubble errors** (010) come in reality from noise: good encoders look at three neighbours.
 :::remember **Other patterns, like 010, cannot come: a higher mark is never passed before a lower one.**
 ```
 
@@ -116,6 +206,25 @@ above 3.5: off, 0
 :::step Try $2.5 + 0.625 = 3.125$.
 below 3.5: keep, 1
 :::answer $\ans{1010\,0000}$
+:::more **Weighing with a set of weights:** the largest first; too heavy: take it off again.
+
+**Wrong turns**
+- 11000000: 2.5 + 1.25 kept.
+- 101 written at the low end: 00000101.
+- 10110011: the final answer: asked is only after three.
+- Trial bit still in: 10110000 after the 4th setting.
+
+**To the end:** 3.5/5 · 256 = 179.2: 179 = 10110011 ✓ first three bits 101: second way: calculate the final code, take the first bits.
+
+**Time:** 8 clocks for 8 bits (plus one or two), the same for each input.
+
+**The input must stand still** meanwhile: sample-and-hold in front: otherwise wrong decisions.
+
+**Error:** 179 · 19.53 mV = 3.496: 4 mV short: always from below.
+
+**Guessing game:** find a number from 1 to 256 with 8 yes-no questions: the same plan: "binary search".
+
+**In microcontrollers** (Arduino: 10 bits, 100 µs) it is the standard type.
 :::remember **One bit for each clock, highest first.**
 ```
 
@@ -144,6 +253,30 @@ $1/2.05\ \text{ms} = 488$
 :::step Half of it.
 $244$ Hz
 :::answer $\ans{\approx 250\ \text{Hz}}$
+:::more **A slow painter:** a moving model gives only a blur.
+
+**Wrong turns**
+- 488: Nyquist forgotten.
+- 1024 µs: only one slope: 488 Hz.
+- 10 clocks (SAR): 50 kHz.
+- 1 MHz/2.
+
+**Compare for 10 bits and 1 MHz**
+
+| type | clocks | signals up to |
+|---|---|---|
+| flash | 1 | 500 kHz |
+| SAR | 10 | 50 kHz |
+| counter | up to 1023 | 490 Hz |
+| dual slope | up to 2047 | 244 Hz |
+
+**Why is the slowest one loved?** It takes the mean over the up time: choose 20 ms: all 50 Hz hum disappears ✓; and R, C, clock errors cancel. So: digital multimeters.
+
+**Without rush:** a battery voltage does not change in 100 ms.
+
+**"≈ 250 Hz":** 2 · 1000 clocks: rounding by the exam.
+
+**Anti-alias filter** at 244 Hz is needed too.
 :::remember **Dual slope: up to $2\times2^n$ clocks. Then divide by 2 for Nyquist.**
 ```
 
@@ -166,6 +299,24 @@ $T_A/2$
 :::step SAR.
 $T_B$
 :::answer $\ans{T_A/2\ \text{and}\ T_B}$
+:::more **A climber and a guesser:** a lower hill is climbed sooner; the guesser asks his 8 questions anyway.
+
+**Wrong turns**
+- Both halved.
+- SAR T_B/2.
+- Slope T_A/4.
+
+**In numbers:** 8 bits, 1 MHz: slope: 255 → 128 µs; SAR 8 → 8 µs.
+
+**Dual slope:** up time fixed, down time ∝ input: T = T₁(1 + V/V_ref): from 2T₁ to 1.5T₁: falls to three quarters ✓ the third variant.
+
+**Flash:** no change.
+
+**Tracking (up-down) counter:** time depends on the **change** of the input, not its size: good for slow signals; loses contact when the input jumps.
+
+**Worst case counts** when the sampling rate is chosen: so for a slope type always full scale.
+
+**Exam key:** "conversion time independent of the input": flash and SAR.
 :::remember **Slope: time follows the input. SAR: fixed.**
 ```
 
@@ -190,6 +341,22 @@ $6.02\times8 + 1.76 = 50$ dB
 :::step Decades.
 $50/20 = 2.5$
 :::answer $\ans{50\ \text{dB},\ 2.5\ \text{decades}}$
+:::more **Two languages: bits and decibels:** 1 bit = 6 dB, 1 decade of first order = 20 dB.
+
+**Wrong turns**
+- 48 dB: 1.76 forgotten: 2.4 decades: also marked near.
+- 5 decades: 10 dB per decade.
+- 2.5 octaves.
+
+**Why 1.76?** Sine with full swing: power (2ⁿ⁻¹)²/2 steps²; noise 1/12: ratio 1.5 · 2²ⁿ: 10 log 1.5 = 1.76 ✓.
+
+**Meaning of 2.5 decades:** 10^2.5 = 316 = about 2⁸ · 1.22: disturbance falls below the noise of the converter only 316 times above the corner: with a 1 kHz corner at 316 kHz: so sampling at more than 320 kHz: a first-order filter is a poor guard.
+
+**Second order:** 1.25 decades: 18 times. That is why higher filters or oversampling are used.
+
+**Effective number of bits:** measured SNR 44 dB: (44 − 1.76)/6.02 = 7 bits ✓ data sheets.
+
+**Half the amplitude:** −6 dB: one bit lost: use the full range!
 :::remember **6 dB for each bit.**
 ```
 

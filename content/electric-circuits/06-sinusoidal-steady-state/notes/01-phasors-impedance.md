@@ -187,7 +187,7 @@ $10\sqrt2/\sqrt2 = 10\ \text{A}$
 
 **Rules for turning:** −cos x = cos(x ± 180°); −sin x = cos(x + 90°); sin x = cos(x − 90°).
 
-**Choose either** sine or cosine as the base, but only one per question: GATE 2011 mixed them on purpose.
+**Choose either** sine or cosine as the base, but only one per question: questions mix them on purpose.
 
 **With sine as reference:** v = 100√2 sin(ωt + 90°): V = 100∠90°, I = 10∠45°: again 45° behind ✓: the difference is what counts.
 :::remember **sin x = cos(x − 90°). Phasor length = rms.**

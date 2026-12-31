@@ -32,6 +32,24 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\math
 :::step Put in the path.
 $t\,dt + 2t \cdot 2\,dt = 5t\,dt$
 :::answer $\ans{\displaystyle\int_0^1 5t\,dt = \tfrac52}$
+:::more **Pushing a cart along a given path:** only the push along the way counts.
+
+**Wrong turns**
+- dy = 2 without dt, or dy = dt: 3t: 1.5.
+- F · r = x² + y² at the end: 5.
+- 5 (limits to 2).
+
+**Second way, potential:** φ = (x² + y²)/2: 5/2 ✓: here the path would not matter at all.
+
+**Other parametrisation:** x as letter: y = 2x, dy = 2dx: ∫₀¹(x + 4x)dx ✓ the same: the choice of the letter is free.
+
+**Backwards:** −5/2.
+
+**Straight line in general:** r = A + t(B − A), t from 0 to 1 ✓ works in space too: write it down as the first line of each such question.
+
+**Recipe:** (1) curve in t; (2) dx, dy, dz; (3) everything in; (4) ordinary integral with the limits of t.
+
+**In electricity:** V = −∫E · dl: the same.
 :::remember **x, y, dx, dy by t.**
 ```
 
@@ -43,6 +61,22 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = (x^2 + y)\,\mathbf i + 
 :::step Only the $\mathbf i$ part counts, with $y = 0$.
 $\displaystyle\int_0^3 x^2\,dx$
 :::answer $\ans{9}$. If $F_1$ itself had a factor $y$ or $z$, the whole integral would be 0.
+:::more **Walking on a wall:** what blows from the side does no work.
+
+**Wrong turns**
+- y² and xz integrated all the same.
+- (x² + y) with y = x.
+- 27: not divided by 3.
+
+**The two questions on an axis:** what is zero? (y, z) and what does not move? (dy, dz) ✓.
+
+**Along the y axis** from 0 to 3: x = z = 0: F₂ = 0: 0. **Along the z axis:** F₃ = y² = 0: 0. So a path along the axes makes most terms vanish: if a field has a potential, choose such a path freely ✓.
+
+**Broken path** (0,0,0) → (3,0,0) → (3,2,0): second piece: F₂ = xz = 0: total 9.
+
+**Is this field conservative?** ∂F₁/∂y = 1, ∂F₂/∂x = z: no: other paths give other values ✓.
+
+**A favourite trick:** each part has a factor that is zero on the path: answer 0.
 :::remember **y = z = 0, dy = dz = 0.**
 ```
 
@@ -54,6 +88,21 @@ Find $\int_C (y\,dx - x\,dy)$ along $y = x^2$ from $(0, 0)$ to $(1, 1)$.
 :::step Put in the curve.
 $x^2\,dx - x(2x\,dx) = -x^2\,dx$
 :::answer $\ans{\displaystyle\int_0^1 -x^2\,dx = -\tfrac13}$
+:::more **The road is bent, so the direction changes with each step.**
+
+**Wrong turns**
+- +⅓: order of the terms.
+- dy = 2x without dx.
+- ∫x² − ∫x·x² = ⅓ − ¼.
+- Both separately with y as constant.
+
+**Path matters:** along the straight line y = x: x dx − x dx = 0; by the parabola −⅓ ✓: not conservative: test: P_y = 1, Q_x = −1.
+
+**Difference of the two paths = area between them × 2:** area between y = x and y = x²: 1/6 → ⅓ ✓ Green: a beautiful check.
+
+**Meaning of ½∫(x dy − y dx):** area swept by the arm from the origin: Kepler's second law in this form.
+
+**In y as letter:** x = √y: longer: choose the letter that avoids roots ✓.
 :::remember **All in x.**
 ```
 
@@ -65,6 +114,26 @@ Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the unit circle.
 :::step Put in.
 $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 :::answer $\ans{\displaystyle\int_0^{2\pi} dt = 2\pi}$. This is twice the area of the circle; Lesson 5 explains why.
+:::more **With the wind in the back all the way round:** you never come back "for free".
+
+**Wrong turns**
+- π: area.
+- 0: "closed curve": only for fields with a potential.
+- −2π: clockwise.
+
+**In words:** field strength 1 along the circle, way 2π ✓: F is tangential everywhere: force × length: no integral.
+
+**Radius a:** 2πa² (field a, way 2πa).
+
+**Same field divided by r²:** 2π for each radius: like the field of a wire: ∮H · dl = I ✓ Ampère.
+
+**Half circle:** π.
+
+**Why not zero?** Curl = 2 ≠ 0.
+
+**Use:** area of any closed curve by walking around: ½∮: land surveyors have an instrument for it, the planimeter.
+
+**Complex twin:** ∮dz/z = 2πi: the same 2π: next chapter ✓.
 :::remember **−y dx + x dy = 2 × area.**
 ```
 
@@ -100,6 +169,22 @@ Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to
 :::step Check the guess.
 $\phi_x = 2xy + z$, $\quad \phi_y = x^2$, $\quad \phi_z = x$. All three match.
 :::answer $\ans{\phi(1, 2, 3) = 2 + 3 = 5}$, whatever the path.
+:::more **A mountain railway or a footpath:** the gain in height is the same.
+
+**Wrong turns**
+- Straight path calculated: right, 4 minutes.
+- φ = x²y + x²y + xz: doubled.
+- Lower limit forgotten: here 0 by luck.
+
+**Test first:** P_y = 2x = Q_x ✓; P_z = 1 = R_x ✓; Q_z = 0 = R_y ✓.
+
+**Finding φ:** take each different term once: from P: x²y + xz; from Q: x²y (known); from R: xz (known) ✓.
+
+**A constant** may be added: falls out.
+
+**"Exact differential"** is the same thing in the differential equation chapter ✓: the whole expression is dφ.
+
+**Alternative:** walk along the axes: (0,0,0) → (1,0,0): 0; → (1,2,0): x² · 2 = 2; → (1,2,3): x · 3 = 3: 5 ✓ also quick, and good if φ is hard to guess.
 :::remember **φ(end) − φ(start).**
 ```
 
@@ -111,6 +196,24 @@ $f = x^2 + yz$. Find $\int_C \nabla f\cdot d\mathbf r$ along the path $(1, 0, 0)
 :::step End values.
 $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::answer $\ans{6}$. The three pieces of the path never need to be done one by one.
+:::more **A lift with many stops:** only the first and the last floor count for the height.
+
+**Wrong turns**
+- Three integrals.
+- 7: start forgotten.
+- 8: f(A) added.
+
+**Check by pieces:** (1,0,0) → (1,1,0): f stays 1; → (2,1,0): 4: +3; → (2,1,3): 7: +3 ✓ 6.
+
+**The long description of the path is a decoy:** the longer, the surer that there is a potential. See the word "gradient" or "∇f": stop reading the path, look for its two ends ✓.
+
+**Closed path:** 0.
+
+**Turned round:** −6.
+
+**In energy language:** work done by a conservative force = loss of potential energy: gravity, spring, static E. With friction or a changing magnetic field: not.
+
+**Time:** 15 seconds for 1 mark: such gifts must not be missed: the question tests only calm.
 :::remember **∇f → f(B) − f(A).**
 ```
 
@@ -122,6 +225,20 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\
 :::step Put in.
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
+:::more **A path given as a timetable:** at time t you are there.
+
+**Wrong turns**
+- dy and dz worked in: F has only an x part ✓.
+- t⁵ integrated to 1/5.
+- t² + t³.
+
+**Not conservative:** P_y = z ≠ 0 = Q_x: other path, other value: straight line (t, t, t): ∫t² = ⅓ ≠ 1/6 ✓.
+
+**If F were (yz, zx, xy):** potential xyz: 1 for every path. Of it the x part gives here 1/6, the y part zx dy = t⁴ · 2t dt = 2t⁵: ⅓; the z part xy dz = t³ · 3t² = 3t⁵: ½: sum 1/6 + ⅓ + ½ = 1 ✓ a fine check.
+
+**The twisted cubic** (t, t², t³) is the favourite curve of all textbooks.
+
+**Limits:** always those of t, not of x, y, z.
 :::remember **t²·t³ = t⁵.**
 ```
 
@@ -139,6 +256,31 @@ $t^3$
 :::step Integrate the sum.
 $\int_0^1(5t^2 + 11t^3)\,dt = \tfrac53 + \tfrac{11}4$
 :::answer $\ans{\tfrac{53}{12} = 4.42}$
+:::more **First ask for the short cut; if there is none, put on your boots.**
+
+**Wrong turns**
+- Potential guessed anyway.
+- dy = dt.
+- 5xz = 5t.
+- 2y = 2t: y = t²: 2t² ✓.
+
+**Test for all pairs:** P_y = 0 against Q_x = 6x: one failure is enough ✓.
+
+**Sum in decimals:** 1.667 + 2.75 = 4.417 ✓ 53/12.
+
+**NAT answer:** 4.41 to 4.42: give two decimals.
+
+**How long?** 2 minutes: three products, one integral. Write a table:
+
+| | value | × d | |
+|---|---|---|---|
+| P | 5t² | dt | 5t² |
+| Q | 5t² | 2t dt | 10t³ |
+| R | t³ | dt | t³ |
+
+So nothing is lost.
+
+**If along straight line (t, t, t):** 5t² + 3t² + 2t + t³: 8/3 + 1 + ¼ = 3.92: another value ✓ not conservative.
 :::remember **Test, then choose: ends or path.**
 ```
 
@@ -152,6 +294,26 @@ $\phi = xy^2 + x^2y$
 :::step Ends: at each one coordinate is 0.
 $\phi(0, 3) - \phi(3, 0) = 0 - 0$
 :::answer $\ans{0}$
+:::more **An arc as a bait:** beautiful, but not on the way.
+
+**Wrong turns**
+- x = 3 cos t, y = 3 sin t: five minutes, then also 0, if no slip.
+- Green's theorem on an open curve: only closed ones.
+- 9 or 27.
+
+**Potential:** xy² + x²y = xy(x + y): zero on both axes ✓.
+
+**Any path** from (3,0) to (0,3): e.g. along the axes via the origin: on y = 0: P = 0; on x = 0: Q = 0: 0 ✓ second way: change the path to one where nothing happens. Allowed since Q_x = P_y.
+
+**Change one thing:** end point (1, 2): φ = 6.
+
+**With −x² in Q:** test fails: then really cos and sin.
+
+**Order of attack for each line integral**
+1. closed? → Green/Stokes or 0.
+2. test Q_x = P_y? → ends.
+3. else: parameter.
+Three questions in ten seconds: the whole lesson.
 :::remember **Never start with cos and sin before the test.**
 ```
 

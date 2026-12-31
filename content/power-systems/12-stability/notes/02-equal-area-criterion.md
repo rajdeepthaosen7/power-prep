@@ -56,6 +56,25 @@ $\delta_2 \approx 46.4^\circ$
 :::step Compare with the limit $\delta_{max} = 180^\circ - 30^\circ$
 $46.4^\circ$ is far below $150^\circ$
 :::answer $\ans{\text{stable}}$: the rotor rocks between 14.5° and 46.4° and settles at 30°
+:::more **A marble pushed in a bowl:** it rolls past the bottom, up the other side, and back.
+
+**Wrong turns**
+- "30° is reached, done": it arrives there with speed.
+- Mirror guess: 30 + 15.5 = 45.5°: near, but the bowl is not symmetrical ✓ 46.4.
+- Degrees in the area.
+- Limit 90°.
+
+**Reserve:** A₂ possible up to 150°: 2(0.866 + 0.866) − 2.094 = 1.37: 20 times what is needed: very stable.
+
+**How large could the step be?** From 0.5: about 1.6 pu (by trial): steady limit 2.0.
+
+**Time:** no information from areas about time: only "whether", not "when".
+
+**Smooth, slow raising** instead of a step: no overshoot, up to 90°.
+
+**What stops the rocking?** Damper windings and load: after some swings it rests at 30°.
+
+**GATE form:** "maximum swing angle" → one equation with sin and cos: options are tested by putting in: quicker than solving.
 :::remember **Overshoots, but turns before 180° − δ₁: stable.**
 ```
 
@@ -75,6 +94,24 @@ $\delta_1 \approx 46.4^\circ$
 :::step $P_m = P_{max}\sin46.4^\circ$
 $0.724P_{max}$
 :::answer $\ans{\text{about } 72\%\text{ of } P_{max}}$, less than the steady-state limit
+:::more **Jumping on a scale:** the needle goes far beyond your weight.
+
+**Wrong turns**
+- P_max: steady-state thinking.
+- ½P_max: spring law (linear: double deflection): here the curve bends.
+- 46.4 as per cent.
+
+**Check:** sin 46.4° · (3.1416 − 0.8098) = 0.7242 · 2.3318 = 1.6886; 1 + cos 46.4° = 1.6896 ✓.
+
+**Swings up to** 133.6°.
+
+**From an initial load P₀** the possible **step** is smaller, but the final load higher: e.g. from 0.25P_max one may end at about 0.8.
+
+**Meaning for a synchronous motor:** a press or rolling mill that suddenly takes hold: at most 72% of its pull-out torque ✓ machines chapter: the same number.
+
+**A flywheel (H)** changes nothing here! Only the time: the energy balance has no H ✓ a good MCQ.
+
+**Damping** raises the limit a little.
 :::remember **Sudden step from zero: 72 % of P_max.**
 ```
 
@@ -123,6 +160,21 @@ $2.0945 - 1.2294 = 0.865$ (equal, as it should be)
 :::step $\fx{t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}} = \sqrt{4\times5\times0.865/314.16}$
 $\sqrt{0.0551} = 0.235$ s
 :::answer $\ans{\delta_{cr} = 79.6^\circ,\ t_{cr} \approx 0.235\ \text{s}}$ (about 12 cycles)
+:::more **Letting go of the brake for a moment on a hill:** how long, so that you can still stop before the edge?
+
+**Wrong turns**
+- π − 2δ₀ in degrees: 120 · 0.5 = 60.
+- δ_cr = 90°.
+- t with degrees.
+- t_cr formula used though P_e ≠ 0 during the fault: only for P_e = 0 ✓.
+
+**Real breakers:** relay 1 to 2 cycles + breaker 2 to 3: 60 to 100 ms: below 235 ✓.
+
+**With P_m = 1.4** (δ₀ = 44.4°): (π − 1.551)(0.7) − 0.714 = 0.399: 66.5°: only 22° room: t = √(20 · 0.385/(314 · 1.4)) = 0.132 s: heavily loaded machines are in danger: so dispatchers limit them.
+
+**Which fault is worst?** Three-phase near the station; then double line to ground, line-line, single line. Most real faults are single line: hence single-pole reclosing.
+
+**In exams:** three numbers in chain: δ₀, δ_cr, t_cr: carry radians through.
 :::remember **cos δ_cr = (π − 2δ₀) sin δ₀ − cos δ₀. Radians!**
 ```
 
@@ -154,6 +206,23 @@ $1.8883 - 1.1180 - 0.4330 = 0.3372$
 :::step Divide by $P_3 - P_2 = 1.0$
 $\cos\delta_{cr} = 0.3372$
 :::answer $\ans{\delta_{cr} \approx 70.3^\circ}$
+:::more **Three roads: before, during, after the accident:** the detour is narrower than the old road.
+
+**Wrong turns**
+- δ_max = 150°: from the old curve: must be the **post-fault** curve.
+- sin⁻¹(1/1.5) = 41.8° as δ_max: the first, not the second crossing.
+- cos δ_max positive.
+- P₂ = 0 formula.
+
+**Areas as a check:** A₁ = 1 · (70.3 − 30)° in rad 0.703 − 0.5(cos 30 − cos 70.3) = 0.703 − 0.264 = 0.439; A₂ = 1.5(cos 70.3 − cos 138.2) − (138.19 − 70.3)° = 1.624 − 1.185 = 0.439 ✓.
+
+**Why no t_cr formula?** P_e changes with δ: step-by-step or simulation.
+
+**If reclosing succeeds** (line back): the curve is again 2: more room: "auto-reclosing after 0.5 s": 80% of the faults on lines are flashes that vanish.
+
+**If P₃ < P_m:** no balance at all: lost whatever the clearing time ✓ test first.
+
+**Letters:** r₁ = P₂/P₁, r₂ = P₃/P₁ in the books.
 :::remember **cos δ_cr = (P_m(δ_max − δ₀) + P₃cos δ_max − P₂cos δ₀)/(P₃ − P₂).**
 ```
 

@@ -55,6 +55,22 @@ $6000 \div 10 = 600$ rpm
 $12 \times 600 = 7200$
 $7200 \div 120 = 60$ Hz ✓
 :::answer $\ans{\text{Motor 10 poles, generator 12 poles (both at 600 rpm)}}$. Sense check: to get a **higher** frequency at the same speed, the generator needs **more** poles than the motor.
+:::more **Two gears on one shaft:** the shaft turns once, but the wheel with more teeth gives more clicks. The clicks are the cycles, the teeth the pole pairs.
+
+**Wrong turns**
+- 5 and 6 poles: poles come in pairs, N and S.
+- Motor 12, generator 10: turned round: gives 41.7 Hz.
+- "Any generator at 3600 rpm": the 50 Hz motor cannot run at 3600.
+
+**What else would fit?** 20 : 24 at 300 rpm, 30 : 36 at 200. Always multiples of 10 : 12. So the highest possible speed is 600 rpm: also asked in this form ✓.
+
+**From 50 to 25 Hz (old railways):** 2 : 1, so 4 : 2 at 1500 rpm: much easier.
+
+**From 50 to 16⅔ Hz:** 3 : 1: 6 : 2 at 1000 rpm.
+
+**With an induction motor as drive** the speed would be a little low, 582 rpm, and the output 58.2 Hz. Therefore a synchronous motor.
+
+**Today:** a converter with IGBTs does it without moving parts, but the big old sets have one good side: their heavy rotor keeps the frequency steady for a second when the grid stumbles.
 :::remember **Poles in the ratio of the frequencies, both even.**
 ```
 
@@ -92,6 +108,23 @@ $2 \times 15 = 30°$ ✓
 :::step Slots per pole per phase $\fx{m = \text{slots per pole} / 3}$
 $6 \div 3 = 2$
 :::answer $\ans{6 \text{ slots per pole},\ \beta = 30°,\ m = 2}$. The two-way check (30° both ways) shows the slot angle really is an electrical angle.
+:::more **A cake for four guests, with 24 candles.**
+
+**Wrong turns**
+- β = 360/24 = 15°: mechanical.
+- m = 24/3 = 8: that is slots per phase; over 4 poles: 2 ✓.
+- "Slots per pole" and "per pole pair" mixed: 12.
+
+**What one can read off now**
+- Full pitch: 6 slots: coil from slot 1 to 7.
+- Phase belt: 2 slots = 60° ✓ always 60° for three phases.
+- Phase B starts 120° = 4 slots later: slot 5; C in slot 9.
+- k_d = sin 30°/(2 sin 15°) = 0.966.
+- Order in the slots: A A C′ C′ B B A′ A′ C C B′ B′.
+
+**Change one thing:** the same 24 slots with 2 poles: 12 per pole, 15° electrical, m = 4. With 8 poles: 3 per pole, 60°, m = 1: "concentrated": k_d = 1.
+
+**If m is no whole number** (e.g. 27 slots, 4 poles: 2.25): fractional-slot winding: used in large slow machines, since it smooths the wave.
 :::remember **β = 180°/(slots per pole). m = slots/(poles · 3).**
 ```
 
@@ -173,6 +206,24 @@ $180 - 25.7 = 154.3°$ electrical
 $25.7 \div 2 = 12.86°$
 $\cos 12.86° = 0.975$
 :::answer $\ans{\alpha = 25.7°,\ \text{span} = 154.3°,\ k_p = 0.975}$. Sense check: a smaller short pitch than for the 5th (36°), so the fundamental loses even less (2.5 %).
+:::more **Scissors that cut off exactly one wave length of the unwanted ripple.**
+
+**Wrong turns**
+- Span = 25.7°.
+- α = 180/7 used as pitch factor cos 25.7° = 0.90: half angle forgotten.
+- 7 taken as "seventh part of 360".
+
+**Why zero?** k_p7 = cos(7 · 25.7°/2) = cos 90° = 0 ✓. In words: over a span of 6/7 of a pole the 7th wave has exactly three full lengths; both coil sides see the same value and cancel.
+
+**Span as a fraction:** 6/7. For the 5th: 4/5. For the 3rd: 2/3: (n − 1)/n ✓ easiest memory.
+
+**Can one build it?** Only if the slots per pole are a multiple of 7. With 9 slots per pole one takes 8/9 (20°), or 7/9 (40°). So the real choice is limited.
+
+**What of the 5th here?** cos(64.3°) = 0.434: also lowered.
+
+**Why is the 3rd not chosen?** In a star winding it cancels in the line voltage by itself.
+
+**Second gain:** shorter end turns: less copper, less loss.
 :::remember **α = 180°/n.** Little loss for the fundamental.
 ```
 
@@ -190,6 +241,22 @@ $\cos75° = 0.259$
 $7 \times 30 = 210$, $210 \div 2 = 105$
 $\cos105° = -0.259$ (size 0.259; the minus only means the 7th comes out reversed)
 :::answer $\ans{0.966,\ 0.259,\ 0.259}$. Both the 5th and the 7th drop to about a quarter, for only a 3.4 % loss of fundamental. That is why 5/6 pitch is so common.
+:::more **A compromise between two noisy neighbours:** neither is silenced, both are quiet.
+
+**Wrong turns**
+- α = 5/6 · 180 = 150: that is the span.
+- 5th: cos 15° · 5.
+- −0.259 as a mistake: the sign only turns the harmonic.
+
+**Second way with the span:** k_pn = sin(n · 150°/2): n = 1: sin 75° = 0.966 ✓; n = 5: sin 375° = sin 15° = 0.259 ✓.
+
+**What comes out in volts?** If the field has 10% of 5th: phase emf 10% · 0.259/0.966 = 2.7% (before the distribution factor); with distribution 0.2 more: below 0.6%: practically a sine.
+
+**3rd here:** cos 45° = 0.707: hardly touched: needs the star.
+
+**11th and 13th:** cos 165° = −0.966, cos 195°: not weakened at all: "slot harmonics": they survive each short pitch by a whole number of slots. Cure: skewed slots or fractional m.
+
+**5/6 is possible** if slots per pole are 6, 12, 18: 10 of 12 slots: most common design.
 :::remember **k_pn = cos(nα/2), 5/6: α = 30°.**
 ```
 
@@ -261,6 +328,24 @@ $\cos10° = 0.985$
 :::step $\fx{k_w = k_p k_d}$
 $0.985 \times 0.960 = 0.945$
 :::answer $\ans{k_d = 0.960,\ k_p = 0.985,\ k_w = 0.945}$. Sense check: both factors are a little below 1, so the winding keeps about 94 % of the "perfect" emf.
+:::more **Three singers a little out of step:** together 2.88 times as loud as one, not 3.
+
+**Wrong turns**
+- β = 360/36 = 10°.
+- m β/2 in the denominator too.
+- Calculator in radian.
+- k_p = cos 20°.
+- k_w = 0.96 + 0.985.
+
+**Second way for k_d, by arrows:** three arrows at −20°, 0°, 20°: sum 1 + 2 cos 20° = 2.879; ÷ 3 = 0.960 ✓. For m = 2: cos(β/2). Quicker than the formula for small m.
+
+**Limit:** many slots: k_d → 3/π = 0.955. So for three phases it always lies between 0.955 and 1: a result of 0.8 is wrong.
+
+**Single-phase machine** filling all slots (180° spread): 2/π = 0.637: that is why single-phase machines leave a third of the slots empty: (120°): 0.827.
+
+**Change one thing:** short by 2 slots: k_p = cos 20° = 0.940; k_w = 0.902.
+
+**This result (0.945)** comes back in example 7: do such factors once and carefully.
 :::remember **k_w = k_p · k_d.**
 ```
 
@@ -278,6 +363,24 @@ $3 \times \sin50° = 3 \times 0.766 = 2.298$
 :::step Divide
 $0.5 \div 2.298 = 0.218$
 :::answer $\ans{k_{d5} \approx 0.22}$, against $0.96$ for the fundamental. Distribution, too, cuts harmonics far more than the fundamental.
+:::more **Marching in step:** the slow drum hides the little delays; the fast drum shows them.
+
+**Wrong turns**
+- n only above or only below.
+- sin 150° taken as −0.5.
+- k_d1 raised to the 5th power.
+
+**By arrows:** angle between arrows 100°: 1 + 2 cos 100° = 0.653; ÷ 3 = 0.218 ✓.
+
+**Together with the short pitch (20°):** k_p5 = cos 50° = 0.643: k_w5 = 0.14. The fundamental 0.945. A 5th of 20% in the flux wave leaves 20 · 0.14/0.945 = 3%.
+
+**The 7th:** 1 + 2 cos 140° = −0.532: 0.177.
+
+**The slot harmonics:** n = 2S/P ± 1 = 17 and 19: angle 340° = −20°: k_d = 0.96: fully there! ✓ no winding trick helps.
+
+**Why do we care?** Harmonics in the voltage heat motors, disturb telephones, and in the motor's own field the 5th and 7th make crawling: chapter 6.
+
+**GATE takes** the fundamental mostly; the harmonic as the 2-mark version: only write n into each angle.
 :::remember **k_dn: put n in front of every β.**
 ```
 
@@ -326,6 +429,23 @@ $266.4 \times 0.945 = 251.7$ V
 :::step Star connection: line emf $= \sqrt3 \times$ phase emf
 $1.732 \times 251.7 = 435.9$ V
 :::answer $\ans{E_{ph} \approx 252\ \text{V},\ E_{line} \approx 436\ \text{V}}$. Sense check: without the winding factor it would be 266 V; the winding keeps about 94.5 % of it.
+:::more **A chain of small shops, each with its own little loss.**
+
+**Wrong turns**
+- T = 288 or 96: conductors taken as turns: 503 V.
+- k_w forgotten: 266 V: 5% high.
+- √3 for delta.
+- Divided by 2 for "4 poles, 2 parallel paths": only when it is said.
+
+**Where does 4.44 come from?** One conductor cuts 2φ in each half cycle: mean emf 2fφ; per turn 4fφ; form factor 1.11: 4.44 ✓.
+
+**Speed inside:** f = PN/120: at 1500 rpm. At 1200 rpm E falls to 201 V.
+
+**Backward:** wanted 11 kV line: E_ph = 6351: T = 6351/(4.44 · 50 · 0.025 · 0.945) = 1211 turns: for so many turns the slots are too few: so a big machine has a larger flux.
+
+**With a flux wave that has harmonics:** E = √(E₁² + E₃² + E₅²) per phase; in the line without the 3rd.
+
+**Typical data given instead:** "sinusoidal B, peak 0.9 T, D and L": first the flux per pole = average B × pole area πDL/P, and the average is 2/π × peak. Together φ = 2B·D·L/P.
 :::remember **E_ph = 4.44 f φ T k_w. Star: × √3.**
 ```
 
@@ -396,6 +516,23 @@ $0.866\cos120° + 0.866\cos60° = -0.433 + 0.433 = 0$
 :::step Vertical parts
 $0.866\sin120° + 0.866\sin60° = 0.75 + 0.75 = 1.5$
 :::answer $\ans{1.5F_m \text{ along } 90°}$. Sense check: the field points along $\theta = \omega t = 90°$ and has the same size, $1.5F_m$, as at every other instant ✓.
+:::more **Three friends pull a ring with ropes, each getting stronger and weaker in turn:** the ring goes round in a circle.
+
+**Wrong turns**
+- 0.866 + 0.866 = 1.73: added without direction.
+- C drawn at 240° with a negative value forgotten: then the sum is 0.866 at 180°.
+- "F_m along A".
+
+**Second way:** rule: the crest lies on the axis of the phase whose current is at its peak at that moment, and it has turned as far as ωt: 90° ✓. At 0°: on A.
+
+**Always 1.5:** for q phases: q/2. With two phases at 90°: 1.0.
+
+**Change one thing**
+- Two currents exchanged: turns the other way.
+- One phase open: the two others carry equal and opposite current: field only beats: "single phasing": motor hums and does not start.
+- All three currents equal and in phase (zero sequence): sum zero: 1 + 1 + 1 at 120° ✓ no field.
+
+**A GATE classic:** at the moment i_A = I_m, i_B = i_C = −I_m/2: 1.5 F_m along A.
 :::remember **1.5 F_m, turning with ωt.**
 ```
 
@@ -416,6 +553,24 @@ $7200 \times 0.001 = 7.2°$ mechanical
 :::step Electrical: $\fx{\theta_e = (P/2)\theta_m}$
 $3 \times 7.2 = 21.6°$ electrical
 :::answer $\ans{N_s = 1200\ \text{rpm};\ 7.2° \text{ mechanical} = 21.6° \text{ electrical in 1 ms}}$. Sense check: $\omega t = 360 \times 60 \times 0.001 = 21.6°$, and the crest moves exactly with $\omega t$ ✓.
+:::more **A big clock whose hand must pass three pairs of marks for one cycle-turn.**
+
+**Wrong turns**
+- 60 · 60/3 = 1200 ✓, but 120 · 60/3 = 2400: poles and pairs mixed.
+- 7.2° called electrical.
+- 50 Hz by habit: 1000 rpm.
+
+**Second way:** in electrical degrees every machine is the same: 360° per cycle: 1 ms of 16.67 ms = 21.6° ✓; mechanical = that ÷ 3.
+
+**Speed at the bore:** diameter 0.3 m: 0.3 · π · 20 = 18.8 m/s.
+
+**In a linear motor** the same field runs straight: v = 2 · pole pitch · f: with 10 cm pitch and 60 Hz 12 m/s: metro trains, magnetic levitation.
+
+**When harmonics exist:** the 5th runs at N_s/5 backward, the 7th at N_s/7 forward.
+
+**An observer on the rotor** (slip 4%) sees only 0.86° electrical per ms.
+
+**Question often added:** how long for one full turn? 50 ms.
 :::remember **N_s = 120f/P. Electrical = pole pairs × mechanical.**
 ```
 

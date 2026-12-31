@@ -98,6 +98,31 @@ $-45^\circ$
 $7.07$ V
 :::answer
 $y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactly as the frequency-response rule says.
+:::more **The rule of the corner:** 0.707 and 45°, always together.
+
+**Wrong turns**
+- 5 V: "half".
+- Phase +45°: that is a high-pass.
+- 1000 taken as Hz.
+- RC = 10⁶.
+
+**By phasors:** 10 · (−j1000)/(1000 − j1000) = 7.07∠−45° ✓.
+
+**Why is no other frequency born?** Linear and time-invariant: a tone stays a tone. If a circuit gives new frequencies, it is non-linear or switched ✓ often an MCQ.
+
+**Across R:** 7.07∠+45°: both parts add up to 10 at right angles ✓.
+
+**Change one thing**
+
+| ω | size | angle |
+|---|---|---|
+| 100 | 9.95 | −5.7° |
+| 1000 | 7.07 | −45° |
+| 10,000 | 0.995 | −84° |
+
+**"Steady state"** matters: at switching on there is also a part e^(−1000t), gone after 5 ms.
+
+**Loaded with 1 kΩ:** corner 2000 rad/s, dc gain ½.
 :::remember **ω_c = 1/RC.**
 ```
 
@@ -119,6 +144,26 @@ $0.497$ V
 $-84.3^\circ$
 :::answer
 $y(t) = 5 + 0.497\cos(10\,000t - 84.3^\circ)$ V. The DC is kept and the ripple is cut about 10 times: this is how a smoothing filter works.
+:::more **A sieve:** the sand (dc) falls through, the stones stay.
+
+**Wrong turns**
+- 10 · 0.0995: both added first.
+- DC also × 0.707.
+- Ripple 0.05: 40 dB.
+
+**20 dB per decade** ✓: ten times above the corner → a tenth.
+
+**Ripple factor:** before 5/√2/5 = 70.7%; after 7%.
+
+**Better:** corner ten times lower: 0.05 V, but then the output needs 50 ms to follow a change: smooth or quick, never both.
+
+**Two stages (buffered):** 0.05 V as well with only 2 ms delay: higher order is better than lower corner.
+
+**L-C filter:** falls with 40 dB per decade and loses no dc voltage: therefore power supplies use L and C; R-C only for signals.
+
+**In PWM:** this is how an Arduino makes an analog voltage: duty 0.5 of 10 V gives 5 V + harmonics.
+
+**Superposition** carries it all: each tone alone, then sum.
 :::remember **Ten times above the corner: about a tenth.**
 ```
 
@@ -150,6 +195,27 @@ $h(t) = \dfrac{\sin(200\pi t)}{\pi t}$
 $\dfrac{200\pi}{\pi}$
 :::answer
 $h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi = 200$ ✓.
+:::more **The sharpest hit an ideal filter can pass:** its height is its bandwidth.
+
+**Wrong turns**
+- 200π = 628.
+- 100: half.
+- 1: gain.
+- 400: both sides without 2π.
+
+**In hertz:** 200π rad/s = 100 Hz; h(0) = 2B = 200 ✓ quick form.
+
+**Zeros of h:** each 1/(2B) = 5 ms.
+
+**With gain 3:** 600. With delay e^(−jω0.01): the peak moves to 10 ms, and h(0) is a sine of −2π: 0 ✓ trap.
+
+**Step answer:** overshoots by 9% whatever B is: Gibbs ✓.
+
+**Real filters** (Butterworth) of high order come near, but with delay.
+
+**Area of h** = H(0) = 1: a dc input stays as it is.
+
+**The question's style:** "h(0) = ?" needs only an area: compare the examples "area under the spectrum" and "h(0) of trig terms": all one rule.
 :::remember **h(0) = W/π.**
 ```
 
@@ -169,6 +235,27 @@ $5,\ 18,\ 22,\ 35$ Hz
 $18$ Hz and $22$ Hz
 :::answer
 $y(t) = \sin(36\pi t) + \cos(44\pi t)$. The 5 Hz and 35 Hz tones are blocked completely; the two inside pass with gain 1 and no phase shift ($H$ is real and positive there).
+:::more **A doorman with a list:** only guests between 15 and 25 Hz.
+
+**Wrong turns**
+- Box of 2: gain 2: the cosine brings ½ ✓.
+- Passband 40π ± 5π.
+- cos(44π t) thought blocked because h contains cos(40π t).
+- 36 and 44 read as Hz.
+
+**Recipe:** h = (low-pass) × cos: band-pass with centre from the cosine, half width from the sine ✓.
+
+**If a tone lies on the edge** (30π): gain ½ in the ideal picture.
+
+**Periodic?** Output: 18 and 22 Hz: common 2 Hz: period 0.5 s.
+
+**With h = [sin 10πt/(πt)] only:** nothing passes but the 5 Hz on the edge.
+
+**High-pass from low-pass:** δ(t) − h(t).
+
+**Where?** In a radio's IF stage 455 ± 5 kHz; in an equaliser a row of such boxes.
+
+**Time taken:** 1 minute if you change everything to Hz first.
 :::remember **sin Wt/πt · 2cos ω₀t: band ω₀ ± W.**
 ```
 
@@ -244,6 +331,30 @@ $c_1/c_2$ (finite)
 $\dfrac{c_1}{a_2s^2} \to 0$
 :::answer
 **Low-pass.** (Numerator $s^2$ would make it high-pass; $s$ alone band-pass.)
+:::more **Ask only at the two ends of the street,** and you know the kind of the house.
+
+**Wrong turns**
+- "Second order, so band-pass".
+- Poles calculated.
+- "a₁ = b₁ = 0: nothing left, so all blocked".
+
+**Table by the numerator** (over a₂s² + b₂s + c₂)
+
+| top | type |
+|---|---|
+| number | low-pass |
+| s | band-pass |
+| s² | high-pass |
+| s² + ω₀² | notch |
+| s² − bs + c | all-pass |
+
+**In a series RLC:** voltage over C: low-pass; R: band-pass; L: high-pass; L and C together: notch ✓ the whole table in one circuit.
+
+**dc gain** c₁/c₂; corner √(c₂/a₂); damping b₂.
+
+**Falls with 40 dB per decade.**
+
+**With only b₁ left:** band-pass; with a₁ only: high-pass; a₁ and c₁, b₁ = 0: notch: GATE changes just these zeros.
 :::remember **Only a number on top: low-pass.**
 ```
 
@@ -265,6 +376,24 @@ band-pass possible
 acts as an integrator over that range
 :::answer
 It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible because $H$ is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+:::more **A team with two talents,** but one it can never have.
+
+**Wrong turns**
+- Integrator chosen.
+- Low-pass excluded since "s is on top".
+- Band-pass excluded because of B.
+
+**Count the powers:** top 1, bottom 2: difference 1: at high frequency always falls with 20 dB/decade → never high-pass ✓ five seconds.
+
+**When a high-pass?** Equal powers: A s²: then H(∞) = A.
+
+**Integrator 1/s:** gain falls with 20 dB per decade, phase −90°: true above the poles ✓.
+
+**Is a differentiator possible?** Below the poles with B tiny: H ≈ As/D: yes, over a range.
+
+**"Can be used as"** means: with a suitable choice of values and in a suitable range: this wording decides.
+
+**Real example:** RC low-pass used as an integrator for square waves: triangle comes out, if RC ≫ T.
 :::remember **As/s² → 0: never a high-pass.**
 ```
 
@@ -282,6 +411,26 @@ $1$
 gain 0 at $\omega = 2$ rad/s
 :::answer
 A **notch** filter at 2 rad/s: gain 1 at both ends, zero at $\omega = 2$.
+:::more **One missing tooth in a comb.**
+
+**Wrong turns**
+- Band-pass: exchanged.
+- 4 rad/s.
+- "Zero at s = −2".
+
+**How narrow?** Damping term 2 = bandwidth: 2 rad/s: Q = 1: broad. For a fine 50 Hz notch in an ECG: s² + 314² over s² + 10s + 314²: 1.6 Hz wide ✓.
+
+**Phase:** runs from 0 to −90° just below 2, jumps to +90°, back to 0.
+
+**Test:** input cos 2t + cos 10t: output only the second: |H(j10)| = 96/√(96² + 20²) = 0.979 ✓.
+
+**1 − band-pass:** 1 − 2s/(s² + 2s + 4) ✓ the same: a way to build it.
+
+**Twin-T** network: passive notch with R and C.
+
+**At ω = 2 exactly the steady output is zero,** but at switching on a short dying piece appears.
+
+**Two poles on the left:** stable.
 :::remember **s² + ω₀² on top: notch.**
 ```
 
@@ -332,6 +481,31 @@ $K = 4$, constant over the signal's band
 $t_d = 0.005$ s $= 5$ ms
 :::answer
 $y(t) = 4\,x(t - 0.005)$: four times larger, 5 ms later, no distortion. (A signal with frequencies above 1000 rad/s would lose them and be distorted.)
+:::more **A faithful photo, enlarged and sent by post:** size and time changed, nothing else.
+
+**Wrong turns**
+- x(t + 0.005).
+- 5 s.
+- "Phase not zero, so distorted".
+- Phase in degrees.
+
+**Two conditions**
+
+| size | phase | result |
+|---|---|---|
+| constant | straight line through 0 | no distortion |
+| constant | bent | phase distortion |
+| not constant | line | amplitude distortion |
+
+**Each tone:** 200 rad/s turns by 1 rad, 800 by 4 rad: different angles, **equal time** ✓ the point.
+
+**A line not through 0** (e.g. −0.005ω − 1): the envelope is late by 5 ms, but the carrier is turned: for AM harmless, for pulses not.
+
+**Transmission line:** if R/L = G/C (Heaviside): distortionless ✓ power systems.
+
+**Limit 1000:** a square wave of 300 rad/s would lose its 5th harmonic (1500).
+
+**Ear and eye:** the ear forgives phase, the eye (picture, data) does not.
 :::remember **Flat |H|, straight-line phase: slope = delay.**
 ```
 
@@ -376,6 +550,30 @@ $0.5$ ms
 $0.1$ ms
 :::answer
 The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes phase distortion, as well as amplitude distortion. Well below $\omega_c$ the delay is nearly constant at $RC$: there it is almost distortionless.
+:::more **Slow tones are stopped longer at the gate than quick ones.**
+
+**Wrong turns**
+- −φ/ω: that is the **phase** delay: at 1000: 0.785 ms.
+- RC for all.
+- Unit rad.
+
+**Two delays**
+
+| ω | phase delay | group delay |
+|---|---|---|
+| 0 | 1 ms | 1 ms |
+| 1000 | 0.785 | 0.5 |
+| 3000 | 0.416 | 0.1 |
+
+Equal only at low frequency ✓. Group delay belongs to the envelope (the message), phase delay to the single wave.
+
+**When is the RC harmless?** Signal below 0.1ω_c: size −0.5%, delay −1% ✓: so take the corner ten times above the signal.
+
+**Compensation:** an all-pass behind it evens the delays: used in old telephone lines.
+
+**For linear phase in all:** FIR filter with symmetrical h: the reason for digital filters.
+
+**In control:** delay = lost phase margin.
 :::remember **τ_g = −dφ/dω. Not constant → distortion.**
 ```
 
@@ -395,6 +593,26 @@ $\tau_g = \dfrac{2}{1 + \omega^2}$
 $2$ s; $1$ s
 :::answer
 Flat magnitude, but the group delay changes (2 s → 1 s), so an all-pass still causes **phase distortion**. A flat $|H|$ alone is not enough.
+:::more **All guests get in, but some wait longer in the hall:** the party begins mixed up.
+
+**Wrong turns**
+- "Flat gain, so distortionless".
+- High-pass because of −1 at dc: size 1 there too.
+- Unstable because of the zero at +1: zeros do not decide stability ✓.
+
+**Phase:** 180° at 0 (gain −1), 90° at 1, 0° at ∞.
+
+**Step answer:** starts at +1, ends at −1: goes first the "wrong" way: non-minimum phase: like a car's rear when reversing ✓ control.
+
+**y(t) for a step:** −1 + 2e^(−t).
+
+**Energy:** output energy = input energy, always.
+
+**With (1 − s)/(1 + s):** starts at 0°, ends at −180°: the same up to sign: model for a delay of 2 s (Padé): e^(−2s) ≈ (1 − s)/(1 + s) ✓ group delay 2 at ω = 0.
+
+**Lattice network** makes it with L and C.
+
+**Pattern:** zeros are the mirror images of the poles.
 :::remember **Flat size alone is not enough.**
 ```
 

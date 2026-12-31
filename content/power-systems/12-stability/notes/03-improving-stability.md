@@ -28,6 +28,23 @@ $-0.1222$, so $\delta_{cr} = 97.02^\circ$
 :::step $t_{cr} = \sqrt{4\times5\times(97.02^\circ - 19.47^\circ)/314.16}$ with the angle 1.3534 rad
 $\sqrt{0.0862} = 0.294$ s
 :::answer $\ans{0.235\ \text{s} \to 0.294\ \text{s}}$: the breaker gets about 3 more cycles
+:::more **Raising the wall of the dam** and at the same time lowering the water.
+
+**Wrong turns**
+- t_cr ∝ 1/X: 0.35.
+- Same δ₀ kept.
+- Compensation "67%": it is 33%: 0.2/0.6.
+- cos δ_cr negative feared: angle above 90° is fine ✓.
+
+**What has improved?** Steady limit 2 → 3; angle 30 → 19.5°; spring stiffer: 1.73 → 2.83; time + 25%.
+
+**Other ways:** parallel line (X halved), higher voltage (V²: 400 → 765 kV: factor 3.7), quick excitation, fast valving, braking resistor, single-pole switching, HVDC beside.
+
+**Price:** series capacitors bring over-voltage at faults (MOV protection) and subsynchronous resonance with the shaft: Mohave 1970: two broken shafts. At most 70%.
+
+**With thyristors (TCSC):** X controlled within ms: damps swings: in India at Raipur and Purnea.
+
+**GATE likes:** "which does **not** improve": higher X, slow breakers.
 :::remember **Smaller X, longer t_cr.**
 ```
 
@@ -73,6 +90,24 @@ The machine above ($P_{max} = 2$, $P_m = 1$) has $t_{cr} = \given{0.235\ \text{s
 :::step $t_{cr}$ is proportional to $\sqrt{H}$, so multiply by $\sqrt{10/5}$
 $0.235\times1.414$
 :::answer $\ans{t_{cr} \approx 0.332\ \text{s}}$ (same $\delta_{cr} = 79.6^\circ$)
+:::more **A lorry and a bicycle at the same slope:** the lorry needs longer to get going.
+
+**Wrong turns**
+- Doubled: 0.47.
+- δ_cr changed.
+- 0.235/1.414.
+
+**Why the root?** Angle ~ t²/H ✓.
+
+**Other dependences:** at the same δ's t ∝ 1/√P_m; frequency: 1/√f.
+
+**Is H a cure in practice?** Heavier rotors cost: 1980s machines H = 6; modern ones with better cooling are lighter: H = 3: worse; saved by quick breakers and excitation.
+
+**Synchronous condensers with flywheels** are built again (Ireland, Australia, planned in Rajasthan): they bring inertia into grids full of solar power ✓ topical.
+
+**Same question backwards:** needed t_cr = 0.3: H = 5 · (0.3/0.235)² = 8.1 s.
+
+**For small-disturbance swings:** f_n ∝ 1/√H: 0.83 Hz.
 :::remember **t_cr ∝ √H.**
 ```
 
@@ -101,6 +136,22 @@ $\delta_0 = 30^\circ$
 :::step Margin $= (2.0 - 1.0)/2.0$
 $50\%$
 :::answer $\ans{\delta_0 = 30^\circ;\ \text{margin } 50\%}$
+:::more **How far from the cliff do you walk?**
+
+**Wrong turns**
+- (2 − 1)/1 = 100%.
+- 30/90 = 33%: angles instead of power.
+- X in ohm.
+
+**At 80% load of the limit:** 53°: margin 20%: too little; usual ≥ 30%: δ below about 45°.
+
+**What must be in X?** Generator + transformer + line, all on one base. With X_d (sync., 1.0 and more) for slow changes; X_d′ for the transient margin ✓ different numbers for the same machine.
+
+**With automatic voltage regulator:** E rises with load: the limit goes beyond 90°: "dynamic stability".
+
+**What lowers the margin suddenly?** One of two lines trips: X grows: P_max falls: N − 1 rule: the rest must still have a margin.
+
+**Two-line check:** if P_max falls to 1.5: sin⁻¹(0.667) = 42°, margin 33% ✓ acceptable.
 :::remember **Margin = (P_max − P₀)/P_max.**
 ```
 

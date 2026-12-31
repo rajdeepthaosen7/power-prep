@@ -9545,6 +9545,26 @@ $1 - K = 0$
 $\ans{K = 1}$
 :::answer
 (a) $-1 \pm j5$. (b) $K = 1$, with both poles at −1. Sense check: the pole pair stays on the line $\sigma = -1$ for every $K > 1$, as the picture shows ✓.
+:::more **Two trains on one track run at each other, meet at −1, and then leave the track, one up, one down.**
+
+**Wrong turns**
+- Poles 0 and −2 given as the answer: these are the **open-loop** poles, true only for K = 0.
+- √(1 − 26) = 5: the j lost: poles 4 and −6: "unstable".
+- Critical at K = 4: from b² = 4c with a slip: 4 = 4K: K = 1 ✓.
+
+**The trip with K**
+
+| K | poles | behaviour |
+|---|---|---|
+| 0 | 0, −2 | open loop |
+| 0.75 | −0.5, −1.5 | slow, no overshoot |
+| 1 | −1, −1 | critical |
+| 2 | −1 ± j1 | ζ = 0.707 |
+| 26 | −1 ± j5 | ζ = 0.196, 53% overshoot |
+
+**What gets better with K, what worse?** Rise time and steady error get better; overshoot worse; the settling time stays 4 s from K = 1 on, since σ = 1 does not move. A typical statement question.
+
+**Could it ever get unstable?** No: the line stays at −1. A second-order system without zeros on the right is stable for every K: on paper. In the real world small extra time constants bend the lines to the right.
 :::remember **Equal roots = critical damping.**
 ```
 
@@ -9620,6 +9640,21 @@ $2\sqrt2 = 2.83$
 $2\sqrt2\times2\sqrt2 = 8$
 :::answer
 Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s + 8 = 0$ has roots $-2 \pm j2$ ✓.
+:::more **Two lighthouses:** you know where you are when both bearings fit.
+
+**Wrong turns**
+- Angle from 0 taken as 45°: the arrow points up and to the **left**: 135°.
+- Arrow drawn from the point to the pole: turned round: always **from** the pole **to** the point.
+- K = 2.83 + 2.83.
+- −180° thought different from +180°: same thing.
+
+**Second way:** put s into K = −s(s + 4): −(−2 + j2)(2 + j2) = −(−4 − 4) = 8 ✓. If K comes out **real and positive**, the point lies on the locus; complex or negative: not. One calculation answers both questions. With a calculator that knows complex numbers it is the quickest.
+
+**By symmetry:** each point on the line σ = −2 has angles that add to 180° ✓: that is why the locus is that vertical line.
+
+**ζ there:** 45°: 0.707, ω_n = √8 = 2.83.
+
+**Change one thing:** the point −2 + j3: also on it, K = 13.
 :::remember **Angle decides "on or off", distances give K.**
 ```
 
@@ -9647,6 +9682,19 @@ $\sqrt{1 + 4} = \sqrt5$ each
 $\ans{K = 5}$
 :::answer
 $j1$ is **not** on the locus (no $K$ makes this system oscillate at 1 rad/s). $-1 + j2$ **is**, at $K = 5$. Sense check: the table above gave $-1 \pm j2$ at $K = 5$ ✓.
+:::more **A key that does not fit, however hard you push:** K cannot repair a wrong angle.
+
+**Wrong turns**
+- K for j1 "calculated" from the lengths: 1 · √5 = 2.24: without the angle test it means nothing. The most common loss of marks here.
+- tan⁻¹(2/1) used for the arrow from −2 to j1.
+
+**Second way:** K = −s(s + 2) at j1: −(j1)(2 + j1) = 1 − j2: complex: not on it ✓. At −1 + j2: −(−1 + j2)(1 + j2) = −(−1 − 4) = 5 ✓.
+
+**Meaning:** not on the locus = "with gain alone you never get this pole".
+
+**And if one wants it all the same?** Then a compensator must bring the missing angle: at j1 −116.6°: missing −63.4°. For a point further left one needs positive angle: a **lead** compensator. This number is exactly the "angle deficiency" of the design questions.
+
+**Change one thing:** a pole at −2 + j1? Angle: 180 − 26.6 + 90 = 243.4: no. Only the line σ = −1 and the axis between 0 and −2.
 :::remember **Sum of angles ≠ 180° → no K at all.**
 ```
 
@@ -9703,6 +9751,22 @@ $\sqrt6 = 2.449$
 $2.449 \div 2.449 = 1$
 :::answer
 The point is on the locus and $\ans{K = 1}$, exactly as the table said ✓. Note how the zero''s angle came in with a **plus** sign.
+:::more **Helpers and hinderers in a tug of war of angles.**
+
+**Wrong turns**
+- Zero subtracted: −250.6°.
+- K = product to zeros over product to poles: here also 1! By chance. For other points upside down.
+- Angle from −1: 54.7°: the point is left of −1: 125.3°.
+
+**Second way by polynomial:** (s + 1)(s + 2) + (s + 4) = s² + 4s + 6: roots −2 ± j√2 ✓. For second order always the quickest check.
+
+**The shape:** two poles, one zero to the left: a circle round the zero with radius √((4 − 1)(4 − 2)) = √6 = 2.449 ✓: exactly the length found from −4. So each complex point of this locus has the distance 2.449 from −4.
+
+**Where the circle meets the axis:** −4 ± 2.449: −1.55 and −6.45: breakaway and break-in.
+
+**What does the zero do?** Pulls to the left: more damping: PD action.
+
+**Change one thing:** K = 2: s² + 5s + 10: −2.5 ± j1.94: distance from −4: √(2.25 + 3.75) = √6 ✓.
 :::remember **K = Π(to poles)/Π(to zeros).**
 ```
 
@@ -9743,6 +9807,26 @@ $-(0^\circ + 0^\circ) = 0^\circ$: an **even** multiple of 180°
 $(s + 1)(s + 2) - K = 0$
 :::answer
 Positive feedback: $T = \ans{\dfrac{K}{(s + 1)(s + 2) - K}}$. For normal negative feedback the part **between** −1 and −2 would be on the locus and the branches would break away there (like $K/(s(s + 2))$ above).
+:::more **A microphone before its own loudspeaker:** the more gain, the further things run away.
+
+**Wrong turns**
+- "All on the real axis, so negative feedback with large damping".
+- T with + K.
+- Only one branch looked at.
+
+**Second way:** (s + 1)(s + 2) = K: s = −1.5 ± √(0.25 + K): one goes right, one left ✓; never complex.
+
+**When unstable?** K > 2: the right one crosses 0: at s = 0: K = 1 · 2 = 2 ✓.
+
+**Rules for positive feedback ("complementary locus")**
+- Axis: on where the count to the right is **even** (0 included).
+- Asymptotes: 360° · q/(P − Z): 0°, 180° here.
+- Departure: 0° instead of 180° in the formula.
+- The rest unchanged.
+
+**The same picture comes** with negative feedback and negative K. GATE asks "root locus for K < 0".
+
+**A trap:** a factor (1 − s) in the numerator: the minus at s makes an ordinary loop into this kind: right-half-plane zero.
 :::remember **Parts of the axis are then just the other way round.**
 ```
 
@@ -10019,6 +10103,22 @@ count 1, odd → on
 count 2, even → off
 :::answer
 Only the segment from −2 to 0, just as we found by solving the quadratic in lesson 1 ✓.
+:::more **Count the people in front of you in the queue:** odd: you get in.
+
+**Wrong turns**
+- Counted to the left.
+- −3 thought to be on since "poles go to infinity on the left": here they go up and down.
+- Complex poles counted: they come in pairs and never change odd/even.
+
+**Why does it work?** A pole to the right of the point gives an arrow pointing left: 180°; one to the left gives 0°. The sum is an odd multiple of 180° only for an odd count ✓.
+
+**Double poles** count twice: K/(s²(s + 2)): right of 0: 0; between −2 and 0: 2, off; left of −2: 3, on.
+
+**Do the first thing always:** draw × and o, shade the axis: 20 seconds, and in MCQs with four pictures two options fall at once.
+
+**Between two poles** shaded → breakaway; between two zeros → break-in; pole to zero → usually just a road.
+
+**With a zero at −1:** K(s + 1)/(s(s + 2)): −1 to 0 and left of −2: no breakaway at all.
 :::remember **Odd → on the locus.**
 ```
 
@@ -10038,6 +10138,28 @@ odd → on
 even → off
 :::answer
 −1 and −6. The real-axis parts are $(-7, -5)$ and $(-2, 0)$: two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+:::more **The same queue with ladies and gentlemen:** for counting, each is one person.
+
+**Wrong turns**
+- Only poles counted: −6: 1, odd (right by luck); −1: 0, off: wrong.
+- −4 taken as on, since it "lies between a zero and a pole".
+- −10 on: as for three.
+
+**All parts**
+
+| stretch | count | on? |
+|---|---|---|
+| right of 0 | 0 | no |
+| −2 to 0 | 1 | yes |
+| −5 to −2 | 2 | no |
+| −7 to −5 | 3 | yes |
+| left of −7 | 4 | no |
+
+**P = Z:** no asymptotes: nothing goes to infinity; all branches end at the zeros.
+
+**The points on the axis:** dK/ds = 0: (2s + 12)(s² + 2s) = (s² + 12s + 35)(2s + 2): 10s² + 70s + 70 = 0: s = −1.21 and −5.79 ✓ one in each shaded part: break-in and breakaway.
+
+**Always stable?** For K > 0 the zero at 0 is reached only at K → ∞: the pole creeps to 0: slow, but stable.
 :::remember **−6 has 3: on.**
 ```
 
@@ -10099,6 +10221,29 @@ $0 - 3 - 4 = -7$
 $\ans{\sigma_A = -2.33}$
 :::answer
 Asymptotes at ±60° and 180° from −2.33. Sense check: the centroid lies among the poles, a little left of their middle ✓.
+:::more **Three spokes of a wheel, 120° apart:** seen from far away the three poles look like one triple pole at their centre of gravity.
+
+**Wrong turns**
+- Centroid −7/2 or −7: divided by 2 or not at all.
+- Angles 0°, 120°, 240°: those are for positive feedback.
+- Zero counted as pole at the origin: "type 1" already contains it.
+
+**Table for angles**
+
+| P − Z | angles |
+|---|---|
+| 1 | 180° |
+| 2 | ±90° |
+| 3 | ±60°, 180° |
+| 4 | ±45°, ±135° |
+
+**What follows at once?** For P − Z ≥ 3 two branches go to the right: unstable for large K, always ✓. For P − Z = 2 the vertical asymptote at the centroid decides.
+
+**With a zero at −2 added:** P − Z = 2; centroid (−7 + 2)/2 = −2.5: vertical: stable for all K.
+
+**Careful with signs:** zero at −2 is subtracted: −7 − (−2).
+
+**Centroid need not lie on the locus**, but it always lies on the real axis.
 :::remember **Centroid = (Σpoles − Σzeros)/(P − Z), angles 180°(2q + 1)/(P − Z).**
 ```
 
@@ -10145,6 +10290,26 @@ $s = -3$
 $K = 9$
 :::answer
 $\ans{-3}$, midway between the two poles, at $K = 9$ (the top of the hill in the picture). For two simple real poles the breakaway is always the midpoint.
+:::more **Two equally strong neighbours meet in the middle.**
+
+**Wrong turns**
+- K = −9 from K = s(s + 6): sign lost at the start: 1 + G = 0 gives the minus.
+- Breakaway at −6.
+- dG/ds = 0 instead: gives the same point: allowed ✓ (since K = −1/G).
+
+**Second way:** discriminant: s² + 6s + K: 36 = 4K: K = 9 ✓.
+
+**Meaning:** largest K without overshoot: **critical damping**: the question "maximum K for non-oscillatory response" is this one.
+
+**In general:** a/2, K = a²/4.
+
+**Settling time** there 4/3 = 1.3 s. A larger K does not make it shorter.
+
+**What angle do they leave with?** ±90°: when n branches meet, they leave at 180°/n.
+
+**Change one thing:** poles −1 and −6: middle −3.5, K = 2.5² = 6.25.
+
+**With zeros or more poles** the middle is no longer right: next example.
 :::remember **dK/ds = 0. Two poles: the middle.**
 ```
 
@@ -10164,6 +10329,24 @@ $s = -6$ or $s = -2$
 $2\times4\times4 = 32$
 :::answer
 $\ans{s = -2}$ (the −6 is the double pole itself). Sense check: it is not the midpoint −3; the double pole at −6 pushes twice as hard, so the meeting point moves towards 0.
+:::more **Two against one:** the meeting place moves toward the single one.
+
+**Wrong turns**
+- −3 or −6.
+- K = 2 · 4 = 8: one of the double pole''s distances left out.
+- Product rule: (s + 6)² only.
+
+**Second way, "sum of 1/distance":** Σ1/(s − p) = 0: 1/2 = 1/4 + 1/4 ✓ at −2. This form often needs no expansion: pole forces in balance, like charges on a line.
+
+**Limit of stability:** s³ + 12s² + 36s + K: K = 432, ω = 6.
+
+**Overview:** 0 < K < 32 no oscillation; 32 to 432 damped oscillation; above unstable. Three questions, one sketch.
+
+**General:** double pole at −a: breakaway at −a/3, K = 4a³/27: a = 6: 32 ✓. A formula that pays off.
+
+**And at −6?** There K = 0: two branches start there: one goes left, one right: also "solution", but it is the start.
+
+**Asymptotes:** centroid −4, ±60°, 180°.
 :::remember **Take only the solution on the locus.**
 ```
 
@@ -10189,6 +10372,23 @@ $s^2 = 5$, so $s = \pm\sqrt5 = \pm2.236$
 $s = -\sqrt5$
 :::answer
 $\ans{s = -\sqrt5}$. The complex branches move on a circle of radius $\sqrt5$ round the zero and meet the axis there. Check: the distance from the zero (0) to the pole $-1 + j2$ is $\sqrt{1 + 4} = \sqrt5$ too ✓.
+:::more **Two swimmers from the lake reach the beach and walk apart along it.**
+
+**Wrong turns**
+- +√5: right of the zero: count 0: not on the locus.
+- −1: the real part of the poles.
+- "Breakaway" and "break-in" mixed: K has a **minimum** along the axis at a break-in.
+- 6Ks not seen as gain: first divide: 1 + 6Ks/(s² + 2s + 5).
+
+**K there:** s² + 2s + 5 = 5 − 4.472 + 5 = 5.528; ÷ (6 · 2.236) = 0.412. Beyond this K both poles are real: no oscillation.
+
+**Check by discriminant:** (2 + 6K)² = 20: K = 0.412 ✓ quicker!
+
+**What does K mean here?** It is **not** the loop gain but, for example, the tachometer constant or a friction: "root contour": how a parameter in the middle term moves the poles. The trick is worth much: any parameter can be brought to this form.
+
+**ω_n stays √5** for each K (constant term) ✓ hence the circle round 0. ζ grows: 0.447 → 1.
+
+**After the break-in:** one to 0 (slow!), the other to −∞: too much damping makes slow.
 :::remember **D′N = DN′. Two poles, one zero: circle round the zero.**
 ```
 
@@ -10227,6 +10427,24 @@ $s^2 = -12$, $s = \pm j\sqrt{12} = \pm j3.46$
 $\omega^2 = 12$, $K = 7\times12 = 84$ ✓
 :::answer
 Asymptotes at ±60° and 180° from −2.33; the locus crosses the $j\omega$ axis at $\pm j\sqrt{12}$ when $K = 84$. Stable for $0 < K < 84$.
+:::more **Where does the road leave the safe country?**
+
+**Wrong turns**
+- K = 84 with s² row 7s² + 12: K must stand there.
+- ω = 12.
+- Breakaway asked and −2.33 (centroid) given: it is −1.13.
+
+**Short rule for third order** s³ + as² + bs + K: K = ab, ω = √b ✓: 7 · 12, √12.
+
+**The breakaway:** 3s² + 14s + 12 = 0: −1.13 and −3.54; the second lies between −3 and −4: off. K = 1.13 · 1.87 · 2.87 = 6.06.
+
+**With all three values:** K < 6.06: no overshoot; at 21: gain margin 4 = 12 dB (84/21).
+
+**Third root at K = 84:** −7 (sum stays −7) ✓: s³ + 7s² + 12s + 84 = (s + 7)(s² + 12) ✓.
+
+**Period of the oscillation at the limit:** 2π/3.46 = 1.81 s: used in tuning by Ziegler and Nichols: K_u = 84, T_u = 1.81: PID values follow. So this "theoretical" point is measured in real plants.
+
+**Asymptote and crossing:** the asymptote cuts the jω axis at 2.33 · 1.732 = 4.04, the locus at 3.46: only far away are they equal.
 :::remember **Crossing: Routh, s¹ row zero. K = 84, ω = √12.**
 ```
 
@@ -10267,6 +10485,23 @@ $90^\circ$
 $180^\circ - 225^\circ = -45^\circ$
 :::answer
 $\ans{\theta_d = -45^\circ}$: the branch leaves heading down and to the right. By symmetry, the branch from $-1 - j1$ leaves at $+45^\circ$.
+:::more **Which way does the bird leave the nest?** Where the others push it.
+
+**Wrong turns**
+- 45° for the pole at 0: arrow goes up-left: 135°.
+- The own pole counted.
+- Sign: 225 − 180 = +45: would lead to the left.
+- 3 lines measured in the wrong direction.
+
+**Check with a small K:** s³ + 2s² + 2s + 0.1 = 0: near −1 + j1: shift −0.1/(3s² + 4s + 2) at s = −1 + j1: 3(−j2) + (−4 + j4) + 2 = −2 − j2; −0.1/(−2 − j2) = 0.025(1 − j1) ✓ direction −45°. This works for any case and needs no picture.
+
+**Why does it matter?** Down-right means: damping gets worse at once with K: unstable from K = 4.
+
+**With a zero at −2 added:** arrow from −2: 1 right, 1 up: +45°: θ_d = 0°: horizontally to the right.
+
+**Lower pole:** the mirror ✓. Real poles leave at 0° or 180°.
+
+**Similar for zeros:** angle of arrival = 180° − zeros + poles.
 :::remember **θ_d = 180° − (other poles) + (zeros).**
 ```
 
@@ -10284,6 +10519,22 @@ $90^\circ$
 $206.6^\circ$, the same as $-153.4^\circ$
 :::answer
 $\ans{\theta_d = 206.6^\circ}$: the branch leaves to the **left and a little down**, on its way round the circle to the break-in point $-\sqrt5$. Sense check: on a circle centred at 0, the direction of travel is at right angles to the radius: $116.6^\circ + 90^\circ = 206.6^\circ$ ✓.
+:::more **First step of a walk round the pond.**
+
+**Wrong turns**
+- 180 − 90 − 116.6 = −26.6°: zero with the wrong sign: leads right: unstable side: does not fit with the circle.
+- 63.4° for the zero.
+- The factor 6 thought to matter: no.
+
+**Second way, geometry:** tangent of the circle: right angle to the radius ✓ the text''s check: for all circle loci the quickest.
+
+**Which of the two tangent directions?** Left: since the part right of 0 is not on the locus and the break-in lies at −√5 ✓.
+
+**What it says:** moving left and slightly down: more damping at the same ω_n: just what a tachometer does.
+
+**From small K:** ds = −6K s/(2s + 2) at −1 + j2: −6K(−1 + j2)/(j4) = 1.5K(−2 − j1): direction 206.6° ✓.
+
+**Departure and arrival** are asked mostly with figures like this: draw arrows, use a table with sign + for zeros, − for poles, + 180.
 :::remember **Draw the arrows from each to the pole.**
 ```
 
@@ -10352,6 +10603,30 @@ $K = 6$
 $\omega = 1.414$
 :::answer
 Branches from 0 and −1 meet at $-0.42$ ($K = 0.385$), break away, bend towards the ±60° asymptotes and cross the $j\omega$ axis at $\pm j1.41$ when $K = 6$. The third branch runs from −2 to $-\infty$. **Stable for $0 < K < 6$.**
+:::more **A full map in seven strokes:** a routine, not an art.
+
+**Wrong turns**
+- −1.577 also taken.
+- K = 6 with ω = 6.
+- Asymptotes drawn from 0 instead of −1.
+- The third branch (from −2 to the left) forgotten.
+
+**What one reads from it**
+
+| K | what happens |
+|---|---|
+| 0.385 | last value without overshoot |
+| 1.04 | ζ = 0.5 (example 14) |
+| 6 | sustained oscillation, 1.414 rad/s |
+| > 6 | unstable |
+
+**Check at K = 6:** (s + 3)(s² + 2) = s³ + 3s² + 2s + 6 ✓.
+
+**Check on the sum:** the three poles always sum to −3: when two go right, the third goes left equally ✓.
+
+**Steady-state error** at K = 1.04: K_v = K/2 = 0.52: ramp error 1.9: bad. Wanting K_v = 5 would need K = 10: unstable: so a compensator is needed: this example is the starting point of the compensator chapter.
+
+**Time in the exam:** 3 minutes for all; but mostly only one item is asked.
 :::remember **Stable for 0 < K < 6 (ab = c).**
 ```
 
@@ -10391,6 +10666,22 @@ $s = -1.5 \pm j1.936$
 $\sqrt{2.25 + 3.75} = \sqrt6$ ✓ on the circle
 :::answer
 A circle of radius $\sqrt6 = 2.45$ round the zero −3, leaving the axis at $-0.55$ and coming back at $-5.45$ ($K = 9.9$); then one branch ends at −3, the other runs to $-\infty$. All coefficients of $s^2 + (1 + K)s + 3K$ stay positive, so it is **stable for every $K > 0$**.
+:::more **A dog on a leash fixed at the zero:** it runs a circle.
+
+**Wrong turns**
+- −3 as breakaway.
+- Only one of the points taken: here both are on the locus: one break**away**, one break**in**.
+- Third-order habits: jω crossing looked for: s² + (1 + K)s + 3K: all positive: never.
+
+**Radius by formula:** √(distance zero to pole 1 × zero to pole 2) = √(3 · 2) = √6 ✓: no differentiation necessary: points −3 ± √6.
+
+**Best damping?** Smallest ζ on the circle: the tangent from the origin: sin β = √6/3: ζ = √(1 − 6/9) = 0.577: so ζ never falls below 0.577 for any K. A pretty question: "minimum damping ratio".
+
+**K at that point:** s² + (1 + K)s + 3K: ζ = (1 + K)/(2√(3K)): smallest at K = 1: 2/(2√3) = 0.577 ✓.
+
+**What has the zero done?** Compare K/(s(s + 1)): vertical line at −0.5, ζ → 0. With the zero: large K is good: PD control.
+
+**At large K** one pole near −3 is almost cancelled by the zero, the other is fast.
 :::remember **A zero on the left helps.** Radius √(distances multiplied).
 ```
 
@@ -10422,6 +10713,22 @@ $K = 4$
 $\omega = 1.414$
 :::answer
 The real branch runs from 0 to $-\infty$. The complex branches leave $-1 \pm j1$ at $\mp45^\circ$, bend round and follow the ±60° asymptotes from −0.67, crossing the $j\omega$ axis at $\pm j1.41$ when $K = 4$. **Stable for $0 < K < 4$.**
+:::more **No meeting on the axis:** only one walks there; the other two are never at home.
+
+**Wrong turns**
+- Breakaway "calculated" as −0.67: real part of the complex solution: it is the centroid by chance.
+- Whole axis off because of complex poles.
+- Asymptotes from −1.
+
+**Look before you calculate:** axis: from one pole to −∞: no part between two poles: breakaway is **unlikely**; only then test the discriminant.
+
+**Check at K = 4:** (s + 2)(s² + 2) = s³ + 2s² + 2s + 4 ✓.
+
+**Value of K for ζ = 0.5?** (s + a)(s² + ω_n s + ω_n²): a + ω_n = 2, aω_n + ω_n² = 2 → 2ω_n = 2: ω_n = 1, a = 1, K = 1 ✓: a beautifully easy way: compare coefficients instead of searching on the ζ line.
+
+**Similar system** with poles −3 ± j1: 3s² + 12s + 10 = 0: real solutions −1.18 and −2.82: then there **are** two points. So near-real pairs give breakaways, far ones not.
+
+**The limit:** for poles 0 and −a ± jb the discriminant is 4a² − 12b²: real points only if b is below a/√3, that is, if the pair lies within 30° of the negative axis. Here it is 45°: none ✓.
 :::remember **Then the departure angle shows the way.**
 ```
 
@@ -10461,6 +10768,24 @@ $2$
 $\ans{K = 4}$
 :::answer
 $K = 4$, poles $-1 \pm j1.73$. Check with lesson 1: $\zeta = 1/\sqrt K = 1/2$ ✓.
+:::more **A straight street and a slanted street:** the crossing is the address.
+
+**Wrong turns**
+- 30° instead of 60°: cos⁻¹ and sin⁻¹ mixed: height 0.577: ζ = 0.866.
+- K = 2 + 2.
+- Angle measured from the jω axis.
+
+**Second way:** 2ζω_n = 2 → ω_n = 2 → K = ω_n² = 4 ✓: for second order never use the drawing.
+
+**Results:** overshoot 16.3%, settling time 4 s, peak time π/1.732 = 1.81 s.
+
+**Table for this system:** K = 1/ζ²: ζ 0.707: 2; 0.6: 2.78; 0.5: 4; 0.4: 6.25.
+
+**Specification in the other form:** "overshoot 5%" → ζ = 0.69 → 46° → K = 2.1.
+
+**Wanted: settling time 2 s as well?** σ = 2: not on this line: impossible by gain. A zero (lead) must bend the locus to the left.
+
+**Ramp error:** 2/K = 0.5.
 :::remember **K = product of the distances.**
 ```
 
@@ -10488,6 +10813,22 @@ $0.588\times1.764 = 1.04$
 $-3 - 2\times(-0.333) = -2.33$
 :::answer
 $\ans{K \approx 1.04}$, poles $-0.33 \pm j0.58$ and $-2.33$. The third pole is about 7 times further left, so the complex pair dominates and the response is close to a true $\zeta = 0.5$ second-order one.
+:::more **A trail through the woods:** no formula for the crossing; walk along the slanted line and test the angle.
+
+**Wrong turns**
+- K as the sum of the three lengths: 3.31.
+- Third pole forgotten: then no right to use second-order formulas.
+- −3 − 0.667 = −3.67: sign: −3 + 0.667 = −2.33 ✓.
+
+**Second way, coefficients:** (s + a)(s² + ω_n s + ω_n²) = s³ + 3s² + 2s + K: a = 3 − ω_n; aω_n + ω_n² = 3ω_n = 2: ω_n = ⅔ ✓; a = 2.33; K = aω_n² = 1.037 ✓. No trying at all! Remember this trick: ζ = 0.5 makes the equations linear.
+
+**For general ζ:** 2ζω_n + a = 3; ω_n² + 2ζω_n a = 2.
+
+**Dominant?** 2.33/0.333 = 7 > 5 ✓: overshoot about 16%, settling 4/0.333 = 12 s.
+
+**Gain margin at this K:** 6/1.04 = 5.8 = 15 dB.
+
+**Compare** with K = 0.385 (no overshoot): settling about 14 s: hardly different; and at K = 3: σ = 0.16: 25 s: more gain makes it slower to settle. Surprise for many.
 :::remember **The sum of the poles stays the same: gives the third.**
 ```
 

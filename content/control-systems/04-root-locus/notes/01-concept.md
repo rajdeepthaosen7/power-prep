@@ -102,6 +102,26 @@ $1 - K = 0$
 $\ans{K = 1}$
 :::answer
 (a) $-1 \pm j5$. (b) $K = 1$, with both poles at −1. Sense check: the pole pair stays on the line $\sigma = -1$ for every $K > 1$, as the picture shows ✓.
+:::more **Two trains on one track run at each other, meet at −1, and then leave the track, one up, one down.**
+
+**Wrong turns**
+- Poles 0 and −2 given as the answer: these are the **open-loop** poles, true only for K = 0.
+- √(1 − 26) = 5: the j lost: poles 4 and −6: "unstable".
+- Critical at K = 4: from b² = 4c with a slip: 4 = 4K: K = 1 ✓.
+
+**The trip with K**
+
+| K | poles | behaviour |
+|---|---|---|
+| 0 | 0, −2 | open loop |
+| 0.75 | −0.5, −1.5 | slow, no overshoot |
+| 1 | −1, −1 | critical |
+| 2 | −1 ± j1 | ζ = 0.707 |
+| 26 | −1 ± j5 | ζ = 0.196, 53% overshoot |
+
+**What gets better with K, what worse?** Rise time and steady error get better; overshoot worse; the settling time stays 4 s from K = 1 on, since σ = 1 does not move. A typical statement question.
+
+**Could it ever get unstable?** No: the line stays at −1. A second-order system without zeros on the right is stable for every K: on paper. In the real world small extra time constants bend the lines to the right.
 :::remember **Equal roots = critical damping.**
 ```
 
@@ -177,6 +197,21 @@ $2\sqrt2 = 2.83$
 $2\sqrt2\times2\sqrt2 = 8$
 :::answer
 Yes, it is on the locus; $\ans{K = 8}$ there. Check: the closed loop $s^2 + 4s + 8 = 0$ has roots $-2 \pm j2$ ✓.
+:::more **Two lighthouses:** you know where you are when both bearings fit.
+
+**Wrong turns**
+- Angle from 0 taken as 45°: the arrow points up and to the **left**: 135°.
+- Arrow drawn from the point to the pole: turned round: always **from** the pole **to** the point.
+- K = 2.83 + 2.83.
+- −180° thought different from +180°: same thing.
+
+**Second way:** put s into K = −s(s + 4): −(−2 + j2)(2 + j2) = −(−4 − 4) = 8 ✓. If K comes out **real and positive**, the point lies on the locus; complex or negative: not. One calculation answers both questions. With a calculator that knows complex numbers it is the quickest.
+
+**By symmetry:** each point on the line σ = −2 has angles that add to 180° ✓: that is why the locus is that vertical line.
+
+**ζ there:** 45°: 0.707, ω_n = √8 = 2.83.
+
+**Change one thing:** the point −2 + j3: also on it, K = 13.
 :::remember **Angle decides "on or off", distances give K.**
 ```
 
@@ -204,6 +239,19 @@ $\sqrt{1 + 4} = \sqrt5$ each
 $\ans{K = 5}$
 :::answer
 $j1$ is **not** on the locus (no $K$ makes this system oscillate at 1 rad/s). $-1 + j2$ **is**, at $K = 5$. Sense check: the table above gave $-1 \pm j2$ at $K = 5$ ✓.
+:::more **A key that does not fit, however hard you push:** K cannot repair a wrong angle.
+
+**Wrong turns**
+- K for j1 "calculated" from the lengths: 1 · √5 = 2.24: without the angle test it means nothing. The most common loss of marks here.
+- tan⁻¹(2/1) used for the arrow from −2 to j1.
+
+**Second way:** K = −s(s + 2) at j1: −(j1)(2 + j1) = 1 − j2: complex: not on it ✓. At −1 + j2: −(−1 + j2)(1 + j2) = −(−1 − 4) = 5 ✓.
+
+**Meaning:** not on the locus = "with gain alone you never get this pole".
+
+**And if one wants it all the same?** Then a compensator must bring the missing angle: at j1 −116.6°: missing −63.4°. For a point further left one needs positive angle: a **lead** compensator. This number is exactly the "angle deficiency" of the design questions.
+
+**Change one thing:** a pole at −2 + j1? Angle: 180 − 26.6 + 90 = 243.4: no. Only the line σ = −1 and the axis between 0 and −2.
 :::remember **Sum of angles ≠ 180° → no K at all.**
 ```
 
@@ -260,6 +308,22 @@ $\sqrt6 = 2.449$
 $2.449 \div 2.449 = 1$
 :::answer
 The point is on the locus and $\ans{K = 1}$, exactly as the table said ✓. Note how the zero's angle came in with a **plus** sign.
+:::more **Helpers and hinderers in a tug of war of angles.**
+
+**Wrong turns**
+- Zero subtracted: −250.6°.
+- K = product to zeros over product to poles: here also 1! By chance. For other points upside down.
+- Angle from −1: 54.7°: the point is left of −1: 125.3°.
+
+**Second way by polynomial:** (s + 1)(s + 2) + (s + 4) = s² + 4s + 6: roots −2 ± j√2 ✓. For second order always the quickest check.
+
+**The shape:** two poles, one zero to the left: a circle round the zero with radius √((4 − 1)(4 − 2)) = √6 = 2.449 ✓: exactly the length found from −4. So each complex point of this locus has the distance 2.449 from −4.
+
+**Where the circle meets the axis:** −4 ± 2.449: −1.55 and −6.45: breakaway and break-in.
+
+**What does the zero do?** Pulls to the left: more damping: PD action.
+
+**Change one thing:** K = 2: s² + 5s + 10: −2.5 ± j1.94: distance from −4: √(2.25 + 3.75) = √6 ✓.
 :::remember **K = Π(to poles)/Π(to zeros).**
 ```
 
@@ -300,6 +364,26 @@ $-(0^\circ + 0^\circ) = 0^\circ$: an **even** multiple of 180°
 $(s + 1)(s + 2) - K = 0$
 :::answer
 Positive feedback: $T = \ans{\dfrac{K}{(s + 1)(s + 2) - K}}$. For normal negative feedback the part **between** −1 and −2 would be on the locus and the branches would break away there (like $K/(s(s + 2))$ above).
+:::more **A microphone before its own loudspeaker:** the more gain, the further things run away.
+
+**Wrong turns**
+- "All on the real axis, so negative feedback with large damping".
+- T with + K.
+- Only one branch looked at.
+
+**Second way:** (s + 1)(s + 2) = K: s = −1.5 ± √(0.25 + K): one goes right, one left ✓; never complex.
+
+**When unstable?** K > 2: the right one crosses 0: at s = 0: K = 1 · 2 = 2 ✓.
+
+**Rules for positive feedback ("complementary locus")**
+- Axis: on where the count to the right is **even** (0 included).
+- Asymptotes: 360° · q/(P − Z): 0°, 180° here.
+- Departure: 0° instead of 180° in the formula.
+- The rest unchanged.
+
+**The same picture comes** with negative feedback and negative K. GATE asks "root locus for K < 0".
+
+**A trap:** a factor (1 − s) in the numerator: the minus at s makes an ordinary loop into this kind: right-half-plane zero.
 :::remember **Parts of the axis are then just the other way round.**
 ```
 
