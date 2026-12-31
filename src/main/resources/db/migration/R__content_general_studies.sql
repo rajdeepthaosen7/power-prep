@@ -15246,13 +15246,129 @@ Score **75.2** (up from about 68 in 2021-22), **Front Runner**; **Dibrugarh** (7
 7. NER SDG Index: Assam **75.2**, Front Runner; Dibrugarh top.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-polity'), 1, 'Current affairs 2026: polity, government and schemes', '## How to use the current-affairs notes
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-polity'), 1, 'Current affairs 2026: polity, government and schemes', 'Assam had its biggest political year in five years: an election, a new government and a new law that touched every family. If you follow the calendar, each fact pulls the next one behind it. Our eyes will be **Nilakshi**, a school teacher in Tezpur, who was also given duty at a polling booth.
 
-These four notes cover **Assam news from January to November 2026**, taken from the owner''s monthly Assam current-affairs magazines (ASOM BIXEX + WAC, January–June; Assam Pedia, July–November). APSC asks short one-line facts: **who, where, which first, how much**. So each note keeps only those, grouped by theme, with the month in brackets. Bold = most likely to be asked.
+## Part 1: The road to 9 April
 
-The facts are as the magazines report them (unverified by us). Where a magazine contradicted a well-known fact, the well-known fact is kept.
+**January.** Everybody knows that an election is near, and governments like to give before elections. Look at who gets what.
 
-## The 2026 Assembly election and the new government
+*Girls* already had **Nijut Moina**, money to stay in college. **Its limit:** the boys said, "And we?" So from 1 February comes **Babu Asoni**: **₹1,000 a month** in degree classes, **₹2,000** in post-graduate classes, if the family earns below ₹4 lakh. *Babu is a word for a little boy, Moina for a little girl.*
+
+*The Satras* have monks who never marry, the **Udasin Bhakats**. They have no family and no pension. Now they get **₹1,500 a month**.
+
+*The young without jobs* get a push to start a business: **CM''s Atmanirbhar Asom Abhijan 2.0**. ₹2 lakh for most, **₹5 lakh** for professionals like engineers and doctors. *An engineer''s workshop costs more than a tea stall.*
+
+*Government servants* get two gifts. Assam is the **first State to set up the 8th State Pay Commission**. And there is **Swagat Satirtha 2.0**: a Grade III clerk in Dhubri wants to go home to Jorhat, one in Jorhat wants to go to Dhubri. A website brings them together. It is a **mutual transfer** portal. *Satirtha = companion.*
+
+```example Boys and girls
+Under Assam''s Babu Asoni scheme, an eligible boy in a post-graduate course gets (A) ₹1,000 a month (B) ₹1,500 (C) ₹2,000 (D) ₹2,500
+:::given Babu Asoni, post-graduate
+:::find the amount
+:::idea Two steps: degree and post-graduate. The higher the class, the more it costs.
+:::step Degree class.
+₹1,000
+:::step Post-graduate, double of it.
+₹2,000
+:::step ₹1,500 is for the monks and ₹2,500 for the new graduates of Jibon Prerana.
+traps
+:::answer **(C) ₹2,000**
+:::remember Boys 1 and 2, monks one and a half.
+```
+
+**9 April.** Nilakshi reaches her booth at five in the morning. All **126** seats vote on one single day. Old women come in their best mekhela. By evening the count is **85.91%**, the **highest ever** in Assam. *Women voted more than men.* The man at the top of the whole machine is Chief Election Commissioner **Gyanesh Kumar**.
+
+**4 May:** counting. **12 May:** **Himanta Biswa Sarma** takes the oath for the **second time in a row**. Governor **Lakshman Prasad Acharya** reads the words to him.
+
+## Part 2: A new House needs a chair
+
+The new members sit down, but who will be in charge of the first day? The old Speaker is gone and the new one is not chosen. So the Governor asks a senior member to sit there for a short time: the **pro tem Speaker** (*pro tem* = for the time being). It was **Chandra Mohan Patowary**. He gave the oath to all. Then the House chose its real **Speaker: Ranjeet Kumar Dass**. Opposite the government sits **Wazed Ali Choudhury** of the Congress, **Leader of the Opposition**.
+
+The members may speak Assamese, English and Bodo. In 2026 a **fourth language, Hindi**, was added.
+
+*And the budget?* A government that is going to an election can''t decide for a whole year. So the old House had only passed a **Vote on Account**: money to keep the lights on for a few months.
+
+```example Four articles, one story
+Match with the articles: a senior member takes the chair for the first day; the Governor speaks to the new House; money for a few months; the Election Commission.
+:::given four events and Articles 176, 180, 206, 324
+:::find which goes with which
+:::idea In the Constitution the State part comes in the order of life: first the House meets, then it needs a chair, then it needs money.
+:::step The House meets, the Governor speaks.
+Article 176
+:::step Who sits in the chair?
+Article 180
+:::step Money for a short time.
+Article 206
+:::step Elections have a part of their own, much later.
+Article 324
+:::answer **Pro tem 180, address 176, Vote on Account 206, Election Commission 324**
+:::remember Speak, sit, spend: 176, 180, 206.
+```
+
+## Part 3: 27 May, one law for every home
+
+In India marriage and inheritance follow religion. The makers of the Constitution wrote in **Article 44** that one day there should be one law for all. But it was only a wish. **Uttarakhand** was the first State to make it, then **Gujarat**. On **27 May 2026 Assam became the third**: the **Uniform Civil Code, Assam, 2026**. It covers marriage, divorce, inheritance and living together.
+
+**Who is outside it?** The **Scheduled Tribes**. Their customs are protected by the Constitution, and in the hills and in Bodoland a law that touched them could have started a fire.
+
+**The question of who belongs here** never leaves Assam. In June the Cabinet stopped **new Aadhaar cards for adults**. In November the Supreme Court agreed to look at a plea of **AASU** about the **NRC** of 2019, which had left out 19 lakh people. The date to remember is **25 March 1971**, from the Assam Accord.
+
+**7 December.** One more historic day. The House met for a special sitting and said yes to the **132nd Amendment Bill** of the Constitution: more seats in Parliament, and one-third for women. *Half of the States had to agree, and Assam was one of the first.*
+
+## Part 4: The edges of the State
+
+**Arunachal.** Until 1972 it was looked after from Assam, and nobody drew the line carefully. More than a hundred villages were claimed by both. In 2022 the two Chief Ministers met at **Namsai** and decided to settle it village by village. In February 2026 the **first official pillar** was put into the earth at **Seijosa**. A white stone. *After 50 years of quarrel, one stone is a lot.*
+
+**Bangladesh.** Villages on the border used to be called "the last villages". People left them. Now they say "India''s **first** villages". Amit Shah started the second part of the **Vibrant Villages Programme** in **Nathanpur, Cachar**.
+
+**AFSPA** is a law that gives the army special powers in a disturbed area. Once it was in all of Assam. Now only in three districts: **Charaideo, Tinsukia and Sivasagar**. *All three are in the far east, in a row.* So European countries told their people that they may travel to Assam again, but not to these three.
+
+```example Three districts
+In 2026, AFSPA in Assam was in force only in (A) Kokrajhar, Baksa, Udalguri (B) Charaideo, Tinsukia, Sivasagar (C) Cachar, Hailakandi, Sribhumi (D) Dhubri, Goalpara, Barpeta
+:::given four groups of districts
+:::find the correct group
+:::idea Each group is one corner of Assam. Which corner still had an active armed group, near Arunachal and Myanmar?
+:::step (A) is Bodoland, at peace since the accord of 2020.
+out
+:::step (C) is the Barak Valley, (D) the west.
+out
+:::step The far east.
+left
+:::answer **(B)**
+:::remember **C**haraideo, **T**insukia, **S**ivasagar: the old Ahom east.
+```
+
+## Part 5: The report card
+
+- **Money:** the RBI said that Assam was the **fastest-growing State** from 2020 to 2025.
+- **Village councils:** **New Napam** near Tezpur, Nilakshi''s own neighbour, was judged the **best Gram Panchayat in India**.
+- **Schools:** the rank went from 27th to 12th. But of 100 children in the high classes, 14 still leave.
+- **Health:** India''s first **government proton beam centre** for cancer will come to **GMCH**, Guwahati. *Usual rays burn also what is behind the tumour. Protons stop inside it.*
+- **Exports:** still weak. In the NITI Aayog list Assam is **24th**, because most of what we sell is tea.
+- **A second Sainik School** was planned, at Langvoku in Karbi Anglong.
+
+> In December Nilakshi''s class writes an essay, "The year 2026". A girl begins: *"This year my grandmother voted, my brother got Babu Asoni, and my mother asked me what a Constitution is."* She gives it full marks.
+
+## Short summary for the exam
+
+```remember
+- **Election:** **9 April 2026**, one phase, 126 seats, turnout **85.91%** (highest ever). Counting 4 May. **Himanta Biswa Sarma** again, 12 May.
+- Pro tem Speaker **Chandra Mohan Patowary**. **Speaker Ranjeet Kumar Dass**. Opposition: **Wazed Ali Choudhury**. Fourth House language: **Hindi**.
+- **UCC Assam:** 27 May 2026, **third** after Uttarakhand and Gujarat; **Scheduled Tribes** outside. Article **44**.
+- **Babu Asoni:** boys, ₹1,000 and **₹2,000**. **Udasin Bhakats:** ₹1,500. **Atmanirbhar Asom 2.0:** ₹2 lakh, **₹5 lakh** for professionals. **Swagat Satirtha:** mutual transfer. First **8th State Pay Commission**.
+- **Seijosa:** first pillar with Arunachal (Namsai Declaration, 2022). **Nathanpur, Cachar:** Vibrant Villages II. **AFSPA:** Charaideo, Tinsukia, Sivasagar.
+- **New Napam:** best Gram Panchayat. **GMCH:** proton beam. Export index: **24th**. RBI: **fastest-growing** State.
+- **7 December:** Assam agreed to the 132nd Amendment Bill.
+```
+
+**Typical APSC question:** With its law of 2026 Assam became the third State with a Uniform Civil Code. The first two are (A) Goa and Gujarat (B) Uttarakhand and Gujarat (C) Uttarakhand and Uttar Pradesh (D) Goa and Uttarakhand. Answer: (B)
+
+*Based on monthly Assam current affairs magazines (January to November 2026), with November and December news checked on 31 December 2026.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### The 2026 Assembly election and the new government
 
 ```remember
 - Assam voted in a **single phase on 9 April 2026** (with Kerala and Puducherry); counting on **4 May 2026**. **126** seats; 31,486 polling stations. Chief Election Commissioner: **Gyanesh Kumar**.
@@ -15270,7 +15386,7 @@ The facts are as the magazines report them (unverified by us). Where a magazine 
 Constitution links asked with this news: Governor''s address to the first session after an election and the first session of each year — **Article 176**; pro tem Speaker — **Article 180**; Vote on Account — **Article 206**; Model Code of Conduct is **not a law** and starts when the schedule is **announced**; Special Observers — **Article 324**.
 ```
 
-## New laws and big decisions
+### New laws and big decisions
 
 ```remember
 - **Uniform Civil Code, Assam, 2026** Bill passed on **27 May 2026** (voice vote). Assam is the **third State** after **Uttarakhand and Gujarat**. Covers marriage, divorce, succession and live-in relationships; **Scheduled Tribes are exempt**. (Article 44, DPSP.)
@@ -15283,7 +15399,7 @@ Constitution links asked with this news: Governor''s address to the first sessio
 - Sixth Schedule demand by **Sonowal Kachari, Deori and Thengal** communities (Article 244(2); an Autonomous District Council has 30 members, 26 elected + 4 nominated). **Article 244(A)** (autonomous State within Assam) was a poll issue in Karbi Anglong and Dima Hasao.
 ```
 
-## Welfare schemes and portals
+### Welfare schemes and portals
 
 | Scheme / portal | What it gives |
 |---|---|
@@ -15297,7 +15413,7 @@ Constitution links asked with this news: Governor''s address to the first sessio
 | Sity Bajao School Bulao | Whistle campaign against dropouts in 8 districts (Jharkhand model) |
 | Aarohan | Mentoring of Class 9–12 government-school students (Tinsukia) |
 
-## Borders and security
+### Borders and security
 
 ```remember
 - **Assam–Arunachal:** the **first official border pillar** was put up at **Seijosa** (Pakke Kessang, Arunachal) facing Biswanath (February), under the **Namsai Declaration (July 2022)**; 123 disputed villages, 37 settled first. Firing at **Mingmang–Badati (Dhemaji)** on 10 August hurt 11 Assam youths.
@@ -15311,7 +15427,7 @@ Constitution links asked with this news: Governor''s address to the first sessio
 - India–Bangladesh border is about 4,096 km long (about 3,240 km fenced by early 2026).
 ```
 
-## Social indicators in the news
+### Social indicators in the news
 
 ```remember
 - **RBI:** Assam was the **fastest-growing State economy** over FY20–FY25 (GSDP up about 45 % against about 29 % nationally); per capita income up 54 %. Nominal GSDP about **Rs 7.45 lakh crore (2025-26)**, target Rs 8.71 lakh crore (2026-27).
@@ -15324,7 +15440,110 @@ Constitution links asked with this news: Governor''s address to the first sessio
 - Assam got the **Best Performing State** award for the **PMFME** scheme (micro food processing).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-economy'), 1, 'Current affairs 2026: economy, infrastructure and energy', '## Bridges, tunnels, roads and rail
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-economy'), 1, 'Current affairs 2026: economy, infrastructure and energy', '**Rafique** drives a truck. Tea to Kolkata, cement to Tinsukia, once a week over the Brahmaputra. He never read a budget in his life, but nobody knows better what was built in 2026, because he had to drive around all of it. Sit next to him. The map of the news is the map of his road.
+
+## Part 1: The river that costs a day
+
+**The problem** is as old as Assam. The Brahmaputra cuts the State into two. Where there is no bridge you go around.
+
+**Guwahati.** For a very long time everything had to go over Saraighat. In February the Prime Minister opened the **Kumar Bhaskar Varma Setu**, from Guwahati to **North Guwahati**. The king it is named after ruled Kamarupa from this region in the 7th century. The loan came from the **New Development Bank**, the bank of the **BRICS** countries. *It was its first project in the North-East.*
+
+**Gohpur and Numaligarh.** These two towns look at each other across the water. By road it is **240 km, 6 hours**. A bridge here? The river is wide and moves its banks, and a bridge can also be seen from the sky in a war. So: go **under** it. In 2026 the Centre approved **India''s first underwater tunnel for road and rail together**, with **two tubes**. 34 km, **20 minutes**.
+
+> "Twenty minutes!" says Rafique. "I will not even finish my tea."
+
+```example Why under the river?
+India''s first underwater rail-cum-road tunnel will pass below the Brahmaputra between (A) Guwahati and North Guwahati (B) Dhubri and Phulbari (C) Gohpur and Numaligarh (D) Jorhat and Majuli
+:::given four pairs, all across the Brahmaputra
+:::find the pair with the tunnel
+:::idea The other three have, or are getting, a **bridge**.
+:::step Guwahati and North Guwahati: Kumar Bhaskar Varma Setu.
+bridge
+:::step Dhubri and Phulbari, Jorhat and Majuli: bridges are being built.
+bridge
+:::step The one that joins NH-15 in the north and NH-715 in the south.
+left
+:::answer **(C)**
+:::remember **Go**hpur to **Nu**maligarh: *Go under now.*
+```
+
+## Part 2: The road where trucks must wait for elephants
+
+On **NH-715** Rafique passes Kaziranga. When the park is flooded, animals run across the road to the hills, and trucks hit them. For years there was only a speed limit. **Its limit: people don''t obey.** So now the road itself will be lifted up. The **Kaziranga Elevated Corridor**: between **Kaliabor and Numaligarh**, **34.5 km** on pillars. Trucks above, rhinos below. The work was started on 18 January 2026.
+
+**Guwahati city** got the **longest flyover of the North-East**, about 4.2 km, named after **Maharaj Prithu**, the king who stopped Bakhtiyar Khilji.
+
+**On rails:** on 17 January the first **Vande Bharat sleeper train** of India left, between **Howrah and Guwahati (Kamakhya)**. *Why this route? Because the old Vande Bharat had only chairs, and Kolkata to Guwahati is a whole night.* In October a **bullet train** line from Delhi up to Guwahati was approved. And the railway of the whole North-East now runs on electric wires.
+
+**In the air:** five new airports are being studied: **Manas, Umrangso, Charaideo, Diphu, Majuli**. *Two hills, two rivers'' ends, one old capital. Bongaigaon is not on the list.*
+
+**On the water:** the Brahmaputra is **National Waterway 2**. To let ships sail at night it needs lights: four **lighthouses** at **Bogibeel, Pandu, Silghat and Biswanathghat**.
+
+## Part 3: Power and oil, seen from a truck
+
+You know Subansiri and the rest from the power lesson. Here are the places.
+
+- **Khudigaon, near Bilasipara (Dhubri):** fields full of blue glass. Assam''s **first big solar plant, 70 MW**, January.
+- **Chapar, also Dhubri:** a coal plant of **3,200 MW** by Adani. First stone on 20 September. *Assam itself makes only a few hundred MW, and in August we used 3,026.*
+- **Subansiri Lower at Gerukamukh:** **2,000 MW**, 8 machines of 250. Five were running in November.
+- **Kobo Chapori, Jonai (Dhemaji):** Oil India found oil. *What is special?* Since Digboi in 1889 everything was found on the **south** bank. This is the **first on the north bank**.
+- **Between Majuli and Jorhat** (Afalamukh and Nimatighat) a pipe goes **under** the Brahmaputra. It begins at the sea, in **Paradip**, Odisha, 1,635 km away. *Why?* The Numaligarh refinery is growing from 3 to **9 million tonnes**, and Assam''s own oil is not enough to feed it.
+
+```example The first on the other side
+Oil India''s find at Kobo Chapori, Jonai, in 2026 is important because it is (A) the first oil found in Assam (B) the first find on the north bank of the Brahmaputra (C) the deepest well of India (D) the first gas in Majuli
+:::given one find, four reasons
+:::find the correct reason
+:::idea Put it on the map. Digboi, Duliajan, Nahorkatiya, Sivasagar: on which side of the river are they?
+:::step All the old fields.
+south bank
+:::step Jonai is in Dhemaji.
+north bank
+:::answer **(B)**
+:::remember Old oil south, new oil north.
+```
+
+## Part 4: From tea to chips
+
+**Jagiroad.** Here stood a paper mill which closed, and people were not paid for years. On the same land **Tata** built a factory of **₹27,000 crore** that cuts, packs and tests **chips**. In 2026 the first trial chips came out. *(At the end of December the big opening was still to come.)*
+
+**Rangia:** a defence factory at Tulsibari, begun on 25 November. **Chandrapur:** a radar centre of ISRO. **Tepesia, Sonapur:** Assam''s **first Science City**, opened on 10 March.
+
+**Davos:** in January Assam sat for the **first time** among the companies of the world and signed papers for ₹1 lakh crore. *A signed paper is not yet a factory, says Rafique, and he is right.*
+
+## Part 5: What is in the back of the truck
+
+**Tea.** The factories were selling much of their tea in private, and the small growers never knew the real price. So the Tea Board said: at least **half (50%) must go through public auction**. And something new: **Chota Tingrai** garden in Tinsukia made **India''s first matcha**. *That is the green powder of Japan. Normal CTC sells for about ₹200 a kilo, and this for ₹3,000.*
+
+**Silk.** Muga grows nowhere else in the world, but the weavers earn little and the worms die in the heat. **Mission Senehjori**, ₹411 crore, June, is for **Muga**. *Seneh = love, jori = thread.*
+
+**Joha rice**, the one that smells, went out for the first time with its GI tag, to **the UK and Italy**.
+
+**Four new GI tags in June.** A GI tag says: *only from here*. **Bihu Pepa**, the horn that you blow at Bihu; **bamboo craft**; **Karbi Anglong handloom**; **Deuri handloom**.
+
+> Rafique stops at Nagaon and pours tea from his flask. "They built a lot," he says. "Now I want to see who gets the work." The best questions are never in the exam.
+
+## Short summary for the exam
+
+```remember
+- **Tunnel:** **Gohpur to Numaligarh**, first underwater road and rail tunnel, two tubes, 6 hours → 20 minutes.
+- **Kumar Bhaskar Varma Setu:** Guwahati to North Guwahati, **BRICS bank**. **Kaziranga corridor:** NH-715, **Kaliabor to Numaligarh**, 34.5 km raised. **Maharaj Prithu Flyover:** Guwahati.
+- **Vande Bharat sleeper:** **Howrah to Kamakhya**, 17 January 2026.
+- **Airports studied:** Manas, Umrangso, Charaideo, Diphu, Majuli. **Lighthouses:** Bogibeel, Pandu, Silghat, Biswanathghat (NW-2).
+- **Khudigaon** 70 MW solar. **Chapar** 3,200 MW coal (Adani). **Subansiri** 2,000 MW = 8 × 250.
+- **Kobo Chapori, Jonai:** first oil on the **north bank**. **Paradip to Numaligarh** pipe: under the river at Afalamukh and Nimatighat; refinery 3 → 9.
+- **Jagiroad:** Tata chips, ₹27,000 crore. **Science City:** Tepesia. **Davos:** first time.
+- **Tea:** 50% by auction; **Chota Tingrai** matcha. **Mission Senehjori:** Muga, ₹411 crore. **Joha:** UK and Italy. **GI, June 2026:** Pepa, bamboo craft, Karbi Anglong handloom, Deuri handloom.
+```
+
+**Typical APSC question:** Mission Senehjori, started in June 2026 with ₹411 crore, is for (A) Eri silk (B) Muga silk (C) tea (D) bamboo. Answer: (B)
+
+*Based on monthly Assam current affairs magazines (January to November 2026), with November and December news checked on 31 December 2026.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Bridges, tunnels, roads and rail
 
 ```remember
 - **Gohpur–Numaligarh tunnel** (approved by the CCEA, Rs 18,662 crore): **India''s first underwater tunnel**, a **twin-tube rail-cum-road** tunnel under the **Brahmaputra**; tunnel 15.79 km, corridor 33.7 km. It joins NH-15 (Gohpur) and NH-715 (Numaligarh): **240 km and 6 hours become 34 km and about 20 minutes**.
@@ -15338,7 +15557,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Asom Mala** is the State''s road programme.
 ```
 
-## Airports and waterways
+### Airports and waterways
 
 ```remember
 - **Five new greenfield airports** studied with the Airports Authority of India: **Manas, Umrangso, Charaideo, Diphu and Majuli**. Doloo (Cachar) is approved.
@@ -15348,25 +15567,25 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - A Centre of Excellence on **Maritime Skills** is coming up at **Dibrugarh**.
 ```
 
-## Energy
+### Energy
 
 ```remember
-- **Subansiri Lower Hydroelectric Project** (NHPC; **2,000 MW = 8 × 250 MW**; at **Gerukamukh** on the Assam–Arunachal border; run-of-river, concrete gravity dam): units are being commissioned one by one (3 units = 750 MW by March 2026). When complete it will be **India''s largest hydro plant**.
+- **Subansiri Lower Hydroelectric Project** (NHPC; **2,000 MW = 8 × 250 MW**; at **Gerukamukh** on the Assam–Arunachal border; run-of-river, concrete gravity dam): units are being commissioned one by one (3 units = 750 MW by March 2026, 5 units = 1,250 MW by November). When complete it will be **India''s largest hydro plant**.
 - **Khudigaon, Bilasipara (Dhubri): Assam''s first utility-scale solar plant, 70 MW** (about 141 million units a year), opened January 2026; Assam''s solar capacity then 680 MW. **Assam Solar Power Generation Promotion Policy 2025**: 3,500 MW of solar by 2030.
 - **Adani Power 3,200 MW (4 × 800 MW) ultra-supercritical thermal plant at Chapar, Dhubri** (Rs 48,000 crore), foundation stone on 20 September 2026.
-- Assam generates only about 400 MW of its own; peak demand is expected to rise from 2,800 MW (2024-25) to about 6,150 MW (2032-33).
+- Assam generates only about 400 MW of its own. Its record demand was 3,026 MW (11 August 2026); it is expected to reach about 6,150 MW by 2032-33. APGCL opened **Lower Kopili (120 MW)** on 13 March 2026.
 - **Paradip–Numaligarh crude oil pipeline** (NRL, 1,635 km, five States) crosses **under the Brahmaputra** from **Afalamukh (Majuli) to Nimatighat (Jorhat)** by horizontal directional drilling (4,058 m). It feeds the **Numaligarh refinery**, being expanded from **3 to 9 MMTPA**.
 - **Oil India** found **heavy crude** at **Kobo Chapori, Jonai (Dhemaji)** — the **first hydrocarbon find on the north bank** of the Brahmaputra. Karbi Anglong is a new exploration frontier.
 - Old facts asked alongside: **Digboi** = India''s oldest oilfield; **Duliajan** = Oil India headquarters; **Makum** coalfield (Tinsukia).
 - **AVFCCL Namrup** project: Assam to be the fertiliser hub of the NE.
 ```
 
-## Industry and investment
+### Industry and investment
 
 ```remember
 - Assam took part in the **World Economic Forum, Davos** for the **first time** (January 2026); MoUs of about Rs 1 lakh crore and a Centre of Excellence with WEF.
-- **Tata semiconductor (OSAT) unit at Jagiroad** (about Rs 27,000 crore) and a Reliance AI data centre are the big tech projects.
-- Defence manufacturing unit at the **AIDC Industrial Estate, Tulsibari (Rangia)**; **ISRO''s ISTRAC Advanced Radar Research Facility** at **Chandrapur** near Guwahati (foundation laid September).
+- **Tata semiconductor (OSAT) unit at Jagiroad** (about Rs 27,000 crore; trial chips in 2026, big opening still to come at the end of December) and a Reliance AI data centre are the big tech projects.
+- Defence manufacturing unit at the **AIDC Industrial Estate, Tulsibari (Rangia)** (work began on 25 November); **ISRO''s ISTRAC Advanced Radar Research Facility** at **Chandrapur** near Guwahati (foundation laid September).
 - **Bamboo bicycles** made in Assam launched on 2 October 2026.
 - **Blue Valley Cluster** (Assam–EU) for flavours, fragrances and AYUSH products; **agarwood** chips exported to Dubai.
 - National Textiles Ministers'' Conference held in **Guwahati** (8–9 January).
@@ -15374,7 +15593,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Land pattas were given to **28,200 tea garden workers** (March).
 ```
 
-## Tea, silk and other farm products
+### Tea, silk and other farm products
 
 ```remember
 - **Tea Board** rule re-enforced: at least **50 %** of a factory''s tea must be sold through **public auction**. A Tea Board committee has proposed a **Minimum Sustainable Price** for tea (costs studied by ICMAI). Tea Board launched the voluntary **"Tea Mark"** certification.
@@ -15389,7 +15608,120 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Makhana (fox nut) can be grown in Assam''s wetlands; **Sarthebari bell metal** gets a four-year revival plan; Tezpur Litchi Festival promotes GI Tezpur litchi.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-environment'), 1, 'Current affairs 2026: environment and wildlife', '## Protected areas in the news
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-environment'), 1, 'Current affairs 2026: environment and wildlife', '**Moni** has been a forest guard for 22 years. He writes a small notebook, one line each evening. In 2026 he was sent from park to park to help with counting, and so his notebook became the best list of the year. The parks themselves are in another lesson. This one tells what **happened** in them.
+
+## Part 1: The good pages
+
+> *"3 January. New year''s report. Last year: rhinos killed by poachers, zero."*
+
+In 2013 and 2014 it was more than 25 a year. Now, in **2025, not a single one in Assam**, says the International Rhino Foundation. Moni underlined it twice.
+
+> *"January, Dibru-Saikhowa. We looked at the photos from the hidden camera. A tiger! The old ones say there was none for 30 years."*
+
+Dibru-Saikhowa, in Tinsukia and Dibrugarh, is known for wild **horses** and river islands. A **Royal Bengal tiger** walked past the camera. *But it is **not** a tiger reserve. Assam has four: **Kaziranga, Manas, Nameri, Orang**.*
+
+> *"June, Manas. We opened fifteen small boxes. Out came pigs, no higher than my knee."*
+
+The **pygmy hog** is the smallest pig of the world, and it was once thought to be gone for ever. It needs tall grass. People bred it in cages near Guwahati, and since 2020 they have set 78 of them free in Manas. This time it was in the **Kuribeel** grassland of **Manas**.
+
+> *"Kaziranga. A turtle got a phone on its back."*
+
+Nobody knows where river turtles go in the rains. So the **first satellite tag of India on a Ganges softshell turtle** was put on here.
+
+> *"We said goodbye to the buffaloes."*
+
+Kaziranga has most of the wild water buffaloes of the world. If a sickness comes, all are lost. *Don''t keep all eggs in one basket.* So some went to **Kanha**, in **Madhya Pradesh**.
+
+```example Not correct
+Which statement about Dibru-Saikhowa is NOT correct? (A) It has feral horses. (B) A tiger was photographed there in 2026. (C) It is a notified tiger reserve. (D) It lies in Tinsukia and Dibrugarh.
+:::given four statements
+:::find the false one
+:::idea "NOT correct": mark each T or F first. One tiger does not make a tiger reserve.
+:::step Horses, two districts, the photo.
+T, T, T
+:::step The four reserves: Kaziranga, Manas, Nameri, Orang.
+F
+:::answer **(C)**
+:::remember A tiger reserve is made by a **paper**, not by a tiger.
+```
+
+## Part 2: The sad pages, and what people did
+
+> *"February, Hollongapar. A gibbon lay under the wire."*
+
+The **hoolock gibbon** is India''s only ape. It never comes down to the ground. Its small forest near Jorhat is cut into two by a **railway line**. It tried to cross, touched the electric wire, and died. **Then somebody had an idea:** if the ape won''t use the ground, make a branch. Rope bridges were hung over the track. *In May the first gibbon walked across.*
+
+> *"The river at Kulsi is brown and thin."*
+
+The **Gangetic dolphin** is almost blind, and finds its way with sound. It is India''s national water animal and the **city animal of Guwahati**. In the Kulsi the channel fills with sand, and a dam is planned.
+
+> *"December, Hojai. A train at night. Eight elephants."* (That was the end of 2025.) There is nothing more on that page.
+
+## Part 3: Wet places
+
+A **wetland** drinks the flood and gives it back in winter. The most important ones in the world go on a list, named after **Ramsar**, a town in Iran.
+
+- Assam has only **one**: **Deepor Beel**, 2002.
+- In November 2026 a **second** was proposed: **Roumari and Donduwa**, inside Laokhowa sanctuary in Nagaon, full of winter ducks.
+- **Arunachal** got its first: **Glaw Lake**.
+- **Borjuli** in **Sonitpur** is small, but wild **rice** grows there, *Oryza rufipogon*, the grandmother of the rice on your plate. *If a new disease comes, the medicine may be in the grandmother.* So it became a **Biodiversity Heritage Site**.
+
+```example One old, one new
+Assam''s only Ramsar site is ___, and the one proposed in 2026 is ___.
+:::given two names to fill in
+:::find them
+:::idea The old one is beside the capital, where everybody sees it. The new one is where the birds went.
+:::step Beside Guwahati airport, since 2002.
+Deepor Beel
+:::step In Laokhowa, Nagaon.
+Roumari and Donduwa
+:::answer **Deepor Beel; Roumari and Donduwa**
+:::remember Borjuli is for **rice**, not Ramsar.
+```
+
+## Part 4: Flowers that carry a singer
+
+On 19 September 2025 **Zubeen Garg** died, and all Assam stood still. In the year after, scientists who had grown up with his songs were finding new plants. A finder may choose the name. So now there are:
+
+- ***Osbeckia zubeengargiana***, a **flowering plant** from **Manas**
+- a **butterfly** from **Arunachal**, and a **ginger lily** from **Shillong**
+
+*Only the first is from Assam. That is the trap.*
+
+Two more finds: a **gecko** that got the name of **Raimona** park, and a **Himalayan krait**, seen for the first time in Dehing Patkai.
+
+## Part 5: The river and the ground
+
+**Floods.** Look at the map of Assam and cover **two-fifths (40%)** with your hand. That much can go under water. Floods will always come, says the disaster authority. We can only make them hurt less.
+
+**The ground.** Three plates of the earth push against each other here. In **1950** it was **8.6**, one of the strongest of the century. Assam is in the highest danger zone.
+
+**Upstream.** China builds a **60 GW** dam at the great bend of the river in Tibet. *What if they hold the water, or let it go at once?* India answers with a plan of its own, **Siang Upper, 11,200 MW**, in Arunachal. But the people who would lose their villages say no.
+
+**Trees.** In August one crore saplings were planted in five days: **Amrit Brikshya Andolan**.
+
+> *"31 December. Fog. Heard one rhino, very near, eating. Good year."*
+
+## Short summary for the exam
+
+```remember
+- **Rhino:** **zero** poached in Assam in 2025. **Tiger** in Dibru-Saikhowa, first in 30 years; it is **not** a tiger reserve. Four reserves: Kaziranga, Manas, Nameri, Orang.
+- **Pygmy hogs:** Kuribeel, **Manas**, June. **Turtle** with satellite tag: **Kaziranga**. **Buffaloes** to **Kanha**, Madhya Pradesh.
+- **Hollongapar:** gibbon died on the railway wire; later one used a **canopy bridge**. **Dolphin:** city animal of Guwahati, Kulsi river.
+- **Ramsar:** Deepor Beel (2002), proposed **Roumari and Donduwa**; Arunachal **Glaw Lake**. **Borjuli, Sonitpur:** wild rice, Biodiversity Heritage Site.
+- ***Osbeckia zubeengargiana*:** plant, Manas.
+- **40%** of Assam is flood-prone. **1950** earthquake, 8.6. China''s 60 GW dam; India''s **Siang Upper**, 11,200 MW.
+```
+
+**Typical APSC question:** Wild water buffaloes from Assam were taken in 2026 to (A) Kanha (B) Gir (C) Ranthambore (D) Periyar. Answer: (A)
+
+*Based on monthly Assam current affairs magazines (January to November 2026), with November and December news checked on 31 December 2026.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Protected areas in the news
 
 ```remember
 - **Kaziranga:** IUCN World Heritage Outlook rates it "**good with some concerns**"; a proposal to shrink its eco-sensitive zone is debated; illegal mining in the **Parkup Pahar** range (Kaziranga–Karbi Anglong). It has **nine animal corridors** (Panbari, Haldhibari, Kanchanjuri, Amguri and others).
@@ -15402,7 +15734,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Asian black bear seen at **Rani Reserve Forest** near Guwahati; sanctuary status sought for **Chandubi** forest; **Assam Cooling Action Plan** launched on World Ozone Day (16 September).
 ```
 
-## Animals in the news
+### Animals in the news
 
 | Animal | 2026 news |
 |---|---|
@@ -15422,7 +15754,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Kaziranga''s 2026 counts: 1,05,540 waterbirds of 107 species (7th waterbird estimation); 30 raptor and 6 stork species (Asian openbill commonest, greater adjutant rarest).
 ```
 
-## New species named in 2026
+### New species named in 2026
 
 | Species | What and where |
 |---|---|
@@ -15430,12 +15762,13 @@ Kaziranga''s 2026 counts: 1,05,540 waterbirds of 107 species (7th waterbird esti
 | *Osbeckia assamensis* | Another new flowering plant from Manas NP |
 | *Euthalia zubeengargi* ("Basar Duke") | Butterfly from Basar, **Arunachal Pradesh** (not Assam), named after Zubeen Garg |
 | *Hedychium zubeengargianum* | Ginger lily from **Shillong** (Meghalaya), named after Zubeen Garg |
+| Himalayan krait | Snake, first record in Dehing Patkai (known species, new place) |
 | *Cyrtodactylus raimonaensis* | Bent-toed gecko from Raimona (Kokrajhar), Assam |
 | *Colyttus bilineatus* | Jumping spider, first record in India (Assam University, Silchar) |
 | Malayan bamboo bat | First record in Assam (Assam''s bats now 40 species) |
 | *Amolops kamal* | Cascade frog from **Nagaland** |
 
-## Floods, earthquakes and climate
+### Floods, earthquakes and climate
 
 ```remember
 - About **40 % of Assam is flood-prone** (31,500 sq km, about 9.4 % of India''s flood-prone area). The **NDMA** says floods in Assam cannot be eliminated, only reduced. Since 1950 the rivers have eaten about 4.27 lakh ha (about 7 % of Assam).
@@ -15446,7 +15779,109 @@ Kaziranga''s 2026 counts: 1,05,540 waterbirds of 107 species (7th waterbird esti
 - Forest: Assam''s forest cover is about **36 %** of its area (ISFR 2023) and it lost 86.66 sq km inside recorded forest in 2021–23. **Amrit Brikshya Andolan 2026**: 1 crore saplings (10–14 August).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-culture'), 1, 'Current affairs 2026: culture, people, awards and sports', '## Awards to people from Assam
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-ca-culture'), 1, 'Current affairs 2026: culture, people, awards and sports', '**Dipali** is 15 and lives in Dhakuakhana. On the wall of her room there is a big paper map of Assam. When somebody from Assam does something great, she sticks a small photo on that person''s home. At the end of 2026 the map was nearly full. Walk along the wall with her. *A name with a place and a small story stays. A name in a list doesn''t.*
+
+## Part 1: The players
+
+**Golaghat: Lovlina Borgohain.** A village girl who began with kickboxing, like her two sisters. Bronze in Tokyo in 2021. In July 2026 **silver at the Commonwealth Games in Glasgow**. Then **gold at the Asian Games in Japan**, 75 kg, all five judges for her, on 2 October, **her own birthday**. *Silver in summer, gold on the birthday.*
+
+**Guwahati: Mayank Chakraborty.** He is 16. A chess player becomes a **Grandmaster** when he beats enough strong people in enough tournaments. India had 93 of them, and **not one from the North-East**. In March Mayank became the 94th. *The first.*
+
+**Jorhat: Tirthank Pegu.** He is 17 and swims the hardest stroke, the butterfly. In Dakar in Africa he won **bronze** at the **Youth Olympics**. No Indian boy had won a medal there in swimming.
+
+**Guwahati: Ashmita Chaliha**, left-handed badminton player. In August she won the **Korea Masters**, her first world title.
+
+**Lakhimpur: Rupamoni Gorh.** She serves in the ITBP, the police of the mountain border, and climbed with a team of only women. On **21 May** she stood on **Mount Everest**, the **first woman from Assam**.
+
+```example Who did what?
+Which pair is wrong? (A) Mayank Chakraborty: chess (B) Rupamoni Gorh: Everest (C) Tirthank Pegu: boxing (D) Ashmita Chaliha: badminton
+:::given four pairs
+:::find the wrong one
+:::idea See the person in the place: a board, a mountain, a pool, a court.
+:::step Board, mountain, court.
+A, B, D correct
+:::step Tirthank is in the water.
+swimming
+:::answer **(C)**
+:::remember The boxer is Lovlina.
+```
+
+## Part 2: The artists
+
+**Zubeen Garg** has the biggest photo. He died in September 2025. In 2026 the **Asam Sahitya Sabha** gave him the title ***Sangeet Sudhakar*** (*sudhakar* = the moon, giver of nectar).
+
+**Bhupen Hazarika** would have been **100** on 8 September. For that the government made a new national award in his name, given every three years. The **first** went to **Usha Mangeshkar**, sister of Lata. The poet **Nabakanta Barua** was also born in 1926, on 29 December.
+
+**Chhaygaon: Rima Das.** She makes films alone in her village with one camera. *Village Rockstars* went to the Oscars. In February 2026 her new film ***Not a Hero*** got a special mention of the **children''s jury in Berlin**, the **Crystal Bear**.
+
+**Best Assamese film** at the National Awards: ***Juiphool***. *Jui = fire, phool = flower.*
+
+**Sahitya Akademi**, for books: **Devabrat Das**, *Karhi Khelar Sadhu*, stories of a game with shells. In Bodo: **Sahaisuli Brahma**.
+
+**Padma Shri, five from Assam.** Give each a picture:
+
+- **Haricharan Saikia**, dancing **Sattriya**
+- **Nuruddin Ahmed**, building a stage for the mobile theatre
+- **Pokhila Lekthepi**, singing a **Karbi** song
+- **Jogesh Deuri**, with silkworms
+- **Kabindra Purkayastha**, the old politician of Silchar, after his death
+
+**Assam''s own awards** go up like stairs: Gaurav, then **Saurav**, and at the top **Assam Baibhav**, only one a year. *Gaurav = pride, Saurav = fragrance, Baibhav = glory.*
+
+```example The top step
+The highest civilian award of the State of Assam is (A) Assam Gaurav (B) Assam Saurav (C) Assam Baibhav (D) Assam Ratna
+:::given four names
+:::find the highest one today
+:::idea The number of people tells you the height. The fewer, the higher.
+:::step Gaurav up to fifteen, Saurav three.
+lower
+:::step Baibhav one.
+top
+:::step Assam Ratna was the old one, before 2021.
+trap
+:::answer **(C)**
+:::remember 15, 3, **1**.
+```
+
+## Part 3: The old things come home
+
+**Bordowa, Nagaon.** Here **Sankardeva** was born in 1449. The place, **Batadrava Than**, was rebuilt, and Amit Shah opened it in December 2025.
+
+**London.** In the 16th century, in Sankardeva''s time, weavers of Assam made a long silk with stories of the child Krishna: the **Vrindavani Vastra**. It travelled to Tibet and in the end to the **British Museum**. From 2027 it comes to Guwahati. *Only on loan, for 18 months.*
+
+**Sivasagar.** Rang Ghar, Talatal Ghar, the big tanks. In 2024 the Moidams of Charaideo became World Heritage. *One child in school makes the brother want to go too.* So now India has nominated the **Rangpur and Sivasagar** group.
+
+**Tezpur.** Since October 2024 Assamese is a **classical language**. The centre to study it will be at **Tezpur University**.
+
+## Part 4: Two dates in January
+
+**17 January** is **Silpi Diwas**. On this day in 1951 **Jyoti Prasad Agarwala** died, who made the first Assamese film, *Joymoti*, in 1935. On the same day in 2026, at **Sarusajai** in Guwahati, **10,000 Bodo dancers** danced **Bagurumba** together. The dancers open their *dokhona* like wings. That is why it is called the butterfly dance.
+
+**A sad and just decision:** the High Court stopped the **buffalo fights** of Magh Bihu. An animal doesn''t fight for our joy.
+
+> On 31 December one place on the map is still white: Dhakuakhana. "Who will be there?" asks her brother. Dipali puts a pin in it. "Not yet," she says.
+
+## Short summary for the exam
+
+```remember
+- **Lovlina:** **gold**, 75 kg, **Asian Games**; silver, Commonwealth Games. **Mayank Chakraborty:** first **Grandmaster** of the North-East. **Tirthank Pegu:** bronze, **swimming**, Youth Olympics, Dakar. **Ashmita Chaliha:** **Korea Masters**. **Rupamoni Gorh:** first woman of Assam on **Everest**, 21 May.
+- **Zubeen Garg:** *Sangeet Sudhakar* (Asam Sahitya Sabha). **Bhupen Hazarika Award**, first: **Usha Mangeshkar**.
+- **Rima Das**, *Not a Hero*: Crystal Bear special mention, **Berlin**. ***Juiphool*:** best Assamese film. **Devabrat Das:** Sahitya Akademi.
+- **Padma Shri:** Haricharan Saikia (Sattriya), Nuruddin Ahmed, Pokhila Lekthepi, Jogesh Deuri, Kabindra Purkayastha.
+- **Assam Baibhav** is the highest State award.
+- **Batadrava Than, Nagaon:** birthplace of Sankardeva. **Vrindavani Vastra:** British Museum. **Rangpur and Sivasagar:** nominated for UNESCO. **Tezpur University:** centre for classical Assamese.
+- **17 January:** Silpi Diwas (Jyoti Prasad Agarwala); **Bagurumba**, 10,000 dancers, **Sarusajai**.
+```
+
+**Typical APSC question:** The first Bharat Ratna Dr Bhupen Hazarika Award went to (A) Asha Bhosle (B) Usha Mangeshkar (C) Rima Das (D) Hema Malini. Answer: (B)
+
+*Based on monthly Assam current affairs magazines (January to November 2026), with November and December news checked on 31 December 2026.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Awards to people from Assam
 
 | Award (2026 unless said) | Who |
 |---|---|
@@ -15463,6 +15898,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Moghai Ojah Award (dhol) | Bihu expert Ranjit Gogoi |
 | Lakshminath Bezbaruah Award | **Pitambar Deva Goswami**, Satradhikar of **Auniati Satra** (he also spoke in the **UK Parliament**) |
 | Gurudev Kalicharan Brahma Award | Prof Ramesh C Bhardwaj; Karendra Basumatary (posthumous) |
+| Pradhan Mantri Rashtriya Bal Puraskar (26 December) | **Binita Chetry** |
 | Asam Sahitya Sabha | Title "**Sangeet Sudhakar**" to **Zubeen Garg** (posthumous; his songs to be called "Zubeen Sangeet"); "Sadashyamahiyan" to Dr Malini Goswami |
 | RG Baruah Memorial Awards | Dipankar Bhattacharjee, Abhijit Barooah, Sangeeta Barooah Pisharoty, Seema Biswas |
 | Rajabala Das National Award (Handique Girls'' College) | Journalist Sangeeta Barooah Pisharoty |
@@ -15472,7 +15908,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Assam''s own civilian awards** (since 2021, replacing Assam Ratna): **Assam Baibhav** (highest, one a year, Rs 5 lakh) > **Assam Saurav** (three, Rs 4 lakh) > **Assam Gaurav** (fifteen, Rs 3 lakh).
 ```
 
-## Films, books and music
+### Films, books and music
 
 ```remember
 - **Rima Das**'' *Not a Hero* won the **Crystal Bear Special Mention** (children''s jury, Generation Kplus) at the **Berlin Film Festival 2026**, and an award at the Indian Film Festival of Melbourne.
@@ -15483,7 +15919,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **2026 is Bhupen Hazarika''s birth centenary** (born 8 September 1926) and **Nabakanta Barua''s** (born 29 December 1926).
 ```
 
-## Heritage and culture in the news
+### Heritage and culture in the news
 
 ```remember
 - India nominated the **Rangpur–Sivasagar historic ensemble** (Ahom capital: Rang Ghar, Talatal Ghar, Joysagar, Sivasagar temples, Namdang stone bridge) for **UNESCO World Heritage**. (Charaideo Moidams are already a World Heritage Site.)
@@ -15500,11 +15936,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Jyoti-Bishnu Antarjatik Kala Mandir**, Guwahati: 5,000-seat auditorium named after Jyoti Prasad Agarwala and Bishnu Prasad Rabha.
 ```
 
-## People who died in 2026
+### People who died in 2026
 
 Pradip Baruah (founder-editor of *Prantik*), violinist **Minoti Khaund**, footballer **Gilbertson Sangma** ("Golden Boy of Assam football"), poet **Anis Uz Zaman**, writer Geeta Upadhyay (Padma Shri 2025), scholar Dr Malaya Khaund; nationally, **Asha Bhosle**.
 
-## Sports
+### Sports
 
 ```remember
 - **Lovlina Borgohain:** **gold** in women''s 75 kg boxing at the **Asian Games 2026** (Aichi–Nagoya, Japan) and **silver** at the **Commonwealth Games 2026** (Glasgow).
