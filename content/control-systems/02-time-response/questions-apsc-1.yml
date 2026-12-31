@@ -3,8 +3,9 @@
 - key: apgcl-2023-54
   topic: ct2-second-order
   sources:
-  - {code: GATE-2008, q: '68', marks: 2, primary: true}
-  - {code: APGCL-2023, q: '54', marks: 1}
+    - {code: GATE-2008, q: "68", marks: 2, primary: true}
+    - {code: APGCL-2023, q: "54", marks: 1}
+    - {code: EIPED-2024, q: "57", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -142,31 +143,3 @@
     **Idea:** the closed-loop equation is $s^2 + s + K = 0$. Critical damping means a repeated real root.
 
     **Steps:** discriminant $1 - 4K = 0$ gives $K = 0.25$, and the roots are $s = -0.5, -0.5$ **(A)**.
-
-- key: eiped-2024-57
-  topic: ct2-second-order
-  sources:
-  - code: EIPED-2024
-    q: '57'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
-  options:
-  - label: A
-    md: an overdamped system
-  - label: B
-    md: an underdamped system
-  - label: C
-    md: a critical damped system
-    correct: true
-  - label: D
-    md: an unstable system
-  solution: |
-    **Idea:** match with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
-
-    **Steps:** $\omega_n = 10$, $2\zeta \times 10 = 20$, so $\zeta = 1$: critically damped **(C)** (double pole at $-10$).

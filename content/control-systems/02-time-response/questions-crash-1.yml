@@ -504,37 +504,6 @@
     **Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
 
     **Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
-- key: forest-2025-64
-  topic: ct2-steady-state-error
-  sources:
-  - code: FOREST-2025
-    q: '64'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    If a ramp input is applied to a Type-2 system, the steady-state error is
-  options:
-  - label: A
-    md: a positive constant
-  - label: B
-    md: a negative constant
-  - label: C
-    md: zero
-    correct: true
-  - label: D
-    md: positive infinity
-  solution: |
-    **Idea:** Type 2 has $K_v = \infty$.
-
-    **Steps:** $e_{ss} = 1/K_v = $ **0**.
-
-    **Trap:** Type 1 would give a constant.
-
-    **Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
 - key: forest-2025-65
   topic: ct2-specs
   sources:

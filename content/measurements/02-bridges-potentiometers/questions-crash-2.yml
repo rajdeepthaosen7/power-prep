@@ -3,10 +3,8 @@
 - key: gate-2012-13
   topic: me2-ac-bridges
   sources:
-  - code: GATE-2012
-    q: '13'
-    marks: 1
-    primary: true
+    - {code: GATE-2012, q: "13", marks: 1, primary: true}
+    - {code: AEPHE-2024, q: "31", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

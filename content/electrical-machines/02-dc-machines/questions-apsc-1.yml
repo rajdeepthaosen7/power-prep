@@ -176,10 +176,8 @@
 - key: aephe-2024-72
   topic: em2-armature-reaction
   sources:
-  - code: AEPHE-2024
-    q: '72'
-    marks: 1
-    primary: true
+    - {code: AEPHE-2024, q: "72", marks: 1, primary: true}
+    - {code: GATE-2006, q: "8", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -640,10 +638,8 @@
 - key: eiped-2024-89
   topic: em2-motor
   sources:
-  - code: EIPED-2024
-    q: '89'
-    marks: 1
-    primary: true
+    - {code: EIPED-2024, q: "89", marks: 1, primary: true}
+    - {code: AEGCL-2023, q: "9", marks: 1.5}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

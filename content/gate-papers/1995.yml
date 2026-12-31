@@ -163,9 +163,10 @@ questions:
       **Answer: (B).**
   - n: "1.22"
     marks: 1
+    also: [{code: AEPHE-2024, q: "16"}]
     type: MCQ
     difficulty: 1
-    topic: pe3-single-phase
+    topic: pe2-single-phase
     status: REVIEWED
     stem: |
       A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple

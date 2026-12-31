@@ -632,10 +632,9 @@
 - key: forest-2025-23
   topic: me3-energy-meter
   sources:
-  - code: FOREST-2025
-    q: '23'
-    marks: 1
-    primary: true
+    - {code: FOREST-2025, q: "23", marks: 1, primary: true}
+    - {code: APDCL-2023, q: "3", marks: 1}
+    - {code: AEGCL-2023, q: "59", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

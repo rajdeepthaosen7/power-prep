@@ -103,10 +103,8 @@
 - key: gate-2013-7
   topic: ec4-max-power
   sources:
-  - code: GATE-2013
-    q: '7'
-    marks: 1
-    primary: true
+    - {code: GATE-2013, q: "7", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "12", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

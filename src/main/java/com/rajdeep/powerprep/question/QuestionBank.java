@@ -15,6 +15,9 @@ public interface QuestionBank {
      */
     Optional<AnswerKey> answerKeyForAttempt(int questionId, long userId);
 
+    /** The question that took the place of this one when two copies were joined (content/merged.yml); empty for every other question. */
+    Optional<KeptCopy> keptCopy(int questionId);
+
     /** Options of the given questions, by question id, in label order. */
     Map<Integer, List<OptionRow>> options(Collection<Integer> questionIds);
 
