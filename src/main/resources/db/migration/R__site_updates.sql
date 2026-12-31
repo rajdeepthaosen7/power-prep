@@ -1310,7 +1310,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-gk-story', 2, 'lesson', 'Computer basics', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-computer'),
   ('2026-12-31-gs-gk-story', 3, 'lesson', 'Abbreviations and who''s who', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-abbrev'),
   ('2026-12-31-gs-gk-story', 4, 'chapter', 'Ch 7. General knowledge', 'Paper II: General Studies', '/study/general-studies/c/static-gk'),
-  ('2026-12-31-gs-gk-story', 5, 'pr', 'Content PR #999', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/999'),
+  ('2026-12-31-gs-gk-story', 5, 'pr', 'Content PR #243', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/243'),
   ('2026-12-31-gs-reasoning-story', 1, 'lesson', 'Series, analogies and coding', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-series'),
   ('2026-12-31-gs-reasoning-story', 2, 'lesson', 'Directions, relations, cubes and dice', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-directions'),
   ('2026-12-31-gs-reasoning-story', 3, 'lesson', 'Statements, syllogisms and verbal deduction', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-logic'),
