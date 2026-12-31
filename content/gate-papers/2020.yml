@@ -397,7 +397,7 @@ questions:
     type: NAT
     nat: {min: 11.5, max: 12}
     difficulty: 3
-    topic: me1-errors
+    topic: ad5-diode-circuits
     stem: |
       A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $V_T$, for the diode is measured to be (29 ± 2) mV. The resolution of the voltage source in the measurement range is 1
       mV. The percentage uncertainty (rounded off to 2 decimal places) in the measured current at a bias voltage of 0.02 V is _____________.

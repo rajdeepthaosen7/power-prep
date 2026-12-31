@@ -370,7 +370,9 @@
 
 - key: ese-2025-18
   topic: em1-force-energy
-  sources: [{code: ESE-2025, q: "18", marks: 2}]
+  sources:
+    - {code: ESE-2025, q: "18", marks: 2, primary: true}
+    - {code: ESE-2026, q: "43", marks: 2}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -400,27 +402,6 @@
     ```
 
     **Without a calculator:** $25.13 \approx 10 \times 2.56$, so the answer is almost exactly $10^{-1} \times 10^{7} = 10^{6}$. Option C forgets the 2 in $2\mu_0$.
-
-    **Answer: (B).** *(Our solution; check with the UPSC key when available.)*
-
-- key: ese-2026-43
-  topic: em1-force-energy
-  sources: [{code: ESE-2026, q: "43", marks: 2}]
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The magnetic flux density on the surface of an iron face is 1.6 T, which is a typical saturation level value for ferromagnetic material. What is the force density on the iron face?
-  options:
-    - {label: A, md: '$1.6 \times 10^{6}$ N/m²'}
-    - {label: B, md: '$1.02 \times 10^{6}$ N/m²', correct: true}
-    - {label: C, md: '$1.02 \times 10^{7}$ N/m²'}
-    - {label: D, md: '$1.6 \times 10^{7}$ N/m²'}
-  solution: |
-    **Idea used:** force density $= \dfrac{B^2}{2\mu_0}$ (see *Force, torque and stored energy → The pull of an electromagnet*). The same numbers as ESE 2025 Q18.
-
-    $\dfrac{1.6^2}{2 \times 4\pi \times 10^{-7}} = \dfrac{2.56}{25.13 \times 10^{-7}} \approx 1.02 \times 10^{6}$ N/m².
 
     **Answer: (B).** *(Our solution; check with the UPSC key when available.)*
 

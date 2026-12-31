@@ -451,31 +451,6 @@
 
     **Trap:** (B) is the r.m.s. value $\sqrt{3^2 + 4^2} = 5$ A, which a moving-iron meter would show.
 
-- key: jephe-2025-13
-  topic: me1-pmmc
-  sources:
-  - code: JEPHE-2025
-    q: '13'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    The scale of voltmeter is uniform. Its type is
-  options:
-  - label: A
-    md: moving iron
-  - label: B
-    md: induction-type instrument
-  - label: C
-    md: moving-coil permanent magnet
-    correct: true
-  - label: D
-    md: moving-coil dynamometer
-  solution: |
-    **Idea:** a PMMC meter's torque is proportional to $I$ (fixed field), so deflection is linear and the scale uniform **(C)**. Moving-iron and dynamometer meters have torque $\propto I^2$, so their scales are crowded at the start.
 - key: jephe-2025-14
   topic: me1-range-extension
   sources:
@@ -504,10 +479,8 @@
 - key: jephe-2025-22
   topic: me1-pmmc
   sources:
-  - code: JEPHE-2025
-    q: '22'
-    marks: 1
-    primary: true
+    - {code: JEPHE-2025, q: "22", marks: 1, primary: true}
+    - {code: GATE-2003, q: "24", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -688,33 +661,6 @@
   solution: |
     **Idea:** only the PMMC meter has torque proportional to $I$ (not $I^2$ or $V^2$), so its scale is linear **(C)**.
 
-- key: uto-2025-39
-  topic: me1-pmmc
-  sources:
-  - code: UTO-2025
-    q: '39'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    The scale of a voltmeter is uniform. Its type is
-  options:
-  - label: A
-    md: moving-coil dynamometer
-  - label: B
-    md: moving-coil permanent magnet
-    correct: true
-  - label: C
-    md: induction
-  - label: D
-    md: moving-iron
-  solution: |
-    **Idea:** in a PMMC instrument the deflecting torque is proportional to the current ($T = BINA$) and the spring torque to the angle, so $\theta \propto I$.
-
-    **Steps:** deflection proportional to the quantity gives a uniform scale **(B)**. Moving-iron and dynamometer instruments have $\theta \propto I^2$, a cramped scale.
 - key: uto-2025-66
   topic: me1-moving-iron
   sources:
@@ -743,33 +689,6 @@
 
     **Steps:** the key gives 5 kHz **(B)**. Textbooks quote different limits (about 125 Hz for an uncompensated meter), so this is a fact to remember as the key gives it.
 
-- key: forest-2025-14
-  topic: me1-range-extension
-  sources:
-  - code: FOREST-2025
-    q: '14'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-  options:
-  - label: A
-    md: 9 Ω
-  - label: B
-    md: 99 Ω
-  - label: C
-    md: 990 Ω
-  - label: D
-    md: 9990 Ω
-    correct: true
-  solution: |
-    **Idea:** the multiplier must drop the rest of the voltage at full-scale current: $R_s = \dfrac{V}{I_m} - R_m$.
-
-    **Steps:** $\dfrac{100}{0.01} - 10 = 10\,000 - 10 = 9990\ \Omega$ **(D)**.
 - key: forest-2025-15
   topic: me1-range-extension
   sources:

@@ -2,7 +2,8 @@
 """Build R__content_zzzz_linked.sql from content/linked.yml (past questions that share one statement, data or figure).
 
 Stops when a set is wrong: a part that is not written or is there twice, or a question that belongs to a set (its stem says
-"common data", "linked answer", or points back to another question) but has no line in content/linked.yml.
+"common data", "linked answer", or points back to another question) but has no line in content/linked.yml. Also when a mock
+written by hand (chapter, crash course, full Paper II) holds only some parts of a set.
 """
 import glob
 import os
@@ -31,6 +32,19 @@ def stems():
     return out
 
 
+def ready_made():
+    """The mocks that are written by hand: (code, question keys) of the chapter mocks, the crash course and the full Paper II mocks."""
+    for f in glob.glob(os.path.join(ROOT, "content", "*", "*", "mocks.yml")):
+        for m in yaml.safe_load(open(f, encoding="utf-8")) or []:
+            yield m["code"], m["questions"]
+    for r in yaml.safe_load(open(os.path.join(ROOT, "content", "crash", "rounds.yml"), encoding="utf-8")):
+        for m in r["mocks"]:
+            yield m["code"], m.get("questions") or [k for p in m["parts"] for k in p["questions"]]
+    for f in glob.glob(os.path.join(ROOT, "content", "*", "papers.yml")):
+        for m in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("models") or []:
+            yield m["code"], [k for s in m["sections"] for k in s["questions"]]
+
+
 def main():
     sets = yaml.safe_load(open(os.path.join(ROOT, "content", "linked.yml"), encoding="utf-8"))["linked"]
     written, seen, errors = stems(), set(), []
@@ -48,6 +62,11 @@ def main():
             errors.append(f"{k} says it is linked, but has no line in content/linked.yml")
         if POINTS_BACK.search(stem):
             errors.append(f"{k} points back to another question: write the whole statement, data and figure in its own stem")
+    for code, keys in ready_made():
+        for s in sets:
+            there = [k for k in keys if k in s]
+            if there and keys[keys.index(there[0]):][:len(s)] != s:
+                errors.append(f"mock {code} has {', '.join(there)}: it needs all parts of {s}, side by side and in this order, or none")
     if errors:
         sys.exit("\n".join(errors))
     rows = ",\n".join(f"  ('{k}', '{s[0]}', {n})" for s in sets for n, k in enumerate(s, 1))

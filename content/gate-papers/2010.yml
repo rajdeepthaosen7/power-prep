@@ -467,40 +467,6 @@ questions:
       belong to pulses before $t = 0$.
 
       **Answer: (C).**
-  - n: 53
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: ad1-logic-gates
-    status: UNVERIFIED
-    stem: |
-      **Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
-
-      | X \ YZ | 00 | 01 | 11 | 10 |
-      |---|---|---|---|---|
-      | **0** | 1 | 1 | 1 | 0 |
-      | **1** | 0 | 0 | 1 | 0 |
-
-      Which of the following circuits is a realization of the above function $F$?
-
-      ![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
-    options:
-      - {label: A, md: 'Circuit (A)'}
-      - {label: B, md: 'Circuit (B)'}
-      - {label: C, md: 'Circuit (C)'}
-      - {label: D, md: 'Circuit (D)', correct: true}
-    solution: |
-      **Idea used:** first read the simplest form from the map, then match it with the circuits.
-
-      1. Row X = 0, cells 00 and 01: both have Y = 0. This pair gives $\bar X\bar Y$.
-      2. Column 11 (Y = 1, Z = 1), both rows: this pair gives $YZ$.
-      3. $F = \bar X\bar Y + YZ$: two AND gates into one **OR** gate. This leaves (B) and (D).
-      4. Circuit (B) gives $X + YZ$: not the same.
-      5. Circuit (D): the two NAND gates with joined inputs make $\bar X$ and $\bar Y$. Then AND gives $\bar X\bar Y$, the other AND gives $YZ$, and OR adds them. This is F.
-
-      **Fast check:** for X = 0, Y = 0, Z = 0 the map says F = 1. In (A) and (C), $X \cdot \bar X = 0$ goes into the last AND gate, so they are always 0. (B) gives 0 too. Only (D) gives 1.
-
-      **Answer: (D).**
   - n: 54
     marks: 2
     type: MCQ

@@ -1,0 +1,10 @@
+title: "Chapters of the first GATE mock: each question once, under its own topic"
+lines:
+  - A question that several exams asked now shows once, with every exam and year on it. 20 extra copies are gone from Circuits, Measurements, Signals, Control, Machines, Power electronics, Digital and Fields, and your answers to a copy count for the one that stays.
+  - Six questions moved to the topic that teaches them, for example the phasor question that sat under node analysis.
+  - Linked questions are never alone any more in the older chapter mocks, and three JM APGCL 2023 questions that were missing are written (form factor, common emitter, reverse current).
+links:
+  - chapter: electric-circuits/circuit-elements
+  - chapter: measurements/measurement-basics
+  - lesson: electric-circuits/sinusoidal-steady-state/ec6-phasors
+prs: [200]

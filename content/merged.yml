@@ -71,3 +71,24 @@ merged:
   # The JM APGCL 2023 paper has these once (Q45, Q42); the crash course had written them again under the numbers of other questions
   - {drop: jmapgcl-2023-48, keep: jmapgcl-2023-45, move_history: true, labels: {A: null, D: null}}
   - {drop: jmapgcl-2023-44, keep: jmapgcl-2023-42, move_history: true}
+  # The other subjects, chapters of the first growing GATE mock (31 Dec 2026)
+  - {drop: uto-2025-21, keep: gate-2000-inductor-current, move_history: true}
+  - {drop: forest-2025-1, keep: jephe-2025-49, move_history: true, labels: {B: C, C: B, D: null}}
+  - {drop: jephe-2025-13, keep: gate1996-q1.43, move_history: true}
+  - {drop: uto-2025-39, keep: gate1996-q1.43, move_history: true, labels: {A: D, B: C, C: B, D: A}}
+  - {drop: forest-2025-14, keep: gate-2019-32, move_history: true}
+  - {drop: forest-2025-8, keep: eiped-2024-35, move_history: true, labels: {A: D, B: C, C: B, D: A}}
+  - {drop: eiped-2024-51, keep: gate-2002-2-19, move_history: true}
+  - {drop: forest-2025-63, keep: gate-1992-6-6, move_history: true}
+  - {drop: aephe-2024-36, keep: gate-1992-6-6, move_history: true, labels: {B: C, C: null, D: B}}
+  - {drop: ese-2026-43, keep: ese-2025-18, move_history: true, labels: {A: null, C: null, D: null}}
+  - {drop: gate1994-q1.19, keep: forest-2025-85, move_history: true, labels: {B: D, C: B, D: C}}
+  - {drop: jmapgcl-2023-82, keep: forest-2025-72, move_history: true}
+  - {drop: jmapgcl-2023-76, keep: jmapgcl-2023-73, move_history: true}
+  - {drop: eiped-2024-63, keep: gate-2007-11, move_history: true}
+  - {drop: jmapgcl-2023-11, keep: jmapgcl-2023-9, move_history: true, labels: {A: C, C: null, D: null}}   # it had taken the number of Q12
+  - {drop: jmapgcl-2023-87, keep: jmapgcl-2023-85, move_history: true}   # it had taken the number of Q88
+  - {drop: forest-2025-3, keep: gate-2009-10, move_history: true, labels: {A: D, B: C, C: B, D: null}}
+  - {drop: aephe-2024-76, keep: apgcl-2023-6, move_history: true}
+  - {drop: jmapgcl-2023-15, keep: gate-2001-bulbs, move_history: true, labels: {A: D, B: C, C: null, D: null}}
+  - {drop: gate-2003-24, keep: jephe-2025-22, move_history: true, labels: {B: null, C: null, D: B}}

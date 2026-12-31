@@ -33,10 +33,7 @@
 - key: jmapgcl-2023-9
   topic: ec6-phasors
   sources:
-  - code: JMAPGCL-2023
-    q: '9'
-    marks: 1
-    primary: true
+    - {code: JMAPGCL-2023, q: "9", marks: 1, primary: true}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -354,3 +351,22 @@
     **Idea:** $I = \dfrac{V}{X_L} = \dfrac{V}{2\pi fL}$.
 
     **Steps:** halving $f$ halves $X_L$, so the current doubles **(B)**.
+
+- key: jmapgcl-2023-q12
+  topic: ec6-phasors
+  sources: [{code: JMAPGCL-2023, q: "12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Form factor × Peak factor = ?
+  options:
+    - {label: A, md: '$\dfrac{\text{Maximum value}}{\text{RMS value}}$'}
+    - {label: B, md: '$\dfrac{\text{RMS value}}{\text{Average value}}$'}
+    - {label: C, md: '$\dfrac{\text{Average value}}{\text{Maximum value}}$'}
+    - {label: D, md: '$\dfrac{\text{Maximum value}}{\text{Average value}}$', correct: true}
+  solution: |
+    **Idea:** form factor = RMS ÷ average, peak factor = maximum ÷ RMS. In the product the RMS value cancels.
+
+    $\dfrac{\text{RMS}}{\text{Average}} \times \dfrac{\text{Maximum}}{\text{RMS}} = \dfrac{\text{Maximum}}{\text{Average}}$ **(D)**.

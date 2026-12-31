@@ -30,66 +30,6 @@
     **Steps:** average $= 5$ A **(D)**.
 
     **Trap:** $\sqrt{5^2 + 5^2/2} = \sqrt{37.5}$ would be the r.m.s. value, not the average.
-- key: aephe-2024-76
-  topic: sg1-average-rms
-  sources:
-  - code: AEPHE-2024
-    q: '76'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
-  options:
-  - label: A
-    md: $\sqrt2$ V
-    correct: true
-  - label: B
-    md: 1 V
-  - label: C
-    md: $\dfrac{1}{\sqrt2}$ V
-  - label: D
-    md: $\sqrt3$ V
-  solution: |
-    **Idea:** after half-wave rectification the wave is 2 V for half the period and 0 for the other half.
-
-    **Steps:** $V_{rms} = \sqrt{\dfrac{2^2 \times T/2}{T}} = \sqrt2$ V **(A)**.
-
-    **Trap:** 1 V (B) is the average value.
-
-- key: forest-2025-8
-  topic: sg1-average-rms
-  sources:
-  - code: FOREST-2025
-    q: '8'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: UNVERIFIED
-  summary: 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is'
-  stem: |
-    The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
-
-    ![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
-  options:
-  - label: A
-    md: 7.29 W
-  - label: B
-    md: 52.4 W
-  - label: C
-    md: 135 W
-  - label: D
-    md: 270 W
-    correct: true
-  solution: |
-    **Idea:** power in a resistor is $I_{rms}^2R$. A sawtooth (ramp) of peak $I_m$ has $I_{rms} = \dfrac{I_m}{\sqrt3}$.
-
-    **Steps:** $I_{rms}^2 = \dfrac{81}{3} = 27$, so $P = 27 \times 10 = 270$ W **(D)**.
 - key: forest-2025-76
   topic: sg1-system-properties
   sources:
@@ -180,10 +120,8 @@
 - key: eiped-2024-35
   topic: sg1-average-rms
   sources:
-  - code: EIPED-2024
-    q: '35'
-    marks: 1
-    primary: true
+    - {code: EIPED-2024, q: "35", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "8", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

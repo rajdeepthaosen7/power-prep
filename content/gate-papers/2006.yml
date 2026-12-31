@@ -687,7 +687,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: sg1-average-rms
+    topic: me3-energy-meter
     status: REVIEWED
     stem: |
       An energy meter connected to an immersion heater (resistive) operating on an AC 230 V, 50 Hz single phase source
@@ -753,7 +753,8 @@ questions:
       1. Ohmic impedances must be in the inverse ratio of the ratings; in per unit on own base, that means equal values.
       2. So the second transformer needs **0.05 pu** too.
 
-      **Trap:** 0.10 pu (B) is the first transformer's impedance moved to a 250 kVA base, which is a different question.
+      **Trap:** 0.10 pu (B) is the second transformer's impedance moved to the 500 kVA base ($0.05 \times 500/250$); the first one's impedance
+      moved to the 250 kVA base is 0.025 pu (D, $0.05 \times 250/500$). A pu leakage impedance is always given on the transformer's own rating.
 
       **Note:** the answer list in our copy says (B).
 

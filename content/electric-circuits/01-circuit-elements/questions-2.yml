@@ -484,7 +484,9 @@
 
 - key: gate-2000-inductor-current
   topic: ec1-inductor
-  sources: [{code: GATE-2000, q: "1.2", marks: 1}]
+  sources:
+    - {code: GATE-2000, q: "1.2", marks: 1, primary: true}
+    - {code: UTO-2025, q: "21", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

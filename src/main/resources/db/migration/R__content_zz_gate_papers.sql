@@ -4625,97 +4625,6 @@ Collector at full supply = transistor is **off** (no current). Collector near 0 
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.19';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe1-transistors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.19: unknown topic pe1-transistors'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.19: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element', 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
-', '**Answer: (B) MOSFET.**
-
-### The idea
-A switch-mode power supply opens and closes its switch 20 000 to 100 000 times in a second. At 100 kHz a whole cycle lasts only 10 microseconds. A switch for this must be able to
-1. go **on and off** very fast, and
-2. be switched **off** by its gate, not only on.
-
-![How fast the switches are used in practice](fig:sol-gate1994-q1-19)
-
-### This question
-The **MOSFET** switches in some tens of **nano**seconds, and the gate commands both on and off. Option **(B)**.
-
-Why is it so fast? In it only one kind of carriers moves. In a BJT or a thyristor charge is stored in the silicon and must first be cleared away. That takes time (*storage time*).
-
-### Why not the others
-- **(A) thyristor** is the main trap: the best known switch of power electronics. But it needs 10 to 100 μs only to recover, and the gate cannot switch it off.
-- **(C) triac**: two thyristors back to back. Good for 50 Hz: light dimmer, fan regulator.
-- **(D) UJT**: is no power switch at all. It gives firing pulses to a thyristor.
-
-### Why does one want such a high frequency?
-The higher the frequency, the **smaller** the transformer and the filter. That is why your phone charger today weighs 50 grams, and the old one was as heavy as a brick.
-
-```remember
-Fast and small: **MOSFET**. Fast and large: IGBT. Huge power, 50 Hz: thyristor. SMPS → MOSFET.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.19', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element'), stem_md = 'A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
-', solution_md = '**Answer: (B) MOSFET.**
-
-### The idea
-A switch-mode power supply opens and closes its switch 20 000 to 100 000 times in a second. At 100 kHz a whole cycle lasts only 10 microseconds. A switch for this must be able to
-1. go **on and off** very fast, and
-2. be switched **off** by its gate, not only on.
-
-![How fast the switches are used in practice](fig:sol-gate1994-q1-19)
-
-### This question
-The **MOSFET** switches in some tens of **nano**seconds, and the gate commands both on and off. Option **(B)**.
-
-Why is it so fast? In it only one kind of carriers moves. In a BJT or a thyristor charge is stored in the silicon and must first be cleared away. That takes time (*storage time*).
-
-### Why not the others
-- **(A) thyristor** is the main trap: the best known switch of power electronics. But it needs 10 to 100 μs only to recover, and the gate cannot switch it off.
-- **(C) triac**: two thyristors back to back. Good for 50 Hz: light dimmer, fan regulator.
-- **(D) UJT**: is no power switch at all. It gives firing pulses to a thyristor.
-
-### Why does one want such a high frequency?
-The higher the frequency, the **smaller** the transformer and the filter. That is why your phone charger today weighs 50 grams, and the old one was as heavy as a brick.
-
-```remember
-Fast and small: **MOSFET**. Fast and large: IGBT. Huge power, 50 Hz: thyristor. SMPS → MOSFET.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.19', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Thyristor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Triac', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q1-19', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
-<text x="120.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">thyristor</text>
-<rect x="130" y="14" width="35" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
-<text x="173.0" y="25.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">below 1 kHz</text>
-<text x="120.0" y="59.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">BJT</text>
-<rect x="130" y="48" width="80" height="22" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
-<text x="218.0" y="59.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">about 10 kHz</text>
-<text x="120.0" y="93.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">IGBT</text>
-<rect x="130" y="82" width="110" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
-<text x="248.0" y="93.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">about 20 kHz</text>
-<text x="120.0" y="127.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">MOSFET</text>
-<rect x="130" y="116" width="185" height="22" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
-<text x="323.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">100 kHz, more</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q3.2';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12611,7 +12520,7 @@ Own current makes both sides → **square law**, crowded scale at the start. Ind
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.43'), ('JEPHE-2025', '13'), ('UTO-2025', '39')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-pmmc' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1996-q1.43: unknown topic me1-pmmc'; END IF;
@@ -12620,54 +12529,64 @@ Own current makes both sides → **square law**, crowded scale at the start. Ind
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
-', '**Answer: (C) moving coil permanent magnet.**
+', '**Answer: (C) moving-coil permanent magnet.**
 
 ### The idea
-On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
 
 ```formula
-PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
 ```
 
 ### This question
-Option **(C)**.
+Uniform scale → **PMMC**. Option **(C)**.
 
 ### Why not the others
-- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
-- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
 
 ```remember
-**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
-', solution_md = '**Answer: (C) moving coil permanent magnet.**
+', solution_md = '**Answer: (C) moving-coil permanent magnet.**
 
 ### The idea
-On an even scale the marks for 10, 20, 30 V stand at equal distances. So the needle''s turn must grow exactly in step with the voltage. This needs a push that goes with $I$, not with $I^2$. Only a **fixed magnet** gives that: the field is always there, and the current comes in only once.
+A scale is **uniform** when 1, 2, 3, 4 stand at equal distances. This happens when double the current gives double the turn. So ask: *is the push proportional to $I$, or to $I^2$?*
+
+- In a **PMMC** the field comes from a **fixed magnet**. Only the coil carries the current. So the push goes as $B\times I$, simply $I$.
+- In the other types the current makes **both** the field **and** the second part. So the push goes as $I\times I = I^2$.
 
 ```formula
-PMMC: $\;\theta\propto I$ (even). Others: $\;\theta\propto I^2$ (marks crowded near zero).
+$$\text{PMMC: } \theta \propto I\ \ (\text{even scale})\qquad \text{Moving iron, dynamometer: } \theta \propto I^2\ \ (\text{crowded at the start})$$
 ```
 
 ### This question
-Option **(C)**.
+Uniform scale → **PMMC**. Option **(C)**.
 
 ### Why not the others
-- **(A) moving iron** and **(B) induction**: the current makes both sides of the push, so the square.
-- **(D) moving coil dynamometer** is the trap because of the words *moving coil*. Its field comes from another coil with the same current: the square again.
+- **(A) moving iron**: $I^2$. The marks near zero are so close that one can hardly read them.
+- **(D) moving-coil dynamometer** is the trap, because it also has the words *moving-coil*. But it has no permanent magnet: as an ammeter or voltmeter it follows the square. (As a **wattmeter** its scale is even.)
+- **(B) induction type**: also a square law, and only for AC.
 
 ```remember
-**Permanent magnet = even scale.** A dynamometer is even only as a wattmeter.
+**P**ermanent magnet → **p**roportional → even scale. Everything that makes its own field with the measured current → square law → crowded at the start.
 ```
 
-**Asked before (APSC):** JE PHE 2025 Q13 and Q33 ask the same.
+**Asked before (APSC):** JE PHE 2025 Q13 (and again as Q33 of the same paper).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.43', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '13', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '39', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'moving iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'induction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -47887,8 +47806,8 @@ Unity power factor: $Q_C = S\sin\phi$. Learn the pair 0.8 and 0.6: if one is the
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2006', '35')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg1-average-rms' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: unknown topic sg1-average-rms'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me3-energy-meter' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: unknown topic me3-energy-meter'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2006-q35: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -63733,224 +63652,6 @@ $\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
 <text x="184.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">0</text>
 <text x="266.8" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">3</text>
 <text x="322.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">5</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2010-q53';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2010', '53')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad1-logic-gates' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2010-q53: unknown topic ad1-logic-gates'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2010-q53: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Statement for Linked Answer Questions 52 and 53: The following Karnaugh map represents a function $F$. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---|...', '**Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
-
-| X \ YZ | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| **0** | 1 | 1 | 1 | 0 |
-| **1** | 0 | 0 | 1 | 0 |
-
-Which of the following circuits is a realization of the above function $F$?
-
-![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
-', '**Answer: (D) Circuit (D).**
-
-### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
-
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
-
-### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
-
-```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
-```
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q53', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: The following Karnaugh map represents a function $F$. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---|...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
-
-| X \ YZ | 00 | 01 | 11 | 10 |
-|---|---|---|---|---|
-| **0** | 1 | 1 | 1 | 0 |
-| **1** | 0 | 0 | 1 | 0 |
-
-Which of the following circuits is a realization of the above function $F$?
-
-![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
-', solution_md = '**Answer: (D) Circuit (D).**
-
-### The idea
-First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
-
-### This question
-Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
-
-### Why not the others
-**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
-
-```remember
-**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Circuit (A)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Circuit (B)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Circuit (C)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Circuit (D)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-q53', '<svg xmlns="http://www.w3.org/2000/svg" width="699" viewBox="-25.4 -343.0 635.1 348.8" font-family="sans-serif">
-<text x="-13.8" y="-317.5" font-size="13" text-anchor="middle" fill="currentColor">X</text>
-<polyline points="-4.6,-322.0 18.4,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-333.5 18.4,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-333.5 23.0,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-310.5 23.0,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="74.2,-322.0 78.2,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="70.2" cy="-322.0" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 34.2 -337.0 L 51.2 -337.0 A 15 15 0 0 1 51.2 -307.0 L 34.2 -307.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="23.0,-333.5 34.2,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="23.0,-310.5 34.2,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="78.2,-322.0 87.4,-322.0 87.4,-319.7 101.2,-319.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="9.2,-322.0 9.2,-296.7 101.2,-296.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="9.2" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="18.4" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="152.4,-308.2 156.4,-308.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 120.4 -323.2 L 137.4 -323.2 A 15 15 0 0 1 137.4 -293.2 L 120.4 -293.2 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-319.7 120.4,-319.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-296.7 120.4,-296.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="156.4,-308.2 165.6,-308.2 165.6,-292.1 179.4,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="73.6" y="-260.0" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
-<text x="73.6" y="-237.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
-<polyline points="82.8,-264.5 101.2,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="82.8,-241.5 101.2,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="152.4,-253.0 156.4,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 120.4 -268.0 L 137.4 -268.0 A 15 15 0 0 1 137.4 -238.0 L 120.4 -238.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-264.5 120.4,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-241.5 120.4,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="156.4,-253.0 165.6,-253.0 165.6,-269.1 179.4,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="230.6,-280.6 234.6,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 198.6 -295.59999999999997 L 215.6 -295.59999999999997 A 15 15 0 0 1 215.6 -265.59999999999997 L 198.6 -265.59999999999997 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="179.4,-292.1 198.6,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="179.4,-269.1 198.6,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="234.6,-280.6 248.4,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="257.6" y="-276.1" font-size="13" text-anchor="middle" fill="currentColor">F</text>
-<text x="119.6" y="-207.1" font-size="13" text-anchor="middle" fill="currentColor">(A)</text>
-<text x="340.4" y="-317.5" font-size="13" text-anchor="middle" fill="currentColor">X</text>
-<polyline points="349.6,-322.0 377.2,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="377.2,-333.5 377.2,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="377.2,-333.5 395.6,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="377.2,-310.5 395.6,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="377.2" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="446.8,-322.0 450.8,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 414.8 -337.0 L 431.8 -337.0 A 15 15 0 0 1 431.8 -307.0 L 414.8 -307.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="395.6,-333.5 414.8,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="395.6,-310.5 414.8,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="450.8,-322.0 460.0,-322.0 460.0,-292.1 478.4,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="368.0" y="-260.0" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
-<text x="368.0" y="-237.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
-<polyline points="377.2,-264.5 395.6,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="377.2,-241.5 395.6,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="446.8,-253.0 450.8,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 414.8 -268.0 L 431.8 -268.0 A 15 15 0 0 1 431.8 -238.0 L 414.8 -238.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="395.6,-264.5 414.8,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="395.6,-241.5 414.8,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="450.8,-253.0 460.0,-253.0 460.0,-269.1 478.4,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="525.0,-280.6 529.0,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 493.0 -295.59999999999997 Q 502.0 -280.59999999999997 493.0 -265.59999999999997 Q 515.0 -265.59999999999997 525.0 -280.59999999999997 Q 515.0 -295.59999999999997 493.0 -295.59999999999997 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="473.8,-292.1 497.0,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="473.8,-269.1 497.0,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="529.0,-280.6 542.8,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="552.0" y="-276.1" font-size="13" text-anchor="middle" fill="currentColor">F</text>
-<text x="450.8" y="-207.1" font-size="13" text-anchor="middle" fill="currentColor">(B)</text>
-<text x="-13.8" y="-124.3" font-size="13" text-anchor="middle" fill="currentColor">X</text>
-<polyline points="-4.6,-128.8 18.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-140.3 18.4,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-140.3 23.0,-140.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="18.4,-117.3 23.0,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="74.2,-128.8 78.2,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="70.2" cy="-128.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 34.2 -143.79999999999998 L 51.2 -143.79999999999998 A 15 15 0 0 1 51.2 -113.79999999999998 L 34.2 -113.79999999999998 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="23.0,-140.3 34.2,-140.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="23.0,-117.3 34.2,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="78.2,-128.8 87.4,-128.8 87.4,-126.5 101.2,-126.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="9.2,-128.8 9.2,-103.5 101.2,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="9.2" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="18.4" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="152.4,-115.0 156.4,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 120.4 -130.0 L 137.4 -130.0 A 15 15 0 0 1 137.4 -100.0 L 120.4 -100.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-126.5 120.4,-126.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-103.5 120.4,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="156.4,-115.0 165.6,-115.0 165.6,-98.9 179.4,-98.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="73.6" y="-66.8" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
-<text x="73.6" y="-43.8" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
-<polyline points="82.8,-71.3 101.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="82.8,-48.3 101.2,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="152.4,-59.8 156.4,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="148.4" cy="-59.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 112.4 -74.80000000000001 L 129.4 -74.80000000000001 A 15 15 0 0 1 129.4 -44.800000000000004 L 112.4 -44.800000000000004 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-71.3 112.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="101.2,-48.3 112.4,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="156.4,-59.8 165.6,-59.8 165.6,-75.9 179.4,-75.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="230.6,-87.4 234.6,-87.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 198.6 -102.39999999999999 L 215.6 -102.39999999999999 A 15 15 0 0 1 215.6 -72.39999999999999 L 198.6 -72.39999999999999 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="179.4,-98.9 198.6,-98.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="179.4,-75.9 198.6,-75.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="234.6,-87.4 248.4,-87.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="257.6" y="-82.9" font-size="13" text-anchor="middle" fill="currentColor">F</text>
-<text x="119.6" y="-4.7" font-size="13" text-anchor="middle" fill="currentColor">(C)</text>
-<text x="308.2" y="-128.9" font-size="13" text-anchor="middle" fill="currentColor">X</text>
-<polyline points="317.4,-133.4 340.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-144.9 340.4,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-144.9 345.0,-144.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-121.9 345.0,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="396.2,-133.4 400.2,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="392.2" cy="-133.4" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 356.2 -148.4 L 373.2 -148.4 A 15 15 0 0 1 373.2 -118.4 L 356.2 -118.4 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="345.0,-144.9 356.2,-144.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="345.0,-121.9 356.2,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="400.2,-133.4 446.2,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="308.2" y="-78.3" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
-<polyline points="317.4,-82.8 340.4,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-94.3 340.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-94.3 345.0,-94.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="340.4,-71.3 345.0,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="396.2,-82.8 400.2,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="392.2" cy="-82.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 356.2 -97.8 L 373.2 -97.8 A 15 15 0 0 1 373.2 -67.8 L 356.2 -67.8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="345.0,-94.3 356.2,-94.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="345.0,-71.3 356.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="400.2,-82.8 418.6,-82.8 418.6,-110.4 446.2,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="497.4,-121.9 501.4,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 465.40000000000003 -136.89999999999998 L 482.40000000000003 -136.89999999999998 A 15 15 0 0 1 482.40000000000003 -106.89999999999999 L 465.40000000000003 -106.89999999999999 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="446.2,-133.4 465.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="446.2,-110.4 465.4,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="331.2,-82.8 331.2,-46.0 427.8,-46.0 427.8,-71.3 446.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="427.8" y="-30.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
-<polyline points="434.7,-34.5 441.6,-34.5 441.6,-48.3 446.2,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="497.4,-59.8 501.4,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 465.40000000000003 -74.80000000000001 L 482.40000000000003 -74.80000000000001 A 15 15 0 0 1 482.40000000000003 -44.800000000000004 L 465.40000000000003 -44.800000000000004 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="446.2,-71.3 465.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="446.2,-48.3 465.4,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="340.4" cy="-133.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="331.2" cy="-82.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="340.4" cy="-82.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="501.4,-121.9 510.6,-121.9 510.6,-103.5 524.4,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="501.4,-59.8 510.6,-59.8 510.6,-80.5 524.4,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="571.0,-92.0 575.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 539.0 -107.0 Q 548.0 -92.0 539.0 -77.0 Q 561.0 -77.0 571.0 -92.0 Q 561.0 -107.0 539.0 -107.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="519.8,-103.5 543.0,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="519.8,-80.5 543.0,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="575.0,-92.0 588.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="598.0" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">F</text>
-<text x="450.8" y="-4.7" font-size="13" text-anchor="middle" fill="currentColor">(D)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
@@ -82393,8 +82094,8 @@ Size: same power on both sides, so half the voltage means double the current. An
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q54')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec3-nodal' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: unknown topic ec3-nodal'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: unknown topic ec6-phasors'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2015-s2-q54: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -99451,8 +99152,8 @@ Before the fault a current flowed. The voltage behind the subtransient reactance
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2020', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-errors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: unknown topic me1-errors'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad5-diode-circuits' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: unknown topic ad5-diode-circuits'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2020-q52: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,

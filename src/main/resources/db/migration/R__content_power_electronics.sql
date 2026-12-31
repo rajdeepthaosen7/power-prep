@@ -16598,7 +16598,7 @@ Peaks: $R_1$ highest, then $R_3$, then $R_2$. Option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '85')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '85'), ('GATE-1994', '1.19')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -16651,7 +16651,8 @@ SMPS → **MOSFET**. Fan regulator, lamp dimmer → TRIAC. Big rectifier → SCR
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.19', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85', '1.19');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Thyristor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'TRIAC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -19400,7 +19401,7 @@ The capacitor is charged to the source. When the thyristor closes, the swing fir
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-thyristor-family';
   SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-73';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -19415,40 +19416,66 @@ The capacitor is charged to the source. When the thyristor closes, the swing fir
 ', '**Answer: (A) TRIAC.**
 
 ### The idea
-An SCR is a door that opens only outward. For AC we want both ways. So put two of them side by side, one looking left and one looking right. Build both in one piece of silicon with **one gate**: that is a **TRIAC**.
+An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
 
-### This question
-Option **(A)**.
+**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
 
-### Why not the others
-- **(D) UJT** is a trigger device with one junction. It is used to **fire** an SCR. The trap.
-- **(B) MOSFET** and **(C) JFET** are transistors and do not latch.
+**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
 
-```remember
-**TRIAC = 2 SCRs in anti-parallel, 1 gate.** Fan regulator, lamp dimmer, up to some 40 A. For big power one takes two real SCRs, for the TRIAC is slow to turn off ($\frac{dv}{dt}$ weak). DIAC: the same without gate, it fires the TRIAC.
+![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
+
+```formula
+TRIAC = two SCRs in **anti-parallel** + one common gate
 ```
 
-**Asked before (APSC):** JM APGCL 2023 Q73.
+Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
+
+It sits in the fan regulator of your room.
+
+### Its limits
+- Only for small and medium power (some tens of amperes).
+- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
+
+### Why not the others
+- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
+- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
+
+```remember
+SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
 ', solution_md = '**Answer: (A) TRIAC.**
 
 ### The idea
-An SCR is a door that opens only outward. For AC we want both ways. So put two of them side by side, one looking left and one looking right. Build both in one piece of silicon with **one gate**: that is a **TRIAC**.
+An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
 
-### This question
-Option **(A)**.
+**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
 
-### Why not the others
-- **(D) UJT** is a trigger device with one junction. It is used to **fire** an SCR. The trap.
-- **(B) MOSFET** and **(C) JFET** are transistors and do not latch.
+**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
 
-```remember
-**TRIAC = 2 SCRs in anti-parallel, 1 gate.** Fan regulator, lamp dimmer, up to some 40 A. For big power one takes two real SCRs, for the TRIAC is slow to turn off ($\frac{dv}{dt}$ weak). DIAC: the same without gate, it fires the TRIAC.
+![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
+
+```formula
+TRIAC = two SCRs in **anti-parallel** + one common gate
 ```
 
-**Asked before (APSC):** JM APGCL 2023 Q73.
+Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
+
+It sits in the fan regulator of your room.
+
+### Its limits
+- Only for small and medium power (some tens of amperes).
+- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
+
+### Why not the others
+- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
+- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
+
+```remember
+SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19459,8 +19486,42 @@ Option **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-76', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<polygon points="66.0,70.0 94.0,70.0 80.0,90.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<polyline points="66.0,70.0 94.0,70.0 80.0,90.0 66.0,70.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="66.0" y1="90.0" x2="94.0" y2="90.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="90.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<polygon points="136.0,90.0 164.0,90.0 150.0,70.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
+<polyline points="136.0,90.0 164.0,90.0 150.0,70.0 136.0,90.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="136.0" y1="70.0" x2="164.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="90.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="120.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="115.0" y1="22.0" x2="115.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="115.0" y1="120.0" x2="115.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
+<line x1="82.0" y1="91.0" x2="60.0" y2="104.0" stroke="#2f6bff" stroke-width="1.8"/>
+<line x1="152.0" y1="69.0" x2="176.0" y2="56.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="195.0" y1="80.0" x2="241.0" y2="80.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="250.0,80.0 241.0,84.0 241.0,76.0" fill="#8a8f98"/>
+<polygon points="297.0,69.0 325.0,69.0 311.0,91.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<polyline points="297.0,69.0 325.0,69.0 311.0,91.0 297.0,69.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="325.0,91.0 353.0,91.0 339.0,69.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
+<polyline points="325.0,91.0 353.0,91.0 339.0,69.0 325.0,91.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="297.0" y1="69.0" x2="353.0" y2="69.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="297.0" y1="91.0" x2="353.0" y2="91.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="325.0" y1="22.0" x2="325.0" y2="69.0" stroke="currentColor" stroke-width="2"/>
+<line x1="325.0" y1="91.0" x2="325.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
+<line x1="345.0" y1="91.0" x2="372.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<text x="382.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">gate</text>
+<text x="338.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT2</text>
+<text x="338.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT1</text>
+<text x="115.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two SCRs, head to tail</text>
+<text x="325.0" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">TRIAC</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-thyristor-family');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-93';
@@ -23729,118 +23790,6 @@ A current source must flow somewhere: it takes the way to the **lowest** voltage
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-three-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-87';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '88'), ('AEPHE-2024', '33')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', '**Answer: (D) 300 Hz.**
-
-### The idea
-A rectifier makes dc out of ac, but the dc is not smooth. It has small humps. Count the humps in one cycle of the mains: this is the **pulse number**.
-
-A 3-phase supply has three line voltages: RY, YB, BR. A **full** converter (6 thyristors) uses each of them twice, once as it is and once turned round. So there are 6 humps in each cycle.
-
-![A full converter gives 6 humps in one cycle of 20 ms](fig:sol-jmapgcl-2023-87)
-
-```formula
-$$f_\text{ripple} = p \times f \qquad p = \text{pulse number}$$
-```
-
-### This question, step by step
-1. 3-phase full converter: $p = 6$.
-2. $6 \times 50 = 300$ Hz. Option **(D)**.
-
-### Why not the others
-
-| Converter | $p$ | Ripple at 50 Hz |
-|---|---|---|
-| single-phase half-wave | 1 | 50 Hz (A) |
-| single-phase full | 2 | 100 Hz (B) |
-| 3-phase half-wave | 3 | 150 Hz (C) |
-| **3-phase full** | **6** | **300 Hz (D)** |
-
-**(C)** is the main trap: "3-phase, so 3 × 50." That is true only for the half-wave circuit with 3 thyristors.
-
-**Why it is good:** many small, quick humps are easier to smooth than few big ones. In HVDC, 12 pulses are used: 600 Hz.
-
-```remember
-Number of thyristors that take turns = pulse number (for the usual circuits: 1, 3, 6). Single-phase bridge: 4 devices, but 2 work together: $p = 2$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q33 and JM APGCL 2023.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', solution_md = '**Answer: (D) 300 Hz.**
-
-### The idea
-A rectifier makes dc out of ac, but the dc is not smooth. It has small humps. Count the humps in one cycle of the mains: this is the **pulse number**.
-
-A 3-phase supply has three line voltages: RY, YB, BR. A **full** converter (6 thyristors) uses each of them twice, once as it is and once turned round. So there are 6 humps in each cycle.
-
-![A full converter gives 6 humps in one cycle of 20 ms](fig:sol-jmapgcl-2023-87)
-
-```formula
-$$f_\text{ripple} = p \times f \qquad p = \text{pulse number}$$
-```
-
-### This question, step by step
-1. 3-phase full converter: $p = 6$.
-2. $6 \times 50 = 300$ Hz. Option **(D)**.
-
-### Why not the others
-
-| Converter | $p$ | Ripple at 50 Hz |
-|---|---|---|
-| single-phase half-wave | 1 | 50 Hz (A) |
-| single-phase full | 2 | 100 Hz (B) |
-| 3-phase half-wave | 3 | 150 Hz (C) |
-| **3-phase full** | **6** | **300 Hz (D)** |
-
-**(C)** is the main trap: "3-phase, so 3 × 50." That is true only for the half-wave circuit with 3 thyristors.
-
-**Why it is good:** many small, quick humps are easier to smooth than few big ones. In HVDC, 12 pulses are used: 600 Hz.
-
-```remember
-Number of thyristors that take turns = pulse number (for the usual circuits: 1, 3, 6). Single-phase bridge: 4 devices, but 2 work together: $p = 2$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q33 and JM APGCL 2023.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '33', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88', '33');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-87', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
-<line x1="45.0" y1="125.0" x2="385.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="387.0,125.0 381.0,122.0 381.0,128.0" fill="currentColor"/>
-<line x1="45.0" y1="125.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
-<text x="51.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
-<polyline points="45.0,33.7 45.9,33.7 46.8,33.8 47.7,33.8 48.7,33.9 49.6,34.0 50.5,34.2 51.4,34.4 52.3,34.6 53.2,34.8 54.1,35.1 55.1,35.4 56.0,35.7 56.9,36.0 57.8,36.4 58.7,36.8 59.6,37.2 60.5,37.7 61.5,38.1 62.4,38.6 63.3,39.2 64.2,39.7 65.1,40.3 66.0,40.9 66.9,41.5 67.9,42.2 68.8,42.9 69.7,43.6 70.6,44.3 71.5,45.1 72.4,45.9 73.3,45.2 74.3,44.4 75.2,43.7 76.1,43.0 77.0,42.3 77.9,41.7 78.8,41.0 79.7,40.4 80.7,39.8 81.6,39.3 82.5,38.7 83.4,38.2 84.3,37.7 85.2,37.3 86.1,36.9 87.0,36.5 88.0,36.1 88.9,35.7 89.8,35.4 90.7,35.1 91.6,34.9 92.5,34.6 93.4,34.4 94.4,34.2 95.3,34.1 96.2,33.9 97.1,33.8 98.0,33.8 98.9,33.7 99.8,33.7 100.8,33.7 101.7,33.7 102.6,33.8 103.5,33.9 104.4,34.0 105.3,34.2 106.2,34.3 107.2,34.5 108.1,34.8 109.0,35.0 109.9,35.3 110.8,35.6 111.7,36.0 112.6,36.3 113.6,36.7 114.5,37.1 115.4,37.6 116.3,38.1 117.2,38.6 118.1,39.1 119.0,39.6 120.0,40.2 120.9,40.8 121.8,41.4 122.7,42.1 123.6,42.8 124.5,43.5 125.4,44.2 126.4,45.0 127.3,45.7 128.2,45.3 129.1,44.6 130.0,43.8 130.9,43.1 131.8,42.4 132.8,41.8 133.7,41.1 134.6,40.5 135.5,39.9 136.4,39.4 137.3,38.8 138.2,38.3 139.2,37.8 140.1,37.4 141.0,36.9 141.9,36.5 142.8,36.1 143.7,35.8 144.6,35.5 145.6,35.2 146.5,34.9 147.4,34.7 148.3,34.4 149.2,34.2 150.1,34.1 151.0,34.0 152.0,33.8 152.9,33.8 153.8,33.7 154.7,33.7 155.6,33.7 156.5,33.7 157.4,33.8 158.4,33.9 159.3,34.0 160.2,34.1 161.1,34.3 162.0,34.5 162.9,34.7 163.8,35.0 164.8,35.3 165.7,35.6 166.6,35.9 167.5,36.3 168.4,36.7 169.3,37.1 170.2,37.5 171.1,38.0 172.1,38.5 173.0,39.0 173.9,39.5 174.8,40.1 175.7,40.7 176.6,41.3 177.5,42.0 178.5,42.7 179.4,43.4 180.3,44.1 181.2,44.8 182.1,45.6 183.0,45.5 183.9,44.7 184.9,44.0 185.8,43.2 186.7,42.5 187.6,41.9 188.5,41.2 189.4,40.6 190.3,40.0 191.3,39.4 192.2,38.9 193.1,38.4 194.0,37.9 194.9,37.4 195.8,37.0 196.7,36.6 197.7,36.2 198.6,35.8 199.5,35.5 200.4,35.2 201.3,34.9 202.2,34.7 203.1,34.5 204.1,34.3 205.0,34.1 205.9,34.0 206.8,33.9 207.7,33.8 208.6,33.7 209.5,33.7 210.5,33.7 211.4,33.7 212.3,33.8 213.2,33.9 214.1,34.0 215.0,34.1 215.9,34.3 216.9,34.5 217.8,34.7 218.7,34.9 219.6,35.2 220.5,35.5 221.4,35.8 222.3,36.2 223.3,36.6 224.2,37.0 225.1,37.4 226.0,37.9 226.9,38.4 227.8,38.9 228.7,39.4 229.7,40.0 230.6,40.6 231.5,41.2 232.4,41.9 233.3,42.5 234.2,43.2 235.1,44.0 236.1,44.7 237.0,45.5 237.9,45.6 238.8,44.8 239.7,44.1 240.6,43.4 241.5,42.7 242.5,42.0 243.4,41.3 244.3,40.7 245.2,40.1 246.1,39.5 247.0,39.0 247.9,38.5 248.9,38.0 249.8,37.5 250.7,37.1 251.6,36.7 252.5,36.3 253.4,35.9 254.3,35.6 255.2,35.3 256.2,35.0 257.1,34.7 258.0,34.5 258.9,34.3 259.8,34.1 260.7,34.0 261.6,33.9 262.6,33.8 263.5,33.7 264.4,33.7 265.3,33.7 266.2,33.7 267.1,33.8 268.0,33.8 269.0,34.0 269.9,34.1 270.8,34.2 271.7,34.4 272.6,34.7 273.5,34.9 274.4,35.2 275.4,35.5 276.3,35.8 277.2,36.1 278.1,36.5 279.0,36.9 279.9,37.4 280.8,37.8 281.8,38.3 282.7,38.8 283.6,39.4 284.5,39.9 285.4,40.5 286.3,41.1 287.2,41.8 288.2,42.4 289.1,43.1 290.0,43.8 290.9,44.6 291.8,45.3 292.7,45.7 293.6,45.0 294.6,44.2 295.5,43.5 296.4,42.8 297.3,42.1 298.2,41.4 299.1,40.8 300.0,40.2 301.0,39.6 301.9,39.1 302.8,38.6 303.7,38.1 304.6,37.6 305.5,37.1 306.4,36.7 307.4,36.3 308.3,36.0 309.2,35.6 310.1,35.3 311.0,35.0 311.9,34.8 312.8,34.5 313.8,34.3 314.7,34.2 315.6,34.0 316.5,33.9 317.4,33.8 318.3,33.7 319.2,33.7 320.2,33.7 321.1,33.7 322.0,33.8 322.9,33.8 323.8,33.9 324.7,34.1 325.6,34.2 326.6,34.4 327.5,34.6 328.4,34.9 329.3,35.1 330.2,35.4 331.1,35.7 332.0,36.1 333.0,36.5 333.9,36.9 334.8,37.3 335.7,37.7 336.6,38.2 337.5,38.7 338.4,39.3 339.3,39.8 340.3,40.4 341.2,41.0 342.1,41.7 343.0,42.3 343.9,43.0 344.8,43.7 345.7,44.4 346.7,45.2 347.6,45.9 348.5,45.1 349.4,44.3 350.3,43.6 351.2,42.9 352.1,42.2 353.1,41.5 354.0,40.9 354.9,40.3 355.8,39.7 356.7,39.2 357.6,38.6 358.5,38.1 359.5,37.7 360.4,37.2 361.3,36.8 362.2,36.4 363.1,36.0 364.0,35.7 364.9,35.4 365.9,35.1 366.8,34.8 367.7,34.6 368.6,34.4 369.5,34.2 370.4,34.0 371.3,33.9 372.3,33.8 373.2,33.8 374.1,33.7 375.0,33.7" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
-<text x="210.0" y="79.3" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1   2   3   4   5   6</text>
-<line x1="45.0" y1="122.0" x2="45.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="45.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="375.0" y1="122.0" x2="375.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="375.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 ms</text>
-<text x="210.0" y="104.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 × 50 = 300 Hz</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-73';
@@ -28624,7 +28573,7 @@ Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '85')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '85'), ('AEPHE-2024', '33')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -28717,7 +28666,8 @@ The firing angle does not matter. It changes the shape of each slice, but there 
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '33', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85', '33');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -37100,128 +37050,6 @@ The inverter loses some (say 85% efficiency) and we do not empty the battery ful
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-76';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '76')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
-', '**Answer: (A) TRIAC.**
-
-### The idea
-An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
-
-**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
-
-**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
-
-![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
-
-```formula
-TRIAC = two SCRs in **anti-parallel** + one common gate
-```
-
-Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
-
-It sits in the fan regulator of your room.
-
-### Its limits
-- Only for small and medium power (some tens of amperes).
-- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
-
-### Why not the others
-- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
-- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
-
-```remember
-SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
-', solution_md = '**Answer: (A) TRIAC.**
-
-### The idea
-An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
-
-**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
-
-**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
-
-![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
-
-```formula
-TRIAC = two SCRs in **anti-parallel** + one common gate
-```
-
-Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
-
-It sits in the fan regulator of your room.
-
-### Its limits
-- Only for small and medium power (some tens of amperes).
-- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
-
-### Why not the others
-- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
-- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
-
-```remember
-SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRIAC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-76', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
-<polygon points="66.0,70.0 94.0,70.0 80.0,90.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
-<polyline points="66.0,70.0 94.0,70.0 80.0,90.0 66.0,70.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<line x1="66.0" y1="90.0" x2="94.0" y2="90.0" stroke="#2f6bff" stroke-width="2.6"/>
-<line x1="80.0" y1="40.0" x2="80.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
-<line x1="80.0" y1="90.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
-<polygon points="136.0,90.0 164.0,90.0 150.0,70.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
-<polyline points="136.0,90.0 164.0,90.0 150.0,70.0 136.0,90.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
-<line x1="136.0" y1="70.0" x2="164.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/>
-<line x1="150.0" y1="40.0" x2="150.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
-<line x1="150.0" y1="90.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
-<line x1="80.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
-<line x1="80.0" y1="120.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
-<line x1="115.0" y1="22.0" x2="115.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
-<line x1="115.0" y1="120.0" x2="115.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
-<line x1="82.0" y1="91.0" x2="60.0" y2="104.0" stroke="#2f6bff" stroke-width="1.8"/>
-<line x1="152.0" y1="69.0" x2="176.0" y2="56.0" stroke="#e5484d" stroke-width="1.8"/>
-<line x1="195.0" y1="80.0" x2="241.0" y2="80.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="250.0,80.0 241.0,84.0 241.0,76.0" fill="#8a8f98"/>
-<polygon points="297.0,69.0 325.0,69.0 311.0,91.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
-<polyline points="297.0,69.0 325.0,69.0 311.0,91.0 297.0,69.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<polygon points="325.0,91.0 353.0,91.0 339.0,69.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
-<polyline points="325.0,91.0 353.0,91.0 339.0,69.0 325.0,91.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
-<line x1="297.0" y1="69.0" x2="353.0" y2="69.0" stroke="currentColor" stroke-width="2.6"/>
-<line x1="297.0" y1="91.0" x2="353.0" y2="91.0" stroke="currentColor" stroke-width="2.6"/>
-<line x1="325.0" y1="22.0" x2="325.0" y2="69.0" stroke="currentColor" stroke-width="2"/>
-<line x1="325.0" y1="91.0" x2="325.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
-<line x1="345.0" y1="91.0" x2="372.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
-<text x="382.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">gate</text>
-<text x="338.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT2</text>
-<text x="338.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT1</text>
-<text x="115.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two SCRs, head to tail</text>
-<text x="325.0" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">TRIAC</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-17';

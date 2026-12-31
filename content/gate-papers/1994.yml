@@ -233,26 +233,6 @@ questions:
       3. An **open emitter** stops all transistor current, so no drop across 10 kΩ: $V_C = 20$ V.
 
       **Answer: (B).**
-  - n: "1.19"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: pe1-transistors
-    status: REVIEWED
-    stem: |
-      A switched mode power supply operating at 20 kHz to 100 kHz range uses as the main switching element
-    options:
-      - {label: A, md: 'Thyristor'}
-      - {label: B, md: 'MOSFET', correct: true}
-      - {label: C, md: 'Triac'}
-      - {label: D, md: 'UJT'}
-    solution: |
-      **Idea used:** switching at tens of kHz needs a device that turns on and off very fast, by its gate.
-
-      1. A **MOSFET** switches in tens of nanoseconds and is gate-controlled both ways.
-      2. A thyristor or triac cannot be turned off by its gate and is far too slow; a UJT is a trigger device, not a power switch.
-
-      **Answer: (B).**
   - n: "3.2"
     marks: 1
     type: MCQ

@@ -318,3 +318,22 @@
     **Idea:** each stage's gain is quoted on its own (unloaded). In the chain, the next stage's input resistance appears in parallel with the previous stage's load.
 
     **Steps:** that loading lowers each stage's gain, so the total is less than the product of the separate gains **(B)**.
+
+- key: jmapgcl-2023-q76
+  topic: ad6-bjt
+  sources: [{code: JMAPGCL-2023, q: "76", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The common emitter transistor circuit has
+  options:
+    - {label: A, md: 'high gain', correct: true}
+    - {label: B, md: 'low gain'}
+    - {label: C, md: 'negligible gain'}
+    - {label: D, md: 'no gain'}
+  solution: |
+    **Idea:** in the common emitter circuit a small base current controls the large collector current ($\beta$ times), and that current makes a large voltage across $R_C$.
+
+    So both current gain and voltage gain are high **(A)**.

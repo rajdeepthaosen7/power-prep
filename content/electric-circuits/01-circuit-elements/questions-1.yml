@@ -209,10 +209,11 @@
     **Answer: (B) nullator.**
 
 - key: gate-2009-10
-  topic: ec1-resistor
+  topic: ec1-power-energy
   sources:
     - {code: GATE-2009, q: "10", marks: 1, primary: true}
     - {code: AEGCL-2023, q: "81", marks: 1}
+    - {code: FOREST-2025, q: "3", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
@@ -241,8 +242,11 @@
     **Answer: (D) 2.**
 
 - key: gate-2001-bulbs
-  topic: ec1-resistor
-  sources: [{code: GATE-2001, q: "1.2", marks: 1}, {code: AEPHE-2024, q: "7", marks: 1}]
+  topic: ec1-power-energy
+  sources:
+    - {code: GATE-2001, q: "1.2", marks: 1, primary: true}
+    - {code: AEPHE-2024, q: "7", marks: 1}
+    - {code: JMAPGCL-2023, q: "15", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
