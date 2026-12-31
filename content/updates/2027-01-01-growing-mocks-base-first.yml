@@ -1,0 +1,8 @@
+title: The growing GATE mocks start from the base of each subject
+lines:
+  - "Power systems starts with per unit and line models, choppers and op-amps come earlier, and theorems are in mock 1."
+  - "Each of the 26 ideas that GATE asks nearly every year comes at least once, in the mock where its chapter is new."
+links:
+  - page: /gate
+    label: GATE plan
+prs: []
