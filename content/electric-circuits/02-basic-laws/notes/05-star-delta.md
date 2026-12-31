@@ -75,6 +75,20 @@ $R_3 = 200/40 = \ans{5\ \Omega}$
 :::answer
 2.5 Ω, 5 Ω, 5 Ω. Check pair a–b: star $2.5 + 5 = 7.5$; delta $10 \parallel (20 + 10) = 300/40 = 7.5$ ✓.
 Without a calculator: node a touches the two 10 Ω sides, so its arm is the smallest; b and c each touch the 20 Ω side and are equal.
+:::more **A ring road replaced by a roundabout:** seen from the three towns the travel times must stay the same.
+
+**Wrong turns**
+- Dividing by the wrong thing: by 20 or by 3.
+- Multiplying the side **opposite** the corner: the arm at a would get 20.
+- Star arms larger than the delta sides: impossible: each arm is smaller than both sides at its corner.
+
+**Memory picture:** draw the star inside the delta: each arm lies between two sides: these two are multiplied.
+
+**Quick check with all three pairs:** b-c: star 5 + 5 = 10; delta 20 ∥ 20 = 10 ✓.
+
+**When does one use it?** If in a network no two resistors are in series or parallel: bridge not balanced, square with a diagonal. Then one conversion opens the lock.
+
+**In ac** the same with impedances. For three equal ones: one third. A capacitor bank in delta gives three times the kVAr of the same bank in star: just this factor.
 :::remember **Δ → Y: neighbours multiplied ÷ sum.**
 ```
 
@@ -131,6 +145,18 @@ $R_{ca} = 10\ \Omega$
 :::answer
 $R_{ab} = 5$ Ω, $R_{bc} = R_{ca} = 10$ Ω.
 Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/25 = 50/25 = 2$ Ω ✓.
+:::more **A picture for the way back:** the side has no contact with the arm opposite it: this one goes below.
+
+**Wrong turns**
+- Dividing by the sum (8): the other formula.
+- Dividing by an arm that touches the side: gives 10 for a-b.
+- Delta sides smaller than the arms: they must be larger.
+
+**In conductances it looks like the other formula:** $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3} = \dfrac{0.5\times0.5}{1.25} = 0.2$ S: 5 Ω ✓. So one formula is enough: Δ → Y with R, Y → Δ with G: "neighbours multiplied over the sum".
+
+**Note:** the star point disappears. This is really node elimination: the same step a computer does when it reduces a network (Kron reduction in power systems).
+
+**A star with n arms** can be changed into a polygon with this G formula too; the way back is only possible for n = 3.
 :::remember **Y → Δ: sum of products ÷ opposite arm.**
 ```
 
@@ -159,6 +185,17 @@ $R_Y = \ans{3\ \Omega}$
 $R_\Delta = \ans{12\ \Omega}$
 :::answer
 3 Ω and 12 Ω. Check the first with the formula: $9\times9/27 = 81/27 = 3$ ✓.
+:::more **Why three?** Between two corners: delta: $R \parallel 2R = \frac23R$. Star: $2R_Y$. So $R_Y = \frac13R$ ✓. Ten seconds to derive: never guess.
+
+**Wrong turns**
+- 27 and 1.33: turned round. Star is the **small** one.
+- Factor √3: this belongs to voltages and currents, not to resistances.
+
+**Typical use:** three 9 Ω in delta and three 3 Ω in star on the same three wires: change the delta: 3 Ω star: now two equal stars in parallel: 1.5 Ω per phase. In balanced three-phase questions this is the standard step.
+
+**Power:** the same three resistors in delta take three times the power as in star at the same line voltage. That is why a motor is started in star: a third of the current from the line, a third of the torque.
+
+**With 1 Ω all over the place** (many GATE networks): delta of 1 → star of ⅓.
 :::remember **Star small, delta large: 1 : 3.**
 ```
 
@@ -177,6 +214,19 @@ $k(R_a + R_b + R_c)$
 $\ans{k}$ times the old arm
 :::answer
 Every star arm is multiplied by $k$. Resistive networks scale linearly.
+:::more **A map with another scale:** all distances ×k: the shortest way also ×k.
+
+**Wrong turns**
+- $k^2$: only the top looked at.
+- $\sqrt k$ or 1/k: these are in the options.
+
+**By units:** ohm × ohm ÷ ohm = ohm. Every formula for a resistance must have "one ohm more on top than below": so it scales with k. If your result scales with k², it is wrong. This test needs no calculation at all.
+
+**For other quantities at a fixed voltage:** currents and powers ÷ k; voltages unchanged. At a fixed current: voltages and powers × k.
+
+**With inductors and capacitors** in ac: all **impedances** × k: L → kL, C → C/k. This is impedance scaling in filter design.
+
+**Test with numbers:** 3, 3, 3 → 1; 6, 6, 6 → 2 ✓ k = 2.
 :::remember **Ohm in, ohm out: scales with k.**
 ```
 
@@ -213,6 +263,16 @@ $812.5/57.5 \approx 14.13\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 $R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $(10 + 30) \parallel (20 + 20) = 40 \parallel 40 = 20$ Ω and the "middle shorted" value $(10 \parallel 20) + (30 \parallel 20) = 6.67 + 12 = 18.67$ Ω, as a real middle resistor must ✓.
+:::more **The middle resistor makes trouble:** it is in series with nobody and in parallel with nobody. So either star-delta, or node equations.
+
+**Wrong turns**
+- Leaving the 10 Ω out although the bridge is not balanced: 20 Ω: the difference is only 5%, and the wrong option is there.
+- After the conversion, still using the old three resistors as well.
+- O-C-B: 2.5 + 10.
+
+**Check with 1 A by node voltages:** B = 0: put A = 1 V: C: $\dfrac{1 - C}{10} = \dfrac{C - D}{10} + \dfrac{C}{30}$; D: $\dfrac{1 - D}{20} + \dfrac{C - D}{10} = \dfrac{D}{20}$. From these: 7C − 3D = 3 and 4D − 2C = 1: C = 0.682, D = 0.591. Current: 0.0318 + 0.0205 = 0.0523 A: R = 19.1 ✓.
+
+**The two limits** (middle open, middle shorted) are a very quick estimate: 18.67 to 20: if the options are far apart, you are finished without any conversion.
 :::remember **Bridge not balanced: one delta → star.**
 ```
 
@@ -245,6 +305,18 @@ $26.33\ \Omega$
 $R_{AB} \approx \ans{19.1\ \Omega}$
 :::answer
 The same 19.1 Ω, as it must be: both conversions describe the same network.
+:::more **Which door is better?** Δ → Y: one sum, three fractions, then one parallel. Y → Δ: one sum, three fractions, then three parallels. So the first is shorter here.
+
+**When is Y → Δ better?** If the star point has equal arms (just × 3), or if the new sides fall exactly beside existing resistors with friendly numbers.
+
+**Wrong turns**
+- Forgetting the direct A-B side of 70 Ω.
+- Leaving the node C in the drawing: it is gone.
+- Opposite arm mixed up: side A-B: the arm to **D** is not touched ✓.
+
+**Rounding:** keep two decimals more on the way: 10.77 and 15.56; the result to one decimal agrees: 19.13 both times.
+
+**In the exam:** the second way serves as a check only if time is left. Better check: the two limits 18.67 and 20.
 :::remember **Take the way with the easier numbers.** Δ → Y is usually shorter.
 ```
 

@@ -49,6 +49,22 @@ $V = V_1 + 2V_1 = 3V_1$
 :::step Efficiency.
 $\eta = \dfrac{3V_1}{2 \times 2V_1} = \dfrac{3}{4}$
 :::answer $\ans{\eta = 75\%}$
+:::more **Porters in a row handing up buckets, each spilling some:** the lowest one, next to the line, handles the most water.
+
+**Wrong turns**
+- 50%: V₁/V₂.
+- 100%: discs are the same, so equal shares: the leak to the tower is forgotten.
+- n·V₁ in the denominator: 150%: the largest voltage must stand there.
+
+**What does 75% mean?** Two discs of 11 kV do not hold 22 but only 16.5 kV: the lower one reaches its 11 first.
+
+**m = 1 is not real** (0.1 to 0.2 is): chosen for easy numbers.
+
+**Formula for two discs:** $\eta = \dfrac{2 + m}{2(1 + m)}$: m = 0.2: 91.7%.
+
+**How is it improved?** Longer arms (m smaller), guard ring round the lowest discs, grading. And: more discs: **lower** efficiency, though more total strength. That last sentence is a favourite trap.
+
+**With dc:** no capacitive leak: 100% (only the resistances count).
 :::remember **Lowest disc: most. η = V/(n·V_lowest).**
 ```
 
@@ -66,6 +82,20 @@ $V_1 = 19.05/3.41 = 5.59\ \text{kV}$, $V_2 = 6.15\ \text{kV}$, $V_3 = 7.32\ \tex
 :::step Efficiency.
 $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 :::answer $\ans{\eta \approx 86.7\%}$
+:::more **Start with 1 for the top disc** and go down: 1, 1.1, 1.31: sum 3.41. The real kV come only at the end.
+
+**Wrong turns**
+- V = 33 kV: line voltage: all results too large by 1.73 (the efficiency would still be right!).
+- $V_3 = V_1(1 + m)^2 = 1.21$: the leak at link 2 depends on V₁ + V₂.
+- $1 + 3m$ without $m^2$.
+
+**Where does the 3m come from?** $I_3 = I_2 + mC\omega(V_1 + V_2)$: $V_3 = 1.1 + 0.1\times2.1 = 1.31$ ✓: with numbers it is easier than with letters, and it works for any number of discs: $V_4 = 1.31 + 0.1\times3.41 = 1.651$.
+
+**Four discs:** sum 5.061: η = 5.061/(4 × 1.651) = 76.6%: lower ✓.
+
+**In shares:** 29%, 32%, 38%.
+
+**GATE's reverse form:** disc voltages given, find m: $\dfrac{V_2}{V_1} - 1 = 0.1$.
 :::remember **V₂ = (1 + m)V₁, V₃ = (1 + 3m + m²)V₁.** Phase voltage!
 ```
 
@@ -99,6 +129,20 @@ $C_2 = C + 0.1C \times 1 = 1.1C$
 $C_3 = 1.1C + 0.1C \times 2 = 1.3C$
 :::answer
 $C_2 = $ **1.1 C**, $C_3 = $ **1.3 C**. Then every disc takes exactly one third of the voltage: 100% efficiency.
+:::more **Thicker porters below:** whoever has to carry more gets broader shoulders.
+
+**Wrong turns**
+- 1.1 and 1.2: the leak at link 2 is twice as large (2V).
+- 1.21, 1.31: these are voltages of the ungraded string.
+- m related to $C_2$: it always means the first C.
+
+**Pattern:** $C_n = C\left[1 + m\dfrac{n(n - 1)}{2}\right]$: 1; 1.1; 1.3; 1.6; 2.0.
+
+**Why does nobody build it so?** Every disc would be different: a store with five kinds, and a wrong one in the wrong place spoils all. So only for very high voltages: standard discs, with larger ones near the line. The usual cure is the **guard ring**: a metal ring at the line end gives each joint the current it loses to the tower.
+
+**Condition for the ring:** disc p of n: $C_x = \dfrac{p\,C_e}{n - p}$: sometimes asked in State exams.
+
+**All equal:** at 19.05 kV: 6.35 kV each instead of 7.32.
 :::remember **Each step: + m·C × number of discs above.**
 ```
 

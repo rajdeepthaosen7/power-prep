@@ -51,6 +51,21 @@ $A_\text{Al} = 1.6 \times 100 = 160$ mm²
 $1.6 \times 2.7 / 8.9 = 1.6 \times 0.303 = 0.49$
 :::answer
 Aluminium needs **160 mm²** but weighs only **about half** as much as the copper conductor.
+:::more **A thick straw of light wood against a thin stick of iron:** same strength of flow, half the weight to carry.
+
+**Wrong turns**
+- Weight 0.303: the area ratio forgotten.
+- 1.6/0.303 = 5.3: the densities turned round: aluminium is the light one (2.7).
+
+**Diameter:** $\sqrt{1.6} = 1.26$ times thicker. This helps against corona: a second gift.
+
+**So why was copper ever used?** Smaller diameter: less wind and ice load, stronger, better joints. Aluminium alone is weak, therefore a steel core: ACSR: aluminium carries the current, steel carries the pull.
+
+**Prices:** a kilogram of aluminium costs about a third of copper, and one needs half the kilograms: roughly a sixth of the price for the same resistance.
+
+**In cables** weight matters less and space more: there copper is still found.
+
+**Exam lines:** "for equal resistance, Al has 1.6 times the area, 1.26 times the diameter, half the weight."
 :::remember **Al: 1.6 × area, half the weight.**
 ```
 
@@ -98,6 +113,25 @@ $N = 3(3)^2 - 3(3) + 1 = 27 - 9 + 1 = 19$
 $D = (2 \times 3 - 1) \times 3 = 15$ mm
 :::answer
 **19 strands**, overall diameter **15 mm**.
+:::more **Coins on a table:** put one coin down: just six fit round it, then twelve round these. Try it once and you never forget the 6.
+
+**Wrong turns**
+- 1 + 6 + 6 = 13: the second ring has twice six.
+- D = 3 × 3 = 9 mm: the centre counts one width, each further layer **two** (left and right).
+- n counted without the centre: some books say "2 layers over the centre": then N = 3n(n + 1) + 1: n = 2: 19 ✓. Read which one is meant.
+
+**Table**
+
+| layers | strands | D |
+|---|---|---|
+| 2 | 7 | 3d |
+| 3 | 19 | 5d |
+| 4 | 37 | 7d |
+| 5 | 61 | 9d |
+
+**ACSR "30/7":** 30 aluminium + 7 steel = 37 ✓.
+
+**Why strands at all?** A solid thick rod would break when the wind shakes it. The strands are twisted, each layer in the other direction, so they are 1 to 2% longer than the line: the resistance is that much higher.
 :::remember **N = 3n² − 3n + 1: 1, 7, 19, 37. D = (2n − 1)d.**
 ```
 

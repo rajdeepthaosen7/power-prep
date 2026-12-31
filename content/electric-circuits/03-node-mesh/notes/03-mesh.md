@@ -64,6 +64,20 @@ $I_1 = 3\times0.833 = 2.5$ A
 :::answer
 $\ans{I_1 = 2.5\ \text{A}}$, $\ans{I_2 = 0.833\ \text{A}}$. The 3 Ω carries $I_1 - I_2 = 1.667$ A downwards.
 Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4 = 2.5$ A ✓. Also $3\times1.667 = 5$ V $= 6\times0.833$ ✓ (the 3 Ω and 6 Ω are in parallel).
+:::more **Two roundabouts that share one street:** on the shared street cars of both go in opposite directions: only the difference counts.
+
+**Wrong turns**
+- $3(I_1 + I_2)$: only if one mesh current is drawn anticlockwise.
+- −3(I₁ − I₂) in the second mesh and + in the first with the same sign: "my own current first" in each mesh.
+- Giving $I_1 = 2.5$ as the current of the 3 Ω.
+
+**By inspection:** $\begin{bmatrix}5 & -3 \\ -3 & 9\end{bmatrix}$, right side (10, 0): Δ = 45 − 9 = 36: $I_1 = 90/36 = 2.5$, $I_2 = 30/36 = 0.833$ ✓.
+
+**Are mesh currents real?** Only on the outer branches: there an ammeter shows them. Inside, the meter shows differences.
+
+**Power:** 10 × 2.5 = 25 W; $2.5^2\times2 + 1.667^2\times3 + 0.833^2\times6 = 12.5 + 8.33 + 4.17$ ✓.
+
+**Change one thing:** 3 Ω → 0: mesh 2 gets nothing: I₂ = 0, I₁ = 5 A ✓ from the same equations.
 :::remember **Own R · I minus shared R · neighbour's I.**
 ```
 
@@ -124,6 +138,18 @@ $I_1 = 8/2 = 4$ A, $\quad I_3 = 3/3 = 1$ A
 $\ans{I_1 = 4\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$.
 Check mesh 1 by walking: drops $2\times4 = 8$ V and $2\times(4 - 2) = 4$ V; $8 + 4 = 12$ V = the source ✓.
 Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω drops $4$ V; total $2$ V = the source rise ✓.
+:::more **Three neighbours in a row:** the outer two do not touch: a zero in the corner of the table.
+
+**Wrong turns**
+- Sign of the 2 V source: −2: then other numbers. Rule: walking clockwise, **leaving** through + means a rise: plus on the right side.
+- $R_{22} = 3$: only the two shared ones counted, or the 1 Ω forgotten: 5.
+- All sources plus.
+
+**A shorter way for a chain:** from the right: mesh 3: $I_3 = \dfrac{1 + I_2}{3}$; put into mesh 2, then into mesh 1: always one unknown less: like folding a ladder.
+
+**Power check:** 12 × 4 + 2 × 1 = 50 W; resistors: 2·16 + 2·(4 − 2)² + 1·4 + 2·(2 − 1)² + 4·1 = 32 + 8 + 4 + 2 + 4 = 50 ✓.
+
+**For ac** just write Z instead of R: the same table. **With mutual inductance** extra terms ±jωM come beside the diagonal: then inspection needs care with the dots.
 :::remember **R matrix: like the G matrix, with ohms.**
 ```
 
@@ -149,6 +175,19 @@ $10 = 5I_1 - 3$
 $5I_1 = 13$, so $I_1 = 2.6$ A
 :::answer
 $\ans{I_1 = 2.6\ \text{A}}$, from **one** equation. The shared 3 Ω carries $2.6 - 1 = 1.6$ A.
+:::more **A conveyor belt on the outer edge:** it moves 1 A, whatever happens: so the roundabout on this side is fixed.
+
+**Wrong turns**
+- KVL round mesh 2: the voltage of the current source is unknown: do not write it.
+- $I_2 = -1$: if the source pointed up: then $10 = 2I_1 + 3(I_1 + 1)$: 1.4 A.
+
+**By nodal:** $\dfrac{V - 10}{2} + \dfrac V3 + 1 = 0$: 5V = 24: V = 4.8 V; $I_1 = 5.2/2 = 2.6$ ✓: also one equation.
+
+**Voltage across the source afterwards:** 4.8 V, the same as over the 3 Ω. Power: 1 A flows from + to − through it: it **takes** 4.8 W. So a current source may be a load, like a battery being charged.
+
+**A resistor in series with the current source** (say 6 Ω kept): $I_1$ does not change; only the voltage of the source: 4.8 − 6 = −1.2 V: now it gives 1.2 W.
+
+**Counting rule:** every current source saves the mesh method one equation.
 :::remember **I source on the edge: mesh current known.**
 ```
 
@@ -198,6 +237,18 @@ $v = (3 + 1)\times4 = 16$ V
 :::answer
 $\ans{I_1 = 2\ \text{A},\ I_2 = 4\ \text{A}}$, $v = 16$ V.
 Check from the left-hand path: $20 - 2\times2 = 16$ V ✓ (both paths from the bottom wire to the top of the source must give the same voltage).
+:::more **Two gardens with a common fence of unknown height:** walk round both together: the fence does not come into it.
+
+**Wrong turns**
+- A term "2 × something" for the current source in KVL.
+- $I_1 - I_2 = 2$: the arrow points **up**: against $I_1$: gives $20 = 6I_2 + 4$: 2.67 and 4.67 A.
+- Only the outer KVL without the source's rule: two unknowns, one equation.
+
+**By nodal in one line:** top middle node v: $\dfrac{v - 20}{2} + \dfrac v4 = 2$: 3v = 48: v = 16 ✓. A supermesh always means: nodal is probably shorter.
+
+**Power:** 20 V × 2 A = 40 W; source 2 A × 16 V = 32 W: total 72. Resistors: 8 + 16 × 4 = 72 ✓.
+
+**The mirror image:** supermesh ↔ supernode; current source between meshes ↔ voltage source between nodes; $I_2 - I_1 = 2$ ↔ $V_1 - V_2 = E$. If you know one, you know both: this is called duality.
 :::remember **Supermesh: one KVL outside + the source's own rule.**
 ```
 
@@ -241,6 +292,18 @@ $I_x = 5 - 4 = 1$ A, so the dependent source is $2$ V
 $\ans{I_1 = 5\ \text{A},\ I_2 = 4\ \text{A},\ I_x = 1\ \text{A}}$.
 Check mesh 2: drops $1\times4 + 2\times(4 - 5) = 4 - 2 = 2$ V = rise of the 2 V dependent source ✓.
 In matrix form the rows are $4I_1 - 2I_2 = 12$ and $-4I_1 + 5I_2 = 0$: the off-diagonal entries $-2$ and $-4$ are **not equal**, because the dependent source added $-2I_1$ and $+2I_2$ to row 2 only.
+:::more **The boss sits in the shared street:** so what he reports is a difference: $I_1 - I_2$.
+
+**Wrong turns**
+- Dependent source with + at the top: then a drop: $3I_2 - 2I_1 = -2I_1 + 2I_2$: $I_2 = 0$: quite another answer. So read the drawing twice.
+- $I_x = I_1 + I_2$.
+- $2I_x$ taken as 2 A.
+
+**By nodal:** middle top node V: $I_x = V/2$; $\dfrac{V - 12}{2} + \dfrac V2 + \dfrac{V + 2I_x}{1} = 0$: with $2I_x = V$: $V - 6 + 2V = 0$: V = 2 V ✓: $I_x = 1$: one equation instead of two.
+
+**Power:** 12 × 5 = 60 W given; dependent source: 4 A × 2 V = 8 W given; resistors: 50 + 2 + 16 = 68 ✓.
+
+**Rule for dependent sources in both methods:** first sentence of your solution: the controller in terms of the unknowns. After it, they behave like ordinary sources.
 :::remember **Controller first in terms of mesh currents.**
 ```
 
@@ -276,6 +339,17 @@ $6V = 30$, so $V = 5$ V
 $I_1 = \dfrac{10 - 5}{2} = 2.5$ A, $\quad I_2 = \dfrac{5}{6} = 0.833$ A
 :::answer
 The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation instead of two. Counting first saved half the work.
+:::more **The same mountain, two paths:** look at the map before you start.
+
+**When is nodal shorter?** Many parallel branches, few nodes; current sources; one end grounded; op-amps and transistors. **When is mesh shorter?** Long chains of series elements, voltage sources with series resistors, two or three windows.
+
+**Wrong turns**
+- Counting all three nodes: the source top is known (10 V), the bottom is zero.
+- Mesh for a drawing with crossing wires: not planar: mesh is not allowed; nodal always is.
+
+**No equation at all is better still:** 3 ∥ 6 = 2: divider: 5 V ✓. So the true order is: (1) reduce, (2) transform, (3) count, (4) nodal or mesh.
+
+**From node voltages to everything else** is only Ohm's law; from mesh currents too. So after solving, any other question on the circuit takes seconds: read both parts of a linked question before you choose the method.
 :::remember **Count before you start.**
 ```
 
@@ -291,6 +365,18 @@ $(6 - 1) - 2 = 5 - 2 = 3$
 $(10 - 6 + 1) - 1 = 5 - 1 = 4$
 :::answer
 Nodal needs $\ans{3}$, mesh needs $\ans{4}$: choose **nodal**.
+:::more **Two queues at the counter:** count the people before you join one.
+
+**Wrong turns**
+- Nodal: 6 − 1 = 5: sources not subtracted.
+- Mesh: subtracting the voltage sources: each method profits from its **own** kind: nodal ← voltage sources, mesh ← current sources.
+- B − N = 4 without +1: 3 after subtraction: a tie that does not exist.
+
+**Does a dependent source save an equation?** Yes, a dependent voltage source also fixes a voltage relation (supernode): the count is the same; but its controller must be written as one extra small relation.
+
+**A voltage source with a series resistor:** if you treat the pair as one branch, there is one node and one branch less: 5 nodes, 9 branches: then N is already smaller, and this source must not be subtracted once more.
+
+**For large networks** (load flow with thousands of buses) nodal always wins: few neighbours per bus, matrix full of zeros. That is why power engineers speak of Y-bus and seldom of loops.
 :::remember **Nodal: N − 1 − V sources. Mesh: B − N + 1 − I sources.**
 ```
 

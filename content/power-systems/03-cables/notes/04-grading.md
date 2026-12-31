@@ -47,6 +47,18 @@ $V_2 = 60 \times 1.25 \times \ln 2 = 52.0$ kV
 $13.4 + 52.0 = 65.4$ kV
 :::answer
 Grading raises the safe voltage from **55 kV** to about **65 kV**, nearly 19% more, from the same size of cable.
+:::more **A relay team:** when the first runner gets tired, a fresh one takes over at the right place.
+
+**Wrong turns**
+- ln(2.5/1) in the second layer: it begins at 1.25: ln 2 ✓.
+- ε put into V = g·r·ln: not needed once the peak stress is given for each layer.
+- 65.4 as rms: 60 was a peak: rms 46 kV.
+
+**Why does it work?** After 1.25 cm the stress in the first material has fallen to 48. The new material with smaller ε lets it jump up to 60 again: a saw-tooth instead of a falling curve. The area under the curve (= voltage) grows.
+
+**With three layers:** still more area: an infinite number of layers would give constant stress: $V = g(R - r) = 90$ kV: the upper limit. Two layers reached 65.
+
+**Why is it rare?** Few materials with different ε, equal strength and long life; the layers slide with heat. In XLPE cables one uses a single, very clean material.
 :::remember **V = Σ g·r·ln: each layer from its own inner radius.**
 ```
 
@@ -74,6 +86,19 @@ $V_a = 66 \times \dfrac{0.405}{0.405 + 0.766} = 22.8$ kV, $V_b = 43.2$ kV
 $22.8 / 0.405 = 56.3$ kV/cm
 :::answer
 The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from **72 kV/cm** (ungraded, lesson 3 example 2) to about **56 kV/cm**.
+:::more **A stair landing:** instead of one steep flight two easier ones.
+
+**Wrong turns**
+- 33/33: equal **voltages**: then the peaks are 81 and 43 kV/cm: worse than without: the inner layer is the narrow one and must get less.
+- ln(2.5) in the outer layer.
+
+**Where should the landing be?** The best place gives a still lower peak: $V = g(r\ln\frac{r_1}{r} + r_1\ln\frac{R}{r_1})$: here 1.171 g. At $r_1 = 1.6$: 0.470 + 0.714 = 1.184: 55.7: hardly better: the place is not critical.
+
+**How is it held at 43.2 kV?** By a tap on the transformer. It carries charging current: a thin tube may get hot or be damaged: therefore rarely built. In exams it lives on.
+
+**Compare:** capacitance grading: different materials, no extra supply. Intersheath: one material, extra supply. This table is a two-mark question.
+
+**Check:** outer peak: 43.2/0.766 = 56.4 ✓.
 :::remember **V_a/(r ln) = V_b/(r₁ ln), V_a + V_b = V.**
 ```
 
@@ -92,6 +117,19 @@ A cable has a core of radius 1 cm and two insulation layers: inner $\varepsilon_
 :::step Equal maximum stress: $\varepsilon_1 r = \varepsilon_2 r_1$.
 $5 \times 1 = 4 \times r_1$
 :::answer $\ans{r_1 = 1.25\ \text{cm}}$
+:::more **Where does $\varepsilon r$ come from?** At the border the flux density is the same: $D = \dfrac{\lambda}{2\pi r}$; stress = D/ε: so $g = \dfrac{\lambda}{2\pi\varepsilon r}$: equal peaks: εr equal ✓.
+
+**Wrong turns**
+- $4\times1 = 5r_1$: 0.8 cm: inside the core: impossible: a good warning sign.
+- The better insulator (small ε) inside: just wrong: there the stress would be highest.
+
+**If the safe stresses differ:** $\varepsilon_1g_1r = \varepsilon_2g_2r_1$: usual next form in State papers: put the product εg largest **inside**.
+
+**Three layers with ε = 5, 4, 3:** $r_1 = 1.25$, $r_2 = \dfrac53 = 1.67$ cm: always relative to the first product 5.
+
+**Voltage then?** Example 1 ✓.
+
+**With dc** the resistivity decides the stress, not ε: capacitance grading does nothing. And as ρ changes with temperature, a warm core moves the peak stress outwards to the sheath: a known oddity of HVDC cables.
 :::remember **ε₁r = ε₂r₁ (same safe stress).**
 ```
 

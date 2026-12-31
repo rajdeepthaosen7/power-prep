@@ -78,6 +78,21 @@ $\dfrac{P_{60}}{P_{50}} = \dfrac{60 + 25}{50 + 25} = \dfrac{85}{75}$
 :::step Multiply.
 $P_{60} = 1 \times 1.133$
 :::answer $\ans{P_{60} \approx 1.13\ \text{kW/km per phase}}$
+:::more **Why +25 and not only f?** Even at f = 0 (dc) there is a loss: 25/75 = a third. So dc lines have much less corona loss: exam sentence.
+
+**Wrong turns**
+- 1.2: loss ∝ f.
+- 1.44: ∝ f² (that is eddy current loss in iron).
+
+**The whole formula:** $P = 242.2\,\dfrac{f + 25}{\delta}\sqrt{\dfrac rd}\,(V_{ph} - V_d)^2\times10^{-5}$ kW/km per phase. What to take from it: the loss grows with the square of the voltage **above** $V_d$: below it there is none.
+
+**Change one thing:** $V_{ph} = 1.1V_d$ → $1.2V_d$: (0.2/0.1)²: four times.
+
+**For three phases:** × 3; line of 100 km: 300 kW → 340 kW.
+
+**In rain** the loss may be ten times higher: you hear the line hum and crackle.
+
+**Good side of corona:** it dampens lightning surges, since a surge loses its energy in the glow.
 :::remember **P ∝ (f + 25).**
 ```
 
@@ -91,6 +106,19 @@ $V_d = 0.9 \times 21.1 \times 1 \times 1 \times \ln 100 = 18.99 \times 4.6 \appr
 :::step Line value $= \sqrt3 \times$ phase value.
 $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 :::answer $\ans{V_{d,\text{line}} \approx 151\ \text{kV}}$
+:::more **Why ln(d/r)?** The field at the skin is $\dfrac{V}{r\ln(d/r)}$. Set it equal to 21.1 kV/cm (rms; 30 is the peak) and solve for V ✓.
+
+**Wrong turns**
+- 30 instead of 21.1: gives the peak: ÷ √2.
+- Line and phase mixed: Peek's formula gives the phase value.
+- log₁₀ instead of ln: 2.3 times too small.
+- d and r in different units: only the ratio matters in the ln, but the r in front must be in cm.
+
+**Does this line suit 132 kV?** 151 > 132: yes, with 14% reserve. For 220 kV: no: thicker wires or bundles.
+
+**Visual corona** (the glow you can see) starts later: $V_v = V_d\left(1 + \dfrac{0.3}{\sqrt{\delta r}}\right)$ = 1.3 times (with its own surface factor).
+
+**$m_0$:** smooth 1, stranded 0.8 to 0.9, dirty or weathered less. New lines often hum in the first months, until grease and burrs are gone.
 :::remember **V_d = 21.1·m₀δ·r·ln(d/r), phase rms, r in cm.**
 ```
 
@@ -104,6 +132,18 @@ $\delta = \dfrac{3.92 \times 65}{273 + 15} = \dfrac{254.8}{288} = 0.885$
 :::step $V_d$ is proportional to $\delta$.
 $151 \times 0.885 \approx 134\ \text{kV}$
 :::answer $\ans{\delta \approx 0.885}$, so corona now starts at about $\ans{134\ \text{kV}}$ instead of 151 kV. Thin air is why hill lines need fatter conductors.
+:::more **Mountain air:** in thin air electrons fly farther before they hit something: they collect more energy and break the air sooner.
+
+**Wrong turns**
+- 1/δ: 171 kV: "less air, less trouble".
+- Temperature in °C alone in the denominator.
+- 76 cm and 25 °C: $\delta = \dfrac{3.92\times76}{298} = 1.0$ ✓: this is the reference.
+
+**How high is 65 cm?** About 1300 m above the sea. A town at 700 m has about 70 cm: δ ≈ 0.93.
+
+**What does it mean for a 132 kV line?** 134 kV: just on the edge: on a hot day (35 °C: δ = 0.827: 125 kV) it would glow. So thicker conductors there, about r = 1.2 cm.
+
+**In practice** all insulation in air suffers in the same way: switchgear for more than 1000 m above the sea needs longer distances: "altitude correction". The same with motors: thin air cools less: derating.
 :::remember **δ = 3.92b/(273 + t); V_d ∝ δ.**
 ```
 
@@ -131,6 +171,17 @@ $1 \times 4.61 = 4.61$
 4.61 / 2.65 = 1.74
 :::answer
 Doubling the radius raises the corona starting voltage by about **74%**. This is why EHV lines use thick ACSR, hollow conductors and bundles.
+:::more **A needle and a football:** from a needle the charge jumps off easily, from a ball not.
+
+**Wrong turns**
+- Twice: r forgotten in the ln.
+- 13% less: only the ln looked at: 4.61/5.30.
+
+**Spacing instead?** From 100 to 200 cm with r = 0.5: ln 400 = 5.99 instead of 5.30: +13% only. So more distance helps little, more radius much: compare 74% with 13%: an exam question on "best way to reduce corona".
+
+**Why not a solid thick wire?** Radius × 2 = 4 times the metal: too dear. So: ACSR (steel core and filler make it thick), hollow conductors, and best **bundles**: two to four wires at 30 to 45 cm act like one of 5 to 15 cm radius. A bundle also lowers the reactance and raises the load limit: three gains at once.
+
+**In India:** 220 kV single, 400 kV twin or quad, 765 kV four to six.
 :::remember **V_d ∝ r ln(d/r). So bundles.**
 ```
 

@@ -40,6 +40,22 @@ $\sqrt{5.6\times10^{-8} \div 3.948\times10^{-4}} = \sqrt{1.418\times10^{-4}}$
 :::step Work it out
 $0.0119$ m
 :::answer $\ans{\delta \approx 12\ \text{mm}}$ (copper, with its lower resistivity, gives about 9.3 mm)
+:::more **A crowd that runs along the walls:** the middle of the hall is empty.
+
+**Why?** The middle of the wire is surrounded by more flux: larger back voltage there: so the current goes to the skin.
+
+**Wrong turns**
+- $\omega = 50$.
+- √2 or the 2 forgotten: 8.4 mm.
+- "Skin depth = all current within it": 63% within one δ.
+
+**Scaling:** $\delta \propto \dfrac{1}{\sqrt f}$: at 5 kHz: 1.2 mm; at 1 MHz 0.08 mm.
+
+**For our lines:** strands of a 15 mm radius conductor: ac resistance a few per cent higher than dc: table value. A solid bar of 40 mm radius would waste its middle: so large bus bars are tubes.
+
+**In ACSR:** the steel core has a high µ and carries nearly nothing: no loss, since the current stays outside anyway.
+
+**Shielding:** a sheet thicker than some δ keeps fields out: aluminium of 12 mm at 50 Hz: expensive; steel with µr = 1000 needs only about 1 mm.
 :::remember **δ = √(2ρ/ωμ): about 9 mm in copper, 12 mm in aluminium.**
 ```
 
@@ -124,6 +140,24 @@ $4\times10^{-7} \times 5.955 = 2.38\times10^{-6}$ H/m
 :::step Multiply by the length
 $2.38\times10^{-6} \times 10^4 = 0.0238$ H
 :::answer $\ans{23.8\ \text{mH}}$
+:::more **Where does 0.7788 come from?** $e^{-1/4}$: the flux **inside** the wire gives $\dfrac{\mu_0}{8\pi}$: written as a smaller radius.
+
+**Wrong turns**
+- 1 cm as the radius: diameter given!
+- $2\times10^{-7}$: that is for one wire: 11.9 mH.
+- 1.5 m and 0.389 cm not in the same unit.
+
+**The other way to write it:** $4\times10^{-7}\left(\ln\dfrac Dr + \dfrac14\right) = 4\times10^{-7}(5.704 + 0.25)$ ✓.
+
+**Reactance:** 7.48 Ω for 10 km.
+
+**What if D is doubled?** + ln 2 = 0.693: +12%: slow. Therefore the distance is chosen by insulation, not by inductance.
+
+**Hollow tube with a thin wall:** no inner flux: r itself.
+
+**Stranded:** GMR from the table instead of r′: 7 strands: 0.726 × outer radius.
+
+**For telephone wires** beside the line one uses the same ln with the distances: mutual inductance: a GATE favourite.
 :::remember **Loop: 4·10⁻⁷ ln(D/r′), r′ = 0.7788r.**
 ```
 
@@ -177,6 +211,20 @@ $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
 :::step $X = \omega L$
 $314.16 \times 1.18\times10^{-3} = 0.37$ Ω
 :::answer $\ans{L = 1.18\ \text{mH/km},\ X = 0.37\ \Omega\text{/km per phase}}$, the typical figures for an overhead line
+:::more **Three friends who change places on a long walk,** so that each has walked beside each for the same time.
+
+**Wrong turns**
+- Arithmetic mean: 3 m: L = 1.19: nearly the same: but the options may differ in the third digit.
+- $4\times10^{-7}$.
+- r instead of r′: 1.13 mH/km: 4% less.
+
+**Quick estimate:** every overhead line has 0.35 to 0.45 Ω/km (single conductor), 0.3 (bundle). If your result is 3.7 or 0.037, search for a unit mistake.
+
+**Flat arrangement** D, D, 2D: $D_{eq} = 1.26D$: the most common in GATE.
+
+**Why transposition?** Without it the middle phase has less inductance: unequal drops: unbalanced voltages, negative sequence in motors, noise in telephone lines. In India it is done at switching stations, about every 100 km.
+
+**Double circuit:** each phase then has two conductors: use GMR and GMD of the group: next topic.
 :::remember **D_eq = ³√(D₁D₂D₃), L = 2·10⁻⁷ ln(D_eq/r′).**
 ```
 

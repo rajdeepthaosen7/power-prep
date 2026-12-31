@@ -48,6 +48,25 @@ Safety factor.
 800 / 80
 :::answer
 Safety factor = **10**. A surge would have to be ten times above the flashover level before it damaged the insulator itself.
+:::more **A dam with an overflow:** at high water it should run over the top, not break through the wall. A flashover is over in a moment, and the insulator is as good as before. A puncture is a hole for ever.
+
+**Wrong turns**
+- 0.1: turned round.
+- Safety factor against the **working** voltage: another number: flashover ÷ working voltage (80/19 ≈ 4 for a 33 kV line).
+
+**Which insulator where?**
+
+| type | used |
+|---|---|
+| pin | up to 33 kV |
+| suspension | above 33 kV: discs of 11 kV |
+| strain | dead ends, corners, river crossings |
+| shackle | low voltage |
+| stay | in the guy wire |
+
+**Why the skirts?** They keep dry places in the rain and make the creepage path long: about 25 mm for each kV in dirty air. The wet flashover voltage is lower than the dry one.
+
+**Glass or porcelain?** A broken glass disc falls to pieces and is seen from the ground.
 :::remember **Safety factor = puncture/flashover.**
 ```
 
@@ -118,6 +137,19 @@ $132 / \sqrt{3} = 76.2$ kV
 7 + 2 = 9
 :::answer
 About **9 discs**, which is what 132 kV strings in India commonly use. The same reasoning gives 13 to 14 discs at 220 kV and 23 to 24 at 400 kV.
+:::more **A rope ladder with rungs:** each rung takes about 11 kV.
+
+**Wrong turns**
+- 132/11 = 12: line voltage: the string hangs from the earthed tower.
+- 7 without a reserve.
+
+**A fast rule:** line voltage ÷ 11 ÷ 1.73 + 1 to 3. For 220 kV: 11.5 + 2 = 13 to 14 ✓; 400 kV: 21 + 2 = 23 ✓.
+
+**From the road:** count the discs of a line and you know its voltage: 3 = 33 kV, 5 to 6 = 66 kV, 9 = 132, 14 = 220, 23 = 400. Try it on your next journey: an easy way to impress an interviewer.
+
+**What really decides?** Not the normal voltage but surges by lightning and switching, and dirt with fog near the sea.
+
+**Strain strings** have one or two discs more than hanging ones, since they carry the whole pull and are changed with more trouble.
 :::remember **132 kV: 76 kV/11 ≈ 7, + 2 = 9.**
 ```
 

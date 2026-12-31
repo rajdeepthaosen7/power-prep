@@ -28,6 +28,20 @@ $(8.81)^{1/4}\,r$
 :::step Work it out
 $1.723r$
 :::answer $\ans{D_s = 1.723r}$
+:::more **Average distance in a family,** where one also counts "the distance to oneself": r′.
+
+**Wrong turns**
+- Diagonal as 4r: this is the way along the sides.
+- Wrong root: there are 16 distances, so the 16th root; since all rows are equal: the 4th root of one row ✓.
+- r instead of r′ for itself: $\sqrt[4]{11.31} = 1.834r$: this is the value for **capacitance**.
+
+**Compare with a solid wire of the same area:** radius 2r: r′ = 1.558r: the group has 1.723r: a loose group acts like a thicker wire: this is the reason for bundles.
+
+**Bundle of four** at distance s: $\sqrt[4]{r'\cdot s\cdot s\cdot\sqrt2s} = 1.09\sqrt[4]{r's^3}$ ✓: the formula in your sheet is just this example.
+
+**For 2:** $\sqrt{r's}$, for 3: $\sqrt[3]{r's^2}$.
+
+**Seven strands:** the centre and the outer ones have different rows: multiply all: 2.177r: a longer GATE question, same idea.
 :::remember **Itself r′, others the distances; root of the product.**
 ```
 
@@ -72,6 +86,20 @@ single $\sqrt{1.43\times10^{-3} \div 8.05\times10^{-9}} = 422$ Ω; bundle 307 Ω
 :::step $\text{SIL} = V^2 / Z_c$
 single $400^2 \div 422 = 379$ MW; bundle $400^2 \div 307 = 521$ MW
 :::answer $\ans{\text{L falls 27 \%, C rises 36 \%, SIL rises from about 380 MW to 520 MW}}$
+:::more **One wire split in two gives three gains:** less voltage drop, more transmissible power, less corona.
+
+**Wrong turns**
+- r′ for C or r for L.
+- $\sqrt{0.7788\times0.4}$: cm and m mixed.
+- SIL with phase voltage: a third.
+
+**Why does $Z_c$ fall so much?** L falls and C rises: L/C falls by 47%: root: 27%. And $\dfrac{1}{\sqrt{LC}}$ stays: the wave still runs at nearly the speed of light: check: $1.04\times10^{-3}\times10.99\times10^{-9}$: root: $3.38\times10^{-6}$ s/km: 296 000 km/s ✓. This is a very good test for all line constants: L·C ≈ $\dfrac{1}{c^2}$.
+
+**Quad bundle:** about 0.8 mH/km: SIL about 650 MW.
+
+**Costs:** spacers every 60 m, more wind load; the two wires attract each other: at a short circuit they clash.
+
+**Reactive power** of the line grows too: more reactors needed at light load.
 :::remember **L: √(r′d). C: √(rd).**
 ```
 
@@ -132,6 +160,27 @@ $55.6\times10^{-12} \div 5.643 = 9.86\times10^{-12}$ F/m
 :::step Per km
 $9.86\times10^{-9}$ F
 :::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
+:::more **Why not r′?** Inside a metal there is no electric field: no charge inside. For L there is current inside and with it flux. This single difference is asked every second year.
+
+**Wrong turns**
+- $\ln362.5$: 9.43 nF.
+- Line to line value: half: 4.9 nF; to neutral: twice the value between two wires.
+
+**Test with L from before:** $1.18\times10^{-3}\times9.86\times10^{-9} = 1.16\times10^{-11}$: root $3.41\times10^{-6}$: 293 000 km/s ✓.
+
+**Susceptance:** $314\times9.86\times10^{-9} = 3.1$ µS/km.
+
+**Effect of the earth:** image conductors: C rises by some per cent: usually neglected.
+
+**Typical values to keep in mind**
+
+| | overhead line | cable |
+|---|---|---|
+| X | 0.4 Ω/km | 0.1 Ω/km |
+| C | 0.009 to 0.012 µF/km | 0.2 to 0.4 µF/km |
+| Z_c | 300 to 400 Ω | 30 to 60 Ω |
+
+**For estimates:** 1 km of 400 kV line gives about 0.55 MVAr.
 :::remember **C_n = 2πε₀/ln(D_eq/r). Not r′.**
 ```
 
@@ -172,6 +221,22 @@ $76200 \times 314.16 \times 10^{-6}$
 :::step Work it out
 $23.9$ A
 :::answer $\ans{\approx 24\ \text{A per phase}}$
+:::more **A long narrow lake along the road:** it wants to be filled at every half wave.
+
+**Wrong turns**
+- 132 kV: 41.5 A.
+- C in µF/km not multiplied by 100.
+- Divided by ωC.
+
+**Reactive power:** $\sqrt3\times132\times0.0239 = 5.5$ MVAr = $\omega CV_L^2$ ✓.
+
+**What does this current do?** It leads by 90° and flows through the line's own X: at no load the far end stands **higher**: Ferranti: with X = 40 Ω: half of the current on the average: $\frac12\times23.9\times40 = 478$ V: +0.6% of 76.2 kV. At 400 km: 16 times: 10%.
+
+**Rough rule:** rise in % ≈ $\left(\dfrac{l\text{ in km}}{100}\right)^2\times0.6$.
+
+**How strong is it at 400 kV?** About 0.7 A/km: 300 km: 210 A: 145 MVAr: therefore shunt reactors.
+
+**Compare with cable:** the same 24 A are reached after 3 km of 132 kV cable.
 :::remember **I_c = ωCV_ph.**
 ```
 

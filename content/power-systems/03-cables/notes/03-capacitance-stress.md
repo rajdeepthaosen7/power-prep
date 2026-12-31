@@ -30,6 +30,19 @@ $C = 1.12 \times 10^{-6}\ \text{F} = 1.12\ \mu\text{F}$
 :::step Charging current.
 $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 :::answer $\ans{C \approx 1.12\ \mu\text{F},\ I_c \approx 2.3\ \text{A}}$
+:::more **In easy numbers:** $C = \dfrac{0.0556\,\varepsilon_r}{\ln(R/r)}$ µF/km: $0.0556\times3.5/0.693 = 0.281$ µF/km × 4 = 1.12 ✓. Keep this form: no powers of ten.
+
+**Wrong turns**
+- Diameter and radius: the **ratio** is the same: no danger here. (In the stress formula there is!)
+- √3: here 6.6 kV is already core to sheath. If "3-phase, 6.6 kV" is given: 3.81 kV.
+
+**Reactive power:** 6.6 kV × 2.33 A = 15.4 kVAr.
+
+**Compare with an overhead line:** ln(280) instead of ln 2, and air instead of $\varepsilon_r = 3.5$: 0.0099 against 0.28 µF/km: 28 times.
+
+**Change one thing:** ε_r = 2.3 (XLPE): 0.74 µF, 1.5 A: one reason why XLPE took the place of paper.
+
+**With dc:** the charging current flows only at switching on; but the cable stays charged after switching off: earth it before you touch it.
 :::remember **C = 2πεl/ln(R/r), I = ωCV_ph.**
 ```
 
@@ -58,6 +71,20 @@ $g_{\max} = \dfrac{66}{1 \times 0.916} = 72.1\ \text{kV/cm}$
 :::step At the sheath ($R/r = 2.5$ times smaller).
 $g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
 :::answer $\ans{g_{\max} \approx 72\ \text{kV/cm},\ g_{\min} \approx 29\ \text{kV/cm}}$
+:::more **A crowd leaving a tower through a round door:** near the door they press each other, outside there is room.
+
+**Wrong turns**
+- Diameter 2 cm put in for r: 36 kV/cm: half.
+- $\dfrac{66}{1.5} = 44$: mean stress: thickness 1.5 cm: lies between 28.8 and 72.1 ✓, but is not the answer.
+- Peak or rms? With 66 kV rms the results are rms: peak × 1.414 = 102.
+
+**With diameters:** $g_{max} = \dfrac{2V}{d\ln(D/d)}$: the same.
+
+**Bad economy:** near the sheath the material is loaded only to 40%. That is why one thinks of grading.
+
+**Is this cable of the best size?** R/r = 2.5, near to e = 2.718 ✓: with R fixed at 2.5 cm the best core has 0.92 cm: 71.8: practically the same: the minimum is flat.
+
+**Formula for ratio questions:** $\dfrac{g_{max}}{g_{min}} = \dfrac Rr$.
 :::remember **g_max = V/(r ln(R/r)) at the core; ÷ R/r at the sheath.**
 ```
 
@@ -95,6 +122,20 @@ $d = \dfrac{2 \times 50}{40} = 2.5\ \text{cm}$
 :::step Sheath diameter.
 $D = e \times 2.5 = 6.8\ \text{cm}$
 :::answer $\ans{d = 2.5\ \text{cm},\ D = 2.5e \approx 6.8\ \text{cm}}$
+:::more **Two bad ends:** very thin core: the field crowds. Very thick core: no room left for insulation. Where between? At $\ln(R/r) = 1$.
+
+**Wrong turns**
+- $d = V/g_{max} = 1.25$: that is the radius.
+- e taken as 2.5.
+- 50 kV as line voltage and 40 as peak: then first change both: read the question.
+
+**Derivation in one line:** with R fixed make $r\ln\dfrac Rr$ largest: $\ln\dfrac Rr - 1 = 0$ ✓.
+
+**Insulation thickness:** (6.8 − 2.5)/2 = 2.15 cm.
+
+**A practical problem:** the core for this diameter would have 490 mm² of copper: more than the current needs. So one takes aluminium, or strands round a hemp or lead centre: thick but not so much copper.
+
+**Table to remember:** $r = \dfrac{V}{g}$, $R = 2.718\,r$: and $g_{min} = \dfrac ge$: 14.7 kV/cm at the sheath.
 :::remember **R/r = e, r = V/g_max.**
 ```
 

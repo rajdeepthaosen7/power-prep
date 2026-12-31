@@ -63,6 +63,18 @@ $100000 \div (1.732 \times 11000) = 5.25$ A
 :::step Loss goes as current squared, so the ratio is $(144.3 / 5.25)^2 = (11000/400)^2$
 $27.5^2 \approx 756$
 :::answer $\ans{144\ \text{A against}\ 5.25\ \text{A; the loss at 400 V is about 756 times larger}}$
+:::more **One big lorry against 27 small carts:** each cart wears the road.
+
+**Wrong turns**
+- 27.5 times: the current ratio, not squared.
+- $P/V$ without √3: 250 A: single-phase. The ratio of losses is still right.
+- "Resistance is $V^2/P$, so the loss grows with V".
+
+**What is the loss really?** With 1 km of 50 mm² aluminium (0.6 Ω per phase): at 400 V: $3\times144.3^2\times0.6 = 37.5$ kW: more than a third of the power; the drop would be 150 V of 400: impossible. At 11 kV: 50 W.
+
+**So how long may a 400 V line be?** About 300 to 500 m. Therefore a small transformer stands at every corner: high-voltage distribution (HVDS): the shorter the 400 V part, the less loss and theft.
+
+**Where are India's losses?** About 4% in transmission, 11 to 15% in distribution (AT&C): the low-voltage end is the weak one: just what this example shows.
 :::remember **Loss ∝ 1/V². So bring 11 kV close to the houses.**
 ```
 
@@ -135,6 +147,22 @@ $12 + 5 = 17$ kWh
 :::step $\fx{\eta = \text{out} / (\text{out} + \text{losses})}$
 $1100 \div (1100 + 24 + 17) = 1100 \div 1141$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
+:::more **A shop with rent and wages:** the rent (iron) runs day and night, the wages (copper) only for working hours.
+
+**Wrong turns**
+- Core loss only for 16 hours.
+- Copper loss at half load: ½ instead of ¼: 22 kWh: 96.0%.
+- Mean of the efficiencies at each load.
+
+**Ordinary efficiency at full load:** 100/103 = 97.1%; at half load 50/51.5 = 97.1%: the same: because the best point lies between: $x = \sqrt{1/2} = 0.71$.
+
+**All-day is always lower** than the ordinary one: hours without load give only loss.
+
+**Design:** a distribution transformer is lightly loaded most of the time: so small **iron** loss: best efficiency at about 50 to 60% load. A power transformer in a station runs near full load: best at 80 to 100%.
+
+**With power factor 0.8:** output × 0.8, losses the same (load in kVA): $\dfrac{880}{921} = 95.5\%$: usual next question.
+
+**In money:** 41 kWh a day: about 1 lakh rupees a year for each such transformer.
 :::remember **Copper: x² × hours.**
 ```
 

@@ -33,6 +33,18 @@ $21/10 = 2.1\ \Omega$ (panel c)
 $R_{in} = \ans{4.1\ \Omega}$ (panel d)
 :::answer
 $R_{in} = 4.1$ Ω. Bounds check: more than the first series resistor (2 Ω), less than 2 Ω + 3 Ω = 5 Ω (the most the rest could add, since the rest is in parallel with 3 Ω) ✓.
+:::more **A chain of dependents:** the last one hangs only on the one before him. So you begin with him.
+
+**Wrong turns**
+- 2 + 3 + 1 + 6 = 12.
+- From the front: 2 + 3 = 5: the 2 Ω and 3 Ω are not in series: at their joint the 1 Ω also leaves.
+- 1 Ω and 6 Ω in parallel with 3 Ω separately.
+
+**One line, read from inside out:** $2 + \dfrac{1}{\frac13 + \dfrac{1}{1 + 6}}$: a continued fraction. On the calculator: 6 + 1 = 7 → 1/x → + 1/3 → 1/x → + 2 = 4.1 ✓. This is the quickest way for long ladders.
+
+**Forward for currents:** 41 V: 10 A; at the node 21 V: 7 A in the 3 Ω, 3 A in the rest; at the end 18 V.
+
+**Where are ladders real?** A feeder with houses along the street: series = wire, shunt = house. A long line: series impedance, shunt capacitance. R-2R converters in electronics.
 :::remember **Fold from the far end.**
 ```
 
@@ -51,6 +63,17 @@ $4\ \Omega$
 $R_{in} = \ans{9\ \Omega}$
 :::answer
 9 Ω. The ratio shortcut $R \parallel 2R = \tfrac23R$ (lesson 2) saved the product over sum.
+:::more **Look for doubles and equals:** 6 and 12 → 4; 6 and 6 → 3; 6 and 3 → 2. With these three you can fold most exam ladders in the head.
+
+**Wrong turns**
+- 5 + 12 + 2 + 4 = 23.
+- 12 ∥ 4 = 3, + 2 + 5 = 10: the 2 Ω skipped.
+
+**Output with 18 V:** current 2 A; node: 18 − 10 = 8 V; the far path: 8/6 = 1.333 A; last 4 Ω: 5.33 V. Power check: $4\times5 + \dfrac{64}{12} + \dfrac{64}{6} = 20 + 5.33 + 10.67 = 36 = 18\times2$ ✓.
+
+**Change one thing:** last shunt open: 5 + 12 = 17 Ω (the 2 Ω hangs loose). Last shunt shorted: 5 + (12 ∥ 2) = 6.71 Ω. The true 9 lies between ✓: open and short give limits for any unknown load at the end.
+
+These two values are also the start of two-port parameters: open- and short-circuit tests.
 :::remember **R ∥ 2R = ⅔R.**
 ```
 
@@ -92,6 +115,18 @@ $k = 2.6$
 $V_{out} = \ans{2.6\text{ V}}$
 :::answer
 2.6 V. Check by the forward way: $R_{in} = 1 + 1 \parallel (1 + 1) = 1 + \tfrac23 = \tfrac53$ Ω; input current $13\div\tfrac53 = 7.8$ A; middle node $13 - 7.8 = 5.2$ V; last shunt gets half of that, $2.6$ V ✓.
+:::more **Climbing backwards from the summit:** at the top there is only one path. Every step down gives exactly one number.
+
+**Pattern:** 1, 1, 2, 3, 5: the Fibonacci numbers! Voltage and current take turns. For three sections: 8, 13: ratio 13 : 1. So with 13 V a three-section ladder gives 1 V. GATE has used this.
+
+**Wrong turns**
+- 13/4 = 3.25 V: equal sharing.
+- 13 × ½ × ½: each section taken as a divider by two: the second section loads the first.
+- Reading the scale the wrong way: 5 V in gives 1 V out: so 13 → 2.6.
+
+**Why is assuming allowed?** The circuit is linear: double the input, double everything. With a diode inside it would be forbidden.
+
+**All other answers too:** source current 3 × 2.6 = 7.8 A ✓ from the same table: one table, every question.
 :::remember **Assume 1, walk back, scale.**
 ```
 
@@ -122,6 +157,24 @@ $k = 3$
 $V_{out} = \ans{3\text{ V}}$
 :::answer
 3 V. Notice the ratio input : output is 5 : 1 for **any** ladder of four equal resistors of this shape, whatever their value, because scaling every resistor changes no ratio (lesson 3).
+:::more **Same shape, same shares:** if all are doubled, only the currents are halved.
+
+**Wrong turns**
+- 1.5 V: "resistors doubled, so half the voltage".
+- Source current 1.5 A: that belongs to the assumed 5 V; real: 1.5 × 3 = 4.5 A.
+
+**$R_{in}$ as a check:** 2 + 2 ∥ 4 = 3.333 Ω: 15/3.333 = 4.5 A ✓.
+
+**Table for equal ladders**
+
+| sections | V_in : V_out | R_in |
+|---|---|---|
+| 1 | 2 : 1 | 2 R |
+| 2 | 5 : 1 | 1.667 R |
+| 3 | 13 : 1 | 1.625 R |
+| endless | falls by 2.618 per section | 1.618 R |
+
+So $R_{in}$ settles very quickly: from the third section on nobody at the input notices what stands behind. That is the idea of the endless ladder in the next examples, and also of a long transmission line: its input shows the characteristic impedance.
 :::remember **Equal resistors: always 5 : 1 for two sections.**
 ```
 
@@ -168,6 +221,20 @@ $R = 1 + \sqrt3$
 $R \approx \ans{2.73\ \Omega}$
 :::answer
 $1 + \sqrt3 \approx 2.73$ Ω. Bounds check: between $R_s = 2$ and $R_s + R_p = 3$ ✓.
+:::more **A hotel with endless rooms:** take one away, still endless.
+
+**Wrong turns**
+- $1 - \sqrt3$: negative: thrown away: a resistance of passive parts cannot be negative.
+- $R = R_s + R_p = 3$: one section only.
+- $R = R_s \parallel (R_p + R)$: a ladder that begins with a shunt.
+
+**Test:** 2 + (1 ∥ 2.732) = 2 + 0.732 = 2.732 ✓. Always test: ten seconds.
+
+**By walking:** one section: 3; two: 2 + (1 ∥ 3) = 2.75; three: 2 + (1 ∥ 2.75) = 2.733: with a calculator: press the same keys three times and you have the answer without any quadratic.
+
+**How much of the voltage reaches the next section?** $\dfrac{0.732}{2.732} = 0.268$ per section.
+
+**The formula to keep:** $R = \dfrac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$. If a return wire also has a resistor in each section, add it to $R_s$.
 :::remember **R = R_s + (R_p ∥ R).**
 ```
 
@@ -186,6 +253,18 @@ $R_B = \dfrac{1\times R_A}{1 + R_A} = \dfrac{R_A}{1 + R_A}$
 $R_B \approx \ans{0.73\ \Omega}$
 :::answer
 $R_B = \dfrac{R_A}{1 + R_A} \approx 0.73$ Ω, so $R_B < R_A$. A shunt at the input can only lower the resistance (parallel is smaller than the smallest).
+:::more **A new door in front of a known house:** the house itself is not calculated again.
+
+**Wrong turns**
+- $R_B = R_A$: "both endless, so equal": the first element decides.
+- $R_B = R_A + 1$.
+- Calculating a new quadratic: possible: $R_B = 1 \parallel (2 + R_B)$: $R_B^2 + 2R_B - 2 = 0$: $-1 + \sqrt3 = 0.732$ ✓: the same, a good check.
+
+**A nice relation:** $R_A = 2 + R_B$ ✓ (2.732 = 2 + 0.732): because ladder A is 2 Ω followed by ladder B. This gives the answer without a fraction: $R_B = R_A - 2$.
+
+**How the options are written:** "R_B in terms of R_A": $\dfrac{R_A}{1 + R_A}$ is one of them; if none fits, try the other form.
+
+**Half elements:** if the first series resistor is $R_s/2$ (T-section): $R = R_A - R_s/2 = \sqrt3$: this is the characteristic resistance of the ladder.
 :::remember **Use what you already have.**
 ```
 
@@ -204,6 +283,20 @@ $x = \dfrac{1 + \sqrt{1 + 4}}{2} = \dfrac{1 + \sqrt5}{2}$
 $x \approx 1.618$
 :::answer
 $R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$, the golden ratio. For 1 Ω resistors, $R_{in} \approx 1.618$ Ω.
+:::more **Why the golden ratio?** $R_{in} = R + (R \parallel R_{in})$: $x = 1 + \dfrac{x}{1 + x}$, and this is the same as $x^2 = x + 1$: the equation of the golden ratio.
+
+**Wrong turns**
+- $\dfrac{\sqrt5 - 1}{2} = 0.618$: this is the ladder that begins with a **shunt**.
+- 2R or 1.5R: a few sections only.
+- The minus root: −0.618.
+
+**Convergence:** 2, 1.667, 1.625, 1.619: Fibonacci numbers divided: 2/1, 5/3, 13/8, 34/21.
+
+**With capacitors all C** (series first): $C_{in} = 0.618\,C$: since capacitors behave like 1/R.
+
+**With inductors:** 1.618 L.
+
+**Memorise the pair:** series first 1.618, shunt first 0.618. They differ by exactly 1 ✓ (R in front). For GATE this saves two minutes; the question comes back every few years in new clothes.
 :::remember **Golden ratio: 1.618 R.**
 ```
 
@@ -220,6 +313,17 @@ between 1 and 3: (A), (C) out
 $1 + 1 = 2$ ✓
 :::answer
 $R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ factors as $(R - 2)(R + 1) = 0$.
+:::more **Try before you calculate:** the equation $R = R_s + (R_p \parallel R)$ is a lock; the options are four keys.
+
+**Try the others to see the difference:** 1.5: right side 1 + (2 ∥ 1.5) = 1.857: larger than 1.5: so the true R is higher. 3: 1 + 1.2 = 2.2: lower. So the answer is between: 2 ✓. Even without an exact key you know in which direction to look.
+
+**Wrong turns**
+- Option 1.5 taken as "the middle between 1 and 2".
+- $R_s$ and $R_p$ exchanged: that gives 2.73.
+
+**Friendly numbers:** $R_s = 1, R_p = 2$ → 2; $R_s = 1, R_p = 6$ → 3; $R_s = 2, R_p = 4$ → 4; $R_s = 3, R_p = 6$ → 6. Pattern: 1 : 2 gives $R_p$ itself. Examiners choose these so that the root is whole.
+
+**For number-type questions** without options use the three-times-calculator way.
 :::remember **Between R_s and R_s + R_p.**
 ```
 
