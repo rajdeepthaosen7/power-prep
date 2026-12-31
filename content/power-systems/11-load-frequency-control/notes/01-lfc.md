@@ -133,6 +133,53 @@ $4.8$ MW (95.2 + 4.8 = 100 ✓)
 :::remember **β = 1/R + D in MW/Hz.**
 ```
 
+### Three GATE questions with the same droop lines
+
+```example GATE example: units of different size (GATE 2022)
+Two units of $\given{250\ \text{MW, 6 \%}}$ and $\given{400\ \text{MW, 6.4 \%}}$ droop (no load to full load) share $\given{500\ \text{MW}}$. How much does the 250 MW unit give?
+:::given both start at the same no-load frequency
+:::find $P_1$
+:::idea Both fall by the same per cent. So ask: how many MW does each give for 1 %?
+:::step MW for each per cent: rating over droop
+$250/6 = 41.7$ and $400/6.4 = 62.5$, that is $2:3$
+:::step Share of 500 MW
+$500\times\tfrac25 = 200$ MW and $300$ MW
+:::step Limits?
+$200 < 250$ and $300 < 400$ ✓
+:::answer $\ans{P_1 = 200\ \text{MW}}$
+:::remember **MW per per cent = rating ÷ droop.** Sharing by rating alone (192 MW) is the trap.
+```
+
+```example GATE example: different no-load frequencies (GATE 2014)
+Two units have no-load frequencies of $\given{51.5\ \text{Hz}}$ and $\given{51\ \text{Hz}}$, both with $\given{1\ \text{Hz/MW}}$. The load is $\given{2.5\ \text{MW}}$. Find the frequency.
+:::given two parallel droop lines that start at different heights
+:::find $f$
+:::idea Each unit gives 1 MW for every hertz that it has been pulled below its own starting point.
+:::step Add both outputs
+$(51.5 - f) + (51 - f) = 2.5$
+:::step Solve
+$2f = 100$
+:::answer $\ans{f = 50\ \text{Hz}}$ (1.5 MW and 1 MW)
+:::remember **Write each output from its own no-load point, then add.**
+```
+
+```example GATE example: is there enough power at all? (GATE 2007)
+A $\given{15\ \text{MW}}$ unit with $\given{5\ \%}$ droop feeds three loads of $\given{4\ \text{MW}}$ at 50 Hz. One of them trips below $\given{48\ \text{Hz}}$. A further $\given{3.5\ \text{MW}}$ is switched on. Where does the frequency settle?
+:::given maximum 15 MW
+:::find final $f$
+:::idea A droop line ends at the maximum output. Above it nothing holds the frequency.
+:::step New load
+$12 + 3.5 = 15.5$ MW: more than 15
+:::step So the frequency falls on and on, until the 4 MW load trips
+$15.5 - 4 = 11.5$ MW
+:::step Droop: 5 % of 50 Hz for 15 MW
+$2.5/15 = 0.167$ Hz per MW
+:::step 0.5 MW less than the 12 MW at 50 Hz
+$+0.5\times0.167 = +0.083$ Hz
+:::answer $\ans{f = 50.083\ \text{Hz}}$
+:::remember **First: is there enough power? Then the droop.**
+```
+
 ## Primary control leaves an error: why
 
 Look at the droop line again. A governor gives **extra** output only when the frequency is **below** 50 Hz, because that is how it knows to give more. If the frequency came back to exactly 50 Hz, the governor would go back to its old output, and the shortfall would return. So the governor alone settles at a frequency a little below 50 Hz: in example 4, at 49.88 Hz. This is the **steady-state frequency error** of primary control.
