@@ -10154,6 +10154,22 @@ $V_B = 100\times10^6 \div (1.732 \times 437.38) = 132$ kV
 :::step Actual voltage = pu value × base
 $0.9 \times 132 = 118.8$ kV
 :::answer $\ans{118.8\ \text{kV}}$
+:::more **A map''s scale and one distance give all the others.**
+
+**Wrong turns**
+- V_B = S/(3I) = 76.2 kV: phase value taken as the line value.
+- 0.9 multiplied to the current.
+- 132 given as the answer: this is the base.
+
+**Which two bases are chosen?** S_B (one for the whole system) and V_B (one in each zone). Current and impedance then follow: I_B = 437 A, Z_B = 132²/100 = 174 Ω.
+
+**"Star load":** no influence; if it were delta: line voltage is the same.
+
+**The usual continuation:** power of a constant-impedance load at 0.9 pu: 0.81 of nominal.
+
+**A quick look:** 100 MVA at 132 kV: 437 A; at 11 kV: 5249 A; at 33: 1750; at 220: 262; at 400: 144 A: these five are worth knowing: exam numbers come from them.
+
+**So** seeing 437.38 one should think "132 kV" at once.
 :::remember **S_B = √3V_BI_B.**
 ```
 
@@ -10228,6 +10244,24 @@ $(11 \div 11)^2 = 1$
 :::step $\fx{X_{new} = X_{old}\times2\times1}$
 $0.25 \times 2 = 0.5$ pu
 :::answer $\ans{0.5\ \text{pu}}$
+:::more **A child is tall beside a dwarf and small beside a giant:** pu is a comparison.
+
+**Wrong turns**
+- 0.125.
+- Squared: 1.0.
+- Ohm value thought to change: it stays 0.605 Ω.
+
+**Check by ohms:** 0.25 × 11²/50 = 0.605 Ω; ÷ (11²/100 = 1.21) = 0.5 ✓: if the formula escapes you, go through ohms.
+
+**What does 0.5 mean?** With 100 MVA flowing the drop would be half the voltage.
+
+**Fault level:** 100/0.5 = 200 MVA = 50/0.25 ✓ it cannot depend on the base.
+
+**Bases for exams:** choose the largest or 100 MVA: round numbers.
+
+**Two such machines in parallel:** 0.25 pu on 100: just like one of 100 MVA with its own 0.25 ✓ sense.
+
+**R and X** and Z transform alike; Y the other way round.
 :::remember **X_new = X_old·(S_new/S_old)·(V_old/V_new)².**
 ```
 
@@ -10243,6 +10277,24 @@ $(10.5 \div 11)^2 = 0.9545^2 = 0.911$
 :::step $\fx{X_{new} = 0.2 \times 2 \times 0.911}$
 $0.364$ pu
 :::answer $\ans{0.364\ \text{pu (not 0.4: the kV factor matters)}}$
+:::more **A shoe size in another country''s system:** two changes at once.
+
+**Wrong turns**
+- 0.4.
+- (11/10.5)²: 0.439: turned round: the **old** voltage stands on top.
+- 0.9545 without the square.
+
+**By ohms:** 0.2 × 10.5²/50 = 0.441 Ω; ÷ 1.21 = 0.364 ✓.
+
+**Why old on top?** Z in ohms = pu × V_old²/S_old ✓.
+
+**When does it occur?** Generators 10.5, 13.8 kV; transformers 11/138 kV next to a 132 kV line: zone base is set by the transformer''s ratio.
+
+**The emf too:** rated 10.5 kV in an 11 kV zone is 0.955 pu, not 1: often forgotten in fault questions: "generator at rated voltage": E = 0.955: current 0.955/0.364.
+
+**Error if ignored:** 10%.
+
+**Rule for the order:** first draw zones, write V_B in each, then only convert.
 :::remember **Never forget the kV factor.**
 ```
 
@@ -10256,6 +10308,22 @@ $0.5 \div 0.25 = 2$
 :::step New value
 $0.30 \times 2 = 0.60$ pu
 :::answer $\ans{0.60\ \text{pu}}$
+:::more **Half the ruler for length, and half for area:** which grows more?
+
+**Wrong turns**
+- 0.30: "both halved, so they cancel".
+- 0.15.
+- 1.2: only the kV.
+
+**With numbers:** say 100 MVA, 10 kV: Z_B = 1 Ω: 0.3 Ω; new 50 MVA, 5 kV: Z_B = 0.5 Ω: 0.6 ✓: pick simple numbers when formulas swim.
+
+**Other changes:** both doubled: 0.15; S doubled, V halved: 8 times: 2.4; S × 4 with V × 2: unchanged.
+
+**In currents:** I_B = S/V: unchanged here! So same current, half the voltage base: the drop weighs double ✓: the best explanation.
+
+**Physical meaning:** none has changed in the system.
+
+**MCQ options** 0.15, 0.30, 0.60, 1.20: each belongs to one slip.
 :::remember **Z_pu ∝ S_B/V_B².**
 ```
 
@@ -10287,6 +10355,26 @@ $100\times10^6 \div (1.732 \times 33000) = 1749.5$ A
 :::step Actual current
 $0.920 \times 1749.5 = 1610$ A
 :::answer $\ans{0.92\ \text{pu, about 1610 A at 33 kV}}$
+:::more **Four hurdles in a row, all measured with the same stick.**
+
+**Wrong turns**
+- Plate values added: 0.2 + 0.1 + 0.08.
+- Line on 33 kV base: 4.59.
+- Base current of the 11 kV side: 5249 A × 0.92 = 4829: that is the current **in the generator**.
+
+**All three currents:** 0.92 pu: generator 4829 A, line 402 A, fault 1610 A ✓ one number for all zones: the beauty of pu.
+
+**Fault MVA:** 100/1.087 = 92.
+
+**Thirds:** generator 37%, line 26%, transformers 37%: who limits.
+
+**Voltage at the 132 kV bus of T₁** during the fault: 0.92 × (0.287 + 0.2) = 0.448 pu = 59 kV.
+
+**With a load current before:** Thevenin: superpose; mostly neglected.
+
+**Asymmetric peak:** × 2.55: 4.1 kA for the breaker.
+
+**Subtransient:** use X″.
 :::remember **I_f = 1/ΣX, × base current at the fault''s voltage.**
 ```
 
@@ -10493,6 +10581,25 @@ $-j5 - j4 = -j9$
 :::step $\fx{Y_{ik} = -y_{ik}}$
 $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 :::answer $\ans{Y_{bus} = \begin{bmatrix}-j14.98 & j10 & j5\\ j10 & -j13.98 & j4\\ j5 & j4 & -j9\end{bmatrix}}$
+:::more **A table of friendships:** on the diagonal how well connected one is, beside it who with whom.
+
+**Wrong turns**
+- 1/j0.1 = +j10.
+- j0.04 whole at each end.
+- Y₃₃ with charging.
+- Y₁₂ = −j10.
+
+**Checks:** (1) symmetrical; (2) sum of each row = what goes to earth: row 1: j0.02 ✓; row 3: 0 ✓.
+
+**Changes made easily:** line 2-3 out: Y₂₂ += j4: −j9.98, Y₃₃ = −j5, Y₂₃ = 0. New capacitor of j0.1 at bus 3: −j8.9: only the diagonal.
+
+**Without shunts** the matrix has no inverse (row sums zero): Z_bus needs a way to earth (generators).
+
+**In real systems** R too: complex entries.
+
+**By eye:** diagonal negative imaginary, off-diagonal positive.
+
+**A transformer with tap a:** y/a² on its side, −y/a beside it.
 :::remember **Y_ii = Σy, Y_ik = −y_ik.**
 ```
 
@@ -10510,6 +10617,24 @@ $X = 0.1$ pu
 :::step Shunt check: $Y_{11} - (\text{series part})$
 $-j8 - (-j20) = j12$ (total line charging at bus 1)
 :::answer $\ans{X = 0.1\ \text{pu per line}}$
+:::more **Two equal bridges between two banks carry together 20:** each 10.
+
+**Wrong turns**
+- 0.05: single line.
+- Y₁₁ = −j2/X = −j8: 0.25: the line charging overlooked.
+- Sign: Y₁₂ = −y = −(−j20) ✓.
+
+**A strange matrix:** |Y₁₁| < |Y₁₂|: only with much shunt capacitance: j12 per bus: an artificial exam network.
+
+**The usual second part:** shunt per line: total at each bus j12: per line and end j6: B of one line j12.
+
+**When one line trips:** Y₁₂ = j10, Y₁₁ = −j10 + j6 = −j4.
+
+**Lesson:** the series element from the off-diagonal, the shunt from the row sum: always this order.
+
+**Row sum:** −j8 + j20 = j12 ✓ directly.
+
+**Reverse reading** is the favourite form in GATE.
 :::remember **Y₁₂ = −(sum of the lines between).**
 ```
 
@@ -10540,6 +10665,24 @@ $2b = 8000 - 1000 = 7000$
 :::step Divide by 2
 $b = 3500$
 :::answer $\ans{3500\ \text{branches}}$
+:::more **In a big town each knows only a few neighbours.**
+
+**Wrong turns**
+- 4000: diagonal forgotten.
+- 7000: not halved.
+- Parallel lines count once: "branches" = joined pairs.
+
+**How empty is it?** 8000 of 1,000,000: 0.8% filled: 99.2% zeros: "sparsity".
+
+**Neighbours per bus:** 7 on average: 2b/N; real grids 2 to 4.
+
+**Why does it matter?** Storage and time: with full matrices load flow for 10,000 buses would take hours; with sparse technique a second (Tinney''s ordering, 1967).
+
+**Z_bus = inverse:** full: each bus feels each other: therefore for load flow Y, for faults Z.
+
+**Zero elements asked:** 992,000; percentage ✓.
+
+**From percentage back:** "90% sparse, 100 buses: lines?" non-zero 1000 = 100 + 2b: 450.
 :::remember **non-zero = N + 2b.**
 ```
 
@@ -10849,6 +10992,25 @@ $(-0.5 + j0.2) \div (0.95 + j0.125) = -0.490 + j0.275$
 :::step Subtract $j4$, multiply by $j0.25$
 $V_2^{(2)} = 0.931 - j0.123 = 0.939\angle{-7.50^\circ}$
 :::answer $\ans{0.958 \to 0.939\ \text{pu, heading for the exact}\ 0.938\angle{-7.66^\circ}}$
+:::more **Groping for the light switch in the dark:** each touch a bit nearer.
+
+**Wrong turns**
+- P + jQ instead of P − jQ: conjugate.
+- Load with plus sign.
+- V* forgotten in the second step.
+- V₁ taken as unknown.
+
+**Formula in words:** (current from power) − (currents from neighbours), all ÷ own admittance.
+
+**How many steps?** Here error 0.020, 0.0015: factor about 13 per step; large systems: hundreds of steps; grows with the size.
+
+**Acceleration factor** 1.6: takes the correction larger: half the steps.
+
+**For a PV bus:** first calculate Q from the present voltages, check the limits, then V, then correct the size back to the given: two extra steps.
+
+**Exam asks** just the first step: V₂⁽¹⁾: then V* = 1: easy arithmetic: 1/Y₂₂ · (P − jQ − Y₂₁V₁).
+
+**Check:** drop ≈ XQ = 0.05 and angle XP = 0.125 rad ✓.
 :::remember **Gauss–Seidel: simple, but many small steps.**
 ```
 
@@ -10877,6 +11039,24 @@ $1.41667$
 :::step $x_3 = 1.41667 - (0.006944 \div 2.83333)$
 $1.414216$
 :::answer $\ans{\text{errors } 0.086,\ 0.0025,\ 0.000002: \text{ each one is roughly the square of the last}}$
+:::more **Sliding down the tangent:** where it meets the ground, start again.
+
+**Wrong turns**
+- Sign: f(1) = −1: minus times minus: x goes up by 0.5.
+- f/f′ upside down.
+- f′ not renewed (that would be the "chord" method: slower).
+
+**Shortcut for roots:** x_new = ½(x + 2/x): mean of x and 2/x: Babylonian: 1.5, 1.41667, 1.414216 ✓.
+
+**When does it fail?** Start at 0 (flat tangent), bad start: runs to the other root −√2 or away.
+
+**Doubling digits:** 1, 3, 6, 12.
+
+**In load flow:** the same with a vector: slope = Jacobian: 3 to 5 steps, no matter how large the system: the reason why it won.
+
+**Price:** in each step a large set of equations.
+
+**With 1/x-type** f(x) = 1/x − a: division without dividing: processors do this.
 :::remember **Newton: the number of right digits doubles each time.**
 ```
 
@@ -10908,6 +11088,22 @@ $-0.125$ rad $= -7.16^\circ$
 :::step $\Delta|V| = -0.2 \div 4$
 $-0.05$, so $|V_2| = 0.95$
 :::answer $\ans{V_2 = 0.95\angle{-7.16^\circ}\ \text{after one step}}$
+:::more **A cook who tastes once:** too little salt, too little sour: corrects both.
+
+**Wrong turns**
+- Mismatch = calculated − given: wrong direction.
+- δ in degrees = 0.125.
+- P₂ positive: a load is negative injection.
+
+**Quality of this one step:** exact 0.938∠−7.66°: angle 0.5° off, size 0.012: Gauss needed two to get there.
+
+**Why is the Jacobian diagonal here?** At flat start with R = 0: P does not depend on V, Q not on δ: this is the "decoupling": Fast Decoupled Load Flow keeps this matrix for all steps ✓.
+
+**Next step:** P_calc = 4 · 0.95 · sin(−7.16°) = −0.474: mismatch −0.026; and so on.
+
+**2 − 1 = 1** entry: ∂Q/∂V = (2V − cos δ)/X ✓.
+
+**Convergence test:** largest mismatch < 0.001.
 :::remember **Mismatch = given − calculated. P moves δ, Q moves |V|.**
 ```
 
@@ -10939,6 +11135,26 @@ slack 1, PV 9, PQ 90
 :::step $\fx{2N_{PQ} + N_{PV}}$
 $2 \times 90 + 9 = 189$
 :::answer $\ans{189 \times 189}$
+:::more **Count the questions still open.**
+
+**Wrong turns**
+- 200; 198; 190: slack or PV counted wrongly.
+- PV = 10.
+- 99 + 90 = 189 ✓ second way: angles everywhere but slack, sizes only at PQ.
+
+**Blocks:** H 99 × 99, N 99 × 90, M 90 × 99, L 90 × 90 ✓.
+
+**In rectangular form** (e, f): 2(N − 1) = 198.
+
+**For FDLF:** B′ 99, B″ 90: two smaller ones.
+
+**For dc load flow:** 99.
+
+**GATE variants:** with "20 of the load buses have voltage support": they become PV: 189 − 20 = 169.
+
+**Generator bus without the slack mentioned:** "10 generators **and** a slack bus": then PV = 10: 2 · 89 + 10 = 188: read the sentence twice.
+
+**Sparsity** also in J.
 :::remember **2·N_PQ + N_PV. The slack none.**
 ```
 
@@ -10954,6 +11170,24 @@ G2, L1, L2, L5, L6: 5
 :::step $2N_{PQ} + N_{PV} = 2\times5 + 4$
 $14$
 :::answer $\ans{14\ \text{equations}}$
+:::more **A waiter who has nothing left to serve becomes a guest.**
+
+**Wrong turns**
+- G2 as PV: 13.
+- L3, L4 as PQ: 16.
+- Slack counted.
+
+**Second way:** angles 9 + sizes at PQ 5 = 14 ✓.
+
+**What does the program do?** After each step: calculates Q of the PV buses; beyond the limit: fix Q, free V; if later V rises above its set value: back to PV.
+
+**Voltage-controlled load bus:** SVC, STATCOM, synchronous condenser, tap changer.
+
+**Physical story:** excitation at its maximum: the voltage falls: next generator is overloaded with Q: chain: voltage collapse: blackout history (2003, 2012 partly).
+
+**Lower limit** (under-excited at night) works likewise.
+
+**Table to know:** slack: V, δ given; PV: P, V; PQ: P, Q.
 :::remember **PV at its Q limit → PQ: one equation more.**
 ```
 
@@ -10999,6 +11233,22 @@ $P_{12} = 0.1109 \div 0.1 = 1.109;\ P_{13} = 0.1382 \div 0.2 = 0.691;\ P_{23} = 
 :::step Check bus 3: power in
 $0.691 + 0.109 = 0.800$ ✓
 :::answer $\ans{P_{12} = 1.109,\ P_{13} = 0.691,\ P_{23} = 0.109\ \text{pu; slack supplies 1.8 pu}}$
+:::more **A map with straight roads only:** wrong in details, right in the large.
+
+**Wrong turns**
+- Loads positive: angles positive.
+- Slack row included: singular matrix.
+- Angle in degrees in the flows.
+
+**Checks:** slack gives 1.109 + 0.691 = 1.8 ✓; bus 2: 1.109 − 0.109 = 1.0 ✓; bus 3: 0.691 + 0.109 = 0.8 ✓.
+
+**What is thrown away?** R = 0 (no losses), |V| = 1, sin δ = δ: error a few per cent in P; nothing about Q and V.
+
+**What is it good for?** Contingency lists: 1000 outages in seconds; electricity markets (prices at nodes): India''s exchange uses such a model for transfer limits.
+
+**If line 1-2 trips:** all 1.8 by 1-3, 1.0 on to bus 2: superposition does not hold for changed networks, but with fixed network the flows are linear in the loads ✓: doubling the loads doubles all.
+
+**Limit 1.0 on line 1-2?** exceeded: re-dispatch: next chapter.
 :::remember **P = Bδ, flow = (δ_i − δ_k)/X.** Angles in radians.
 ```
 
@@ -11215,6 +11465,22 @@ $P_1 = 120$ MW, $P_2 = 80$ MW
 :::step λ from either unit
 $2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
 :::answer $\ans{P_1 = 120\ \text{MW},\ P_2 = 80\ \text{MW},\ \lambda = 3.2\ \text{Rs/MWh}}$
+:::more **Two shops, prices rising with each kilo sold:** you go to and fro until both ask the same.
+
+**Wrong turns**
+- 100 : 100.
+- All to unit 2, "as 1.6 < 2.0": at 40 MW it already costs 2.4.
+- Average cost instead of incremental.
+
+**What would equal sharing cost more?** From 120/80 to 100/100: ½ · (0.01 + 0.02) · 20² = 6 Rs/h: tiny: near the optimum the curve is flat: so ±5% does not matter; far away it does.
+
+**Check of the direction:** at 100/100: λ₁ = 3.0, λ₂ = 3.6: shift from 2 to 1 ✓.
+
+**Cost function:** C₁ = 2P + 0.005P² + a: IC is its slope: ½ enters: trap when C is given: 0.01P², IC = 0.02P.
+
+**λ = 3.2** is the price of the next MWh: market price.
+
+**Proof** with Lagrange: ∂/∂P(C₁ + C₂ − λ(P₁ + P₂ − 200)) = 0 ✓.
 :::remember **Equal IC.** Not equal power.
 ```
 
@@ -11234,6 +11500,21 @@ $0.6P_1 = 96$
 :::step Solve
 $P_1 = 160$ MW, $P_2 = 100$ MW
 :::answer $\ans{160\ \text{MW and}\ 100\ \text{MW}\ (\lambda = 72)}$
+:::more **Two equations, two unknowns, one minute.**
+
+**Wrong turns**
+- Slopes exchanged: the flatter unit must get more.
+- Δb = 40 − 32 = +8 for unit 1: the dearer start gets **less**: (−8 + 104)/0.6 = 160 ✓.
+
+**λ:** 40 + 32 = 72; 32 + 40 = 72 ✓ always check: finds all slips.
+
+**λ directly:** λ = (P_D + Σb/c)/(Σ1/c) = (260 + 200 + 80)/(5 + 2.5) = 540/7.5 = 72 ✓: for three or more units the best way: then P_i = (λ − b_i)/c_i.
+
+**For small load:** 40 MW: unit 2 alone would cost 48 at the margin; at P₂ = 20 its price is already 40: from there both share: P₁ = 13.3, P₂ = 26.7, λ = 42.7 ✓.
+
+**Start of unit 1:** only when λ > 40.
+
+**Costs:** ∫IC: C₁ = 40 · 160 + 0.1 · 160² = 8960; C₂ = 5200: Rs/h plus fixed.
 :::remember **P₁ = (Δb + c₂P_D)/(c₁ + c₂), with the slopes c.** Check λ.
 ```
 
@@ -11259,6 +11540,24 @@ $\Delta\lambda = 0.2$, so λ goes 3.2 → 3.4
 :::step Shares
 $\Delta P_1 = 0.2 \div 0.01 = 20$ MW; $\Delta P_2 = 0.2 \div 0.02 = 10$ MW
 :::answer $\ans{\text{unit 1 takes 20 MW, unit 2 takes 10 MW}}$
+:::more **The gentle slope takes the extra crowd.**
+
+**Wrong turns**
+- 15 each.
+- 10 and 20: turned round.
+- In the ratio of present loads: 18 : 12.
+
+**Like parallel resistors:** current goes as 1/R; λ as the voltage: P_i = Δλ/c_i ✓ the same picture: Δλ = 30/(100 + 50).
+
+**Participation factors:** ⅔ and ⅓: control rooms use them each few seconds.
+
+**And governors?** Droop shares in the same way: ΔP ∝ 1/R: but there the frequency plays the part of λ.
+
+**Cost of the extra 30 MW:** mean λ 3.3 × 30 = 99 Rs/h.
+
+**If unit 1 has only 10 MW left:** it takes 10, unit 2 the other 20: λ₂ = 3.6: next example.
+
+**Test:** 140/90: λ₁ = 3.4, λ₂ = 3.4 ✓.
 :::remember **Shares go as 1/slope.**
 ```
 
@@ -11278,6 +11577,24 @@ $P_2 = 200 - 110 = 90$ MW
 :::step ICs now
 $\lambda_1 = 2.0 + 1.1 = 3.1;\ \lambda_2 = 1.6 + 1.8 = 3.4$
 :::answer $\ans{P_1 = 110,\ P_2 = 90\ \text{MW; the ICs are no longer equal}}$
+:::more **The best player may play only half the match.**
+
+**Wrong turns**
+- 120/80 kept.
+- Load reduced.
+- λ of the system 3.1: it is 3.4: the next MW comes from unit 2 ✓.
+
+**Rule (Kuhn-Tucker):** at upper limit: IC_i ≤ λ ✓ (3.1 < 3.4): would like more; at lower limit: IC_i ≥ λ. If the inequality is the wrong way, the unit must be freed again.
+
+**Extra cost through the limit:** ½ · 0.03 · 10² = 1.5 Rs/h.
+
+**Value of one more MW of capacity:** 0.3 Rs/MWh: "shadow price".
+
+**Several units:** fix the worst offender, solve the others for the rest, check again.
+
+**Lower limits** matter too: a coal unit cannot go below 40 to 55%.
+
+**GATE:** often P_max is slipped into the text and forgotten: after each solution compare with the limits.
 :::remember **At a limit: fix it, solve for the others.**
 ```
 
@@ -11325,6 +11642,24 @@ $500 + 65.2 - 4.25 = 561$ MW
 :::step Check: $L_2 = 1/(1 - 0.130)$, $IC_2 = 22.6$
 $22.6 \times 1.15 = 26.0$ ✓
 :::answer $\ans{P_1 = 500,\ P_2 = 65.2,\ P_L = 4.25,\ P_D \approx 561\ \text{MW}}$
+:::more **Milk from a far farm:** some is spilled on the way: so each litre that arrives costs more.
+
+**Wrong turns**
+- Derivative 0.001P₂: it is 0.002P₂.
+- P₂ = 6/0.04 = 150: loss ignored.
+- Load = 565.
+
+**How much is the far one punished?** 150 → 65 MW: a big step, though the losses are only 0.75% of the total: since the **incremental** loss is 13%: derivative counts, not average.
+
+**Losses always ½ of incremental × P** for squares ✓ 0.13 · 65.2/2 = 4.25.
+
+**General loss formula:** B-coefficients: P_L = ΣΣP_iB_ijP_j.
+
+**Plant beside the load:** L = 1 ✓; a plant whose generation reduces losses (at the end of a weak line) has L < 1: gets preferred.
+
+**In the market:** λ differs from node to node: "locational price".
+
+**If λ were 25:** P₁ = 450, P₂ = 5/0.09 = 55.6.
 :::remember **IC·L = λ, L = 1/(1 − ∂P_L/∂P).**
 ```
 

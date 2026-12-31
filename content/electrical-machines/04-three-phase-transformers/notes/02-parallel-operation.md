@@ -67,6 +67,24 @@ $0.05 + 0.05 = 0.1\ \Omega$
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $10 \div 0.1 = 100$ A
 :::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
+:::more **Two lakes at different heights joined by a short pipe:** water runs, although nobody drinks.
+
+**Wrong turns**
+- 10/0.05 = 200.
+- 435 V as cause.
+- "No load, so no current".
+
+**Bus voltage:** 440 − 100 × 0.05 = 435 ✓ the middle.
+
+**How large is it relative?** On a 100 kVA, 440 V unit (227 A): 44%: eats nearly half of the capacity.
+
+**Direction:** out of the higher one, into the lower one; under load the higher one carries more.
+
+**Nature:** Z is mostly X: the current is nearly pure reactive (for equal phase): loads the windings, no kW except I²R.
+
+**Reason in practice:** taps in different positions: one step 2.5%: therefore tap changers of parallel units are locked together (master-follower).
+
+**With 5% taps apart:** 22 V: 220 A: full rated current for nothing.
 :::remember **I_c = ΔE/(Z₁ + Z₂).**
 ```
 
@@ -80,6 +98,24 @@ $0.04 + 0.06 = 0.10$ pu
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $0.01 \div 0.10 = 0.1$ pu
 :::answer $\ans{I_c = 10\ \%\ \text{of full-load current}}$. A 1 % ratio error costs 10 % of the rating. Rule of thumb: the percentage circulating current is the ratio error divided by the sum of the per-unit impedances.
+:::more **A small lie in the voltage, a big one in the current.**
+
+**Wrong turns**
+- 1%.
+- 0.01 × 0.1.
+- 0.01/0.04 = 25%.
+
+**Different ratings?** First to a common base: 6% on 500 kVA is 12% on 1000.
+
+**Loss:** both at 10% of rated current: 1% of the copper loss: harmless; under full load: ±10%: one is at 110 (if in phase), really √(1 + 0.1² + 2 · 0.1 · sin φ): at pf 0.8: 106%.
+
+**Rule limit in standards:** ratio tolerance ±0.5%: circulating 5% for 10% loop.
+
+**Larger impedance** makes parallel work more tolerant: a good side of a "bad" %Z.
+
+**With phase error** instead: 1° = 0.0175 pu: 17% current: active power circles: worse than 1% ratio error.
+
+**Head formula:** ΔV%/(Z₁% + Z₂%) = pu current ✓: 1/10.
 :::remember **1 % error → 10 % current.** Same ratio is a must.
 ```
 
@@ -108,6 +144,29 @@ $0.06 + 0.06 = 0.12$ pu
 :::step $\fx{I_c = |E_1 - E_2|/(Z_1 + Z_2)}$
 $1 \div 0.12 = 8.33$ pu
 :::answer $\ans{I_c \approx 8.3 \times \text{full-load current}}$: a short circuit in all but name. The protection would trip at once.
+:::more **Two dancers holding hands while one is a sixth of a turn ahead.**
+
+**Wrong turns**
+- "Same voltage, so fine".
+- 30° taken: 2 sin 15° = 0.518: 4.3 pu: for Yd1 with Yy0: also forbidden.
+- 1/0.06.
+
+**Table**
+
+| angle between | ΔE | current at 6% each |
+|---|---|---|
+| 30° | 0.52 | 4.3 |
+| 60° | 1.0 | 8.3 |
+| 120° | 1.73 | 14.4 |
+| 180° | 2.0 | 16.7 |
+
+**Compare the terminal short circuit:** 1/0.06 = 16.7 pu ✓ equal to 180°.
+
+**Before joining** one measures between the terminals to be joined with a voltmeter: must read 0: here it would show the full line voltage: "phasing out".
+
+**Can Yd1 and Yd11 be made to work together?** Yes: exchange two phases on the HV **and** the matching two on the LV of one: Yd1 becomes Yd11 ✓: favourite question.
+
+**Four must-conditions:** same ratio, polarity, phase order, vector group; wish: same %Z, same X/R.
 :::remember **2E sin(θ/2). Never mix clock groups 1 and 11.**
 ```
 
@@ -156,6 +215,23 @@ $600 \times 0.4 = 240$ kVA
 :::step How loaded is each?
 $360 \div 500 = 72\ \%$; $\ 240 \div 300 = 80\ \%$
 :::answer $\ans{S_1 = 360\ \text{kVA},\ S_2 = 240\ \text{kVA}}$. Neither is overloaded. Check: $360 + 240 = 600$ ✓. Notice the **lower-reactance** unit takes more, and the two are not equally loaded (72 % and 80 %), so their per-unit impedances are not equal.
+:::more **Two roads into town:** three lanes and two lanes: cars split 3 : 2.
+
+**Wrong turns**
+- By ratings: 375 : 225.
+- S₁ = S·X₁/ΣX: own instead of the other's.
+
+**In pu:** Z_b = 400²/500k = 0.32: 6.25%; 400²/300k = 0.533: 5.625% ✓ different: smaller pu → higher loaded (80%) ✓.
+
+**Greatest load:** unit 2 full first at 300/0.4 = 750 kVA; ideal would be 800.
+
+**Current:** 600k/400 = 1500 A: 900 and 600; drop: 900 × 0.02 = 18 V = 600 × 0.03 ✓ same drop: this is the law behind it: equal voltages at both ends.
+
+**Ohms allowed?** Only since both are referred to the same side.
+
+**With resistances:** complex division: example 8.
+
+**If a third one of 0.06 Ω** joins: conductances 50, 33.3, 16.7: shares ½, ⅓, 1/6.
 :::remember **Own share = the other's X over the sum.**
 ```
 
@@ -171,6 +247,23 @@ $720 \times 2 \div 3 = 480$ kVA
 :::step $S_2$.
 $720 \times 1 \div 3 = 240$ kVA
 :::answer $\ans{480\ \text{kVA and } 240\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
+:::more **Two workers of different strength who tire equally:** each at 80%.
+
+**Wrong turns**
+- 360 each: "equal impedance".
+- In ohms they are not equal: the smaller unit has twice the ohms ✓: that is why it takes half.
+
+**Maximum:** 900 kVA: both full together: the ideal.
+
+**Why do makers standardise %Z?** 4 to 5% for distribution, 10 to 15% for power units: so that any two may be put side by side.
+
+**Tolerance:** ±10% of the %Z: small differences are accepted.
+
+**Loss thinking:** at which load should one be switched off? When the saved iron loss exceeds the added copper loss: e.g. two equal units: at S < S_r·√(2P_i/P_cu).
+
+**Quick answers:** share = load × own rating/total rating: only with equal pu.
+
+**If X/R differ slightly:** the currents add as arrows: total capacity a little under 900.
 :::remember **Same pu Z: share by rating.** Ideal.
 ```
 
@@ -189,6 +282,24 @@ $900 \times 4 \div 10 = 360$ kVA
 $S_{max} \times 0.6 = 500$
 $S_{max} = 500 \div 0.6 = 833$ kVA
 :::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. The pair can carry only $\ans{833\ \text{kVA}}$, not their combined 1000 kVA, without overloading unit 1.
+:::more **The eager worker gets overloaded first.**
+
+**Wrong turns**
+- S₁ = 900 × 4/10.
+- Max = 1000.
+- Limit by the 6% unit: 500/0.4 = 1250: larger: not the one that binds.
+
+**Rule:** the unit with the **smallest pu impedance** is the one that sets the limit ✓ for any ratings.
+
+**S_max quickly:** 500 × (1 + 4/6) = 833 ✓.
+
+**Remedy:** a small reactor in series with unit 1: +2%: equal sharing: 1000; or accept 8% overload for a few hours (oil is slow).
+
+**Voltage drop** at S_max: 4% × (sin-part).
+
+**Fault level:** both together: 500/0.04 + 500/0.06 = 20.8 MVA: parallel operation raises the short-circuit level: breakers must bear it: reason for running with open bus coupler.
+
+**Ohmic equal?** Same rating: pu and ohms in the same ratio.
 :::remember **S_max: when the weaker-Z unit is full.**
 ```
 
@@ -212,6 +323,23 @@ $738.5 \div 1000 = 74\ \%$; $\ 461.5 \div 500 = 92\ \%$
 :::step Unit 2 (the more heavily loaded one) hits 500 kVA first. It always takes 12500/32500 of the total.
 $S_{max} = 500 \times 32500 \div 12500 = 1300$ kVA
 :::answer $\ans{S_1 \approx 738.5\ \text{kVA},\ S_2 \approx 461.5\ \text{kVA};\ S_{max} = 1300\ \text{kVA}}$ (out of 1500 kVA installed). Sense check: the smaller unit has the lower % impedance, so it is the one pushed harder.
+:::more **Give each a weight = how easily × how big,** then share like a cake.
+
+**Wrong turns**
+- 5% and 4% used without base: 533 : 667.
+- Unit 1 as limit, "as it carries more kVA".
+
+**On one base** (1000 kVA): 5% and 8%: shares 8/13 and 5/13 ✓ 738.5, 461.5: the usual textbook way: same.
+
+**Weights = short-circuit MVA** 20 and 12.5 ✓: "load shares go as fault levels": a beautiful sentence to remember.
+
+**S_max = 1300** of 1500: 87% usable.
+
+**Check the pu loading ratio:** 0.7385/0.923 = 0.8 = 4%/5% ✓: loadings are inverse to pu impedances.
+
+**What if ratios differ too?** Add circulating current: example 9.
+
+**In stations** one asks for new units with the same or a slightly **higher** %Z than the bigger old one: then the big one fills first: better use.
 :::remember **Weight = S_rated/Z_pu.** The smaller Z_pu fills first.
 ```
 
@@ -256,6 +384,20 @@ $P_1 = 377.1 \times \cos 45.0° = 377.1 \times 0.7071 = 266.7$ kW
 $P_2 = 430.0 \times \cos 29.75° = 430.0 \times 0.8682 = 373.3$ kW
 :::answer $\ans{S_1 = 377.1\ \text{kVA at pf 0.707},\ S_2 = 430.0\ \text{kVA at pf 0.868}}$.
 Check: $266.7 + 373.3 = 640$ kW $= 800 \times 0.8$ ✓. But $377.1 + 430.0 = 807.1$ kVA, more than the 800 kVA load: the mismatch in X/R wastes 7 kVA of capacity.
+:::more **Two rowers pulling with slightly different rhythm:** together a bit less than the sum of their pulls.
+
+**Wrong turns**
+- Shares by sizes only: 374/426 without angles: near.
+- S₁ with Z₁ on top.
+- kW and kVA added straight: 377 + 430 = 807 > 800 ✓ must be a bit more.
+
+**Unit 2:** 5.099/9.487 = 0.5375: 430 kVA at −36.87 + 7.12 = −29.75°: pf 0.868; unit 1: pf 0.707: kW 266.7 + 373.3 = 640 ✓; kVAr 266.7 + 213.3 = 480 ✓.
+
+**Who gets the kW?** The unit with less reactance (more R) takes more kW: similar to a generator with less X.
+
+**How bad is it?** Extra 7 kVA of 800: under 1%: X/R of 5 and 2 is a great difference, still harmless: so "same X/R" is only a wish, not a must.
+
+**Head check:** the angles of S₁ and S₂ differ by angle(Z₂) − angle(Z₁) = −15.3° ✓.
 :::remember **Unlike X/R: the kVA add to more than the load.**
 ```
 
@@ -296,6 +438,26 @@ $|I_1| = \sqrt{80^2 + 70^2} = \sqrt{11300} = 106.3$ A
 $80 - j60 + j10 = 80 - j50$
 $|I_2| = \sqrt{80^2 + 50^2} = \sqrt{8900} = 94.3$ A
 :::answer $\ans{|I_1| \approx 106.3\ \text{A},\ |I_2| \approx 94.3\ \text{A}}$. Without the 10 V mismatch each would carry 100 A. The circulating current is purely reactive here (the loop is a pure reactance), so it adds to the reactive part of one unit's current and takes it from the other's.
+:::more **Two people carry a table evenly, and besides one pushes the other.**
+
+**Wrong turns**
+- Circulating current added as number: 110 and 90.
+- 10/0.5 = 20.
+- Real instead of −j.
+
+**By node equation:** bus voltage V: (E₁ − V)/j0.5 + (E₂ − V)/j0.5 = I ✓ same result: superposition is quicker.
+
+**Without the load:** ±10 A only.
+
+**At pf 1:** 100 − j10: 100.5 both sizes equal: the circulating reactive current hardly matters: the lower pf, the worse.
+
+**Which one is hotter?** Unit 1: (106.3/100)² = +13% loss.
+
+**Cure:** put the taps equal; or if desired: use it on purpose: to shift VArs between two units.
+
+**Sum check:** 80 − j70 + 80 − j50 = 160 − j120 ✓.
+
+**With 100 V difference** (as a mistake of a tap position in HV): 100 A more: dangerous.
 :::remember **I₁ = share + I_c, I₂ = share − I_c.**
 ```
 

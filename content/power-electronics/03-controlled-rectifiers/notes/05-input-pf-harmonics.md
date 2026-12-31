@@ -34,6 +34,23 @@ $\cos60° = 0.5$ (lagging)
 $0.894\times0.5 = 0.447$
 :::answer
 **0.45 lag.** 0.5 is only the displacement factor.
+:::more **A late guest who also brings strangers:** both spoil the party.
+
+**Wrong turns**
+- 0.5.
+- rms of v's harmonics looked for: none.
+- 10/(10 + 4 + 3).
+- Peaks 10√2? "10 sin": peak 10 ✓ the root cancels.
+
+**Direct:** P = 230 · (10/√2) · 0.5 = 813 W; S = 230 · (11.18/√2) = 1818: 0.447 ✓.
+
+**THD:** 5/10 = 50%: 1/√1.25 = 0.894 ✓: pf = cos φ₁/√(1 + THD²): the other form.
+
+**Lagging?** From the fundamental.
+
+**What can a capacitor repair?** Only the 60°: up to 0.894; harmonics even get worse (resonance): for the rest one needs a filter.
+
+**√125 = 11.18** and 0.894, 0.447: well-known neighbours of √5.
 :::remember **pf = (I₁/I)·cos φ₁.**
 ```
 
@@ -49,6 +66,24 @@ $\dfrac{10}{\sqrt{100 + 4 + 1}} = 0.976$
 $\cos30° = 0.866$
 :::answer
 **0.845.** The phase angles of the 3rd and 5th harmonics do not matter.
+:::more **Same recipe, less salt.**
+
+**Wrong turns**
+- 0.866.
+- Signs + π/6 of the third put in.
+- 300 needed.
+
+**P** = ½ · 300 · 10 · 0.866 = 1299 W: ½ since peaks ✓.
+
+**THD** = √5/10 = 22.4%.
+
+**In a table:** THD 10%: 0.995; 20%: 0.98; 30%: 0.958; 48%: 0.90; 100%: 0.707: distortion hurts the pf only when it is large; displacement hurts at once.
+
+**Which device is like this?** Three-phase bridge with overlap.
+
+**A cheap meter** measures cos φ₁ (0.866), an energy analyser 0.845: two "power factors": the bill in India uses kWh/kVAh: depends on the meter's method.
+
+**Head:** 10/10.25 ✓ 0.976.
 :::remember **I = √(I₁² + I₃² + I₅²).**
 ```
 
@@ -64,6 +99,24 @@ the fundamental is in phase: $\cos0 = 1$
 $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 :::answer
 **0.80.** "In phase" does not mean unity power factor when harmonics flow.
+:::more **In step, but with a noisy crowd behind.**
+
+**Wrong turns**
+- 1.
+- 12/21.
+- 0.64: squared: power share.
+
+**3-4-5** ✓.
+
+**P** = ½ · 325 · 12 = 1950 W.
+
+**THD** = 75%: a computer power supply without PFC: exactly such a current: narrow pulses at the peak.
+
+**In a three-phase office:** the third harmonics of three phases add in the neutral: 3 × 9/√2 = 19 A against 10.6 A per phase (rms): neutral hotter than the phases: burnt neutrals in the 1990s: a real story.
+
+**Remedy:** active PFC (boost converter): THD < 5%.
+
+**"Load power factor"** is always P/S ✓.
 :::remember **In phase is not yet pf 1.**
 ```
 
@@ -81,6 +134,24 @@ $\dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$
 $P = 100\times10\times\cos60° = 500$ W
 :::answer
 **(i) 0.44; (ii) 500 W.** The 3rd and 5th harmonic currents carry no power, because the voltage has no 3rd or 5th harmonic.
+:::more **Different tunes earn no money together.**
+
+**Wrong turns**
+- P = V·I·pf with I₁: right only as VI₁cos φ₁ or VI·pf: 100 × 11.36 × 0.44 = 500 ✓ both.
+- Harmonic powers added.
+- V = 141.
+
+**Q₁** = 866 VAr; distortion power D = √(1136² − 500² − 866²) = 539 VA: S² = P² + Q² + D²: three-dimensional box: theory question.
+
+**If the voltage also had 5th harmonic** 10 V: adds 10 × 2 × cos(their angle).
+
+**Loss in the line:** ∝ 129 instead of 100: +29% for no benefit.
+
+**THD** = √29/10 = 53.9%.
+
+**NAT tip:** give 0.44 and 500: keep more digits inside.
+
+**Resistance of the wires** at 250 Hz a bit higher: skin.
 :::remember **P = V·I₁·cos φ₁.**
 ```
 
@@ -113,6 +184,22 @@ $\cos30° = 0.866$
 $0.9\times0.866 = 0.78$
 :::answer
 **0.78.** 0.87 is only $\cos\alpha$ and 0.9 only the distortion factor; the 230 V and 10 A are not needed.
+:::more **Two brakes: shape 0.9 and delay.**
+
+**Wrong turns**
+- 0.87; 0.9.
+- cos 15°: that is the semi-converter's displacement.
+- 230, 10 used.
+
+**Semi at 30°:** I₁ = 0.9I cos 15°, I = I√(150/180): pf = 0.9 · 0.966²/0.913 = 0.92: better ✓: usual comparison: 0.78 against 0.92.
+
+**Three-phase full:** 0.955 cos α = 0.827.
+
+**At α = 60°:** 0.45: slow-running dc drives are a plague for the network.
+
+**By power:** V₀ = 207 · 0.866 = 179 V × 10 = 1793/2300 = 0.78 ✓.
+
+**For all full converters:** pf ∝ V_dc: half voltage, half pf: easy to keep.
 :::remember **Full converter: 0.9 cos α.**
 ```
 
@@ -130,6 +217,24 @@ $230\times10 = 2300$ VA
 $1800/2300 = 0.783$
 :::answer
 **0.78.** The same as $0.9\cos\alpha$ with $\cos\alpha = 180/207 = 0.870$.
+:::more **What comes out must have gone in:** no need to look inside.
+
+**Wrong turns**
+- 180/207 = 0.87.
+- pf = 0.9 only.
+- Losses guessed.
+
+**General and quick:** pf = V_dc/V_s (single-phase, constant I) ✓ 180/230; three-phase: V_dc/(√3 · V_L · 0.816) = V_dc/(1.414V_L).
+
+**With overlap** the method holds, if V_dc is the true one (and the rms slightly smaller).
+
+**With semi-converter:** I_s = I_d√(1 − α/π): V_dc/V_s/√(1 − α/π).
+
+**For a battery load, no L:** power = E·I_avg + R·I_rms².
+
+**α** = 29.6°.
+
+**This way is safer** than memorised pf formulas: P is always known on the dc side, S needs only one rms.
 :::remember **pf = V_dcI_dc/(V_sI_dc).**
 ```
 
@@ -164,6 +269,24 @@ $0.9003\times20\times\cos15°$
 $18.006\times0.9659 = 17.39$ A
 :::answer
 **17.39 A.** Using $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+:::more **A shorter plank makes a smaller wave.**
+
+**Wrong turns**
+- 15.59.
+- 20 × √(150/180) = 18.26: total rms.
+- cos 30/2 mistaken.
+
+**From Fourier:** block of width 180° − α: b₁ = (4I/π) sin(width/2) = (4I/π) cos(α/2) ✓ one formula for all blocks: 120°: sin 60° ✓ 0.78.
+
+**Shift of the fundamental:** centre of the block at 105° instead of 90: α/2 = 15° lag ✓.
+
+**Third harmonic:** (4I/3π)|cos(45°)|: 0.3 · 20 · 0.707 = 4.2 A; vanishes at α = 60° ✓.
+
+**DF** = 17.39/18.26 = 0.952: better than full's 0.9.
+
+**pf** = 0.952 × 0.966 = 0.92 ✓.
+
+**At 90°:** 12.7 A.
 :::remember **0.9I cos(α/2).**
 ```
 
@@ -177,6 +300,26 @@ Amplitude (peak) of the fundamental of the source current.
 $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 :::answer
 **17.64 A.** The rms value would be 12.48 A; read "amplitude" as peak.
+:::more **Summit or mean height?** Ask what "amplitude" means.
+
+**Wrong turns**
+- 12.48.
+- 15 × 0.9239.
+- 13.5 · cos 45.
+
+**19.1 A** would be at α = 0: larger than 15: the first sine sticks out ✓ 1.27.
+
+**Words:** amplitude = peak; effective = rms; "magnitude" → look at the options.
+
+**In options** both 17.64 and 12.48 stand.
+
+**5th harmonic amplitude:** (4 · 15/5π)|cos(112.5°)| = 1.46 A; 3rd: 6.37 · |cos 67.5°| = 2.44.
+
+**Displacement:** cos 22.5° = 0.924.
+
+**rms total:** 15√(135/180) = 13 A: DF 0.96.
+
+**Best angle for the 3rd to vanish:** 60°; 5th: 36°, 108°.
 :::remember **4I/π · cos(α/2).**
 ```
 
@@ -194,6 +337,32 @@ $I = I_d\sqrt{(180 - 60)/180} = 0.8165I_d$
 $0.7797/0.8165 = 0.955$
 :::answer
 **0.955.** (At $60°$ the block is $120°$ wide, the same shape as a 3-phase line current, which also gives $3/\pi = 0.955$.)
+:::more **A block cut to 120° has lost its third voice:** nearly a sine.
+
+**Wrong turns**
+- 0.9: full converter.
+- 0.866: displacement.
+- 0.78: relative to I_d.
+
+**THD:** 31% ✓ √(1/0.955² − 1).
+
+**pf** = 0.955 × cos 30° = 0.827: equal to a three-phase bridge at α = 30° ✓.
+
+**DF against α:**
+
+| α | DF |
+|---|---|
+| 0 | 0.900 |
+| 30° | 0.952 |
+| 47° | about 0.96 (best) |
+| 60° | 0.955 |
+| 90° | 0.900 |
+
+**So the semi-converter's shape is best near 47°.**
+
+**What is left at 60°?** 5, 7, 11, 13.
+
+**Connection of chapters:** single-phase inverter with 120° pulses: same block, same numbers.
 :::remember **3/π = 0.955.**
 ```
 
@@ -225,6 +394,24 @@ $I = 0.816\times10 = 8.16$ A
 $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 :::answer
 **31 % and 7.8 A.** $\alpha$ does not change either: it only shifts the current.
+:::more **The same coat, only worn later.**
+
+**Wrong turns**
+- 0.78 × cos 30°.
+- THD 48%: single-phase.
+- 2.42/8.16 = 29.6%: divide by the fundamental, not by the total.
+
+**Harmonics:** I₅ = 1.56, I₇ = 1.11, I₁₁ = 0.71 A: = 7.8/n ✓ √(sum) about 2.4.
+
+**What does α change?** Only displacement (cos 30°) and V_dc.
+
+**pf** = 0.955 × 0.866 = 0.827.
+
+**With filter for 5th and 7th:** remaining: √(2.42² − 1.56² − 1.11²) = 1.48 A: 19%; 12-pulse: 15%; 24-pulse: 7.6%.
+
+**Limits:** IEEE 519: 5 to 20% depending on the strength of the network.
+
+**Remember four numbers:** 0.816, 0.78, 0.955, 31%.
 :::remember **0.78I, THD 31 %.**
 ```
 
@@ -240,6 +427,26 @@ Lowest harmonic in the ac input current.
 $5\times50 = 250$ Hz
 :::answer
 **250 Hz.** 300 Hz is the lowest ripple in the **output voltage**, not in the input current.
+:::more **A six-step dance tolerates no waltz (3).**
+
+**Wrong turns**
+- 150: 3rd: cancels: 120° blocks have none.
+- 300.
+- 100.
+
+**Sequence:** 5th: negative (runs backward), 7th: positive: both meet in the rotor frame of a generator as 6th: rotor heating.
+
+**p-pulse in general:** current pk ± 1, voltage pk.
+
+**Sizes:** 20%, 14%, 9%, 8%.
+
+**When would the 3rd or 2nd appear?** Unequal firing, unbalanced mains, overlap differences: sign of a fault.
+
+**Filter tuned** to 250 Hz (slightly below: 235), 350, high-pass for the rest: HVDC station.
+
+**In Hz at 60 Hz mains:** 300.
+
+**12-pulse:** 550 Hz.
 :::remember **Current: 6k ± 1. Voltage: 6k.**
 ```
 
@@ -261,6 +468,24 @@ steps of $\tfrac13$ and $\tfrac23$ p.u., six steps per cycle
 multiply by $K$: steps of $K/3$ and $2K/3$
 :::answer
 **A stepped wave with levels K/3 and 2K/3** (positive $K/3$, $2K/3$, $K/3$ in one half and the same negative in the other). A plain $120°$ block of $2K/3$ would be the line current with no delta winding.
+:::more **A crowd let in by two staircases arrives in a gentler flow.**
+
+**Wrong turns**
+- 120° block.
+- K/√3.
+- Levels K and K/2.
+
+**Where do ⅓ and ⅔ come from?** Between two terminals of the delta: one winding directly, two others in series: currents 2 : 1 ✓.
+
+**rms:** √[(4 · (1/3)² + 2 · (2/3)²)/6] = √(12/54) = 0.471 (× K): line 0.816/√3 = 0.471 ✓ good check.
+
+**THD the same 31%:** only phases of the 5th and 7th are turned by 180°: shape different, spectrum sizes equal ✓ surprising.
+
+**Together with a star-star bridge:** 5th and 7th cancel: 12-pulse: THD 15%.
+
+**α** only shifts.
+
+**Same wave as** the phase voltage of a 180° inverter: ⅓, ⅔, ⅓ ✓: one picture for two chapters.
 :::remember **Steps nearer to a sine: 12 pulses with a second bridge.**
 ```
 

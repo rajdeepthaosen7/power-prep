@@ -4352,6 +4352,22 @@ $H = 10/0.314 = 31.8$ A/m
 :::step In air multiply by $\mu_0$.
 $B = 4\pi\times10^{-7}\times31.8 = 4\times10^{-5}$ T
 :::answer $\ans{H = 31.8\ \text{A/m},\quad B = 40\ \mu\text{T}}$, about as strong as the field of the earth
+:::more **Butter on a ring of bread:** the same amount, spread over a longer ring, gets thinner.
+
+**Wrong turns**
+- Area of the circle: πρ²: 1/ρ² is the law for a **point** charge or a short piece.
+- 5 put in for metres.
+- H given in tesla.
+
+**Head form:** B in µT = 0.2 × I/ρ: 0.2 × 10/0.05 = 40 ✓. For 1000 A at 10 m: 20 µT: under a big power line: half the earth''s field; limit for the public 100 µT.
+
+**Inside the wire** (radius a): grows evenly from 0: H = Iρ/2πa²; greatest at the surface.
+
+**Is direction clear?** Right hand: thumb = current, fingers = field.
+
+**Finite wire** seen under ±45°: 0.707 of it.
+
+**In iron with μ_r = 1000** around the wire: H the same, B a thousand times: 40 mT: current transformer: a ring core around the bar.
 :::remember **In air: $B = \dfrac{2\times10^{-7}I}{\rho}$.** No π and no calculator needed.
 ```
 
@@ -4369,6 +4385,27 @@ $10^{-7}/0.866 = 1.155\times10^{-7}$ T
 :::step Six sides.
 $6\times1.155\times10^{-7} = 6.93\times10^{-7}$
 :::answer $\ans{B = 0.69\ \mu\text{T}}$
+:::more **Six lamps around a table, all shining to the middle:** add six equal shares.
+
+**Wrong turns**
+- Distance 1 m (to the corner) instead of 0.866 to the side.
+- 1 A long-wire formula six times: 2 × 10⁻⁷/0.866 × 6 = 1.39: double: the sides are finite: factor sin 30° = ½.
+- π put in twice.
+
+**Other shapes, side a, I**
+
+| shape | B at the centre |
+|---|---|
+| square | 2√2 µ₀I/πa |
+| triangle | 9µ₀I/2πa |
+| hexagon | √3 µ₀I/πa |
+| circle radius R | µ₀I/2R |
+
+**Check with a circle:** radius between 0.866 and 1: 0.628 to 0.726 µT: 0.693 lies in between ✓: the best quick test.
+
+**With more and more sides** the formula becomes the circle''s: n sin(π/n) → π.
+
+**N turns:** times N: a coil for a compass (tangent galvanometer).
 :::remember **For any regular polygon: $n$ sides, half angle $180^\circ/n$, $B = n\cdot\dfrac{\mu_0I}{4\pi\rho}\cdot2\sin\dfrac{180^\circ}{n}$.** For a square the half angle is 45°.
 ```
 
@@ -4401,6 +4438,22 @@ $5/(2\pi\times0.05) = 15.9$ A/m
 :::step Double it.
 $31.8$ A/m
 :::answer $\ans{H = 31.8\ \text{A/m}}$. With the same direction it would be 0.
+:::more **Two people walk past you on both sides in opposite directions:** you are turned the same way by both.
+
+**Wrong turns**
+- 0: this belongs to equal directions.
+- d = 0.1 as distance of each.
+- 5/(2π × 0.1) × 2 = 15.9.
+
+**Anywhere on the connecting line** at x from the first: I/2π(1/x + 1/(d − x)): smallest just in the middle! Near the wires it grows.
+
+**Outside, on the same line:** the difference: 1/x − 1/(x + d): falls quickly, as 1/x²: therefore go and return wires close together disturb little: twisted pair: the reason for twisting.
+
+**Force between them:** 2 × 10⁻⁷ × 25/0.1 = 50 µN/m: pushes apart.
+
+**If the currents were 5 and 3 A** opposite: (5 + 3)/(2π × 0.05) = 25.5.
+
+**Flux between the wires** gives the inductance: topic 5: same picture.
 :::remember **Opposite: add in the middle. Same way: cancel.**
 ```
 
@@ -4416,6 +4469,24 @@ $L - \tfrac L2 = \tfrac L2$ and $L + \tfrac L2 = \tfrac{3L}{2}$
 :::step Add the sizes.
 $\dfrac{\mu_0I}{2\pi}\left(\dfrac2L + \dfrac{2}{3L}\right) = \dfrac{\mu_0I}{2\pi}\cdot\dfrac{8}{3L}$
 :::answer $\ans{\vec B = -\dfrac{4\mu_0I}{3\pi L}\,\vec a_z}$
+:::more **Two bonfires on the same side:** you feel both from the same direction, the farther one less.
+
+**Wrong turns**
+- Difference 2/L − 2/3L: as if between.
+- +a_z.
+- Distances L and 2L.
+
+**Test of the direction by hand:** current to −x, point above (y larger): thumb to −x, then the fingers at a point above the wire go to −z ✓ (from +x current they would be +z).
+
+**At y = 0:** both cancel. At y = −L: the same size, +z.
+
+**Numbers:** L = 1 m, I = 1 A: 0.533 µT.
+
+**Far away** (y ≫ L): like one wire with 2I: at y = L that would be 2/L against 8/3L: 25% less: the nearer wire counts more than it "loses" by the farther.
+
+**With opposite currents:** 2/L − 2/3L = 4/3L: half of it.
+
+**GATE''s four options** differ only in the sign and in 4/3 against 2/3: so direction **and** distance must be right.
 :::remember **Direction by $\vec a_{\text{current}}\times\vec a_{\text{to point}}$. It is quicker and safer than turning your hand.**
 ```
 
@@ -4431,6 +4502,22 @@ $2\times10^{-7}\times2/2 = 2\times10^{-7}$, downwards
 :::step Subtract.
 $6\times10^{-7}$ T
 :::answer $\ans{B = 0.6\ \mu\text{T along}\ +z}$
+:::more **Two streets cross; your distance to a street is measured across it.**
+
+**Wrong turns**
+- Distances exchanged: 4/2 and 2/1: 4 − 4 = 0: a striking wrong answer.
+- Added: 1.0.
+- √5 as distance: that is to the crossing.
+
+**Where is B = 0?** 4/y = 2/x: y = 2x: a whole line through the origin: the point (1, 2) lies on it. In the other quadrants: 2nd and 4th both add.
+
+**For other quadrants:** (−2, 1): wire 1: +8; wire 2: a_y × (−a_x) = +a_z: +2: sum 1.0 µT.
+
+**If the point lay above the plane** (z ≠ 0): then vectors with several parts: B₁ has y and z parts.
+
+**Force between crossed wires:** at right angles total force 0, but a torque wants to turn them parallel.
+
+**Quick:** B = 0.2(4/1 − 2/2) = 0.6 µT ✓ head arithmetic.
 :::remember **The distance to the $x$ axis is $y$, not $x$.** The most common slip.
 ```
 
@@ -4591,6 +4678,20 @@ $2xy^2 - 0 = 8$
 :::step The length of the arrow.
 $\sqrt{16 + 64 + 64} = \sqrt{144}$
 :::answer $\ans{|\vec J| = 12\ \text{A/m}^2}$
+:::more **A little paddle wheel in the stream of H:** if it turns, a current goes through there.
+
+**Wrong turns**
+- Point put in first: then all slopes are 0.
+- J_y with the wrong sign: +8 here does not change the size, but in direction questions it does.
+- Divergence instead of curl: 2x + 2x²y + 2x²y²z.
+
+**Order that never fails:** x → y → z → x: J_x takes y, z; J_y takes z, x; J_z takes x, y; first letter differentiates the **last** component: ∂H_z/∂y − ∂H_y/∂z ✓.
+
+**Check of the result:** div J must be 0: ∂(2x²yz²)/∂x + ∂(−2xy²z²)/∂y + ∂(2xy²)/∂z = 4xyz² − 4xyz² + 0 ✓: a wonderful test: always works, as no charge piles up.
+
+**Is this H possible?** div H = 2x + 2x²y + 2x²y²z ≠ 0: in air not a real field: exam fields often are only for calculating.
+
+**1, 2, 2 pattern:** 4, 8, 8 → 12: like 1-2-2-3.
 :::remember **J = curl H. First differentiate, then put in the numbers.**
 ```
 
@@ -4622,6 +4723,24 @@ $I_{\text{enc}} = 2\pi J_ar^5/5$
 :::step Ampère.
 $H\times2\pi r = 2\pi J_ar^5/5$
 :::answer $\ans{\vec H = \dfrac{J_ar^4}{5}\,\vec a_\phi}$
+:::more **Rainfall that gets heavier toward the edge of a round field:** add ring by ring.
+
+**Wrong turns**
+- J·πr² = J_a r³ · πr²: then H = J_a r⁴/2: the inner rings had less.
+- 2π r dr forgotten: r⁴/4.
+- Total current put in: only for r > b.
+
+**Outside:** H = J_a b⁵/(5r); at r = b both b⁴/5 ✓ no jump.
+
+**General for J = J_a rⁿ:** H = J_a r^(n+1)/(n + 2): n = 0: Jr/2 ✓ the well-known even case. One formula for all.
+
+**Skin effect** does this in real life: more current near the surface: then little field inside.
+
+**Average J:** 2J_a b³/5.
+
+**Twin in electrostatics:** ρ = ρ_a rⁿ in a cylinder: E = ρ_a r^(n+1)/((n + 2)ε): the same integral: GATE asks both.
+
+**Energy inside** → internal inductance: smaller than µ₀/8π, as the current sits outside.
 :::remember **Uneven J: $I = \int J\,2\pi r\,dr$.** Check with the curl: $\dfrac1r\dfrac{d(rH)}{dr} = J_ar^3$. Good.
 ```
 
@@ -4658,6 +4777,26 @@ $H = 5/2$
 :::step Direction above the sheet: $\vec a_{\text{current}}\times\vec a_{\text{to point}} = \vec a_x\times\vec a_z$.
 $-\vec a_y$
 :::answer $\ans{H = 2.5\ \text{A/m, along}\ -y}$
+:::more **Rain on an endless plain:** no matter how high you fly, it looks the same.
+
+**Wrong turns**
+- 5.
+- 5/(2π·1): wire formula.
+- Point (1, 1, 1) used for a distance √3.
+
+**Below the sheet:** +a_y: jump of H across the sheet = 5 = K ✓: this is the boundary condition: next topic.
+
+**Two sheets** with +K and −K: between them K, outside 0: this is the ideal solenoid or a strip line: next example.
+
+**Vector formula:** H = ½K × a_n: a_x × a_z = −a_y ✓.
+
+**B here:** 3.14 µT.
+
+**Electrostatic brother:** sheet charge: E = ρ_s/2ε: also without distance.
+
+**How large is "endless"?** The point must be much nearer than the edges.
+
+**In machines** the winding in the slots is treated as such a sheet: "linear current density" A/m: 50,000 A/m in large machines.
 :::remember **Sheet: K/2, no distance in it.**
 ```
 
@@ -4679,6 +4818,22 @@ Two wide strips with go and return current have the inductance $L$ per metre. Th
 :::step $L = \mu_0d/w$, so it goes with $d$.
 half
 :::answer $\ans{L/2}$
+:::more **A narrower corridor lets fewer people stand in it:** the crowd density is the same.
+
+**Wrong turns**
+- 2L.
+- "Field doubles as they are closer": for wide strips H = I/w: does not contain d.
+- L/4.
+
+**Capacitance:** doubled: εw/d: product stays με ✓. Z_c = √(L/C) = 377·d/w: half.
+
+**Numbers:** d = 1 mm, w = 10 cm: 12.6 nH/m; as two thin wires it would be 1 µH/m.
+
+**That is why** laminated busbars (wide, flat, close together) are used in inverters: small L, small voltage spikes at switching: L·di/dt: 12 nH × 1000 A/µs = 12 V instead of 1000.
+
+**For round wires:** L = (µ₀/π) ln(D/r): halving D reduces only by ln 2: far less: strips and wires behave differently.
+
+**Force between the strips:** B²/2µ₀ per area: pushes apart; does not depend on d either.
 :::remember **Closer conductors: less inductance, more capacitance.** For any such line $LC = \mu\varepsilon$.
 ```
 
@@ -4842,6 +4997,24 @@ $4$, $2k$, $0$
 :::step Their sum must be 0.
 $4 + 2k = 0$
 :::answer $\ans{k = -2}$
+:::more **Water without springs:** what flows in on one side must flow out on another.
+
+**Wrong turns**
+- 2k·y differentiated by x: 0.
+- 8 counted: 4 + 2k + 8 = 0: k = −6: the constant has slope 0.
+- k = −4.
+
+**Meaning:** spreads in x by 4 per metre, must shrink in y by 4 ✓.
+
+**Same for** incompressible flow, for J in steady state, for D without charge.
+
+**Two unknowns?** Then the curl too: in a current-free region curl B = 0.
+
+**Here:** curl B = 0 ✓ (each part depends only on its own letter): B = 4x a_x − 4y a_y: the field in the middle of a four-pole magnet (quadrupole), which focuses electron beams: plus a constant field.
+
+**In GATE** this is a 20-second mark: write the three slopes, set the sum to zero.
+
+**Through a closed box:** total flux 0: the integral form of the same.
 :::remember **div B = 0 gives the unknown.**
 ```
 
@@ -4855,6 +5028,22 @@ $0$, possible
 :::step B, C and D.
 $-10$, $20$ and $10$, not possible
 :::answer $\ans{\text{only A}}$
+:::more **Four passports, only one real:** check one stamp only.
+
+**Wrong turns**
+- Slopes crosswise: ∂B_x/∂y: that is curl.
+- B: 10y has slope 0 by x ✓; only −10 stays.
+- Trusting "looks symmetrical".
+
+**Second test?** Only if the region is free of current must curl be 0: not asked: A happens to have curl 0 too.
+
+**For E fields:** the test is the other way: curl = 0: A ✓ also possible as E: such a charge-free field.
+
+**D checked:** 10 + 0 + 0 = 10: −30z in y-part, 20y in z-part: no contribution; its curl: 20 + 30 = 50.
+
+**Physical reason:** no magnetic north pole alone: cut a magnet: again two poles.
+
+**If monopoles were found,** Maxwell''s equation would become div B = ρ_m: people have searched since 1931 (Dirac): none so far.
 :::remember **Magnetic field: divergence 0. Static electric field: curl 0.**
 ```
 
@@ -4870,6 +5059,21 @@ $2\cos\theta/r^4$
 :::step The sum must be 0.
 $-P + 2 = 0$
 :::answer $\ans{P = 2}$
+:::more **The earth''s magnetic field in one formula:** at the poles twice as strong as at the equator.
+
+**Wrong turns**
+- 1/r² and 1/(r sin θ) factors left out: from plain slopes one gets −3P cos θ/r⁴ + cos θ/r⁴, so P = ⅓.
+- sin θ·sin θ differentiated: 2 sin θ cos θ ✓.
+
+**Test of "twice":** pole θ = 0: 2/r³; equator 1/r³ ✓: India near the equator: about 40 µT, Antarctica 65.
+
+**Fall with distance:** 1/r³: ten times farther: a thousandth: why a small magnet acts only nearby.
+
+**Electric dipole:** E = p/(4πεr³)(2 cos θ, sin θ): the same; antenna''s near field as well.
+
+**Curl is zero too:** (1/r)[∂(rH_θ)/∂r − ∂H_r/∂θ] = (1/r)[−2 sin θ/r³ + P sin θ/r³] = 0 for P = 2 ✓: second way, simpler derivatives! In free space without current both must hold.
+
+**Coordinates:** learn the two divergence formulas (cylinder, sphere) once.
 :::remember **This is the field of a small current loop (a magnetic dipole): $2\cos\theta$ along $r$, $\sin\theta$ along θ.** The field of a small electric dipole has the same shape.
 ```
 
@@ -4902,6 +5106,22 @@ $H_{\text{in}} = H_{\text{out}}$
 :::step $B = \mu H$.
 $B_{\text{in}}/B_{\text{out}} = \mu_r$
 :::answer $\ans{100}$
+:::more **Walking along the border of two countries:** the road (H) is one and the same, only the money (B) differs.
+
+**Wrong turns**
+- 1: "B is continuous": that is for the part **across**.
+- 1/100.
+- Thought that iron weakens H: no: circles around the wire: H = I/2πr by Ampère, whatever material.
+
+**Numbers:** I = 100 A, r = 5 cm: H = 318 A/m: air 0.4 mT, iron 40 mT.
+
+**If the ring had a small gap:** then the lines go **across** the gap faces: B is the same in iron and gap, and much smaller than 40 mT: gap rules.
+
+**Use:** clamp ammeter, current transformer, ferrite ring on a laptop cable.
+
+**Surface currents** of the magnetised iron carry the jump of B: (µ_r − 1)H.
+
+**In dielectrics:** along: E the same; D jumps by ε_r: twin statement.
 :::remember **First ask: along or across? Along: H same. Across: B same.**
 ```
 
@@ -4915,6 +5135,19 @@ extra lines come in
 :::step They can only come in through the ends. So near the ends the lines of the surrounding air bend in towards the iron.
 they bend towards the axis
 :::answer $\ans{\text{the lines bend closer to the cylinder axis}}$ (the answer GATE took)
+:::more **A motorway beside country roads:** traffic from around bends toward it.
+
+**Wrong turns**
+- "Lines stay straight, as the axis is parallel": only for an endless one.
+- "Lines bend away": that would be a superconductor or copper with ac (diamagnetic).
+
+**How much stronger inside?** A long rod: up to µ_r times; a short one much less: ends have poles which weaken H inside: demagnetising factor: a ball of iron: only 3 times, whatever µ_r is.
+
+**Everyday:** a nail near a magnet; magnetic shielding: a hollow iron ball leads the lines round its inside.
+
+**Relay cores, transformer legs:** rods in coils: open rod: poor use; closed core: full µ_r.
+
+**A hint for such picture questions:** (1) div B = 0: lines do not end, (2) lines prefer iron, (3) they leave iron nearly at right angles ✓ (next example: 79° → 45°, for large µ nearly 0°).
 :::remember **Iron gathers flux.** For an endless cylinder the lines inside would be straight.
 ```
 
@@ -4928,6 +5161,24 @@ $B_{2z} = 2$ mT
 :::step Along.
 $B_{2x} = 10/5 = 2$ mT
 :::answer $\ans{\vec B_2 = 2\vec a_x + 2\vec a_z\ \text{mT}}$. In the iron the line leaned 79° from the normal, in the air 45°.
+:::more **Light entering water bends:** field lines do too, by a different rule.
+
+**Wrong turns**
+- B_2x = 50: multiplied.
+- B_2z = 0.4.
+- H and B mixed: "z: H stays".
+
+**Law:** tan θ₁/tan θ₂ = µ₁/µ₂: 5/1 = 5 ✓ (tan 78.7° = 5, tan 45° = 1).
+
+**With µ_r = 1000:** B₂x = 0.01: the line stands nearly at right angles on the iron: so an iron surface is almost an "equipotential": the basis for all drawings of air gaps.
+
+**With a surface current** K along y: H₁x − H₂x = ±K: then B₂x changes: read the sentence "no current".
+
+**Energy density:** iron (100 + 4)/(2 · 5µ₀), air 8/2µ₀: 10.4 against 4 (in units of 1/µ₀ × 10⁻⁶).
+
+**H in air:** B₂/µ₀ = (1592, 0, 1592) A/m.
+
+**Order of work:** split, treat each part by its rule, put together.
 :::remember **In dielectrics E stays along and D across. Here H stays along and B across.**
 ```
 
@@ -5066,6 +5317,24 @@ $5\times(-6)\times(-\vec a_y) = +30\vec a_y$
 :::step Add $\vec E$.
 $4\vec a_y + 30\vec a_y = 34\vec a_y$
 :::answer $\ans{\vec F = 34q\,\vec a_y}$, in the direction of the electric field
+:::more **Two pushes that happen to agree.**
+
+**Wrong turns**
+- 4 − 30 = −26: one minus lost: opposite direction!
+- Force along v: a magnetic force never is.
+- Negative charge: all turned round.
+
+**Cross products by the round x → y → z → x:** with it plus, against it minus: x × z = −y ✓.
+
+**When would the charge fly straight?** E = −v × B: with B = +0.8a_z: v × B = −4a_y ✓: "velocity filter": v = E/B: used in mass spectrometers and in a magnetic flow meter (voltage = B·l·v).
+
+**Energy:** only E does work; B turns, never speeds up.
+
+**Then the path:** circle with drift; without E a circle with radius mv/qB.
+
+**Hall effect:** the same balance in a metal strip: sideways voltage: Hall sensor.
+
+**For electrons** (−): force −34e a_y.
 :::remember **Two minus signs: one from B, one from the order. Write both down.**
 ```
 
@@ -5079,6 +5348,22 @@ $\vec B = 10\,\vec a_z$
 :::step Cross product.
 $10\vec a_x\times10\vec a_z = -100\,\vec a_y$
 :::answer $\ans{|\vec F| = 100\ \text{N}}$
+:::more **Rain from the side only wets you as far as it comes across your way.**
+
+**Wrong turns**
+- |B| calculated in general: only its value at the point counts.
+- v × B = +100a_y.
+- 1000: units.
+
+**A bit later** the charge has moved: at (x, y) the field has other parts: B_x does nothing while v is along x; B_y = 10x gives 10 × 10x a_z: so it begins to leave the plane.
+
+**div B here:** 0 + 0 + 0 = 0 ✓ a possible field.
+
+**General rule:** F = q(v × B): size qvB sin(angle): only the part of B at right angles to v.
+
+**"x = 0⁺"** only says: just inside the region.
+
+**Realistic numbers:** an electron with 10⁷ m/s in 0.1 T: 1.6 × 10⁻¹³ N: tiny, but the acceleration is 1.8 × 10¹⁷ m/s².
 :::remember **Put in the point first.**
 ```
 
@@ -5115,6 +5400,24 @@ A wire of 0.5 m carries 4 A at right angles to a field of 0.2 T. Find the force.
 :::step Multiply.
 $0.2\times4\times0.5 = 0.4$
 :::answer $\ans{F = 0.4\ \text{N}}$
+:::more **The basic push of every motor.**
+
+**Wrong turns**
+- cm for m.
+- Wire along the field: 0.
+- Force along the field.
+
+**With 30°:** 0.2 N.
+
+**With a bent wire** in an even field: only the straight distance between its ends counts: a half circle of diameter 0.5 m: also 0.4 N: a favourite; a closed loop: 0 in total, but a torque: BIAN.
+
+**Compare weight:** 0.4 N = 40 g: with 400 A: 4 kg: maglev and rail guns need big currents.
+
+**Loudspeaker:** wire of 5 m in a ring gap of 1 T: 5 N per ampere.
+
+**And as a generator:** moved at 10 m/s: e = 0.2 × 0.5 × 10 = 1 V; power 4 W = F·v = 0.4 × 10 ✓.
+
+**Direction:** left hand (Fleming), or a_l × a_B.
 :::remember **F = BIl. With an angle, times sin θ.**
 ```
 
@@ -5128,6 +5431,22 @@ $F/l = 2\times10^{-7}\times(3\times10^4)^2/0.2$
 :::step Work it out.
 $2\times10^{-7}\times9\times10^8/0.2 = 900$
 :::answer $\ans{900\ \text{N on each metre, pushing them apart}}$
+:::more **Two trains passing each other very fast:** the thrust between them grows with the square.
+
+**Wrong turns**
+- Attract: only for the same direction.
+- rms or peak? 30 kA rms: first peak with full offset: 2.55 × 30 = 76.5 kA: force 5850 N/m: this is what the supports must stand: 6.5 times 900!
+- 0.2 m squared.
+
+**In kg:** 92 kg on each metre; at the peak about 600 kg.
+
+**Pulses:** the force of ac swings with 100 Hz between 0 and the maximum: natural frequency of the bars must not be 100 Hz.
+
+**Three bars in one plane:** the middle one gets the most: 0.866 against 0.808 of 2 × 10⁻⁷Î²/d.
+
+**Inside a transformer:** windings are pushed apart sideways, the outer one is stretched, the inner one crushed: reason for circular coils.
+
+**Definition of the ampere** (until 2019): two wires at 1 m: 2 × 10⁻⁷ N/m.
 :::remember **The force goes with $I^2$. Ten times the current, a hundred times the force.** This is why busbars and windings need strong supports.
 ```
 
@@ -5265,6 +5584,22 @@ $1.5^2 = 2.25$
 :::step Multiply.
 $20\times2.25 = 45$
 :::answer $\ans{L_2 = 45\ \text{mH}}$
+:::more **More turns do double duty:** they make more flux, and each turn feels it.
+
+**Wrong turns**
+- 30.
+- "New wire is longer, so R² too": R ∝ N (same wire), or N² in the same window.
+- 20 × 1.5² with the air gap changed: only if the core is the same.
+
+**By core data:** A_L = 20 mH/100² = 2 µH per turn²: catalogues of ferrite cores give this number: L = A_L N² ✓ 2 × 22500.
+
+**Turns for 5 mH?** 50.
+
+**At the same current** flux and B rise by 1.5: danger of saturation: allowed current falls: B = L·I/(N·A).
+
+**Two halves:** 100 turns tapped in the middle: each half 5 mH, not 10; in series aiding: 5 + 5 + 2 × 5 = 20 ✓ (M = 5): a pretty check of the mutual term.
+
+**Time constant** in the same window: L ∝ N², R ∝ N²: unchanged.
 :::remember **L ∝ N². Never only N.**
 ```
 
@@ -5288,6 +5623,26 @@ $\Phi = \dfrac{\mu_0Ia}{2\pi}\ln2$
 :::step Divide by $I$.
 $M = 2\times10^{-7}\times1\times0.6931$
 :::answer $\ans{M = 138.63\ \text{nH}}$
+:::more **Ask the simple one to do the work:** M is the same from both sides.
+
+**Wrong turns**
+- ln(1/1) = 0.
+- B at the middle × area: 2 × 10⁻⁷/1.5 = 133 nH: 4% off: near, but not a NAT answer.
+- 2 A multiplied: 277.
+
+**Why M₁₂ = M₂₁?** By energy: otherwise one could win energy by switching in another order.
+
+**Loop moved farther:** d = 10 m: ln 1.1: 19 nH.
+
+**Induced voltage:** 50 Hz, 1000 A: 314 × 1000 × 138.6 nH = 43.5 V in the loop: a fence beside a power line!
+
+**Turned by 90°:** M = 0.
+
+**Loop with sides on both sides of the wire** equally: 0 as well: fluxes cancel.
+
+**N turns:** × N: Rogowski coil, clamp meter.
+
+**Force on the loop:** between them I₁I₂dM/dd: attracted if the near side has the same direction.
 :::remember **$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{d + a}{d}$.** The 2 A in the question is not needed.
 ```
 
@@ -5313,6 +5668,21 @@ $1/(2\times4\pi\times10^{-7}) = 398$ kJ/m³
 :::step Iron: 5000 times less.
 $80$ J/m³
 :::answer $\ans{\text{air } 398\ \text{kJ/m}^3,\ \text{iron } 80\ \text{J/m}^3}$
+:::more **A spring is stretched where it is soft:** air is the hard-to-magnetise part, there sits the energy.
+
+**Wrong turns**
+- ½µH² with the same H for both: here B is the same, not H.
+- Iron stores more, "since it carries the field".
+
+**Whole energy:** iron 1 m long, gap 1 mm: 80 × 1 against 398,000 × 0.001 = 398: 83% in the gap ✓: 1 mm of air counts as 5 m of iron.
+
+**So** a choke or flyback transformer **needs** a gap: there it stores; a normal transformer must not have one: it should only pass the energy on.
+
+**Pull:** B²/2µ₀ is also a pressure: 398 kPa = 4 bar: 40 N/cm²: lifting magnet; magnetic bearing.
+
+**Compare with electric:** air''s limit 3 MV/m: ½εE² = 40 J/m³: ten thousand times less: why machines are magnetic, not electric.
+
+**At 2 T:** four times.
 :::remember **The energy of a machine sits in the air gap.** The iron only leads the flux.
 ```
 
@@ -5340,6 +5710,20 @@ $B_\phi = \rho/2$
 :::step Flux: the surface faces along $\phi$.
 $\Phi = \displaystyle\int_0^5\int_1^2\dfrac\rho2\,d\rho\,dz = 5\times\dfrac{4 - 1}{4}$
 :::answer $\ans{\vec B = \tfrac\rho2\vec a_\phi,\quad \Phi = 3.75\ \text{Wb}}$
+:::more **A is the reservoir, B the slope of it.**
+
+**Wrong turns**
+- +∂A_z/∂ρ: −ρ/2: sign.
+- Area element ρ dφ dz: that is for a surface around the axis; here dρ dz.
+- 1/ρ ∂(ρA)/∂ρ: that is for A_φ → B_z.
+
+**By line integral** of A round the border: only the two z-sides count: at ρ = 1 and ρ = 2: 5 × (−¼ + 1) = 3.75 ✓.
+
+**What current makes it?** curl H: (1/ρ)d(ρ·ρ/2)/dρ = 1: J_z = 1/µ₀: an even current density: inside a thick wire: H = Jρ/2 ✓: so this A is that of the inside of a conductor.
+
+**Why use A at all?** Computer programs for machines solve for one number A_z in a cross-section instead of two for B; field lines are lines of equal A: flux between two lines = difference of A.
+
+**Unit:** Wb/m ✓.
 :::remember **Quicker with $A$: the flux is $5\times[A(1) - A(2)] = 5\times0.75$.**
 ```
 

@@ -34,6 +34,24 @@ $4$, $2k$, $0$
 :::step Their sum must be 0.
 $4 + 2k = 0$
 :::answer $\ans{k = -2}$
+:::more **Water without springs:** what flows in on one side must flow out on another.
+
+**Wrong turns**
+- 2k·y differentiated by x: 0.
+- 8 counted: 4 + 2k + 8 = 0: k = −6: the constant has slope 0.
+- k = −4.
+
+**Meaning:** spreads in x by 4 per metre, must shrink in y by 4 ✓.
+
+**Same for** incompressible flow, for J in steady state, for D without charge.
+
+**Two unknowns?** Then the curl too: in a current-free region curl B = 0.
+
+**Here:** curl B = 0 ✓ (each part depends only on its own letter): B = 4x a_x − 4y a_y: the field in the middle of a four-pole magnet (quadrupole), which focuses electron beams: plus a constant field.
+
+**In GATE** this is a 20-second mark: write the three slopes, set the sum to zero.
+
+**Through a closed box:** total flux 0: the integral form of the same.
 :::remember **div B = 0 gives the unknown.**
 ```
 
@@ -47,6 +65,22 @@ $0$, possible
 :::step B, C and D.
 $-10$, $20$ and $10$, not possible
 :::answer $\ans{\text{only A}}$
+:::more **Four passports, only one real:** check one stamp only.
+
+**Wrong turns**
+- Slopes crosswise: ∂B_x/∂y: that is curl.
+- B: 10y has slope 0 by x ✓; only −10 stays.
+- Trusting "looks symmetrical".
+
+**Second test?** Only if the region is free of current must curl be 0: not asked: A happens to have curl 0 too.
+
+**For E fields:** the test is the other way: curl = 0: A ✓ also possible as E: such a charge-free field.
+
+**D checked:** 10 + 0 + 0 = 10: −30z in y-part, 20y in z-part: no contribution; its curl: 20 + 30 = 50.
+
+**Physical reason:** no magnetic north pole alone: cut a magnet: again two poles.
+
+**If monopoles were found,** Maxwell's equation would become div B = ρ_m: people have searched since 1931 (Dirac): none so far.
 :::remember **Magnetic field: divergence 0. Static electric field: curl 0.**
 ```
 
@@ -62,6 +96,21 @@ $2\cos\theta/r^4$
 :::step The sum must be 0.
 $-P + 2 = 0$
 :::answer $\ans{P = 2}$
+:::more **The earth's magnetic field in one formula:** at the poles twice as strong as at the equator.
+
+**Wrong turns**
+- 1/r² and 1/(r sin θ) factors left out: from plain slopes one gets −3P cos θ/r⁴ + cos θ/r⁴, so P = ⅓.
+- sin θ·sin θ differentiated: 2 sin θ cos θ ✓.
+
+**Test of "twice":** pole θ = 0: 2/r³; equator 1/r³ ✓: India near the equator: about 40 µT, Antarctica 65.
+
+**Fall with distance:** 1/r³: ten times farther: a thousandth: why a small magnet acts only nearby.
+
+**Electric dipole:** E = p/(4πεr³)(2 cos θ, sin θ): the same; antenna's near field as well.
+
+**Curl is zero too:** (1/r)[∂(rH_θ)/∂r − ∂H_r/∂θ] = (1/r)[−2 sin θ/r³ + P sin θ/r³] = 0 for P = 2 ✓: second way, simpler derivatives! In free space without current both must hold.
+
+**Coordinates:** learn the two divergence formulas (cylinder, sphere) once.
 :::remember **This is the field of a small current loop (a magnetic dipole): $2\cos\theta$ along $r$, $\sin\theta$ along θ.** The field of a small electric dipole has the same shape.
 ```
 
@@ -94,6 +143,22 @@ $H_{\text{in}} = H_{\text{out}}$
 :::step $B = \mu H$.
 $B_{\text{in}}/B_{\text{out}} = \mu_r$
 :::answer $\ans{100}$
+:::more **Walking along the border of two countries:** the road (H) is one and the same, only the money (B) differs.
+
+**Wrong turns**
+- 1: "B is continuous": that is for the part **across**.
+- 1/100.
+- Thought that iron weakens H: no: circles around the wire: H = I/2πr by Ampère, whatever material.
+
+**Numbers:** I = 100 A, r = 5 cm: H = 318 A/m: air 0.4 mT, iron 40 mT.
+
+**If the ring had a small gap:** then the lines go **across** the gap faces: B is the same in iron and gap, and much smaller than 40 mT: gap rules.
+
+**Use:** clamp ammeter, current transformer, ferrite ring on a laptop cable.
+
+**Surface currents** of the magnetised iron carry the jump of B: (µ_r − 1)H.
+
+**In dielectrics:** along: E the same; D jumps by ε_r: twin statement.
 :::remember **First ask: along or across? Along: H same. Across: B same.**
 ```
 
@@ -107,6 +172,19 @@ extra lines come in
 :::step They can only come in through the ends. So near the ends the lines of the surrounding air bend in towards the iron.
 they bend towards the axis
 :::answer $\ans{\text{the lines bend closer to the cylinder axis}}$ (the answer GATE took)
+:::more **A motorway beside country roads:** traffic from around bends toward it.
+
+**Wrong turns**
+- "Lines stay straight, as the axis is parallel": only for an endless one.
+- "Lines bend away": that would be a superconductor or copper with ac (diamagnetic).
+
+**How much stronger inside?** A long rod: up to µ_r times; a short one much less: ends have poles which weaken H inside: demagnetising factor: a ball of iron: only 3 times, whatever µ_r is.
+
+**Everyday:** a nail near a magnet; magnetic shielding: a hollow iron ball leads the lines round its inside.
+
+**Relay cores, transformer legs:** rods in coils: open rod: poor use; closed core: full µ_r.
+
+**A hint for such picture questions:** (1) div B = 0: lines do not end, (2) lines prefer iron, (3) they leave iron nearly at right angles ✓ (next example: 79° → 45°, for large µ nearly 0°).
 :::remember **Iron gathers flux.** For an endless cylinder the lines inside would be straight.
 ```
 
@@ -120,6 +198,24 @@ $B_{2z} = 2$ mT
 :::step Along.
 $B_{2x} = 10/5 = 2$ mT
 :::answer $\ans{\vec B_2 = 2\vec a_x + 2\vec a_z\ \text{mT}}$. In the iron the line leaned 79° from the normal, in the air 45°.
+:::more **Light entering water bends:** field lines do too, by a different rule.
+
+**Wrong turns**
+- B_2x = 50: multiplied.
+- B_2z = 0.4.
+- H and B mixed: "z: H stays".
+
+**Law:** tan θ₁/tan θ₂ = µ₁/µ₂: 5/1 = 5 ✓ (tan 78.7° = 5, tan 45° = 1).
+
+**With µ_r = 1000:** B₂x = 0.01: the line stands nearly at right angles on the iron: so an iron surface is almost an "equipotential": the basis for all drawings of air gaps.
+
+**With a surface current** K along y: H₁x − H₂x = ±K: then B₂x changes: read the sentence "no current".
+
+**Energy density:** iron (100 + 4)/(2 · 5µ₀), air 8/2µ₀: 10.4 against 4 (in units of 1/µ₀ × 10⁻⁶).
+
+**H in air:** B₂/µ₀ = (1592, 0, 1592) A/m.
+
+**Order of work:** split, treat each part by its rule, put together.
 :::remember **In dielectrics E stays along and D across. Here H stays along and B across.**
 ```
 

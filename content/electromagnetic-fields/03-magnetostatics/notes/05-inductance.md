@@ -48,6 +48,22 @@ $1.5^2 = 2.25$
 :::step Multiply.
 $20\times2.25 = 45$
 :::answer $\ans{L_2 = 45\ \text{mH}}$
+:::more **More turns do double duty:** they make more flux, and each turn feels it.
+
+**Wrong turns**
+- 30.
+- "New wire is longer, so R² too": R ∝ N (same wire), or N² in the same window.
+- 20 × 1.5² with the air gap changed: only if the core is the same.
+
+**By core data:** A_L = 20 mH/100² = 2 µH per turn²: catalogues of ferrite cores give this number: L = A_L N² ✓ 2 × 22500.
+
+**Turns for 5 mH?** 50.
+
+**At the same current** flux and B rise by 1.5: danger of saturation: allowed current falls: B = L·I/(N·A).
+
+**Two halves:** 100 turns tapped in the middle: each half 5 mH, not 10; in series aiding: 5 + 5 + 2 × 5 = 20 ✓ (M = 5): a pretty check of the mutual term.
+
+**Time constant** in the same window: L ∝ N², R ∝ N²: unchanged.
 :::remember **L ∝ N². Never only N.**
 ```
 
@@ -71,6 +87,26 @@ $\Phi = \dfrac{\mu_0Ia}{2\pi}\ln2$
 :::step Divide by $I$.
 $M = 2\times10^{-7}\times1\times0.6931$
 :::answer $\ans{M = 138.63\ \text{nH}}$
+:::more **Ask the simple one to do the work:** M is the same from both sides.
+
+**Wrong turns**
+- ln(1/1) = 0.
+- B at the middle × area: 2 × 10⁻⁷/1.5 = 133 nH: 4% off: near, but not a NAT answer.
+- 2 A multiplied: 277.
+
+**Why M₁₂ = M₂₁?** By energy: otherwise one could win energy by switching in another order.
+
+**Loop moved farther:** d = 10 m: ln 1.1: 19 nH.
+
+**Induced voltage:** 50 Hz, 1000 A: 314 × 1000 × 138.6 nH = 43.5 V in the loop: a fence beside a power line!
+
+**Turned by 90°:** M = 0.
+
+**Loop with sides on both sides of the wire** equally: 0 as well: fluxes cancel.
+
+**N turns:** × N: Rogowski coil, clamp meter.
+
+**Force on the loop:** between them I₁I₂dM/dd: attracted if the near side has the same direction.
 :::remember **$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{d + a}{d}$.** The 2 A in the question is not needed.
 ```
 
@@ -96,6 +132,21 @@ $1/(2\times4\pi\times10^{-7}) = 398$ kJ/m³
 :::step Iron: 5000 times less.
 $80$ J/m³
 :::answer $\ans{\text{air } 398\ \text{kJ/m}^3,\ \text{iron } 80\ \text{J/m}^3}$
+:::more **A spring is stretched where it is soft:** air is the hard-to-magnetise part, there sits the energy.
+
+**Wrong turns**
+- ½µH² with the same H for both: here B is the same, not H.
+- Iron stores more, "since it carries the field".
+
+**Whole energy:** iron 1 m long, gap 1 mm: 80 × 1 against 398,000 × 0.001 = 398: 83% in the gap ✓: 1 mm of air counts as 5 m of iron.
+
+**So** a choke or flyback transformer **needs** a gap: there it stores; a normal transformer must not have one: it should only pass the energy on.
+
+**Pull:** B²/2µ₀ is also a pressure: 398 kPa = 4 bar: 40 N/cm²: lifting magnet; magnetic bearing.
+
+**Compare with electric:** air's limit 3 MV/m: ½εE² = 40 J/m³: ten thousand times less: why machines are magnetic, not electric.
+
+**At 2 T:** four times.
 :::remember **The energy of a machine sits in the air gap.** The iron only leads the flux.
 ```
 
@@ -123,6 +174,20 @@ $B_\phi = \rho/2$
 :::step Flux: the surface faces along $\phi$.
 $\Phi = \displaystyle\int_0^5\int_1^2\dfrac\rho2\,d\rho\,dz = 5\times\dfrac{4 - 1}{4}$
 :::answer $\ans{\vec B = \tfrac\rho2\vec a_\phi,\quad \Phi = 3.75\ \text{Wb}}$
+:::more **A is the reservoir, B the slope of it.**
+
+**Wrong turns**
+- +∂A_z/∂ρ: −ρ/2: sign.
+- Area element ρ dφ dz: that is for a surface around the axis; here dρ dz.
+- 1/ρ ∂(ρA)/∂ρ: that is for A_φ → B_z.
+
+**By line integral** of A round the border: only the two z-sides count: at ρ = 1 and ρ = 2: 5 × (−¼ + 1) = 3.75 ✓.
+
+**What current makes it?** curl H: (1/ρ)d(ρ·ρ/2)/dρ = 1: J_z = 1/µ₀: an even current density: inside a thick wire: H = Jρ/2 ✓: so this A is that of the inside of a conductor.
+
+**Why use A at all?** Computer programs for machines solve for one number A_z in a cross-section instead of two for B; field lines are lines of equal A: flux between two lines = difference of A.
+
+**Unit:** Wb/m ✓.
 :::remember **Quicker with $A$: the flux is $5\times[A(1) - A(2)] = 5\times0.75$.**
 ```
 

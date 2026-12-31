@@ -61,6 +61,26 @@ $\cos(45° + \mu) = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.7071 - 0
 $45° + \mu = 49.80°$
 :::answer
 **$\mu \approx 4.80°$.**
+:::more **A hand-over takes time, and during it the hill gives nothing.**
+
+**Wrong turns**
+- 14.6 A without the drop; small effect.
+- One ωL_sI instead of 2.
+- μ = 49.8°: this is α + μ.
+
+**μ = 4.8°** ≈ 0.27 ms.
+
+**The two equations always together:** (1) loop: gives I; (2) cos α − cos(α + μ) = 2ωL_sI/V_m.
+
+**Average output:** 140 V, instead of 146.4: 4% less.
+
+**At α = 0** with the same current: μ = 20.2°: greater! At 90°: 3.5°: μ is smallest near 90°, as there the supply voltage that drives the change-over is greatest: often asked qualitatively.
+
+**In inverter mode** μ must end before 180°.
+
+**2.28 mH:** ωL = 0.716 Ω: a long, thin cable.
+
+**No heat** by this "resistance" 0.456 Ω.
 :::remember **cos α − cos(α + μ) = 2ωL_sI/V_m.**
 ```
 
@@ -85,6 +105,28 @@ $25° + 5° = 30°$
 $\cos30° = 0.866$
 :::answer
 **0.866.** $\cos25° = 0.906$ ignores the overlap.
+:::more **The delayed train leaves at 25, is fully gone at 35:** on average at 30.
+
+**Wrong turns**
+- 0.906.
+- cos 35°.
+- 0.9 multiplied: that is the total pf: 0.78.
+
+**Exact:** ½[cos α + cos(α + μ)] = ½(0.906 + 0.819) = 0.863: near ✓.
+
+**Why does overlap also help?** Edges softer: distortion factor from 0.90 to about 0.91.
+
+**Fundamental's rms:** 18 A; Q = V·18·0.5.
+
+**20 A is needed for nothing** in this question.
+
+**Three-phase:** the same formula.
+
+**Diode bridge with overlap** μ = 20°: cos 10° = 0.985.
+
+**In inverter:** α = 150°, μ = 10: cos 155°: the power sign minus; pf in size 0.906.
+
+**HVDC:** cos φ = cos(α + μ/2) is the base of all reactive power planning there.
 :::remember **DPF = cos(α + μ/2).**
 ```
 
@@ -100,6 +142,22 @@ Output voltage during the overlap.
 the common terminal sits half way between them
 :::answer
 **The average of the two conducting phase voltages.** (In a single-phase bridge, where both supply terminals are shorted together, it is zero.)
+:::more **Two people of equal strength hold a rope's end:** it stays in the middle.
+
+**Wrong turns**
+- Zero.
+- The higher one: before; the lower one.
+- Line voltage/2 only: plus the other rail: the output is (average of two phases) − third phase = −1.5 times the third phase ✓.
+
+**Example:** at the instant when v_a = v_b = 0.5: v_c = −1: output 1.5V_m (phase).
+
+**Loss of area** each time: L_s·I_d: six times a cycle: 6fL_sI_d ✓ = 3ωL_sI/π: formula from this picture.
+
+**In the line voltage at the plant** one sees notches: v_ab = 0 during the overlap: disturb other devices: "notching": cured by input chokes.
+
+**Single-phase bridge:** all four conduct: supply shorted by L_s: output 0 ✓.
+
+**During the overlap three valves are on;** otherwise two.
 :::remember **Three-phase: average of both. Single-phase: zero.**
 ```
 
@@ -131,6 +189,22 @@ $\alpha > 90°$: $V_{dc}I_d < 0$, so it **delivers** real power to the ac supply
 the current still lags by $\alpha$: it **draws** reactive power
 :::answer
 **It delivers real power to the ac supply and draws reactive power from it.** "Delivers both" is the classic slip.
+:::more **The late riser is late in both directions.**
+
+**Wrong turns**
+- "Delivers both".
+- Leading.
+- Q changes its sign with P.
+
+**Picture:** current phasor at −α: α from 0 to 180: always in the lower half: P = VI₁ cos α ±, Q = VI₁ sin α always + ✓: half circle diagram.
+
+**Worst at 90°:** only Q.
+
+**Example HVDC:** inverter with 1000 MW needs 500 to 600 MVAr: filters and capacitor banks fill halls.
+
+**What could give leading current?** Forced commutation (GTO, IGBT): fire early, turn off early: today's converters choose Q freely.
+
+**Synchronous generator nearby** gives the voltage **and** the Q: a line-commutated inverter cannot feed a dead network (no black start) ✓: another exam sentence.
 :::remember **A line-commutated converter always takes Q.**
 ```
 
@@ -171,6 +245,27 @@ Its effect on current reversal.
 no waiting for the current to die out
 :::answer
 **It allows smooth reversal of load current with improved speed of response.** The reactor limits the circulating current; it does not stop it.
+:::more **Two engines always running, one in each direction:** no time for starting.
+
+**Wrong turns**
+- "Improves pf": it gets worse.
+- "Reduces the losses".
+- "No reactor needed".
+
+**Two modes**
+
+| | circulating | non-circulating |
+|---|---|---|
+| both fired | yes, α₁ + α₂ = 180° | one only |
+| reactor | needed | not |
+| reversal | at once | pause 5 to 20 ms |
+| losses, pf | worse | better |
+
+**Why circulating at all?** Averages equal, instantaneous values not: difference drives the current through the reactor.
+
+**Continuous current even at no load:** speed curves straight ✓ a second gain.
+
+**Where?** Rolling mills reversing in a second; lifts; today mostly the pause-type with quick electronics.
 :::remember **Quick, but needs a reactor.**
 ```
 
@@ -192,6 +287,22 @@ $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$, so $\cos\alpha_1 = 0.776$ 
 $\alpha_2 = 180° - 39.1° = 140.9°$
 :::answer
 **About 39° and 141°.**
+:::more **Two men on a seesaw set to the same level.**
+
+**Wrong turns**
+- α₂ = 39.1 or 129.
+- 1000 rpm: V ratio of 220: 157.
+- Half torque → half voltage.
+
+**Order:** speed → E; torque → I; sum → V; → α ✓.
+
+**For regenerative braking** at 1000 rpm with 20 A: V = 145.7 − 8 = 137.7: 2 takes over: α₂: 198 cos α₂ = −137.7: 134.1°, α₁ = 45.9 ✓.
+
+**For reverse running:** both signs change: α₁ = 140.9, α₂ = 39.1.
+
+**Rated point:** 220 V needed, but only 198 available at α = 0!: this motor cannot reach rated speed from 220 V ac: the examiner's circuit works only at reduced speed: such a check is worth a thought.
+
+**0.776:** cos⁻¹ → 39.1 ✓.
 :::remember **α₁ + α₂ = 180°.**
 ```
 

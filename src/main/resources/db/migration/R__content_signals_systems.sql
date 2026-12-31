@@ -8245,6 +8245,22 @@ $T = \dfrac{2}{0.8}$
 $\ans{T = 2.5\ \text{s}}$
 :::answer
 2.5 s. Sense check: $0.8\pi \times 2.5 = 2\pi$, one full turn ✓. The 8 and the $\pi/4$ play no part. A common wrong answer is 1.25 s, which comes from using $\pi/\omega$.
+:::more **A wheel that turns 0.4 times a second:** how long for one turn?
+
+**Wrong turns**
+- 1.25: π/ω.
+- 0.8 taken as Hz: 1.25 again: f is 0.4 Hz.
+- 8 or π/4 put into it.
+
+**Safest thinking:** "ω·T = 2π": put the T of each option in: only one gives a full turn.
+
+**Shift in time:** π/4 is one eighth of a turn: 2.5/8 = 0.3125 s earlier: phase ↔ time.
+
+**Change one thing:** sin(0.8t): without π: T = 7.85 s. In mixed sums (0.8π and 0.8) no common period exists: watch the π.
+
+**|x(t)|:** half the period: 1.25 s: then the wrong answer becomes right.
+
+**Discrete:** sin(0.8πn): 2π/0.8π = 2.5: not whole: N = 5 (two turns): in discrete time the period must be a whole number: the usual follow-up trap. sin(0.8n): never periodic.
 :::remember **T = 2π/ω.** Size and phase do not matter.
 ```
 
@@ -8268,6 +8284,22 @@ $T = \dfrac{2\pi}{6}$
 $\ans{T = \dfrac{\pi}{3} \approx 1.05\ \text{s}}$
 :::answer
 $\pi/3$ s, not $2\pi/3$ s. Sense check: $\cos 3t$ itself has period $2\pi/3$; squaring halves it ✓. The constant $\tfrac12$ does not affect the period.
+:::more **A pendulum seen as "how far from the middle":** left and right count alike: twice as often.
+
+**Wrong turns**
+- 2π/3.
+- π/6: halved twice.
+- cos²(3t) = cos(9t²).
+
+**Check by values:** t = 0: 1; t = π/6: cos² 90° = 0; t = π/3: cos² 180° = 1 ✓ again at the start.
+
+**Powers:** even powers halve the period, odd ones (cos³) keep it: cos³θ = (3 cos θ + cos 3θ)/4: the fundamental is still there.
+
+**Mean:** ½; rms of cos²: √(3/8) = 0.612.
+
+**Where?** Power of an ac current: i²R pulses at 100 Hz with 50 Hz mains; torque of a single-phase motor; brightness of a lamp.
+
+**|cos 3t|:** also π/3: same period, other shape: corners, so endless harmonics; cos² has only one: the smoothest way of making all positive.
 :::remember **cos² θ = (1 + cos 2θ)/2.**
 ```
 
@@ -8340,6 +8372,22 @@ $100/100 = 1,\quad 300/100 = 3,\quad 500/100 = 5$
 $T_0 = 2\pi/100 = 0.0628$ s
 :::answer
 $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common wrong answer is 1500, which is the LCM of the frequencies: the LCM belongs to the **periods**, the HCF to the **frequencies**.
+:::more **Three staircases with steps of 100, 300 and 500 cm:** the smallest step fitting all is 100.
+
+**Wrong turns**
+- 1500.
+- 300: the mean.
+- π/4 thought to disturb the period: phases never do.
+
+**If the 100 term were missing:** 300 and 500: HCF 100 all the same: 3rd and 5th harmonics without the first.
+
+**With 100, 300 and 450:** HCF 50: harmonics 2, 6, 9.
+
+**What else is asked of this signal?** rms: √((900 + 100 + 36)/2) = 22.8 V; THD = √(100 + 36)/30 = 38.9%; power in 1 Ω: 518 W.
+
+**What kind of wave?** Only odd harmonics: upper and lower half mirror each other (half-wave symmetry): typical for power systems: transformers and rectifiers make odd ones.
+
+**HCF of decimals:** 0.4 and 0.6: take them times 10: 4 and 6: 2 → 0.2.
 :::remember **HCF; each one ÷ HCF = its harmonic.**
 ```
 
@@ -8361,6 +8409,26 @@ $\ans{T_0 = 1\ \text{s}}$
 $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 :::answer
 1 s. Sense check: in 1 s the first term does 2 cycles and the second does 3, both whole numbers ✓.
+:::more **Two bells ring every ½ and every ⅓ minute:** together every full minute.
+
+**Wrong turns**
+- LCM of 4 and 6 = 12: LCM of frequencies.
+- 1/6: product.
+- ½ + ⅓.
+
+**Rule for fractions:** LCM of tops/HCF of bottoms: LCM(1, 1)/HCF(2, 3) = 1/1 ✓.
+
+**By Hz:** 2 Hz and 3 Hz: HCF 1 Hz: T = 1 s: the shortest way: first turn everything to hertz.
+
+**Harmonics:** 2nd and 3rd; none at 1 Hz.
+
+**When the π is only in one:** sin 4πt + cos 6t: ratio irrational: never repeats.
+
+**Difference of phase** or sine/cosine do not matter.
+
+**Power** ½ + ½ = 1.
+
+**In music:** 200 and 300 Hz: a fifth: the ear hears a "missing" ground tone of 100 Hz: this very effect is used in small loudspeakers.
 :::remember **LCM of the periods: LCM of the tops over HCF of the bottoms.**
 ```
 
@@ -8382,6 +8450,23 @@ $T_0 = 2\pi\times6 = \ans{12\pi\ \text{s}}$
 $\text{LCM}(6\pi, 4\pi) = 12\pi$ ✓
 :::answer
 $\omega_0 = 1/6$ rad/s, $T_0 = 12\pi \approx 37.7$ s. The two terms are the **2nd** and **3rd** harmonics. There is no term at $\omega_0$ itself, and that is fine: the fundamental frequency is about how often the **whole** sum repeats.
+:::more **Two gear wheels that mark the same spot only after 12π seconds.**
+
+**Wrong turns**
+- 5/6: added.
+- ½ − ⅓ = 1/6: here right by chance; for ⅕ and ½ it gives 3/10 against the true 1/10: so do not subtract.
+- LCM of ⅓ and ½ = 1.
+- "Not periodic, as the fundamental is missing".
+
+**General for fractions:** HCF of tops/LCM of bottoms: HCF(1, 1)/LCM(3, 2) = 1/6 ✓.
+
+**Compare with the last example:** there times, here frequencies: two rules that mirror each other: learn one, turn it for the other.
+
+**Fourier series here:** b₂ = 1, a₃ = 1; all others 0.
+
+**Exam trap:** "the fundamental component": size 0; "fundamental frequency": 1/6: two different things.
+
+**Hertz:** 0.0265 Hz.
 :::remember **HCF of ⅓ and ½ is 1/6. Same bottom first.**
 ```
 
@@ -8405,6 +8490,21 @@ $\omega_0 = 1$ rad/s
 $\ans{T_0 = 2\pi\ \text{s}}$
 :::answer
 $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is also $2\pi$ ✓.
+:::more **Two tones multiplied:** a slow one that beats and a quick one.
+
+**Wrong turns**
+- HCF of 2 and 3 = 1: right number, by luck! For sin 2t · cos 4t: HCF 2: T = π, by sums: 6 and 2: HCF 2 ✓; for sin 3t · cos 3t: ½ sin 6t: HCF(3, 3) = 3 would say 2π/3, true π/3 ✗. So always turn it into a sum.
+- Period 2π/6.
+
+**Four formulas:** sin·cos → sines; cos·cos → ½[cos(A − B) + cos(A + B)]; sin·sin → ½[cos(A − B) − cos(A + B)].
+
+**Where?** Amplitude modulation: carrier × message: two side bands; single-phase power; mixer in a radio.
+
+**Mean value:** 0: unequal frequencies; for equal ones a constant remains.
+
+**Triple products** (sin t · cos 2t · cos 4t): take two of them first, then the third, step by step.
+
+**Spectrum:** lines at 1 and 5, heights ½.
 :::remember **sin A cos B = ½[sin(A + B) + sin(A − B)].**
 ```
 
@@ -8424,6 +8524,24 @@ $5$: rational, periodic, $T = 2\pi$ s
 irrational: **not periodic**
 :::answer
 (A), (B), (C) are periodic; only (D) is not. A $\sqrt3$ in **both** terms (as in B) cancels in the ratio, so it does no harm. A $\sqrt3$ in only **one** term (as in D) spoils it. In the same way $\sin\pi t + \sin t$ has ratio $\pi$, so it is not periodic.
+:::more **Two walkers whose step lengths have no common measure** never step in line again.
+
+**Wrong turns**
+- (B) rejected because √3 is irrational.
+- (D) approximated by 1.732 = 433/250: then "periodic": in theory no.
+- (A) treated as two terms with problems.
+
+**Quick test:** divide both frequencies: fraction → yes.
+
+**Three terms:** each pair must be rational: 1, 2, √3: no.
+
+**Almost periodic:** (D) comes as near to its start as one likes, but never exactly.
+
+**In practice** every measured frequency is a rational number with a tolerance: question of theory; but beat patterns of two generators not synchronised look just so.
+
+**Constant + periodic:** periodic. **e^(−t) sin t, sin t · u(t):** not periodic: must repeat for all time, also the past: other favourite options.
+
+**Product or chirp sin(t²):** not periodic.
 :::remember **√3 in both: fine. In one only: not periodic.**
 ```
 
@@ -8768,6 +8886,21 @@ $y = 2 - 2\cos100t$
 $a_0 = 2,\ a_1 = -2$; all others 0
 :::answer
 When a signal is already a sum of sinusoids, its Fourier series is the signal itself: just read the coefficients. In (ii) the "fundamental" is 100 rad/s, not 50: $\sin^2$ halves the period (lesson 1).
+:::more **A recipe that is already written as a list of ingredients:** no analysis needed.
+
+**Wrong turns**
+- b₁ = +2.
+- c₁ = 4 − 2 = 2.
+- ω₀ = 50 in (ii) with a₂ = −2: a different numbering: allowed, but then it is not the fundamental.
+- a₀ = 6: some books write a₀/2 as the mean: see which form the question uses: a₀/2 = 3 → a₀ = 6!
+
+**Exponential form of (i):** C₀ = 3, C₁ = 2 + j1, C₋₁ = 2 − j1, C₃ = −j2.5, C₋₃ = +j2.5.
+
+**Power of (i):** 9 + 8 + 2 + 12.5 = 31.5.
+
+**Phase of the fundamental:** 4 cos − 2 sin = 4.47 cos(100t + 26.6°): test at t = 0: 4 ✓.
+
+**More such hidden ones:** cos³, sin·cos, cos⁴: use identities: never integrate what can be read.
 :::remember **Compare term by term; squares first into cos 2θ.**
 ```
 
@@ -8874,6 +9007,22 @@ $b_n = 0$
 :::answer
 $x(t) = \dfrac{4A}{\pi}\left(\sin\omega_0t + \dfrac13\sin3\omega_0t + \dfrac15\sin5\omega_0t + \cdots\right)$.
 Only odd harmonics; harmonic $n$ is $1/n$ of the fundamental. The fundamental, $4A/\pi = 1.27A$, is **taller** than the square wave itself; the higher harmonics pull the peaks back down to $A$.
+:::more **A see-saw approximated by smooth swings:** the first one catches most, the others sharpen the edges.
+
+**Wrong turns**
+- b_n = 2A/nπ: from only one half.
+- Even n not zero: 1 − cos nπ = 0 for even ✓.
+- 4A/π taken as the amplitude of the square wave: it is **larger** than A (1.27 A): the sine sticks out above the flat top.
+
+**Test at a point:** t = T/4: (4A/π)(1 − ⅓ + ⅕ − ⅐) → A ✓ Leibniz'' series for π/4.
+
+**At the jump** the series gives the middle: 0.
+
+**Overshoot at the edge:** 9% of the jump, however many terms: Gibbs: never goes away, only gets narrower.
+
+**In inverters:** the output voltage of a single-phase bridge with V_dc: fundamental rms 0.9V_dc ✓ = 4/(π√2): the most used result of this chapter in power electronics.
+
+**Harmonics fall as 1/n** because of the jump.
 :::remember **Square: 4A/nπ, odd n only.**
 ```
 
@@ -8936,6 +9085,24 @@ $-90^\circ$ for $n > 0$
 $+j\dfrac{2A}{n\pi}$, angle $+90^\circ$
 :::answer
 $C_n = \dfrac{2A}{jn\pi}$ for odd $n$, zero for even $n$ (including $C_0$). Sizes $0.64A, 0.21A, 0.13A, \dots$ on each side.
+:::more **A sine is two arrows turning against each other.**
+
+**Wrong turns**
+- C_n = 4A/jnπ.
+- Angle −90° for all n: for negative n +90°.
+- C₀ from the formula: 0/0: calculate the mean separately.
+
+**Shift by T/4:** C_n·e^(jnπ/2): turns −j into 1 for n = 1: the wave becomes even: real coefficients: only phases change, sizes stay: rule: shifting never changes |C_n|.
+
+**Real part zero** ↔ odd signal ✓; purely real ↔ even.
+
+**Power:** 2(0.64² + 0.21² + 0.13²) = 0.94A² ✓ near 1.
+
+**Spectrum drawn:** lines at ±1, ±3, ±5; even symmetrical sizes, odd phases: always for real signals.
+
+**Why two-sided at all?** e^(jωt) passes an LTI system with one multiplication: H(jnω₀)·C_n: that is the reason for this form.
+
+**From C_n back:** a_n = 2Re, b_n = −2Im ✓.
 :::remember **C_n = (a_n − jb_n)/2.**
 ```
 
@@ -8981,6 +9148,23 @@ $C_3 = 0.707/9.425 = 0.075$ V
 $C_4 = \ans{0}$
 :::answer
 0.25, 0.225, 0.159, 0.075, 0 V. Sense check: $C_0 = 0.25$ V is the average of a 1 V pulse that is on a quarter of the time ✓. The pulse is even, so every $C_n$ is real (no sines).
+:::more **A short tap contains more high notes than a long one.**
+
+**Wrong turns**
+- d = 4.
+- C₄ as "¼".
+- sin of 0.785 in degree mode.
+- a_n instead of C_n: twice: 0.45 for the fundamental''s amplitude.
+
+**Zero lines at** n = 4, 8, 12: at multiples of 1/d: from the first zero line one can read the duty: "the 5th harmonic is missing: d = 1/5 (or 2/5, 3/5)": reverse question.
+
+**Third harmonic removed:** d = ⅓ or ⅔: used in inverters: 120° pulses ✓.
+
+**After the first zero** the signs change: C₅ = −0.045.
+
+**Envelope:** d·sinc(nd): if T₀ grows with the same pulse width: lines become closer, envelope keeps its shape: step to the Fourier transform.
+
+**Power in dc + first three pairs:** 0.0625 + 2(0.0506 + 0.0253 + 0.0056) = 0.226 of total 0.25: 90%: within the first zero: "bandwidth ≈ 1/τ".
 :::remember **C_n = A sin(nπd)/(nπ); zero when nd is whole.**
 ```
 
@@ -9072,6 +9256,21 @@ $P = 9 + 8 = 17$
 $\ans{\sqrt{17} = 4.12}$
 :::answer
 4.12. A common mistake is $\sqrt{3^2 + 4^2} = 5$, which forgets that a sine''s power is peak$^2/2$, not peak$^2$.
+:::more **Two heaters in one room:** heats add, not amperes.
+
+**Wrong turns**
+- 5; or 3 + 4/√2 = 5.83.
+- Peak 7.
+
+**Check in time:** x² = 9 + 24 sin + 16 sin²: mean 9 + 0 + 8 ✓: the mixed term has mean 0: that is the whole secret ("orthogonal").
+
+**When does it not hold?** Two parts of the **same** frequency: 3 sin + 4 cos: first join to 5: 5/√2; or still 9/2 + 16/2 ✓ here they are at 90°: works; with 3 sin + 4 sin: 7/√2: not √(9 + 16)/√2.
+
+**What does each meter show?** Moving coil: 3; moving iron: 4.12; ac-coupled digital: 2.83.
+
+**Diode or transistor loss, cable heating with dc offset:** the same rule.
+
+**Crest factor:** 7/4.12 = 1.7.
 :::remember **DC squared, sines half of the peak squared.**
 ```
 
@@ -9093,6 +9292,23 @@ $0.032A^2$
 $0.811 + 0.090 + 0.032 = 0.933$
 :::answer
 The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 %. Sense check: if all odd harmonics are added, Parseval needs $\dfrac{8A^2}{\pi^2}\left(1 + \dfrac19 + \dfrac1{25} + \cdots\right) = A^2$, which holds because $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$ ✓.
+:::more **A choir in which one voice is as loud as all others four times over.**
+
+**Wrong turns**
+- 1 : ⅓ : ⅕ for power: that is amplitude: squares: 1 : 1/9 : 1/25.
+- 40.5%: only one of the two lines ±1.
+
+**THD:** √(1/0.811 − 1) = 48.3%: one line from the 81%: rule: THD² = (total − fundamental)/fundamental.
+
+**In a bridge rectifier** with constant dc: line current square: pf = √0.811 = 0.9 ✓: same number, other chapter.
+
+**In an inverter:** 19% of the heating power in a resistor comes from harmonics; in a motor they only heat.
+
+**120° wave** (three-phase bridge current): no third: fundamental 0.955² = 91%; THD 31%.
+
+**After a simple low-pass:** the third weakened to ⅓ or less: 1.2% of power: nearly a sine: why inverters with small filters suffice.
+
+**The sum** 1 + 1/9 + 1/25 = π²/8: proven by engineers'' Parseval.
 :::remember **81 %, 9 %, 3 %.**
 ```
 
@@ -9110,6 +9326,24 @@ $C_{\pm1} = 3$
 $4 + 9 + 9 = 22$
 :::answer
 $P = 22$ both ways ✓. Forgetting the line at $-1$ (giving 13) is the usual slip.
+:::more **Count the same money in notes or in coins:** the sum agrees.
+
+**Wrong turns**
+- 13.
+- 4 + 36 = 40.
+- C₁ = 6.
+
+**Why ¼ + ¼ = ½?** Each of the two lines carries (a/2)²: together a²/2 ✓.
+
+**With phase:** C₁ = 3∠θ: only size counts: power has no memory of phases: from the power spectrum the waveform cannot be rebuilt.
+
+**Signals with power √:** rms = 4.69.
+
+**From C_n lists:** GATE: "C₀ = 1, C₁ = C₋₁ = ½, C₃ = C₋₃ = ¼: power?" 1 + ½ + 1/8 = 1.625 ✓ in the head.
+
+**Missing C₋₁?** For real signals always there: conjugate; if a question gives C₁ only, add it yourself. For complex signals (e^(jω₀t)) alone: power |C₁|² = 1.
+
+**Same with DFT:** (1/N)Σ|X[k]|² = Σ|x[n]|²: factor 1/N.
 :::remember **P = Σ|C_n|² over all n, also the negative ones.**
 ```
 
@@ -9520,6 +9754,23 @@ $b_n = 0$, cosines (and DC) only: P ✓, Q ✗
 $a_n = 0$, sines only: S ✓, R ✗
 :::answer
 **P and S.** (Strictly, "only cosine terms" for an even function allows a DC term too; DC is the zeroth cosine, $\cos 0 = 1$.)
+:::more **Birds of a feather:** even with even, odd with odd.
+
+**Wrong turns**
+- P and R; Q and S.
+- Even confused with "even harmonics": **two different things**: even function: cosines (n any); even harmonics: n = 2, 4.
+
+**Three independent questions:** (1) even/odd → cos or sin; (2) half-wave → only odd n; (3) mean → dc.
+
+**Combinations:** odd + half-wave: sin with odd n: square wave; even + half-wave: cos odd n: triangle.
+
+**Neither:** both kinds.
+
+**Origin matters:** the same square wave is odd, even or neither, as one places t = 0; half-wave symmetry does not depend on it ✓: so question 2 is about the wave itself, question 1 about your clock.
+
+**Check of a drawing:** fold the paper at t = 0: covers itself: even; turn by 180°: odd.
+
+**Product rules:** even × odd = odd: integral 0: the base of it all.
 :::remember **Even → cosines, odd → sines.**
 ```
 
@@ -9601,6 +9852,22 @@ $a_n = \dfrac{8\sin(n\pi/2)}{2\pi n} = \dfrac{4}{n\pi}\sin\dfrac{n\pi}{2}$
 $a_1 = \dfrac4\pi,\ a_3 = -\dfrac{4}{3\pi},\ a_5 = \dfrac{4}{5\pi}$
 :::answer
 Only $a_n$ for odd $n$: $x = \dfrac4\pi\left(\cos\omega_0t - \dfrac13\cos3\omega_0t + \dfrac15\cos5\omega_0t - \cdots\right)$. Sense check: at $t = 0$, $\tfrac4\pi(1 - \tfrac13 + \tfrac15 - \cdots) = \tfrac4\pi\cdot\tfrac\pi4 = 1$ ✓.
+:::more **A square wave centred on the clock:** cosines, as at t = 0 it is at its highest.
+
+**Wrong turns**
+- All a_n positive: signs alternate + − +.
+- sin nπ/2 for even n: 0 ✓.
+- Fourth symmetric quarter integrated twice.
+
+**From the known odd square wave** by shifting T/4: sin(nω₀(t + T/4)) = sin(nω₀t + nπ/2): n = 1: cos; n = 3: −cos; n = 5: cos ✓: no integral needed: the best way.
+
+**Test at t = 0:** (4/π)(1 − ⅓ + ⅕) → 1 ✓.
+
+**Quarter-wave symmetry:** even (or odd) **and** half-wave: enough to integrate over one quarter and multiply by 8/T: saves half the work.
+
+**The same wave as pulse train:** d = ½, height 2, minus 1: C_n = 2 sin(nπ/2)/nπ ✓ a_n = 2C_n.
+
+**Magnitudes** as before: 1.27, 0.42, 0.25: a shift changes only phases.
 :::remember **Half-wave symmetry → odd n only.**
 ```
 
@@ -9632,6 +9899,24 @@ a $\pm1$ square wave
 odd harmonics only, amplitude $\dfrac{4}{n\pi}$
 :::answer
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero. The original wave has no half-wave symmetry ($0$ does not flip to $-2$), but the DC was hiding it.
+:::more **A picture hung one metre higher:** the picture is the same, only its height (dc) changed.
+
+**Wrong turns**
+- Amplitude 8/π: from 2: the swing is ±1, not ±2.
+- "No symmetry, so all harmonics".
+- a₀ = 2.
+
+**Rule:** amplitude of the fundamental = (4/π) × half of the peak-to-peak value ✓ 1.273.
+
+**rms:** 2/√2 = 1.414: also √(1 + 1): dc 1, ac rms 1 ✓.
+
+**A logic clock signal** 0 to 5 V: dc 2.5; 3.18 V at f; 1.06 at 3f: it disturbs radios at odd multiples.
+
+**With duty other than 50%:** even ones come: a designer measures the 2nd harmonic to test the duty.
+
+**Chopper output** (0 and V_s): exactly this: dc = d·V_s; first ripple harmonic largest at d = ½: 2V_s/π.
+
+**Method for any drawing:** first take off the mean; then ask symmetries.
 :::remember **DC first, then symmetry.**
 ```
 
@@ -9651,6 +9936,24 @@ a $\pm0.5$ square wave
 half-wave → odd $n$ only
 :::answer
 **$a_0$ and $a_n$ for $n = 1, 3, 5, \dots$** The pulse-train formula of lesson 2 agrees: $d = \tfrac12$ makes every even $C_n$ zero. Any other duty cycle brings the even harmonics back.
+:::more **Same train, seen from the middle of a wagon.**
+
+**Wrong turns**
+- a₀ = 0: "square wave".
+- All n: half-wave symmetry not seen because of the dc.
+- b_n: the pulse centred, not beginning, at 0.
+
+**If the pulse began at 0:** a₀ and b_n odd n: other option in GATE: read the drawing''s origin!
+
+**If the width were T/4 centred:** a₀, all a_n except n = 4, 8.
+
+**Values:** 0.5; a₁ = 2/π = 0.637; a₃ = −0.212; a₅ = 0.127.
+
+**Three marks in one minute:** mean ≠ 0? centre? half-wave? → a₀, cosine, odd.
+
+**GATE writes** "a₀ and a_n, n = 1, 3, 5 and so on": the right option was mostly missed because of a₀.
+
+**On the oscilloscope:** "AC coupling" takes the a₀ off: the wave slides down to ±0.5.
 :::remember **a₀ and odd a_n.**
 ```
 
@@ -9666,6 +9969,19 @@ yes: half-wave symmetry
 $\ans{0}$
 :::answer
 0. The fundamental is $4/\pi$; $2/\pi$ is not a harmonic of this wave at all.
+:::more **The second half says exactly the opposite of the first:** no even voice survives.
+
+**Wrong turns**
+- 2/π: 4/(2π): formula 4/nπ used for n = 2.
+- 4/π.
+
+**Why do even ones vanish?** For n even, the harmonic runs a whole number of turns in half a period: it is the same in both halves; the wave has changed its sign: the products cancel ✓.
+
+**With slightly unequal halves** (52/48%): the second harmonic is about 0.08 against 1.27: even ones are a sign of dc or asymmetry.
+
+**In power systems:** 2nd harmonic in a transformer current → inrush (one-sided magnetising): relays use it to tell inrush from a fault: "second-harmonic restraint" at about 15%: a beautiful use of this example.
+
+**Which waves have it?** Half-wave rectified sine, sawtooth, pulse trains with d ≠ ½.
 :::remember **2nd harmonic = 0.**
 ```
 
@@ -9701,6 +10017,22 @@ $a_n = \dfrac{4A(1 - \cos n\pi)}{n^2\pi^2}$
 $a_n = \ans{\dfrac{8A}{n^2\pi^2}}$
 :::answer
 $x(t) = \dfrac{8A}{\pi^2}\left(\cos\omega_0t + \dfrac19\cos3\omega_0t + \dfrac1{25}\cos5\omega_0t + \cdots\right)$. Sense check at $t = 0$: $\dfrac{8A}{\pi^2}\times\dfrac{\pi^2}{8} = A$ ✓ (using $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$).
+:::more **A roof without cliffs:** already the first cosine is nearly the roof.
+
+**Wrong turns**
+- 1/n: that is for jumps.
+- 4A/π²: factor of the odd n forgotten.
+- Even n: 0 ✓.
+
+**From the square wave:** the slope of the triangle is a square wave of height 4A/T₀: divide its series by nω₀: (4/nπ)(4A/T₀)/(n2π/T₀) = 8A/n²π² ✓: integrate instead of by parts: quickest.
+
+**Test at t = 0:** (8A/π²)(1 + 1/9 + 1/25) = A ✓.
+
+**Fundamental''s share of power:** (0.81²/2)/(1/3) = 98.6%: THD 12%.
+
+**Rule of smoothness:** jump: 1/n; corner: 1/n²; jump only in the second derivative: 1/n³.
+
+**In practice:** ripple current of a chopper with coil is triangular: small harmonics; the magnetic field of an evenly spread winding is triangular: therefore distributed windings give nearly sine waves.
 :::remember **Triangle: 8A/n²π². Square: 1/n.**
 ```
 
@@ -9732,6 +10064,24 @@ $b_n = -\dfrac{4A\cos n\pi}{n\,\omega_0T_0}$
 $b_n = \ans{\dfrac{2A}{n\pi}(-1)^{n+1}}$
 :::answer
 $x(t) = \dfrac{2A}{\pi}\left(\sin\omega_0t - \dfrac12\sin2\omega_0t + \dfrac13\sin3\omega_0t - \cdots\right)$. All harmonics, falling as $1/n$ (it has a jump). At the jump ($t = T_0/2$) every term is $\sin n\pi = 0$: the midpoint of $+A$ and $-A$ ✓.
+:::more **A slow climb and a sudden fall:** every harmonic is needed for the cliff.
+
+**Wrong turns**
+- (−1)ⁿ: sign: first term must be +: the wave rises at 0 ✓.
+- Even n = 0: no half-wave symmetry.
+- A/nπ.
+
+**Test at T₀/4:** x = A/2: (2A/π)(1 − ⅓ + ⅕) = (2A/π)(π/4) = A/2 ✓.
+
+**At the jump:** 0: mean of +A and −A.
+
+**rms:** A/√3; fundamental''s share: (0.637²/2)/(1/3) = 61%: THD 80%: rich sound: synthesisers and violins.
+
+**0 to A type:** mean A/2, all harmonics A/nπ with minus.
+
+**From derivative:** slope constant 2A/T₀ and an impulse −2A at each jump: impulses have equal lines for all n: divided by nω₀: 1/n ✓.
+
+**Where?** Time base of oscilloscopes, PWM comparators (with triangle: fewer harmonics).
 :::remember **Sawtooth: 2A/nπ, signs alternate.**
 ```
 
@@ -9766,6 +10116,22 @@ $a_k = \dfrac{4A}{\pi(1 - 4k^2)} = \ans{-\dfrac{4A}{\pi(4k^2 - 1)}}$
 :::answer
 $A|\sin\omega t| = \dfrac{2A}{\pi} - \dfrac{4A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 Sense check at $t = 0$, where $|\sin 0| = 0$: the bracket is $\tfrac13 + \tfrac1{15} + \tfrac1{35} + \cdots = \tfrac12$, so $\tfrac{2A}{\pi} - \tfrac{4A}{\pi}\cdot\tfrac12 = 0$ ✓. No component at the supply frequency $\omega$; the biggest ripple is at $2\omega$.
+:::more **All valleys become hills:** the ground is now 0.637, and the ripple has double rhythm.
+
+**Wrong turns**
+- Harmonics counted from ω: "2nd, 4th, 6th" of the mains; or n = 1, 2, 3 of the new period: both ways are in books.
+- A/π: half wave.
+- ω itself present: no.
+
+**Formula:** x = 2A/π − (4A/π)(cos 2ωt/3 + cos 4ωt/15 + cos 6ωt/35): 3 = 1·3, 15 = 3·5, 35 = 5·7: easy to keep.
+
+**Test at t = 0:** 2/π − (4/π)(⅓ + 1/15 + 1/35 and so on = ½) = 0 ✓.
+
+**First ripple:** 0.424A at 100 Hz: that is 67% of the dc: a filter must take it.
+
+**Falls as 1/n²:** corners, no jumps ✓.
+
+**230 V bridge:** dc 207 V, 100 Hz part 138 V peak; with L filter: I₂ = 138/(2ωL): this formula sizes the choke.
 :::remember **DC 2A/π, only even harmonics.**
 ```
 
@@ -9798,6 +10164,24 @@ $+\dfrac{A}{2}\sin\omega t$
 :::answer
 $x(t) = \dfrac{A}{\pi} + \dfrac{A}{2}\sin\omega t - \dfrac{2A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 DC $A/\pi = 0.318A$ (half of the full-wave $0.637A$, as expected: half the humps). Then the fundamental, then **only even harmonics**. Sense check: average of $A\sin$ over a positive half is $2A/\pi$, and it is on half the time, giving $A/\pi$ ✓.
+:::more **Half a loaf is half a sine plus half of the double-humped one.**
+
+**Wrong turns**
+- Only odd harmonics: "square-like".
+- Fundamental A.
+- dc 2A/π.
+
+**Test at ωt = 90°:** 0.318 + 0.5 + 0.637(⅓ − 1/15 + 1/35) = 0.318 + 0.5 + 0.188 = 1.006 ✓ ≈ 1.
+
+**At 270°:** 0.318 − 0.5 + 0.188 = 0.006 ✓ ≈ 0.
+
+**The split trick:** max(x, 0) = ½(x + |x|): works for any wave: also triangle and noise.
+
+**rms:** A/2: power A²/4 = 0.101 + 0.125 + 0.0225 and small rests ✓ 0.25.
+
+**Why is half wave disliked?** DC in the supply current (transformer saturates), ripple at 50 Hz, large second harmonic.
+
+**Single thyristor or a dimmer with one half missing:** the same spectrum: a fault in one valve of a rectifier is seen by the 50 Hz line in the output.
 :::remember **A/π + (A/2) sin ωt + even ones.**
 ```
 

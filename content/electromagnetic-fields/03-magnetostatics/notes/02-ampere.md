@@ -42,6 +42,20 @@ $2xy^2 - 0 = 8$
 :::step The length of the arrow.
 $\sqrt{16 + 64 + 64} = \sqrt{144}$
 :::answer $\ans{|\vec J| = 12\ \text{A/m}^2}$
+:::more **A little paddle wheel in the stream of H:** if it turns, a current goes through there.
+
+**Wrong turns**
+- Point put in first: then all slopes are 0.
+- J_y with the wrong sign: +8 here does not change the size, but in direction questions it does.
+- Divergence instead of curl: 2x + 2x²y + 2x²y²z.
+
+**Order that never fails:** x → y → z → x: J_x takes y, z; J_y takes z, x; J_z takes x, y; first letter differentiates the **last** component: ∂H_z/∂y − ∂H_y/∂z ✓.
+
+**Check of the result:** div J must be 0: ∂(2x²yz²)/∂x + ∂(−2xy²z²)/∂y + ∂(2xy²)/∂z = 4xyz² − 4xyz² + 0 ✓: a wonderful test: always works, as no charge piles up.
+
+**Is this H possible?** div H = 2x + 2x²y + 2x²y²z ≠ 0: in air not a real field: exam fields often are only for calculating.
+
+**1, 2, 2 pattern:** 4, 8, 8 → 12: like 1-2-2-3.
 :::remember **J = curl H. First differentiate, then put in the numbers.**
 ```
 
@@ -73,6 +87,24 @@ $I_{\text{enc}} = 2\pi J_ar^5/5$
 :::step Ampère.
 $H\times2\pi r = 2\pi J_ar^5/5$
 :::answer $\ans{\vec H = \dfrac{J_ar^4}{5}\,\vec a_\phi}$
+:::more **Rainfall that gets heavier toward the edge of a round field:** add ring by ring.
+
+**Wrong turns**
+- J·πr² = J_a r³ · πr²: then H = J_a r⁴/2: the inner rings had less.
+- 2π r dr forgotten: r⁴/4.
+- Total current put in: only for r > b.
+
+**Outside:** H = J_a b⁵/(5r); at r = b both b⁴/5 ✓ no jump.
+
+**General for J = J_a rⁿ:** H = J_a r^(n+1)/(n + 2): n = 0: Jr/2 ✓ the well-known even case. One formula for all.
+
+**Skin effect** does this in real life: more current near the surface: then little field inside.
+
+**Average J:** 2J_a b³/5.
+
+**Twin in electrostatics:** ρ = ρ_a rⁿ in a cylinder: E = ρ_a r^(n+1)/((n + 2)ε): the same integral: GATE asks both.
+
+**Energy inside** → internal inductance: smaller than µ₀/8π, as the current sits outside.
 :::remember **Uneven J: $I = \int J\,2\pi r\,dr$.** Check with the curl: $\dfrac1r\dfrac{d(rH)}{dr} = J_ar^3$. Good.
 ```
 
@@ -109,6 +141,26 @@ $H = 5/2$
 :::step Direction above the sheet: $\vec a_{\text{current}}\times\vec a_{\text{to point}} = \vec a_x\times\vec a_z$.
 $-\vec a_y$
 :::answer $\ans{H = 2.5\ \text{A/m, along}\ -y}$
+:::more **Rain on an endless plain:** no matter how high you fly, it looks the same.
+
+**Wrong turns**
+- 5.
+- 5/(2π·1): wire formula.
+- Point (1, 1, 1) used for a distance √3.
+
+**Below the sheet:** +a_y: jump of H across the sheet = 5 = K ✓: this is the boundary condition: next topic.
+
+**Two sheets** with +K and −K: between them K, outside 0: this is the ideal solenoid or a strip line: next example.
+
+**Vector formula:** H = ½K × a_n: a_x × a_z = −a_y ✓.
+
+**B here:** 3.14 µT.
+
+**Electrostatic brother:** sheet charge: E = ρ_s/2ε: also without distance.
+
+**How large is "endless"?** The point must be much nearer than the edges.
+
+**In machines** the winding in the slots is treated as such a sheet: "linear current density" A/m: 50,000 A/m in large machines.
 :::remember **Sheet: K/2, no distance in it.**
 ```
 
@@ -130,6 +182,22 @@ Two wide strips with go and return current have the inductance $L$ per metre. Th
 :::step $L = \mu_0d/w$, so it goes with $d$.
 half
 :::answer $\ans{L/2}$
+:::more **A narrower corridor lets fewer people stand in it:** the crowd density is the same.
+
+**Wrong turns**
+- 2L.
+- "Field doubles as they are closer": for wide strips H = I/w: does not contain d.
+- L/4.
+
+**Capacitance:** doubled: εw/d: product stays με ✓. Z_c = √(L/C) = 377·d/w: half.
+
+**Numbers:** d = 1 mm, w = 10 cm: 12.6 nH/m; as two thin wires it would be 1 µH/m.
+
+**That is why** laminated busbars (wide, flat, close together) are used in inverters: small L, small voltage spikes at switching: L·di/dt: 12 nH × 1000 A/µs = 12 V instead of 1000.
+
+**For round wires:** L = (µ₀/π) ln(D/r): halving D reduces only by ln 2: far less: strips and wires behave differently.
+
+**Force between the strips:** B²/2µ₀ per area: pushes apart; does not depend on d either.
 :::remember **Closer conductors: less inductance, more capacitance.** For any such line $LC = \mu\varepsilon$.
 ```
 

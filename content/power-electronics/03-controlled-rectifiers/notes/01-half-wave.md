@@ -49,6 +49,24 @@ $325.3/6.283 = 51.8$ V
 $51.8\times1.5 = 77.7$ V
 :::answer
 **About 78 V.** (The full-wave formula would give twice this, 155 V.)
+:::more **A shop that opens an hour late each day:** the rest of the day is sold as usual.
+
+**Wrong turns**
+- 230 used as peak: 55 V.
+- cos 60° alone: 51.8 × 0.5: belongs to a full converter.
+- V_m/π.
+
+**Three values to know:** α = 0: 103.5 V; 90°: 51.8; 180°: 0.
+
+**Current with 10 Ω:** 7.8 A average; rms larger: next example.
+
+**With an L in the load** the current goes on after 180°: the output gets a negative tail: average falls: (V_m/2π)(cos α − cos β): R-load: β = 180° ✓ the same formula.
+
+**With a freewheeling diode:** the tail is cut off: again this formula.
+
+**Reverse voltage at the SCR:** 325 V; forward up to 282 V before firing at 60°.
+
+**In half-wave the mains carry dc:** forbidden for large loads.
 :::remember **(V_m/2π)(1 + cos α). Full wave: V_m/π.**
 ```
 
@@ -77,6 +95,22 @@ $(3.142 - 1.047) + \dfrac{\sin120°}{2} = 2.094 + 0.433 = 2.527$
 $\sqrt{2.527} = 1.590$; $87.8\times1.590 = 139.6$ V
 :::answer
 **About 140 V.** The 8 Ω is not needed for the voltage; it would give the rms current, 17.4 A.
+:::more **Heat counts, not height:** squares are added.
+
+**Wrong turns**
+- 78 V: average.
+- α in degrees inside the bracket.
+- sin 2α with minus: + ✓: late start: check α = 0: V_m/2; α = 90°: V_m/2 · √½ ✓.
+
+**Numbers for memory** (as part of V_m): 0°: 0.5; 60°: 0.448; 90°: 0.354; 120°: 0.221.
+
+**From here:** power: 139.6²/8 = 2.44 kW; supply current rms = load current 17.4 A; S = 3.84 kVA; pf = 0.635 = 139.6/220 ✓ shortcut: V_o,rms/V_s for a resistor load.
+
+**Form factor:** 139.6/74.3 = 1.88.
+
+**The full-wave circuit:** √2 times: 197 V.
+
+**A lamp dimmer** (triac): the same with both halves: 197 V at 60°: 80% of the power: the first 60° hardly change the light ✓ sine is small there.
 :::remember **V_m/2·√(1 − α/π + sin 2α/2π), α in radians.**
 ```
 
@@ -151,6 +185,24 @@ the load voltage is positive and the diode is reverse biased: it carries nothing
 the inductor keeps the load current going; the diode gives it a path
 :::answer
 **It conducts the load current during the OFF period of the thyristors.** It does not add to or oppose the thyristor current, and it does not turn the thyristors on.
+:::more **A side door for the crowd when the main gate closes.**
+
+**Wrong turns**
+- "It protects against reverse voltage".
+- "Improves the average, so it carries current all the time".
+- Turns the SCR on.
+
+**What does it change?** (1) no negative output: higher average; (2) smoother current; (3) SCR can block earlier: safe turn-off; (4) better input pf, as the source current ends at 180°.
+
+**What does it cost?** No inversion any more: one quadrant.
+
+**In numbers:** share of the diode in the current: single-phase full converter with FWD: α/π; chopper: 1 − d.
+
+**Where the coil's energy goes:** round through L and R: heats R, decays with τ = L/R.
+
+**Every relay coil** driven by a transistor has the same diode: without it: hundreds of volts at switching off.
+
+**Which way round?** Cathode at +: blocks normally ✓.
 :::remember **FWD: works in the off time; no negative output.**
 ```
 
@@ -168,6 +220,24 @@ $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$
 $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$
 :::answer
 **$\alpha \approx 69.3°$.** The R and L values are not needed, because the diode fixes the output shape whatever the load.
+:::more **With the diode the load's coil cannot change the shape:** so L and R are only decoration.
+
+**Wrong turns**
+- Formula with β.
+- cos α = 70/103.5.
+- 230 V rms from 325 and then used in V_m's place.
+
+**Current:** 7 A average.
+
+**Is the current continuous?** τ = 5 ms, free time from 180° to 360° + 69° = 13.9 ms: 2.8 τ: nearly dies: whatever: the output voltage formula holds as long as the diode conducts or the current is zero: in both cases v_o = 0 ✓.
+
+**Largest possible:** 103.5 V.
+
+**If a battery were in the load,** v_o = E at zero current: then L and R do matter: read the circuit.
+
+**Without the diode:** β from the transcendental equation: about 235°: average lower.
+
+**cos⁻¹ 0.353:** between 60° (0.5) and 90°: 69° ✓ plausible.
 :::remember **V_o = (V_m/2π)(1 + cos α).** R and L do not matter.
 ```
 
@@ -187,6 +257,24 @@ $v_o \to 0$ and $i_o = v_o/R \to 0$ together
 there is none: the conducting SCR and diode of the bridge simply stop
 :::answer
 **0 A.** The transformer ratio and the firing angles are there to tempt you into a calculation.
+:::more **An umbrella on a sunny day:** it is there, but has nothing to do.
+
+**Wrong turns**
+- Calculated with α/π·I.
+- 325/10 V and R searched for.
+- "The bridge freewheels itself, so half".
+
+**When would it carry something?** With L: then in 0 to α: rms I·√(α/π) = 0.707I at 90°.
+
+**What does the load get?** V_m = 32.5 V: (32.5/π)(1 + cos 90°) = 10.4 V.
+
+**SCR:** each conducts 90° of 360.
+
+**Exam psychology:** much data (10:1, 90°, 270°) and a component without work: first ask "which law makes current flow here?".
+
+**The same trick question:** current of the diode across a resistor in a chopper: 0; and "with R-load, is conduction continuous?" no: ends at each zero.
+
+**Discharge:** only C, L or E can drive current when the source is off.
 :::remember **FWD only matters with a coil.**
 ```
 
@@ -206,6 +294,27 @@ $v_o$ can never go below zero: $v_o \ge 0$
 current flows only from anode to cathode: $i_o \ge 0$
 :::answer
 **$v_o \ge 0$ and $i_o \ge 0$.** Without the diode, a full converter can have $v_o < 0$ while $i_o > 0$.
+:::more **Two bans:** no negative voltage (diode), no negative current (valves).
+
+**Wrong turns**
+- "Full converter: v_o may be negative": without the diode yes.
+- "The diode lets the current reverse": it reverses inside the diode, not in the load.
+
+**Quadrants**
+
+| circuit | v | i |
+|---|---|---|
+| semi / full + diode | + | + |
+| full converter | ± | + |
+| dual | ± | ± |
+
+**Use:** no regeneration: a motor cannot brake with it.
+
+**Then why four SCRs and a diode?** Same output as a semi-converter; better: no half-waving problem.
+
+**Average:** (V_m/π)(1 + cos α).
+
+**Instantaneous, not average:** the question asks for each moment: with a large L v_o without diode dips below zero already at α = 10°, although its average is positive: words matter.
 :::remember **Both ≥ 0: one quadrant.**
 ```
 
@@ -236,6 +345,24 @@ $45.0(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$
 $\alpha = 96.4°$
 :::answer
 **Positive half cycle, $\alpha \approx 96.4°$.** The SCR can conduct only when its anode is positive, that is, in the positive half of $e$.
+:::more **A pump must lift water 20 m and overcome 20 m of friction.**
+
+**Wrong turns**
+- Only 20 V.
+- 83.6: sign lost: cos negative → above 90° ✓ positive average still, as (1 + cos).
+- "Negative half, since α > 90°".
+
+**Would it work without L?** A resistor-only charger conducts only while v > 20 V.
+
+**Firing condition:** at 96.4° the supply is 281 V > 20 ✓; here with freewheeling current running, the voltage at the SCR before firing is the supply itself ✓.
+
+**Power:** battery 2 kW, heat 2 kW: 50%: too much resistance.
+
+**Currents:** SCR 180 − 96.4 = 83.6°: average 23.2 A, diode 76.8 A; rms 48.2 and 87.6.
+
+**Input:** S = 200 × 48.2 = 9.64 kVA for 4 kW: pf 0.41.
+
+**A bridge** with the same diode would need 90(1 + cos α) = 40: α = 123.7°.
 :::remember **V_o = E + IR.**
 ```
 

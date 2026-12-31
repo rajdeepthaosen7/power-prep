@@ -67,6 +67,22 @@ $P_1 = 120$ MW, $P_2 = 80$ MW
 :::step λ from either unit
 $2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
 :::answer $\ans{P_1 = 120\ \text{MW},\ P_2 = 80\ \text{MW},\ \lambda = 3.2\ \text{Rs/MWh}}$
+:::more **Two shops, prices rising with each kilo sold:** you go to and fro until both ask the same.
+
+**Wrong turns**
+- 100 : 100.
+- All to unit 2, "as 1.6 < 2.0": at 40 MW it already costs 2.4.
+- Average cost instead of incremental.
+
+**What would equal sharing cost more?** From 120/80 to 100/100: ½ · (0.01 + 0.02) · 20² = 6 Rs/h: tiny: near the optimum the curve is flat: so ±5% does not matter; far away it does.
+
+**Check of the direction:** at 100/100: λ₁ = 3.0, λ₂ = 3.6: shift from 2 to 1 ✓.
+
+**Cost function:** C₁ = 2P + 0.005P² + a: IC is its slope: ½ enters: trap when C is given: 0.01P², IC = 0.02P.
+
+**λ = 3.2** is the price of the next MWh: market price.
+
+**Proof** with Lagrange: ∂/∂P(C₁ + C₂ − λ(P₁ + P₂ − 200)) = 0 ✓.
 :::remember **Equal IC.** Not equal power.
 ```
 
@@ -86,6 +102,21 @@ $0.6P_1 = 96$
 :::step Solve
 $P_1 = 160$ MW, $P_2 = 100$ MW
 :::answer $\ans{160\ \text{MW and}\ 100\ \text{MW}\ (\lambda = 72)}$
+:::more **Two equations, two unknowns, one minute.**
+
+**Wrong turns**
+- Slopes exchanged: the flatter unit must get more.
+- Δb = 40 − 32 = +8 for unit 1: the dearer start gets **less**: (−8 + 104)/0.6 = 160 ✓.
+
+**λ:** 40 + 32 = 72; 32 + 40 = 72 ✓ always check: finds all slips.
+
+**λ directly:** λ = (P_D + Σb/c)/(Σ1/c) = (260 + 200 + 80)/(5 + 2.5) = 540/7.5 = 72 ✓: for three or more units the best way: then P_i = (λ − b_i)/c_i.
+
+**For small load:** 40 MW: unit 2 alone would cost 48 at the margin; at P₂ = 20 its price is already 40: from there both share: P₁ = 13.3, P₂ = 26.7, λ = 42.7 ✓.
+
+**Start of unit 1:** only when λ > 40.
+
+**Costs:** ∫IC: C₁ = 40 · 160 + 0.1 · 160² = 8960; C₂ = 5200: Rs/h plus fixed.
 :::remember **P₁ = (Δb + c₂P_D)/(c₁ + c₂), with the slopes c.** Check λ.
 ```
 
@@ -111,6 +142,24 @@ $\Delta\lambda = 0.2$, so λ goes 3.2 → 3.4
 :::step Shares
 $\Delta P_1 = 0.2 \div 0.01 = 20$ MW; $\Delta P_2 = 0.2 \div 0.02 = 10$ MW
 :::answer $\ans{\text{unit 1 takes 20 MW, unit 2 takes 10 MW}}$
+:::more **The gentle slope takes the extra crowd.**
+
+**Wrong turns**
+- 15 each.
+- 10 and 20: turned round.
+- In the ratio of present loads: 18 : 12.
+
+**Like parallel resistors:** current goes as 1/R; λ as the voltage: P_i = Δλ/c_i ✓ the same picture: Δλ = 30/(100 + 50).
+
+**Participation factors:** ⅔ and ⅓: control rooms use them each few seconds.
+
+**And governors?** Droop shares in the same way: ΔP ∝ 1/R: but there the frequency plays the part of λ.
+
+**Cost of the extra 30 MW:** mean λ 3.3 × 30 = 99 Rs/h.
+
+**If unit 1 has only 10 MW left:** it takes 10, unit 2 the other 20: λ₂ = 3.6: next example.
+
+**Test:** 140/90: λ₁ = 3.4, λ₂ = 3.4 ✓.
 :::remember **Shares go as 1/slope.**
 ```
 
@@ -130,6 +179,24 @@ $P_2 = 200 - 110 = 90$ MW
 :::step ICs now
 $\lambda_1 = 2.0 + 1.1 = 3.1;\ \lambda_2 = 1.6 + 1.8 = 3.4$
 :::answer $\ans{P_1 = 110,\ P_2 = 90\ \text{MW; the ICs are no longer equal}}$
+:::more **The best player may play only half the match.**
+
+**Wrong turns**
+- 120/80 kept.
+- Load reduced.
+- λ of the system 3.1: it is 3.4: the next MW comes from unit 2 ✓.
+
+**Rule (Kuhn-Tucker):** at upper limit: IC_i ≤ λ ✓ (3.1 < 3.4): would like more; at lower limit: IC_i ≥ λ. If the inequality is the wrong way, the unit must be freed again.
+
+**Extra cost through the limit:** ½ · 0.03 · 10² = 1.5 Rs/h.
+
+**Value of one more MW of capacity:** 0.3 Rs/MWh: "shadow price".
+
+**Several units:** fix the worst offender, solve the others for the rest, check again.
+
+**Lower limits** matter too: a coal unit cannot go below 40 to 55%.
+
+**GATE:** often P_max is slipped into the text and forgotten: after each solution compare with the limits.
 :::remember **At a limit: fix it, solve for the others.**
 ```
 
@@ -177,6 +244,24 @@ $500 + 65.2 - 4.25 = 561$ MW
 :::step Check: $L_2 = 1/(1 - 0.130)$, $IC_2 = 22.6$
 $22.6 \times 1.15 = 26.0$ ✓
 :::answer $\ans{P_1 = 500,\ P_2 = 65.2,\ P_L = 4.25,\ P_D \approx 561\ \text{MW}}$
+:::more **Milk from a far farm:** some is spilled on the way: so each litre that arrives costs more.
+
+**Wrong turns**
+- Derivative 0.001P₂: it is 0.002P₂.
+- P₂ = 6/0.04 = 150: loss ignored.
+- Load = 565.
+
+**How much is the far one punished?** 150 → 65 MW: a big step, though the losses are only 0.75% of the total: since the **incremental** loss is 13%: derivative counts, not average.
+
+**Losses always ½ of incremental × P** for squares ✓ 0.13 · 65.2/2 = 4.25.
+
+**General loss formula:** B-coefficients: P_L = ΣΣP_iB_ijP_j.
+
+**Plant beside the load:** L = 1 ✓; a plant whose generation reduces losses (at the end of a weak line) has L < 1: gets preferred.
+
+**In the market:** λ differs from node to node: "locational price".
+
+**If λ were 25:** P₁ = 450, P₂ = 5/0.09 = 55.6.
 :::remember **IC·L = λ, L = 1/(1 − ∂P_L/∂P).**
 ```
 

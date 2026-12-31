@@ -27,6 +27,24 @@ $\bar Q_2Q_0$
 :::step Join 010 and 110: $Q_1 = 1$ and $Q_0 = 0$ stay.
 $Q_1\bar Q_0$
 :::answer $\ans{D_1 = \bar Q_2Q_0 + Q_1\bar Q_0}$
+:::more **D is a wish for tomorrow:** look at tomorrow's list and mark it at today's row.
+
+**Wrong turns**
+- Rows with Q₁ = 1 **now**: 011, 010, 110, 111.
+- Joining 011 and 010 as well: allowed, but superfluous (consensus Q̄₂Q₁).
+- Binary order assumed.
+
+**The others:** D₂ = Q₁Q̄₀ + Q₂Q₀; D₀ = Q₂Q₁ + Q̄₂Q̄₁ = Q₂ ⊙ Q₁ ✓ XNOR.
+
+**Check with 111:** next 101: D₁ = 0·1 + 1·0 = 0 ✓.
+
+**No unused states:** all 8 are in the round.
+
+**Why Gray?** Only one flip-flop changes at each clock: little current, no glitches, safe when read by another clock: pointer of FIFO memories.
+
+**With T flip-flops:** T₁ = Q₁ ⊕ D₁: 1 only in rows 001 and 111: T₁ = Q̄₂Q̄₁Q₀ + Q₂Q₁Q₀.
+
+**Way of work for any counter:** table: present | next | inputs; K-map; unused states test.
 :::remember **D = next state. Collect the rows where it is 1.**
 ```
 
@@ -42,6 +60,24 @@ $J_0 = \bar Q_1$, $K_0 = 1$
 :::step $Q_1$ goes 0→0, 0→1, 1→0.
 $J_1 = 0, 1, ×$ and $K_1 = ×, ×, 1$
 :::answer $\ans{J_1 = Q_0,\ K_1 = 1,\ J_0 = \bar Q_1,\ K_0 = 1}$
+:::more **A don't-care is a free joker:** play it where it makes the hand simplest.
+
+**Wrong turns**
+- J₀ = 1: then 10 → 11.
+- K's calculated with gates though 1 is enough.
+- Excitation table wrong: 0→0: 0×; 0→1: 1×; 1→0: ×1; 1→1: ×0.
+
+**Check:** 00: J₀ = 1: → 01 ✓; 01: J₁ = 1, K₀ = 1 → 10 ✓; 10: J₀ = 0, K₁ = 1 → 00 ✓.
+
+**With D:** D₁ = Q₀ (·Q̄₁ or joker), D₀ = Q̄₁Q̄₀: one gate: JK needs none: this is the reason why JK was loved in the time of single chips.
+
+**Duty:** Q₁: ⅓, Q₀: ⅓.
+
+**50% duty with ÷3?** Needs both clock edges: a further flip-flop.
+
+**MOD-3 × MOD-2** = 6 ✓ as in topic 2, example 4: now you see where its J's came from.
+
+**11 → 00** ✓ safe.
 :::remember **Unused states are "don't care", too.** Check at the end that 11 does not trap the counter: here $11 \to 00$. Good.
 ```
 
@@ -79,6 +115,21 @@ it stays, in both states
 :::step $A = 0$: $D = \bar Q$.
 it changes, in both states
 :::answer $\ans{A = 1:\ \text{stay};\ A = 0:\ \text{change}}$
+:::more **A coin on the table:** A = 1: leave it; A = 0: turn it.
+
+**Wrong turns**
+- "MUX with Q̄ at 0, so A = 0 resets".
+- Arrows drawn with exchanged labels.
+
+**State diagram:** two circles; loops labelled 1 at both; arrows both ways labelled 0 ✓: GATE shows four such pictures: test one arrow (A = 0 from 0 → 1) and one loop.
+
+**D = Ā Q̄ + AQ = A ⊙ Q** ✓ XNOR: compare example 1 of the first lesson (XOR: T = X).
+
+**Number of arrows:** states × input values = 4: a drawing with fewer is incomplete.
+
+**With two inputs** at the MUX's select: 4 choices: hold, load, shift left, shift right: universal shift register 74194: exactly this with 4:1 MUX.
+
+**Outputs:** Moore: written in the circle; Mealy: on the arrow "input/output".
 :::remember **It is a T flip-flop with $T = \bar A$.**
 ```
 
@@ -92,6 +143,20 @@ $D = B\oplus C = C\oplus C = 0$
 :::step So $D = C = B = 0$ and $A = 1$.
 $ABCD = 1000$
 :::answer $\ans{8}$
+:::more **A place where the wind stands still:** wherever you throw the leaf, there it stays.
+
+**Wrong turns**
+- Simulating all 16: possible, but only C and A are memories: 4 states: quick too.
+- B = A + A = A: the NOR inverts ✓.
+- 0001 read from the wrong end.
+
+**By simulation:** state (A, C): D = Ā ⊕ C; C⁺ = D; A⁺ = C̄: (1,0): D = 0: C⁺ = 0, A⁺ = 1 ✓ fixed. (0,0): D = 1 → (1,1) → D = 1 → (0,1) → D = 0 → (0,0): a round of three.
+
+**So** four states: one fixed point and a loop of 3: a MOD-3 counter that can hang itself up in 1000: a lock-out example ✓.
+
+**Method in equations:** memory equations with ⁺ taken away: A = C̄, C = Ā ⊕ C: from the second Ā = 0 ✓ at once: A = 1, C = 0.
+
+**The same idea in analog:** equilibrium: dx/dt = 0.
 :::remember **A fixed point: put next = present and solve.**
 ```
 

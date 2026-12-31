@@ -102,6 +102,22 @@ $H = 10/0.314 = 31.8$ A/m
 :::step In air multiply by $\mu_0$.
 $B = 4\pi\times10^{-7}\times31.8 = 4\times10^{-5}$ T
 :::answer $\ans{H = 31.8\ \text{A/m},\quad B = 40\ \mu\text{T}}$, about as strong as the field of the earth
+:::more **Butter on a ring of bread:** the same amount, spread over a longer ring, gets thinner.
+
+**Wrong turns**
+- Area of the circle: πρ²: 1/ρ² is the law for a **point** charge or a short piece.
+- 5 put in for metres.
+- H given in tesla.
+
+**Head form:** B in µT = 0.2 × I/ρ: 0.2 × 10/0.05 = 40 ✓. For 1000 A at 10 m: 20 µT: under a big power line: half the earth's field; limit for the public 100 µT.
+
+**Inside the wire** (radius a): grows evenly from 0: H = Iρ/2πa²; greatest at the surface.
+
+**Is direction clear?** Right hand: thumb = current, fingers = field.
+
+**Finite wire** seen under ±45°: 0.707 of it.
+
+**In iron with μ_r = 1000** around the wire: H the same, B a thousand times: 40 mT: current transformer: a ring core around the bar.
 :::remember **In air: $B = \dfrac{2\times10^{-7}I}{\rho}$.** No π and no calculator needed.
 ```
 
@@ -119,6 +135,27 @@ $10^{-7}/0.866 = 1.155\times10^{-7}$ T
 :::step Six sides.
 $6\times1.155\times10^{-7} = 6.93\times10^{-7}$
 :::answer $\ans{B = 0.69\ \mu\text{T}}$
+:::more **Six lamps around a table, all shining to the middle:** add six equal shares.
+
+**Wrong turns**
+- Distance 1 m (to the corner) instead of 0.866 to the side.
+- 1 A long-wire formula six times: 2 × 10⁻⁷/0.866 × 6 = 1.39: double: the sides are finite: factor sin 30° = ½.
+- π put in twice.
+
+**Other shapes, side a, I**
+
+| shape | B at the centre |
+|---|---|
+| square | 2√2 µ₀I/πa |
+| triangle | 9µ₀I/2πa |
+| hexagon | √3 µ₀I/πa |
+| circle radius R | µ₀I/2R |
+
+**Check with a circle:** radius between 0.866 and 1: 0.628 to 0.726 µT: 0.693 lies in between ✓: the best quick test.
+
+**With more and more sides** the formula becomes the circle's: n sin(π/n) → π.
+
+**N turns:** times N: a coil for a compass (tangent galvanometer).
 :::remember **For any regular polygon: $n$ sides, half angle $180^\circ/n$, $B = n\cdot\dfrac{\mu_0I}{4\pi\rho}\cdot2\sin\dfrac{180^\circ}{n}$.** For a square the half angle is 45°.
 ```
 
@@ -151,6 +188,22 @@ $5/(2\pi\times0.05) = 15.9$ A/m
 :::step Double it.
 $31.8$ A/m
 :::answer $\ans{H = 31.8\ \text{A/m}}$. With the same direction it would be 0.
+:::more **Two people walk past you on both sides in opposite directions:** you are turned the same way by both.
+
+**Wrong turns**
+- 0: this belongs to equal directions.
+- d = 0.1 as distance of each.
+- 5/(2π × 0.1) × 2 = 15.9.
+
+**Anywhere on the connecting line** at x from the first: I/2π(1/x + 1/(d − x)): smallest just in the middle! Near the wires it grows.
+
+**Outside, on the same line:** the difference: 1/x − 1/(x + d): falls quickly, as 1/x²: therefore go and return wires close together disturb little: twisted pair: the reason for twisting.
+
+**Force between them:** 2 × 10⁻⁷ × 25/0.1 = 50 µN/m: pushes apart.
+
+**If the currents were 5 and 3 A** opposite: (5 + 3)/(2π × 0.05) = 25.5.
+
+**Flux between the wires** gives the inductance: topic 5: same picture.
 :::remember **Opposite: add in the middle. Same way: cancel.**
 ```
 
@@ -166,6 +219,24 @@ $L - \tfrac L2 = \tfrac L2$ and $L + \tfrac L2 = \tfrac{3L}{2}$
 :::step Add the sizes.
 $\dfrac{\mu_0I}{2\pi}\left(\dfrac2L + \dfrac{2}{3L}\right) = \dfrac{\mu_0I}{2\pi}\cdot\dfrac{8}{3L}$
 :::answer $\ans{\vec B = -\dfrac{4\mu_0I}{3\pi L}\,\vec a_z}$
+:::more **Two bonfires on the same side:** you feel both from the same direction, the farther one less.
+
+**Wrong turns**
+- Difference 2/L − 2/3L: as if between.
+- +a_z.
+- Distances L and 2L.
+
+**Test of the direction by hand:** current to −x, point above (y larger): thumb to −x, then the fingers at a point above the wire go to −z ✓ (from +x current they would be +z).
+
+**At y = 0:** both cancel. At y = −L: the same size, +z.
+
+**Numbers:** L = 1 m, I = 1 A: 0.533 µT.
+
+**Far away** (y ≫ L): like one wire with 2I: at y = L that would be 2/L against 8/3L: 25% less: the nearer wire counts more than it "loses" by the farther.
+
+**With opposite currents:** 2/L − 2/3L = 4/3L: half of it.
+
+**GATE's four options** differ only in the sign and in 4/3 against 2/3: so direction **and** distance must be right.
 :::remember **Direction by $\vec a_{\text{current}}\times\vec a_{\text{to point}}$. It is quicker and safer than turning your hand.**
 ```
 
@@ -181,6 +252,22 @@ $2\times10^{-7}\times2/2 = 2\times10^{-7}$, downwards
 :::step Subtract.
 $6\times10^{-7}$ T
 :::answer $\ans{B = 0.6\ \mu\text{T along}\ +z}$
+:::more **Two streets cross; your distance to a street is measured across it.**
+
+**Wrong turns**
+- Distances exchanged: 4/2 and 2/1: 4 − 4 = 0: a striking wrong answer.
+- Added: 1.0.
+- √5 as distance: that is to the crossing.
+
+**Where is B = 0?** 4/y = 2/x: y = 2x: a whole line through the origin: the point (1, 2) lies on it. In the other quadrants: 2nd and 4th both add.
+
+**For other quadrants:** (−2, 1): wire 1: +8; wire 2: a_y × (−a_x) = +a_z: +2: sum 1.0 µT.
+
+**If the point lay above the plane** (z ≠ 0): then vectors with several parts: B₁ has y and z parts.
+
+**Force between crossed wires:** at right angles total force 0, but a torque wants to turn them parallel.
+
+**Quick:** B = 0.2(4/1 − 2/2) = 0.6 µT ✓ head arithmetic.
 :::remember **The distance to the $x$ axis is $y$, not $x$.** The most common slip.
 ```
 

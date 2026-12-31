@@ -4365,6 +4365,24 @@ $325.3/6.283 = 51.8$ V
 $51.8\times1.5 = 77.7$ V
 :::answer
 **About 78 V.** (The full-wave formula would give twice this, 155 V.)
+:::more **A shop that opens an hour late each day:** the rest of the day is sold as usual.
+
+**Wrong turns**
+- 230 used as peak: 55 V.
+- cos 60° alone: 51.8 × 0.5: belongs to a full converter.
+- V_m/π.
+
+**Three values to know:** α = 0: 103.5 V; 90°: 51.8; 180°: 0.
+
+**Current with 10 Ω:** 7.8 A average; rms larger: next example.
+
+**With an L in the load** the current goes on after 180°: the output gets a negative tail: average falls: (V_m/2π)(cos α − cos β): R-load: β = 180° ✓ the same formula.
+
+**With a freewheeling diode:** the tail is cut off: again this formula.
+
+**Reverse voltage at the SCR:** 325 V; forward up to 282 V before firing at 60°.
+
+**In half-wave the mains carry dc:** forbidden for large loads.
 :::remember **(V_m/2π)(1 + cos α). Full wave: V_m/π.**
 ```
 
@@ -4393,6 +4411,22 @@ $(3.142 - 1.047) + \dfrac{\sin120°}{2} = 2.094 + 0.433 = 2.527$
 $\sqrt{2.527} = 1.590$; $87.8\times1.590 = 139.6$ V
 :::answer
 **About 140 V.** The 8 Ω is not needed for the voltage; it would give the rms current, 17.4 A.
+:::more **Heat counts, not height:** squares are added.
+
+**Wrong turns**
+- 78 V: average.
+- α in degrees inside the bracket.
+- sin 2α with minus: + ✓: late start: check α = 0: V_m/2; α = 90°: V_m/2 · √½ ✓.
+
+**Numbers for memory** (as part of V_m): 0°: 0.5; 60°: 0.448; 90°: 0.354; 120°: 0.221.
+
+**From here:** power: 139.6²/8 = 2.44 kW; supply current rms = load current 17.4 A; S = 3.84 kVA; pf = 0.635 = 139.6/220 ✓ shortcut: V_o,rms/V_s for a resistor load.
+
+**Form factor:** 139.6/74.3 = 1.88.
+
+**The full-wave circuit:** √2 times: 197 V.
+
+**A lamp dimmer** (triac): the same with both halves: 197 V at 60°: 80% of the power: the first 60° hardly change the light ✓ sine is small there.
 :::remember **V_m/2·√(1 − α/π + sin 2α/2π), α in radians.**
 ```
 
@@ -4467,6 +4501,24 @@ the load voltage is positive and the diode is reverse biased: it carries nothing
 the inductor keeps the load current going; the diode gives it a path
 :::answer
 **It conducts the load current during the OFF period of the thyristors.** It does not add to or oppose the thyristor current, and it does not turn the thyristors on.
+:::more **A side door for the crowd when the main gate closes.**
+
+**Wrong turns**
+- "It protects against reverse voltage".
+- "Improves the average, so it carries current all the time".
+- Turns the SCR on.
+
+**What does it change?** (1) no negative output: higher average; (2) smoother current; (3) SCR can block earlier: safe turn-off; (4) better input pf, as the source current ends at 180°.
+
+**What does it cost?** No inversion any more: one quadrant.
+
+**In numbers:** share of the diode in the current: single-phase full converter with FWD: α/π; chopper: 1 − d.
+
+**Where the coil''s energy goes:** round through L and R: heats R, decays with τ = L/R.
+
+**Every relay coil** driven by a transistor has the same diode: without it: hundreds of volts at switching off.
+
+**Which way round?** Cathode at +: blocks normally ✓.
 :::remember **FWD: works in the off time; no negative output.**
 ```
 
@@ -4484,6 +4536,24 @@ $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$
 $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$
 :::answer
 **$\alpha \approx 69.3°$.** The R and L values are not needed, because the diode fixes the output shape whatever the load.
+:::more **With the diode the load''s coil cannot change the shape:** so L and R are only decoration.
+
+**Wrong turns**
+- Formula with β.
+- cos α = 70/103.5.
+- 230 V rms from 325 and then used in V_m''s place.
+
+**Current:** 7 A average.
+
+**Is the current continuous?** τ = 5 ms, free time from 180° to 360° + 69° = 13.9 ms: 2.8 τ: nearly dies: whatever: the output voltage formula holds as long as the diode conducts or the current is zero: in both cases v_o = 0 ✓.
+
+**Largest possible:** 103.5 V.
+
+**If a battery were in the load,** v_o = E at zero current: then L and R do matter: read the circuit.
+
+**Without the diode:** β from the transcendental equation: about 235°: average lower.
+
+**cos⁻¹ 0.353:** between 60° (0.5) and 90°: 69° ✓ plausible.
 :::remember **V_o = (V_m/2π)(1 + cos α).** R and L do not matter.
 ```
 
@@ -4503,6 +4573,24 @@ $v_o \to 0$ and $i_o = v_o/R \to 0$ together
 there is none: the conducting SCR and diode of the bridge simply stop
 :::answer
 **0 A.** The transformer ratio and the firing angles are there to tempt you into a calculation.
+:::more **An umbrella on a sunny day:** it is there, but has nothing to do.
+
+**Wrong turns**
+- Calculated with α/π·I.
+- 325/10 V and R searched for.
+- "The bridge freewheels itself, so half".
+
+**When would it carry something?** With L: then in 0 to α: rms I·√(α/π) = 0.707I at 90°.
+
+**What does the load get?** V_m = 32.5 V: (32.5/π)(1 + cos 90°) = 10.4 V.
+
+**SCR:** each conducts 90° of 360.
+
+**Exam psychology:** much data (10:1, 90°, 270°) and a component without work: first ask "which law makes current flow here?".
+
+**The same trick question:** current of the diode across a resistor in a chopper: 0; and "with R-load, is conduction continuous?" no: ends at each zero.
+
+**Discharge:** only C, L or E can drive current when the source is off.
 :::remember **FWD only matters with a coil.**
 ```
 
@@ -4522,6 +4610,27 @@ $v_o$ can never go below zero: $v_o \ge 0$
 current flows only from anode to cathode: $i_o \ge 0$
 :::answer
 **$v_o \ge 0$ and $i_o \ge 0$.** Without the diode, a full converter can have $v_o < 0$ while $i_o > 0$.
+:::more **Two bans:** no negative voltage (diode), no negative current (valves).
+
+**Wrong turns**
+- "Full converter: v_o may be negative": without the diode yes.
+- "The diode lets the current reverse": it reverses inside the diode, not in the load.
+
+**Quadrants**
+
+| circuit | v | i |
+|---|---|---|
+| semi / full + diode | + | + |
+| full converter | ± | + |
+| dual | ± | ± |
+
+**Use:** no regeneration: a motor cannot brake with it.
+
+**Then why four SCRs and a diode?** Same output as a semi-converter; better: no half-waving problem.
+
+**Average:** (V_m/π)(1 + cos α).
+
+**Instantaneous, not average:** the question asks for each moment: with a large L v_o without diode dips below zero already at α = 10°, although its average is positive: words matter.
 :::remember **Both ≥ 0: one quadrant.**
 ```
 
@@ -4552,6 +4661,24 @@ $45.0(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$
 $\alpha = 96.4°$
 :::answer
 **Positive half cycle, $\alpha \approx 96.4°$.** The SCR can conduct only when its anode is positive, that is, in the positive half of $e$.
+:::more **A pump must lift water 20 m and overcome 20 m of friction.**
+
+**Wrong turns**
+- Only 20 V.
+- 83.6: sign lost: cos negative → above 90° ✓ positive average still, as (1 + cos).
+- "Negative half, since α > 90°".
+
+**Would it work without L?** A resistor-only charger conducts only while v > 20 V.
+
+**Firing condition:** at 96.4° the supply is 281 V > 20 ✓; here with freewheeling current running, the voltage at the SCR before firing is the supply itself ✓.
+
+**Power:** battery 2 kW, heat 2 kW: 50%: too much resistance.
+
+**Currents:** SCR 180 − 96.4 = 83.6°: average 23.2 A, diode 76.8 A; rms 48.2 and 87.6.
+
+**Input:** S = 200 × 48.2 = 9.64 kVA for 4 kW: pf 0.41.
+
+**A bridge** with the same diode would need 90(1 + cos α) = 40: α = 123.7°.
 :::remember **V_o = E + IR.**
 ```
 
@@ -4655,6 +4782,25 @@ $V_{d0} = 0.9V_s$
 $0.9\times230 = 207$ V
 :::answer
 **207 V.** 230 V is the ac rms, not the dc output.
+:::more **A tap opened fully gives what the pipe allows,** not what the reservoir holds.
+
+**Wrong turns**
+- 230; 325; 220.
+- 0.9 × 230/√2.
+
+**With reserve:** real mains may be −10%: 186 V; commutation and drop: −5 V: so a motor for a 230 V full converter is made for 180 V; for semi-converter the same 207: usual 180/200 V.
+
+**Three-phase from 415:** 560 V: motor 440 V.
+
+**Why "low-impedance main"?** No overlap loss.
+
+**0.9 = 2√2/π:** keep it: every single-phase bridge question has it.
+
+**In reverse:** a 220 V dc motor needs at least 245 V ac.
+
+**At α = 0** an SCR bridge is a diode bridge: gates only allow, they do not add.
+
+**With a capacitor** behind it (no L): up to 325 V: then no 0.9 rule.
 :::remember **0.9V_s.**
 ```
 
@@ -4668,6 +4814,30 @@ Output at $\alpha = 60°$.
 $300\cos60°$
 :::answer
 **150 V.** The semi-converter formula $V_{d0}(1 + \cos\alpha)/2$ would give 225 V; that is a different circuit.
+:::more **A sliding window:** what it loses in front as positive, it takes behind as negative.
+
+**Wrong turns**
+- 225.
+- 300 × 60/180.
+- 300 − 150.
+
+**When does 225 hold?** Semi-converter, or freewheeling diode, or resistive load (no coil!): "continuous conduction" in the text decides ✓.
+
+**Table for V₀ = 1**
+
+| α | full | semi |
+|---|---|---|
+| 30° | 0.866 | 0.933 |
+| 60° | 0.5 | 0.75 |
+| 90° | 0 | 0.5 |
+| 120° | −0.5 | 0.25 |
+| 180° | −1 | 0 |
+
+**A linear controller:** make cos α ∝ control voltage: "cosine firing": then the output follows straight.
+
+**The supply:** 333 V rms.
+
+**Limit in practice:** α up to 150° to 160°: some degrees must remain for turning off.
 :::remember **Full: V₀cos α. Semi: V₀(1 + cos α)/2.**
 ```
 
@@ -4697,6 +4867,24 @@ $-200 = 20I_L - 800$, so $I_L = 30$ A
 $|V_o|I_L = 200\times30 = 6000$ W
 :::answer
 **6 kW.** Check: the battery gives $800\times30 = 24$ kW, the resistor uses $30^2\times20 = 18$ kW, and the remaining 6 kW goes back to the ac side.
+:::more **A tram going downhill:** the wheels drive the motor, the line gets the energy.
+
+**Wrong turns**
+- +200.
+- I = (800 + 200)/20 = 50.
+- V_m = 200: π is in it: 2V_m/π = 400 ✓ made to fit.
+
+**Two needs for inverting:** α > 90° **and** a dc source of the right polarity greater than |V_o|: without E the current would die.
+
+**Balance:** 24 = 18 + 6 ✓.
+
+**How can more come back?** α = 135°: V_o = −283: I = 25.9 A: 7.3 kW; at −400: 20 A: 8 kW: the more counter-voltage, the less current and heat: efficiency 25% → 50%.
+
+**Largest power:** |V| = 400 is the limit; the maximum of V(800 − V)/20 is just at 400 ✓ 8 kW.
+
+**Where?** Braking of dc drives, HVDC receiving end, solar in the old way.
+
+**pf:** 6000/(444 × 30) = 0.45.
 :::remember **α > 90°: inverter. Loop equation with signs!**
 ```
 
@@ -4720,6 +4908,26 @@ single-phase bridge: $p = 2$
 $2\times50 = 100$ Hz
 :::answer
 **100 Hz.** (A 3-phase bridge would give 300 Hz; the 230 V is not needed.)
+:::more **Two heartbeats per cycle.**
+
+**Wrong turns**
+- 50.
+- 230 or α used.
+- 200: 4 SCRs.
+
+**The same for semi and full,** any α.
+
+**Half-wave:** 50. If one SCR fails: 50 Hz appears: fault signal ✓.
+
+**Higher parts:** 200, 300 Hz: 2k·f.
+
+**Size at α = 0:** 100 Hz part 42% of V_m; at α = 90° much more: ripple is greatest there: chokes are laid out for 90°.
+
+**On the ac side:** 3, 5, 7: odd.
+
+**The filter:** series L, parallel C with resonance far below 100 Hz.
+
+**Speed of response:** one can act only every 10 ms: dead time on average 5 ms: limits the current controller: three-phase 3.3/2 ms: a reason for more pulses.
 :::remember **Ripple = p·f.**
 ```
 
@@ -4747,6 +4955,26 @@ $2\times325.3\times\cos37.9° - 200(\pi - 1.324) = 513.0 - 363.4 = 149.6$
 $I_{avg} = \dfrac{149.6}{2\pi\times2} = 11.9$ A
 :::answer
 **11.9 A.** With all four SCRs working it would be 23.8 A.
+:::more **A four-legged animal limping on one side:** half the pace.
+
+**Wrong turns**
+- 23.8.
+- (207 − 200)/2 = 3.5: the average way: wrong, since no coil keeps the current: it flows only near the peaks.
+- 1.324 rad and degrees mixed.
+
+**"Constant gate signal"** makes the SCRs into diodes ✓: conduct by themselves when v > E.
+
+**Conduction:** 104.2° around the peak; peak current 62.7 A! average 23.8: rms about 32 A: hot.
+
+**Where SCR2 sits** decides which half is lost; the other pair goes on.
+
+**If instead SCR2 were short-circuited:** the next half cycle would short the supply: fuse: worse.
+
+**PIV:** 325 V for bridge.
+
+**The mains current then has dc:** transformer buzzes: found by its sound.
+
+**Formula check** by triangle: peak 125 V above E, base 104° ✓ area about ⅔ · 125 · 1.82 = 152 ✓.
 :::remember **Steady gate signal: starts when supply > battery.** Half of the current.
 ```
 
@@ -4786,6 +5014,22 @@ the load free-wheels inside the bridge: $v_o = 0$
 the other SCR fires at $210°$ and the hump repeats
 :::answer
 **Sine humps from α to π, then zero until π + α, never negative.** A shape that dips below zero belongs to a full converter.
+:::more **A floor in the picture:** it never goes under zero.
+
+**Wrong turns**
+- Dips from 180° to 210°.
+- Zero from 0 to 30° only for resistive loads: here too ✓ but by freewheeling.
+- Current also zero.
+
+**Two sorts of semi-converters:** symmetrical (SCRs in different legs, common cathode) and asymmetrical (both SCRs in one leg): output equal; diode/SCR conduction times differ: asym.: SCR 180 − α, diode 180 + α.
+
+**Average:** (325/π)(1.866) = 193 V.
+
+**Source current:** blocks from α to 180° ✓ zero in between: displacement α/2 only.
+
+**Advantage over full:** better pf, less ripple, cheaper; disadvantage: no inversion.
+
+**Look for the mark** in picture questions: below zero? → full. Flat zero? → semi. Exactly sinus from α, zero gap **and** no L → resistor with either.
 :::remember **Semi: never below zero.**
 ```
 
@@ -4810,6 +5054,25 @@ two intervals of $\alpha$ per $2\pi$
 $\dfrac{2\alpha}{2\pi} = \dfrac{\alpha}{\pi}$
 :::answer
 **$\alpha/\pi$.** $\alpha/2\pi$ counts only one half cycle.
+:::more **The current walks 30° or 60° through the side door in each half.**
+
+**Wrong turns**
+- α/2π.
+- (π − α)/π: that is the share of the SCR + diode pair together.
+
+**Average and rms:** I·α/π; I·√(α/π).
+
+**At 60°:** one third: with 30 A: 10 A average, 17.3 rms.
+
+**Each SCR:** (π − α)/2π: 10 A ✓: 10 + 10 + 10 = 30: three equal parts at 60° ✓ pretty.
+
+**For three-phase semi:** diode only when α > 60°: 3(α − 60°)/360°.
+
+**For full converter with FWD** (single-phase) the same α/π.
+
+**When α is large,** the diode is the hardest-worked part: choose it for full current.
+
+**Without FWD:** the bridge''s own SCR-diode pair takes this time.
 :::remember **α/π.**
 ```
 
@@ -4831,6 +5094,19 @@ free-wheeling goes through one SCR and a diode, so that SCR''s current never rea
 that SCR stays on, keeps conducting, and carries a high load current
 :::answer
 **Otherwise, if a gate pulse to one of the SCRs is missed, a high load current flows in the other SCR.** The bridge does free-wheel by itself, so "it cannot free-wheel" is wrong.
+:::more **A guard who takes over the current so that the runner may sit down.**
+
+**Wrong turns**
+- "To avoid negative voltage": the bridge does that alone.
+- "To increase the output".
+
+**The story of the fault:** T1 conducts, pulse of T2 missing: T1 freewheels with D below it, then supply gets positive again: T1 conducts a **full** half wave: no control: "half-waving" ✓ next example.
+
+**Why does the FWD help?** Its drop (0.7 V) is less than T1 + D (about 2 V): the current goes over, T1 turns off.
+
+**Asymmetrical semi:** two diodes in one leg do this job by themselves: no extra diode needed ✓: good answer in theory.
+
+**In numbers for a motor:** α = 120° normally 0.25 V₀; with half-waving 0.5 V₀: the motor suddenly speeds up: dangerous.
 :::remember **FWD against half-waving.**
 ```
 
@@ -4846,6 +5122,24 @@ it free-wheels with the diode below it in the negative half, then conducts with 
 $v_o = v_s$ in every positive half (0 to $\pi$); $v_o = 0$ in every negative half (free-wheeling)
 :::answer
 **A half-wave output: full positive half sines from 0 to π and zero from π to 2π.** The bridge has become an uncontrolled half-wave rectifier.
+:::more **The horseman falls off, the horse runs on.**
+
+**Wrong turns**
+- Output zero: "no pulses".
+- Steady decay.
+- Full-wave.
+
+**Average:** V_m/π: at 230 V: 103.5 V; before at 60°: 155 V.
+
+**How long?** For ever: until the ac breaker opens: so blocking the pulses does **not** stop such a converter: a safety point!
+
+**A full converter with pulses removed:** the conducting pair stays on: output becomes the full ± sine: average falls to 0 and the current dies: safer.
+
+**With FWD:** the output goes to zero, the current decays ✓.
+
+**With low L:** the SCR turns off in the negative half: over.
+
+**Exam picture:** full half sine from 0, not from 60° ✓: this detail tells it from wrong options.
 :::remember **Half-waving: full half sines, uncontrolled.**
 ```
 
@@ -4876,6 +5170,22 @@ D3 and D4 conduct by themselves: $v_o = -v_s$; area $= 2V_m$
 $\dfrac{V_m}{2\pi}(3 + \cos30°) = \dfrac{100}{2\pi}\times3.866 = 61.5$ V
 :::answer
 **About 61.5 V.** The general result for this bridge is $V_o = \dfrac{V_m}{2\pi}(3 + \cos\alpha)$.
+:::more **One gate with a guard, the other half without a door.**
+
+**Wrong turns**
+- (V_m/π)(1 + cos α) = 59.4: near! as if both controlled.
+- (V_m/2π)(1 + cos α).
+- 100 as rms.
+
+**Range:** α 0 → 180°: from 63.7 to 31.8 V: never to zero: two diodes alone deliver half.
+
+**DC in the supply:** the halves are unequal: (V_m/2πR)(1 − cos α): bad for transformers: that is why this circuit is only for exams.
+
+**With inductive load:** from 0 to 30° the current freewheels through D3 and D2, the two diodes of the right leg: v_o = 0 again ✓ the same average.
+
+**Check:** 3.866 × 15.92 = 61.5 ✓.
+
+**rms** in case of need: add the squares of both halves.
 :::remember **(V_m/2π)[(1 + cos α) + 2].**
 ```
 
@@ -4893,6 +5203,26 @@ $V_o = 80 + 20\times2 = 120$ V
 $\dfrac{80\pi}{2\pi}(3 + \cos\alpha) = 40(3 + \cos\alpha) = 120$, so $\cos\alpha = 0$
 :::answer
 **$\alpha = 90.00°$.**
+:::more **A chain of simple steps:** power → current → voltage → angle.
+
+**Wrong turns**
+- 10 mH used for a drop.
+- V_o = 80.
+- V_m = 80.
+
+**V_m/2π = 40** ✓ made to fit: numbers with π tell you which formula the examiner has in mind.
+
+**Check:** 120 V × 20 A = 2400 = 1600 + 800 ✓.
+
+**Range of V_o:** 80 to 160 V: so the battery''s 80 V is just the lower limit: at α = 180° the current is zero.
+
+**Largest charging current:** (160 − 80)/2 = 40 A.
+
+**If the battery were reversed,** the current would be 100 A: danger.
+
+**"Lossless battery"** = ideal voltage source.
+
+**Ripple:** 50 Hz part remains because of the asymmetry: 10 mH = 3.1 Ω at 50 Hz: the current pulses strongly.
 :::remember **V_o = E + IR, then solve for α.**
 ```
 
@@ -4914,6 +5244,25 @@ nothing new is fired and there is no free-wheeling path, so T2 and D1 stay on: $
 $\dfrac{V_m}{2\pi}(1.5 + 1.5 - 0.5) = \dfrac{100\times2.5}{2\pi} = 39.79$ V
 :::answer
 **39.79 V.** Forgetting the negative piece from $0$ to $60°$ gives 47.7 V.
+:::more **A round dance in which each dancer lets go only when another takes the hand.**
+
+**Wrong turns**
+- 47.7.
+- Formula of semi or full converter used blindly.
+- v_o = 0 from 0 to 60.
+
+**Method for every odd bridge:** list who conducts: a valve goes out only when its partner in the **same row** (top or bottom) takes over: top: T1 ↔ D1; bottom: T2 ↔ T3 ✓.
+
+- top: D1 takes over by itself as soon as its anode is higher; T1 only when fired.
+- bottom: only by firing.
+
+**General:** V_m/2π·[(1 + cos α) + 2 cos α] = (V_m/2π)(1 + 3 cos α): 60°: 2.5 ✓: a nice relative of (3 + cos α): one diode more or less.
+
+**At 90°:** 15.9 V; zero at α = 109.5°.
+
+**Power:** 398 W at 10 A.
+
+**Input current:** ±10 A blocks of 120° and 180°: with dc part.
 :::remember **Mind the negative piece.**
 ```
 
@@ -4950,6 +5299,27 @@ diode bridge: d-T
 chopper: e-Q
 :::answer
 **a-R, b-S, c-P, d-T, e-Q.**
+:::more **Know the birds by their silhouette.**
+
+**Wrong turns**
+- a and b exchanged: phase voltage has **six** steps with two heights; line voltage has three levels with gaps.
+- d as a 3-pulse: count: six.
+
+**More silhouettes**
+
+| picture | circuit |
+|---|---|
+| blocks of 120° in the current | bridge with coil load |
+| square ±E | single-phase inverter |
+| flat zero after π | semi-converter |
+| triangle current | L with square voltage |
+| 3 humps, never zero | 3-phase half-wave |
+
+**Values:** a: rms 0.471E, b: 0.816E ✓ ratio √3.
+
+**e:** at turn-off the commutating capacitor adds its E to the supply: load sees 2E, falling straight with I/C.
+
+**Matching questions:** fix the two certain ones first; usually only one option is left: d-T and c-P already decide.
 :::remember **Star phase of a 180° inverter: thirds.**
 ```
 
@@ -5093,6 +5463,24 @@ start: $V_{ml}\sin90° = V_{ml}$ (the peak); end: $V_{ml}\sin150° = 0.5V_{ml}$
 $V_{ml} - 0.5V_{ml} = 0.5V_{ml}$
 :::answer
 **0.5.** At $\alpha = 0$ the ratio would be $1 - \sqrt3/2 = 0.134$: the ripple grows with $\alpha$.
+:::more **From the hill''s top down its slope:** a later slice has a greater difference in height.
+
+**Wrong turns**
+- 0.134.
+- 1 − cos 30° = 0.134: the same.
+- Ratio to the average (0.866 · 0.955).
+
+**General:** for α ≤ 30°: the peak is still inside: max = 1; min = cos(30° + α): α = 30°: 0.5 ✓. For α > 30°: start sin(60 + α): e.g. 60°: 0.866 to 0: ripple 0.866; 90°: 0.5 to −0.5: 1: greatest.
+
+**Single-phase bridge** at 0°: 1.
+
+**Consequence for the choke:** size for α = 90°.
+
+**Frequency stays** 300 Hz.
+
+**When does the output first go below zero?** α > 60° ✓ as the slice then passes 180°.
+
+**With resistive load:** from 60° on the current has gaps; formula changes: V_ml·(3/π)(1 + cos(60° + α)).
 :::remember **Slice of 60°, from 60° + α to 120° + α.**
 ```
 
@@ -5118,6 +5506,24 @@ $I_d = 50000/420 = 119.05$ A
 $I_d/\sqrt3 = 119.05/1.732 = 68.73$ A
 :::answer
 **68.73 A.** 39.68 A is the average ($I_d/3$); 97.2 A would be the line rms.
+:::more **Three shifts of guards.**
+
+**Wrong turns**
+- 39.7; 97.2; 119.
+- 50 kW/(√3 · 415).
+- Voltage 415 used.
+
+**Check the angle:** −420 = 560 cos α: 138.6° ✓ possible.
+
+**Losses:** 39.7 × 1.2 V = 48 W each (+ r·68.7²): about 0.7% in all.
+
+**Choice of SCR:** average current rating given for half sine 180°: for 120° blocks a bit derated: catalogue.
+
+**Voltage:** 415√2 = 587: with reserve 2 to 2.5: 1400 V type.
+
+**Grid current:** fundamental 0.78 × 119 = 92.8 A: S₁ = 66.7 kVA; P 50; Q 44.2 kVAr drawn ✓ inverter still needs Q.
+
+**In MCQ:** all three numbers 39.7, 68.7, 97.2 stand there: "each thyristor, rms" → middle.
 :::remember **SCR: I/√3. Line: 0.816I.**
 ```
 
@@ -5133,6 +5539,22 @@ its **peak** is $I_d$
 average 0; rms $0.816I_d$; fundamental rms $0.78I_d$
 :::answer
 **Its peak value.**
+:::more **A block of wood has its height, whatever its length.**
+
+**Wrong turns**
+- rms: "as for dc".
+- Fundamental''s peak: 1.10I_d: higher than the block!
+- Average.
+
+**Numbers of the 120° block:** peak 1; rms 0.816; fundamental rms 0.780, peak 1.103; average of one half 0.667.
+
+**With star-delta transformer:** steps: other values.
+
+**Single-phase full converter:** peak **and** rms equal I_d: there both would be right: difference between the two circuits: that is why the question says "3-phase".
+
+**Overlap** rounds the edges: rms a little smaller.
+
+**Clamp meter in the workshop:** shows 0.816I_d (true rms) or 0.78·something for a cheap one: helps to find I_d without opening the dc side.
 :::remember **Peak = I_d, rms = 0.816I_d.**
 ```
 
@@ -5146,6 +5568,23 @@ rms value of the ac line current.
 $0.8165\times100$
 :::answer
 **81.65 A.** The 415 V and 400 V only fix $\alpha$ ($\cos\alpha = 400/560.3$); they do not change the current blocks.
+:::more **The road does not care why the trucks run on it.**
+
+**Wrong turns**
+- 100/√3; 78; 100.
+- P = √3VI: 40,000/(719) = 55.6: that would be at pf 1.
+
+**From power:** pf = 40,000/(√3 · 415 · 81.65) = 0.682 = 0.955 cos α = 0.955 × 0.714 ✓: a beautiful cross-check.
+
+**α** = 44.4°.
+
+**kVA** = 58.7: transformer size.
+
+**At a lower dc voltage** with the same 100 A: same line current, lower pf: a slow motor with full torque loads the mains as much as a fast one: only as Q.
+
+**Cable size:** by 81.65 A plus skin effect of harmonics.
+
+**Two such bridges** (12-pulse): 5th and 7th vanish: rms sum less than double: 1.577 × 100 A for equal ratios.
 :::remember **√(2/3) = 0.816. Voltage does not matter.**
 ```
 
@@ -5174,6 +5613,24 @@ $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$
 $180° - 124.9° = 55.1°$
 :::answer
 **About 55°.** 125° is $\alpha$ itself.
+:::more **A door that needs a moment to fall into its lock before the wind returns.**
+
+**Wrong turns**
+- 125.
+- V_dc = +340: α = 55.1: by chance the same number as the answer!
+- Drop added: 360.
+
+**In time:** 55.1/18 = 3.06 ms: far more than t_q of 100 µs ✓ safe.
+
+**Margin rule:** γ = 180° − α − μ ≥ 5 to 15°: with overlap the time is shorter: here none.
+
+**When the sun is weaker** (300 V): α = 119°.
+
+**If the grid voltage dips** by half: 297 V max: |V_dc| can no longer hold 340: current runs away: "commutation failure": the weakness of line-commutated inverters: HVDC too.
+
+**Power fed:** 340 × 20 = 6.8 kW.
+
+**pf:** 0.955 × 0.572 = 0.546: poor: today IGBT inverters with pf 1.
 :::remember **Reverse bias = 180° − α.**
 ```
 
@@ -5193,6 +5650,22 @@ line rms $= 0.816\times40 = 32.66$ A
 $\sqrt3\times400\times32.66 = 22.6$ kVA
 :::answer
 **(i) 40 A; (ii) 22.6 kVA.** If you let the bridge rectify at $\alpha = 0$ you get 94 A and 53.2 kVA, but then the bridge is **taking** energy from the grid, not feeding it.
+:::more **A dam gate as brake:** the least it can do is nothing (0 V).
+
+**Wrong turns**
+- 94 A: rectifying helps the battery''s current, but takes from the grid.
+- 0.78 for kVA.
+- α = 90° said to feed energy: at 90° just zero power: limit case.
+
+**Where is the most power given?** P = V(400 − V)/10: V = 200: 4 kW at 20 A: α = 111.7° ✓: at 40 A nothing arrives: all 16 kW burn in the choke.
+
+**Thinking:** "maximum current" and "maximum power" are different points: as in Thevenin.
+
+**Efficiency at the best:** 50%.
+
+**Transformer:** rated for the largest rms current, whatever the power ✓ 22.6 kVA for 4 kW: a bad design: choke with 10 Ω is unrealistic: exam circuit.
+
+**At α = 130°:** V = 347: I = 5.3 A: 1.84 kW: η 87%.
 :::remember **α ≥ 90°; kVA = √3·V·0.816I.**
 ```
 
@@ -5221,6 +5694,26 @@ Ripple frequency at the output.
 $3\times400 = 1200$ Hz
 :::answer
 **1200 Hz.** The 100 V is extra data. (400 Hz supplies are used in aircraft.)
+:::more **Three horses galloping in turn around 400 times a second.**
+
+**Wrong turns**
+- 2400: bridge.
+- 150: mains 50 taken by habit.
+- 1200/√3.
+
+**Average:** 1.17 × 57.7 = 67.5 V.
+
+**In a plane:** bridge on 115/200 V, 400 Hz: 270 V dc, 2400 Hz ripple: tiny filters: weight is all there.
+
+**Input harmonics for 3-pulse:** 2, 4, 5, 7: also even ones and dc in the winding: a zigzag secondary cures the dc.
+
+**The neutral** is needed: carries the full I_d.
+
+**PIV** = line peak 141 V: 2.09 times V_dc.
+
+**Table p·f:** 1, 2, 3, 6, 12: nothing else to learn.
+
+**At 50 Hz:** 150.
 :::remember **3 × 400.**
 ```
 
@@ -5247,6 +5740,24 @@ $V_o = 500 + 8\times1 = 508$ V
 $1 + \dfrac{\cos\alpha}{3} = 1.27$, so $\cos\alpha = 0.81$
 :::answer
 **$\alpha \approx 35.9°$.** The 100 mH has no average voltage, so it does not enter.
+:::more **Follow the money backwards.**
+
+**Wrong turns**
+- 64/500.
+- 100 mH drop.
+- 1.27 taken as cos.
+
+**Which converter is it?** A part without control (400) and a part with cos α: V_o between 267 and 533 V: a bridge with a mix (like examples 10 to 12 for single phase).
+
+**With α = 0:** 533: 33 A.
+
+**Sensitivity:** 500 V against 508: 8 V of difference make the whole current: 1% error in V_o changes I by 64%: therefore battery chargers are current-controlled, never voltage set by α alone.
+
+**Power:** battery 4000 W, R 64 W: 98.4%.
+
+**Check:** 400(1 + 0.27) = 508 ✓ cos⁻¹0.81 = 35.9°.
+
+**If the current is discontinuous** the formula fails: 100 mH is large enough.
 :::remember **P → I → V_o → α.**
 ```
 
@@ -5266,6 +5777,20 @@ no $IR$ drop, no $L\,di/dt$
 only the induced voltage of the rotating armature
 :::answer
 **The instantaneous value of the motor back emf.** "Zero" would be a free-wheeling interval, when current does flow through the diode.
+:::more **When nobody pushes, the wheel''s own speed is felt.**
+
+**Wrong turns**
+- 0; supply voltage; average.
+
+**On the oscilloscope:** flat piece at E between the humps: from its height one reads the speed: used as "sensorless" speed measuring.
+
+**Effect on control:** average voltage **higher** than the formula: V_o''s formula assumes continuous current: at light load the motor speeds up at the same α: speed-torque curve bends upward steeply near no load.
+
+**Remedy:** more inductance (choke), more pulses, or controller that knows it.
+
+**When does it happen?** Small torque, large α, small L: GATE asks "minimum L for continuous conduction".
+
+**R-L-E load in general:** three states: source, zero (freewheel), E (gap) ✓ know which.
 :::remember **i = 0: v = back emf.**
 ```
 
@@ -5294,6 +5819,25 @@ always 6 pulses (and 3-phase half-wave is always 3)
 6-pulse below $\alpha = 60°$, 3-pulse above it
 :::answer
 **3-phase semi-converter.** Its ripple frequency drops from 300 Hz to 150 Hz when $\alpha$ passes $60°$.
+:::more **A chameleon:** below 60° six humps, above it three.
+
+**Wrong turns**
+- Full converter: "with FWD".
+- Half-wave.
+
+**Why?** V_o = upper group (controlled) + lower group (diodes): below 60° the humps of both still follow each other; above, the freewheeling makes three gaps.
+
+**Formula for both ranges:** (3V_ml/2π)(1 + cos α): one formula ✓.
+
+**Ripple:** 300 → 150 Hz; input current: even harmonics (2, 4) for α ≠ 0: a drawback: hardly used for large powers.
+
+**Freewheeling diode works** only above 60° ✓.
+
+**At α = 90°:** 0.5V₀: three humps of 90°.
+
+**Compare full with FWD:** six humps always; gaps above 60°.
+
+**So the word "both 3 and 6"** has just one answer ✓.
 :::remember **Semi: 6 pulses below 60°, 3 above.**
 ```
 
@@ -5413,6 +5957,26 @@ $\cos(45° + \mu) = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.7071 - 0
 $45° + \mu = 49.80°$
 :::answer
 **$\mu \approx 4.80°$.**
+:::more **A hand-over takes time, and during it the hill gives nothing.**
+
+**Wrong turns**
+- 14.6 A without the drop; small effect.
+- One ωL_sI instead of 2.
+- μ = 49.8°: this is α + μ.
+
+**μ = 4.8°** ≈ 0.27 ms.
+
+**The two equations always together:** (1) loop: gives I; (2) cos α − cos(α + μ) = 2ωL_sI/V_m.
+
+**Average output:** 140 V, instead of 146.4: 4% less.
+
+**At α = 0** with the same current: μ = 20.2°: greater! At 90°: 3.5°: μ is smallest near 90°, as there the supply voltage that drives the change-over is greatest: often asked qualitatively.
+
+**In inverter mode** μ must end before 180°.
+
+**2.28 mH:** ωL = 0.716 Ω: a long, thin cable.
+
+**No heat** by this "resistance" 0.456 Ω.
 :::remember **cos α − cos(α + μ) = 2ωL_sI/V_m.**
 ```
 
@@ -5437,6 +6001,28 @@ $25° + 5° = 30°$
 $\cos30° = 0.866$
 :::answer
 **0.866.** $\cos25° = 0.906$ ignores the overlap.
+:::more **The delayed train leaves at 25, is fully gone at 35:** on average at 30.
+
+**Wrong turns**
+- 0.906.
+- cos 35°.
+- 0.9 multiplied: that is the total pf: 0.78.
+
+**Exact:** ½[cos α + cos(α + μ)] = ½(0.906 + 0.819) = 0.863: near ✓.
+
+**Why does overlap also help?** Edges softer: distortion factor from 0.90 to about 0.91.
+
+**Fundamental''s rms:** 18 A; Q = V·18·0.5.
+
+**20 A is needed for nothing** in this question.
+
+**Three-phase:** the same formula.
+
+**Diode bridge with overlap** μ = 20°: cos 10° = 0.985.
+
+**In inverter:** α = 150°, μ = 10: cos 155°: the power sign minus; pf in size 0.906.
+
+**HVDC:** cos φ = cos(α + μ/2) is the base of all reactive power planning there.
 :::remember **DPF = cos(α + μ/2).**
 ```
 
@@ -5452,6 +6038,22 @@ Output voltage during the overlap.
 the common terminal sits half way between them
 :::answer
 **The average of the two conducting phase voltages.** (In a single-phase bridge, where both supply terminals are shorted together, it is zero.)
+:::more **Two people of equal strength hold a rope''s end:** it stays in the middle.
+
+**Wrong turns**
+- Zero.
+- The higher one: before; the lower one.
+- Line voltage/2 only: plus the other rail: the output is (average of two phases) − third phase = −1.5 times the third phase ✓.
+
+**Example:** at the instant when v_a = v_b = 0.5: v_c = −1: output 1.5V_m (phase).
+
+**Loss of area** each time: L_s·I_d: six times a cycle: 6fL_sI_d ✓ = 3ωL_sI/π: formula from this picture.
+
+**In the line voltage at the plant** one sees notches: v_ab = 0 during the overlap: disturb other devices: "notching": cured by input chokes.
+
+**Single-phase bridge:** all four conduct: supply shorted by L_s: output 0 ✓.
+
+**During the overlap three valves are on;** otherwise two.
 :::remember **Three-phase: average of both. Single-phase: zero.**
 ```
 
@@ -5483,6 +6085,22 @@ $\alpha > 90°$: $V_{dc}I_d < 0$, so it **delivers** real power to the ac supply
 the current still lags by $\alpha$: it **draws** reactive power
 :::answer
 **It delivers real power to the ac supply and draws reactive power from it.** "Delivers both" is the classic slip.
+:::more **The late riser is late in both directions.**
+
+**Wrong turns**
+- "Delivers both".
+- Leading.
+- Q changes its sign with P.
+
+**Picture:** current phasor at −α: α from 0 to 180: always in the lower half: P = VI₁ cos α ±, Q = VI₁ sin α always + ✓: half circle diagram.
+
+**Worst at 90°:** only Q.
+
+**Example HVDC:** inverter with 1000 MW needs 500 to 600 MVAr: filters and capacitor banks fill halls.
+
+**What could give leading current?** Forced commutation (GTO, IGBT): fire early, turn off early: today''s converters choose Q freely.
+
+**Synchronous generator nearby** gives the voltage **and** the Q: a line-commutated inverter cannot feed a dead network (no black start) ✓: another exam sentence.
 :::remember **A line-commutated converter always takes Q.**
 ```
 
@@ -5523,6 +6141,27 @@ Its effect on current reversal.
 no waiting for the current to die out
 :::answer
 **It allows smooth reversal of load current with improved speed of response.** The reactor limits the circulating current; it does not stop it.
+:::more **Two engines always running, one in each direction:** no time for starting.
+
+**Wrong turns**
+- "Improves pf": it gets worse.
+- "Reduces the losses".
+- "No reactor needed".
+
+**Two modes**
+
+| | circulating | non-circulating |
+|---|---|---|
+| both fired | yes, α₁ + α₂ = 180° | one only |
+| reactor | needed | not |
+| reversal | at once | pause 5 to 20 ms |
+| losses, pf | worse | better |
+
+**Why circulating at all?** Averages equal, instantaneous values not: difference drives the current through the reactor.
+
+**Continuous current even at no load:** speed curves straight ✓ a second gain.
+
+**Where?** Rolling mills reversing in a second; lifts; today mostly the pause-type with quick electronics.
 :::remember **Quick, but needs a reactor.**
 ```
 
@@ -5544,6 +6183,22 @@ $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$, so $\cos\alpha_1 = 0.776$ 
 $\alpha_2 = 180° - 39.1° = 140.9°$
 :::answer
 **About 39° and 141°.**
+:::more **Two men on a seesaw set to the same level.**
+
+**Wrong turns**
+- α₂ = 39.1 or 129.
+- 1000 rpm: V ratio of 220: 157.
+- Half torque → half voltage.
+
+**Order:** speed → E; torque → I; sum → V; → α ✓.
+
+**For regenerative braking** at 1000 rpm with 20 A: V = 145.7 − 8 = 137.7: 2 takes over: α₂: 198 cos α₂ = −137.7: 134.1°, α₁ = 45.9 ✓.
+
+**For reverse running:** both signs change: α₁ = 140.9, α₂ = 39.1.
+
+**Rated point:** 220 V needed, but only 198 available at α = 0!: this motor cannot reach rated speed from 220 V ac: the examiner''s circuit works only at reduced speed: such a check is worth a thought.
+
+**0.776:** cos⁻¹ → 39.1 ✓.
 :::remember **α₁ + α₂ = 180°.**
 ```
 
@@ -5609,6 +6264,23 @@ $\cos60° = 0.5$ (lagging)
 $0.894\times0.5 = 0.447$
 :::answer
 **0.45 lag.** 0.5 is only the displacement factor.
+:::more **A late guest who also brings strangers:** both spoil the party.
+
+**Wrong turns**
+- 0.5.
+- rms of v''s harmonics looked for: none.
+- 10/(10 + 4 + 3).
+- Peaks 10√2? "10 sin": peak 10 ✓ the root cancels.
+
+**Direct:** P = 230 · (10/√2) · 0.5 = 813 W; S = 230 · (11.18/√2) = 1818: 0.447 ✓.
+
+**THD:** 5/10 = 50%: 1/√1.25 = 0.894 ✓: pf = cos φ₁/√(1 + THD²): the other form.
+
+**Lagging?** From the fundamental.
+
+**What can a capacitor repair?** Only the 60°: up to 0.894; harmonics even get worse (resonance): for the rest one needs a filter.
+
+**√125 = 11.18** and 0.894, 0.447: well-known neighbours of √5.
 :::remember **pf = (I₁/I)·cos φ₁.**
 ```
 
@@ -5624,6 +6296,24 @@ $\dfrac{10}{\sqrt{100 + 4 + 1}} = 0.976$
 $\cos30° = 0.866$
 :::answer
 **0.845.** The phase angles of the 3rd and 5th harmonics do not matter.
+:::more **Same recipe, less salt.**
+
+**Wrong turns**
+- 0.866.
+- Signs + π/6 of the third put in.
+- 300 needed.
+
+**P** = ½ · 300 · 10 · 0.866 = 1299 W: ½ since peaks ✓.
+
+**THD** = √5/10 = 22.4%.
+
+**In a table:** THD 10%: 0.995; 20%: 0.98; 30%: 0.958; 48%: 0.90; 100%: 0.707: distortion hurts the pf only when it is large; displacement hurts at once.
+
+**Which device is like this?** Three-phase bridge with overlap.
+
+**A cheap meter** measures cos φ₁ (0.866), an energy analyser 0.845: two "power factors": the bill in India uses kWh/kVAh: depends on the meter''s method.
+
+**Head:** 10/10.25 ✓ 0.976.
 :::remember **I = √(I₁² + I₃² + I₅²).**
 ```
 
@@ -5639,6 +6329,24 @@ the fundamental is in phase: $\cos0 = 1$
 $\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
 :::answer
 **0.80.** "In phase" does not mean unity power factor when harmonics flow.
+:::more **In step, but with a noisy crowd behind.**
+
+**Wrong turns**
+- 1.
+- 12/21.
+- 0.64: squared: power share.
+
+**3-4-5** ✓.
+
+**P** = ½ · 325 · 12 = 1950 W.
+
+**THD** = 75%: a computer power supply without PFC: exactly such a current: narrow pulses at the peak.
+
+**In a three-phase office:** the third harmonics of three phases add in the neutral: 3 × 9/√2 = 19 A against 10.6 A per phase (rms): neutral hotter than the phases: burnt neutrals in the 1990s: a real story.
+
+**Remedy:** active PFC (boost converter): THD < 5%.
+
+**"Load power factor"** is always P/S ✓.
 :::remember **In phase is not yet pf 1.**
 ```
 
@@ -5656,6 +6364,24 @@ $\dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$
 $P = 100\times10\times\cos60° = 500$ W
 :::answer
 **(i) 0.44; (ii) 500 W.** The 3rd and 5th harmonic currents carry no power, because the voltage has no 3rd or 5th harmonic.
+:::more **Different tunes earn no money together.**
+
+**Wrong turns**
+- P = V·I·pf with I₁: right only as VI₁cos φ₁ or VI·pf: 100 × 11.36 × 0.44 = 500 ✓ both.
+- Harmonic powers added.
+- V = 141.
+
+**Q₁** = 866 VAr; distortion power D = √(1136² − 500² − 866²) = 539 VA: S² = P² + Q² + D²: three-dimensional box: theory question.
+
+**If the voltage also had 5th harmonic** 10 V: adds 10 × 2 × cos(their angle).
+
+**Loss in the line:** ∝ 129 instead of 100: +29% for no benefit.
+
+**THD** = √29/10 = 53.9%.
+
+**NAT tip:** give 0.44 and 500: keep more digits inside.
+
+**Resistance of the wires** at 250 Hz a bit higher: skin.
 :::remember **P = V·I₁·cos φ₁.**
 ```
 
@@ -5688,6 +6414,22 @@ $\cos30° = 0.866$
 $0.9\times0.866 = 0.78$
 :::answer
 **0.78.** 0.87 is only $\cos\alpha$ and 0.9 only the distortion factor; the 230 V and 10 A are not needed.
+:::more **Two brakes: shape 0.9 and delay.**
+
+**Wrong turns**
+- 0.87; 0.9.
+- cos 15°: that is the semi-converter''s displacement.
+- 230, 10 used.
+
+**Semi at 30°:** I₁ = 0.9I cos 15°, I = I√(150/180): pf = 0.9 · 0.966²/0.913 = 0.92: better ✓: usual comparison: 0.78 against 0.92.
+
+**Three-phase full:** 0.955 cos α = 0.827.
+
+**At α = 60°:** 0.45: slow-running dc drives are a plague for the network.
+
+**By power:** V₀ = 207 · 0.866 = 179 V × 10 = 1793/2300 = 0.78 ✓.
+
+**For all full converters:** pf ∝ V_dc: half voltage, half pf: easy to keep.
 :::remember **Full converter: 0.9 cos α.**
 ```
 
@@ -5705,6 +6447,24 @@ $230\times10 = 2300$ VA
 $1800/2300 = 0.783$
 :::answer
 **0.78.** The same as $0.9\cos\alpha$ with $\cos\alpha = 180/207 = 0.870$.
+:::more **What comes out must have gone in:** no need to look inside.
+
+**Wrong turns**
+- 180/207 = 0.87.
+- pf = 0.9 only.
+- Losses guessed.
+
+**General and quick:** pf = V_dc/V_s (single-phase, constant I) ✓ 180/230; three-phase: V_dc/(√3 · V_L · 0.816) = V_dc/(1.414V_L).
+
+**With overlap** the method holds, if V_dc is the true one (and the rms slightly smaller).
+
+**With semi-converter:** I_s = I_d√(1 − α/π): V_dc/V_s/√(1 − α/π).
+
+**For a battery load, no L:** power = E·I_avg + R·I_rms².
+
+**α** = 29.6°.
+
+**This way is safer** than memorised pf formulas: P is always known on the dc side, S needs only one rms.
 :::remember **pf = V_dcI_dc/(V_sI_dc).**
 ```
 
@@ -5739,6 +6499,24 @@ $0.9003\times20\times\cos15°$
 $18.006\times0.9659 = 17.39$ A
 :::answer
 **17.39 A.** Using $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+:::more **A shorter plank makes a smaller wave.**
+
+**Wrong turns**
+- 15.59.
+- 20 × √(150/180) = 18.26: total rms.
+- cos 30/2 mistaken.
+
+**From Fourier:** block of width 180° − α: b₁ = (4I/π) sin(width/2) = (4I/π) cos(α/2) ✓ one formula for all blocks: 120°: sin 60° ✓ 0.78.
+
+**Shift of the fundamental:** centre of the block at 105° instead of 90: α/2 = 15° lag ✓.
+
+**Third harmonic:** (4I/3π)|cos(45°)|: 0.3 · 20 · 0.707 = 4.2 A; vanishes at α = 60° ✓.
+
+**DF** = 17.39/18.26 = 0.952: better than full''s 0.9.
+
+**pf** = 0.952 × 0.966 = 0.92 ✓.
+
+**At 90°:** 12.7 A.
 :::remember **0.9I cos(α/2).**
 ```
 
@@ -5752,6 +6530,26 @@ Amplitude (peak) of the fundamental of the source current.
 $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 :::answer
 **17.64 A.** The rms value would be 12.48 A; read "amplitude" as peak.
+:::more **Summit or mean height?** Ask what "amplitude" means.
+
+**Wrong turns**
+- 12.48.
+- 15 × 0.9239.
+- 13.5 · cos 45.
+
+**19.1 A** would be at α = 0: larger than 15: the first sine sticks out ✓ 1.27.
+
+**Words:** amplitude = peak; effective = rms; "magnitude" → look at the options.
+
+**In options** both 17.64 and 12.48 stand.
+
+**5th harmonic amplitude:** (4 · 15/5π)|cos(112.5°)| = 1.46 A; 3rd: 6.37 · |cos 67.5°| = 2.44.
+
+**Displacement:** cos 22.5° = 0.924.
+
+**rms total:** 15√(135/180) = 13 A: DF 0.96.
+
+**Best angle for the 3rd to vanish:** 60°; 5th: 36°, 108°.
 :::remember **4I/π · cos(α/2).**
 ```
 
@@ -5769,6 +6567,32 @@ $I = I_d\sqrt{(180 - 60)/180} = 0.8165I_d$
 $0.7797/0.8165 = 0.955$
 :::answer
 **0.955.** (At $60°$ the block is $120°$ wide, the same shape as a 3-phase line current, which also gives $3/\pi = 0.955$.)
+:::more **A block cut to 120° has lost its third voice:** nearly a sine.
+
+**Wrong turns**
+- 0.9: full converter.
+- 0.866: displacement.
+- 0.78: relative to I_d.
+
+**THD:** 31% ✓ √(1/0.955² − 1).
+
+**pf** = 0.955 × cos 30° = 0.827: equal to a three-phase bridge at α = 30° ✓.
+
+**DF against α:**
+
+| α | DF |
+|---|---|
+| 0 | 0.900 |
+| 30° | 0.952 |
+| 47° | about 0.96 (best) |
+| 60° | 0.955 |
+| 90° | 0.900 |
+
+**So the semi-converter''s shape is best near 47°.**
+
+**What is left at 60°?** 5, 7, 11, 13.
+
+**Connection of chapters:** single-phase inverter with 120° pulses: same block, same numbers.
 :::remember **3/π = 0.955.**
 ```
 
@@ -5800,6 +6624,24 @@ $I = 0.816\times10 = 8.16$ A
 $\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
 :::answer
 **31 % and 7.8 A.** $\alpha$ does not change either: it only shifts the current.
+:::more **The same coat, only worn later.**
+
+**Wrong turns**
+- 0.78 × cos 30°.
+- THD 48%: single-phase.
+- 2.42/8.16 = 29.6%: divide by the fundamental, not by the total.
+
+**Harmonics:** I₅ = 1.56, I₇ = 1.11, I₁₁ = 0.71 A: = 7.8/n ✓ √(sum) about 2.4.
+
+**What does α change?** Only displacement (cos 30°) and V_dc.
+
+**pf** = 0.955 × 0.866 = 0.827.
+
+**With filter for 5th and 7th:** remaining: √(2.42² − 1.56² − 1.11²) = 1.48 A: 19%; 12-pulse: 15%; 24-pulse: 7.6%.
+
+**Limits:** IEEE 519: 5 to 20% depending on the strength of the network.
+
+**Remember four numbers:** 0.816, 0.78, 0.955, 31%.
 :::remember **0.78I, THD 31 %.**
 ```
 
@@ -5815,6 +6657,26 @@ Lowest harmonic in the ac input current.
 $5\times50 = 250$ Hz
 :::answer
 **250 Hz.** 300 Hz is the lowest ripple in the **output voltage**, not in the input current.
+:::more **A six-step dance tolerates no waltz (3).**
+
+**Wrong turns**
+- 150: 3rd: cancels: 120° blocks have none.
+- 300.
+- 100.
+
+**Sequence:** 5th: negative (runs backward), 7th: positive: both meet in the rotor frame of a generator as 6th: rotor heating.
+
+**p-pulse in general:** current pk ± 1, voltage pk.
+
+**Sizes:** 20%, 14%, 9%, 8%.
+
+**When would the 3rd or 2nd appear?** Unequal firing, unbalanced mains, overlap differences: sign of a fault.
+
+**Filter tuned** to 250 Hz (slightly below: 235), 350, high-pass for the rest: HVDC station.
+
+**In Hz at 60 Hz mains:** 300.
+
+**12-pulse:** 550 Hz.
 :::remember **Current: 6k ± 1. Voltage: 6k.**
 ```
 
@@ -5836,6 +6698,24 @@ steps of $\tfrac13$ and $\tfrac23$ p.u., six steps per cycle
 multiply by $K$: steps of $K/3$ and $2K/3$
 :::answer
 **A stepped wave with levels K/3 and 2K/3** (positive $K/3$, $2K/3$, $K/3$ in one half and the same negative in the other). A plain $120°$ block of $2K/3$ would be the line current with no delta winding.
+:::more **A crowd let in by two staircases arrives in a gentler flow.**
+
+**Wrong turns**
+- 120° block.
+- K/√3.
+- Levels K and K/2.
+
+**Where do ⅓ and ⅔ come from?** Between two terminals of the delta: one winding directly, two others in series: currents 2 : 1 ✓.
+
+**rms:** √[(4 · (1/3)² + 2 · (2/3)²)/6] = √(12/54) = 0.471 (× K): line 0.816/√3 = 0.471 ✓ good check.
+
+**THD the same 31%:** only phases of the 5th and 7th are turned by 180°: shape different, spectrum sizes equal ✓ surprising.
+
+**Together with a star-star bridge:** 5th and 7th cancel: 12-pulse: THD 15%.
+
+**α** only shifts.
+
+**Same wave as** the phase voltage of a 180° inverter: ⅓, ⅔, ⅓ ✓: one picture for two chapters.
 :::remember **Steps nearer to a sine: 12 pulses with a second bridge.**
 ```
 

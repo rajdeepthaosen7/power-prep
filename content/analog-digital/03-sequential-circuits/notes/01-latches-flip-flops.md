@@ -104,6 +104,28 @@ $Q^+ = X\oplus Q$
 :::step $X = 0$: $Q^+ = Q$. $X = 1$: $Q^+ = \bar Q$.
 hold, toggle
 :::answer $\ans{\text{a T flip-flop with input } X}$
+:::more **An XOR is a switch "invert or not":** X decides whether Q comes back as it is or turned over.
+
+**Wrong turns**
+- "D flip-flop, so a delay": the feedback changes its character.
+- XNOR instead: then X = 0 toggles: T = X̄: the usual second option.
+
+**Table**
+
+| X | Q | D = Q⁺ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+**Method for all such circuits:** write Q⁺ = D = formula, put in the values of the input, name what remains: Q hold, Q̄ toggle, 0 reset, 1 set.
+
+**Other feedbacks:** D = X + Q: once 1, always 1: "set and keep"; D = XQ: once 0, always 0; D = XQ̄: 0, or a pulse train.
+
+**Use:** T flip-flop with enable: heart of every synchronous counter: T₀ = 1, T₁ = Q₀, T₂ = Q₁Q₀.
+
+**With X = 1** for ever: frequency ÷ 2.
 :::remember **From D to T: $D = T\oplus Q$. From D to JK: $D = J\bar Q + \bar KQ$.**
 ```
 
@@ -119,6 +141,27 @@ $KQ$
 :::step Join them. The product of sums form is the same function.
 $T = J\bar Q + KQ = (J + Q)(K + \bar Q)$
 :::answer $\ans{T = J\bar Q + KQ = (J + Q)(K + \bar Q)}$
+:::more **T is a question: "Do you want to change?"** J is asked when Q is 0, K when Q is 1.
+
+**Wrong turns**
+- T = JQ + KQ̄: exchanged: compare with the D formula JQ̄ + K̄Q: there K̄, here K.
+- T = J + K.
+
+**By XOR:** T = Q ⊕ Q⁺ = Q ⊕ (JQ̄ + K̄Q): Q = 0: J; Q = 1: K ✓: general: T = Q ⊕ D.
+
+**Check the four lines:** J = K = 0: 0 hold ✓; 1, 1: Q̄ + Q = 1 ✓ toggle; 1, 0: Q̄: changes only if 0 ✓ set; 0, 1: Q ✓.
+
+**The product form** (J + Q)(K + Q̄) = JK + JQ̄ + KQ: JK is superfluous (consensus) ✓: GATE gave this form to confuse.
+
+**Conversions to know**
+
+| from → to | logic |
+|---|---|
+| D → T | D = T ⊕ Q |
+| D → JK | D = JQ̄ + K̄Q |
+| JK → D | J = D, K = D̄ |
+| JK → T | J = K = T |
+| T → D | T = D ⊕ Q |
 :::remember **T asks only: does it change?**
 ```
 
@@ -132,6 +175,22 @@ $JK = 10, 00, 11, 01$
 :::step $J$ is 1, 0, 1, 0: the opposite of $Y$. $K$ is 0, 0, 1, 1: the same as $X$.
 $J = \bar Y$, $K = X$
 :::answer $\ans{J = \bar Y,\quad K = X}$
+:::more **A menu in a foreign language:** the dishes are the same four.
+
+**Wrong turns**
+- J = Y: line 00 "gives 1" → J must be 1 ✓ Ȳ.
+- K = X̄.
+- 01 and 10 exchanged.
+
+**Why are there never don't-cares here?** JK could use them: set: J = 1, K = × or 0? For "set" from any Q: Q = 0 needs J = 1; Q = 1 needs K = 0: both fixed as both Q can occur ✓.
+
+**Characteristic equation:** Q⁺ = JQ̄ + K̄Q = ȲQ̄ + X̄Q: from this too J = Ȳ, K = X can be read directly: write the K-map of Q⁺ with X, Y, Q, group so that each group contains Q or Q̄: quick and always works.
+
+**With a D flip-flop:** D = ȲQ̄ + X̄Q.
+
+**Test one line:** XY = 11: J = 0, K = 1: reset ✓ 0.
+
+**Such invented flip-flops** (AB, PN, MN) appear in most years: always the same two-step way.
 :::remember **Translate line by line into set, hold, toggle, reset.**
 ```
 
@@ -143,6 +202,20 @@ A rising-edge D flip-flop has $\bar Q$ joined to $D$. The clock is 10 kHz. Find 
 :::step Two clock periods for one period of $Q$.
 $10/2$
 :::answer $\ans{5\ \text{kHz}}$
+:::more **A door that opens at one push and closes at the next:** one full open-close needs two pushes.
+
+**Wrong turns**
+- 20 kHz.
+- 10: "each edge": only the **rising** ones count; there are 10,000 of them a second.
+- Duty the same as the clock's: Q has exactly 50%, whatever the clock's duty is: used to make a clean clock.
+
+**n in a row:** f/2ⁿ: watch crystal 32,768 Hz → 15 stages → 1 Hz ✓.
+
+**Condition:** delay of the flip-flop must be longer than the hold time: else D changes too early: mostly built in.
+
+**With a latch** instead of an edge-triggered one: Q̄ → D while the clock is high: it swings as fast as it can: "race around": the reason for master-slave and edge triggering: a classical theory question.
+
+**Phase:** Q changes at each rising edge; a second one with falling edges gives the same frequency shifted by 90°.
 :::remember **Toggle = divide by 2.** All counters are built on this line.
 ```
 
@@ -158,6 +231,20 @@ $Q = 0$
 :::step After. The gates see the new $Q$.
 $D = 1\oplus0\oplus0 = 1$
 :::answer $\ans{D = 1,\ Q = 0}$
+:::more **A photo at the moment of the flash:** before it people may move, after it too, only the flash counts.
+
+**Wrong turns**
+- D = 0 as the final answer: this was before.
+- Q = 1.
+- X ⊕ Y ⊕ Q read as OR.
+
+**If the clock goes on:** Q: 1, 0, 1, 0: as X ⊕ Y = 1: toggle; with X = Y: hold: so it is a T flip-flop with T = X ⊕ Y ✓ (example 1).
+
+**What circuit is this really?** Sum output of a serial adder/parity checker: Q remembers the parity of all bits so far: X alone: parity of a stream.
+
+**Timing sketch:** D(old) stable → set-up time → edge → Q new after t_pd → D new after t_xor. Max. frequency: 1/(t_pd + t_xor + t_setup).
+
+**In exam** they ask "just after the clock": mark which moment: write two columns, "before" and "after", each time.
 :::remember **Old value in, click, new value out.**
 ```
 
@@ -171,6 +258,19 @@ $Q_A = 1$
 :::step B saw $\bar Q_A = 1$, the old value, so it toggles too.
 $Q_B = 1$
 :::answer $\ans{Q_AQ_B = 11}$
+:::more **A group photo:** everyone looks at how the others stood **before** the flash.
+
+**Wrong turns**
+- 10: B looks at the new Q̄_A = 0: that would be a ripple thought.
+- 01.
+
+**Going on:** 11: Q̄_A = 0: B holds; A → 0: 01; then Q̄_A = 1: B → 0, A → 1: 10; then A → 0, B holds: 00: cycle in Q_BQ_A: 00, 11, 10, 01: a **down** counter ✓ as T_B = Q̄_A.
+
+**With Q_A instead:** up counter: 00, 01, 10, 11.
+
+**Hold time in real life:** it works only because Q_A changes a little later than the edge: clock skew (B gets its clock later) can destroy it: a serious theme in chip design.
+
+**Writing style that avoids errors:** a row for the present state with all J, K; then the next row: never change one bit in the same row.
 :::remember **In a common-clock circuit everybody uses the old values.**
 ```
 

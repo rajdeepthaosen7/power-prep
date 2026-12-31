@@ -67,6 +67,25 @@ $W_1 = 8300 \times \cos0° = 8300$ W
 $W_2 = 8300 \times \cos60° = 4150$ W
 :::answer $\ans{8300\ \text{W and } 4150\ \text{W}}$
 One is exactly twice the other. Keep this in mind for the next section.
+:::more **Two people carry a plank on a slope:** the lower one carries more.
+
+**Wrong turns**
+- Phase voltage 240 V.
+- W₁ = 8300 × cos 30° for both: that is only at pf 1.
+- Sum = 3 × something: total 12,450 W ✓ = √3 × 415 × 20 × 0.866.
+
+**Table by heart**
+
+| φ | pf | W₂/W₁ |
+|---|---|---|
+| 0° | 1 | 1 |
+| 30° | 0.866 | ½ |
+| 60° | 0.5 | 0 |
+| 90° | 0 | −1 |
+
+**Which one is larger?** With a lagging load the one in the leading phase of the pair; for leading load they exchange: so from two readings one cannot tell lead from lag without knowing the phase order.
+
+**Why do two meters suffice?** Three wires: i₁ + i₂ + i₃ = 0: one wire is the return for the others (Blondel: n − 1 meters): works for unbalanced loads as well; only the pf formula needs balance.
 :::remember **V_L I_L cos(30° ∓ φ). φ = 30°: 2 to 1.**
 ```
 
@@ -104,6 +123,24 @@ $36.6^\circ$
 $0.803$
 :::answer
 pf = 0.803. (Total power 350 W.)
+:::more **The quarrel compared with the sum:** the more they differ, the worse the pf.
+
+**Wrong turns**
+- √3 forgotten: 0.919.
+- Sum over difference.
+- 100/250 = 0.4 taken as the pf.
+
+**By ratio r = W₂/W₁ = 0.4:** pf = (1 + r)/(2√(1 − r + r²)) = 1.4/(2 × 0.872) = 0.803 ✓: without angle: good for the calculator-poor.
+
+**Estimate:** ratio ½ → 0.866, 0 → 0.5: 0.4 → about 0.8 ✓.
+
+**If the 100 W was read after reversing a coil:** −100: tan φ = √3 × 350/150 = 4.04: pf 0.24; sum 150 W: the sentence "after reversing" changes all.
+
+**Q:** √3 × 150 = 260 VAr; S = 436 VA ✓ 350/436 = 0.803.
+
+**Lagging or leading?** Not decidable from these data: "0.803" only.
+
+**In the laboratory** this is the test of an induction motor at no load: one reading negative as pf is below 0.5.
 :::remember **tan φ = √3(W₁ − W₂)/(W₁ + W₂).**
 ```
 
@@ -123,6 +160,26 @@ $W_1 = (5 + 2.887)/2 = 3.94$ kW
 $W_2 = 5 - 3.94 = 1.06$ kW
 :::answer
 3.94 kW and 1.06 kW.
+:::more **Two numbers with known sum and difference:** a primary-school riddle.
+
+**Wrong turns**
+- 5 × 0.707 = 3.54 for one.
+- Difference = 5 × √3.
+- Both 2.5.
+
+**By angles:** V_LI_L = 5/(1.732 × 0.707) = 4.083 kVA: cos 15° × 4.083 = 3.94 ✓; cos 75° × 4.083 = 1.06 ✓: second way: 45 ∓ 30.
+
+**Ratio:** 0.268 = tan 15° = 2 − √3 ✓.
+
+**With pf 0.707 leading:** the same numbers, exchanged.
+
+**Border of zero:** φ = 60°: 5 and 0. Beyond: one negative.
+
+**When the load doubles** at the same pf: both double: ratio tells pf, sum tells power: two independent messages: this is the beauty of the method.
+
+**Q = √3 × 2.887 = 5** ✓ equal to P at 45°.
+
+**One-wattmeter method:** read twice with a switch: only for constant balanced loads.
 :::remember **pf 1: equal. pf 0.5: one shows zero.**
 ```
 

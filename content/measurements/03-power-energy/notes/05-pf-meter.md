@@ -62,6 +62,20 @@ $399 - 81 = 318$
 $318/4 = 79.5$ W
 :::answer $\ans{79.5\ \text{W}}$
 The current is $9/2 = 4.5$ A, so the pf is $79.5/(199 \times 4.5) \approx 0.09$: a nearly pure inductor.
+:::more **Three sides of a triangle tell its angles:** no protractor needed.
+
+**Wrong turns**
+- 200 − 199 = 1 V, "so 9 V does not fit": arrows!
+- Division by R only: 159: the 2 comes from the cosine rule.
+- P of source: load + resistor: 79.5 + 40.5 = 120 W ✓ a check: 200 × 4.5 × cos: pf 0.133.
+
+**Where does it come from?** V₁² = V₂² + V₃² + 2V₂V₃cos φ and P = V₃·(V₂/R)·cos φ ✓: insert: done.
+
+**How exact is it?** If V₃ were read as 198 instead of 199: 40000 − 81 − 39204 = 715: 178.8 W: **more than double**: so for very inductive loads the method is terribly sensitive: choose R so that V₂ ≈ V₃.
+
+**Twin:** three ammeters: P = (I₁² − I₂² − I₃²)·R/2: resistor in parallel with the load: no loss of voltage.
+
+**Where used?** In laboratories without a wattmeter and for small loads; never in practice today, but a classic in exams.
 :::remember **P = (V₁² − V₂² − V₃²)/2R.** Use a² − b² = (a − b)(a + b).
 ```
 

@@ -56,6 +56,24 @@ $5\times(-6)\times(-\vec a_y) = +30\vec a_y$
 :::step Add $\vec E$.
 $4\vec a_y + 30\vec a_y = 34\vec a_y$
 :::answer $\ans{\vec F = 34q\,\vec a_y}$, in the direction of the electric field
+:::more **Two pushes that happen to agree.**
+
+**Wrong turns**
+- 4 − 30 = −26: one minus lost: opposite direction!
+- Force along v: a magnetic force never is.
+- Negative charge: all turned round.
+
+**Cross products by the round x → y → z → x:** with it plus, against it minus: x × z = −y ✓.
+
+**When would the charge fly straight?** E = −v × B: with B = +0.8a_z: v × B = −4a_y ✓: "velocity filter": v = E/B: used in mass spectrometers and in a magnetic flow meter (voltage = B·l·v).
+
+**Energy:** only E does work; B turns, never speeds up.
+
+**Then the path:** circle with drift; without E a circle with radius mv/qB.
+
+**Hall effect:** the same balance in a metal strip: sideways voltage: Hall sensor.
+
+**For electrons** (−): force −34e a_y.
 :::remember **Two minus signs: one from B, one from the order. Write both down.**
 ```
 
@@ -69,6 +87,22 @@ $\vec B = 10\,\vec a_z$
 :::step Cross product.
 $10\vec a_x\times10\vec a_z = -100\,\vec a_y$
 :::answer $\ans{|\vec F| = 100\ \text{N}}$
+:::more **Rain from the side only wets you as far as it comes across your way.**
+
+**Wrong turns**
+- |B| calculated in general: only its value at the point counts.
+- v × B = +100a_y.
+- 1000: units.
+
+**A bit later** the charge has moved: at (x, y) the field has other parts: B_x does nothing while v is along x; B_y = 10x gives 10 × 10x a_z: so it begins to leave the plane.
+
+**div B here:** 0 + 0 + 0 = 0 ✓ a possible field.
+
+**General rule:** F = q(v × B): size qvB sin(angle): only the part of B at right angles to v.
+
+**"x = 0⁺"** only says: just inside the region.
+
+**Realistic numbers:** an electron with 10⁷ m/s in 0.1 T: 1.6 × 10⁻¹³ N: tiny, but the acceleration is 1.8 × 10¹⁷ m/s².
 :::remember **Put in the point first.**
 ```
 
@@ -105,6 +139,24 @@ A wire of 0.5 m carries 4 A at right angles to a field of 0.2 T. Find the force.
 :::step Multiply.
 $0.2\times4\times0.5 = 0.4$
 :::answer $\ans{F = 0.4\ \text{N}}$
+:::more **The basic push of every motor.**
+
+**Wrong turns**
+- cm for m.
+- Wire along the field: 0.
+- Force along the field.
+
+**With 30°:** 0.2 N.
+
+**With a bent wire** in an even field: only the straight distance between its ends counts: a half circle of diameter 0.5 m: also 0.4 N: a favourite; a closed loop: 0 in total, but a torque: BIAN.
+
+**Compare weight:** 0.4 N = 40 g: with 400 A: 4 kg: maglev and rail guns need big currents.
+
+**Loudspeaker:** wire of 5 m in a ring gap of 1 T: 5 N per ampere.
+
+**And as a generator:** moved at 10 m/s: e = 0.2 × 0.5 × 10 = 1 V; power 4 W = F·v = 0.4 × 10 ✓.
+
+**Direction:** left hand (Fleming), or a_l × a_B.
 :::remember **F = BIl. With an angle, times sin θ.**
 ```
 
@@ -118,6 +170,22 @@ $F/l = 2\times10^{-7}\times(3\times10^4)^2/0.2$
 :::step Work it out.
 $2\times10^{-7}\times9\times10^8/0.2 = 900$
 :::answer $\ans{900\ \text{N on each metre, pushing them apart}}$
+:::more **Two trains passing each other very fast:** the thrust between them grows with the square.
+
+**Wrong turns**
+- Attract: only for the same direction.
+- rms or peak? 30 kA rms: first peak with full offset: 2.55 × 30 = 76.5 kA: force 5850 N/m: this is what the supports must stand: 6.5 times 900!
+- 0.2 m squared.
+
+**In kg:** 92 kg on each metre; at the peak about 600 kg.
+
+**Pulses:** the force of ac swings with 100 Hz between 0 and the maximum: natural frequency of the bars must not be 100 Hz.
+
+**Three bars in one plane:** the middle one gets the most: 0.866 against 0.808 of 2 × 10⁻⁷Î²/d.
+
+**Inside a transformer:** windings are pushed apart sideways, the outer one is stretched, the inner one crushed: reason for circular coils.
+
+**Definition of the ampere** (until 2019): two wires at 1 m: 2 × 10⁻⁷ N/m.
 :::remember **The force goes with $I^2$. Ten times the current, a hundred times the force.** This is why busbars and windings need strong supports.
 ```
 

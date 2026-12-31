@@ -1,0 +1,7 @@
+title: "Solved examples explained in full: GATE mock 3's chapters"
+lines:
+  - "The 289 solved examples in the chapters of GATE growing mock 3 (sinusoidal steady state, power and energy meters, magnetostatics, Fourier series, Routh, transformers, controlled rectifiers, flip-flops and counters, per unit, load flow, economic dispatch, probability) now have a longer part, Look closer: a picture to remember, the wrong turns with their wrong numbers, a second way to check, and what happens if one thing changes."
+links:
+  - page: /practise
+    label: Practise
+prs: [229]

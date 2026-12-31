@@ -84,6 +84,23 @@ $b_n = 0$, cosines (and DC) only: P ✓, Q ✗
 $a_n = 0$, sines only: S ✓, R ✗
 :::answer
 **P and S.** (Strictly, "only cosine terms" for an even function allows a DC term too; DC is the zeroth cosine, $\cos 0 = 1$.)
+:::more **Birds of a feather:** even with even, odd with odd.
+
+**Wrong turns**
+- P and R; Q and S.
+- Even confused with "even harmonics": **two different things**: even function: cosines (n any); even harmonics: n = 2, 4.
+
+**Three independent questions:** (1) even/odd → cos or sin; (2) half-wave → only odd n; (3) mean → dc.
+
+**Combinations:** odd + half-wave: sin with odd n: square wave; even + half-wave: cos odd n: triangle.
+
+**Neither:** both kinds.
+
+**Origin matters:** the same square wave is odd, even or neither, as one places t = 0; half-wave symmetry does not depend on it ✓: so question 2 is about the wave itself, question 1 about your clock.
+
+**Check of a drawing:** fold the paper at t = 0: covers itself: even; turn by 180°: odd.
+
+**Product rules:** even × odd = odd: integral 0: the base of it all.
 :::remember **Even → cosines, odd → sines.**
 ```
 
@@ -165,6 +182,22 @@ $a_n = \dfrac{8\sin(n\pi/2)}{2\pi n} = \dfrac{4}{n\pi}\sin\dfrac{n\pi}{2}$
 $a_1 = \dfrac4\pi,\ a_3 = -\dfrac{4}{3\pi},\ a_5 = \dfrac{4}{5\pi}$
 :::answer
 Only $a_n$ for odd $n$: $x = \dfrac4\pi\left(\cos\omega_0t - \dfrac13\cos3\omega_0t + \dfrac15\cos5\omega_0t - \cdots\right)$. Sense check: at $t = 0$, $\tfrac4\pi(1 - \tfrac13 + \tfrac15 - \cdots) = \tfrac4\pi\cdot\tfrac\pi4 = 1$ ✓.
+:::more **A square wave centred on the clock:** cosines, as at t = 0 it is at its highest.
+
+**Wrong turns**
+- All a_n positive: signs alternate + − +.
+- sin nπ/2 for even n: 0 ✓.
+- Fourth symmetric quarter integrated twice.
+
+**From the known odd square wave** by shifting T/4: sin(nω₀(t + T/4)) = sin(nω₀t + nπ/2): n = 1: cos; n = 3: −cos; n = 5: cos ✓: no integral needed: the best way.
+
+**Test at t = 0:** (4/π)(1 − ⅓ + ⅕) → 1 ✓.
+
+**Quarter-wave symmetry:** even (or odd) **and** half-wave: enough to integrate over one quarter and multiply by 8/T: saves half the work.
+
+**The same wave as pulse train:** d = ½, height 2, minus 1: C_n = 2 sin(nπ/2)/nπ ✓ a_n = 2C_n.
+
+**Magnitudes** as before: 1.27, 0.42, 0.25: a shift changes only phases.
 :::remember **Half-wave symmetry → odd n only.**
 ```
 
@@ -196,6 +229,24 @@ a $\pm1$ square wave
 odd harmonics only, amplitude $\dfrac{4}{n\pi}$
 :::answer
 $x = 1 + \dfrac4\pi(\sin\omega_0t + \tfrac13\sin3\omega_0t + \cdots)$ (time origin at a rising edge). The second harmonic is zero. The original wave has no half-wave symmetry ($0$ does not flip to $-2$), but the DC was hiding it.
+:::more **A picture hung one metre higher:** the picture is the same, only its height (dc) changed.
+
+**Wrong turns**
+- Amplitude 8/π: from 2: the swing is ±1, not ±2.
+- "No symmetry, so all harmonics".
+- a₀ = 2.
+
+**Rule:** amplitude of the fundamental = (4/π) × half of the peak-to-peak value ✓ 1.273.
+
+**rms:** 2/√2 = 1.414: also √(1 + 1): dc 1, ac rms 1 ✓.
+
+**A logic clock signal** 0 to 5 V: dc 2.5; 3.18 V at f; 1.06 at 3f: it disturbs radios at odd multiples.
+
+**With duty other than 50%:** even ones come: a designer measures the 2nd harmonic to test the duty.
+
+**Chopper output** (0 and V_s): exactly this: dc = d·V_s; first ripple harmonic largest at d = ½: 2V_s/π.
+
+**Method for any drawing:** first take off the mean; then ask symmetries.
 :::remember **DC first, then symmetry.**
 ```
 
@@ -215,6 +266,24 @@ a $\pm0.5$ square wave
 half-wave → odd $n$ only
 :::answer
 **$a_0$ and $a_n$ for $n = 1, 3, 5, \dots$** The pulse-train formula of lesson 2 agrees: $d = \tfrac12$ makes every even $C_n$ zero. Any other duty cycle brings the even harmonics back.
+:::more **Same train, seen from the middle of a wagon.**
+
+**Wrong turns**
+- a₀ = 0: "square wave".
+- All n: half-wave symmetry not seen because of the dc.
+- b_n: the pulse centred, not beginning, at 0.
+
+**If the pulse began at 0:** a₀ and b_n odd n: other option in GATE: read the drawing's origin!
+
+**If the width were T/4 centred:** a₀, all a_n except n = 4, 8.
+
+**Values:** 0.5; a₁ = 2/π = 0.637; a₃ = −0.212; a₅ = 0.127.
+
+**Three marks in one minute:** mean ≠ 0? centre? half-wave? → a₀, cosine, odd.
+
+**GATE writes** "a₀ and a_n, n = 1, 3, 5 and so on": the right option was mostly missed because of a₀.
+
+**On the oscilloscope:** "AC coupling" takes the a₀ off: the wave slides down to ±0.5.
 :::remember **a₀ and odd a_n.**
 ```
 
@@ -230,6 +299,19 @@ yes: half-wave symmetry
 $\ans{0}$
 :::answer
 0. The fundamental is $4/\pi$; $2/\pi$ is not a harmonic of this wave at all.
+:::more **The second half says exactly the opposite of the first:** no even voice survives.
+
+**Wrong turns**
+- 2/π: 4/(2π): formula 4/nπ used for n = 2.
+- 4/π.
+
+**Why do even ones vanish?** For n even, the harmonic runs a whole number of turns in half a period: it is the same in both halves; the wave has changed its sign: the products cancel ✓.
+
+**With slightly unequal halves** (52/48%): the second harmonic is about 0.08 against 1.27: even ones are a sign of dc or asymmetry.
+
+**In power systems:** 2nd harmonic in a transformer current → inrush (one-sided magnetising): relays use it to tell inrush from a fault: "second-harmonic restraint" at about 15%: a beautiful use of this example.
+
+**Which waves have it?** Half-wave rectified sine, sawtooth, pulse trains with d ≠ ½.
 :::remember **2nd harmonic = 0.**
 ```
 
@@ -265,6 +347,22 @@ $a_n = \dfrac{4A(1 - \cos n\pi)}{n^2\pi^2}$
 $a_n = \ans{\dfrac{8A}{n^2\pi^2}}$
 :::answer
 $x(t) = \dfrac{8A}{\pi^2}\left(\cos\omega_0t + \dfrac19\cos3\omega_0t + \dfrac1{25}\cos5\omega_0t + \cdots\right)$. Sense check at $t = 0$: $\dfrac{8A}{\pi^2}\times\dfrac{\pi^2}{8} = A$ ✓ (using $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$).
+:::more **A roof without cliffs:** already the first cosine is nearly the roof.
+
+**Wrong turns**
+- 1/n: that is for jumps.
+- 4A/π²: factor of the odd n forgotten.
+- Even n: 0 ✓.
+
+**From the square wave:** the slope of the triangle is a square wave of height 4A/T₀: divide its series by nω₀: (4/nπ)(4A/T₀)/(n2π/T₀) = 8A/n²π² ✓: integrate instead of by parts: quickest.
+
+**Test at t = 0:** (8A/π²)(1 + 1/9 + 1/25) = A ✓.
+
+**Fundamental's share of power:** (0.81²/2)/(1/3) = 98.6%: THD 12%.
+
+**Rule of smoothness:** jump: 1/n; corner: 1/n²; jump only in the second derivative: 1/n³.
+
+**In practice:** ripple current of a chopper with coil is triangular: small harmonics; the magnetic field of an evenly spread winding is triangular: therefore distributed windings give nearly sine waves.
 :::remember **Triangle: 8A/n²π². Square: 1/n.**
 ```
 
@@ -296,6 +394,24 @@ $b_n = -\dfrac{4A\cos n\pi}{n\,\omega_0T_0}$
 $b_n = \ans{\dfrac{2A}{n\pi}(-1)^{n+1}}$
 :::answer
 $x(t) = \dfrac{2A}{\pi}\left(\sin\omega_0t - \dfrac12\sin2\omega_0t + \dfrac13\sin3\omega_0t - \cdots\right)$. All harmonics, falling as $1/n$ (it has a jump). At the jump ($t = T_0/2$) every term is $\sin n\pi = 0$: the midpoint of $+A$ and $-A$ ✓.
+:::more **A slow climb and a sudden fall:** every harmonic is needed for the cliff.
+
+**Wrong turns**
+- (−1)ⁿ: sign: first term must be +: the wave rises at 0 ✓.
+- Even n = 0: no half-wave symmetry.
+- A/nπ.
+
+**Test at T₀/4:** x = A/2: (2A/π)(1 − ⅓ + ⅕) = (2A/π)(π/4) = A/2 ✓.
+
+**At the jump:** 0: mean of +A and −A.
+
+**rms:** A/√3; fundamental's share: (0.637²/2)/(1/3) = 61%: THD 80%: rich sound: synthesisers and violins.
+
+**0 to A type:** mean A/2, all harmonics A/nπ with minus.
+
+**From derivative:** slope constant 2A/T₀ and an impulse −2A at each jump: impulses have equal lines for all n: divided by nω₀: 1/n ✓.
+
+**Where?** Time base of oscilloscopes, PWM comparators (with triangle: fewer harmonics).
 :::remember **Sawtooth: 2A/nπ, signs alternate.**
 ```
 
@@ -330,6 +446,22 @@ $a_k = \dfrac{4A}{\pi(1 - 4k^2)} = \ans{-\dfrac{4A}{\pi(4k^2 - 1)}}$
 :::answer
 $A|\sin\omega t| = \dfrac{2A}{\pi} - \dfrac{4A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 Sense check at $t = 0$, where $|\sin 0| = 0$: the bracket is $\tfrac13 + \tfrac1{15} + \tfrac1{35} + \cdots = \tfrac12$, so $\tfrac{2A}{\pi} - \tfrac{4A}{\pi}\cdot\tfrac12 = 0$ ✓. No component at the supply frequency $\omega$; the biggest ripple is at $2\omega$.
+:::more **All valleys become hills:** the ground is now 0.637, and the ripple has double rhythm.
+
+**Wrong turns**
+- Harmonics counted from ω: "2nd, 4th, 6th" of the mains; or n = 1, 2, 3 of the new period: both ways are in books.
+- A/π: half wave.
+- ω itself present: no.
+
+**Formula:** x = 2A/π − (4A/π)(cos 2ωt/3 + cos 4ωt/15 + cos 6ωt/35): 3 = 1·3, 15 = 3·5, 35 = 5·7: easy to keep.
+
+**Test at t = 0:** 2/π − (4/π)(⅓ + 1/15 + 1/35 and so on = ½) = 0 ✓.
+
+**First ripple:** 0.424A at 100 Hz: that is 67% of the dc: a filter must take it.
+
+**Falls as 1/n²:** corners, no jumps ✓.
+
+**230 V bridge:** dc 207 V, 100 Hz part 138 V peak; with L filter: I₂ = 138/(2ωL): this formula sizes the choke.
 :::remember **DC 2A/π, only even harmonics.**
 ```
 
@@ -362,6 +494,24 @@ $+\dfrac{A}{2}\sin\omega t$
 :::answer
 $x(t) = \dfrac{A}{\pi} + \dfrac{A}{2}\sin\omega t - \dfrac{2A}{\pi}\left(\dfrac{\cos2\omega t}{3} + \dfrac{\cos4\omega t}{15} + \dfrac{\cos6\omega t}{35} + \cdots\right)$.
 DC $A/\pi = 0.318A$ (half of the full-wave $0.637A$, as expected: half the humps). Then the fundamental, then **only even harmonics**. Sense check: average of $A\sin$ over a positive half is $2A/\pi$, and it is on half the time, giving $A/\pi$ ✓.
+:::more **Half a loaf is half a sine plus half of the double-humped one.**
+
+**Wrong turns**
+- Only odd harmonics: "square-like".
+- Fundamental A.
+- dc 2A/π.
+
+**Test at ωt = 90°:** 0.318 + 0.5 + 0.637(⅓ − 1/15 + 1/35) = 0.318 + 0.5 + 0.188 = 1.006 ✓ ≈ 1.
+
+**At 270°:** 0.318 − 0.5 + 0.188 = 0.006 ✓ ≈ 0.
+
+**The split trick:** max(x, 0) = ½(x + |x|): works for any wave: also triangle and noise.
+
+**rms:** A/2: power A²/4 = 0.101 + 0.125 + 0.0225 and small rests ✓ 0.25.
+
+**Why is half wave disliked?** DC in the supply current (transformer saturates), ripple at 50 Hz, large second harmonic.
+
+**Single thyristor or a dimmer with one half missing:** the same spectrum: a fault in one valve of a rectifier is seen by the 50 Hz line in the output.
 :::remember **A/π + (A/2) sin ωt + even ones.**
 ```
 

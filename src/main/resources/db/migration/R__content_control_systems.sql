@@ -7621,6 +7621,32 @@ $B = \dfrac{6}{-3 + 1} = \dfrac{6}{-2} = -3$
 :::step Each piece gives one exponential.
 $h(t) = 3e^{-t} - 3e^{-3t}$
 :::answer $\ans{h(t) = 3e^{-t} - 3e^{-3t}}$. Pole $-1$ gave $e^{-t}$ and pole $-3$ gave $e^{-3t}$. Both have negative exponents, so $h(t) \to 0$: stable. Sense check: $h(0) = 3 - 3 = 0$, as expected when there are two more poles than zeros.
+:::more **A choir after the conductor''s sign to stop:** each voice fades with its own speed.
+
+**Wrong turns**
+- B = +3: h(0) would be 6: impossible with two spare poles.
+- "The zero decides": here none; and never.
+- Step instead of impulse response: 2 − 3e^(−t) + e^(−3t).
+
+**Highest point:** e^(−2t) = ⅓: t = 0.55 s: h = 1.155.
+
+**With a pole at +1:** one voice gets louder and louder: only one bad pole among a hundred is enough.
+
+**With poles ±j2:** sin 2t for ever: marginal.
+
+**Double pole at 0 or ±jω:** t or t·sin: grows: unstable: "simple poles on the axis: marginal; repeated: unstable".
+
+**Area of h** = T(0) = 2 = end of the step response ✓ (3 − 1).
+
+**Table**
+
+| pole | term |
+|---|---|
+| −a | dies |
+| 0 | constant |
+| +a | grows |
+| −a ± jb | dying swing |
+| ±jb | steady swing |
 :::remember **Left: dies. Right: grows. Axis: stays.**
 ```
 
@@ -7678,6 +7704,21 @@ $C(s) = G(s)R(s) = \dfrac1s\cdot\dfrac1s = \dfrac{1}{s^2}$
 :::step Inverse transform.
 $c(t) = t$
 :::answer $\ans{c(t) = t}$, a ramp: unbounded. A bounded input made two poles at the origin (one from the system, one from the input), and a double axis pole grows. So the integrator is marginally stable, **not** BIBO stable.
+:::more **A bath with a tap and no drain:** each steady drip fills it to the brim.
+
+**Wrong turns**
+- "Impulse response 1 is bounded, so stable": BIBO asks for ∫|h|: infinite.
+- "Closed loop also unstable": 1/(s + 1): feedback gives the drain.
+
+**Which bounded input keeps it bounded?** A sine: 1 − cos t; a pulse: constant. BIBO demands **all** inputs: one bad example is enough for "no".
+
+**For the pair ±j2:** the bad input is sin 2t: resonance: t·cos 2t.
+
+**In real life** the ramp ends at a stop: valve fully open, amplifier at 15 V: "saturation"; integrator wind-up in PI controllers.
+
+**Name game:** marginally stable = stable in the sense of "free movement does not grow"; not BIBO stable. GATE uses both words: read closely.
+
+**Tank, capacitor with current source, motor angle:** all of this kind: without a controller they never find a steady state.
 :::remember **Pole on the axis: not BIBO stable.**
 ```
 
@@ -7709,6 +7750,21 @@ $s^2 + 4s - 5 + k = 0$
 :::step A quadratic $s^2 + bs + c$ has both roots on the left when $b > 0$ and $c > 0$ (proved in the next section).
 $b = 4 > 0$; need $c = k - 5 > 0$
 :::answer $\ans{k > 5}$. Check with $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$, both poles at $-2$ ✓. The open loop was unstable, yet enough feedback gain stabilises it.
+:::more **A stick on the palm:** alone it falls; a quick enough hand holds it.
+
+**Wrong turns**
+- k > 0.
+- k < 5: sign.
+- "Open loop unstable, so closed loop too".
+- Checking only the b = 4.
+
+**What if b were negative?** s² − 4s − 5 + k: no k helps: gain moves only the last term; a derivative part (k_d·s) is needed: PD.
+
+**How much k?** k = 5.1: root at −0.025: very slow; k = 9: critical; k = 100: swings (ζ = 0.2), but stable for every greater k (second order).
+
+**Steady error:** G(0) = −k/5: K_p negative: e = 1/(1 − k/5): for k = 9: −1.25: output 2.25 for a wanted 1! Integral action is needed too.
+
+**Real examples:** magnetic levitation, rockets, fighter planes, bicycle: **conditionally** stable: if the gain falls (weak battery), they tip over: a lower **and** no upper limit: different from the usual.
 :::remember **Second order: all coefficients > 0.**
 ```
 
@@ -7767,6 +7823,21 @@ $s^4: 3,\ s^3: 10,\ s^2: 5,\ s^1:$ missing, $s^0: 2$
 :::step The $s$ term is missing, so the necessary condition fails.
 not stable
 :::answer $\ans{\text{not stable}}$. In fact it is unstable: the Routh array (topic 2) shows two sign changes, so two roots on the right ($0.17 \pm j0.47$).
+:::more **A ladder with a missing rung:** you need not try it.
+
+**Wrong turns**
+- "All given numbers positive, so stable".
+- Only marginal: for even polynomials (s⁴ + 5s² + 4) that is possible: roots ±j1, ±j2: also gaps! So "missing term → **not** stable": either marginal or unstable: Routh tells.
+
+**Short proof:** all roots left → factors (s + a) and (s² + bs + c) with positive numbers: a product of plus signs only gives plus signs, no gaps ✓.
+
+**The turned sentence is false:** all plus does not guarantee stable: s³ + s² + 2s + 8: ab = 2 < 8: unstable. Necessary, not sufficient: asked in words.
+
+**For order 1 and 2** it is sufficient.
+
+**Routh here:** 3, 10, 5, −4, 2: two changes ✓ (b₁: (10 · 5 − 3 · 0)/10 = 5; then (5 · 0 − 10 · 2)/5 = −4).
+
+**In exam:** first look: 2 seconds; then calculate.
 :::remember **Missing or negative term → not stable.** All there: only then Routh.
 ```
 
@@ -7778,6 +7849,21 @@ Find the range of $K$ for which $s^2 + 4s + K = 0$ has both roots on the left.
 :::step Order 2: all coefficients positive is enough.
 $1 > 0,\ 4 > 0$, need $K > 0$
 :::answer $\ans{K > 0}$. At $K = 0$ one root sits at the origin (marginal); for $K < 0$ one root is on the right.
+:::more **A spring with a damper:** as long as it pulls back (K > 0) and rubs (4 > 0), it comes to rest.
+
+**Wrong turns**
+- 0 < K < 4: border between damped and swinging: that is not the border of stability.
+- K < ∞ thought to need an upper limit.
+
+**What changes with K?** 0 to 4: two real roots; 4: double at −2; above: −2 ± j√(K − 4): the real part stays −2: settling time 2 s for every K > 4, but ever more swing.
+
+**ζ = 2/√K:** for ζ = 0.5: K = 16.
+
+**In reality** a second-order loop also becomes unstable at high gain, since there are always small extra delays (third, fourth pole): the model is then too simple.
+
+**With dead time** 0.1 s: limit about K = 42: Padé or Bode.
+
+**Root locus:** two branches meet at −2 and go up and down: never cross the axis ✓.
 :::remember **K > 0.**
 ```
 
@@ -7789,6 +7875,21 @@ $s^3 + 2s^2 - s + 5 = 0$. Stable, marginal or unstable?
 :::step Look at the signs.
 $+1,\ +2,\ -1,\ +5$: one sign is different
 :::answer $\ans{\text{unstable}}$, not merely "cannot say". Axis factors ($s$, $s^2 + \omega^2$) and left-half factors all have coefficients of zero or more, and so does any product of them. A negative coefficient is therefore only possible with at least one root on the right.
+:::more **A single red card:** the team plays unstable.
+
+**Wrong turns**
+- "Marginal".
+- Overall sign: −s² − 3s − 2 = 0: **all** negative: multiply by −1: stable! Only **different** signs count.
+
+**How many on the right?** Routh: 1, −1; 2, 5; −3.5; 5: two changes: two roots: 0.46 ± j1.22; the third at −2.93.
+
+**Parity trick:** last coefficient: product of roots = −5: (negative root) × |pair|² ✓: with odd order and positive constant the number of right-half roots is even: 0 or 2: here 2, since not 0: no table needed!
+
+**For even order:** constant positive → even number too; negative constant → odd number: at least one real positive root.
+
+**For s³ + 2s² + s − 5:** exactly one (odd): 1 or 3: sum −2 → 1.
+
+**Such quick countings** win time in MCQs.
 :::remember **One minus among pluses: unstable.**
 ```
 
@@ -7820,6 +7921,22 @@ $e^{t} - 1 = 15$, so $e^{t} = 16$
 :::step Take the natural log.
 $t = \ln 16 = 2.77\ \text{s}$
 :::answer $\ans{x = e^{t} - 1,\ y = 0.5(1 - e^{-2t}),\ \text{limit reached at } 2.77\ \text{s}}$. The output looks perfect while the inside signal races away (at $t = 10$ s it would be $e^{10} - 1 \approx 22\,000$). In real hardware the amplifier saturates, the "cancellation" breaks and the system misbehaves.
+:::more **A smooth facade in front of a burning house.**
+
+**Wrong turns**
+- "T = 1/(s + 2), so all is well".
+- Limit 15 = e^t: 2.71: near, but −1 forgotten.
+- y also stops at 15.
+
+**After 2.77 s:** the amplifier saturates; the equations no longer hold: y runs away: in the laboratory one sees it at once.
+
+**Internal stability:** all signals inside stay bounded for all bounded inputs **and** disturbances: demands: no cancelling in the right half.
+
+**In state space:** the mode e^t is not seen (not observable) or not reached (not controllable): with rank tests one finds it: chapter 7.
+
+**Which order of the blocks?** Zero first, then the pole: then the mode is not **excited** by u, but any disturbance between them lets it out; pole first: excited, but not visible.
+
+**Right cure:** feedback that **moves** the pole, as in example 3.
 :::remember **Never cancel a right-half pole.**
 ```
 
@@ -7839,6 +7956,21 @@ $-0.01/3 = -0.0033$
 :::step At $t = 10$: $e^{10} \approx 22\,026$.
 $-0.0033\times22\,026 \approx -73$
 :::answer $\ans{\text{term} = -0.0033\,e^{t},\ \approx -73\ \text{at}\ 10\ \text{s}}$. The output should have settled at 0.5; instead it has run to $-73$ and is still growing. A tiny mismatch lets the hidden pole show itself.
+:::more **A tiny leak in a dam:** at first a drop, after an hour the flood.
+
+**Wrong turns**
+- Neglecting −0.0033: as "0.3%".
+- e¹⁰ = 10e.
+
+**When does it exceed 1?** e^t = 300: t = 5.7 s. With a mismatch of only one in a million: 14.9 s: precision merely buys some seconds: time grows with the logarithm.
+
+**The sign depends** on which side the zero lies: 0.99: runs to +73.
+
+**So the rule:** never cancel poles in the right half; in the left half allowed, if they are quick and well damped: rest: 0.0033·e^(−t): vanishes.
+
+**Lead compensator, PI tuning** cancel stable plant poles: fine; slow ones leave a long tail.
+
+**The rest of the output:** at s = 0: −1.01/(−1 · 2) = 0.505; at −2: (−3.01)/((−2)(−3)) = −0.502 ✓ sum with −0.0033 = 0.
 :::remember **No two parts are ever exactly equal.**
 ```
 
@@ -7890,6 +8022,20 @@ $-2\tan^{-1}(2/2) = -2\times45° = -90°$
 :::step Check directly: $G(j2) = \dfrac{2 - j2}{2 + j2} = \dfrac{1 - j}{1 + j}$; multiply top and bottom by $1 - j$.
 $\dfrac{(1 - j)^2}{(1 + j)(1 - j)} = \dfrac{1 - 2j + j^2}{1 + 1} = \dfrac{-2j}{2} = -j$
 :::answer $\ans{c(t) = 3\sin(2t - 90°) = -3\cos 2t}$. Sense check: $-j$ has size 1 and angle $-90°$, matching both steps.
+:::more **A tape recorder with a delay head:** the same loudness, only later.
+
+**Wrong turns**
+- Phase −45: only the pole counted; the zero on the right turns the same way.
+- (2 − s) taken as zero on the left: phase cancels: 0.
+- Amplitude 3 × (√8/√8) ✓.
+
+**Range of phase:** 0 at ω = 0 to −180° at ∞; at ω = a just −90°.
+
+**Step response:** starts at −1 (G(∞) = −1), ends at +1: 1 − 2e^(−2t): first the wrong way ✓ RHP zero.
+
+**What for?** Phase shifters, delay lines, sound effects; Padé approximation of a dead time T: (1 − sT/2)/(1 + sT/2): here T = 1 s: at ω = 2: true delay phase −114.6°, Padé −90°: good only for small ω.
+
+**Closing a loop around it** reduces the phase margin without any change of gain: that is why dead time is so nasty.
 :::remember **Gain 1, phase −2 tan⁻¹(ω/a).**
 ```
 
@@ -7905,6 +8051,22 @@ all-pass, **unstable**
 :::step (iii): zero $+2$, pole $-3$: not mirror images. At $\omega = 0$:
 $|G(j0)| = 2/3$, not 1: not all-pass
 :::answer $\ans{\text{only (i)}}$. A useful all-pass has its poles on the left and its zeros on the right.
+:::more **A mirror on the axis:** pole left, zero right, at equal distance.
+
+**Wrong turns**
+- (ii) chosen for "gain 1".
+- (iii): "one zero, one pole".
+- Sign outside: (3 − s)/(3 + s) also all-pass ✓.
+
+**Second order:** (s² − 2s + 5)/(s² + 2s + 5) ✓ pairs mirrored.
+
+**Discrete version:** zero at 1/a* for pole at a: (z⁻¹ − a)/(1 − az⁻¹): mirror at the unit **circle**.
+
+**Every** non-minimum-phase system = minimum-phase × all-pass: (s − 2)/(s + 3) = (s + 2)/(s + 3) × (s − 2)/(s + 2): same gain, extra phase: standard decomposition, asked for marks.
+
+**From a Bode plot:** gain plot alone cannot tell (s + 2) from (s − 2): the phase does: "minimum phase" is the statement that lets us skip the phase plot.
+
+**Gain of (iii) at ∞:** 1; at 0: ⅔.
 :::remember **(s − a)/(s + a).**
 ```
 
@@ -7937,6 +8099,22 @@ $4/0.3 = 13.3\ \text{s}$
 :::step B:
 $4/3 = 1.33\ \text{s}$
 :::answer $\ans{A: 13.3\ \text{s},\ B: 1.33\ \text{s}}$. Both are absolutely stable; B is relatively more stable. Topic 2 shows how Routh can check "all poles left of $s = -\sigma$" without finding them.
+:::more **Two swings with the same rhythm, one in water:** both stop, but not equally soon.
+
+**Wrong turns**
+- "Both stable, so equal".
+- Swing frequency 2 thought to decide.
+- 4/2.
+
+**ζ:** A: 0.3/2.02 = 0.148: 62% overshoot; B: 3/3.6 = 0.83: 0.9%: also calmer.
+
+**Three measures of relative stability:** distance from the axis (σ), damping ratio, gain and phase margin: three languages for the same: how far from trouble.
+
+**Why does it matter?** Parameters drift: if a gain change shifts poles by 0.5 to the right, A becomes unstable, B hardly notices.
+
+**Power systems:** low-frequency swings between regions: σ = 0.05 to 0.3: 0.5 Hz: they need more than 10 s: stabilisers (PSS) push σ to the left: exactly case A → B.
+
+**Number of swings:** A: 13.3/3.14 = 4.2; B: 0.4.
 :::remember **t_s = 4/σ.**
 ```
 
@@ -8427,6 +8605,24 @@ $\dfrac{-15}{2.5} = -6$
 :::step Read the first column from top to bottom.
 $1,\ 4,\ 2.5,\ -6$: signs $+,\ +,\ +,\ -$
 :::answer $\ans{\text{one sign change}}$ (from $2.5$ to $-6$), and there is exactly **one** root on the right. The array told the truth. Sense check: the last row of the array always equals the last coefficient ($-6$).
+:::more **A lie detector tested on someone whose answer we know.**
+
+**Wrong turns**
+- Determinant the wrong way round: (first × fourth − second × third) needs a minus: b₁ = (a₂a₁ − a₃a₀)/a₂: "lower left × upper right first".
+- Changes counted in the whole table instead of the first column.
+- Row s¹ from s³ and s¹.
+
+**For a cubic** always: b₁ = (ab − c)/a: here (4 · 1 + 6)/4 = 2.5 ✓.
+
+**Last row = last coefficient:** always: free check ✓ −6.
+
+**Allowed:** multiply a whole row by a positive number: avoids fractions.
+
+**Two on the right,** e.g. (s − 1)(s − 2)(s + 4) = s³ + s² − 10s + 8: 1, 1, −18, 8: two changes ✓.
+
+**Table''s size:** order n: n + 1 rows; first two filled from the coefficients in zigzag.
+
+**It counts, but does not say where** they are: shift the axis (example 12) for more.
 :::remember **Sign changes in the first column = roots on the right.**
 ```
 
@@ -8485,6 +8681,21 @@ $1,\ 3,\ 0,\ 6$: a zero, the crossing moment
 :::step $K = 9$: first column
 $1,\ 3,\ -1,\ 9$: two changes
 :::answer $\ans{(6 - K)/3 \text{ passes through zero at } K = 6}$. Below 6: no root on the right. At 6: a pair on the axis. Above 6: two roots on the right. The array and the moving roots in the picture tell the same story.
+:::more **A glass filled drop by drop:** at K = 6 it is full, after that it runs over twice.
+
+**Wrong turns**
+- K = 9: −1 → "one root": **two** changes: + → − and − → +.
+- 0 at K = 6 taken as unstable.
+
+**Where are the roots?** K = 0: 0, −1, −2; K = 0.385: two meet at −0.42; K = 6: ±j1.41, −3; K = 9: 0.12 ± j1.66 and −3.24.
+
+**From K_marginal to gain margin:** at K = 3: 6/3 = 2 = 6 dB: Routh gives the gain margin without Bode: asked often.
+
+**Time constants instead of K:** the same trick works for any letter in the coefficients.
+
+**Negative K:** −1: last entry negative: one change: one right root.
+
+**The rule behind the pictures:** poles are continuous in K: they can pass to the right only across the axis: there the first column has a zero ✓.
 :::remember **Zero = the limit.**
 ```
 
@@ -8527,6 +8738,24 @@ $3\times2 > K$, so $K < 6$
 :::step And the last coefficient must be positive.
 $K > 0$
 :::answer $\ans{0 < K < 6}$. At $K = 6$ the roots are $\pm j\sqrt2 = \pm j1.41$ and $-3$ (as in the picture above).
+:::more **The inner two must be stronger than the outer two.**
+
+**Wrong turns**
+- K > 6.
+- K = 6 included: "stable" means strictly <.
+- Only K < 6: K = −1 also fulfils this.
+
+**If the first coefficient is not 1:** a₃s³ + a₂s² + a₁s + a₀: a₂a₁ > a₃a₀: product of the inner > product of the outer: safest form.
+
+**In 10 seconds:** 3 · 2 = 6.
+
+**At the border** roots: s² = −b ✓ and −a.
+
+**In terms of the loop:** K/(s(s + 1)(s + 2)): general: K/(s(s + p)(s + q)): limit pq(p + q): 1 · 2 · 3 = 6 ✓: worth remembering.
+
+**Shifted wish:** all roots left of −0.2? K < 6 becomes smaller: (z − 0.2): z³ + 2.4z² + 0.92z + K − 0.288: 2.208 > K − 0.288: K < 2.5.
+
+**Cubic rule** covers 80% of GATE''s Routh questions.
 :::remember **ab > c, and all positive.**
 ```
 
@@ -8544,6 +8773,22 @@ $6\times8 = K$, so $K = 48$
 :::step Frequency: $\fx{\omega = \sqrt b}$
 $\omega = \sqrt8 = 2.83\ \text{rad/s}$
 :::answer $\ans{K = 48,\ \omega = 2.83\ \text{rad/s}}$. Check: $(s + 6)(s^2 + 8) = s^3 + 6s^2 + 8s + 48$ ✓.
+:::more **A singer turning up her own microphone:** at one gain it begins to howl, at a definite tone.
+
+**Wrong turns**
+- K = 6 or 8.
+- ω = √48 or 8.
+- Hz: 0.45.
+
+**By the pq(p + q) rule:** 2 · 4 · 6 = 48 ✓; ω = √(pq) = √8 ✓.
+
+**By phase:** at ω: −90 − tan⁻¹(ω/2) − tan⁻¹(ω/4) = −180: 54.7 + 35.3 = 90 ✓: the same point as in Bode/Nyquist: phase crossover.
+
+**Ziegler-Nichols:** K_u = 48, T_u = 2π/2.83 = 2.22 s: PID: K_p = 0.6 · 48 = 28.8, T_i = 1.11, T_d = 0.28: this example is step one of controller tuning in industry.
+
+**If H = 1/(0.1s + 1)** is added: fourth order: build the table.
+
+**With K = 10:** gain margin 4.8 = 13.6 dB; K_v = 10/8 = 1.25: error 0.8: more accuracy costs margin.
 :::remember **K = ab, ω = √b.**
 ```
 
@@ -8561,6 +8806,24 @@ $(K + 3)(K - 1) > 0$
 :::step This holds for $K > 1$ or $K < -3$; but $a = K$ must be positive.
 $K > 1$
 :::answer $\ans{K > 1}$. Check at $K = 2$: $s^3 + 2s^2 + 4s + 3$, and $2\times4 = 8 > 3$ ✓.
+:::more **Two doors with different locks:** both keys are needed.
+
+**Wrong turns**
+- K < −3 also given.
+- K > 1 or K > −2.
+- (K + 3)(K − 1) > 0 → −3 < K < 1: inside instead of outside.
+
+**All conditions:** K > 0, K + 2 > 0, 3 > 0, K(K + 2) > 3: the strongest wins: 1.
+
+**At K = 1:** s³ + s² + 3s + 3 = (s² + 3)(s + 1): ω = √3 ✓ = √b.
+
+**More gain is better here:** because K sits at s² and s: it brings damping: system with velocity and acceleration feedback.
+
+**Plot in your mind:** parabola K² + 2K − 3: zero at 1 and −3.
+
+**Two letters** (K and a): the border is a curve in the K-a plane: GATE asks "which region": same rule, then test one point of each region.
+
+**Always test one value inside** (K = 2 ✓) and one outside (0.5: 1.25 < 3 ✗).
 :::remember **Keep only the positive range.**
 ```
 
@@ -8592,6 +8855,27 @@ $\dfrac83s^2 + \dfrac89 = 0$
 :::step Solve.
 $s^2 = -\dfrac{8}{9}\times\dfrac{3}{8} = -\dfrac13$, so $\omega = \dfrac{1}{\sqrt3} = 0.577\ \text{rad/s}$
 :::answer $\ans{0 < k < \tfrac89,\ \omega = 0.577\ \text{rad/s at the limit}}$. Check: at $s^2 = -\tfrac13$, $s^4 + 3s^2 + \tfrac89 = \tfrac19 - 1 + \tfrac89 = 0$ ✓.
+:::more **A longer staircase:** one more step, the same rule.
+
+**Wrong turns**
+- k/8 in place of 9k/8.
+- Range up to 9/8.
+- Auxiliary equation from s¹ row.
+- Cubic rule used on the first four numbers.
+
+**Quartic formula:** s⁴ + as³ + bs² + cs + d: stable if abc > c² + a²d: 9 > 1 + 9k: k < 8/9 ✓: learn this line: replaces the table for quartics.
+
+**ω² = c/a** = 1/3 ✓: also always true for the quartic at the limit.
+
+**The other two roots at the limit:** (s² + ⅓)(s² + 3s + 8/3): −1.5 ± j0.65 ✓ sum −3.
+
+**From these two formulas** a quartic question takes 30 seconds.
+
+**Table way remains necessary** when the number of right-half roots is asked.
+
+**Quintic:** table.
+
+**Sense:** k small, since three poles are slow.
 :::remember **Limit: s¹ row zero; ω from the s² row.**
 ```
 
@@ -8629,6 +8913,22 @@ $0 < K < 10$
 :::step At $K = 10$: auxiliary equation from row $s^2$.
 $10s^2 + 10 = 0$, so $s = \pm j1$
 :::answer $\ans{0 < K < 10,\ \omega = 1\ \text{rad/s}}$. Check: at $s = j$, $s^4 + 6s^3 + 11s^2 + 6s + 10 = 1 - 6j - 11 + 6j + 10 = 0$ ✓.
+:::more **The more poles, the lower the ceiling for K.**
+
+**Wrong turns**
+- Multiplying: 11 is not guessed: it is the sum of pairs 2 + 3 + 6 = 11 ✓; 6 = 1·2·3 ✓.
+- K < 6: from the last multiplication.
+- ω from 11.
+
+**Quartic formula:** abc = 6 · 11 · 6 = 396 > 36 + 36K: K < 10 ✓; ω² = c/a = 1 ✓: seconds.
+
+**Compare:** without the pole at −3: K/(s(s + 1)(s + 2)) limit 6: as K/((s + 3)): at low frequency K/3: so 10/3 = 3.33 in comparable gain: the additional pole halves the allowed gain.
+
+**Rest of the factoring:** (s² + 1)(s² + 6s + 10) ✓ roots −3 ± j1.
+
+**Phase check at ω = 1:** 90 + 45 + 26.6 + 18.4 = 180 ✓ beautiful.
+
+**K_v at the limit:** 10/6 = 1.67: ramp error at least 0.6: so this loop can never be accurate without a compensator.
 :::remember **Auxiliary: a s² + K = 0.**
 ```
 
@@ -8646,6 +8946,24 @@ $a(2 + K) = 1 + K$, so $4a = 3$
 :::step Solve.
 $a = 0.75$
 :::answer $\ans{K = 2,\ a = 0.75}$. Check: $s^3 + 0.75s^2 + 4s + 3 = (s^2 + 4)(s + 0.75)$ ✓, roots $\pm j2$.
+:::more **From the tone of the howl back to the amplifier''s setting.**
+
+**Wrong turns**
+- ω² = 2: K forgotten in b.
+- a = 3/2.
+- s = j2 put in, real and imaginary mixed: real: −4a + 1 + K = 0; imaginary: −8 + (2 + K)2 = 0: K = 2, a = ¾ ✓: second way: always works, for every order.
+
+**A GATE classic** (asked in several years with other numbers): do it twice and it stays.
+
+**Quick form:** (s² + ω²)(s + a): coefficients a, ω², aω²: compare: 2 + K = 4, 1 + K = 4a ✓.
+
+**Third root:** −0.75.
+
+**If K rises above 2:** a(2 + K) > 1 + K? 0.75 · 5 = 3.75 < 4: unstable ✓; K = 1: 2.25 > 2: stable.
+
+**For which a is it stable for all K > 0?** a ≥ 1.
+
+**In hertz:** 0.32.
 :::remember **b = ω², c = ab.** Compare terms.
 ```
 
@@ -8679,6 +8997,20 @@ $3$
 :::step First column.
 $1,\ 1,\ \varepsilon,\ -298,\ 3$: signs $+,\ +,\ +,\ -,\ +$
 :::answer $\ans{2 \text{ sign changes: two roots on the right}}$ (they are $0.41 \pm j1.29$). With $\varepsilon = -0.01$ instead: $1, 1, -, +302, 3$, again two changes ✓.
+:::more **A division by nothing avoided:** put a crumb in the empty place.
+
+**Wrong turns**
+- "0 in the first column = marginal": only if the **whole row** is zero.
+- ε → 0 put in at once: −∞: fine, the sign is all we need.
+- Number of changes 1: + → − → +.
+
+**Other tricks:** replace s by 1/s: 3s⁴ + 2s³ + 2s² + s + 1: coefficients reversed: 3, 2, 0.5, −3, 1: two changes ✓ no ε: neat. Or multiply by (s + 1).
+
+**By the quartic formula:** abc = 1 · 2 · 2 = 4 > c² + a²d = 4 + 3 = 7? No: unstable ✓; as d > 0 the number is even: 2 (or 4; sum of roots −1 → not 4) ✓.
+
+**When does such a zero occur?** ab = c in the first three: 1 · 2 = 2: designed by the examiner.
+
+**Never stable** if a zero in the first column appears with a non-zero rest ✓ rule.
 :::remember **ε small and plus, then count the signs.**
 ```
 
@@ -8724,6 +9056,25 @@ $1,\ 3,\ 6,\ 12$: no sign change
 :::step Roots of $A(s) = 0$.
 $3s^2 = -12$, so $s^2 = -4$, $s = \pm j2$
 :::answer $\ans{\text{no root on the right; } \pm j2 \text{ on the axis; marginally stable}}$, oscillating at 2 rad/s. The third root: $(s^2 + 4)(s + 3)$ gives $-3$ ✓. Cubic check: $ab = 3\times4 = 12 = c$, marginal, $\omega = \sqrt4 = 2$ ✓.
+:::more **A row of zeros is a message:** "there are mirror twins".
+
+**Wrong turns**
+- ε for the whole row.
+- Derivative taken as 6s²: it is 6s.
+- "Unstable".
+- Auxiliary from the row **above** the zeros.
+
+**Factoring by pairs:** s²(s + 3) + 4(s + 3) ✓: for a cubic quicker.
+
+**What are mirror twins?** ±jω, ±σ, or four: ±σ ± jω: all symmetrical about the origin: A(s) contains only even powers: divides the polynomial.
+
+**Marginal only** if (1) no sign change afterwards, (2) the roots on the axis are single. Double: s⁴ + 2s² + 1: rows of zeros twice: unstable!
+
+**Use as a design tool:** at K_marginal: row zero → A(s) → frequency.
+
+**Order of A(s)** = number of twins: 2 here.
+
+**Rest polynomial:** divide: s + 3.
 :::remember **Derivative of the row above; its roots lie on the axis.**
 ```
 
@@ -8747,6 +9098,22 @@ $1,\ 5,\ 6,\ 12,\ -6$: one sign change
 :::step Roots of $A(s) = 0$.
 $s^2 = 1$, so $s = \pm1$
 :::answer $\ans{\text{one root on the right}}$ (it is $+1$, from the pair $\pm1$). Indeed the polynomial is $(s^2 - 1)(s + 2)(s + 3)$.
+:::more **Twins on the street, not on the axis:** one lives in the good part, one in the bad part.
+
+**Wrong turns**
+- "Zero row: marginal, ω = 1".
+- −6 at the end not seen: constant negative → odd number of right roots → at least one ✓ at the first glance: unstable without table.
+- 6s² − 6 → s² = −1.
+
+**Test s = 1:** 1 + 5 + 5 − 5 − 6 = 0 ✓: always try ±1 first: sum of the coefficients zero → root 1.
+
+**Difference to example 10:** sign inside A(s): 3s² + 12: axis; 6s² − 6: real.
+
+**A(s) of fourth order,** e.g. s⁴ + 5s² + 4: two pairs on the axis; s⁴ − 3s² − 4: one pair on the axis, one real pair.
+
+**After the zero row** the sign changes counted below belong to A(s) itself: one change: one right root of A ✓.
+
+**The answer "how many on the axis?":** 0.
 :::remember **Zero row: solve A(s) = 0, do not guess ±jω.**
 ```
 
@@ -8784,6 +9151,21 @@ $-0.125 + 1.5 - 5.5 + 6 = 1.875$
 :::step New polynomial; use the cubic rule $\fx{ab > c}$.
 $z^3 + 4.5z^2 + 5.75z + 1.875$: $4.5\times5.75 = 25.9 > 1.875$
 :::answer $\ans{\text{yes, all roots are left of } s = -0.5}$ (all coefficients positive and $ab > c$). Check: the roots are $-1, -2, -3$, that is $z = -0.5, -1.5, -2.5$ ✓.
+:::more **A stricter exam:** not only "left of the axis" but "at least half a metre left".
+
+**Wrong turns**
+- s = z + 0.5: wrong direction.
+- Constant term: put s = −0.5 in: −0.125 + 1.5 − 5.5 + 6 = 1.875 ✓ quick check.
+
+**Quicker shift by Horner** (synthetic division by −0.5 three times): 1, 6, 11, 6 → 1, 5.5, 8.25, 1.875; → 1, 5, 5.75; → 1, 4.5 ✓: all coefficients in half a minute.
+
+**What does it guarantee?** Settling time under 4/0.5 = 8 s.
+
+**How far can one go?** Up to σ = 1: at σ = 1 constant term 0: root on the new axis.
+
+**For the design:** range of K with settling < 4 s (σ = 1): shift by 1, then cubic rule: a typical 2-mark question: K/(s(s + 3)(s + 6)) say.
+
+**If coefficients of z become negative:** at least one root lies right of the line.
 :::remember **s = z − σ, then Routh in z.**
 ```
 
