@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 250">
+<path d="M20 50 Q 230 24 440 50" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="236.0,37.0 228.0,40.6 228.0,33.4" fill="#e5484d"/>
+<line x1="20.0" y1="90.0" x2="138.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,90.0 138.0,93.6 138.0,86.4" fill="#e5484d"/>
+<line x1="314.0" y1="90.0" x2="432.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,90.0 432.0,93.6 432.0,86.4" fill="#e5484d"/>
+<line x1="20.0" y1="130.0" x2="138.0" y2="130.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,130.0 138.0,133.6 138.0,126.4" fill="#e5484d"/>
+<line x1="314.0" y1="130.0" x2="432.0" y2="130.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,130.0 432.0,133.6 432.0,126.4" fill="#e5484d"/>
+<line x1="20.0" y1="170.0" x2="138.0" y2="170.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,170.0 138.0,173.6 138.0,166.4" fill="#e5484d"/>
+<line x1="314.0" y1="170.0" x2="432.0" y2="170.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,170.0 432.0,173.6 432.0,166.4" fill="#e5484d"/>
+<path d="M20 210 Q 230 236 440 210" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="236.0,223.0 228.0,226.6 228.0,219.4" fill="#e5484d"/>
+<rect x="160.0" y="62.0" width="140.0" height="136.0" rx="14" stroke="currentColor" fill="currentColor" fill-opacity="0.05" stroke-width="2"/>
+<circle cx="160.0" cy="84.0" r="8" fill="#2f6bff"/><text x="160.0" y="84.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="84.0" r="8" fill="#e5484d"/><text x="300.0" y="84.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="107.0" r="8" fill="#2f6bff"/><text x="160.0" y="107.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="107.0" r="8" fill="#e5484d"/><text x="300.0" y="107.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="130.0" r="8" fill="#2f6bff"/><text x="160.0" y="130.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="130.0" r="8" fill="#e5484d"/><text x="300.0" y="130.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="153.0" r="8" fill="#2f6bff"/><text x="160.0" y="153.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="153.0" r="8" fill="#e5484d"/><text x="300.0" y="153.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="176.0" r="8" fill="#2f6bff"/><text x="160.0" y="176.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="176.0" r="8" fill="#e5484d"/><text x="300.0" y="176.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<text x="230.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">E = 0 inside</text>
+<text x="230.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one potential</text>
+<text x="230.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside field + own field of the two layers = 0</text>
+<text x="60.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">outside field</text>
+</svg>

@@ -29,6 +29,7 @@ chapters:
       - {slug: ef2-conductors, name: "Conductors, images and Laplace's equation", note: 01-conductors.md}
       - {slug: ef2-dielectrics, name: "Dielectrics and boundary conditions", note: 02-dielectrics-boundaries.md}
       - {slug: ef2-capacitance, name: "Capacitance and stored energy", note: 03-capacitance.md}
+      - {slug: ef2-chapter-summary, name: "Chapter 2 at a glance", note: 04-chapter-summary.md}
     name: Conductors, dielectrics and capacitance
     sort: 2
     description: Current and conduction, method of images, dielectrics and polarisation, boundary conditions, capacitance of plate, coaxial and spherical capacitors, stored energy, dielectric strength and breakdown, Poisson's and Laplace's equations.

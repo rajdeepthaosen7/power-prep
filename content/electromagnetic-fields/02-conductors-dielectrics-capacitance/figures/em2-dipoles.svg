@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 270">
+<rect x="50.0" y="30.0" width="360.0" height="12.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="1.6"/>
+<rect x="50.0" y="228.0" width="360.0" height="12.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.25" stroke-width="1.6"/>
+<rect x="50.0" y="60.0" width="360.0" height="150.0" rx="0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.2"/>
+<text x="70.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="70.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="110.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="110.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="150.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="150.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="190.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="190.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="230.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="230.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="270.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="270.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="310.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="310.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="350.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="350.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="390.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="390.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<ellipse cx="82.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="82.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="82.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="420.0" y="66.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">bound −</text>
+<text x="420.0" y="204.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">bound +</text>
+<text x="230.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">free charge on the plate: ρ<tspan dy="4" font-size="78%">s</tspan></text>
+<text x="230.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field in the slab = 1/ε<tspan dy="4" font-size="78%">r</tspan><tspan dy="-4"> of the field without it</tspan></text>
+<line x1="24.0" y1="60.0" x2="24.0" y2="202.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="24.0,210.0 20.4,202.0 27.6,202.0" fill="#8e4ec6"/>
+<text x="14.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">E</text>
+</svg>
