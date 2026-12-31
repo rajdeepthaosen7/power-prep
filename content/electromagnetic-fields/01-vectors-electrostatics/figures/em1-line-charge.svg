@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 270">
+<line x1="90.0" y1="15.0" x2="90.0" y2="255.0" stroke="#e5484d" stroke-width="5"/>
+<text x="74.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ρ<tspan dy="4" font-size="78%">L</tspan></text>
+<circle cx="290.0" cy="170.0" r="3.5" fill="currentColor"/>
+<text x="302.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="90.0" y1="170.0" x2="290.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="85.0" y="60.0" width="10.0" height="20.0" rx="0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.9" stroke-width="2"/>
+<text x="68.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">dz</text>
+<line x1="90.0" y1="70.0" x2="290.0" y2="170.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="120.0" x2="50.0" y2="76.0" stroke="currentColor" stroke-width="1.2"/><polygon points="50.0,70.0 52.7,76.0 47.3,76.0" fill="currentColor"/><line x1="50.0" y1="120.0" x2="50.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/><polygon points="50.0,170.0 47.3,164.0 52.7,164.0" fill="currentColor"/>
+<text x="38.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z</text>
+<text x="190.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r</text>
+<text x="196.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s</text>
+<polyline points="230.0,170.0 230.0,169.3 230.0,168.6 230.0,167.9 230.1,167.2 230.1,166.5 230.1,165.8 230.2,165.1 230.3,164.4 230.3,163.7 230.4,162.9 230.5,162.2 230.6,161.5 230.7,160.8 230.8,160.1 230.9,159.5 231.1,158.8 231.2,158.1 231.3,157.4 231.5,156.7 231.7,156.0 231.8,155.3 232.0,154.6 232.2,153.9 232.4,153.3 232.6,152.6 232.8,151.9 233.0,151.2 233.2,150.6 233.5,149.9 233.7,149.2 234.0,148.6 234.2,147.9 234.5,147.3 234.7,146.6 235.0,146.0 235.3,145.3 235.6,144.7 235.9,144.0 236.2,143.4 236.5,142.8" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="218.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">α</text>
+<line x1="290.0" y1="170.0" x2="342.8" y2="196.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="350.0,200.0 341.2,199.6 344.5,193.2" fill="#e5484d"/>
+<line x1="290.0" y1="170.0" x2="360.0" y2="170.0" stroke="#1f9d55" stroke-width="3"/><polygon points="368.0,170.0 360.0,173.6 360.0,166.4" fill="#1f9d55"/>
+<text x="360.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dE</text>
+<text x="384.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">dE cos α</text>
+<text x="330.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">For the piece above there is one below,</text><text x="330.0" y="59.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">so only the part straight away stays.</text><text x="330.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Seen from P, an endless wire</text><text x="330.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">fills the angles from −90° to +90°.</text>
+</svg>

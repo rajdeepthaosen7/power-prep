@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="200.0" y1="40.0" x2="200.0" y2="190.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="330.0" y1="40.0" x2="330.0" y2="190.0" stroke="#2f6bff" stroke-width="5"/>
+<text x="200.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+ρₛ</text>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−ρₛ</text>
+<line x1="206.0" y1="70.0" x2="248.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,70.0 248.0,73.6 248.0,66.4" fill="#e5484d"/>
+<line x1="194.0" y1="70.0" x2="152.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="144.0,70.0 152.0,66.4 152.0,73.6" fill="#e5484d"/>
+<line x1="336.0" y1="70.0" x2="378.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="386.0,70.0 378.0,73.6 378.0,66.4" fill="#e5484d"/>
+<line x1="270.0" y1="86.0" x2="316.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="324.0,86.0 316.0,89.6 316.0,82.4" fill="#2f6bff"/>
+<line x1="90.0" y1="86.0" x2="132.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,86.0 132.0,89.6 132.0,82.4" fill="#2f6bff"/>
+<line x1="440.0" y1="86.0" x2="398.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="390.0,86.0 398.0,82.4 398.0,89.6" fill="#2f6bff"/>
+<line x1="206.0" y1="150.0" x2="248.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,150.0 248.0,153.6 248.0,146.4" fill="#e5484d"/>
+<line x1="194.0" y1="150.0" x2="152.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="144.0,150.0 152.0,146.4 152.0,153.6" fill="#e5484d"/>
+<line x1="336.0" y1="150.0" x2="378.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="386.0,150.0 378.0,153.6 378.0,146.4" fill="#e5484d"/>
+<line x1="270.0" y1="166.0" x2="316.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="324.0,166.0 316.0,169.6 316.0,162.4" fill="#2f6bff"/>
+<line x1="90.0" y1="166.0" x2="132.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,166.0 132.0,169.6 132.0,162.4" fill="#2f6bff"/>
+<line x1="440.0" y1="166.0" x2="398.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="390.0,166.0 398.0,162.4 398.0,169.6" fill="#2f6bff"/>
+<text x="115.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside: cancel, E = 0</text>
+<text x="265.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">add: ρₛ/ε₀</text>
+<text x="415.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside: cancel, E = 0</text>
+<text x="520.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">red: field of the</text>
+<text x="520.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">plus sheet alone</text>
+<text x="520.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue: field of the</text>
+<text x="520.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">minus sheet alone</text>
+</svg>

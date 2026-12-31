@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<ellipse cx="180.0" cy="130.0" rx="148.5" ry="104.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<ellipse cx="180.0" cy="130.0" rx="113.4" ry="79.8" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="217.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">20 V</text>
+<ellipse cx="180.0" cy="130.0" rx="78.3" ry="55.1" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="193.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">30 V</text>
+<ellipse cx="180.0" cy="130.0" rx="43.2" ry="30.4" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="168.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">40 V</text>
+<line x1="286.2" y1="102.6" x2="263.1" y2="114.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,118.3 261.4,111.4 264.7,117.8" fill="#e5484d"/>
+<line x1="236.5" y1="60.7" x2="226.7" y2="84.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="223.7,92.2 223.4,83.5 230.0,86.2" fill="#e5484d"/>
+<line x1="123.5" y1="60.7" x2="133.3" y2="84.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="136.3,92.2 130.0,86.2 136.6,83.5" fill="#e5484d"/>
+<line x1="73.8" y1="102.6" x2="96.9" y2="114.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="104.0,118.3 95.3,117.8 98.6,111.4" fill="#e5484d"/>
+<line x1="73.8" y1="157.4" x2="96.9" y2="145.4" stroke="#e5484d" stroke-width="2.2"/><polygon points="104.0,141.7 98.6,148.6 95.3,142.2" fill="#e5484d"/>
+<line x1="286.2" y1="157.4" x2="263.1" y2="145.4" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,141.7 264.7,142.2 261.4,148.6" fill="#e5484d"/>
+<circle cx="180.0" cy="130.0" r="3.5" fill="currentColor"/>
+<text x="180.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">top</text>
+<text x="370.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: lines of equal V</text>
+<text x="370.0" y="104.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: gradient, points uphill</text>
+<text x="370.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• square to the lines of equal V</text><text x="370.0" y="159.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• long where the lines are close (steep)</text><text x="370.0" y="178.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• E = −∇V would point downhill</text>
+</svg>

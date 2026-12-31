@@ -75,14 +75,38 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Electromagnetic waves and skin effect', 'ef4-waves', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 -- notes
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors'), 1, 'Vector algebra and coordinate systems', '## Scalars, vectors and unit vectors
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors'), 1, 'Vector algebra and coordinate systems', '## Why we need vectors at all
+
+Tell a friend "the shop is 2 km away". Can they reach it? No. You must also say **which way**. Now tell them "it is 30 °C today". Nobody asks "30 °C in which direction?".
+
+So there are two kinds of quantities, and this whole subject is built on keeping them apart. In electrostatics you will meet two descriptions of the same field: the **electric field** (a push, so it needs a direction) and the **potential** (a height, so it needs no direction). Many exam mistakes are just one of these treated like the other.
+
+## Scalars, vectors and unit vectors
+
+A **scalar** has only a size: charge, potential, energy, temperature. A **vector** has a size and a direction: force, electric field $\vec E$, flux density $\vec D$ and $\vec B$.
+
+**How do we write a direction with numbers?** Fix three roads at right angles, $x$, $y$ and $z$, and say how far to go along each. "3 east and 4 north" is
+
+$$\vec A = 3\vec a_x + 4\vec a_y$$
+
+Here $\vec a_x$ is a **unit vector**: an arrow of length exactly 1 along $x$. It adds no size of its own. It only says "this way".
+
+**How long is the arrow?** Go 3 east and 4 north, and look at the straight line back home. By Pythagoras it is $\sqrt{3^2 + 4^2} = 5$. With a third direction, use Pythagoras once more, and you get
+
+$$|\vec A| = \sqrt{A_x^2 + A_y^2 + A_z^2}$$
+
+**How do we get only the direction of $\vec A$?** Shrink the arrow until its length is 1. An arrow of length 5 must be divided by 5. So
+
+$$\vec a_A = \frac{\vec A}{|\vec A|}$$
+
+**How do we get the arrow from one point to another?** Stand at P and walk to Q. If P is at $x = 1$ and Q at $x = 3$, you walk $3 - 1 = +2$. So it is always **end minus start**.
+
+![The arrow from P to Q is the position of Q minus the position of P](fig:em1-distance)
 
 ```definition
-- A **scalar** has size only: charge, potential, energy, temperature.
-- A **vector** has size and direction: force, electric field $\vec E$, flux density $\vec D$, $\vec B$.
-- A **unit vector** has size 1 and only shows a direction. $\vec a_A = \dfrac{\vec A}{|\vec A|}$.
-- In Cartesian form $\vec A = A_x\vec a_x + A_y\vec a_y + A_z\vec a_z$ and $|\vec A| = \sqrt{A_x^2 + A_y^2 + A_z^2}$.
-- The **distance vector** from point P to point Q is $\vec R_{PQ} = \vec r_Q - \vec r_P$ (end minus start).
+- **Scalar**: size only (charge, potential, energy). **Vector**: size and direction ($\vec E$, $\vec D$, $\vec B$, force).
+- **Unit vector** $\vec a_A = \dfrac{\vec A}{|\vec A|}$: length 1, only shows the direction.
+- **Distance vector** from P to Q: $\vec R_{PQ} = \vec r_Q - \vec r_P$ (end minus start).
 ```
 
 ```example Worked example 1: unit vector from one point to another
@@ -91,438 +115,1458 @@ Find the unit vector from P(1, 2, 3) towards Q(3, 0, 4).
 :::find $\vec a_{PQ}$
 :::idea A unit vector only says "this way". So take end minus start, and divide by the length.
 :::step Distance vector = end minus start.
-$\vec R = (3 - 1)\vec a_x + (0 - 2)\vec a_y + (4 - 3)\vec a_z = 2\vec a_x - 2\vec a_y + \vec a_z$
+$\vec R = (3 - 1)\vec a_x + (0 - 2)\vec a_y + (4 - 3)\vec a_z$
+$\vec R = 2\vec a_x - 2\vec a_y + \vec a_z$
 :::step Its length.
-$|\vec R| = \sqrt{4 + 4 + 1} = 3$
+$|\vec R| = \sqrt{2^2 + (-2)^2 + 1^2}$
+$= \sqrt{4 + 4 + 1} = 3$
 :::step Divide the vector by its length.
 $\vec a_{PQ} = \dfrac{2\vec a_x - 2\vec a_y + \vec a_z}{3}$
 :::answer $\ans{\vec a_{PQ} = \tfrac{2}{3}\vec a_x - \tfrac{2}{3}\vec a_y + \tfrac{1}{3}\vec a_z}$
+Check: $\tfrac49 + \tfrac49 + \tfrac19 = 1$, so its length is 1.
 :::remember **End − start, then ÷ length.**
 ```
 
 ## Dot and cross products
 
+There are two useful ways to multiply two arrows, because we ask two different questions.
+
+### The dot product asks: how much do they agree?
+
+Pull a trolley with a rope held at an angle $\theta$. Only the part of your pull **along the road** moves it. That part is the shadow of your pull on the road, $F\cos\theta$. The work is this shadow times the distance:
+
+$$W = F\,d\cos\theta$$
+
+This pattern, (shadow of one on the other) × (the other), comes so often that it has its own sign, the dot.
+
+![The dot product uses the shadow of B on A; the cross product is the area of the parallelogram](fig:em1-dot-cross)
+
+$$\vec A \cdot \vec B = AB\cos\theta$$
+
+The answer is a plain number, a **scalar**. It is largest when the arrows point the same way ($\cos 0 = 1$), zero when they stand square ($\cos 90° = 0$), and negative when they point against each other.
+
+**Where does $A_xB_x + A_yB_y + A_zB_z$ come from?** Multiply the two brackets as in school algebra:
+
+$$(A_x\vec a_x + A_y\vec a_y + \dots)\cdot(B_x\vec a_x + B_y\vec a_y + \dots)$$
+
+You get nine small products. In each, either the two unit vectors are the same, and $\vec a_x\cdot\vec a_x = 1 \times 1 \times \cos 0 = 1$; or they are at right angles, and $\vec a_x\cdot\vec a_y = \cos 90° = 0$. So six of the nine die and three stay. That is the formula.
+
+### The cross product asks: how much do they turn?
+
+Open a door by pushing at its edge, square to the door. It swings easily. Push along the door towards the hinge, and nothing happens. Turning needs the part of the push that is **across** the arm, $F\sin\theta$. So here we use the sine:
+
+$$|\vec A \times \vec B| = AB\sin\theta$$
+
+This is also the area of the parallelogram with sides $\vec A$ and $\vec B$ (base × height, and the height is $B\sin\theta$).
+
+Turning happens **about an axis**, and the axis is square to both arrows. So the answer is a **vector** along that axis. Curl the fingers of the right hand from $\vec A$ to $\vec B$, and the thumb gives its direction. Turn from $\vec B$ to $\vec A$ instead and the thumb flips over. That is why
+
+$$\vec A \times \vec B = -\,\vec B \times \vec A$$
+
+For the unit vectors, go round the circle $x \to y \to z \to x$. Forward gives plus: $\vec a_x\times\vec a_y = \vec a_z$. Backward gives minus: $\vec a_y\times\vec a_x = -\vec a_z$. And $\vec a_x\times\vec a_x = 0$, since there is no angle to turn through.
+
 ```formula
 | | Dot product $\vec A \cdot \vec B$ | Cross product $\vec A \times \vec B$ |
 |---|---|---|
-| Result | a scalar | a vector, perpendicular to both $\vec A$ and $\vec B$ |
+| Question it answers | how much along? | how much across? |
+| Result | a scalar | a vector, perpendicular to both |
 | Size | $AB\cos\theta$ | $AB\sin\theta$ |
-| Cartesian form | $A_xB_x + A_yB_y + A_zB_z$ | determinant of $\vec a_x, \vec a_y, \vec a_z$ / $A_x, A_y, A_z$ / $B_x, B_y, B_z$ |
-| Order | $\vec A \cdot \vec B = \vec B \cdot \vec A$ | $\vec A \times \vec B = -\vec B \times \vec A$ |
+| Cartesian form | $A_xB_x + A_yB_y + A_zB_z$ | $\vec a_x(A_yB_z - A_zB_y) + \vec a_y(A_zB_x - A_xB_z) + \vec a_z(A_xB_y - A_yB_x)$ |
+| Order | does not matter | changing it changes the sign |
 | Parallel vectors | $AB$ (largest) | zero |
 | Perpendicular vectors | zero | $AB$ (largest) |
-```
-
-```remember
-- Unit vectors: $\vec a_x \cdot \vec a_x = 1$, $\vec a_x \cdot \vec a_y = 0$.
-- Cyclic order $x \to y \to z \to x$: $\vec a_x \times \vec a_y = \vec a_z$, $\vec a_y \times \vec a_z = \vec a_x$, $\vec a_z \times \vec a_x = \vec a_y$. Going backwards gives a minus sign: $\vec a_y \times \vec a_x = -\vec a_z$.
-- $\vec a_x \times \vec a_x = 0$ (a vector crossed with itself is zero).
-- $|\vec A \cdot \vec B| \le |\vec A||\vec B|$. The dot product is positive for $\theta < 90°$, zero at $90°$ and negative for $\theta > 90°$.
-- $\vec A \cdot \vec B$ = (size of $\vec A$) × (projection of $\vec B$ on $\vec A$). The projection of $\vec B$ on $\vec A$ is $\vec B \cdot \vec a_A$.
-- Work $= \vec F \cdot \vec d$ (a dot product); force on a current $= I\vec L \times \vec B$ (a cross product).
 ```
 
 ```example Worked example 2: angle between two vectors
 $\vec A = 3\vec a_x + 4\vec a_y$ and $\vec B = 4\vec a_x - 3\vec a_y + 5\vec a_z$. Find the angle between them.
 :::given $\given{\vec A = (3, 4, 0)},\ \given{\vec B = (4, -3, 5)}$
 :::find $\theta$
-:::idea The dot product asks how much two arrows point the same way. Zero means not at all: they stand square.
-:::step Dot product.
-$\vec A \cdot \vec B = 12 - 12 + 0 = 0$
-:::step A zero dot product means $\cos\theta = 0$.
-$\theta = 90°$
-:::answer $\ans{\theta = 90°}$ (the two vectors are perpendicular)
-:::remember **A·B = 0 → 90°.**
+:::idea The dot product asks how much two arrows agree. Zero means not at all: they stand square.
+:::step Multiply part by part and add.
+$\vec A \cdot \vec B = 3 \times 4 + 4 \times (-3) + 0 \times 5$
+$= 12 - 12 + 0 = 0$
+:::step $AB\cos\theta = 0$, and neither length is zero.
+$\cos\theta = 0$
+:::answer $\ans{\theta = 90°}$
+:::remember **A·B = 0 means square to each other.**
+```
+
+```example Worked example 3: a vector square to two others
+Find a unit vector perpendicular to both $\vec A = 2\vec a_x + \vec a_y$ and $\vec B = \vec a_y + 2\vec a_z$.
+:::given $\given{\vec A = (2, 1, 0)},\ \given{\vec B = (0, 1, 2)}$
+:::find a unit vector $\perp$ to both
+:::idea The cross product points along the axis of the turn, and that axis is square to both arrows.
+:::step $x$-part: $A_yB_z - A_zB_y$.
+$1 \times 2 - 0 \times 1 = 2$
+:::step $y$-part: $A_zB_x - A_xB_z$.
+$0 \times 0 - 2 \times 2 = -4$
+:::step $z$-part: $A_xB_y - A_yB_x$.
+$2 \times 1 - 1 \times 0 = 2$
+:::step Length of $(2, -4, 2)$.
+$\sqrt{4 + 16 + 4} = \sqrt{24} = 2\sqrt6$
+:::answer $\ans{\dfrac{\vec a_x - 2\vec a_y + \vec a_z}{\sqrt6}}$ (or its opposite)
+Check with $\vec A$: $2 \times 1 + 1 \times (-2) = 0$. With $\vec B$: $-2 + 2 = 0$. Both square.
+:::remember **Need a normal? Cross product, then ÷ length.**
 ```
 
 ## Coordinate systems
 
+Would you describe a round water pipe with $x$ and $y$? You could, but its wall would be $x^2 + y^2 = R^2$, which is clumsy. If you use "distance from the centre line" as a coordinate, the wall is just $r = R$. **We choose the coordinates that match the shape.** That is the only reason for having three systems.
+
+![Cartesian, cylindrical and spherical coordinates of a point](fig:em1-coords)
+
+- **Cartesian** $(x, y, z)$: boxes and flat plates.
+- **Cylindrical** $(r, \phi, z)$: walk out $r$ from the $z$-axis, turn by $\phi$, climb $z$. For wires, cables and line charges.
+- **Spherical** $(R, \theta, \phi)$: straight distance $R$ from the centre, the angle $\theta$ measured down from the $z$-axis, and the turn $\phi$. For point charges and balls.
+
+**The change formulas come from right-angled triangles.** Look at the cylinder from above. The point is at distance $r$ at angle $\phi$, so $x = r\cos\phi$ and $y = r\sin\phi$. In the sphere, the height is $z = R\cos\theta$, and the shadow on the floor is $R\sin\theta$. That shadow plays the part of $r$, so $x = R\sin\theta\cos\phi$ and $y = R\sin\theta\sin\phi$.
+
+### The small box, and why extra factors appear
+
+To add up something over a volume, we cut the volume into tiny boxes. In Cartesian coordinates a box has sides $dx$, $dy$, $dz$, so $dv = dx\,dy\,dz$.
+
+In cylindrical coordinates one side is different. When $\phi$ changes by a small angle $d\phi$, how far do you move? Along an arc, and an arc is **radius × angle**: $r\,d\phi$. A person at the edge of a merry-go-round travels more than one near the centre, for the same turn.
+
+![A small box in cylindrical coordinates: its sides are dr, r dφ and dz](fig:em1-dv)
+
+So the box has sides $dr$, $r\,d\phi$ and $dz$, and $dv = r\,dr\,d\phi\,dz$.
+
+In spherical coordinates there are two arcs. Changing $\theta$ moves you on a circle of radius $R$: the arc is $R\,d\theta$. Changing $\phi$ moves you on a circle whose radius is only the shadow $R\sin\theta$: the arc is $R\sin\theta\,d\phi$. Multiply the three sides: $dv = R^2\sin\theta\,dR\,d\theta\,d\phi$.
+
+**Test it.** Add all the boxes of a ball of radius $a$:
+
+$$\int_0^a R^2dR \times \int_0^\pi \sin\theta\,d\theta \times \int_0^{2\pi}d\phi = \frac{a^3}{3}\times 2\times 2\pi = \frac{4}{3}\pi a^3$$
+
+It is the volume of a sphere that you know from school. The factors are right.
+
 ```formula
-| System | Coordinates | Unit vectors | Small volume $dv$ |
-|---|---|---|---|
-| Cartesian | $x, y, z$ | $\vec a_x, \vec a_y, \vec a_z$ | $dx\,dy\,dz$ |
-| Cylindrical | $r$ (distance from the z-axis), $\phi$, $z$ | $\vec a_r, \vec a_\phi, \vec a_z$ | $r\,dr\,d\phi\,dz$ |
-| Spherical | $R$ (distance from the origin), $\theta$ (from the z-axis), $\phi$ | $\vec a_R, \vec a_\theta, \vec a_\phi$ | $R^2\sin\theta\,dR\,d\theta\,d\phi$ |
+| System | Small sides | Small volume $dv$ |
+|---|---|---|
+| Cartesian $x, y, z$ | $dx,\ dy,\ dz$ | $dx\,dy\,dz$ |
+| Cylindrical $r, \phi, z$ | $dr,\ r\,d\phi,\ dz$ | $r\,dr\,d\phi\,dz$ |
+| Spherical $R, \theta, \phi$ | $dR,\ R\,d\theta,\ R\sin\theta\,d\phi$ | $R^2\sin\theta\,dR\,d\theta\,d\phi$ |
+
+- $x = r\cos\phi,\ y = r\sin\phi$, and $r = \sqrt{x^2 + y^2}$.
+- $x = R\sin\theta\cos\phi,\ y = R\sin\theta\sin\phi,\ z = R\cos\theta$.
+- For things that depend only on $R$: $dv = 4\pi R^2dR$ (a thin shell: its area times its thickness).
 ```
 
-```remember
-- In every system the three unit vectors are at right angles to one another, so $\vec a_r \cdot \vec a_\theta = 0$ and $\vec a_r \times \vec a_\theta = \vec a_\phi$ (spherical).
-- Cylindrical ↔ Cartesian: $x = r\cos\phi$, $y = r\sin\phi$, $r = \sqrt{x^2 + y^2}$.
-- Spherical ↔ Cartesian: $x = R\sin\theta\cos\phi$, $y = R\sin\theta\sin\phi$, $z = R\cos\theta$.
-- Surface of a sphere $= 4\pi R^2$; curved surface of a cylinder $= 2\pi r h$; volume of a sphere $= \tfrac{4}{3}\pi R^3$.
-- Use cylindrical coordinates for wires and line charges, spherical for point charges and spheres.
+```example Worked example 4: total charge from a charge density
+A ball of radius 2 m has charge density $\rho_v = 5R$ μC/m³, where $R$ is the distance from the centre. Find its total charge.
+:::given $\given{\rho_v = 5R\ \mu\text{C/m}^3},\ \given{a = 2\ \text{m}}$
+:::find $Q$
+:::idea The density is the same all over one thin shell, so cut the ball like an onion. Charge of a shell = density × area × thickness.
+:::step Charge of one shell.
+$dQ = 5R \times 4\pi R^2dR$
+$= 20\pi R^3dR$
+:::step Add the shells from 0 to 2.
+$Q = 20\pi\left[\dfrac{R^4}{4}\right]_0^2$
+:::step Put in the limits.
+$= 20\pi \times \dfrac{16}{4} = 80\pi$
+:::answer $\ans{Q = 80\pi\ \mu\text{C} \approx 251\ \mu\text{C}}$
+:::remember **Only R matters? dv = 4πR² dR.**
 ```
+
+### One trap: the unit vectors turn
+
+$\vec a_x$ points the same way everywhere on earth. But $\vec a_r$ means "away from the axis", and that is a different direction at every angle. Two people on opposite sides of a pillar who both walk "away from the pillar" walk opposite ways. So you may not add $\vec a_r$ parts at two different points as if they were in line. Change them into $\vec a_x$ and $\vec a_y$ first.
 
 ```watchout
-- $\vec a_r$, $\vec a_\phi$ (and $\vec a_R$, $\vec a_\theta$) change direction from point to point; $\vec a_x, \vec a_y, \vec a_z$ do not.
 - $\vec a_x \times \vec a_x = 0$, not 1. It is the **dot** product $\vec a_x \cdot \vec a_x$ that equals 1.
+- $\vec a_r$, $\vec a_\phi$, $\vec a_R$, $\vec a_\theta$ turn from point to point. $\vec a_x, \vec a_y, \vec a_z$ do not.
+- $\theta$ is measured from the $z$-axis, not from the floor.
 ```
+
+## The reason behind each result
+
+- **Unit vector = vector ÷ length:** shrink the arrow till it is 1 long.
+- **Dot uses cosine:** only the shadow along the other arrow counts. **Cross uses sine:** only the part across it turns.
+- **$A_xB_x + A_yB_y + A_zB_z$:** six of the nine products are between arrows at right angles, so they are zero.
+- **Order changes the sign of a cross product:** turning the other way flips the axis.
+- **$r\,d\phi$ and $R\sin\theta\,d\phi$:** an arc is radius × angle.
 
 ## How the exam asks it
 
-- A unit vector = vector ÷ its length; distance vector = end point − start point.
-- Dot product: scalar, $AB\cos\theta$, zero for perpendicular vectors.
-- Cross product: vector, $AB\sin\theta$, zero for parallel vectors, changes sign when the order is changed.
-- Use cylindrical coordinates for lines and wires, spherical for points and spheres.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Dot product: scalar, zero for perpendicular vectors. Cross product: vector, zero for parallel vectors.
+- $\vec a_x\times\vec a_y = \vec a_z$; reversed order gives a minus sign.
+- Which system for which shape: cylinder for wires, sphere for points.
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE does not ask this lesson alone. It uses it inside other questions: a vector from a charge to a point, a volume integral of $\rho_v$ with the right $dv$, a field given in cylindrical form.
 
 **Typical GATE-style question:** If A · B = 0 for two non-zero vectors, then A and B are (A) parallel (B) perpendicular (C) equal (D) opposite. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator'), 1, 'Gradient, divergence and curl', '## Gradient
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors') AND cs.slug = 'main'), 'em1-distance', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<line x1="50.0" y1="200.0" x2="373.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,200.0 373.0,203.2 373.0,196.8" fill="currentColor"/><line x1="50.0" y1="200.0" x2="50.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 53.1,27.0 46.9,27.0" fill="currentColor"/><text x="386.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="58.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="50.0" y1="200.0" x2="116.0" y2="86.9" stroke="#2f6bff" stroke-width="1.8"/><polygon points="120.0,80.0 119.1,88.7 112.9,85.1" fill="#2f6bff"/>
+<line x1="50.0" y1="200.0" x2="302.4" y2="122.4" stroke="#2f6bff" stroke-width="1.8"/><polygon points="310.0,120.0 303.4,125.8 301.3,118.9" fill="#2f6bff"/>
+<line x1="120.0" y1="80.0" x2="302.2" y2="118.4" stroke="#e5484d" stroke-width="2.4"/><polygon points="310.0,120.0 301.4,121.9 302.9,114.8" fill="#e5484d"/>
+<circle cx="120.0" cy="80.0" r="3.5" fill="currentColor"/>
+<circle cx="310.0" cy="120.0" r="3.5" fill="currentColor"/>
+<text x="74.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">r<tspan dy="4" font-size="78%">P</tspan></text>
+<text x="200.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">r<tspan dy="4" font-size="78%">Q</tspan></text>
+<text x="225.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">R = r<tspan dy="4" font-size="78%">Q</tspan><tspan dy="-4"> − r</tspan><tspan dy="4" font-size="78%">P</tspan></text>
+<text x="118.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P (start)</text>
+<text x="330.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q (end)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors') AND cs.slug = 'main'), 'em1-dot-cross', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 240">
+<line x1="40.0" y1="180.0" x2="262.0" y2="180.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="270.0,180.0 262.0,183.6 262.0,176.4" fill="#2f6bff"/>
+<line x1="40.0" y1="180.0" x2="193.4" y2="74.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="200.0,70.0 195.4,77.5 191.4,71.6" fill="#e5484d"/>
+<line x1="200.0" y1="70.0" x2="200.0" y2="180.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="80.0,180.0 80.0,179.4 80.0,178.8 80.0,178.2 79.9,177.6 79.9,177.0 79.8,176.4 79.8,175.8 79.7,175.2 79.6,174.6 79.5,174.0 79.5,173.4 79.3,172.8 79.2,172.2 79.1,171.6 79.0,171.0 78.8,170.5 78.7,169.9 78.5,169.3 78.4,168.7 78.2,168.1 78.0,167.6 77.8,167.0 77.6,166.4 77.4,165.9 77.2,165.3 77.0,164.7 76.7,164.2 76.5,163.6 76.2,163.1 76.0,162.5 75.7,162.0 75.4,161.5 75.2,160.9 74.9,160.4 74.6,159.9 74.3,159.4 74.0,158.9 73.6,158.3 73.3,157.8 73.0,157.3" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="262.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="210.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="92.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<line x1="40.0" y1="190.0" x2="200.0" y2="190.0" stroke="#1f9d55" stroke-width="4"/>
+<text x="120.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">shadow = B cos θ</text>
+<text x="150.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A · B = A × (shadow of B on A)</text>
+<polygon points="350.0,180.0 520.0,180.0 600.0,80.0 430.0,80.0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.15" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="350.0" y1="180.0" x2="512.0" y2="180.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="520.0,180.0 512.0,183.6 512.0,176.4" fill="#2f6bff"/>
+<line x1="350.0" y1="180.0" x2="425.0" y2="86.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="430.0,80.0 427.8,88.5 422.2,84.0" fill="#e5484d"/>
+<line x1="430.0" y1="80.0" x2="430.0" y2="180.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="384.0,180.0 384.0,179.2 384.0,178.5 383.9,177.7 383.9,177.0 383.8,176.2 383.7,175.5 383.6,174.7 383.5,174.0 383.3,173.2 383.2,172.5 383.0,171.8 382.8,171.0 382.6,170.3 382.4,169.6 382.1,168.9 381.9,168.1 381.6,167.4 381.3,166.7 381.0,166.0 380.7,165.4 380.4,164.7 380.0,164.0 379.6,163.3 379.3,162.7 378.9,162.0 378.5,161.4 378.0,160.8 377.6,160.2 377.2,159.6 376.7,159.0 376.2,158.4 375.7,157.8 375.2,157.2 374.7,156.7 374.2,156.1 373.7,155.6 373.1,155.1 372.6,154.6 372.0,154.1 371.4,153.6" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="394.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="515.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="422.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="438.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">B sin θ</text>
+<text x="480.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|A × B| = area of the parallelogram</text>
+<text x="530.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">area</text>
+<text x="475.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">direction: square to the page (right-hand rule)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors') AND cs.slug = 'main'), 'em1-coords', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 270">
+<line x1="100.0" y1="190.0" x2="212.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="220.0,190.0 212.0,193.6 212.0,186.4" fill="currentColor"/>
+<line x1="100.0" y1="190.0" x2="52.2" y2="228.9" stroke="currentColor" stroke-width="1.2"/><polygon points="46.0,234.0 49.9,226.2 54.5,231.7" fill="currentColor"/>
+<line x1="100.0" y1="190.0" x2="100.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/><polygon points="100.0,45.0 103.6,53.0 96.4,53.0" fill="currentColor"/>
+<text x="230.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<text x="40.0" y="240.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="110.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<text x="135.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Cartesian (x, y, z)</text>
+<circle cx="170.0" cy="105.0" r="5" fill="#e5484d"/>
+<text x="184.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">P</text>
+<line x1="170.0" y1="105.0" x2="170.0" y2="218.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="170.0" y1="218.0" x2="204.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="170.0" y1="218.0" x2="66.0" y2="218.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="184.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">z</text>
+<text x="118.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">y</text>
+<text x="200.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">x</text>
+<line x1="320.0" y1="190.0" x2="432.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="440.0,190.0 432.0,193.6 432.0,186.4" fill="currentColor"/>
+<line x1="320.0" y1="190.0" x2="272.2" y2="228.9" stroke="currentColor" stroke-width="1.2"/><polygon points="266.0,234.0 269.9,226.2 274.5,231.7" fill="currentColor"/>
+<line x1="320.0" y1="190.0" x2="320.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/><polygon points="320.0,45.0 323.6,53.0 316.4,53.0" fill="currentColor"/>
+<text x="450.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<text x="260.0" y="240.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="330.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<text x="355.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Cylindrical (r, φ, z)</text>
+<circle cx="390.0" cy="105.0" r="5" fill="#e5484d"/>
+<text x="404.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">P</text>
+<line x1="390.0" y1="105.0" x2="390.0" y2="218.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="320.0" y1="190.0" x2="382.6" y2="215.0" stroke="#2f6bff" stroke-width="2"/><polygon points="390.0,218.0 381.2,218.4 383.9,211.7" fill="#2f6bff"/>
+<text x="362.0" y="194.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">r</text>
+<text x="402.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">z</text>
+<polyline points="299.8,206.4 300.7,207.4 301.6,208.4 302.6,209.3 303.6,210.2 304.7,211.0 305.8,211.8 306.9,212.5 308.1,213.1 309.3,213.7 310.6,214.2 311.8,214.7 313.1,215.1 314.5,215.4 315.8,215.7 317.1,215.8 318.5,216.0 319.8,216.0 321.2,216.0 322.5,215.9 323.8,215.7 325.2,215.5 326.5,215.2 327.8,214.8 329.1,214.4 330.3,213.9 331.5,213.3 332.7,212.7 333.9,212.0 335.0,211.2 336.1,210.4 337.1,209.6 338.1,208.6 339.1,207.7 340.0,206.7 340.8,205.6 341.6,204.5 342.3,203.4 343.0,202.2 343.6,201.0 344.1,199.7" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="344.1,199.7 344.4,207.4 338.6,205.1" fill="#d9822b"/>
+<text x="324.0" y="228.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">φ</text>
+<line x1="540.0" y1="190.0" x2="652.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/><polygon points="660.0,190.0 652.0,193.6 652.0,186.4" fill="currentColor"/>
+<line x1="540.0" y1="190.0" x2="492.2" y2="228.9" stroke="currentColor" stroke-width="1.2"/><polygon points="486.0,234.0 489.9,226.2 494.5,231.7" fill="currentColor"/>
+<line x1="540.0" y1="190.0" x2="540.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/><polygon points="540.0,45.0 543.6,53.0 536.4,53.0" fill="currentColor"/>
+<text x="670.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<text x="480.0" y="240.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="550.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<text x="575.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Spherical (R, θ, φ)</text>
+<circle cx="610.0" cy="105.0" r="5" fill="#e5484d"/>
+<text x="624.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">P</text>
+<line x1="610.0" y1="105.0" x2="610.0" y2="218.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="540.0" y1="190.0" x2="604.9" y2="111.2" stroke="#2f6bff" stroke-width="2"/><polygon points="610.0,105.0 607.7,113.5 602.1,108.9" fill="#2f6bff"/>
+<line x1="540.0" y1="190.0" x2="610.0" y2="218.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="584.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">R</text>
+<polyline points="540.0,148.0 540.7,148.0 541.4,148.0 542.1,148.1 542.9,148.1 543.6,148.2 544.3,148.2 545.0,148.3 545.7,148.4 546.4,148.5 547.1,148.6 547.8,148.7 548.5,148.9 549.2,149.0 549.9,149.2 550.6,149.4 551.3,149.5 552.0,149.7 552.7,150.0 553.3,150.2 554.0,150.4 554.7,150.7 555.4,150.9 556.0,151.2 556.7,151.5 557.3,151.7 558.0,152.0 558.6,152.4 559.3,152.7 559.9,153.0 560.5,153.4 561.1,153.7 561.8,154.1 562.4,154.5 563.0,154.8 563.6,155.2 564.2,155.6 564.7,156.1 565.3,156.5 565.9,156.9 566.4,157.4" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="566.4,157.4 559.0,155.4 563.0,150.5" fill="#1f9d55"/>
+<text x="560.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">θ</text>
+<polyline points="519.8,206.4 520.7,207.4 521.6,208.4 522.6,209.3 523.6,210.2 524.7,211.0 525.8,211.8 526.9,212.5 528.1,213.1 529.3,213.7 530.6,214.2 531.8,214.7 533.1,215.1 534.5,215.4 535.8,215.7 537.1,215.8 538.5,216.0 539.8,216.0 541.2,216.0 542.5,215.9 543.8,215.7 545.2,215.5 546.5,215.2 547.8,214.8 549.1,214.4 550.3,213.9 551.5,213.3 552.7,212.7 553.9,212.0 555.0,211.2 556.1,210.4 557.1,209.6 558.1,208.6 559.1,207.7 560.0,206.7 560.8,205.6 561.6,204.5 562.3,203.4 563.0,202.2 563.6,201.0 564.1,199.7" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="564.1,199.7 564.4,207.4 558.6,205.1" fill="#d9822b"/>
+<text x="544.0" y="228.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">φ</text>
+<text x="612.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R sin θ</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors') AND cs.slug = 'main'), 'em1-dv', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 260">
+<text x="180.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">seen from above (along z)</text>
+<line x1="60.0" y1="220.0" x2="322.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/><polygon points="330.0,220.0 322.0,223.6 322.0,216.4" fill="currentColor"/>
+<line x1="60.0" y1="220.0" x2="60.0" y2="33.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,25.0 63.6,33.0 56.4,33.0" fill="currentColor"/>
+<circle cx="60.0" cy="220.0" r="3.5" fill="currentColor"/>
+<polygon points="178.7,145.8 176.7,142.7 174.7,139.7 172.5,136.7 170.3,133.8 168.0,130.9 165.7,128.2 163.2,125.4 160.7,122.7 158.1,120.1 155.5,117.6 152.8,115.1 150.0,112.8 185.3,70.6 189.2,74.0 193.0,77.4 196.7,80.9 200.3,84.5 203.8,88.3 207.2,92.1 210.5,96.0 213.7,99.9 216.8,104.0 219.7,108.2 222.6,112.4 225.4,116.7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="2" stroke-linejoin="round"/>
+<line x1="60.0" y1="220.0" x2="178.7" y2="145.8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="220.0" x2="150.0" y2="112.8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="110.9,188.2 110.6,187.8 110.4,187.4 110.1,187.0 109.9,186.6 109.6,186.2 109.3,185.8 109.1,185.5 108.8,185.1 108.5,184.7 108.2,184.3 107.9,183.9 107.7,183.6 107.4,183.2 107.1,182.8 106.8,182.4 106.5,182.1 106.2,181.7 105.9,181.4 105.6,181.0 105.3,180.6 105.0,180.3 104.7,179.9 104.3,179.6 104.0,179.2 103.7,178.9 103.4,178.5 103.1,178.2 102.7,177.9 102.4,177.5 102.1,177.2 101.7,176.9 101.4,176.5 101.0,176.2 100.7,175.9 100.3,175.6 100.0,175.3 99.6,175.0 99.3,174.6 98.9,174.3 98.6,174.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="118.9" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">dφ</text>
+<text x="213.5" y="151.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">dr</text>
+<text x="227.5" y="74.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">r dφ</text>
+<text x="114.0" y="126.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r</text>
+<text x="330.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Turn by dφ at distance r:</text><text x="330.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">you move along an arc of length r dφ.</text><text x="330.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text><text x="330.0" y="137.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">So the small box has the sides</text><text x="330.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">dr,  r dφ  and  dz (out of the page),</text><text x="330.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">and dv = r dr dφ dz.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator'), 1, 'Gradient, divergence and curl', '## One tool, three questions
 
-The **del operator** is $\nabla = \vec a_x\dfrac{\partial}{\partial x} + \vec a_y\dfrac{\partial}{\partial y} + \vec a_z\dfrac{\partial}{\partial z}$. Used on a scalar it gives the gradient.
+A field has a value at **every** point of space. The temperature in a room is a scalar field. The speed of water in a river is a vector field. When you look at such a field near one point, there are three natural questions:
+
+1. For a height map: **which way is uphill, and how steep?** The answer is the **gradient**.
+2. For flowing water: **does water come out of this spot?** The answer is the **divergence**.
+3. For flowing water: **would a small paddle wheel spin here?** The answer is the **curl**.
+
+All three are made with one tool, written $\nabla$ and called **del**. It is only a list of three slopes waiting for something to work on:
+
+$$\nabla = \vec a_x\frac{\partial}{\partial x} + \vec a_y\frac{\partial}{\partial y} + \vec a_z\frac{\partial}{\partial z}$$
+
+$\partial/\partial x$ means: how fast does it change when only $x$ changes and $y$, $z$ stand still?
+
+## Gradient
+
+You stand on a hill. One step east takes you up by 3 cm, one step north by 4 cm. In which direction does the hill rise fastest?
+
+Let the height be $V(x, y)$. For a small step with parts $dx$ and $dy$, the climb is
+
+$$dV = \frac{\partial V}{\partial x}dx + \frac{\partial V}{\partial y}dy$$
+
+Look at the right side. It is a dot product of two vectors: the slopes $\left(\frac{\partial V}{\partial x}, \frac{\partial V}{\partial y}\right)$ and the step $(dx, dy)$. Give the first one a name, $\nabla V$. Then
+
+$$dV = \nabla V\cdot d\vec l = |\nabla V|\,dl\cos\theta$$
+
+Everything about the gradient can now be read from this one line:
+
+- The climb is largest when $\cos\theta = 1$, so when you step **along** $\nabla V$. So $\nabla V$ points in the direction of the fastest rise, and its size is that steepest slope.
+- The climb is zero when $\cos\theta = 0$, so when you step **square** to $\nabla V$. So $\nabla V$ is perpendicular to the lines (or surfaces) of equal $V$.
+
+![On a contour map the gradient points straight up the slope and crosses the lines of equal height at right angles](fig:em1-gradient)
+
+On our hill, $\nabla V = 3\vec a_x + 4\vec a_y$. The steepest way is 3 east for each 4 north, and it rises 5 cm for each step.
 
 ```definition
-- **Gradient** of a scalar $V$: $\nabla V = \dfrac{\partial V}{\partial x}\vec a_x + \dfrac{\partial V}{\partial y}\vec a_y + \dfrac{\partial V}{\partial z}\vec a_z$.
-- It is a **vector**. It points in the direction in which $V$ increases fastest; its size is that fastest rate of rise.
+- **Gradient** of a scalar $V$: $\nabla V = \dfrac{\partial V}{\partial x}\vec a_x + \dfrac{\partial V}{\partial y}\vec a_y + \dfrac{\partial V}{\partial z}\vec a_z$. It is a **vector**.
+- It points where $V$ rises fastest. Its size is that steepest slope.
 - It is perpendicular to the surfaces of constant $V$.
 ```
 
+```example Worked example 1: steepest slope and normal
+$V = x^2y + z$. At the point (1, 2, 0), in which direction does $V$ rise fastest, and how fast? How fast does it change along $\vec a_x$?
+:::given $\given{V = x^2y + z}$, point $\given{(1, 2, 0)}$
+:::find $\nabla V$, its size, and the slope along $\vec a_x$
+:::idea The three slopes form one arrow. The slope along any other direction is the shadow of that arrow on it.
+:::step The three slopes.
+$\dfrac{\partial V}{\partial x} = 2xy,\quad \dfrac{\partial V}{\partial y} = x^2,\quad \dfrac{\partial V}{\partial z} = 1$
+:::step Values at (1, 2, 0).
+$2 \times 1 \times 2 = 4,\quad 1^2 = 1,\quad 1$
+:::step The size of the gradient.
+$\sqrt{4^2 + 1^2 + 1^2} = \sqrt{18} = 4.24$
+:::step Slope along $\vec a_x$ = shadow on $\vec a_x$.
+$\nabla V\cdot\vec a_x = 4$
+:::answer $\ans{\nabla V = 4\vec a_x + \vec a_y + \vec a_z}$, steepest slope $\ans{4.24}$; along $\vec a_x$ the slope is 4, less than 4.24 as it must be.
+:::remember **Slope along a direction = ∇V · unit vector.**
+```
+
+### In cylinders and spheres
+
+A slope is (change) ÷ (distance walked). When $\phi$ changes by $d\phi$, the distance walked is the arc $r\,d\phi$, not $d\phi$. So the slope along $\phi$ is $\dfrac{1}{r}\dfrac{\partial V}{\partial\phi}$. For the same reason a sphere has $\dfrac1R\dfrac{\partial V}{\partial\theta}$ and $\dfrac{1}{R\sin\theta}\dfrac{\partial V}{\partial\phi}$. That is all the extra factors mean.
+
 ## Divergence and the divergence theorem
 
-```definition
-- **Divergence** of a vector $\vec A$: $\nabla \cdot \vec A = \dfrac{\partial A_x}{\partial x} + \dfrac{\partial A_y}{\partial y} + \dfrac{\partial A_z}{\partial z}$. The result is a **scalar**.
-- It measures how much the field "flows out" of a tiny volume around a point (outflow per unit volume). Positive divergence: a source; negative: a sink; zero: what flows in flows out.
-- **Divergence theorem**: $\displaystyle\oint_S \vec A \cdot d\vec S = \int_V (\nabla \cdot \vec A)\,dv$. Total outflow through a closed surface = volume integral of the divergence inside it.
-```
+Put a tiny wire cage, open on all sides, into a flowing river. Water comes in at one face and leaves at another. If more leaves than enters, there must be a tap inside. **Divergence is the net outflow of a tiny cage, for each unit of its volume.**
+
+### Build the formula from the cage
+
+Take a box with sides $\Delta x$, $\Delta y$, $\Delta z$.
+
+![Net outflow of a tiny box: what leaves on the right minus what enters on the left](fig:em1-div-box)
+
+1. Only the part of the field **through** a face counts. Through the left and right faces that is $A_x$. The area of each of these faces is $\Delta y\Delta z$.
+2. On the left face, $A_x\Delta y\Delta z$ enters.
+3. On the right face, $\Delta x$ further on, the field has grown to $A_x + \dfrac{\partial A_x}{\partial x}\Delta x$. So $\left(A_x + \dfrac{\partial A_x}{\partial x}\Delta x\right)\Delta y\Delta z$ leaves.
+4. Leaving minus entering: $\dfrac{\partial A_x}{\partial x}\Delta x\Delta y\Delta z$. The big part $A_x$ cancelled. Only the **change** stays.
+5. The two other pairs of faces give the same with $y$ and $z$. Add the three, and divide by the volume $\Delta x\Delta y\Delta z$:
+
+$$\nabla\cdot\vec A = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z}$$
+
+It is a plain number, so divergence is a **scalar**. Positive: a source sits here. Negative: a sink. Zero: what flows in flows out.
+
+Note what it does **not** say. A strong field can have zero divergence. A river that runs evenly at 5 m/s has no tap anywhere.
+
+### Why cylinders and spheres have an extra $r$ or $R^2$
+
+Let water flow straight out from a long pipe with tiny holes, $\vec A = A_r\vec a_r$. Now take a thin pipe-shaped shell between $r$ and $r + dr$, of length 1. The outer wall is **larger** than the inner wall, so even a constant $A_r$ carries more water out than in. The flow through a wall is (field) × (area) $= A_r\times 2\pi r$. The net outflow is the change of this product, and the volume of the shell is $2\pi r\,dr$:
+
+$$\nabla\cdot\vec A = \frac{d(2\pi r A_r)}{2\pi r\,dr} = \frac1r\frac{d(rA_r)}{dr}$$
+
+For a ball the wall is $4\pi R^2$ and the shell''s volume is $4\pi R^2dR$, so
+
+$$\nabla\cdot\vec A = \frac{1}{R^2}\frac{d(R^2A_R)}{dR}$$
+
+So the factor inside is the **area growing**, and the factor outside is the **volume of the shell**. You never have to learn these by heart.
 
 ```formula
-| | Cylindrical $(r, \phi, z)$ | Spherical $(R, \theta, \phi)$ |
-|---|---|---|
-| Divergence | $\dfrac{1}{r}\dfrac{\partial (rA_r)}{\partial r} + \dfrac{1}{r}\dfrac{\partial A_\phi}{\partial \phi} + \dfrac{\partial A_z}{\partial z}$ | $\dfrac{1}{R^2}\dfrac{\partial (R^2A_R)}{\partial R} + \dfrac{1}{R\sin\theta}\dfrac{\partial (\sin\theta\,A_\theta)}{\partial \theta} + \dfrac{1}{R\sin\theta}\dfrac{\partial A_\phi}{\partial \phi}$ |
-| Purely radial field | $\dfrac{1}{r}\dfrac{d(rA_r)}{dr}$ | $\dfrac{1}{R^2}\dfrac{d(R^2A_R)}{dR}$ |
+- Cartesian: $\nabla\cdot\vec A = \dfrac{\partial A_x}{\partial x} + \dfrac{\partial A_y}{\partial y} + \dfrac{\partial A_z}{\partial z}$
+- Cylindrical: $\dfrac1r\dfrac{\partial(rA_r)}{\partial r} + \dfrac1r\dfrac{\partial A_\phi}{\partial\phi} + \dfrac{\partial A_z}{\partial z}$
+- Spherical: $\dfrac{1}{R^2}\dfrac{\partial(R^2A_R)}{\partial R} + \dfrac{1}{R\sin\theta}\dfrac{\partial(\sin\theta\,A_\theta)}{\partial\theta} + \dfrac{1}{R\sin\theta}\dfrac{\partial A_\phi}{\partial\phi}$
 ```
 
-```example Worked example 1: divergence of a radial field
-For $\vec A = R^{n}\vec a_R$ (spherical), find $\nabla \cdot \vec A$. For which $n$ is it zero?
+```example Worked example 2: divergence of a radial field (GATE 2012 and 2025 idea)
+For $\vec A = R^{n}\vec a_R$ (spherical), find $\nabla \cdot \vec A$. For which $n$ is it zero? For which $n$ is it the same everywhere?
 :::given $\given{A_R = R^n}$
 :::find $\nabla \cdot \vec A$
-:::idea Divergence asks: does more flow out of a tiny ball than into it? A field that thins out as 1/R² just keeps its amount.
-:::step Radial formula.
-$\nabla \cdot \vec A = \dfrac{1}{R^2}\dfrac{d}{dR}\left(R^2 \cdot R^n\right) = \dfrac{1}{R^2}\dfrac{d}{dR}R^{n + 2}$
+:::idea The wall of a ball grows as R². A field that thins out as 1/R² exactly makes up for it, so the same amount passes every wall and nothing is added on the way.
+:::step Put $A_R$ into the radial formula.
+$\nabla \cdot \vec A = \dfrac{1}{R^2}\dfrac{d}{dR}\left(R^2 \cdot R^n\right)$
+$= \dfrac{1}{R^2}\dfrac{d}{dR}R^{n + 2}$
 :::step Differentiate.
 $= \dfrac{(n + 2)R^{n + 1}}{R^2} = (n + 2)R^{n - 1}$
-:::step Zero for every $R$ only when $n + 2 = 0$.
+:::step It is zero for every $R$ when $n + 2 = 0$.
 $n = -2$
-:::answer $\ans{\nabla \cdot \vec A = (n + 2)R^{n - 1};\ \text{zero for } n = -2}$
-The field $\vec a_R/R^2$ (the field of a point charge) has zero divergence everywhere **except at the origin**, where all its "source" sits. Its total outflow through any sphere around the origin is $4\pi$.
-:::remember **1/R² has no divergence away from the charge.**
+:::step It does not depend on $R$ when the power of $R$ is zero.
+$n - 1 = 0$, so $n = 1$ (then it is 3)
+:::answer $\ans{(n + 2)R^{n - 1}}$; zero for $\ans{n = -2}$; constant (not zero) for $\ans{n = 1}$
+:::remember **1/R² has no divergence away from the centre.**
 ```
 
-```example Worked example 2: divergence theorem
+### The divergence theorem
+
+Fill a big volume with these tiny cages, packed side by side. Add up all their outflows. What leaves one cage through a shared wall enters its neighbour, so at every inside wall the two cancel. Only the **outer skin** has no neighbour.
+
+![Inside walls cancel in pairs, so only the outer surface is left](fig:em1-div-theorem)
+
+So (sum of all the little outflows) = (outflow through the outer skin):
+
+$$\oint_S\vec A\cdot d\vec S = \int_V(\nabla\cdot\vec A)\,dv$$
+
+It is the bookkeeping of a water company: the water leaving a town through its border equals the water of all the taps inside.
+
+```example Worked example 3: the divergence theorem saves work
 Find the total outflow of $\vec v = x^2\vec a_x + y^2\vec a_y + z\vec a_z$ through the closed cylinder $x^2 + y^2 = 1$, $0 \le z \le 2$.
 :::given $\given{\vec v},\ \given{r = 1,\ h = 2}$
 :::find $\oint \vec v \cdot d\vec S$
-:::idea Instead of adding up the outflow over three surfaces, add up the sources inside. What is odd in x or y cancels.
+:::idea The skin has three pieces, one of them round. Count the taps inside instead.
 :::step Divergence.
 $\nabla \cdot \vec v = 2x + 2y + 1$
-:::step Over a cylinder centred on the z-axis, the terms $2x$ and $2y$ add to zero (as much positive as negative).
+:::step For each point at $+x$ there is one at $-x$, so $2x$ adds to zero. The same for $2y$.
 $\int (2x + 2y)\,dv = 0$
-:::step The constant term gives 1 × volume.
+:::step The constant 1 adds up to the volume.
 $\int 1\,dv = \pi r^2 h = \pi \times 1 \times 2 = 2\pi$
 :::answer $\ans{\oint \vec v \cdot d\vec S = 2\pi}$
-:::remember **Outflow = ∫ divergence dv.**
+:::remember **Closed surface? Use ∫ div dv. Odd terms cancel by symmetry.**
+```
+
+```example Worked example 4: the field 1/r² and the hidden tap (GATE 2015)
+$\vec f = \dfrac{1}{r^2}\vec a_r$ in spherical coordinates. Find the integral of its divergence over a sphere of radius $R$ with its centre at the origin.
+:::given $\given{\vec f = \vec a_r/r^2}$
+:::find $\int(\nabla\cdot\vec f)\,dv$
+:::idea Everywhere outside the centre the divergence is zero. Yet water does flow out through the wall. So the whole tap sits in the single point at the centre, where the formula cannot be used. Measure at the wall instead.
+:::step Use the theorem: the volume integral equals the outflow through the wall.
+$\oint\vec f\cdot d\vec S$
+:::step On the wall $f = 1/R^2$ everywhere, and the area is $4\pi R^2$.
+$\dfrac{1}{R^2}\times 4\pi R^2 = 4\pi$
+:::answer $\ans{4\pi}$, whatever the radius
+:::remember **A point source: divergence zero around it, but 4π in total.** This is exactly the field of a point charge.
 ```
 
 ## Curl and Stokes'' theorem
 
-```definition
-- **Curl** of $\vec A$: $\nabla \times \vec A$ = the determinant of $\vec a_x, \vec a_y, \vec a_z$ / $\partial_x, \partial_y, \partial_z$ / $A_x, A_y, A_z$. The result is a **vector**.
+Drop a small paddle wheel into a river. In the middle, where the water moves evenly, it drifts along without turning. Near the bank the water is slower on one side than on the other, and the wheel **spins**. Yet the water moves in straight lines! So curl does not mean "the lines are curved". It means: **a small wheel put here would spin**.
+
+![A paddle wheel in a river: it spins where the speed is different on its two sides](fig:em1-curl-river)
+
+### Build the formula from a small loop
+
+How do we measure the push on the wheel? Walk once round a tiny square and add up the field along each side. This sum is called the **circulation**.
+
+![Going once round a small square loop](fig:em1-curl-loop)
+
+Take the square with sides $\Delta x$, $\Delta y$ in the $xy$-plane and go anticlockwise.
+
+1. Bottom side, going $+x$: $+A_x\Delta x$.
+2. Top side, going $-x$. The field there is $A_x + \dfrac{\partial A_x}{\partial y}\Delta y$. So it gives $-\left(A_x + \dfrac{\partial A_x}{\partial y}\Delta y\right)\Delta x$.
+3. Bottom and top together: $-\dfrac{\partial A_x}{\partial y}\Delta x\Delta y$.
+4. Right side going $+y$, left side going $-y$, in the same way: $+\dfrac{\partial A_y}{\partial x}\Delta x\Delta y$.
+5. Add, and divide by the area $\Delta x\Delta y$. This is the $z$-part, because the wheel''s axle points along $z$:
+
+$$(\nabla\times\vec A)_z = \frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}$$
+
+The other two parts follow by going round $x\to y\to z\to x$. An axle has a direction, so curl is a **vector**.
+
+```formula
+$$\nabla\times\vec A = \begin{vmatrix}\vec a_x & \vec a_y & \vec a_z\\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z}\\ A_x & A_y & A_z\end{vmatrix}$$
+
 - $x$-part: $\dfrac{\partial A_z}{\partial y} - \dfrac{\partial A_y}{\partial z}$; $y$-part: $\dfrac{\partial A_x}{\partial z} - \dfrac{\partial A_z}{\partial x}$; $z$-part: $\dfrac{\partial A_y}{\partial x} - \dfrac{\partial A_x}{\partial y}$.
-- It measures how much the field "swirls" (circulates) around a point.
-- **Stokes'' theorem**: $\displaystyle\oint_L \vec A \cdot d\vec l = \int_S (\nabla \times \vec A) \cdot d\vec S$. Circulation round a closed path = flux of the curl through any surface on that path.
+- **Stokes'' theorem**: $\displaystyle\oint_L\vec A\cdot d\vec l = \int_S(\nabla\times\vec A)\cdot d\vec S$.
 ```
 
+**Stokes'' theorem** is the same trick as before, one dimension lower. Tile a surface with small loops, all turning the same way. Two neighbours walk their shared side in opposite directions, so it cancels. Only the outer rim is left. So the walk round the rim equals the sum of all the little curls inside.
+
+```example Worked example 5: curl of the river
+The water speed near a bank is $\vec v = 3y\,\vec a_x$ ($y$ = distance from the bank). Find the curl and the divergence.
+:::given $\given{v_x = 3y},\ \given{v_y = v_z = 0}$
+:::find $\nabla\times\vec v$ and $\nabla\cdot\vec v$
+:::idea Straight stream lines, but faster on the far side: the wheel must spin. No taps, so no divergence.
+:::step $z$-part of the curl.
+$\dfrac{\partial v_y}{\partial x} - \dfrac{\partial v_x}{\partial y} = 0 - 3 = -3$
+:::step The other parts need $v_y$, $v_z$, or a change with $z$. All are zero.
+$0,\ 0$
+:::step Divergence: $v_x$ does not change with $x$.
+$\dfrac{\partial(3y)}{\partial x} = 0$
+:::answer $\ans{\nabla\times\vec v = -3\vec a_z}$ (the wheel spins clockwise), $\ans{\nabla\cdot\vec v = 0}$
+:::remember **Spin comes from change ACROSS the flow, sources from change ALONG it.**
+```
+
+## Two results that are always zero
+
+These are asked again and again. Both have a simple reason.
+
+**The curl of a gradient is zero.** Think of $V$ as height. Walk round any closed path on a hill. Every climb is paid back by a descent, and you end at the height where you began. So the walk along $\nabla V$ round any loop adds to zero, for loops of any size. No loop, no spin: $\nabla\times(\nabla V) = 0$. In symbols, the $z$-part is $\dfrac{\partial}{\partial x}\dfrac{\partial V}{\partial y} - \dfrac{\partial}{\partial y}\dfrac{\partial V}{\partial x}$, and the order of the two slopes does not matter, so it cancels.
+
+**The divergence of a curl is zero.** Take a closed bag and look at the total curl coming out of it. By Stokes this equals the walk round its rim. But a closed bag has no rim. So the total is zero, for every bag, however small: $\nabla\cdot(\nabla\times\vec A) = 0$.
+
 ```remember
-- Two identities that are asked again and again:
-  - **curl of a gradient is zero**: $\nabla \times (\nabla V) = 0$ (a zero vector);
-  - **divergence of a curl is zero**: $\nabla \cdot (\nabla \times \vec A) = 0$ (a zero scalar).
-- **Laplacian** of a scalar: $\nabla^2 V = \nabla \cdot \nabla V = \dfrac{\partial^2 V}{\partial x^2} + \dfrac{\partial^2 V}{\partial y^2} + \dfrac{\partial^2 V}{\partial z^2}$ (a scalar).
-- Result types: gradient → vector; divergence → scalar; curl → vector; Laplacian of a scalar → scalar.
+- $\nabla\times(\nabla V) = 0$, the zero **vector**: on a hill, a round trip brings no gain.
+- $\nabla\cdot(\nabla\times\vec A) = 0$, the zero **scalar**: a closed bag has no rim.
+- **Laplacian** $\nabla^2V = \nabla\cdot(\nabla V) = \dfrac{\partial^2V}{\partial x^2} + \dfrac{\partial^2V}{\partial y^2} + \dfrac{\partial^2V}{\partial z^2}$: first slopes, then their outflow. It is a scalar.
+- Gradient: scalar in, vector out. Divergence: vector in, scalar out. Curl: vector in, vector out.
 ```
 
 ## Conservative and solenoidal fields
 
+Two special kinds of fields get their names from the two zeros.
+
+**Conservative (irrotational): the curl is zero everywhere.** No wheel spins. By Stokes, a walk round any closed path gives zero. So going from A to B by one road and coming back by another gives zero, which means **both roads give the same value**. Work then depends only on where you start and end. Such a field can be written as the slope of a height, $-\nabla V$. The electrostatic field and gravity are of this kind.
+
+**Solenoidal: the divergence is zero everywhere.** No taps and no drains. The lines cannot begin or end, so they must close on themselves. The magnetic field $\vec B$ is of this kind.
+
+![Left: arrows leaving a point, divergence but no curl. Middle: arrows round a circle, curl but no divergence. Right: even flow, neither](fig:em1-three-fields)
+
+GATE 2017 showed three such pictures and asked which has curl and which has divergence. Ask the two questions: "do more arrows leave than enter?" and "would a wheel spin?".
+
 ```definition
-- **Conservative (irrotational)** field: $\nabla \times \vec A = 0$. Then $\oint \vec A \cdot d\vec l = 0$, the line integral between two points does not depend on the path, and $\vec A$ can be written as the gradient of a scalar. The electrostatic field is conservative: $\nabla \times \vec E = 0$, $\vec E = -\nabla V$.
-- **Solenoidal** field: $\nabla \cdot \vec A = 0$. No sources or sinks; field lines close on themselves. The magnetic field is solenoidal: $\nabla \cdot \vec B = 0$.
+- **Conservative (irrotational)**: $\nabla \times \vec A = 0$. Then $\oint \vec A \cdot d\vec l = 0$, the path does not matter, and $\vec A$ is the gradient of a scalar. Example: $\vec E$ of charges at rest.
+- **Solenoidal**: $\nabla \cdot \vec A = 0$. No sources or sinks; the lines close on themselves. Example: $\vec B$, always.
 ```
 
-```example Worked example 3: make a field conservative
+```example Worked example 6: make a field conservative (GATE 2020 idea)
 Find $a$ and $b$ so that $\vec F = (2y + az)\vec a_x + (bx + 3z)\vec a_y + (4x + 3y)\vec a_z$ is conservative.
 :::given $\given{F_x = 2y + az},\ \given{F_y = bx + 3z},\ \given{F_z = 4x + 3y}$
 :::find $a, b$
-:::idea Conservative means: no whirl anywhere. So each of the three curl parts must be zero.
-:::step $x$-part of the curl must be zero.
-$\dfrac{\partial F_z}{\partial y} - \dfrac{\partial F_y}{\partial z} = 3 - 3 = 0$ ✓
-:::step $y$-part.
-$\dfrac{\partial F_x}{\partial z} - \dfrac{\partial F_z}{\partial x} = a - 4 = 0 \Rightarrow a = 4$
-:::step $z$-part.
-$\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y} = b - 2 = 0 \Rightarrow b = 2$
+:::idea Conservative means: no wheel spins, whichever way its axle points. So each of the three curl parts must be zero.
+:::step $x$-part: $\dfrac{\partial F_z}{\partial y} - \dfrac{\partial F_y}{\partial z}$.
+$3 - 3 = 0$, already fine
+:::step $y$-part: $\dfrac{\partial F_x}{\partial z} - \dfrac{\partial F_z}{\partial x}$.
+$a - 4 = 0$, so $a = 4$
+:::step $z$-part: $\dfrac{\partial F_y}{\partial x} - \dfrac{\partial F_x}{\partial y}$.
+$b - 2 = 0$, so $b = 2$
 :::answer $\ans{a = 4,\ b = 2}$
-Shortcut: in a conservative Cartesian field, the coefficient of $y$ in $F_x$ equals the coefficient of $x$ in $F_y$, and so on for each pair.
-:::remember **Pair up: y in F_x = x in F_y, and so on.**
+Fast way: pair them up. The number at $y$ in $F_x$ must equal the number at $x$ in $F_y$, and so on for each pair.
+:::remember **Pair up: y in F_x = x in F_y.**
 ```
 
-```example Worked example 4: make a field solenoidal
+```example Worked example 7: make a field solenoidal
 Find $c$ so that $\vec F = (3x + y)\vec a_x + (2y - z)\vec a_y + (x + cz)\vec a_z$ is solenoidal.
 :::given $\given{\vec F}$
 :::find $c$
-:::idea Solenoidal means: nothing starts, nothing ends. The three slopes must add to zero.
-:::step Divergence.
-$\nabla \cdot \vec F = 3 + 2 + c$
-:::step Set it to zero.
-$5 + c = 0$
+:::idea No taps: the three slopes along the flow must add to zero.
+:::step Slope of each part along its own direction.
+$3,\ 2,\ c$
+:::step Their sum is zero.
+$3 + 2 + c = 0$
 :::answer $\ans{c = -5}$
 :::remember **Conservative: curl 0. Solenoidal: div 0.**
 ```
 
 ```watchout
-- "Conservative" goes with **curl = 0**; "solenoidal" goes with **divergence = 0**. Don''t swap them.
-- $\nabla \cdot (\nabla \times \vec E)$ is the scalar **zero**, not a "null vector": a divergence is always a scalar.
-- The field $\vec a_R/R^2$ has zero divergence away from the origin, but its divergence **integrated over a sphere that contains the origin** is $4\pi$ (all the source is at the centre).
+- "Conservative" goes with **curl = 0**, "solenoidal" with **divergence = 0**. Don''t swap them.
+- $\nabla \cdot (\nabla \times \vec E)$ is the **number** zero, not a "null vector": a divergence is always a scalar.
+- Straight field lines can have curl (the river). Curved lines can have none: around a straight wire carrying current, $\vec H \propto 1/r$ goes in circles, but outside the wire its curl is zero.
 ```
+
+## The reason behind each result
+
+- **Gradient points up the steepest way:** $dV = |\nabla V|\,dl\cos\theta$ is largest at $\theta = 0$.
+- **Divergence is a sum of slopes along each axis:** in a tiny box the field itself cancels and only its change is left.
+- **$\frac1r\frac{d(rA_r)}{dr}$ and $\frac{1}{R^2}\frac{d(R^2A_R)}{dR}$:** the wall grows with the radius.
+- **Both theorems:** shared walls (or sides) cancel in pairs, so only the outside is left.
+- **Curl of a gradient is zero:** a round trip on a hill brings no gain.
 
 ## How the exam asks it
 
-- Gradient (of a scalar) → vector, points uphill fastest.
-- Divergence → scalar, outflow per unit volume; divergence theorem turns a closed-surface integral into a volume integral.
-- Curl → vector, swirl; Stokes'' theorem turns a closed-path integral into a surface integral.
-- curl grad = 0, div curl = 0.
-- Conservative: curl = 0 (electrostatic $\vec E$). Solenoidal: divergence = 0 ($\vec B$).
+### What APSC asks
+<!-- exam: apsc -->
+
+- Which one is a scalar and which a vector: gradient (vector), divergence (scalar), curl (vector).
+- $\nabla\times\nabla V = 0$ and $\nabla\cdot(\nabla\times\vec A) = 0$.
+- Zero curl: conservative or irrotational. Zero divergence: solenoidal.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- The power $n$ for which a radial field $kr^n$ has zero divergence ($n = -2$).
+- The constants that make a field conservative or solenoidal. Two minutes, sure marks.
+- The curl of the gradient of a long, ugly function. Don''t calculate: it is zero.
+- The divergence of $\vec a_r/r^2$ over a sphere around the origin ($4\pi$).
+- Pictures of fields: which has curl, which has divergence.
 
 **Typical GATE-style question:** A field with zero curl everywhere is called (A) solenoidal (B) conservative (irrotational) (C) rotational (D) harmonic. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-gradient', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<ellipse cx="180.0" cy="130.0" rx="148.5" ry="104.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<ellipse cx="180.0" cy="130.0" rx="113.4" ry="79.8" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="217.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">20 V</text>
+<ellipse cx="180.0" cy="130.0" rx="78.3" ry="55.1" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="193.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">30 V</text>
+<ellipse cx="180.0" cy="130.0" rx="43.2" ry="30.4" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="180.0" y="168.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">40 V</text>
+<line x1="286.2" y1="102.6" x2="263.1" y2="114.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,118.3 261.4,111.4 264.7,117.8" fill="#e5484d"/>
+<line x1="236.5" y1="60.7" x2="226.7" y2="84.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="223.7,92.2 223.4,83.5 230.0,86.2" fill="#e5484d"/>
+<line x1="123.5" y1="60.7" x2="133.3" y2="84.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="136.3,92.2 130.0,86.2 136.6,83.5" fill="#e5484d"/>
+<line x1="73.8" y1="102.6" x2="96.9" y2="114.6" stroke="#e5484d" stroke-width="2.2"/><polygon points="104.0,118.3 95.3,117.8 98.6,111.4" fill="#e5484d"/>
+<line x1="73.8" y1="157.4" x2="96.9" y2="145.4" stroke="#e5484d" stroke-width="2.2"/><polygon points="104.0,141.7 98.6,148.6 95.3,142.2" fill="#e5484d"/>
+<line x1="286.2" y1="157.4" x2="263.1" y2="145.4" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,141.7 264.7,142.2 261.4,148.6" fill="#e5484d"/>
+<circle cx="180.0" cy="130.0" r="3.5" fill="currentColor"/>
+<text x="180.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">top</text>
+<text x="370.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: lines of equal V</text>
+<text x="370.0" y="104.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: gradient, points uphill</text>
+<text x="370.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• square to the lines of equal V</text><text x="370.0" y="159.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• long where the lines are close (steep)</text><text x="370.0" y="178.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">• E = −∇V would point downhill</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-div-box', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 230">
+<rect x="220.0" y="80.0" width="130.0" height="90.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2"/>
+<polyline points="220.0,80.0 250.0,50.0 380.0,50.0 350.0,80.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350.0,80.0 380.0,50.0 380.0,140.0 350.0,170.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="110.0" y1="125.0" x2="206.0" y2="125.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="214.0,125.0 206.0,128.6 206.0,121.4" fill="#e5484d"/>
+<line x1="368.0" y1="110.0" x2="502.0" y2="110.0" stroke="#e5484d" stroke-width="3.4"/><polygon points="510.0,110.0 502.0,113.6 502.0,106.4" fill="#e5484d"/>
+<text x="110.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">enters:</text>
+<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Aₓ · Δy Δz</text>
+<text x="480.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leaves:</text>
+<text x="500.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(Aₓ + change over Δx) · Δy Δz</text>
+<line x1="285.0" y1="184.0" x2="226.0" y2="184.0" stroke="currentColor" stroke-width="1.2"/><polygon points="220.0,184.0 226.0,181.3 226.0,186.7" fill="currentColor"/><line x1="285.0" y1="184.0" x2="344.0" y2="184.0" stroke="currentColor" stroke-width="1.2"/><polygon points="350.0,184.0 344.0,186.7 344.0,181.3" fill="currentColor"/>
+<text x="285.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δx</text>
+<text x="208.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δz</text>
+<text x="372.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δy</text>
+<text x="300.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">leaves − enters = only the change of Aₓ is left</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-div-theorem', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 240">
+<rect x="60.0" y="45.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="60.0" y="95.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="60.0" y="145.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="115.0" y="45.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="115.0" y="95.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="115.0" y="145.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="170.0" y="45.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="170.0" y="95.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="170.0" y="145.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="225.0" y="45.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="225.0" y="95.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<rect x="225.0" y="145.0" width="55.0" height="50.0" rx="0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1"/>
+<line x1="115.0" y1="63.0" x2="127.0" y2="63.0" stroke="currentColor" stroke-width="1.2"/><polygon points="132.0,63.0 127.0,65.2 127.0,60.8" fill="currentColor"/>
+<line x1="115.0" y1="77.0" x2="103.0" y2="77.0" stroke="currentColor" stroke-width="1.2"/><polygon points="98.0,77.0 103.0,74.8 103.0,79.2" fill="currentColor"/>
+<line x1="115.0" y1="113.0" x2="127.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><polygon points="132.0,113.0 127.0,115.2 127.0,110.8" fill="currentColor"/>
+<line x1="115.0" y1="127.0" x2="103.0" y2="127.0" stroke="currentColor" stroke-width="1.2"/><polygon points="98.0,127.0 103.0,124.8 103.0,129.2" fill="currentColor"/>
+<line x1="115.0" y1="163.0" x2="127.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><polygon points="132.0,163.0 127.0,165.2 127.0,160.8" fill="currentColor"/>
+<line x1="115.0" y1="177.0" x2="103.0" y2="177.0" stroke="currentColor" stroke-width="1.2"/><polygon points="98.0,177.0 103.0,174.8 103.0,179.2" fill="currentColor"/>
+<line x1="170.0" y1="63.0" x2="182.0" y2="63.0" stroke="currentColor" stroke-width="1.2"/><polygon points="187.0,63.0 182.0,65.2 182.0,60.8" fill="currentColor"/>
+<line x1="170.0" y1="77.0" x2="158.0" y2="77.0" stroke="currentColor" stroke-width="1.2"/><polygon points="153.0,77.0 158.0,74.8 158.0,79.2" fill="currentColor"/>
+<line x1="170.0" y1="113.0" x2="182.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><polygon points="187.0,113.0 182.0,115.2 182.0,110.8" fill="currentColor"/>
+<line x1="170.0" y1="127.0" x2="158.0" y2="127.0" stroke="currentColor" stroke-width="1.2"/><polygon points="153.0,127.0 158.0,124.8 158.0,129.2" fill="currentColor"/>
+<line x1="170.0" y1="163.0" x2="182.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><polygon points="187.0,163.0 182.0,165.2 182.0,160.8" fill="currentColor"/>
+<line x1="170.0" y1="177.0" x2="158.0" y2="177.0" stroke="currentColor" stroke-width="1.2"/><polygon points="153.0,177.0 158.0,174.8 158.0,179.2" fill="currentColor"/>
+<line x1="225.0" y1="63.0" x2="237.0" y2="63.0" stroke="currentColor" stroke-width="1.2"/><polygon points="242.0,63.0 237.0,65.2 237.0,60.8" fill="currentColor"/>
+<line x1="225.0" y1="77.0" x2="213.0" y2="77.0" stroke="currentColor" stroke-width="1.2"/><polygon points="208.0,77.0 213.0,74.8 213.0,79.2" fill="currentColor"/>
+<line x1="225.0" y1="113.0" x2="237.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><polygon points="242.0,113.0 237.0,115.2 237.0,110.8" fill="currentColor"/>
+<line x1="225.0" y1="127.0" x2="213.0" y2="127.0" stroke="currentColor" stroke-width="1.2"/><polygon points="208.0,127.0 213.0,124.8 213.0,129.2" fill="currentColor"/>
+<line x1="225.0" y1="163.0" x2="237.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><polygon points="242.0,163.0 237.0,165.2 237.0,160.8" fill="currentColor"/>
+<line x1="225.0" y1="177.0" x2="213.0" y2="177.0" stroke="currentColor" stroke-width="1.2"/><polygon points="208.0,177.0 213.0,174.8 213.0,179.2" fill="currentColor"/>
+<line x1="280.0" y1="70.0" x2="304.0" y2="70.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="312.0,70.0 304.0,73.6 304.0,66.4" fill="#e5484d"/>
+<line x1="60.0" y1="70.0" x2="36.0" y2="70.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="28.0,70.0 36.0,66.4 36.0,73.6" fill="#e5484d"/>
+<line x1="280.0" y1="120.0" x2="304.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="312.0,120.0 304.0,123.6 304.0,116.4" fill="#e5484d"/>
+<line x1="60.0" y1="120.0" x2="36.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="28.0,120.0 36.0,116.4 36.0,123.6" fill="#e5484d"/>
+<line x1="280.0" y1="170.0" x2="304.0" y2="170.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="312.0,170.0 304.0,173.6 304.0,166.4" fill="#e5484d"/>
+<line x1="60.0" y1="170.0" x2="36.0" y2="170.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="28.0,170.0 36.0,166.4 36.0,173.6" fill="#e5484d"/>
+<line x1="87.0" y1="45.0" x2="87.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="87.0,15.0 90.6,23.0 83.4,23.0" fill="#e5484d"/>
+<line x1="87.0" y1="195.0" x2="87.0" y2="217.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="87.0,225.0 83.4,217.0 90.6,217.0" fill="#e5484d"/>
+<line x1="142.0" y1="45.0" x2="142.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="142.0,15.0 145.6,23.0 138.4,23.0" fill="#e5484d"/>
+<line x1="142.0" y1="195.0" x2="142.0" y2="217.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="142.0,225.0 138.4,217.0 145.6,217.0" fill="#e5484d"/>
+<line x1="197.0" y1="45.0" x2="197.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="197.0,15.0 200.6,23.0 193.4,23.0" fill="#e5484d"/>
+<line x1="197.0" y1="195.0" x2="197.0" y2="217.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="197.0,225.0 193.4,217.0 200.6,217.0" fill="#e5484d"/>
+<line x1="252.0" y1="45.0" x2="252.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="252.0,15.0 255.6,23.0 248.4,23.0" fill="#e5484d"/>
+<line x1="252.0" y1="195.0" x2="252.0" y2="217.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="252.0,225.0 248.4,217.0 255.6,217.0" fill="#e5484d"/>
+<text x="340.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">At an inside wall the outflow of</text><text x="340.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">one cage is the inflow of the next:</text><text x="340.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">they cancel.</text>
+<text x="340.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Only the outer skin</text><text x="340.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(red) is left.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-curl-river', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 230">
+<rect x="20.0" y="185.0" width="380.0" height="12.0" rx="0" stroke="currentColor" fill="currentColor" fill-opacity="0.25" stroke-width="1"/>
+<text x="210.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bank: the water is slow here</text>
+<line x1="40.0" y1="165.0" x2="144.0" y2="165.0" stroke="#2f6bff" stroke-width="2"/><polygon points="152.0,165.0 144.0,168.6 144.0,161.4" fill="#2f6bff"/>
+<line x1="40.0" y1="135.0" x2="206.0" y2="135.0" stroke="#2f6bff" stroke-width="2"/><polygon points="214.0,135.0 206.0,138.6 206.0,131.4" fill="#2f6bff"/>
+<line x1="40.0" y1="105.0" x2="268.0" y2="105.0" stroke="#2f6bff" stroke-width="2"/><polygon points="276.0,105.0 268.0,108.6 268.0,101.4" fill="#2f6bff"/>
+<line x1="40.0" y1="75.0" x2="330.0" y2="75.0" stroke="#2f6bff" stroke-width="2"/><polygon points="338.0,75.0 330.0,78.6 330.0,71.4" fill="#2f6bff"/>
+<line x1="40.0" y1="45.0" x2="392.0" y2="45.0" stroke="#2f6bff" stroke-width="2"/><polygon points="400.0,45.0 392.0,48.6 392.0,41.4" fill="#2f6bff"/>
+<circle cx="190.0" cy="105.0" r="24.0" stroke="#d9822b" fill="white" fill-opacity="0.75" stroke-width="2"/>
+<line x1="212.6" y1="96.8" x2="167.4" y2="113.2" stroke="#d9822b" stroke-width="2"/>
+<line x1="194.2" y1="81.4" x2="185.8" y2="128.6" stroke="#d9822b" stroke-width="2"/>
+<line x1="171.6" y1="89.6" x2="208.4" y2="120.4" stroke="#d9822b" stroke-width="2"/>
+<polyline points="161.4,88.5 162.3,87.0 163.3,85.6 164.4,84.2 165.5,82.9 166.7,81.7 167.9,80.5 169.2,79.4 170.6,78.3 172.0,77.3 173.5,76.4 175.0,75.6 176.6,74.9 178.2,74.2 179.8,73.6 181.5,73.1 183.1,72.7 184.8,72.4 186.6,72.2 188.3,72.0 190.0,72.0 191.7,72.0 193.4,72.2 195.2,72.4 196.9,72.7 198.5,73.1 200.2,73.6 201.8,74.2 203.4,74.9 205.0,75.6 206.5,76.4 208.0,77.3 209.4,78.3 210.8,79.4 212.1,80.5 213.3,81.7 214.5,82.9 215.6,84.2 216.7,85.6 217.7,87.0 218.6,88.5" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.2" stroke-linejoin="round"/><polygon points="218.6,88.5 210.6,82.7 217.6,78.7" fill="#e5484d"/>
+<text x="430.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Top of the wheel:</text><text x="430.0" y="81.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">strong push.</text>
+<text x="430.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Bottom: weak push.</text>
+<text x="430.0" y="146.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">So the wheel spins:</text><text x="430.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">curl is not zero,</text><text x="430.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">though all lines are straight.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-curl-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="90.0" y1="180.0" x2="212.0" y2="180.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="220.0,180.0 212.0,183.6 212.0,176.4" fill="#1f9d55"/>
+<line x1="220.0" y1="180.0" x2="220.0" y2="58.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="220.0,50.0 223.6,58.0 216.4,58.0" fill="#1f9d55"/>
+<line x1="220.0" y1="50.0" x2="98.0" y2="50.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="90.0,50.0 98.0,46.4 98.0,53.6" fill="#1f9d55"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="172.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="90.0,180.0 86.4,172.0 93.6,172.0" fill="#1f9d55"/>
+<text x="155.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+Aₓ Δx</text>
+<text x="155.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−(Aₓ + change over Δy) Δx</text>
+<text x="230.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+(A<tspan dy="4" font-size="78%">y</tspan><tspan dy="-4"> + change over Δx) Δy</tspan></text>
+<text x="80.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">−A<tspan dy="4" font-size="78%">y</tspan><tspan dy="-4"> Δy</tspan></text>
+<polyline points="128.7,124.6 130.1,127.7 131.8,130.7 133.9,133.4 136.3,135.8 138.9,137.9 141.9,139.7 145.0,141.1 148.2,142.2 151.6,142.8 155.0,143.0 158.4,142.8 161.8,142.2 165.0,141.1 168.1,139.7 171.1,137.9 173.7,135.8 176.1,133.4 178.2,130.7 179.9,127.7 181.3,124.6 182.3,121.3 182.8,117.9 183.0,114.5 182.7,111.1 182.0,107.8 181.0,104.5 179.5,101.4 177.7,98.5 175.5,95.9 173.0,93.6 170.2,91.5 167.3,89.8 164.1,88.5 160.8,87.6 157.4,87.1 154.0,87.0 150.6,87.3 147.3,88.1 144.1,89.2 141.0,90.8" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="141.0,90.8 145.5,84.5 148.6,90.0" fill="#d9822b"/>
+<text x="400.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Go once round, anticlockwise.</text><text x="400.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Going with the field: plus.</text><text x="400.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Going against it: minus.</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">What is left, for each unit</text><text x="400.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">of area, is the curl.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-del-operator') AND cs.slug = 'main'), 'em1-three-fields', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 230">
+<line x1="126.0" y1="105.0" x2="174.0" y2="105.0" stroke="#e5484d" stroke-width="2"/><polygon points="182.0,105.0 174.0,108.6 174.0,101.4" fill="#e5484d"/>
+<line x1="121.3" y1="93.7" x2="155.3" y2="59.7" stroke="#e5484d" stroke-width="2"/><polygon points="160.9,54.1 157.8,62.3 152.7,57.2" fill="#e5484d"/>
+<line x1="110.0" y1="89.0" x2="110.0" y2="41.0" stroke="#e5484d" stroke-width="2"/><polygon points="110.0,33.0 113.6,41.0 106.4,41.0" fill="#e5484d"/>
+<line x1="98.7" y1="93.7" x2="64.7" y2="59.7" stroke="#e5484d" stroke-width="2"/><polygon points="59.1,54.1 67.3,57.2 62.2,62.3" fill="#e5484d"/>
+<line x1="94.0" y1="105.0" x2="46.0" y2="105.0" stroke="#e5484d" stroke-width="2"/><polygon points="38.0,105.0 46.0,101.4 46.0,108.6" fill="#e5484d"/>
+<line x1="98.7" y1="116.3" x2="64.7" y2="150.3" stroke="#e5484d" stroke-width="2"/><polygon points="59.1,155.9 62.2,147.7 67.3,152.8" fill="#e5484d"/>
+<line x1="110.0" y1="121.0" x2="110.0" y2="169.0" stroke="#e5484d" stroke-width="2"/><polygon points="110.0,177.0 106.4,169.0 113.6,169.0" fill="#e5484d"/>
+<line x1="121.3" y1="116.3" x2="155.3" y2="150.3" stroke="#e5484d" stroke-width="2"/><polygon points="160.9,155.9 152.7,152.8 157.8,147.7" fill="#e5484d"/>
+<circle cx="110.0" cy="105.0" r="5" fill="#e5484d"/>
+<text x="110.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">divergence: yes</text>
+<text x="110.0" y="219.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl: no</text>
+<polyline points="347.7,101.1 347.6,100.2 347.4,99.3 347.2,98.4 347.0,97.6 346.7,96.7 346.5,95.8 346.1,95.0 345.8,94.1 345.4,93.3 345.1,92.5 344.6,91.7 344.2,90.9 343.7,90.1 343.2,89.4 342.7,88.6 342.2,87.9 341.6,87.2 341.0,86.5 340.4,85.9 339.8,85.2 339.1,84.6 338.5,84.0 337.8,83.4 337.1,82.8 336.4,82.3 335.6,81.8 334.9,81.3 334.1,80.8 333.3,80.4 332.5,79.9 331.7,79.6 330.9,79.2 330.0,78.9 329.2,78.5 328.3,78.3 327.4,78.0 326.6,77.8 325.7,77.6 324.8,77.4 323.9,77.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="323.9,77.3 331.3,75.1 330.4,81.4" fill="#2f6bff"/>
+<polyline points="316.1,77.3 315.2,77.4 314.3,77.6 313.4,77.8 312.6,78.0 311.7,78.3 310.8,78.5 310.0,78.9 309.1,79.2 308.3,79.6 307.5,79.9 306.7,80.4 305.9,80.8 305.1,81.3 304.4,81.8 303.6,82.3 302.9,82.8 302.2,83.4 301.5,84.0 300.9,84.6 300.2,85.2 299.6,85.9 299.0,86.5 298.4,87.2 297.8,87.9 297.3,88.6 296.8,89.4 296.3,90.1 295.8,90.9 295.4,91.7 294.9,92.5 294.6,93.3 294.2,94.1 293.9,95.0 293.5,95.8 293.3,96.7 293.0,97.6 292.8,98.4 292.6,99.3 292.4,100.2 292.3,101.1" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="292.3,101.1 290.1,93.7 296.4,94.6" fill="#2f6bff"/>
+<polyline points="292.3,108.9 292.4,109.8 292.6,110.7 292.8,111.6 293.0,112.4 293.3,113.3 293.5,114.2 293.9,115.0 294.2,115.9 294.6,116.7 294.9,117.5 295.4,118.3 295.8,119.1 296.3,119.9 296.8,120.6 297.3,121.4 297.8,122.1 298.4,122.8 299.0,123.5 299.6,124.1 300.2,124.8 300.9,125.4 301.5,126.0 302.2,126.6 302.9,127.2 303.6,127.7 304.4,128.2 305.1,128.7 305.9,129.2 306.7,129.6 307.5,130.1 308.3,130.4 309.1,130.8 310.0,131.1 310.8,131.5 311.7,131.7 312.6,132.0 313.4,132.2 314.3,132.4 315.2,132.6 316.1,132.7" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="316.1,132.7 308.7,134.9 309.6,128.6" fill="#2f6bff"/>
+<polyline points="323.9,132.7 324.8,132.6 325.7,132.4 326.6,132.2 327.4,132.0 328.3,131.7 329.2,131.5 330.0,131.1 330.9,130.8 331.7,130.4 332.5,130.1 333.3,129.6 334.1,129.2 334.9,128.7 335.6,128.2 336.4,127.7 337.1,127.2 337.8,126.6 338.5,126.0 339.1,125.4 339.8,124.8 340.4,124.1 341.0,123.5 341.6,122.8 342.2,122.1 342.7,121.4 343.2,120.6 343.7,119.9 344.2,119.1 344.6,118.3 345.1,117.5 345.4,116.7 345.8,115.9 346.1,115.0 346.5,114.2 346.7,113.3 347.0,112.4 347.2,111.6 347.4,110.7 347.6,109.8 347.7,108.9" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="347.7,108.9 349.9,116.3 343.6,115.4" fill="#2f6bff"/>
+<polyline points="369.5,98.0 369.3,96.4 369.0,94.9 368.6,93.3 368.2,91.7 367.8,90.2 367.2,88.6 366.7,87.1 366.1,85.6 365.4,84.1 364.7,82.7 364.0,81.3 363.2,79.8 362.4,78.5 361.5,77.1 360.6,75.8 359.6,74.5 358.6,73.2 357.6,72.0 356.5,70.8 355.4,69.6 354.2,68.5 353.0,67.4 351.8,66.4 350.5,65.4 349.2,64.4 347.9,63.5 346.5,62.6 345.2,61.8 343.7,61.0 342.3,60.3 340.9,59.6 339.4,58.9 337.9,58.3 336.4,57.8 334.8,57.2 333.3,56.8 331.7,56.4 330.1,56.0 328.6,55.7 327.0,55.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="327.0,55.5 334.3,53.3 333.5,59.6" fill="#2f6bff"/>
+<polyline points="313.0,55.5 311.4,55.7 309.9,56.0 308.3,56.4 306.7,56.8 305.2,57.2 303.6,57.8 302.1,58.3 300.6,58.9 299.1,59.6 297.7,60.3 296.3,61.0 294.8,61.8 293.5,62.6 292.1,63.5 290.8,64.4 289.5,65.4 288.2,66.4 287.0,67.4 285.8,68.5 284.6,69.6 283.5,70.8 282.4,72.0 281.4,73.2 280.4,74.5 279.4,75.8 278.5,77.1 277.6,78.5 276.8,79.8 276.0,81.3 275.3,82.7 274.6,84.1 273.9,85.6 273.3,87.1 272.8,88.6 272.2,90.2 271.8,91.7 271.4,93.3 271.0,94.9 270.7,96.4 270.5,98.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="270.5,98.0 268.3,90.7 274.6,91.5" fill="#2f6bff"/>
+<polyline points="270.5,112.0 270.7,113.6 271.0,115.1 271.4,116.7 271.8,118.3 272.2,119.8 272.8,121.4 273.3,122.9 273.9,124.4 274.6,125.9 275.3,127.3 276.0,128.7 276.8,130.2 277.6,131.5 278.5,132.9 279.4,134.2 280.4,135.5 281.4,136.8 282.4,138.0 283.5,139.2 284.6,140.4 285.8,141.5 287.0,142.6 288.2,143.6 289.5,144.6 290.8,145.6 292.1,146.5 293.5,147.4 294.8,148.2 296.3,149.0 297.7,149.7 299.1,150.4 300.6,151.1 302.1,151.7 303.6,152.2 305.2,152.8 306.7,153.2 308.3,153.6 309.9,154.0 311.4,154.3 313.0,154.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="313.0,154.5 305.7,156.7 306.5,150.4" fill="#2f6bff"/>
+<polyline points="327.0,154.5 328.6,154.3 330.1,154.0 331.7,153.6 333.3,153.2 334.8,152.8 336.4,152.2 337.9,151.7 339.4,151.1 340.9,150.4 342.3,149.7 343.7,149.0 345.2,148.2 346.5,147.4 347.9,146.5 349.2,145.6 350.5,144.6 351.8,143.6 353.0,142.6 354.2,141.5 355.4,140.4 356.5,139.2 357.6,138.0 358.6,136.8 359.6,135.5 360.6,134.2 361.5,132.9 362.4,131.5 363.2,130.2 364.0,128.7 364.7,127.3 365.4,125.9 366.1,124.4 366.7,122.9 367.2,121.4 367.8,119.8 368.2,118.3 368.6,116.7 369.0,115.1 369.3,113.6 369.5,112.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="369.5,112.0 371.7,119.3 365.4,118.5" fill="#2f6bff"/>
+<polyline points="391.3,95.0 390.9,92.7 390.5,90.4 390.0,88.1 389.4,85.9 388.8,83.6 388.0,81.4 387.2,79.3 386.4,77.1 385.4,75.0 384.4,72.9 383.4,70.8 382.2,68.8 381.0,66.8 379.8,64.8 378.4,62.9 377.0,61.1 375.6,59.3 374.1,57.5 372.5,55.8 370.9,54.1 369.2,52.5 367.5,50.9 365.7,49.4 363.9,48.0 362.1,46.6 360.2,45.2 358.2,44.0 356.2,42.8 354.2,41.6 352.1,40.6 350.0,39.6 347.9,38.6 345.7,37.8 343.6,37.0 341.4,36.2 339.1,35.6 336.9,35.0 334.6,34.5 332.3,34.1 330.0,33.7" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="330.0,33.7 337.4,31.6 336.5,37.8" fill="#2f6bff"/>
+<polyline points="310.0,33.7 307.7,34.1 305.4,34.5 303.1,35.0 300.9,35.6 298.6,36.2 296.4,37.0 294.3,37.8 292.1,38.6 290.0,39.6 287.9,40.6 285.8,41.6 283.8,42.8 281.8,44.0 279.8,45.2 277.9,46.6 276.1,48.0 274.3,49.4 272.5,50.9 270.8,52.5 269.1,54.1 267.5,55.8 265.9,57.5 264.4,59.3 263.0,61.1 261.6,62.9 260.2,64.8 259.0,66.8 257.8,68.8 256.6,70.8 255.6,72.9 254.6,75.0 253.6,77.1 252.8,79.3 252.0,81.4 251.2,83.6 250.6,85.9 250.0,88.1 249.5,90.4 249.1,92.7 248.7,95.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="248.7,95.0 246.6,87.6 252.8,88.5" fill="#2f6bff"/>
+<polyline points="248.7,115.0 249.1,117.3 249.5,119.6 250.0,121.9 250.6,124.1 251.2,126.4 252.0,128.6 252.8,130.7 253.6,132.9 254.6,135.0 255.6,137.1 256.6,139.2 257.8,141.2 259.0,143.2 260.2,145.2 261.6,147.1 263.0,148.9 264.4,150.7 265.9,152.5 267.5,154.2 269.1,155.9 270.8,157.5 272.5,159.1 274.3,160.6 276.1,162.0 277.9,163.4 279.8,164.8 281.8,166.0 283.8,167.2 285.8,168.4 287.9,169.4 290.0,170.4 292.1,171.4 294.3,172.2 296.4,173.0 298.6,173.8 300.9,174.4 303.1,175.0 305.4,175.5 307.7,175.9 310.0,176.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="310.0,176.3 302.6,178.4 303.5,172.2" fill="#2f6bff"/>
+<polyline points="330.0,176.3 332.3,175.9 334.6,175.5 336.9,175.0 339.1,174.4 341.4,173.8 343.6,173.0 345.7,172.2 347.9,171.4 350.0,170.4 352.1,169.4 354.2,168.4 356.2,167.2 358.2,166.0 360.2,164.8 362.1,163.4 363.9,162.0 365.7,160.6 367.5,159.1 369.2,157.5 370.9,155.9 372.5,154.2 374.1,152.5 375.6,150.7 377.0,148.9 378.4,147.1 379.8,145.2 381.0,143.2 382.2,141.2 383.4,139.2 384.4,137.1 385.4,135.0 386.4,132.9 387.2,130.7 388.0,128.6 388.8,126.4 389.4,124.1 390.0,121.9 390.5,119.6 390.9,117.3 391.3,115.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="391.3,115.0 393.4,122.4 387.2,121.5" fill="#2f6bff"/>
+<text x="320.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">divergence: no</text>
+<text x="320.0" y="219.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl: yes (inside)</text>
+<line x1="460.0" y1="40.0" x2="592.0" y2="40.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,40.0 592.0,43.6 592.0,36.4" fill="#1f9d55"/>
+<line x1="460.0" y1="72.0" x2="592.0" y2="72.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,72.0 592.0,75.6 592.0,68.4" fill="#1f9d55"/>
+<line x1="460.0" y1="104.0" x2="592.0" y2="104.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,104.0 592.0,107.6 592.0,100.4" fill="#1f9d55"/>
+<line x1="460.0" y1="136.0" x2="592.0" y2="136.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,136.0 592.0,139.6 592.0,132.4" fill="#1f9d55"/>
+<line x1="460.0" y1="168.0" x2="592.0" y2="168.0" stroke="#1f9d55" stroke-width="2"/><polygon points="600.0,168.0 592.0,171.6 592.0,164.4" fill="#1f9d55"/>
+<text x="530.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">divergence: no</text>
+<text x="530.0" y="219.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl: no</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field'), 1, 'Coulomb''s law and electric field', '## Coulomb''s law
 
+Rub a comb on dry hair and it picks up bits of paper. People knew this for two thousand years, but nobody could say **how strong** the pull was. In 1785 Charles Coulomb hung a light rod on a thin wire, put a charged ball at its end and brought another charged ball near. The push twisted the wire, and the angle of twist told him the force.
+
+He found three things:
+
+1. Double one charge, and the force doubles. So $F \propto Q_1Q_2$.
+2. Double the distance, and the force becomes **one fourth**. So $F \propto 1/r^2$.
+3. The force acts along the line joining the charges. Like charges push apart, unlike charges pull together.
+
+**Why one fourth, and not half?** Think of a lamp. Its light spreads over a ball. At double the distance the ball has $2^2 = 4$ times the area, so each square metre gets one fourth of the light. The influence of a point charge spreads in the same way over a ball of area $4\pi r^2$. That is also where the $4\pi$ in the formula comes from.
+
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon r^2}$$
+
+The last letter, $\varepsilon$, is the **permittivity**. It tells how much the material between the charges weakens the force. For empty space it is $\varepsilon_0 = 8.854\times10^{-12}$ F/m (air is nearly the same). For a material we write $\varepsilon = \varepsilon_0\varepsilon_r$. In water, $\varepsilon_r \approx 80$, so two charges pull each other 80 times less than in air. This is why salt falls apart in water: the pull that held its ions together has become 80 times weaker. (Chapter 2 shows what the material does inside.)
+
 ```formula
-- Force between two point charges: $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$, along the line joining them.
-- Like charges repel, unlike charges attract.
-- $\varepsilon = \varepsilon_0\varepsilon_r$; $\varepsilon_0 = 8.854 \times 10^{-12}$ F/m; $\dfrac{1}{4\pi\varepsilon_0} \approx 9 \times 10^{9}$ m/F.
-- In vector form, force on $Q_2$: $\vec F_2 = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 R^2}\vec a_{12}$, where $\vec a_{12}$ is the unit vector from $Q_1$ to $Q_2$.
+- $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$, along the line joining the charges. $\varepsilon = \varepsilon_0\varepsilon_r$.
+- $\dfrac{1}{4\pi\varepsilon_0} \approx 9\times10^9$ m/F. We call it $k$.
+- As a vector, the force on $Q_2$ is $\vec F_2 = \dfrac{Q_1Q_2}{4\pi\varepsilon_0R^2}\,\vec a_{12}$, where $\vec a_{12}$ points from $Q_1$ to $Q_2$.
 ```
 
+**A feeling for the size.** Two charges of 1 C, 1 m apart, would push with $9\times10^9$ N. That is about the weight of 900,000 cars. So real charges are tiny: μC and nC.
+
 ```remember
-- Units: permittivity $\varepsilon$ in **F/m** (farad per metre); charge in coulomb (C); one electron carries $1.602 \times 10^{-19}$ C, so 1 C is about $6.24 \times 10^{18}$ electrons.
-- In a medium of relative permittivity $\varepsilon_r$ the force becomes $1/\varepsilon_r$ times the force in air.
-- **Superposition**: the total force on a charge is the vector sum of the forces from each other charge.
-- **Newton''s third law**: the forces inside a group of charges add to zero. So if three charges feel forces $\vec F_1, \vec F_2, \vec F_3$ from one another, $\vec F_1 + \vec F_2 + \vec F_3 = 0$.
-- **Magnetic poles** follow the same inverse-square law: $F = \dfrac{m_1m_2}{4\pi\mu_0 r^2}$ (pole strengths in Wb). A **unit pole** repels an equal, similar pole 1 m away in vacuum with a force of $\dfrac{1}{4\pi\mu_0}$ N.
+- Unit of $\varepsilon$: **F/m**. One electron carries $1.602\times10^{-19}$ C.
+- In a material the force is $1/\varepsilon_r$ of the force in air.
+- **Superposition**: with many charges, work out each force alone and add them as vectors.
+- **Magnetic poles** follow the same law: $F = \dfrac{m_1m_2}{4\pi\mu_0r^2}$. A **unit pole** repels an equal pole 1 m away in vacuum with $\dfrac{1}{4\pi\mu_0}$ N.
 ```
+
+### Forces inside a group cancel
+
+By Newton''s third law, if $Q_1$ pushes $Q_2$ with some force, $Q_2$ pushes $Q_1$ back with the same force the other way. So, added over the whole group, all the forces between its members come to zero. Three people on ice who only push each other cannot move the group''s centre.
 
 ```example Worked example 1: forces inside a group
 Three point charges Q, 2Q and 3Q act on one another. The force on 3Q is $3\vec F$ and the force on 2Q is $2\vec F$. Find the force on Q.
 :::given $\given{\vec F_{3Q} = 3\vec F},\ \given{\vec F_{2Q} = 2\vec F}$
 :::find $\vec F_Q$
-:::idea Three people pull each other on ice: the group as a whole does not move. So all forces add to zero.
-:::step The forces are only between the three charges, so they add to zero.
+:::idea Nobody from outside pushes. So the three forces must add to zero.
+:::step Add the three forces.
 $\vec F_Q + 2\vec F + 3\vec F = 0$
-:::answer $\ans{\vec F_Q = -5\vec F}$
-:::remember **Inner forces cancel (action = reaction).**
+:::step Solve.
+$\vec F_Q = -5\vec F$
+:::answer $\ans{\vec F_Q = -5\vec F}$. The sizes of the charges were not needed.
+:::remember **Inner forces add to zero.**
+```
+
+```example Worked example 2: electron, neutron and proton (GATE 2017 idea)
+An electron and a proton are released at rest, with a neutron exactly in the middle between them. What happens?
+:::given electron $\given{-e}$, light; proton $\given{+e}$, 1836 times heavier; neutron $\given{0}$
+:::find who moves, and who gets to the neutron first
+:::idea Same pull on both, but one is a feather and the other a stone.
+:::step The neutron has no charge.
+force on it = 0, so it stays
+:::step The electron and the proton pull each other with equal forces.
+$F_e = F_p$
+:::step Acceleration = force ÷ mass.
+$\dfrac{a_e}{a_p} = \dfrac{m_p}{m_e} = 1836$
+:::answer $\ans{\text{The electron reaches the neutron first}}$; the proton has hardly moved.
+:::remember **Equal forces, but a = F/m.**
 ```
 
 ## Electric field intensity
 
-```definition
-- **Electric field intensity** $\vec E$ = force per unit positive test charge: $\vec E = \dfrac{\vec F}{q}$. Unit: N/C = **V/m**.
-- Field of a point charge: $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$, pointing away from a positive charge and towards a negative charge.
-- In vector form, the field at P of a charge $Q$ at point S: $\vec E = \dfrac{Q(\vec r_P - \vec r_S)}{4\pi\varepsilon_0|\vec r_P - \vec r_S|^3}$.
-- Field lines start on positive charges and end on negative charges. Where lines are **close together the field is strong**. Lines leave a conductor''s surface at right angles.
-```
+How can a charge push another one without touching it? Think of it in two steps. The first charge changes the space around it. Then the second charge feels the changed space at the point where it stands. This "changed space" is the **electric field**.
 
-```example Worked example 2: field of a point charge in vector form
+To measure it at a point, put a small positive test charge $q$ there and measure the force. A test charge twice as big would feel twice the force. So the force alone is not a fair measure of the place. **Force per coulomb** is:
+
+$$\vec E = \frac{\vec F}{q}$$
+
+Its unit is N/C, which is the same as V/m (lesson 5 shows why). For a point charge $Q$, put Coulomb''s law in and $q$ cancels:
+
+$$E = \frac{Q}{4\pi\varepsilon_0r^2}$$
+
+It points away from a positive charge and towards a negative one, since the test charge is positive.
+
+**The form you really use.** The direction is the unit vector from the charge to the point, $\vec R/|\vec R|$. So
+
+$$\vec E = \frac{Q}{4\pi\varepsilon_0|\vec R|^2}\cdot\frac{\vec R}{|\vec R|} = \frac{Q\,\vec R}{4\pi\varepsilon_0|\vec R|^3}$$
+
+The cube looks strange, but one of its three powers only turns $\vec R$ into a unit vector. The law is still $1/R^2$.
+
+**Field lines** are drawn so that $\vec E$ runs along them. They begin on positive and end on negative charges. Near a charge they are crowded, far away they spread out. So crowded lines mean a **strong** field.
+
+![Field lines of a plus and a minus charge, and of two equal plus charges with a zero-field point in the middle](fig:em1-lines)
+
+```example Worked example 3: field of a point charge in vector form
 A charge of $+1\ \mu$C sits at $(-1, 1, 1)$ m. Find $\vec E$ at $(1, 1, 0)$.
 :::given $\given{Q = 10^{-6}\ \text{C at } (-1, 1, 1)},\ \given{P(1, 1, 0)}$
 :::find $\vec E$
 :::idea Draw the arrow from the charge to the point. Its length gives the strength, its direction the direction.
-:::step Vector from the charge to P.
-$\vec R = (1 - (-1))\vec a_x + (1 - 1)\vec a_y + (0 - 1)\vec a_z = 2\vec a_x - \vec a_z$
-:::step Its length.
+:::step Arrow from the charge to P (end minus start).
+$\vec R = (1 - (-1))\vec a_x + (1 - 1)\vec a_y + (0 - 1)\vec a_z$
+$= 2\vec a_x - \vec a_z$
+:::step Its length, and the cube.
 $|\vec R| = \sqrt{4 + 1} = \sqrt 5$
-:::step Put into $\vec E = \dfrac{Q\vec R}{4\pi\varepsilon_0|\vec R|^3}$; $|\vec R|^3 = 5\sqrt 5$.
-$\vec E = \dfrac{10^{-6}(2\vec a_x - \vec a_z)}{4\pi\varepsilon_0 \times 5\sqrt 5}$
-:::answer $\ans{\vec E = \dfrac{10^{-6}}{20\sqrt 5\,\pi\varepsilon_0}(2\vec a_x - \vec a_z)\ \text{V/m}}$
+$|\vec R|^3 = 5\sqrt5 = 11.18$
+:::step $kQ$.
+$9\times10^9\times10^{-6} = 9000$
+:::step $\vec E = kQ\vec R/|\vec R|^3$.
+$\dfrac{9000}{11.18}(2\vec a_x - \vec a_z) = 805(2\vec a_x - \vec a_z)$
+:::answer $\ans{\vec E = 1610\,\vec a_x - 805\,\vec a_z\ \text{V/m}}$
+Check the size: $kQ/R^2 = 9000/5 = 1800$, and $805\sqrt5 = 1800$.
 :::remember **E = kQ·R/|R|³. The cube, as R is not yet a unit vector.**
 ```
 
-```example Worked example 3: where is the field zero?
+```example Worked example 4: where is the field zero?
 Charges $-5Q$ and $+2Q$ are 50 cm apart. Where on the line through them is the field zero?
 :::given $\given{-5Q},\ \given{+2Q},\ \given{d = 0.5\ \text{m}}$
 :::find the zero-field point
-:::idea Between plus and minus both fields point the same way. Outside they oppose, and the zero lies near the weaker charge, so that nearness makes up for size.
-:::step Between unlike charges the two fields point the same way (towards $-5Q$), so they cannot cancel there.
-not between them
-:::step Outside, the point must be nearer the **smaller** charge, so that its field can match the larger charge''s field.
-beyond $+2Q$
-:::step Let the point be $x$ beyond $+2Q$: $\dfrac{5}{(0.5 + x)^2} = \dfrac{2}{x^2}$.
-$\sqrt{5}\,x = \sqrt{2}\,(0.5 + x) \Rightarrow x = \dfrac{0.707}{2.236 - 1.414} \approx 0.86$ m
-:::answer $\ans{\text{about 0.86 m beyond the } +2Q \text{ charge}}$
-Rule: for unlike charges the zero is outside, on the side of the smaller charge; for like charges it is between them, nearer the smaller one.
-:::remember **Unlike: outside, beside the smaller. Like: between.**
+:::idea First ask WHERE it can be, then calculate. The two fields must point against each other and be equal in size.
+:::step Between unlike charges both fields point towards $-5Q$. They help each other.
+no zero between them
+:::step Outside they oppose. The weak charge can match the strong one only if we stand nearer to the weak one.
+the point is $x$ beyond $+2Q$
+:::step Set the sizes equal.
+$\dfrac{2}{x^2} = \dfrac{5}{(x + 0.5)^2}$
+:::step Take the square root of both sides.
+$\dfrac{x + 0.5}{x} = \sqrt{2.5} = 1.581$
+:::step Solve.
+$1 + \dfrac{0.5}{x} = 1.581$, so $x = \dfrac{0.5}{0.581} = 0.86$ m
+:::answer $\ans{\text{0.86 m beyond the } +2Q \text{ charge}}$
+:::remember **Unlike: outside, beside the weaker. Like: between, nearer the weaker.**
+```
+
+```example Worked example 5: zero field from three charges (GATE 2024)
+Charges $Q$ at $(-1, 0, 0)$, $Q$ at $(1, 0, 0)$ and $\alpha Q$ at $(0, -1, 0)$. Find $\alpha$ so that $\vec E = 0$ at $(0, 0.5, 0)$.
+:::given $\given{Q, Q, \alpha Q}$, point $\given{(0, 0.5, 0)}$
+:::find $\alpha$
+:::idea The two equal charges are mirror images. Sideways they cancel, upwards they add. The third must pull down by the same amount.
+:::step Distance from each $Q$ to the point.
+$\sqrt{1^2 + 0.5^2} = \sqrt{1.25} = 1.118$
+:::step Upward part of one field: (size) × (0.5 ÷ distance).
+$\dfrac{kQ}{1.25}\times\dfrac{0.5}{1.118} = 0.358\,kQ$
+:::step Two of them.
+$0.716\,kQ$ upwards
+:::step The charge $\alpha Q$ is 1.5 m below.
+$\dfrac{k\alpha Q}{1.5^2} = 0.444\,\alpha\,kQ$ upwards
+:::step The sum is zero.
+$0.716 + 0.444\alpha = 0$
+:::answer $\ans{\alpha = -1.61}$. Negative, as it must pull the test charge down.
+:::remember **Use symmetry first. Then only one direction is left.**
 ```
 
 ## Fields of standard charge shapes
 
+Real charge does not sit in points. It is spread along a wire, over a plate, round a ring. But Coulomb''s law speaks only of points. The way out is always the same: **cut the shape into tiny pieces, treat each piece as a point, and add up**. Before adding, use symmetry to throw away the parts that cancel.
+
+Three names for how charge is spread: $\rho_L$ (C/m) along a line, $\rho_s$ (C/m²) over a surface, $\rho_v$ (C/m³) in a volume.
+
+### The ring
+
+A ring of radius $a$ carries charge $Q$. Find the field on its axis, at height $h$.
+
+![Each piece of the ring gives a slanting field; the sideways parts cancel, the parts along the axis add](fig:em1-ring)
+
+1. Every piece $dQ$ is at the same distance $s = \sqrt{a^2 + h^2}$. So each gives a field of size $k\,dQ/s^2$, slanting outwards.
+2. The piece exactly opposite slants the other way. The sideways parts cancel. Only the part along the axis stays: size × $\cos\alpha$, with $\cos\alpha = h/s$.
+3. $h$ and $s$ are the same for all pieces, so adding only means replacing $dQ$ by $Q$:
+
+$$E = \frac{kQ}{s^2}\cdot\frac hs = \frac{Qh}{4\pi\varepsilon_0(a^2 + h^2)^{3/2}}$$
+
+**Read the formula.** At the centre $h = 0$ and $E = 0$: all pulls cancel in pairs. So a charge kept at the centre feels **no force** (GATE 2026). Very far away, $h$ is much larger than $a$, and $E \to kQ/h^2$: from far off the ring looks like a point. In between the field has a maximum.
+
+```example Worked example 6: where is the ring''s field strongest?
+On the axis of a ring of radius $a$, at which height is $E$ largest?
+:::given $\given{E = \dfrac{kQh}{(a^2 + h^2)^{3/2}}}$
+:::find $h$ for the largest $E$
+:::idea It is zero at the centre and zero far away, so it must have a top in between. At a top the slope is zero.
+:::step Slope of the top part × bottom = top × slope of the bottom.
+$(a^2 + h^2)^{3/2} = h\times\tfrac32(a^2 + h^2)^{1/2}\times2h$
+:::step Divide both sides by $(a^2 + h^2)^{1/2}$.
+$a^2 + h^2 = 3h^2$
+:::step Solve.
+$h^2 = \dfrac{a^2}{2}$
+:::answer $\ans{h = a/\sqrt2 \approx 0.71a}$
+:::remember **Zero in the centre, top at a/√2, then like a point.**
+```
+
+### The infinite line
+
+A long straight wire carries $\rho_L$ C/m. Find the field at distance $r$.
+
+![A long charged wire: a piece at distance z along it, seen at the angle α](fig:em1-line-charge)
+
+1. A piece $dz$ at distance $z$ along the wire has charge $\rho_Ldz$ and lies at distance $s = \sqrt{r^2 + z^2}$.
+2. For each piece above there is one below, so the parts along the wire cancel. The part straight away from the wire stays: $dE = \dfrac{k\rho_Ldz}{s^2}\cos\alpha$.
+3. Use the angle $\alpha$ as the variable. From the triangle, $z = r\tan\alpha$, so $dz = \dfrac{r\,d\alpha}{\cos^2\alpha}$, and $s = \dfrac{r}{\cos\alpha}$.
+4. Put these in, and nearly everything cancels:
+
+$$dE = k\rho_L\cdot\frac{r\,d\alpha}{\cos^2\alpha}\cdot\frac{\cos^2\alpha}{r^2}\cdot\cos\alpha = \frac{k\rho_L}{r}\cos\alpha\,d\alpha$$
+
+5. An endless wire is seen from $-90°$ to $+90°$. The sum of $\cos\alpha\,d\alpha$ between them is $\sin90° - \sin(-90°) = 2$. So
+
+$$E = \frac{2k\rho_L}{r} = \frac{\rho_L}{2\pi\varepsilon_0r}$$
+
+**Why only $1/r$ and not $1/r^2$?** When you step back from a wire, each piece gets weaker as $1/r^2$, but **more of the wire** comes into good view. That gives back one power of $r$.
+
+### The disc and the infinite sheet
+
+A flat disc is a set of rings, one inside the other. A ring of radius $a$ and width $da$ has area $2\pi a\,da$ and charge $\rho_s2\pi a\,da$. Put it into the ring formula and add from 0 to the disc''s radius $b$:
+
+$$E = \int_0^b\frac{\rho_s2\pi a\,h\,da}{4\pi\varepsilon_0(a^2 + h^2)^{3/2}} = \frac{\rho_sh}{2\varepsilon_0}\int_0^b\frac{a\,da}{(a^2 + h^2)^{3/2}} = \frac{\rho_s}{2\varepsilon_0}\left(1 - \frac{h}{\sqrt{b^2 + h^2}}\right)$$
+
+Now make the disc endless, $b\to\infty$. The second part dies, and
+
+$$E = \frac{\rho_s}{2\varepsilon_0}$$
+
+The distance has gone! **Why?** Stand close and you see little of the sheet, but near. Step back and each piece is weaker as $1/h^2$, but the part that you look at squarely has grown as $h^2$. The two balance exactly.
+
+**Two sheets, one plus and one minus.** Between them both fields point from plus to minus, and add: $\rho_s/\varepsilon_0$. Outside they point against each other and cancel: 0. This is the parallel-plate capacitor.
+
+![Two charged sheets: between them the fields add, outside they cancel](fig:em1-plates)
+
 ```formula
-| Charge shape | Field $E$ | Depends on distance as |
+| Charge shape | Field $E$ | Changes as |
 |---|---|---|
-| Point charge $Q$ | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ | $1/r^2$ |
-| Infinite line charge $\rho_L$ (C/m) | $\dfrac{\rho_L}{2\pi\varepsilon_0 r}$ | $1/r$ |
-| Infinite sheet $\rho_s$ (C/m²) | $\dfrac{\rho_s}{2\varepsilon_0}$ | does not depend on distance |
-| Ring of charge $Q$, radius $a$, on its axis at height $h$ | $\dfrac{Qh}{4\pi\varepsilon_0(a^2 + h^2)^{3/2}}$ | zero at the centre ($h = 0$) |
-| Parallel plates (charges $\pm\rho_s$) | $\dfrac{\rho_s}{\varepsilon_0}$ between, zero outside | uniform |
+| Point $Q$ | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ | $1/r^2$ |
+| Endless line $\rho_L$ | $\dfrac{\rho_L}{2\pi\varepsilon_0 r}$ | $1/r$ |
+| Endless sheet $\rho_s$ | $\dfrac{\rho_s}{2\varepsilon_0}$ | not at all |
+| Ring $Q$, radius $a$, on the axis at $h$ | $\dfrac{Qh}{4\pi\varepsilon_0(a^2 + h^2)^{3/2}}$ | zero at the centre |
+| Disc $\rho_s$, radius $b$, on the axis at $h$ | $\dfrac{\rho_s}{2\varepsilon_0}\left(1 - \dfrac{h}{\sqrt{b^2 + h^2}}\right)$ | near: sheet, far: point |
+| Two plates $\pm\rho_s$ | $\dfrac{\rho_s}{\varepsilon_0}$ between, 0 outside | uniform |
 ```
 
-```remember
-- At the **centre of a uniform ring** the pulls from opposite sides cancel: the field (and the force on a charge placed there) is **zero**. The potential there is not zero: $V = \dfrac{Q}{4\pi\varepsilon_0 a}$.
-- Between parallel plates the field is uniform: $E = V/d$.
-- A **neutron** has no charge, so it feels no electric force. Between an electron and a proton the attraction is the same size on both, but the electron is about 1836 times lighter, so it accelerates much faster.
-```
+See the pattern: a point, a line, a plane. Each step spreads the charge over one more direction and takes away one power of $r$.
 
-```example Worked example 4: zero field from three charges
-Charges $Q$ at $(-1, 0, 0)$, $Q$ at $(1, 0, 0)$ and $\alpha Q$ at $(0, -1, 0)$. Find $\alpha$ so that $\vec E = 0$ at $(0, 0.5, 0)$.
-:::given $\given{Q, Q, \alpha Q}$, point $\given{(0, 0.5, 0)}$
-:::find $\alpha$
-:::idea The two equal charges push up together; sideways they cancel. The third, farther off, must pull down just as much.
-:::step Each $Q$ is at distance $\sqrt{1 + 0.25} = \sqrt{1.25}$; their x-parts cancel and each y-part is $\dfrac{kQ \times 0.5}{(1.25)^{3/2}}$.
-$E_{y,\,\text{both}} = \dfrac{kQ}{(1.25)^{3/2}} = \dfrac{kQ}{1.398} = 0.716\,kQ$ (along $+y$)
-:::step The charge $\alpha Q$ is 1.5 m below the point; its field along $+y$ is
-$\dfrac{k\alpha Q}{1.5^2} = 0.444\,k\alpha Q$
-:::step Add and set to zero.
-$0.716 + 0.444\alpha = 0 \Rightarrow \alpha = -1.61$
-:::answer $\ans{\alpha \approx -1.6}$ (the third charge must be negative, to pull the field back down)
-:::remember **Symmetry first, then only one direction is left.**
+```example Worked example 7: a line and a sheet together
+An endless line with $\rho_L = 20$ nC/m lies along the $z$-axis, and an endless sheet with $\rho_s = 1$ nC/m² fills the plane $x = 5$ m. Find $\vec E$ at $(2, 0, 0)$.
+:::given $\given{\rho_L = 20\ \text{nC/m}},\ \given{\rho_s = 1\ \text{nC/m}^2}$
+:::find $\vec E$ at (2, 0, 0)
+:::idea Superposition: each one alone, then add with directions. Both are positive, so both push away from themselves.
+:::step Line: $E = \dfrac{\rho_L}{2\pi\varepsilon_0r} = \dfrac{2k\rho_L}{r}$ at $r = 2$ m.
+$\dfrac{2\times9\times10^9\times20\times10^{-9}}{2} = 180$ V/m, along $+x$
+:::step Sheet: $E = \dfrac{\rho_s}{2\varepsilon_0}$, the same at any distance.
+$\dfrac{10^{-9}}{2\times8.854\times10^{-12}} = 56.5$ V/m
+:::step The point is on the left of the sheet, so the sheet pushes it left.
+along $-x$
+:::step Add.
+$180 - 56.5 = 123.5$
+:::answer $\ans{\vec E = 123.5\,\vec a_x\ \text{V/m}}$
+:::remember **Write each direction in words before you add.** The 3 m to the sheet was a trap: not needed.
 ```
 
 ```watchout
-- The field of a positive charge points **away** from it; at a point between two equal positive charges the fields cancel.
-- Closely spaced field lines mean a **strong** field, not a weak one.
-- Line charge: $1/r$; point charge: $1/r^2$; infinite sheet: no change with distance.
+- Crowded field lines mean a **strong** field, not a weak one.
+- $2k = \dfrac{1}{2\pi\varepsilon_0} = 18\times10^9$. For a line use $2k$, for a point $k$.
+- The field in the centre of a ring is zero, but its potential there is not (lesson 5).
 ```
+
+## The reason behind each result
+
+- **$1/r^2$ and $4\pi$:** the influence of a point spreads over a ball of area $4\pi r^2$.
+- **The cube in the vector form:** one power only makes $\vec R$ a unit vector.
+- **Ring:** all pieces at the same distance; the sideways parts cancel.
+- **Line $1/r$:** pieces get weaker, but more of the wire comes into view.
+- **Sheet constant:** the seen area grows as fast as each piece weakens.
 
 ## How the exam asks it
 
-- $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$; $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$; $\varepsilon$ in F/m.
-- $\vec E = \vec F/q$ in V/m; add fields of many charges as vectors.
-- Point $1/r^2$, line $1/r$, sheet constant, ring centre zero.
-- Forces inside a group of charges add to zero.
+### What APSC asks
+<!-- exam: apsc -->
+
+- Double the distance, one fourth of the force. Unit of $\varepsilon$: F/m. $k = 9\times10^9$.
+- The force in a material is $1/\varepsilon_r$ of that in air.
+- Point $1/r^2$, line $1/r$, sheet constant. Unit pole: $\dfrac{1}{4\pi\mu_0}$ N.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Find one charge so that the field at a given point is zero (2024).
+- Force on a charge in the centre of a ring: zero (2026).
+- What moves first when charges are let go (2017).
 
 **Typical GATE-style question:** If the distance between two point charges is doubled, the force between them becomes (A) double (B) half (C) one-fourth (D) four times. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss'), 1, 'Electric flux and Gauss''s law', '## Electric flux and flux density
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field') AND cs.slug = 'main'), 'em1-lines', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 260">
+<polyline points="110.8,122.9 113.7,122.3 116.7,121.8 119.6,121.2 122.6,120.7 125.5,120.2 128.5,119.6 131.5,119.2 134.4,118.7 137.4,118.3 140.4,117.9 143.3,117.5 146.3,117.2 149.3,116.9 152.3,116.7 155.3,116.5 158.3,116.4 161.3,116.4 164.3,116.4 167.3,116.5 170.3,116.7 173.3,116.9 176.3,117.2 179.3,117.5 182.2,117.9 185.2,118.3 188.2,118.7 191.1,119.2 194.1,119.7 197.0,120.3 200.0,120.8 202.9,121.4 205.9,122.0 208.8,122.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="161.3,116.4 152.4,120.6 152.3,112.5" fill="#e5484d"/>
+<polyline points="108.3,117.8 110.6,115.8 112.9,113.9 115.2,112.0 117.5,110.1 119.9,108.2 122.2,106.4 124.6,104.6 127.1,102.9 129.6,101.2 132.2,99.6 134.7,98.1 137.4,96.7 140.1,95.5 142.9,94.3 145.7,93.3 148.6,92.4 151.5,91.7 154.4,91.1 157.4,90.8 160.4,90.6 163.4,90.6 166.4,90.9 169.4,91.3 172.3,91.9 175.2,92.6 178.1,93.6 180.8,94.7 183.6,95.9 186.3,97.3 188.9,98.8 191.4,100.3 193.9,102.0 196.3,103.8 198.7,105.6 201.1,107.5 203.4,109.4 205.6,111.4 207.8,113.4 210.1,115.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="160.4,90.6 151.6,95.2 151.2,87.1" fill="#e5484d"/>
+<polyline points="103.6,114.6 104.6,111.8 105.6,109.0 106.7,106.1 107.7,103.3 108.9,100.6 110.0,97.8 111.2,95.1 112.5,92.3 113.8,89.6 115.2,87.0 116.7,84.4 118.3,81.8 119.9,79.3 121.7,76.9 123.5,74.5 125.4,72.2 127.4,69.9 129.5,67.8 131.7,65.8 134.1,63.9 136.5,62.1 139.0,60.5 141.6,59.0 144.3,57.7 147.1,56.6 150.0,55.7 152.9,54.9 155.8,54.4 158.8,54.1 161.8,54.0 164.8,54.1 167.8,54.5 170.7,55.1 173.6,55.8 176.5,56.8 179.2,58.0 181.9,59.4 184.5,60.9 187.0,62.6 189.3,64.4 191.6,66.4 193.8,68.4 195.8,70.6 197.8,72.9 199.6,75.3 201.4,77.7 203.0,80.2 204.6,82.8 206.0,85.4 207.4,88.1 208.7,90.8 209.9,93.5 211.1,96.3 212.2,99.1 213.2,101.9 214.2,104.7 215.1,107.6 216.0,110.4 216.8,113.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="155.8,54.4 147.7,60.0 146.2,52.0" fill="#e5484d"/>
+<polyline points="97.9,114.2 97.4,111.3 96.8,108.3 96.3,105.3 95.8,102.4 95.4,99.4 95.0,96.4 94.6,93.5 94.2,90.5 94.0,87.5 93.7,84.5 93.5,81.5 93.4,78.5 93.3,75.5 93.3,72.5 93.3,69.5 93.4,66.5 93.5,63.5 93.8,60.5 94.1,57.6 94.4,54.6 94.9,51.6 95.4,48.7 96.0,45.7 96.7,42.8 97.4,39.9 98.3,37.0 99.2,34.2 100.2,31.3 101.3,28.5 102.5,25.8 103.8,23.1 105.1,20.4 106.6,17.8 108.1,15.2" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="93.5,63.5 97.1,72.7 89.0,72.3" fill="#e5484d"/>
+<polyline points="92.8,116.7 90.8,114.4 88.9,112.1 86.9,109.8 85.0,107.5 83.1,105.2 81.2,102.9 79.3,100.6 77.5,98.2 75.6,95.8 73.8,93.5 72.0,91.1 70.2,88.6 68.5,86.2 66.8,83.8 65.0,81.3 63.4,78.8 61.7,76.3 60.1,73.8 58.5,71.3 56.9,68.7 55.3,66.2 53.8,63.6 52.3,61.0 50.8,58.4 49.4,55.7 47.9,53.1 46.5,50.4 45.2,47.8 43.9,45.1 42.6,42.4 41.3,39.7 40.1,36.9 38.8,34.2 37.7,31.4 36.5,28.6 35.4,25.9 34.3,23.1 33.3,20.2 32.3,17.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="56.9,68.7 65.1,74.2 58.2,78.5" fill="#e5484d"/>
+<polyline points="89.6,121.4 86.8,120.4 83.9,119.4 81.1,118.5 78.3,117.5 75.4,116.5 72.6,115.4 69.8,114.4 67.0,113.4 64.2,112.4 61.4,111.3 58.5,110.3 55.7,109.2 52.9,108.1 50.1,107.1 47.3,106.0 44.5,104.9 41.8,103.8 39.0,102.7 36.2,101.5 33.4,100.4 30.6,99.3 27.9,98.1 25.1,97.0 22.3,95.8 19.6,94.6 16.8,93.4 14.1,92.2 11.3,91.0 8.6,89.8 5.8,88.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="47.3,106.0 57.2,105.5 54.3,113.0" fill="#e5484d"/>
+<polyline points="89.2,127.1 86.3,127.7 83.3,128.3 80.4,128.8 77.4,129.4 74.5,130.0 71.5,130.6 68.6,131.2 65.7,131.8 62.7,132.4 59.8,133.0 56.9,133.6 53.9,134.3 51.0,134.9 48.1,135.5 45.1,136.2 42.2,136.8 39.3,137.5 36.3,138.1 33.4,138.8 30.5,139.4 27.6,140.1 24.6,140.8 21.7,141.5 18.8,142.2 15.9,142.8 13.0,143.5 10.0,144.2 7.1,145.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="48.1,135.5 56.0,129.7 57.7,137.6" fill="#e5484d"/>
+<polyline points="91.7,132.2 89.4,134.2 87.2,136.2 85.0,138.2 82.7,140.2 80.5,142.2 78.3,144.2 76.1,146.3 73.9,148.3 71.7,150.4 69.6,152.5 67.4,154.6 65.3,156.7 63.2,158.8 61.1,161.0 59.0,163.1 57.0,165.3 54.9,167.5 52.9,169.7 50.9,171.9 48.9,174.2 46.9,176.4 44.9,178.7 43.0,181.0 41.1,183.3 39.2,185.6 37.3,188.0 35.4,190.3 33.6,192.7 31.8,195.1 30.0,197.5 28.2,199.9 26.4,202.3 24.7,204.8 23.0,207.2 21.3,209.7 19.6,212.2 18.0,214.7 16.3,217.2 14.7,219.7 13.1,222.3 11.6,224.8 10.0,227.4 8.5,230.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="44.9,178.7 47.7,169.2 53.9,174.5" fill="#e5484d"/>
+<polyline points="96.4,135.4 95.5,138.2 94.5,141.1 93.6,143.9 92.7,146.8 91.8,149.7 91.0,152.6 90.2,155.5 89.4,158.3 88.7,161.3 88.0,164.2 87.3,167.1 86.7,170.0 86.1,173.0 85.6,175.9 85.2,178.9 84.7,181.9 84.4,184.9 84.1,187.8 83.8,190.8 83.6,193.8 83.5,196.8 83.4,199.8 83.4,202.8 83.4,205.8 83.5,208.8 83.7,211.8 84.0,214.8 84.3,217.8 84.7,220.8 85.1,223.7 85.6,226.7 86.2,229.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="84.7,181.9 82.0,172.4 90.0,173.5" fill="#e5484d"/>
+<polyline points="102.1,135.8 102.7,138.7 103.3,141.7 104.0,144.6 104.6,147.5 105.4,150.4 106.1,153.3 106.9,156.2 107.8,159.1 108.7,162.0 109.7,164.8 110.8,167.6 111.9,170.4 113.1,173.1 114.4,175.8 115.8,178.5 117.3,181.1 118.9,183.6 120.5,186.1 122.3,188.5 124.2,190.9 126.2,193.1 128.3,195.3 130.5,197.3 132.8,199.3 135.2,201.1 137.7,202.7 140.3,204.2 142.9,205.6 145.7,206.8 148.5,207.7 151.4,208.6 154.4,209.2 157.3,209.6 160.3,209.7 163.3,209.7 166.3,209.5 169.3,209.0 172.2,208.4 175.1,207.5 177.9,206.5 180.6,205.3 183.3,203.9 185.9,202.3 188.3,200.6 190.7,198.8 192.9,196.8 195.1,194.7 197.1,192.5 199.0,190.2 200.9,187.8 202.6,185.3 204.2,182.8 205.7,180.2 207.1,177.5 208.4,174.8 209.6,172.1 210.7,169.3 211.7,166.5 212.7,163.6 213.6,160.8 214.4,157.9 215.1,155.0 215.8,152.0 216.4,149.1 217.0,146.2 217.5,143.2 218.0,140.2 218.4,137.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="142.9,205.6 133.1,205.2 136.7,197.9" fill="#e5484d"/>
+<polyline points="107.2,133.3 109.2,135.6 111.2,137.8 113.2,140.0 115.3,142.2 117.3,144.4 119.5,146.5 121.6,148.6 123.8,150.6 126.1,152.6 128.4,154.5 130.8,156.3 133.2,158.1 135.7,159.7 138.3,161.2 141.0,162.6 143.7,163.8 146.5,164.9 149.4,165.8 152.3,166.6 155.2,167.1 158.2,167.5 161.2,167.6 164.2,167.5 167.2,167.2 170.1,166.7 173.1,166.0 175.9,165.1 178.7,164.0 181.5,162.8 184.1,161.4 186.7,159.8 189.2,158.2 191.6,156.4 193.9,154.5 196.2,152.6 198.4,150.5 200.6,148.4 202.6,146.3 204.7,144.1 206.7,141.8 208.6,139.5 210.5,137.2 212.4,134.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="161.2,167.6 152.0,171.2 152.4,163.2" fill="#e5484d"/>
+<polyline points="110.4,128.6 113.2,129.5 116.1,130.5 118.9,131.4 121.8,132.4 124.6,133.3 127.5,134.2 130.4,135.0 133.3,135.8 136.2,136.6 139.1,137.3 142.0,137.9 145.0,138.5 147.9,138.9 150.9,139.4 153.9,139.7 156.9,139.9 159.9,140.0 162.9,140.0 165.9,139.9 168.9,139.7 171.9,139.4 174.8,139.0 177.8,138.5 180.7,137.9 183.7,137.2 186.6,136.5 189.5,135.7 192.3,134.9 195.2,134.0 198.1,133.0 200.9,132.1 203.7,131.1 206.6,130.0 209.4,129.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="159.9,140.0 150.7,143.7 151.0,135.6" fill="#e5484d"/>
+<circle cx="100.0" cy="125.0" r="10" fill="#e5484d"/><text x="100.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="220.0" cy="125.0" r="10" fill="#2f6bff"/><text x="220.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<text x="160.0" y="246.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">plus and minus: lines run across</text>
+<polyline points="440.8,122.9 443.7,122.3 446.7,121.7 449.6,121.1 452.6,120.5 455.5,119.9 458.4,119.3 461.3,118.6 464.3,117.9 467.2,117.1 470.0,116.2 472.9,115.3 475.7,114.2 478.4,112.9 480.9,111.3 483.1,109.3 484.9,106.9 486.2,104.2 487.1,101.3 487.7,98.3 488.1,95.4 488.3,92.4 488.5,89.4 488.7,86.4 488.8,83.4 488.9,80.4 489.0,77.4 489.0,74.4 489.1,71.4 489.1,68.4 489.1,65.4 489.1,62.4 489.2,59.4 489.2,56.4 489.2,53.4 489.2,50.4 489.2,47.4 489.2,44.4 489.2,41.4 489.2,38.4 489.2,35.4 489.2,32.4 489.2,29.4 489.2,26.4 489.2,23.4 489.2,20.4 489.2,17.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="488.7,86.4 492.3,95.6 484.2,95.2" fill="#e5484d"/>
+<polyline points="438.3,117.8 440.6,115.8 442.8,113.8 445.0,111.8 447.2,109.7 449.4,107.7 451.5,105.5 453.6,103.4 455.6,101.2 457.5,98.9 459.4,96.5 461.1,94.1 462.8,91.6 464.3,89.0 465.6,86.3 466.9,83.6 467.9,80.8 468.9,77.9 469.7,75.0 470.3,72.1 470.9,69.1 471.4,66.2 471.7,63.2 472.0,60.2 472.3,57.2 472.5,54.2 472.6,51.2 472.7,48.2 472.8,45.2 472.8,42.2 472.8,39.2 472.7,36.2 472.7,33.2 472.6,30.2 472.5,27.2 472.4,24.2 472.3,21.2 472.1,18.2 472.0,15.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="470.3,72.1 472.3,81.8 464.4,80.0" fill="#e5484d"/>
+<polyline points="433.6,114.6 434.5,111.8 435.5,108.9 436.4,106.0 437.2,103.2 438.1,100.3 438.9,97.4 439.6,94.5 440.3,91.6 440.9,88.6 441.4,85.7 441.9,82.7 442.3,79.7 442.6,76.8 442.9,73.8 443.1,70.8 443.2,67.8 443.2,64.8 443.2,61.8 443.1,58.8 443.0,55.8 442.8,52.8 442.6,49.8 442.3,46.8 442.0,43.8 441.6,40.8 441.2,37.9 440.7,34.9 440.3,31.9 439.8,29.0 439.3,26.0 438.7,23.1 438.1,20.1 437.5,17.2" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="443.2,64.8 447.1,73.8 439.0,73.7" fill="#e5484d"/>
+<polyline points="427.9,114.2 427.3,111.3 426.7,108.3 426.1,105.4 425.4,102.5 424.7,99.5 424.0,96.6 423.2,93.7 422.4,90.8 421.6,88.0 420.8,85.1 419.9,82.2 418.9,79.4 418.0,76.5 417.0,73.7 415.9,70.9 414.9,68.1 413.8,65.3 412.6,62.5 411.5,59.7 410.3,57.0 409.1,54.2 407.8,51.5 406.6,48.8 405.3,46.1 404.0,43.4 402.7,40.7 401.3,38.0 400.0,35.3 398.6,32.7 397.2,30.0 395.8,27.4 394.3,24.7 392.9,22.1 391.4,19.5 390.0,16.8" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="412.6,62.5 419.8,69.3 412.3,72.4" fill="#e5484d"/>
+<polyline points="422.8,116.7 420.8,114.4 418.8,112.2 416.8,110.0 414.8,107.7 412.8,105.5 410.7,103.3 408.7,101.1 406.6,98.9 404.6,96.8 402.5,94.6 400.4,92.5 398.2,90.4 396.1,88.3 394.0,86.2 391.8,84.1 389.6,82.0 387.5,79.9 385.3,77.9 383.1,75.9 380.8,73.8 378.6,71.8 376.4,69.8 374.2,67.8 371.9,65.8 369.6,63.9 367.4,61.9 365.1,59.9 362.8,58.0 360.5,56.0 358.2,54.1 355.9,52.2 353.6,50.3 351.3,48.4 349.0,46.5 346.7,44.6 344.4,42.7 342.0,40.8 339.7,38.9 337.4,37.0 335.0,35.1" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="380.8,73.8 390.2,76.9 384.8,82.9" fill="#e5484d"/>
+<polyline points="419.6,121.4 416.8,120.4 413.9,119.5 411.1,118.5 408.2,117.6 405.4,116.6 402.5,115.7 399.7,114.7 396.8,113.8 394.0,112.9 391.1,112.0 388.3,111.0 385.4,110.1 382.6,109.2 379.7,108.3 376.8,107.5 374.0,106.6 371.1,105.7 368.2,104.8 365.3,104.0 362.5,103.1 359.6,102.3 356.7,101.4 353.8,100.6 351.0,99.7 348.1,98.9 345.2,98.0 342.3,97.2 339.4,96.4 336.5,95.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="376.8,107.5 386.6,106.3 384.2,114.0" fill="#e5484d"/>
+<polyline points="419.2,127.1 416.3,127.7 413.3,128.2 410.4,128.8 407.4,129.4 404.5,129.9 401.5,130.5 398.6,131.0 395.6,131.6 392.7,132.1 389.7,132.6 386.8,133.2 383.8,133.7 380.9,134.2 377.9,134.8 375.0,135.3 372.0,135.8 369.0,136.3 366.1,136.8 363.1,137.3 360.2,137.8 357.2,138.3 354.3,138.8 351.3,139.3 348.3,139.8 345.4,140.3 342.4,140.8 339.5,141.3 336.5,141.8" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="377.9,134.8 386.1,129.2 387.5,137.2" fill="#e5484d"/>
+<polyline points="421.7,132.2 419.4,134.2 417.1,136.1 414.9,138.1 412.6,140.0 410.3,141.9 407.9,143.8 405.6,145.7 403.3,147.6 400.9,149.5 398.6,151.4 396.2,153.2 393.9,155.0 391.5,156.9 389.1,158.7 386.7,160.5 384.3,162.3 381.9,164.1 379.5,165.8 377.0,167.6 374.6,169.3 372.1,171.1 369.7,172.8 367.2,174.5 364.8,176.2 362.3,178.0 359.8,179.6 357.4,181.3 354.9,183.0 352.4,184.7 349.9,186.4 347.4,188.0 344.9,189.7 342.4,191.3 339.9,193.0 337.4,194.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="379.5,165.8 384.3,157.2 389.1,163.8" fill="#e5484d"/>
+<polyline points="426.4,135.4 425.4,138.2 424.4,141.1 423.4,143.9 422.3,146.7 421.2,149.5 420.1,152.3 419.0,155.0 417.9,157.8 416.7,160.6 415.4,163.3 414.2,166.0 412.9,168.8 411.6,171.5 410.3,174.1 408.9,176.8 407.5,179.5 406.1,182.1 404.7,184.8 403.2,187.4 401.8,190.0 400.3,192.6 398.8,195.2 397.2,197.8 395.7,200.3 394.1,202.9 392.5,205.4 390.9,208.0 389.3,210.5 387.6,213.0 386.0,215.5 384.3,218.0 382.6,220.5 381.0,223.0 379.3,225.5 377.6,227.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="404.7,184.8 405.4,174.9 412.6,178.8" fill="#e5484d"/>
+<polyline points="432.1,135.8 432.6,138.7 433.2,141.7 433.7,144.7 434.1,147.6 434.6,150.6 434.9,153.6 435.3,156.5 435.6,159.5 435.8,162.5 436.0,165.5 436.1,168.5 436.1,171.5 436.1,174.5 436.0,177.5 435.9,180.5 435.7,183.5 435.5,186.5 435.2,189.5 434.8,192.5 434.4,195.4 434.0,198.4 433.5,201.4 433.0,204.3 432.4,207.3 431.8,210.2 431.2,213.1 430.5,216.1 429.9,219.0 429.2,221.9 428.4,224.8 427.7,227.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="435.7,183.5 432.2,174.3 440.3,174.8" fill="#e5484d"/>
+<polyline points="437.2,133.3 439.2,135.6 441.1,137.9 443.0,140.2 444.9,142.5 446.7,144.9 448.6,147.3 450.3,149.7 452.0,152.2 453.6,154.7 455.1,157.3 456.5,160.0 457.9,162.6 459.1,165.4 460.2,168.2 461.1,171.0 462.0,173.9 462.7,176.8 463.3,179.7 463.9,182.7 464.3,185.7 464.7,188.6 464.9,191.6 465.1,194.6 465.3,197.6 465.4,200.6 465.4,203.6 465.4,206.6 465.4,209.6 465.3,212.6 465.2,215.6 465.1,218.6 465.0,221.6 464.8,224.6 464.6,227.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="462.7,176.8 456.6,169.1 464.4,167.1" fill="#e5484d"/>
+<polyline points="440.4,128.6 443.2,129.6 446.1,130.6 448.9,131.6 451.7,132.6 454.5,133.7 457.3,134.8 460.1,135.9 462.8,137.1 465.5,138.4 468.2,139.7 470.8,141.3 473.3,142.9 475.6,144.8 477.8,146.9 479.7,149.2 481.2,151.8 482.5,154.5 483.4,157.4 484.2,160.3 484.8,163.2 485.2,166.2 485.6,169.2 485.9,172.2 486.1,175.1 486.3,178.1 486.4,181.1 486.5,184.1 486.6,187.1 486.7,190.1 486.7,193.1 486.8,196.1 486.8,199.1 486.8,202.1 486.8,205.1 486.9,208.1 486.9,211.1 486.9,214.1 486.8,217.1 486.8,220.1 486.8,223.1 486.8,226.1 486.8,229.1" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="485.2,166.2 479.9,157.9 487.9,156.7" fill="#e5484d"/>
+<polyline points="560.4,121.4 563.2,120.4 566.1,119.5 568.9,118.5 571.8,117.6 574.6,116.6 577.5,115.7 580.3,114.7 583.2,113.8 586.0,112.9 588.9,112.0 591.7,111.0 594.6,110.1 597.4,109.2 600.3,108.3 603.2,107.5 606.0,106.6 608.9,105.7 611.8,104.8 614.7,104.0 617.5,103.1 620.4,102.3 623.3,101.4 626.2,100.6 629.0,99.7 631.9,98.9 634.8,98.0 637.7,97.2 640.6,96.4 643.5,95.6 646.3,94.7 649.2,93.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="606.0,106.6 598.6,113.1 596.3,105.4" fill="#e5484d"/>
+<polyline points="557.2,116.7 559.2,114.4 561.2,112.2 563.2,110.0 565.2,107.7 567.2,105.5 569.3,103.3 571.3,101.1 573.4,98.9 575.4,96.8 577.5,94.6 579.6,92.5 581.8,90.4 583.9,88.3 586.0,86.2 588.2,84.1 590.4,82.0 592.5,79.9 594.7,77.9 596.9,75.9 599.2,73.8 601.4,71.8 603.6,69.8 605.8,67.8 608.1,65.8 610.4,63.9 612.6,61.9 614.9,59.9 617.2,58.0 619.5,56.0 621.8,54.1 624.1,52.2 626.4,50.3 628.7,48.4 631.0,46.5 633.3,44.6 635.6,42.7 638.0,40.8 640.3,38.9 642.6,37.0 645.0,35.1 647.3,33.3 649.7,31.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="601.4,71.8 597.4,80.9 592.0,74.9" fill="#e5484d"/>
+<polyline points="552.1,114.2 552.7,111.3 553.3,108.3 553.9,105.4 554.6,102.5 555.3,99.5 556.0,96.6 556.8,93.7 557.6,90.8 558.4,88.0 559.2,85.1 560.1,82.2 561.1,79.4 562.0,76.5 563.0,73.7 564.1,70.9 565.1,68.1 566.2,65.3 567.4,62.5 568.5,59.7 569.7,57.0 570.9,54.2 572.2,51.5 573.4,48.8 574.7,46.1 576.0,43.4 577.3,40.7 578.7,38.0 580.0,35.3 581.4,32.7 582.8,30.0 584.2,27.4 585.7,24.7 587.1,22.1 588.6,19.5 590.0,16.8" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="567.4,62.5 567.7,72.4 560.2,69.3" fill="#e5484d"/>
+<polyline points="546.4,114.6 545.5,111.8 544.5,108.9 543.6,106.0 542.8,103.2 541.9,100.3 541.1,97.4 540.4,94.5 539.7,91.6 539.1,88.6 538.6,85.7 538.1,82.7 537.7,79.7 537.4,76.8 537.1,73.8 536.9,70.8 536.8,67.8 536.8,64.8 536.8,61.8 536.9,58.8 537.0,55.8 537.2,52.8 537.4,49.8 537.7,46.8 538.0,43.8 538.4,40.8 538.8,37.9 539.3,34.9 539.7,31.9 540.2,29.0 540.7,26.0 541.3,23.1 541.9,20.1 542.5,17.2" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="536.8,64.8 541.0,73.7 532.9,73.8" fill="#e5484d"/>
+<polyline points="541.7,117.8 539.4,115.8 537.2,113.8 535.0,111.8 532.8,109.7 530.6,107.7 528.5,105.5 526.4,103.4 524.4,101.2 522.5,98.9 520.6,96.5 518.9,94.1 517.2,91.6 515.7,89.0 514.4,86.3 513.1,83.6 512.1,80.8 511.1,77.9 510.3,75.0 509.7,72.1 509.1,69.1 508.6,66.2 508.3,63.2 508.0,60.2 507.7,57.2 507.5,54.2 507.4,51.2 507.3,48.2 507.2,45.2 507.2,42.2 507.2,39.2 507.3,36.2 507.3,33.2 507.4,30.2 507.5,27.2 507.6,24.2 507.7,21.2 507.9,18.2 508.0,15.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="509.7,72.1 515.6,80.0 507.7,81.8" fill="#e5484d"/>
+<polyline points="539.2,122.9 536.3,122.3 533.3,121.7 530.4,121.1 527.4,120.5 524.5,119.9 521.6,119.3 518.7,118.6 515.7,117.9 512.8,117.1 510.0,116.2 507.1,115.3 504.3,114.2 501.6,112.9 499.1,111.3 496.9,109.3 495.1,106.9 493.8,104.2 492.9,101.3 492.3,98.3 491.9,95.4 491.7,92.4 491.5,89.4 491.3,86.4 491.2,83.4 491.1,80.4 491.0,77.4 491.0,74.4 490.9,71.4 490.9,68.4 490.9,65.4 490.9,62.4 490.8,59.4 490.8,56.4 490.8,53.4 490.8,50.4 490.8,47.4 490.8,44.4 490.8,41.4 490.8,38.4 490.8,35.4 490.8,32.4 490.8,29.4 490.8,26.4 490.8,23.4 490.8,20.4 490.8,17.4" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="491.3,86.4 495.8,95.2 487.7,95.6" fill="#e5484d"/>
+<polyline points="539.6,128.6 536.8,129.6 533.9,130.6 531.1,131.6 528.3,132.6 525.5,133.7 522.7,134.8 519.9,135.9 517.2,137.1 514.5,138.4 511.8,139.7 509.2,141.3 506.7,142.9 504.4,144.8 502.2,146.9 500.3,149.2 498.8,151.8 497.5,154.5 496.6,157.4 495.8,160.3 495.2,163.2 494.8,166.2 494.4,169.2 494.1,172.2 493.9,175.1 493.7,178.1 493.6,181.1 493.5,184.1 493.4,187.1 493.3,190.1 493.3,193.1 493.2,196.1 493.2,199.1 493.2,202.1 493.2,205.1 493.1,208.1 493.1,211.1 493.1,214.1 493.2,217.1 493.2,220.1 493.2,223.1 493.2,226.1 493.2,229.1" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="494.8,166.2 492.1,156.7 500.1,157.9" fill="#e5484d"/>
+<polyline points="542.8,133.3 540.8,135.6 538.9,137.9 537.0,140.2 535.1,142.5 533.3,144.9 531.4,147.3 529.7,149.7 528.0,152.2 526.4,154.7 524.9,157.3 523.5,160.0 522.1,162.6 520.9,165.4 519.8,168.2 518.9,171.0 518.0,173.9 517.3,176.8 516.7,179.7 516.1,182.7 515.7,185.7 515.3,188.6 515.1,191.6 514.9,194.6 514.7,197.6 514.6,200.6 514.6,203.6 514.6,206.6 514.6,209.6 514.7,212.6 514.8,215.6 514.9,218.6 515.0,221.6 515.2,224.6 515.4,227.6" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="517.3,176.8 515.6,167.1 523.4,169.1" fill="#e5484d"/>
+<polyline points="547.9,135.8 547.4,138.7 546.8,141.7 546.3,144.7 545.9,147.6 545.4,150.6 545.1,153.6 544.7,156.5 544.4,159.5 544.2,162.5 544.0,165.5 543.9,168.5 543.9,171.5 543.9,174.5 544.0,177.5 544.1,180.5 544.3,183.5 544.5,186.5 544.8,189.5 545.2,192.5 545.6,195.4 546.0,198.4 546.5,201.4 547.0,204.3 547.6,207.3 548.2,210.2 548.8,213.1 549.5,216.1 550.1,219.0 550.8,221.9 551.6,224.8 552.3,227.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="544.3,183.5 539.7,174.8 547.8,174.3" fill="#e5484d"/>
+<polyline points="553.6,135.4 554.6,138.2 555.6,141.1 556.6,143.9 557.7,146.7 558.8,149.5 559.9,152.3 561.0,155.0 562.1,157.8 563.3,160.6 564.6,163.3 565.8,166.0 567.1,168.8 568.4,171.5 569.7,174.1 571.1,176.8 572.5,179.5 573.9,182.1 575.3,184.8 576.8,187.4 578.2,190.0 579.7,192.6 581.2,195.2 582.8,197.8 584.3,200.3 585.9,202.9 587.5,205.4 589.1,208.0 590.7,210.5 592.4,213.0 594.0,215.5 595.7,218.0 597.4,220.5 599.0,223.0 600.7,225.5 602.4,227.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="575.3,184.8 567.4,178.8 574.6,174.9" fill="#e5484d"/>
+<polyline points="558.3,132.2 560.6,134.2 562.9,136.1 565.1,138.1 567.4,140.0 569.7,141.9 572.1,143.8 574.4,145.7 576.7,147.6 579.1,149.5 581.4,151.4 583.8,153.2 586.1,155.0 588.5,156.9 590.9,158.7 593.3,160.5 595.7,162.3 598.1,164.1 600.5,165.8 603.0,167.6 605.4,169.3 607.9,171.1 610.3,172.8 612.8,174.5 615.2,176.2 617.7,178.0 620.2,179.6 622.6,181.3 625.1,183.0 627.6,184.7 630.1,186.4 632.6,188.0 635.1,189.7 637.6,191.3 640.1,193.0 642.6,194.6 645.2,196.2 647.7,197.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="603.0,167.6 593.3,165.6 598.1,159.0" fill="#e5484d"/>
+<polyline points="560.8,127.1 563.7,127.7 566.7,128.2 569.6,128.8 572.6,129.4 575.5,129.9 578.5,130.5 581.4,131.0 584.4,131.6 587.3,132.1 590.3,132.6 593.2,133.2 596.2,133.7 599.1,134.2 602.1,134.8 605.0,135.3 608.0,135.8 611.0,136.3 613.9,136.8 616.9,137.3 619.8,137.8 622.8,138.3 625.7,138.8 628.7,139.3 631.7,139.8 634.6,140.3 637.6,140.8 640.5,141.3 643.5,141.8 646.5,142.2 649.4,142.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="605.0,135.3 595.5,137.7 596.9,129.7" fill="#e5484d"/>
+<circle cx="430.0" cy="125.0" r="10" fill="#e5484d"/><text x="430.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="550.0" cy="125.0" r="10" fill="#e5484d"/><text x="550.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="490.0" cy="125.0" r="5" fill="#1f9d55"/>
+<text x="490.0" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">E = 0</text>
+<text x="490.0" y="246.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two plus charges: they push apart</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field') AND cs.slug = 'main'), 'em1-ring', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<ellipse cx="180.0" cy="205.0" rx="110.0" ry="28.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="3"/>
+<line x1="180.0" y1="205.0" x2="180.0" y2="20.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="70.0" cy="205.0" r="6" fill="#e5484d"/>
+<circle cx="290.0" cy="205.0" r="6" fill="#e5484d"/>
+<line x1="70.0" y1="205.0" x2="180.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="290.0" y1="205.0" x2="180.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="180.0" cy="75.0" r="3.5" fill="currentColor"/>
+<line x1="180.0" y1="75.0" x2="220.8" y2="27.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="226.0,21.0 223.6,29.4 218.1,24.8" fill="#e5484d"/>
+<line x1="180.0" y1="75.0" x2="139.2" y2="27.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="134.0,21.0 141.9,24.8 136.4,29.4" fill="#e5484d"/>
+<line x1="180.0" y1="75.0" x2="180.0" y2="14.0" stroke="#1f9d55" stroke-width="3"/><polygon points="180.0,6.0 183.6,14.0 176.4,14.0" fill="#1f9d55"/>
+<text x="192.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">P</text>
+<text x="60.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dQ</text>
+<text x="302.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dQ</text>
+<text x="125.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a</text>
+<line x1="180.0" y1="205.0" x2="70.0" y2="205.0" stroke="#2f6bff" stroke-width="1"/>
+<text x="170.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h</text>
+<text x="256.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s</text>
+<polyline points="180.0,127.0 180.9,127.0 181.8,127.0 182.7,126.9 183.6,126.9 184.5,126.8 185.4,126.7 186.3,126.6 187.2,126.5 188.1,126.4 189.0,126.2 189.9,126.0 190.8,125.9 191.7,125.7 192.6,125.5 193.5,125.2 194.3,125.0 195.2,124.7 196.1,124.5 196.9,124.2 197.8,123.9 198.6,123.5 199.5,123.2 200.3,122.9 201.2,122.5 202.0,122.1 202.8,121.7 203.6,121.3 204.4,120.9 205.2,120.5 206.0,120.0 206.8,119.6 207.6,119.1 208.3,118.6 209.1,118.1 209.8,117.6 210.6,117.1 211.3,116.5 212.0,116.0 212.7,115.4 213.4,114.8" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="203.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">α</text>
+<text x="340.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Each piece: k dQ / s², slanting.</text>
+<text x="340.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Sideways parts cancel in pairs.</text>
+<text x="340.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Along the axis: × cos α = h / s.</text>
+<text x="340.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Same s and α for every piece,</text><text x="340.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">so just put Q for dQ.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field') AND cs.slug = 'main'), 'em1-line-charge', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 270">
+<line x1="90.0" y1="15.0" x2="90.0" y2="255.0" stroke="#e5484d" stroke-width="5"/>
+<text x="74.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ρ<tspan dy="4" font-size="78%">L</tspan></text>
+<circle cx="290.0" cy="170.0" r="3.5" fill="currentColor"/>
+<text x="302.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="90.0" y1="170.0" x2="290.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="85.0" y="60.0" width="10.0" height="20.0" rx="0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.9" stroke-width="2"/>
+<text x="68.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">dz</text>
+<line x1="90.0" y1="70.0" x2="290.0" y2="170.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="50.0" y1="120.0" x2="50.0" y2="76.0" stroke="currentColor" stroke-width="1.2"/><polygon points="50.0,70.0 52.7,76.0 47.3,76.0" fill="currentColor"/><line x1="50.0" y1="120.0" x2="50.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/><polygon points="50.0,170.0 47.3,164.0 52.7,164.0" fill="currentColor"/>
+<text x="38.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z</text>
+<text x="190.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r</text>
+<text x="196.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s</text>
+<polyline points="230.0,170.0 230.0,169.3 230.0,168.6 230.0,167.9 230.1,167.2 230.1,166.5 230.1,165.8 230.2,165.1 230.3,164.4 230.3,163.7 230.4,162.9 230.5,162.2 230.6,161.5 230.7,160.8 230.8,160.1 230.9,159.5 231.1,158.8 231.2,158.1 231.3,157.4 231.5,156.7 231.7,156.0 231.8,155.3 232.0,154.6 232.2,153.9 232.4,153.3 232.6,152.6 232.8,151.9 233.0,151.2 233.2,150.6 233.5,149.9 233.7,149.2 234.0,148.6 234.2,147.9 234.5,147.3 234.7,146.6 235.0,146.0 235.3,145.3 235.6,144.7 235.9,144.0 236.2,143.4 236.5,142.8" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="218.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">α</text>
+<line x1="290.0" y1="170.0" x2="342.8" y2="196.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="350.0,200.0 341.2,199.6 344.5,193.2" fill="#e5484d"/>
+<line x1="290.0" y1="170.0" x2="360.0" y2="170.0" stroke="#1f9d55" stroke-width="3"/><polygon points="368.0,170.0 360.0,173.6 360.0,166.4" fill="#1f9d55"/>
+<text x="360.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dE</text>
+<text x="384.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">dE cos α</text>
+<text x="330.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">For the piece above there is one below,</text><text x="330.0" y="59.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">so only the part straight away stays.</text><text x="330.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Seen from P, an endless wire</text><text x="330.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">fills the angles from −90° to +90°.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-coulomb-field') AND cs.slug = 'main'), 'em1-plates', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="200.0" y1="40.0" x2="200.0" y2="190.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="330.0" y1="40.0" x2="330.0" y2="190.0" stroke="#2f6bff" stroke-width="5"/>
+<text x="200.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+ρₛ</text>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−ρₛ</text>
+<line x1="206.0" y1="70.0" x2="248.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,70.0 248.0,73.6 248.0,66.4" fill="#e5484d"/>
+<line x1="194.0" y1="70.0" x2="152.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="144.0,70.0 152.0,66.4 152.0,73.6" fill="#e5484d"/>
+<line x1="336.0" y1="70.0" x2="378.0" y2="70.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="386.0,70.0 378.0,73.6 378.0,66.4" fill="#e5484d"/>
+<line x1="270.0" y1="86.0" x2="316.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="324.0,86.0 316.0,89.6 316.0,82.4" fill="#2f6bff"/>
+<line x1="90.0" y1="86.0" x2="132.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,86.0 132.0,89.6 132.0,82.4" fill="#2f6bff"/>
+<line x1="440.0" y1="86.0" x2="398.0" y2="86.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="390.0,86.0 398.0,82.4 398.0,89.6" fill="#2f6bff"/>
+<line x1="206.0" y1="150.0" x2="248.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="256.0,150.0 248.0,153.6 248.0,146.4" fill="#e5484d"/>
+<line x1="194.0" y1="150.0" x2="152.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="144.0,150.0 152.0,146.4 152.0,153.6" fill="#e5484d"/>
+<line x1="336.0" y1="150.0" x2="378.0" y2="150.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="386.0,150.0 378.0,153.6 378.0,146.4" fill="#e5484d"/>
+<line x1="270.0" y1="166.0" x2="316.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="324.0,166.0 316.0,169.6 316.0,162.4" fill="#2f6bff"/>
+<line x1="90.0" y1="166.0" x2="132.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,166.0 132.0,169.6 132.0,162.4" fill="#2f6bff"/>
+<line x1="440.0" y1="166.0" x2="398.0" y2="166.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="390.0,166.0 398.0,162.4 398.0,169.6" fill="#2f6bff"/>
+<text x="115.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside: cancel, E = 0</text>
+<text x="265.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">add: ρₛ/ε₀</text>
+<text x="415.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside: cancel, E = 0</text>
+<text x="520.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">red: field of the</text>
+<text x="520.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">plus sheet alone</text>
+<text x="520.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue: field of the</text>
+<text x="520.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">minus sheet alone</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss'), 1, 'Electric flux and Gauss''s law', '## The idea: count the lines
+
+Adding up tiny pieces, as in the last lesson, works but is slow. Gauss found a way to get many of those answers in one line. His idea is so simple that you could have it yourself.
+
+Suppose each coulomb sends out one coulomb of "lines". Now put any closed bag round the charge, a ball, a box or a crumpled sack. Every line that starts inside must come out through the bag somewhere. So **the number of lines coming out tells you the charge inside**. The shape of the bag does not matter. A charge outside sends its lines in at one side and out at the other, so in total it gives nothing.
+
+That is Gauss''s law. The rest of this lesson only puts it into numbers.
+
+![A line from an inside charge leaves the bag once; a line from an outside charge goes in and out again](fig:em1-flux-bag)
+
+## Electric flux and flux density
+
+We need a quantity that counts lines for each square metre. $\vec E$ is not perfect for this, because $E$ depends on the material: put the same charge in water and $E$ falls to $1/80$, though the charge is still the same. So take the material out by multiplying with $\varepsilon$:
+
+$$\vec D = \varepsilon\vec E = \varepsilon_0\varepsilon_r\vec E$$
+
+For a point charge, $D = \varepsilon\times\dfrac{Q}{4\pi\varepsilon r^2} = \dfrac{Q}{4\pi r^2}$. The $\varepsilon$ is gone. What is left is simply the charge divided by the area of the ball: **coulombs of lines per square metre**. That is why it is called the electric flux **density**, with unit C/m².
+
+The **flux** $\psi$ through a surface is (density) × (area), but only the part of $\vec D$ that goes **through** counts, not the part that slides along. A net held edge-on to the wind catches nothing. So
+
+$$\psi = \int_S\vec D\cdot d\vec S$$
+
+where $d\vec S$ is a small area with its arrow square to the surface, pointing outwards.
 
 ```definition
-- **Electric flux density** $\vec D = \varepsilon\vec E = \varepsilon_0\varepsilon_r\vec E$, unit C/m². So $E = \dfrac{D}{\varepsilon_0\varepsilon_r}$.
-- $\vec D$ depends only on the free charges; $\vec E$ also depends on the medium.
-- **Electric flux** through a surface: $\psi = \int_S \vec D \cdot d\vec S$, unit coulomb (C). Only the part of $\vec D$ normal to the surface counts.
-- In a homogeneous, isotropic medium $\varepsilon$ is one constant, the same at every point and in every direction.
+- **Electric flux density** $\vec D = \varepsilon_0\varepsilon_r\vec E$, unit C/m². It depends only on the free charges, not on the material.
+- **Electric flux** $\psi = \int_S\vec D\cdot d\vec S$, unit C. Only the part normal to the surface counts.
+```
+
+```example Worked example 1: flux through one side of a box (GATE 2020 idea)
+$\vec D = 15\,\vec a_r + 2r\,\vec a_\phi - 3rz\,\vec a_z$ C/m² in cylindrical coordinates. Find the flux going out through the curved wall of the cylinder $r = 2$ m, $0 \le z \le 5$ m.
+:::given $\given{D_r = 15},\ \given{r = 2\ \text{m}},\ \given{h = 5\ \text{m}}$
+:::find $\psi$ through the curved wall
+:::idea The curved wall faces outwards, along $\vec a_r$. So only the $\vec a_r$ part goes through it. The two other parts slide along the wall.
+:::step The part through the wall.
+$\vec D\cdot\vec a_r = 15$ C/m², the same everywhere on it
+:::step Area of the curved wall.
+$2\pi rh = 2\pi\times2\times5 = 20\pi$ m²
+:::step Multiply.
+$15\times20\pi = 300\pi$
+:::answer $\ans{\psi = 300\pi \approx 942\ \text{C}}$
+:::remember **First ask which way the surface faces. Only that part of D counts.**
 ```
 
 ## Gauss''s law
 
+Now the check with numbers. Put $Q$ in the centre of a ball of radius $r$. The density on the ball is $Q/4\pi r^2$, the area is $4\pi r^2$. Multiply: the flux is exactly $Q$. The radius cancels, because the lines thin out as fast as the ball grows.
+
+**And for a bag of any shape?** Take a narrow cone from the charge. It cuts out a small patch of the ball, and a patch of the bag further out. If the bag is $n$ times further, its patch is $n^2$ times larger, but $D$ is $n^2$ times weaker. If the patch is tilted, it is larger still, but only the part of $\vec D$ square to it counts, and that is smaller by the same factor. So each cone carries the same flux through both. The bag gets exactly what the ball gets: $Q$.
+
+$$\oint_S\vec D\cdot d\vec S = Q_{\text{enclosed}}$$
+
+### The same law at one point
+
+Take a very small bag of volume $dv$. The charge in it is $\rho_vdv$, and the outflow for each unit of volume is the divergence. So
+
+$$\nabla\cdot\vec D = \rho_v$$
+
+In words: **where lines begin, there is charge**. This is the first of Maxwell''s four equations. Its magnetic partner is $\nabla\cdot\vec B = 0$: magnetic lines never begin anywhere, because there is no single magnetic pole.
+
 ```formula
 - **Integral form**: $\displaystyle\oint_S \vec D \cdot d\vec S = Q_{\text{enclosed}} = \int_V \rho_v\,dv$.
-- **Point (differential) form**: $\nabla \cdot \vec D = \rho_v$; in a homogeneous medium $\nabla \cdot \vec E = \dfrac{\rho_v}{\varepsilon}$ (in free space $\nabla \cdot \vec E = \rho_v/\varepsilon_0$).
-- In words: the total electric flux out of any closed surface equals the net (free) charge enclosed by it.
-- The flux of $\vec E$ (not $\vec D$) out of the closed surface is $Q/\varepsilon_0$.
+- **Point form**: $\nabla \cdot \vec D = \rho_v$. In a uniform material $\nabla \cdot \vec E = \dfrac{\rho_v}{\varepsilon}$.
+- Flux of $\vec D$ = $Q$. Flux of $\vec E$ = $Q/\varepsilon_0$.
 ```
 
-```remember
-- Gauss''s law is one of **Maxwell''s equations** ($\nabla \cdot \vec D = \rho_v$). Its magnetic partner is $\nabla \cdot \vec B = 0$.
-- The flux out depends only on the charge **inside**. Charges outside add as much flux in as they take out.
-- The total flux from a charge is the same through any closed surface around it, however large.
-- A point charge sitting in an infinite plane sends exactly **half** its flux through each side of the plane.
-- To get the charge density from a given field: $\rho_v = \nabla \cdot \vec D = \varepsilon\,\nabla \cdot \vec E$.
-```
-
-```example Worked example 1: charge density from a field
-Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi$ V/m (cylindrical). Find the volume charge density.
-:::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 0}$
+```example Worked example 2: charge density from a field (GATE 2020 idea)
+Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi + 6\,\vec a_z$ V/m (cylindrical). Find the volume charge density.
+:::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 6}$
 :::find $\rho_v$
-:::idea Where field lines begin, there is charge. The divergence of D counts them.
-:::step Cylindrical divergence.
-$\nabla \cdot \vec E = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r \cdot 3r) + \dfrac{1}{r}\dfrac{\partial}{\partial \phi}\left(\dfrac{5}{r}\right) + 0$
-:::step Work each term; $E_\phi$ does not depend on $\phi$.
-$= \dfrac{6r}{r} + 0 = 6$
-:::step $\rho_v = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$.
-$\rho_v = 2\varepsilon_0 \times 6$
+:::idea Where field lines begin, there is charge. The divergence counts them. A part that does not change along its own direction gives nothing.
+:::step Radial part: $\dfrac1r\dfrac{d}{dr}(r\times3r)$.
+$\dfrac1r\dfrac{d(3r^2)}{dr} = \dfrac{6r}{r} = 6$
+:::step $\phi$ part: $5/r$ does not change with $\phi$.
+$0$
+:::step $z$ part: 6 does not change with $z$.
+$0$
+:::step $\rho_v = \varepsilon_0\varepsilon_r\nabla\cdot\vec E$.
+$2\varepsilon_0\times6 = 12\varepsilon_0$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
-:::remember **ρ = div D. In a cylinder: (1/r)·d(rE_r)/dr.**
+:::remember **ρ = div D. Don''t forget ε_r.**
+```
+
+### Flux through a plane
+
+Put a charge above an endless floor. Half of its lines go down and half go up. Every line that goes down, even one that is almost level, hits the floor somewhere. So the floor catches exactly **half** the charge, at whatever height the charge is.
+
+```example Worked example 3: flux through a plane (GATE 2008)
+Charges of 10 μC at (1, 1, 0) and 20 μC at (−1, −1, 0). Find the total electric flux through the plane $z = 20$.
+:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
+:::find flux through $z = 20$
+:::idea An endless plane catches the upper half of the lines of every charge below it. Where they sit does not matter.
+:::step Half of each.
+$\psi = \tfrac12(10 + 20)$
+:::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::remember **Endless plane: half the charge. All the coordinates are decoration.**
 ```
 
 ## Using Gauss''s law: sphere, line and sheet
 
-Pick a closed "Gaussian surface" on which $D$ is the same everywhere and points straight out. Then $D \times (\text{area}) = Q_{\text{enclosed}}$.
-
-```formula
-| Charge | Gaussian surface | Result |
-|---|---|---|
-| Point charge $Q$ | sphere of radius $r$ | $D \cdot 4\pi r^2 = Q \Rightarrow E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
-| Uniformly charged solid sphere (radius $R$, charge $Q$), **outside** ($r > R$) | sphere of radius $r$ | $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (as if all charge were at the centre) |
-| Same sphere, **inside** ($r < R$) | sphere of radius $r$ | enclosed $= Q\dfrac{r^3}{R^3}$, so $E = \dfrac{Qr}{4\pi\varepsilon_0R^3}$ (rises linearly from zero) |
-| Infinite line $\rho_L$ | cylinder | $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$ |
-| Infinite sheet $\rho_s$ | pill-box | $E = \dfrac{\rho_s}{2\varepsilon_0}$ |
-```
-
-```example Worked example 2: field inside a charged insulating sphere
-A solid insulating sphere of radius $R$ carries total charge $Q$ spread uniformly. Find $E$ at radius $r < R$.
-:::given $\given{Q},\ \given{R},\ \given{r < R}$
-:::find $E(r)$
-:::idea Only the charge **inside** your ball counts. It grows with r³, the surface only with r².
-:::step Charge per unit volume.
-$\rho_v = \dfrac{Q}{\tfrac{4}{3}\pi R^3}$
-:::step Charge inside the Gaussian sphere of radius $r$.
-$Q_{\text{enc}} = \rho_v \cdot \tfrac{4}{3}\pi r^3 = Q\dfrac{r^3}{R^3}$
-:::step Gauss: $\varepsilon_0E \cdot 4\pi r^2 = Q_{\text{enc}}$.
-$E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
-:::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$ (zero at the centre, largest at the surface)
-:::remember **Inside E ∝ r, outside 1/r².**
-```
-
-```example Worked example 3: flux through a plane
-Charges of 10 μC and 20 μC lie in the plane $z = 0$. Find the total electric flux through the plane $z = -2$.
-:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
-:::find flux through $z = -2$
-:::idea Each charge sends half its lines up and half down. An endless plane below catches all of the lower half.
-:::step Each charge sends its flux equally up and down; all the downward half crosses the infinite plane $z = -2$.
-$\psi = \tfrac{1}{2}(Q_1 + Q_2)$
-:::step Add.
-$\psi = \tfrac{1}{2}(30\ \mu\text{C})$
-:::answer $\ans{\psi = 15\ \mu\text{C}}$
-:::remember **Infinite plane: half the charge, wherever it lies.**
-```
+Gauss''s law gives the **total** flux. To get the field at one point we need to know that $D$ is the same all over the bag. So choose the bag to match the shape of the charge. Then (flux) = $D$ × (area), and one division gives the field.
 
 ![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)
 
+**The endless line.** By symmetry $\vec D$ points straight away from the wire. Bag: a tin can of radius $r$ and length $l$ round the wire. Nothing goes through its flat ends, since $\vec D$ slides along them. Through the curved wall: $D\times2\pi rl$. Charge inside: $\rho_Ll$. So $D = \dfrac{\rho_L}{2\pi r}$ and $E = \dfrac{\rho_L}{2\pi\varepsilon_0r}$. The whole integral of the last lesson in one line!
+
+**The endless sheet.** Bag: a small flat tin (a pill-box) through the sheet, with lid area $A$. $\vec D$ leaves through **both** lids: $2DA$. Charge inside: $\rho_sA$. So $D = \rho_s/2$ and $E = \dfrac{\rho_s}{2\varepsilon_0}$. The 2 is there because the lines share themselves between two sides.
+
+**The ball with charge spread evenly through it** (an insulator). Radius $a$, total charge $Q$. Bag: a ball of radius $r$.
+
+- **Outside**, $r > a$: the bag holds all of $Q$. So $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$, just as if all of it sat in the centre.
+- **Inside**, $r < a$: the bag holds only the charge within $r$. Charge goes with volume, so it is $Q\dfrac{r^3}{a^3}$. The area is $4\pi r^2$. Divide:
+
+$$E = \frac{Qr^3/a^3}{4\pi\varepsilon_0r^2} = \frac{Qr}{4\pi\varepsilon_0a^3}$$
+
+So inside, the field **rises in a straight line** from zero at the centre. Volume grows as $r^3$, the wall only as $r^2$, so one $r$ is left.
+
+![Field of a charged insulating ball: a straight rise inside, a 1/r² fall outside; a conducting ball has zero field inside](fig:em1-sphere-graph)
+
+If the ball holds electrons, the same graph is turned upside down, since $E_R$ is negative (GATE 2025).
+
+```formula
+| Charge | Bag | $E$ |
+|---|---|---|
+| Point $Q$ | ball | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
+| Even charge in a ball, outside | ball | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
+| Same, inside | ball | $\dfrac{Qr}{4\pi\varepsilon_0a^3} = \dfrac{\rho_vr}{3\varepsilon_0}$ |
+| Endless line $\rho_L$ | can | $\dfrac{\rho_L}{2\pi\varepsilon_0 r}$ |
+| Endless sheet $\rho_s$ | pill-box | $\dfrac{\rho_s}{2\varepsilon_0}$ |
+| Just outside a conductor | pill-box | $\dfrac{\rho_s}{\varepsilon_0}$ |
+```
+
+```example Worked example 4: inside and outside a charged insulating ball
+A solid insulating ball of radius 10 cm carries 4 nC, spread evenly. Find $E$ at 5 cm and at 20 cm from the centre.
+:::given $\given{Q = 4\ \text{nC}},\ \given{a = 0.1\ \text{m}}$
+:::find $E$ at 0.05 m and at 0.2 m
+:::idea Only the charge inside your bag counts. At half the radius the bag holds one eighth.
+:::step $kQ$.
+$9\times10^9\times4\times10^{-9} = 36$
+:::step At 5 cm: charge in the bag.
+$\left(\tfrac{5}{10}\right)^3 = \tfrac18$ of $Q$
+:::step Field at 5 cm.
+$\dfrac{36/8}{0.05^2} = \dfrac{4.5}{0.0025} = 1800$ V/m
+:::step Field at 20 cm: all of $Q$.
+$\dfrac{36}{0.2^2} = \dfrac{36}{0.04} = 900$ V/m
+:::answer $\ans{1800\ \text{V/m inside},\ 900\ \text{V/m outside}}$
+Check with the surface: $36/0.01 = 3600$. Half the radius gives half of it, 1800. Double the radius gives a fourth, 900.
+:::remember **Find the surface value first. Then: ×r/a inside, ×(a/r)² outside.**
+```
+
+```example Worked example 5: charge that is not spread evenly
+A ball of radius $a$ has $\rho_v = \rho_0\dfrac{r}{a}$. Find $E$ inside.
+:::given $\given{\rho_v = \rho_0r/a}$
+:::find $E(r)$ for $r < a$
+:::idea The charge in the bag must now be added shell by shell. The rest is the same.
+:::step Charge of a shell of radius $x$.
+$\rho_0\dfrac xa\times4\pi x^2dx$
+:::step Add from 0 to $r$.
+$Q_{\text{in}} = \dfrac{4\pi\rho_0}{a}\times\dfrac{r^4}{4} = \dfrac{\pi\rho_0r^4}{a}$
+:::step Gauss: divide by $\varepsilon_0\times4\pi r^2$.
+$E = \dfrac{\pi\rho_0r^4/a}{4\pi\varepsilon_0r^2}$
+:::answer $\ans{E = \dfrac{\rho_0r^2}{4\varepsilon_0a}}$
+:::remember **Uneven charge: integrate the charge, then use Gauss as usual.**
+```
+
 ## Conductors in electrostatics
 
+A metal is full of electrons that are free to walk. This one fact explains everything here.
+
+**The field inside is zero.** Suppose there were a field inside. The free electrons would feel it and move. They keep moving until they have piled up in such places that their own field cancels it everywhere inside. That takes far less than a nanosecond. "At rest" means this has already happened. So at rest, $E = 0$ inside.
+
+**Extra charge sits on the outer surface.** Draw a bag just under the skin of the metal. $E$ is zero all over it, so the flux is zero, so the charge inside is zero. The extra charge can only be outside this bag, on the skin. So a million electrons put on a solid metal ball spread evenly over its **outer surface** (GATE 2017).
+
+**The field is square to the surface.** If it had a part along the surface, the surface charges would slide. They have stopped, so there is no such part.
+
+**Its size just outside is $\rho_s/\varepsilon_0$.** Take a pill-box, half in the metal and half out. The inner lid gives nothing ($E = 0$ there). Only the outer lid counts: $DA = \rho_sA$. This is twice the field of a single sheet, because here all the lines go to one side.
+
+**A charge inside a hollow.** Hang $+q$ in the hollow of a metal shell. Draw the bag **within the metal**. $E = 0$ on it, so the total charge inside must be zero. So the inner wall must have pulled up $-q$. The shell was neutral, so $+q$ is left over for the outer wall.
+
+![A charge +q in the hollow of a metal shell draws −q to the inner wall and leaves +q on the outer wall](fig:em1-hollow)
+
+**An empty hollow** has no field at all, whatever stands outside. That is a Faraday cage, and why you are safe in a car when lightning strikes.
+
+**Sharp points.** Take a big ball (radius $a$) and a small ball (radius $b$), joined by a long wire. They have the same potential $V$. In lesson 5 you will see that the field at a ball''s surface is $V/\text{radius}$. So the **small** ball has the stronger field. A sharp tip is like a very small ball: there the field is strongest, and there the air breaks down first. Corona and the tip of a lightning rod come from this. In a picture of two electrodes at one potential, look for the most sharply bent point that faces outwards. A point between two electrodes of the **same** potential is shielded, so the field is weak there (GATE 2016).
+
 ```remember
-- Inside a conductor (in the static state) $\vec E = 0$. Any extra charge moves to the **outer surface**.
-- Inside a **hollow** charged conductor (with no charge in the hollow) $E = 0$ everywhere, so the whole conductor and its hollow are at **one potential**, the potential $V$ of the conductor.
-- Just outside a conductor, $\vec E$ is **normal** to the surface and $E = \rho_s/\varepsilon_0$.
-- A charge $+q$ placed inside a hollow conductor draws $-q$ onto the inner wall and pushes $+q$ to the outer wall: **inside negative, outside positive**. The field in the cavity is due to the inner charges only.
-- A charged sphere at potential $V$ (radius $a$) holds $Q = 4\pi\varepsilon_0 aV$; the flux out of any bigger sphere around it is that $Q$.
-- Charge crowds at **sharp points** of a conductor, so the field is strongest there (that is why corona starts at sharp edges).
+- In a conductor at rest: $E = 0$ inside, one potential everywhere, extra charge only on the outer surface.
+- Just outside: $\vec E$ is normal to the surface, $E = \rho_s/\varepsilon_0$.
+- $+q$ in a hollow: $-q$ on the inner wall, $+q$ on the outer wall.
+- The field is strongest at sharp points.
+```
+
+```example Worked example 6: flux out of a charged metal ball (GATE 2014)
+A hollow metal ball of radius $r$ is at 1 V. Find the total electric flux out of a concentric ball of radius $R > r$.
+:::given $\given{V = 1\ \text{V}},\ \given{\text{radius } r}$
+:::find $\psi$
+:::idea The flux is the charge inside, whatever $R$ is. So find the charge that gives 1 V.
+:::step Potential of a charged ball (lesson 5).
+$V = \dfrac{Q}{4\pi\varepsilon_0r}$
+:::step Solve for $Q$ with $V = 1$.
+$Q = 4\pi\varepsilon_0r$
+:::answer $\ans{\psi = 4\pi\varepsilon_0r}$ coulomb. $R$ does not appear.
+:::remember **Flux = charge inside. The size of the outer bag never matters.**
 ```
 
 ```watchout
-- Gauss''s law counts only the charge **enclosed**. The field at a point can still be made by outside charges; it is the **total flux** that ignores them.
-- Inside a solid charged **insulator** the field is not zero (it grows as $r$). Inside a **conductor** (solid or hollow) it is zero.
-- $\oint \vec D \cdot d\vec S = Q$, not $Q/\varepsilon_0$. It is the flux of $\vec E$ that equals $Q/\varepsilon_0$.
+- Outside charges do change the field at a point of the bag. It is only the **total** flux that they do not change.
+- Zero total flux does not mean zero field.
+- Inside a charged **insulator** $E$ grows as $r$. Inside a **conductor** it is zero.
+- $\oint\vec D\cdot d\vec S = Q$, but $\oint\vec E\cdot d\vec S = Q/\varepsilon_0$.
+- Sheet of charge: $\rho_s/2\varepsilon_0$. Skin of a conductor: $\rho_s/\varepsilon_0$.
 ```
+
+## The reason behind each result
+
+- **Total flux = charge inside:** lines thin out as $1/r^2$ while the wall grows as $r^2$.
+- **Outside charges give nothing:** their lines go in and come out.
+- **$\nabla\cdot\vec D = \rho_v$:** Gauss''s law for a very small bag.
+- **Inside a ball $E \propto r$:** charge grows as $r^3$, area as $r^2$.
+- **Everything about conductors:** free electrons move until no field is left inside.
 
 ## How the exam asks it
 
-- $\vec D = \varepsilon_0\varepsilon_r\vec E$ (C/m²); flux $\psi = \int\vec D \cdot d\vec S$ (C).
-- Gauss: $\oint\vec D \cdot d\vec S = Q_{\text{enc}}$; point form $\nabla \cdot \vec D = \rho_v$.
-- Charged insulating sphere: $E \propto r$ inside, $E \propto 1/r^2$ outside.
-- Conductors: $E = 0$ inside, charge on the outer surface, field normal at the surface.
+### What APSC asks
+<!-- exam: apsc -->
+
+- $\oint\vec D\cdot d\vec S = Q$; $\nabla\cdot\vec D = \rho_v$. Unit of $D$: C/m².
+- Field inside a hollow charged conductor: zero. Charge sits on the outer surface.
+- $+q$ in a hollow conductor: inner wall negative, outer wall positive.
+- Line charge: $E \propto 1/r$.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Field inside a uniformly charged ball, as a formula (2007) or as a graph (2025).
+- $\rho_v$ from a given field in cylindrical form (2020). Watch $\varepsilon_r$ and the $r$ inside the bracket.
+- Flux through a plane or a curved wall (2008, 2020).
+- Where the field on an electrode is strongest (2016). Where the charge goes (2017).
+- Divergence of $\vec D$ is $\rho_v$, divergence of $\vec B$ is 0 (2006).
 
 **Typical GATE-style question:** The electric field at a distance r from an infinite line charge varies as (A) 1/r² (B) 1/r (C) r (D) independent of r. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss') AND cs.slug = 'main'), 'em1-flux-bag', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<polyline points="218.6,115.0 220.6,109.5 221.8,103.8 222.4,97.9 222.0,92.1 220.7,86.3 218.5,80.7 215.4,75.5 211.5,70.7 206.7,66.5 201.3,62.9 195.5,60.0 189.2,57.8 182.8,56.2 176.3,55.3 170.0,54.8 163.8,54.8 157.8,55.1 152.2,55.6 146.9,56.2 141.8,56.7 137.0,57.2 132.3,57.4 127.7,57.4 123.0,57.2 118.2,56.7 113.1,56.2 107.8,55.6 102.2,55.1 96.2,54.8 90.0,54.8 83.7,55.3 77.2,56.2 70.8,57.8 64.5,60.0 58.7,62.9 53.3,66.5 48.5,70.7 44.6,75.5 41.5,80.7 39.3,86.3 38.0,92.1 37.6,97.9 38.2,103.8 39.4,109.5 41.4,115.0 43.9,120.2 46.8,125.2 50.0,129.8 53.4,134.1 56.8,138.2 60.2,142.0 63.5,145.8 66.7,149.4 69.8,153.0 72.9,156.6 76.0,160.3 79.2,164.0 82.6,167.8 86.2,171.5 90.0,175.2 94.3,178.7 98.9,181.9 103.9,184.8 109.3,187.3 114.9,189.2 120.9,190.6 126.9,191.2 133.1,191.2 139.1,190.6 145.1,189.2 150.7,187.3 156.1,184.8 161.1,181.9 165.7,178.7 170.0,175.2 173.8,171.5 177.4,167.8 180.8,164.0 184.0,160.3 187.1,156.6 190.2,153.0 193.3,149.4 196.5,145.8 199.8,142.0 203.2,138.2 206.6,134.1 210.0,129.8 213.2,125.2 216.1,120.2 218.6,115.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="125.0" cy="118.0" r="10" fill="#e5484d"/><text x="125.0" y="118.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<line x1="138.8" y1="115.6" x2="227.4" y2="99.9" stroke="#e5484d" stroke-width="1.8"/><polygon points="235.3,98.6 228.0,103.5 226.8,96.4" fill="#e5484d"/>
+<line x1="133.0" y1="106.5" x2="184.7" y2="32.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="189.2,26.3 187.6,34.9 181.7,30.7" fill="#e5484d"/>
+<line x1="122.6" y1="104.2" x2="106.9" y2="15.6" stroke="#e5484d" stroke-width="1.8"/><polygon points="105.6,7.7 110.5,15.0 103.4,16.2" fill="#e5484d"/>
+<line x1="113.5" y1="110.0" x2="39.8" y2="58.3" stroke="#e5484d" stroke-width="1.8"/><polygon points="33.3,53.8 41.9,55.4 37.7,61.3" fill="#e5484d"/>
+<line x1="111.2" y1="120.4" x2="22.6" y2="136.1" stroke="#e5484d" stroke-width="1.8"/><polygon points="14.7,137.4 22.0,132.5 23.2,139.6" fill="#e5484d"/>
+<line x1="117.0" y1="129.5" x2="65.3" y2="203.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="60.8,209.7 62.4,201.1 68.3,205.3" fill="#e5484d"/>
+<line x1="127.4" y1="131.8" x2="143.1" y2="220.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="144.4,228.3 139.5,221.0 146.6,219.8" fill="#e5484d"/>
+<line x1="136.5" y1="126.0" x2="210.2" y2="177.7" stroke="#e5484d" stroke-width="1.8"/><polygon points="216.7,182.2 208.1,180.6 212.3,174.7" fill="#e5484d"/>
+<text x="130.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">charge inside: every line comes out once</text>
+<polyline points="541.4,115.0 542.9,110.6 544.0,106.0 544.4,101.2 544.1,96.5 543.1,91.9 541.3,87.4 538.8,83.2 535.6,79.3 531.8,76.0 527.5,73.1 522.7,70.7 517.7,68.9 512.5,67.7 507.3,66.9 502.2,66.5 497.2,66.5 492.4,66.8 487.9,67.2 483.6,67.6 479.5,68.1 475.6,68.4 471.9,68.6 468.1,68.6 464.4,68.4 460.5,68.1 456.4,67.6 452.1,67.2 447.6,66.8 442.8,66.5 437.8,66.5 432.7,66.9 427.5,67.7 422.3,68.9 417.3,70.7 412.5,73.1 408.2,76.0 404.4,79.3 401.2,83.2 398.7,87.4 396.9,91.9 395.9,96.5 395.6,101.2 396.0,106.0 397.1,110.6 398.6,115.0 400.6,119.2 403.0,123.2 405.6,126.9 408.3,130.4 411.0,133.7 413.7,136.8 416.4,139.8 419.0,142.7 421.5,145.6 424.0,148.5 426.5,151.5 429.1,154.5 431.8,157.5 434.7,160.5 437.8,163.5 441.2,166.3 445.0,168.9 449.0,171.3 453.3,173.2 457.9,174.8 462.6,175.9 467.5,176.4 472.5,176.4 477.4,175.9 482.1,174.8 486.7,173.2 491.0,171.3 495.0,168.9 498.8,166.3 502.2,163.5 505.3,160.5 508.2,157.5 510.9,154.5 513.5,151.5 516.0,148.5 518.5,145.6 521.0,142.7 523.6,139.8 526.3,136.8 529.0,133.7 531.7,130.4 534.4,126.9 537.0,123.2 539.4,119.2 541.4,115.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="345.0" cy="118.0" r="10" fill="#e5484d"/><text x="345.0" y="118.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<line x1="357.8" y1="123.7" x2="552.4" y2="210.3" stroke="#e5484d" stroke-width="1.8"/><polygon points="559.7,213.6 550.9,213.6 553.8,207.0" fill="#e5484d"/>
+<line x1="358.7" y1="120.9" x2="567.0" y2="165.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="574.9,166.9 566.3,168.7 567.8,161.7" fill="#e5484d"/>
+<line x1="359.0" y1="118.0" x2="572.0" y2="118.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="580.0,118.0 572.0,121.6 572.0,114.4" fill="#e5484d"/>
+<line x1="358.7" y1="115.1" x2="567.0" y2="70.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="574.9,69.1 567.8,74.3 566.3,67.3" fill="#e5484d"/>
+<line x1="357.8" y1="112.3" x2="552.4" y2="25.7" stroke="#e5484d" stroke-width="1.8"/><polygon points="559.7,22.4 553.8,29.0 550.9,22.4" fill="#e5484d"/>
+<text x="460.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">charge outside: in and out again, total 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss') AND cs.slug = 'main'), 'em1-gauss', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 275">
-<circle cx="110.0" cy="130.0" r="60.0" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
-<ellipse cx="110" cy="130" rx="60" ry="16" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<circle cx="110.0" cy="130.0" r="5.0" fill="#e5484d" stroke="none"/>
+<circle cx="110.0" cy="130.0" r="60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="110.0" cy="130.0" rx="60.0" ry="16.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="110.0" cy="130.0" r="5" fill="#e5484d"/>
 <line x1="124.0" y1="130.0" x2="186.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="192.0,130.0 186.0,132.7 186.0,127.3" fill="#e5484d"/>
 <line x1="119.9" y1="120.1" x2="163.7" y2="76.3" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,72.0 165.6,78.2 161.8,74.4" fill="#e5484d"/>
 <line x1="110.0" y1="116.0" x2="110.0" y2="54.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="110.0,48.0 112.7,54.0 107.3,54.0" fill="#e5484d"/>
@@ -533,8 +1577,8 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="119.9" y1="139.9" x2="163.7" y2="183.7" stroke="#e5484d" stroke-width="1.4"/><polygon points="168.0,188.0 161.8,185.6 165.6,181.8" fill="#e5484d"/>
 <text x="110.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">point charge: sphere</text>
 <text x="110.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = Q / (4πε₀r²)</text>
-<ellipse cx="330" cy="70" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
-<ellipse cx="330" cy="190" rx="40" ry="12" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="330.0" cy="70.0" rx="40.0" ry="12.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-dasharray="6 4"/>
+<ellipse cx="330.0" cy="190.0" rx="40.0" ry="12.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-dasharray="6 4"/>
 <line x1="290.0" y1="70.0" x2="290.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
 <line x1="370.0" y1="70.0" x2="370.0" y2="190.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="6 4"/>
 <line x1="330.0" y1="45.0" x2="330.0" y2="215.0" stroke="#e5484d" stroke-width="3"/>
@@ -544,124 +1588,362 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="326.0" y1="130.0" x2="266.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,130.0 266.0,127.3 266.0,132.7" fill="#e5484d"/>
 <line x1="334.0" y1="165.0" x2="394.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="400.0,165.0 394.0,167.7 394.0,162.3" fill="#e5484d"/>
 <line x1="326.0" y1="165.0" x2="266.0" y2="165.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="260.0,165.0 266.0,162.3 266.0,167.7" fill="#e5484d"/>
-<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">line charge: cylinder</text>
-<text x="330.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρL / (2πε₀r)</text>
-<polygon points="500,80 560,60 560,190 500,210" stroke="#e5484d" fill="#e5484d" fill-opacity="0.15" stroke-width="1.6"/>
-<rect x="505" y="118" width="50" height="30" rx="4" stroke="#2f6bff" fill="none" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">line charge: can (cylinder)</text>
+<text x="330.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρ<tspan dy="4" font-size="78%">L</tspan><tspan dy="-4"> / (2πε₀r)</tspan></text>
+<polygon points="500.0,80.0 560.0,60.0 560.0,190.0 500.0,210.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.15" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="505.0" y="118.0" width="50.0" height="30.0" rx="4" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-dasharray="5 3"/>
 <line x1="565.0" y1="100.0" x2="614.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,100.0 614.0,102.7 614.0,97.3" fill="#e5484d"/>
 <line x1="495.0" y1="100.0" x2="446.0" y2="100.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,100.0 446.0,97.3 446.0,102.7" fill="#e5484d"/>
 <line x1="565.0" y1="135.0" x2="614.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,135.0 614.0,137.7 614.0,132.3" fill="#e5484d"/>
 <line x1="495.0" y1="135.0" x2="446.0" y2="135.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,135.0 446.0,132.3 446.0,137.7" fill="#e5484d"/>
 <line x1="565.0" y1="170.0" x2="614.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="620.0,170.0 614.0,172.7 614.0,167.3" fill="#e5484d"/>
 <line x1="495.0" y1="170.0" x2="446.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="440.0,170.0 446.0,167.3 446.0,172.7" fill="#e5484d"/>
-<text x="540.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheet: small pillbox</text>
-<text x="540.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρs / (2ε₀), same at any distance</text>
-<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pick a closed surface (dashed) where E is the same everywhere on it; then E × area = charge inside / ε₀</text>
+<text x="540.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheet: small pill-box</text>
+<text x="540.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = ρₛ / (2ε₀), at any distance</text>
+<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Choose a closed surface (dashed) on which E is the same; then E × area = charge inside / ε₀</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential'), 1, 'Electric potential', '## Potential and potential difference
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss') AND cs.slug = 'main'), 'em1-sphere-graph', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 250">
+<line x1="50.0" y1="200.0" x2="288.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="295.0,200.0 288.0,203.2 288.0,196.8" fill="currentColor"/><line x1="50.0" y1="200.0" x2="50.0" y2="47.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,40.0 53.1,47.0 46.9,47.0" fill="currentColor"/><text x="301.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text><text x="58.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">insulating ball (charge all through)</text>
+<line x1="130.0" y1="60.0" x2="130.0" y2="200.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="130.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="50.0" y1="75.0" x2="130.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="50.0,200.0 130.0,75.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="130.0,75.0 131.9,80.8 133.9,86.3 135.8,91.4 137.8,96.1 139.7,100.5 141.6,104.7 143.6,108.6 145.5,112.3 147.4,115.7 149.4,119.0 151.3,122.1 153.2,125.0 155.2,127.7 157.1,130.3 159.1,132.7 161.0,135.1 162.9,137.3 164.9,139.4 166.8,141.4 168.8,143.3 170.7,145.1 172.6,146.8 174.6,148.4 176.5,150.0 178.4,151.5 180.4,152.9 182.3,154.3 184.2,155.6 186.2,156.9 188.1,158.1 190.1,159.2 192.0,160.3 193.9,161.4 195.9,162.4 197.8,163.4 199.8,164.3 201.7,165.2 203.6,166.1 205.6,166.9 207.5,167.8 209.4,168.5 211.4,169.3 213.3,170.0 215.2,170.7 217.2,171.4 219.1,172.0 221.1,172.7 223.0,173.3 224.9,173.9 226.9,174.4 228.8,175.0 230.8,175.5 232.7,176.0 234.6,176.5 236.6,177.0 238.5,177.5 240.4,177.9 242.4,178.4 244.3,178.8 246.2,179.2 248.2,179.6 250.1,180.0 252.1,180.4 254.0,180.8 255.9,181.1 257.9,181.5 259.8,181.8 261.8,182.2 263.7,182.5 265.6,182.8 267.6,183.1 269.5,183.4 271.4,183.7 273.4,184.0 275.3,184.2 277.2,184.5 279.2,184.8 281.1,185.0 283.1,185.3 285.0,185.5" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="200.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">falls as 1/r²</text>
+<text x="90.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inside</text>
+<text x="200.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside</text>
+<text x="94.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">kQ/a²</text>
+<text x="112.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">∝ r</text>
+<line x1="370.0" y1="200.0" x2="608.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="615.0,200.0 608.0,203.2 608.0,196.8" fill="currentColor"/><line x1="370.0" y1="200.0" x2="370.0" y2="47.0" stroke="currentColor" stroke-width="1.3"/><polygon points="370.0,40.0 373.1,47.0 366.9,47.0" fill="currentColor"/><text x="621.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text><text x="378.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<text x="490.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">conducting ball (charge on the skin)</text>
+<line x1="450.0" y1="60.0" x2="450.0" y2="200.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="450.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="370.0" y1="75.0" x2="450.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polyline points="370.0,200.0 450.0,200.0 450.0,75.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="450.0,75.0 451.9,80.8 453.9,86.3 455.8,91.4 457.8,96.1 459.7,100.5 461.6,104.7 463.6,108.6 465.5,112.3 467.4,115.7 469.4,119.0 471.3,122.1 473.2,125.0 475.2,127.7 477.1,130.3 479.1,132.7 481.0,135.1 482.9,137.3 484.9,139.4 486.8,141.4 488.8,143.3 490.7,145.1 492.6,146.8 494.6,148.4 496.5,150.0 498.4,151.5 500.4,152.9 502.3,154.3 504.2,155.6 506.2,156.9 508.1,158.1 510.1,159.2 512.0,160.3 513.9,161.4 515.9,162.4 517.8,163.4 519.8,164.3 521.7,165.2 523.6,166.1 525.6,166.9 527.5,167.8 529.4,168.5 531.4,169.3 533.3,170.0 535.2,170.7 537.2,171.4 539.1,172.0 541.1,172.7 543.0,173.3 544.9,173.9 546.9,174.4 548.8,175.0 550.8,175.5 552.7,176.0 554.6,176.5 556.6,177.0 558.5,177.5 560.4,177.9 562.4,178.4 564.3,178.8 566.2,179.2 568.2,179.6 570.1,180.0 572.1,180.4 574.0,180.8 575.9,181.1 577.9,181.5 579.8,181.8 581.8,182.2 583.7,182.5 585.6,182.8 587.6,183.1 589.5,183.4 591.4,183.7 593.4,184.0 595.3,184.2 597.2,184.5 599.2,184.8 601.1,185.0 603.1,185.3 605.0,185.5" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="520.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">falls as 1/r²</text>
+<text x="410.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inside</text>
+<text x="520.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside</text>
+<text x="414.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">kQ/a²</text>
+<text x="410.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E = 0</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-gauss') AND cs.slug = 'main'), 'em1-hollow', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 250">
+<circle cx="140.0" cy="125.0" r="100.0" stroke="currentColor" fill="currentColor" fill-opacity="0.13" stroke-width="2"/>
+<circle cx="140.0" cy="125.0" r="58.0" stroke="currentColor" fill="white" fill-opacity="0.9" stroke-width="2"/>
+<circle cx="140.0" cy="125.0" r="10" fill="#e5484d"/><text x="140.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="140.0" cy="125.0" r="79.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="205.0" y="125.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="231.6" y="108.9" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="153.0" y1="125.0" x2="190.0" y2="125.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="196.0,125.0 190.0,127.7 190.0,122.3" fill="#e5484d"/>
+<line x1="241.0" y1="125.0" x2="256.0" y2="125.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="262.0,125.0 256.0,127.7 256.0,122.3" fill="#e5484d"/>
+<text x="186.0" y="79.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="193.3" y="48.8" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="149.2" y1="115.8" x2="175.4" y2="89.6" stroke="#e5484d" stroke-width="1.5"/><polygon points="179.6,85.4 177.3,91.6 173.4,87.7" fill="#e5484d"/>
+<line x1="211.4" y1="53.6" x2="222.0" y2="43.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="226.3,38.7 223.9,44.9 220.1,41.1" fill="#e5484d"/>
+<text x="140.0" y="60.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="123.9" y="33.4" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="140.0" y1="112.0" x2="140.0" y2="75.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="140.0,69.0 142.7,75.0 137.3,75.0" fill="#e5484d"/>
+<line x1="140.0" y1="24.0" x2="140.0" y2="9.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="140.0,3.0 142.7,9.0 137.3,9.0" fill="#e5484d"/>
+<text x="94.0" y="79.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="63.8" y="71.7" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="130.8" y1="115.8" x2="104.6" y2="89.6" stroke="#e5484d" stroke-width="1.5"/><polygon points="100.4,85.4 106.6,87.7 102.7,91.6" fill="#e5484d"/>
+<line x1="68.6" y1="53.6" x2="58.0" y2="43.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="53.7,38.7 59.9,41.1 56.1,44.9" fill="#e5484d"/>
+<text x="75.0" y="125.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="48.4" y="141.1" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="127.0" y1="125.0" x2="90.0" y2="125.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="84.0,125.0 90.0,122.3 90.0,127.7" fill="#e5484d"/>
+<line x1="39.0" y1="125.0" x2="24.0" y2="125.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="18.0,125.0 24.0,122.3 24.0,127.7" fill="#e5484d"/>
+<text x="94.0" y="171.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="86.7" y="201.2" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="130.8" y1="134.2" x2="104.6" y2="160.4" stroke="#e5484d" stroke-width="1.5"/><polygon points="100.4,164.6 102.7,158.4 106.6,162.3" fill="#e5484d"/>
+<line x1="68.6" y1="196.4" x2="58.0" y2="207.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="53.7,211.3 56.1,205.1 59.9,208.9" fill="#e5484d"/>
+<text x="140.0" y="190.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="156.1" y="216.6" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="140.0" y1="138.0" x2="140.0" y2="175.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="140.0,181.0 137.3,175.0 142.7,175.0" fill="#e5484d"/>
+<line x1="140.0" y1="226.0" x2="140.0" y2="241.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="140.0,247.0 137.3,241.0 142.7,241.0" fill="#e5484d"/>
+<text x="186.0" y="171.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="216.2" y="178.3" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="149.2" y1="134.2" x2="175.4" y2="160.4" stroke="#e5484d" stroke-width="1.5"/><polygon points="179.6,164.6 173.4,162.3 177.3,158.4" fill="#e5484d"/>
+<line x1="211.4" y1="196.4" x2="222.0" y2="207.0" stroke="#e5484d" stroke-width="1.5"/><polygon points="226.3,211.3 220.1,208.9 223.9,205.1" fill="#e5484d"/>
+<text x="290.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green: bag drawn within the metal.</text><text x="290.0" y="79.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">E = 0 there, so the charge in it is 0:</text>
+<text x="290.0" y="104.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+q in the hollow and −q on the inner wall.</text>
+<text x="290.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">The shell was neutral,</text><text x="290.0" y="159.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">so +q is left on the outer wall.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential'), 1, 'Electric potential', '## Why a second description of the same field?
 
-```definition
-- **Potential difference** $V_{AB} = V_A - V_B$ = work done per unit charge in carrying a positive test charge from B to A against the field: $V_{AB} = -\displaystyle\int_B^A \vec E \cdot d\vec l$. Unit: volt (J/C).
-- **Absolute potential** $V$ at a point = work per unit charge to bring a test charge from infinity (where $V = 0$) to that point.
-- Potential is a **scalar**, so the potentials of many charges simply add (no directions to worry about).
-- Work to move a charge $q$ from A to B: $W = q(V_B - V_A)$. Because the field is conservative, $W$ depends only on the end points, not on the path.
-```
+The field $\vec E$ is a vector. To add the fields of three charges you must add three parts for each of them. There is an easier way to describe the same thing: a **height map**.
+
+Think of a hill. At each point you could draw an arrow for the direction in which a ball would roll. Or you could just write the **height** at each point. The heights hold the same information: the ball rolls downhill, faster where it is steep. And heights are plain numbers, so they are easy to add.
+
+The electric height is called **potential**, $V$. This works only because the electrostatic field is conservative (lesson 2): the climb between two points is the same by every road. If it were not, a point would have no single height.
+
+![The potential of a plus charge as a hill: a positive charge rolls down, away from it](fig:em1-hill)
+
+## Potential and potential difference
+
+Carry a coulomb of positive charge against the field, from B to A. The field pushes back with force $E$ for each coulomb, so you do work. **Potential difference is the work for each coulomb:**
+
+$$V_{AB} = V_A - V_B = -\int_B^A\vec E\cdot d\vec l$$
+
+The minus sign says that **you** push against the field. One volt is one joule for one coulomb. Since (V) = (V/m) × (m), the field can be given in V/m.
+
+Only differences can be measured, just as height needs a sea level. For charges of limited size we choose "far away" as zero. Then $V$ at a point is the work to bring one coulomb there from infinity.
+
+### Potential of a point charge
+
+Come in from infinity to the distance $r$. At distance $x$ the field is $\dfrac{Q}{4\pi\varepsilon_0x^2}$:
+
+$$V = -\int_\infty^r\frac{Q}{4\pi\varepsilon_0x^2}dx = \frac{Q}{4\pi\varepsilon_0}\left[\frac1x\right]_\infty^r = \frac{Q}{4\pi\varepsilon_0r}$$
+
+So $E$ falls as $1/r^2$ but $V$ only as $1/r$. And a useful shortcut appears: for a point charge, $E = V/r$.
 
 ```formula
-- Point charge: $V = \dfrac{Q}{4\pi\varepsilon r}$ (falls as $1/r$, while $E$ falls as $1/r^2$).
-- Between two points at distances $r_A$ and $r_B$ from a point charge: $V_{AB} = \dfrac{Q}{4\pi\varepsilon_0}\left(\dfrac{1}{r_A} - \dfrac{1}{r_B}\right)$.
-- Charged sphere (radius $a$, charge $Q$): outside $V = \dfrac{Q}{4\pi\varepsilon_0 r}$; on and inside a conducting sphere $V = \dfrac{Q}{4\pi\varepsilon_0 a}$.
-- Uniform field (parallel plates): $V = Ed$, so $E = \dfrac{V}{d}$.
+- Point charge: $V = \dfrac{Q}{4\pi\varepsilon_0r} = \dfrac{kQ}{r}$. Many charges: add the numbers, with their signs.
+- Between two distances: $V_{AB} = kQ\left(\dfrac{1}{r_A} - \dfrac{1}{r_B}\right)$.
+- Work to move $q$ from A to B: $W = q(V_B - V_A)$. The path does not matter.
+- Even field between plates: $V = Ed$, so $E = \dfrac Vd$.
 ```
 
-```example Worked example 1: potential difference near a point charge
-A point charge of $10^{-9}$ C is in free space. Find the potential difference between points 10 cm and 20 cm from it.
-:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_1 = 0.1\ \text{m}},\ \given{r_2 = 0.2\ \text{m}}$
-:::find $V_1 - V_2$
-:::idea Potential is like height on a hill with the charge on top. Take the two heights and subtract.
-:::step $\dfrac{Q}{4\pi\varepsilon_0} = 9 \times 10^9 \times 10^{-9}$.
-$= 9$ V·m
-:::step Potentials.
-$V_1 = \dfrac{9}{0.1} = 90$ V, $V_2 = \dfrac{9}{0.2} = 45$ V
-:::step Difference.
-$90 - 45 = 45$ V
-:::answer $\ans{45\ \text{V}}$ (the nearer point is at the higher potential)
-:::remember **V = kQ/r. kQ for 1 nC is 9.**
+```example Worked example 1: potential difference near a point charge (GATE 2003 idea)
+A charge of $+1$ nC is in free space. P is 40 mm and Q is 20 mm away from it. Find $V_{PQ}$.
+:::given $\given{Q = 10^{-9}\ \text{C}},\ \given{r_P = 0.04\ \text{m}},\ \given{r_Q = 0.02\ \text{m}}$
+:::find $V_{PQ} = V_P - V_Q$
+:::idea Height on a hill with the charge on top. P is farther down, so the answer must be negative.
+:::step $kQ$.
+$9\times10^9\times10^{-9} = 9$ V·m
+:::step The two heights.
+$V_P = \dfrac{9}{0.04} = 225$ V
+$V_Q = \dfrac{9}{0.02} = 450$ V
+:::step P minus Q.
+$225 - 450 = -225$ V
+:::answer $\ans{V_{PQ} = -225\ \text{V}}$
+:::remember **V_PQ = V_P − V_Q. The angle between P and Q does not matter, only the two distances.**
 ```
 
-```example Worked example 2: work done does not depend on the path
+```example Worked example 2: work does not depend on the path (GATE 2021 idea)
 A 2 μC charge is at the origin. A 5 μC charge is moved from (0, 6, 0) to (3, 3, 3) and then to (3, 0, 0) (metres). Find the total work done.
-:::given $\given{Q = 2\ \mu\text{C}},\ \given{q = 5\ \mu\text{C}}$, start distance $\given{6\ \text{m}}$, end distance $\given{3\ \text{m}}$
+:::given $\given{Q = 2\ \mu\text{C}},\ \given{q = 5\ \mu\text{C}}$, start $\given{6\ \text{m}}$, end $\given{3\ \text{m}}$
 :::find $W$
-:::idea Climbing a hill costs the same by any path. Only start and end count.
-:::step Only the end points matter. Start: $r_A = 6$ m; end: $r_B = 3$ m.
-$W = q(V_B - V_A) = \dfrac{Qq}{4\pi\varepsilon_0}\left(\dfrac{1}{r_B} - \dfrac{1}{r_A}\right)$
-:::step $\dfrac{Qq}{4\pi\varepsilon_0} = 9 \times 10^9 \times 2 \times 10^{-6} \times 5 \times 10^{-6}$.
-$= 0.09$ J·m
+:::idea Climbing a hill costs the same by any road. Forget the stop on the way.
+:::step $kQq$.
+$9\times10^9\times2\times10^{-6}\times5\times10^{-6} = 0.09$ J·m
+:::step Work = $kQq\left(\dfrac{1}{r_\text{end}} - \dfrac{1}{r_\text{start}}\right)$.
+$0.09\left(\dfrac13 - \dfrac16\right)$
 :::step Bracket.
-$\dfrac{1}{3} - \dfrac{1}{6} = \dfrac{1}{6}$
+$\dfrac13 - \dfrac16 = \dfrac16$
 :::answer $\ans{W = 0.09/6 = 0.015\ \text{J} = 15\ \text{mJ}}$
-:::remember **W = kQq(1/r_B − 1/r_A).** Coming closer costs work.
+Positive: we pushed two like charges closer.
+:::remember **Only start and end. Closer to a like charge costs work.**
+```
+
+### A line charge has no zero at infinity
+
+For a wire, $E = \dfrac{\rho_L}{2\pi\varepsilon_0r}$. Add this from $r_A$ to $r_B$:
+
+$$V_{AB} = \int_{r_A}^{r_B}\frac{\rho_L}{2\pi\varepsilon_0r}dr = \frac{\rho_L}{2\pi\varepsilon_0}\ln\frac{r_B}{r_A}$$
+
+A logarithm grows without end, so for an endless wire we cannot call infinity zero. We only use differences. You will meet this logarithm again in the capacitance of cables and lines.
+
+### A charged ball, inside and out
+
+**Metal ball**, radius $a$. Outside it is like a point charge: $V = kQ/r$. At the skin $V = kQ/a$. Inside $E = 0$: no force, so no work, so the height does not change. The potential **inside is $kQ/a$ everywhere**, not zero. A flat hilltop is still high up.
+
+**Insulating ball** with even charge. Inside, $E = \dfrac{kQr}{a^3}$, so on the way in we still climb a little. From the skin to the centre:
+
+$$V_\text{centre} - V_\text{skin} = \int_0^a\frac{kQr}{a^3}dr = \frac{kQ}{2a}$$
+
+So the centre is at $\dfrac{kQ}{a} + \dfrac{kQ}{2a} = 1.5\dfrac{kQ}{a}$.
+
+![E and V of a conducting ball: E is zero inside while V stays at its highest value](fig:em1-ev-ball)
+
+```example Worked example 3: a charge moved inside a charged cloud (GATE 2026 idea)
+A ball of radius 2 m, centred at the origin, has $\rho_v = \dfrac3\pi$ μC/m³ spread evenly. A small charge is moved from $(-3, 0, -4)$ to $(1, 0, 0)$. Find the potential difference it passes through.
+:::given $\given{a = 2\ \text{m}},\ \given{\rho_v = 3/\pi\ \mu\text{C/m}^3}$, start at $\given{\sqrt{9 + 16} = 5\ \text{m}}$, end at $\given{1\ \text{m}}$
+:::find $V_\text{end} - V_\text{start}$
+:::idea Only the distances from the centre count. The road has two parts: from 5 m to the skin at 2 m, and from the skin inwards to 1 m, where the field is different.
+:::step Total charge.
+$Q = \dfrac3\pi\times\dfrac43\pi\times2^3 = 4\times8 = 32\ \mu$C
+:::step $kQ$.
+$9\times10^9\times32\times10^{-6} = 2.88\times10^5$
+:::step Outside part, from 5 m to 2 m.
+$2.88\times10^5\left(\tfrac12 - \tfrac15\right) = 0.864\times10^5$ V
+:::step Inside part: $\displaystyle\int_1^2\frac{kQr}{a^3}dr = \frac{kQ}{8}\times\frac{2^2 - 1^2}{2}$.
+$2.88\times10^5\times\dfrac{1.5}{8} = 0.54\times10^5$ V
+:::step Add.
+$(0.864 + 0.54)\times10^5 = 1.404\times10^5$
+:::answer $\ans{\approx 140\ \text{kV}}$. Multiply by the moved charge to get the work.
+:::remember **Cross the skin? Split the road there.**
 ```
 
 ## E as the negative gradient of V
 
-```formula
-- $\vec E = -\nabla V$: the field points "downhill", from high potential to low potential.
-- Size of the field = potential gradient (V/m). "Potential gradient" and "field intensity" are the same thing in size.
-- Because $\vec E = -\nabla V$ and the curl of a gradient is zero, $\nabla \times \vec E = 0$: the electrostatic field is conservative, $\oint \vec E \cdot d\vec l = 0$.
-```
+You can go from the field to the heights by adding up. The way back is by slopes. For a small step, the climb is $dV = -\vec E\cdot d\vec l$. In lesson 2 we saw $dV = \nabla V\cdot d\vec l$. Both hold for every step, so
 
-```example Worked example 3: field from a potential
-$V = 3x^2y - 2yz$ volts. Find $\vec E$ at $(1, 1, 1)$.
+$$\vec E = -\nabla V$$
+
+The gradient points uphill. A positive charge is pushed **downhill**. That is the minus sign.
+
+Two things follow at once.
+
+- The size of $\vec E$ is the steepness, in volts per metre. "Potential gradient" is another name for it.
+- $\nabla\times\vec E = -\nabla\times\nabla V = 0$. The electrostatic field has no curl. If a question gives only that "the potential is $f(r, z)$" and asks for the curl of $\vec E$, the answer is 0 with no work (GATE 2016).
+
+```example Worked example 4: field from a potential
+$V = 3x^2y - 2yz$ volts. Find $\vec E$ at $(1, 1, 1)$, and the charge density there in free space.
 :::given $\given{V = 3x^2y - 2yz}$
-:::find $\vec E$ at $(1, 1, 1)$
-:::idea The field runs downhill, as steep as the slope in each direction.
-:::step Partial derivatives.
-$\dfrac{\partial V}{\partial x} = 6xy,\ \dfrac{\partial V}{\partial y} = 3x^2 - 2z,\ \dfrac{\partial V}{\partial z} = -2y$
-:::step Values at $(1, 1, 1)$.
-$6,\ 1,\ -2$
+:::find $\vec E$ and $\rho_v$ at $(1, 1, 1)$
+:::idea Slopes with a minus give the field. The outflow of the field gives the charge.
+:::step The three slopes.
+$6xy,\quad 3x^2 - 2z,\quad -2y$
+:::step Values at (1, 1, 1).
+$6,\quad 1,\quad -2$
 :::step $\vec E = -\nabla V$.
-$\vec E = -6\vec a_x - \vec a_y + 2\vec a_z$
-:::answer $\ans{\vec E = -6\vec a_x - \vec a_y + 2\vec a_z\ \text{V/m}}$
-:::remember **E = −∇V. Never forget the minus.**
+$-6\vec a_x - \vec a_y + 2\vec a_z$
+:::step $\nabla\cdot\vec E$: slope of $-6xy$ along $x$, of $-(3x^2 - 2z)$ along $y$, of $2y$ along $z$.
+$-6y + 0 + 0 = -6$
+:::step $\rho_v = \varepsilon_0\nabla\cdot\vec E$.
+$-6\varepsilon_0$
+:::answer $\ans{\vec E = -6\vec a_x - \vec a_y + 2\vec a_z\ \text{V/m}},\ \ans{\rho_v = -6\varepsilon_0\ \text{C/m}^3}$
+:::remember **V → E: minus the slopes. E → ρ: ε times the divergence.**
 ```
 
 ## Equipotential surfaces
 
-```remember
-- An **equipotential surface** joins points at the same potential. No work is done in moving a charge along it.
-- Field lines are always **perpendicular (orthogonal)** to equipotential surfaces. In a uniform field the field lines are parallel straight lines and the equipotentials are parallel planes at right angles to them.
-- Equipotentials of a point charge are spheres around it.
-- The surface of a conductor is an equipotential.
-- For two unequal charges $q$ and $-2q$, the zero-potential surface is where $r_2 = 2r_1$: a sphere (a circle in a plane) around the smaller charge.
-- Potential is not proportional to the field: $V$ goes as $1/r$, $E$ as $1/r^2$.
-```
+On a map, a contour line joins points of the same height. In space, an **equipotential surface** joins points of the same potential. Walk along it and you neither climb nor fall, so you do no work.
 
-```watchout
-- $\vec E = -\nabla V$, with a **minus** sign.
-- $V_{PQ} = V_P - V_Q$. If P is farther from a positive charge than Q, $V_{PQ}$ is **negative**.
-- A point can have zero field but non-zero potential (centre of a charged ring), or zero potential but non-zero field (midpoint between $+q$ and $-q$).
-```
+**Why do field lines cross it at right angles?** If $\vec E$ had a part along the surface, moving along it would take work. It does not. So $\vec E$ has no such part.
+
+- Point charge: balls round it. Line charge: cylinders. Flat plates: parallel planes.
+- The skin of a conductor is an equipotential. That is another way to see that the field leaves it squarely.
+- Where the surfaces are close together, the hill is steep, so $E$ is large.
 
 ![Field lines and equipotentials of a point charge cross at right angles](fig:em1-equip)
 
+```example Worked example 5: where is the potential zero? (GATE 2016)
+Charges $q$ at (0, 0) and $-2q$ at (6, 0). Find the curve in the $xy$-plane on which $V = 0$.
+:::given $\given{q \text{ at } (0, 0)},\ \given{-2q \text{ at } (6, 0)}$
+:::find the zero curve
+:::idea Potentials are only numbers. They cancel where the double charge is twice as far away.
+:::step $V = 0$.
+$\dfrac{kq}{r_1} - \dfrac{2kq}{r_2} = 0$, so $r_2 = 2r_1$
+:::step Square it and put in the distances.
+$(x - 6)^2 + y^2 = 4(x^2 + y^2)$
+:::step Open and collect.
+$x^2 - 12x + 36 + y^2 = 4x^2 + 4y^2$
+$3x^2 + 3y^2 + 12x = 36$
+:::step Divide by 3.
+$x^2 + y^2 + 4x = 12$
+:::step Complete the square.
+$(x + 2)^2 + y^2 = 16$
+:::answer $\ans{(x + 2)^2 + y^2 = 16}$, a circle of radius 4 round $(-2, 0)$
+Check on the $x$-axis: at $x = 2$, distances 2 and 4. At $x = -6$, distances 6 and 12. Both are 1 : 2.
+:::remember **V = 0 for unequal charges: distances in the ratio of the charges. It is a circle round the smaller one.**
+```
+
+![The zero-potential circle around the smaller charge](fig:em1-zero-circle)
+
+## The dipole and the stored energy
+<!-- exam: gate -->
+
+**Dipole.** A plus and a minus charge a small distance $d$ apart. From far away the two almost cancel, but not fully, as one is a little nearer. Seen at the angle $\theta$ from the axis, the plus is nearer by about $d\cos\theta$. So
+
+$$V = kQ\left(\frac{1}{r_1} - \frac{1}{r_2}\right) = kQ\,\frac{r_2 - r_1}{r_1r_2} \approx \frac{kQd\cos\theta}{r^2}$$
+
+$p = Qd$ is called the dipole moment. Because of the cancelling, its potential falls as $1/r^2$ (a single charge: $1/r$) and its field as $1/r^3$. On the middle plane, $\theta = 90°$ and $V = 0$, but the field there is **not** zero.
+
+**Energy.** Build a group of charges one by one. The first costs nothing, as there is no field yet. The second costs $Q_2V_{21}$. The third is pushed by both, and so on. So the energy is one term $\dfrac{kQ_iQ_j}{r_{ij}}$ for **each pair**.
+
+```example Worked example 6: energy of three charges
+Three charges of 1 μC each sit at the corners of a triangle with sides of 10 cm. How much energy did it take to bring them there?
+:::given $\given{Q = 1\ \mu\text{C}},\ \given{d = 0.1\ \text{m}}$
+:::find $W$
+:::idea Count pairs, not charges.
+:::step One pair.
+$\dfrac{9\times10^9\times10^{-6}\times10^{-6}}{0.1} = 0.09$ J
+:::step Three pairs.
+$3\times0.09 = 0.27$ J
+:::answer $\ans{0.27\ \text{J}}$
+:::remember **n charges make n(n − 1)/2 pairs.**
+```
+
+```watchout
+- $\vec E = -\nabla V$, with a **minus**.
+- $V_{PQ} = V_P - V_Q$. If P is farther from a positive charge, it is negative.
+- $E = 0$ does **not** mean $V = 0$ (inside a charged metal ball, centre of a charged ring: $V = kQ/a$). $V = 0$ does **not** mean $E = 0$ (midpoint between $+q$ and $-q$).
+- Potentials add as numbers with signs. Fields add as arrows.
+```
+
+## The reason behind each result
+
+- **Path does not matter:** the field has no curl, so a round trip costs nothing.
+- **$V \propto 1/r$:** adding up $1/r^2$ gives $1/r$.
+- **$V$ constant in a conductor:** no field, no work, no change of height.
+- **$\vec E = -\nabla V$:** a positive charge is pushed downhill.
+- **Lines square to equipotentials:** no work along them.
+- **Dipole falls faster:** two opposite charges nearly cancel.
+
 ## How the exam asks it
 
-- $V = \dfrac{Q}{4\pi\varepsilon r}$, a scalar; potentials add directly.
-- Work $= q\,\Delta V$, independent of the path.
-- $\vec E = -\nabla V$; uniform field $E = V/d$.
-- Field lines ⟂ equipotentials; a conductor is an equipotential body.
+### What APSC asks
+<!-- exam: apsc -->
+
+- $V = \dfrac{Q}{4\pi\varepsilon r}$, a scalar. Volt = joule per coulomb.
+- No work along an equipotential. Field lines are perpendicular to it.
+- Inside a charged hollow ball the potential is the same as on its surface.
+- $\vec E = -\nabla V$. Even field: $E = V/d$.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Work for a move given with extra points on the way (2021, 2026).
+- The equation of the zero-potential curve (2016).
+- $V_{PQ}$ with the right sign (2003).
+- Curl of the field of any charge at rest: 0 (2016).
 
 **Typical GATE-style question:** The potential is V = 2x² + 3y (volts). The electric field at the point (1, 0) is (A) −4ax − 3ay (B) 4ax + 3ay (C) −2ax − 3ay (D) 0. Answer: (A), because E = −∇V.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential') AND cs.slug = 'main'), 'em1-hill', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="40.0" y1="200.0" x2="433.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="440.0,200.0 433.0,203.2 433.0,196.8" fill="currentColor"/><line x1="40.0" y1="200.0" x2="40.0" y2="37.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,30.0 43.1,37.0 36.9,37.0" fill="currentColor"/><text x="446.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">distance</text><text x="48.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<polyline points="60.0,183.3 62.0,183.1 64.0,183.0 66.0,182.8 68.0,182.6 70.0,182.4 72.0,182.1 74.0,181.9 76.0,181.7 78.0,181.5 80.0,181.2 82.0,181.0 84.0,180.8 86.0,180.5 88.0,180.3 90.0,180.0 92.0,179.7 94.0,179.5 96.0,179.2 98.0,178.9 100.0,178.6 102.0,178.3 104.0,177.9 106.0,177.6 108.0,177.3 110.0,176.9 112.0,176.6 114.0,176.2 116.0,175.8 118.0,175.4 120.0,175.0 122.0,174.6 124.0,174.1 126.0,173.7 128.0,173.2 130.0,172.7 132.0,172.2 134.0,171.7 136.0,171.2 138.0,170.6 140.0,170.0 142.0,169.4 144.0,168.8 146.0,168.1 148.0,167.4 150.0,166.7 152.0,165.9 154.0,165.1 156.0,164.3 158.0,163.4 160.0,162.5 162.0,161.5 164.0,160.5 166.0,159.5 168.0,158.3 170.0,157.1 172.0,155.9 174.0,154.5 176.0,153.1 178.0,151.6 180.0,150.0 182.0,148.3 184.0,146.4 186.0,144.4 188.0,142.3 190.0,140.0 192.0,137.5 194.0,134.8 196.0,131.8 198.0,128.6 200.0,125.0 202.0,121.1 204.0,116.7 206.0,111.8 208.0,106.2 210.0,100.0 212.0,92.9 214.0,84.6 216.0,75.0 218.0,63.6 220.0,50.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="260.0,50.0 262.0,63.6 264.0,75.0 266.0,84.6 268.0,92.9 270.0,100.0 272.0,106.2 274.0,111.8 276.0,116.7 278.0,121.1 280.0,125.0 282.0,128.6 284.0,131.8 286.0,134.8 288.0,137.5 290.0,140.0 292.0,142.3 294.0,144.4 296.0,146.4 298.0,148.3 300.0,150.0 302.0,151.6 304.0,153.1 306.0,154.5 308.0,155.9 310.0,157.1 312.0,158.3 314.0,159.5 316.0,160.5 318.0,161.5 320.0,162.5 322.0,163.4 324.0,164.3 326.0,165.1 328.0,165.9 330.0,166.7 332.0,167.4 334.0,168.1 336.0,168.8 338.0,169.4 340.0,170.0 342.0,170.6 344.0,171.2 346.0,171.7 348.0,172.2 350.0,172.7 352.0,173.2 354.0,173.7 356.0,174.1 358.0,174.6 360.0,175.0 362.0,175.4 364.0,175.8 366.0,176.2 368.0,176.6 370.0,176.9 372.0,177.3 374.0,177.6 376.0,177.9 378.0,178.3 380.0,178.6 382.0,178.9 384.0,179.2 386.0,179.5 388.0,179.7 390.0,180.0 392.0,180.3 394.0,180.5 396.0,180.8 398.0,181.0 400.0,181.2 402.0,181.5 404.0,181.7 406.0,181.9 408.0,182.1 410.0,182.4 412.0,182.6 414.0,182.8 416.0,183.0 418.0,183.1 420.0,183.3" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="220.0" y1="50.0" x2="260.0" y2="50.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="240.0" cy="212.0" r="10" fill="#e5484d"/><text x="240.0" y="212.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="300.0" cy="142.0" r="7" fill="#2f6bff"/>
+<line x1="308.0" y1="148.0" x2="332.8" y2="160.4" stroke="#2f6bff" stroke-width="2"/><polygon points="340.0,164.0 331.2,163.6 334.5,157.2" fill="#2f6bff"/>
+<text x="330.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">a positive charge</text>
+<text x="330.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">rolls downhill</text>
+<text x="110.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steep = strong field</text>
+<line x1="150.0" y1="100.0" x2="204.4" y2="117.5" stroke="currentColor" stroke-width="1.2"/><polygon points="212.0,120.0 203.3,121.0 205.5,114.1" fill="currentColor"/>
+<text x="410.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flat = weak field</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential') AND cs.slug = 'main'), 'em1-ev-ball', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 300">
+<line x1="50.0" y1="140.0" x2="303.0" y2="140.0" stroke="currentColor" stroke-width="1.3"/><polygon points="310.0,140.0 303.0,143.2 303.0,136.8" fill="currentColor"/><line x1="50.0" y1="140.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,35.0 53.1,42.0 46.9,42.0" fill="currentColor"/><text x="316.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text><text x="58.0" y="37.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="130.0" y1="45.0" x2="130.0" y2="140.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="130.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="50.0" y1="280.0" x2="303.0" y2="280.0" stroke="currentColor" stroke-width="1.3"/><polygon points="310.0,280.0 303.0,283.1 303.0,276.9" fill="currentColor"/><line x1="50.0" y1="280.0" x2="50.0" y2="182.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,175.0 53.1,182.0 46.9,182.0" fill="currentColor"/><text x="316.0" y="280.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text><text x="58.0" y="177.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="130.0" y1="185.0" x2="130.0" y2="280.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="130.0" y="293.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<polyline points="50.0,140.0 130.0,140.0 130.0,55.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="130.0,55.0 132.1,59.2 134.1,63.1 136.2,66.8 138.2,70.1 140.3,73.3 142.4,76.2 144.4,79.0 146.5,81.6 148.6,84.0 150.6,86.3 152.7,88.4 154.8,90.4 156.8,92.3 158.9,94.1 160.9,95.8 163.0,97.4 165.1,98.9 167.1,100.3 169.2,101.7 171.2,103.0 173.3,104.2 175.4,105.4 177.4,106.5 179.5,107.6 181.6,108.6 183.6,109.5 185.7,110.5 187.8,111.3 189.8,112.2 191.9,113.0 193.9,113.7 196.0,114.5 198.1,115.2 200.1,115.9 202.2,116.5 204.2,117.1 206.3,117.7 208.4,118.3 210.4,118.9 212.5,119.4 214.6,119.9 216.6,120.4 218.7,120.9 220.8,121.3 222.8,121.8 224.9,122.2 226.9,122.6 229.0,123.0 231.1,123.4 233.1,123.8 235.2,124.1 237.2,124.5 239.3,124.8 241.4,125.1 243.4,125.5 245.5,125.8 247.6,126.1 249.6,126.3 251.7,126.6 253.8,126.9 255.8,127.2 257.9,127.4 259.9,127.7 262.0,127.9 264.1,128.1 266.1,128.4 268.2,128.6 270.2,128.8 272.3,129.0 274.4,129.2 276.4,129.4 278.5,129.6 280.6,129.8 282.6,129.9 284.7,130.1 286.8,130.3 288.8,130.5 290.9,130.6 292.9,130.8 295.0,130.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="90.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">0</text>
+<line x1="50.0" y1="195.0" x2="130.0" y2="195.0" stroke="#2f6bff" stroke-width="2.6"/>
+<polyline points="130.0,195.0 132.1,197.1 134.1,199.2 136.2,201.1 138.2,202.9 140.3,204.7 142.4,206.4 144.4,208.0 146.5,209.5 148.6,211.0 150.6,212.4 152.7,213.8 154.8,215.1 156.8,216.3 158.9,217.5 160.9,218.7 163.0,219.8 165.1,220.9 167.1,221.9 169.2,222.9 171.2,223.9 173.3,224.9 175.4,225.8 177.4,226.6 179.5,227.5 181.6,228.3 183.6,229.1 185.7,229.9 187.8,230.6 189.8,231.4 191.9,232.1 193.9,232.8 196.0,233.4 198.1,234.1 200.1,234.7 202.2,235.3 204.2,235.9 206.3,236.5 208.4,237.1 210.4,237.6 212.5,238.2 214.6,238.7 216.6,239.2 218.7,239.7 220.8,240.2 222.8,240.7 224.9,241.1 226.9,241.6 229.0,242.0 231.1,242.4 233.1,242.9 235.2,243.3 237.2,243.7 239.3,244.1 241.4,244.5 243.4,244.8 245.5,245.2 247.6,245.6 249.6,245.9 251.7,246.3 253.8,246.6 255.8,247.0 257.9,247.3 259.9,247.6 262.0,247.9 264.1,248.2 266.1,248.5 268.2,248.8 270.2,249.1 272.3,249.4 274.4,249.7 276.4,250.0 278.5,250.2 280.6,250.5 282.6,250.8 284.7,251.0 286.8,251.3 288.8,251.5 290.9,251.8 292.9,252.0 295.0,252.2" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="90.0" y="183.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">kQ/a</text>
+<text x="215.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kQ/r²</text>
+<text x="225.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">kQ/r</text>
+<text x="345.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Metal ball: no field inside,</text><text x="345.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">so no work to go further in.</text>
+<text x="345.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">The potential stays at its</text><text x="345.0" y="219.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">highest value. It is NOT zero.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential') AND cs.slug = 'main'), 'em1-equip', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 300">
-<circle cx="170.0" cy="150.0" r="40.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
-<circle cx="170.0" cy="150.0" r="70.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
-<circle cx="170.0" cy="150.0" r="100.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="5 4"/>
-<circle cx="170.0" cy="150.0" r="7.0" fill="#e5484d" stroke="none"/>
-<text x="170.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="170.0" cy="150.0" r="40.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="70.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="100.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="150.0" r="8" fill="#e5484d"/><text x="170.0" y="150.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
 <line x1="182.0" y1="150.0" x2="289.0" y2="150.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="295.0,150.0 289.0,152.7 289.0,147.3" fill="#e5484d"/>
 <line x1="180.4" y1="144.0" x2="273.1" y2="90.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="278.3,87.5 274.4,92.8 271.7,88.2" fill="#e5484d"/>
 <line x1="176.0" y1="139.6" x2="229.5" y2="46.9" stroke="#e5484d" stroke-width="1.3"/><polygon points="232.5,41.7 231.8,48.3 227.2,45.6" fill="#e5484d"/>
@@ -674,48 +1956,73 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="170.0" y1="162.0" x2="170.0" y2="269.0" stroke="#e5484d" stroke-width="1.3"/><polygon points="170.0,275.0 167.3,269.0 172.7,269.0" fill="#e5484d"/>
 <line x1="176.0" y1="160.4" x2="229.5" y2="253.1" stroke="#e5484d" stroke-width="1.3"/><polygon points="232.5,258.3 227.2,254.4 231.8,251.7" fill="#e5484d"/>
 <line x1="180.4" y1="156.0" x2="273.1" y2="209.5" stroke="#e5484d" stroke-width="1.3"/><polygon points="278.3,212.5 271.7,211.8 274.4,207.2" fill="#e5484d"/>
-<text x="274.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V3</text>
-<text x="240.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V2</text>
-<text x="208.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V1</text>
+<text x="282.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V₃</text>
+<text x="251.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V₂</text>
+<text x="220.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V₁</text>
 <text x="330.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: field lines (direction of E)</text>
 <text x="330.0" y="104.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue dashed: equipotential surfaces</text>
-<text x="330.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">they always cross at right angles</text>
-<text x="330.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">moving along an equipotential takes no work</text>
-<text x="330.0" y="188.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">E = −grad V: E points towards falling V</text>
+<text x="330.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">they always cross at right angles</text><text x="330.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">moving along an equipotential takes no work</text><text x="330.0" y="188.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">E = −∇V: E points towards falling V</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-potential') AND cs.slug = 'main'), 'em1-zero-circle', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 260">
+<line x1="20.0" y1="125.0" x2="482.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="490.0,125.0 482.0,128.6 482.0,121.4" fill="currentColor"/>
+<line x1="190.0" y1="245.0" x2="190.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/><polygon points="190.0,10.0 193.6,18.0 186.4,18.0" fill="currentColor"/>
+<circle cx="138.0" cy="125.0" r="104.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6"/>
+<line x1="190.0" y1="125.0" x2="185.2" y2="32.3" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="346.0" y1="125.0" x2="185.2" y2="32.3" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="185.2" cy="32.3" r="3.5" fill="currentColor"/>
+<text x="174.4" y="75.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">r₁</text>
+<text x="286.2" y="70.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2r₁</text>
+<text x="206.0" y="144.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">q</text>
+<text x="346.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2q</text>
+<text x="138.0" y="143.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">centre (−2, 0)</text>
+<circle cx="138.0" cy="125.0" r="3.5" fill="#1f9d55"/>
+<text x="400.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V = 0 all along the green circle</text>
+<text x="250.0" y="140.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="24.0" y="140.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−6</text>
+<circle cx="190.0" cy="125.0" r="10" fill="#e5484d"/><text x="190.0" y="125.5" font-size="16.0" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="346.0" cy="125.0" r="13" fill="#2f6bff"/><text x="346.0" y="125.5" font-size="20.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. Charges push each other as $1/r^2$, because their influence spreads over a ball (**Coulomb**).
+2. The push for each coulomb is the **field** $\vec E$. Fields of many charges add as arrows.
+3. Counting the lines through a closed bag gives the charge inside (**Gauss**). At one point this reads $\nabla\cdot\vec D = \rho_v$.
+4. The field has no curl, so every point has a height, the **potential**. The field is its downhill slope: $\vec E = -\nabla V$.
+
+![How charge, field and potential are found from one another](fig:em1-map)
 
 ### Formulas
 
 ```formula
 - Unit vector $\vec a_A = \vec A/|\vec A|$; distance vector = end − start.
-- $\vec A \cdot \vec B = AB\cos\theta$ (scalar); $|\vec A \times \vec B| = AB\sin\theta$ (vector, $\perp$ to both).
-- Gradient → vector; divergence → scalar; curl → vector. curl grad = 0; div curl = 0.
-- Divergence theorem $\oint \vec A \cdot d\vec S = \int \nabla \cdot \vec A\,dv$; Stokes $\oint \vec A \cdot d\vec l = \int (\nabla \times \vec A) \cdot d\vec S$.
-- Radial divergence: spherical $\dfrac{1}{R^2}\dfrac{d(R^2A_R)}{dR}$; cylindrical $\dfrac{1}{r}\dfrac{d(rA_r)}{dr}$.
+- $\vec A \cdot \vec B = AB\cos\theta$; $|\vec A \times \vec B| = AB\sin\theta$.
+- $dv$: $r\,dr\,d\phi\,dz$ (cylinder), $R^2\sin\theta\,dR\,d\theta\,d\phi$ (sphere), $4\pi R^2dR$ (only $R$ matters).
+- Radial divergence: $\dfrac{1}{r}\dfrac{d(rA_r)}{dr}$ (cylinder), $\dfrac{1}{R^2}\dfrac{d(R^2A_R)}{dR}$ (sphere).
+- $\oint \vec A \cdot d\vec S = \int \nabla \cdot \vec A\,dv$; $\oint \vec A \cdot d\vec l = \int (\nabla \times \vec A) \cdot d\vec S$.
 - $F = \dfrac{Q_1Q_2}{4\pi\varepsilon r^2}$; $E = \dfrac{Q}{4\pi\varepsilon r^2}$; $V = \dfrac{Q}{4\pi\varepsilon r}$; $\dfrac{1}{4\pi\varepsilon_0} = 9 \times 10^9$.
-- Line: $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$; sheet: $E = \dfrac{\rho_s}{2\varepsilon_0}$; plates: $E = V/d$.
-- $\vec D = \varepsilon_0\varepsilon_r\vec E$; Gauss $\oint \vec D \cdot d\vec S = Q_{\text{enc}}$; $\nabla \cdot \vec D = \rho_v$; $\nabla \cdot \vec E = \rho_v/\varepsilon$.
-- Insulating sphere: inside $E = \dfrac{Qr}{4\pi\varepsilon_0R^3}$, outside $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$.
-- $\vec E = -\nabla V$; $W = q(V_B - V_A)$.
+- Line $\dfrac{\rho_L}{2\pi\varepsilon_0 r}$; sheet $\dfrac{\rho_s}{2\varepsilon_0}$; skin of a conductor $\dfrac{\rho_s}{\varepsilon_0}$; ring $\dfrac{Qh}{4\pi\varepsilon_0(a^2 + h^2)^{3/2}}$; plates $\dfrac Vd$.
+- $\vec D = \varepsilon_0\varepsilon_r\vec E$; $\oint \vec D \cdot d\vec S = Q_{\text{enc}}$; $\nabla \cdot \vec D = \rho_v$.
+- Insulating ball: inside $E = \dfrac{Qr}{4\pi\varepsilon_0a^3}$, outside $\dfrac{Q}{4\pi\varepsilon_0r^2}$.
+- $\vec E = -\nabla V$; $W = q(V_B - V_A)$; line charge $V_{AB} = \dfrac{\rho_L}{2\pi\varepsilon_0}\ln\dfrac{r_B}{r_A}$.
 ```
 
-### One-line facts that are asked again and again
+### Facts that are asked again and again
 
 ```remember
-- Conservative field: curl = 0. Solenoidal field: divergence = 0. Electrostatic $\vec E$ is conservative; $\vec B$ is solenoidal.
-- $\nabla \cdot (\nabla \times \vec E)$ = zero (a scalar).
-- Permittivity unit: F/m. Field: V/m. Flux density $D$: C/m². Flux: C.
-- Gauss''s law: total flux out of a closed surface = charge enclosed.
-- Inside a hollow (or solid) conductor: $E = 0$; potential everywhere inside = potential of the conductor.
-- Charge given to a conductor sits on its outer surface.
-- Charge $+q$ inside a hollow conductor: inner surface negative, outer surface positive.
-- Field lines ⟂ equipotentials (in a uniform field too).
-- Centre of a charged ring: $E = 0$, force on a charge there = 0.
-- Forces inside a group of charges add to zero (e.g. $3\vec F$ and $2\vec F$ on two of them → $-5\vec F$ on the third).
+- curl grad = 0 (vector zero); div curl = 0 (scalar zero).
+- Conservative: curl = 0 (static $\vec E$). Solenoidal: divergence = 0 ($\vec B$).
+- $\vec a_R/R^2$: divergence 0 away from the centre, $4\pi$ over a ball round it.
+- Units: $\varepsilon$ in F/m, $E$ in V/m, $D$ in C/m², flux in C.
+- Conductor at rest: $E = 0$ inside, one potential, extra charge on the outer surface, field normal and strongest at sharp points.
+- $+q$ inside a hollow conductor: inner wall $-q$, outer wall $+q$.
+- Centre of a charged ring: $E = 0$, $V = kQ/a$.
+- Endless plane: catches half of the charge''s flux.
+- Forces inside a group of charges add to zero.
 - Unit magnetic pole: repels an equal pole 1 m away in vacuum with $\dfrac{1}{4\pi\mu_0}$ N.
-- $\vec a_x \times \vec a_y = \vec a_z$, $\vec a_y \times \vec a_x = -\vec a_z$, $\vec a_x \times \vec a_x = 0$, $\vec a_x \cdot \vec a_x = 1$.
 ```
 
 ### Traps
@@ -723,11 +2030,29 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```watchout
 - Conservative ↔ curl, solenoidal ↔ divergence: don''t swap.
 - $\oint \vec D \cdot d\vec S = Q$ but $\oint \vec E \cdot d\vec S = Q/\varepsilon_0$.
-- Dense field lines = strong field.
+- Crowded field lines = strong field.
 - $V_{PQ} = V_P - V_Q$: watch the sign.
-- Field inside a charged **insulating** sphere is not zero; inside a **conductor** it is.
+- Inside a charged **insulating** ball $E \propto r$; inside a **conductor** $E = 0$.
+- A sheet gives $\rho_s/2\varepsilon_0$, a conductor''s skin $\rho_s/\varepsilon_0$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-chapter-summary') AND cs.slug = 'main'), 'em1-map', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 200">
+<rect x="20.0" y="75.0" width="130.0" height="50.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="85.0" y="91.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">charge</text><text x="85.0" y="108.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ρ</text>
+<rect x="245.0" y="75.0" width="130.0" height="50.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="310.0" y="91.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field</text><text x="310.0" y="108.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E</text>
+<rect x="470.0" y="75.0" width="130.0" height="50.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="535.0" y="91.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">potential</text><text x="535.0" y="108.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="152.0" y1="88.0" x2="235.0" y2="88.0" stroke="currentColor" stroke-width="1.8"/><polygon points="243.0,88.0 235.0,91.6 235.0,84.4" fill="currentColor"/>
+<line x1="243.0" y1="112.0" x2="160.0" y2="112.0" stroke="currentColor" stroke-width="1.8"/><polygon points="152.0,112.0 160.0,108.4 160.0,115.6" fill="currentColor"/>
+<line x1="377.0" y1="88.0" x2="460.0" y2="88.0" stroke="currentColor" stroke-width="1.8"/><polygon points="468.0,88.0 460.0,91.6 460.0,84.4" fill="currentColor"/>
+<line x1="468.0" y1="112.0" x2="385.0" y2="112.0" stroke="currentColor" stroke-width="1.8"/><polygon points="377.0,112.0 385.0,108.4 385.0,115.6" fill="currentColor"/>
+<text x="197.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Coulomb, Gauss</text>
+<text x="197.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ρ = ε ∇·E</text>
+<text x="422.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = −∫E·dl</text>
+<text x="422.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = −∇V</text>
+<polyline points="85.0,127.0 90.6,129.0 96.2,130.9 101.9,132.8 107.5,134.6 113.1,136.4 118.8,138.1 124.4,139.8 130.0,141.4 135.6,143.0 141.2,144.5 146.9,146.0 152.5,147.4 158.1,148.8 163.8,150.1 169.4,151.4 175.0,152.6 180.6,153.8 186.2,154.9 191.9,156.0 197.5,157.0 203.1,158.0 208.8,158.9 214.4,159.8 220.0,160.6 225.6,161.4 231.2,162.1 236.9,162.8 242.5,163.4 248.1,164.0 253.8,164.5 259.4,165.0 265.0,165.4 270.6,165.8 276.2,166.1 281.9,166.4 287.5,166.6 293.1,166.8 298.8,166.9 304.4,167.0 310.0,167.0 315.6,167.0 321.2,166.9 326.9,166.8 332.5,166.6 338.1,166.4 343.8,166.1 349.4,165.8 355.0,165.4 360.6,165.0 366.2,164.5 371.9,164.0 377.5,163.4 383.1,162.8 388.8,162.1 394.4,161.4 400.0,160.6 405.6,159.8 411.2,158.9 416.9,158.0 422.5,157.0 428.1,156.0 433.8,154.9 439.4,153.8 445.0,152.6 450.6,151.4 456.2,150.1 461.9,148.8 467.5,147.4 473.1,146.0 478.8,144.5 484.4,143.0 490.0,141.4 495.6,139.8 501.2,138.1 506.9,136.4 512.5,134.6 518.1,132.8 523.8,130.9 529.4,129.0 535.0,127.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="535.0,127.0 528.7,133.1 526.3,126.4" fill="#1f9d55"/>
+<text x="310.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">straight to V: add up kQ/r, plain numbers</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', 'In a conductor the charges are free to move, so they keep moving until the field inside is zero. That one fact explains almost everything here: the charge sits on the surface, the whole conductor is at one potential, and the field just outside leaves the surface at right angles. The method of images is a neat trick built on the same idea.
 
 ## Current and current density
