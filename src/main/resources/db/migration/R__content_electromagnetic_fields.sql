@@ -14814,19 +14814,31 @@ Capacitor gap → Ampère fails → Maxwell adds the **displacement current**.
 ', '**Answer: (C) 0.19.**
 
 ### The idea
-A changing field makes a voltage in the loop, the voltage a current, the current heat.
+A voltage is induced only while the flux through the loop **changes**. A large flux that stands still does nothing. A small one that changes fast does much.
+
+```formula
+$$e = -\frac{d\Phi}{dt}$$
+```
+
+The loop does not move, the field changes. The induced voltage drives a current through the resistance of the loop. This is the power.
 
 ### This question, step by step
-1. Area $0.005$ m²; peak voltage $314\cdot0.25\cdot0.005 = 0.393$ V
-2. R.m.s. 0.278 V
-3. $\dfrac{0.0771}{0.4} = 0.19$ W. Option **(C)**.
+1. Area: $0.1\times0.05 = 0.005$ m².
+2. Peak of the voltage: $\omega B_mA = 314.16\times0.25\times0.005 = 0.393$ V.
+3. rms: $\dfrac{0.393}{\sqrt2} = 0.278$ V.
+4. $P = \dfrac{0.278^2}{0.4} = \dfrac{0.0771}{0.4} = $ **0.19 W**, option **(C)**.
 
 ### Why not the others
-- **(D) 0.39** uses the peak. The great trap: twice as much.
-- **(A)**, **(B)** slips.
+- **(D) 0.39** calculates with the peak: $\dfrac{0.393^2}{0.4}$. This is the main trap. For power always the rms value.
+- **(B) 0.10** is half of the right value: the ½ was used twice.
+- **(A) 0.04** has no clear base.
+
+Two numbers happen to look alike: the peak voltage is 0.393 V and the wrong power 0.386 W. Do not stop at step 2.
+
+If the frequency were doubled, the voltage would double and the power would grow four times. This is why iron cores are made of thin sheets: in each piece of iron such ring currents flow (eddy currents), and they grow with the square of frequency and flux density.
 
 ```remember
-**Heat: peak² ÷ 2R.** $\dfrac{0.154}{0.8} = 0.19$.
+$E_m = \omega B A$, then ÷ √2, then **E²/R**.
 ```
 ', 'READY', 'NAT', 0.17, 0.2, 1, 'UNVERIFIED', 'gate-2015-s1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14834,19 +14846,31 @@ A changing field makes a voltage in the loop, the voltage a current, the current
 ', solution_md = '**Answer: (C) 0.19.**
 
 ### The idea
-A changing field makes a voltage in the loop, the voltage a current, the current heat.
+A voltage is induced only while the flux through the loop **changes**. A large flux that stands still does nothing. A small one that changes fast does much.
+
+```formula
+$$e = -\frac{d\Phi}{dt}$$
+```
+
+The loop does not move, the field changes. The induced voltage drives a current through the resistance of the loop. This is the power.
 
 ### This question, step by step
-1. Area $0.005$ m²; peak voltage $314\cdot0.25\cdot0.005 = 0.393$ V
-2. R.m.s. 0.278 V
-3. $\dfrac{0.0771}{0.4} = 0.19$ W. Option **(C)**.
+1. Area: $0.1\times0.05 = 0.005$ m².
+2. Peak of the voltage: $\omega B_mA = 314.16\times0.25\times0.005 = 0.393$ V.
+3. rms: $\dfrac{0.393}{\sqrt2} = 0.278$ V.
+4. $P = \dfrac{0.278^2}{0.4} = \dfrac{0.0771}{0.4} = $ **0.19 W**, option **(C)**.
 
 ### Why not the others
-- **(D) 0.39** uses the peak. The great trap: twice as much.
-- **(A)**, **(B)** slips.
+- **(D) 0.39** calculates with the peak: $\dfrac{0.393^2}{0.4}$. This is the main trap. For power always the rms value.
+- **(B) 0.10** is half of the right value: the ½ was used twice.
+- **(A) 0.04** has no clear base.
+
+Two numbers happen to look alike: the peak voltage is 0.393 V and the wrong power 0.386 W. Do not stop at step 2.
+
+If the frequency were doubled, the voltage would double and the power would grow four times. This is why iron cores are made of thin sheets: in each piece of iron such ring currents flow (eddy currents), and they grow with the square of frequency and flux density.
 
 ```remember
-**Heat: peak² ÷ 2R.** $\dfrac{0.154}{0.8} = 0.19$.
+$E_m = \omega B A$, then ÷ √2, then **E²/R**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.17, nat_max = 0.2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

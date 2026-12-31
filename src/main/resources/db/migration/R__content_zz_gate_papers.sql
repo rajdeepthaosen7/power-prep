@@ -1811,17 +1811,26 @@ The Nyquist plot of $G$ encircles the origin
 ', '**Answer: (B) Once.**
 
 ### The idea
-Round the **origin**, not round −1. Then one counts simply the zeros and poles of $G$ itself in the right half: turns = $Z-P$.
+Careful: the question asks for turns around the **origin**, not around −1. For this one looks at the zeros and poles of G itself.
 
-### This question
-Zeros: none. Pole on the right: one ($s = 1$). So one turn (anticlockwise). Option **(B)**.
+```formula
+turns of G around the origin $= Z_G - P_G$ (zeros and poles of G in the right half)
+```
+
+### This question, step by step
+1. Zeros of G in the right half: none.
+2. Poles of G in the right half: $s = +1$. One.
+3. $0 - 1 = -1$: **one** turn, against the direction of the path.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** if one looks only at zeros. The trap.
-- **(D)** counts all poles.
+- **(A)** never is the main trap: one thinks of stability and of −1. Let us see: closed loop $(s - 1)(s + 2)(s + 3) + 1 = s^3 + 4s^2 + s - 5$. The −5 shows one unstable pole. So $N = Z - P = 0$: around **−1** there is no turn. But that was not asked.
+- **(C)** twice and **(D)** thrice count all three poles, or two of them. Only those in the right half count.
+
+Why does it work? If s goes once around a pole, the angle of G turns by a full circle, in the opposite direction. Around a zero it turns in the same direction. Things outside the path only make the angle swing to and fro.
 
 ```remember
-**Round 0: poles and zeros of G. Round −1: those of 1+G.** Read which point is asked.
+Origin → zeros and poles of **G**. −1 → those of **1 + G**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q1.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1833,17 +1842,26 @@ The Nyquist plot of $G$ encircles the origin
 ', solution_md = '**Answer: (B) Once.**
 
 ### The idea
-Round the **origin**, not round −1. Then one counts simply the zeros and poles of $G$ itself in the right half: turns = $Z-P$.
+Careful: the question asks for turns around the **origin**, not around −1. For this one looks at the zeros and poles of G itself.
 
-### This question
-Zeros: none. Pole on the right: one ($s = 1$). So one turn (anticlockwise). Option **(B)**.
+```formula
+turns of G around the origin $= Z_G - P_G$ (zeros and poles of G in the right half)
+```
+
+### This question, step by step
+1. Zeros of G in the right half: none.
+2. Poles of G in the right half: $s = +1$. One.
+3. $0 - 1 = -1$: **one** turn, against the direction of the path.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** if one looks only at zeros. The trap.
-- **(D)** counts all poles.
+- **(A)** never is the main trap: one thinks of stability and of −1. Let us see: closed loop $(s - 1)(s + 2)(s + 3) + 1 = s^3 + 4s^2 + s - 5$. The −5 shows one unstable pole. So $N = Z - P = 0$: around **−1** there is no turn. But that was not asked.
+- **(C)** twice and **(D)** thrice count all three poles, or two of them. Only those in the right half count.
+
+Why does it work? If s goes once around a pole, the angle of G turns by a full circle, in the opposite direction. Around a zero it turns in the same direction. Things outside the path only make the angle swing to and fro.
 
 ```remember
-**Round 0: poles and zeros of G. Round −1: those of 1+G.** Read which point is asked.
+Origin → zeros and poles of **G**. −1 → those of **1 + G**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q1.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3225,17 +3243,32 @@ alternator is reduced to half, the field current required to maintain rated arma
 ', '**Answer: (A) would be equal to $I_f$.**
 
 ### The idea
-Half the speed: half the EMF. But also half the frequency: half the reactance. The short-circuit current is their ratio.
+On short circuit the inner voltage E drives the current through $X_s$ alone. Both depend on the speed:
 
-### This question
-$\dfrac{E/2}{X/2}$: unchanged. Option **(A)**.
+- E is made by moving flux. Half the speed: half the voltage.
+- $X_s = 2\pi fL$. Half the speed: half the frequency, half the reactance.
+
+### This question, step by step
+1. $I_{sc} = \dfrac{E}{X_s}$. The speed is above and below. It cancels.
+2. So the same field current gives the same armature current.
+3. The field current stays **$I_f$**: option **(A)**.
+
+```watchout
+The answer list in our copy of the paper says (D), "cannot be predicted". But the question says that the resistance is negligible, and just this makes the answer clear. We keep (A).
+```
 
 ### Why not the others
-- **(B)** thinks only of the EMF. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $2I_f$ is the main trap: "half the voltage, so double the field". The reactance is forgotten.
+- **(C)** $\dfrac{I_f}{2}$ thinks only of the reactance.
+
+This fact is useful in the test room: for the short-circuit test the speed need not be exact. For the **open-circuit** test it must be exact, because there the voltage follows the speed.
+
+At very low speed it is no longer true: then the resistance counts, since it does not fall with the frequency.
+
+A second view: on short circuit the armature mmf just cancels the field mmf. Ampere-turns against ampere-turns, no speed in it.
 
 ```remember
-**In the short-circuit test the speed need not be held exactly.** In the open-circuit test it must.
+Short-circuit current: **independent of the speed**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3245,17 +3278,32 @@ alternator is reduced to half, the field current required to maintain rated arma
 ', solution_md = '**Answer: (A) would be equal to $I_f$.**
 
 ### The idea
-Half the speed: half the EMF. But also half the frequency: half the reactance. The short-circuit current is their ratio.
+On short circuit the inner voltage E drives the current through $X_s$ alone. Both depend on the speed:
 
-### This question
-$\dfrac{E/2}{X/2}$: unchanged. Option **(A)**.
+- E is made by moving flux. Half the speed: half the voltage.
+- $X_s = 2\pi fL$. Half the speed: half the frequency, half the reactance.
+
+### This question, step by step
+1. $I_{sc} = \dfrac{E}{X_s}$. The speed is above and below. It cancels.
+2. So the same field current gives the same armature current.
+3. The field current stays **$I_f$**: option **(A)**.
+
+```watchout
+The answer list in our copy of the paper says (D), "cannot be predicted". But the question says that the resistance is negligible, and just this makes the answer clear. We keep (A).
+```
 
 ### Why not the others
-- **(B)** thinks only of the EMF. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $2I_f$ is the main trap: "half the voltage, so double the field". The reactance is forgotten.
+- **(C)** $\dfrac{I_f}{2}$ thinks only of the reactance.
+
+This fact is useful in the test room: for the short-circuit test the speed need not be exact. For the **open-circuit** test it must be exact, because there the voltage follows the speed.
+
+At very low speed it is no longer true: then the resistance counts, since it does not fall with the frequency.
+
+A second view: on short circuit the armature mmf just cancels the field mmf. Ampere-turns against ampere-turns, no speed in it.
 
 ```remember
-**In the short-circuit test the speed need not be held exactly.** In the open-circuit test it must.
+Short-circuit current: **independent of the speed**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3645,39 +3693,67 @@ Temperature = voltage, power = current. Thermal resistances in series **add**: j
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from 25% to 75%, the ripple in the load current', 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from
 25% to 75%, the ripple in the load current
-', '**Answer: (C) increases, maximum at 50%, then decreases.**
+', '**Answer: (C) increases, reaches a maximum at 50% duty ratio and then decreases.**
 
 ### The idea
-Always off or always on: no ripple at all. In between it must be largest: in the middle.
+When is the current of a chopper smooth? At $D = 0$ the switch is never on: no voltage, no ripple. At $D = 1$ it is always on: pure dc, no ripple. In between there are pulses. So the ripple must have a **maximum** somewhere in the middle.
 
-### This question
-Ripple ∝ $D(1-D)$: greatest at ½. Option **(C)**.
+```formula
+$$\Delta I \approx \frac{V_s\,D(1 - D)}{f\,L}$$
+```
+
+### This question, step by step
+1. $D = 0.25$: $0.25\times0.75 = 0.1875$.
+2. $D = 0.5$: $0.5\times0.5 = 0.25$. The largest value.
+3. $D = 0.75$: 0.1875 again.
+4. So it rises, has its maximum at 50%, and falls: option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (A), "remains constant". The formula shows clearly that the ripple changes. We keep (C).
+```
 
 ### Why not the others
-- **(D)** more on-time, more ripple. The great trap.
-- **(B)** upside down. **(A)** no.
+- **(A)** is right only if one compares the two ends, 25% and 75%. They are equal. This is the main trap.
+- **(B)** has it upside down.
+- **(D)** looks only at the growing voltage.
+
+A coil in a chopper is therefore always calculated for $D = 0.5$. If it is large enough there, it is large enough everywhere.
 
 ```remember
-**D(1 − D): 0 at both ends, ¼ in the middle.**
+$D(1 - D)$: greatest at **½**, zero at both ends.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1993-q6.25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from 25% to 75%, the ripple in the load current'), stem_md = 'A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from
 25% to 75%, the ripple in the load current
-', solution_md = '**Answer: (C) increases, maximum at 50%, then decreases.**
+', solution_md = '**Answer: (C) increases, reaches a maximum at 50% duty ratio and then decreases.**
 
 ### The idea
-Always off or always on: no ripple at all. In between it must be largest: in the middle.
+When is the current of a chopper smooth? At $D = 0$ the switch is never on: no voltage, no ripple. At $D = 1$ it is always on: pure dc, no ripple. In between there are pulses. So the ripple must have a **maximum** somewhere in the middle.
 
-### This question
-Ripple ∝ $D(1-D)$: greatest at ½. Option **(C)**.
+```formula
+$$\Delta I \approx \frac{V_s\,D(1 - D)}{f\,L}$$
+```
+
+### This question, step by step
+1. $D = 0.25$: $0.25\times0.75 = 0.1875$.
+2. $D = 0.5$: $0.5\times0.5 = 0.25$. The largest value.
+3. $D = 0.75$: 0.1875 again.
+4. So it rises, has its maximum at 50%, and falls: option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (A), "remains constant". The formula shows clearly that the ripple changes. We keep (C).
+```
 
 ### Why not the others
-- **(D)** more on-time, more ripple. The great trap.
-- **(B)** upside down. **(A)** no.
+- **(A)** is right only if one compares the two ends, 25% and 75%. They are equal. This is the main trap.
+- **(B)** has it upside down.
+- **(D)** looks only at the growing voltage.
+
+A coil in a chopper is therefore always calculated for $D = 0.5$. If it is large enough there, it is large enough everywhere.
 
 ```remember
-**D(1 − D): 0 at both ends, ¼ in the middle.**
+$D(1 - D)$: greatest at **½**, zero at both ends.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1993-q6.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4189,24 +4265,25 @@ Same direction → attract. Opposite → repel. $F\propto I^2$. One winding: squ
 ', '**Answer: (C) slot harmonics.**
 
 ### The idea
-Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+The inside of stator and rotor is not smooth. It has teeth and slots. If the bars of the rotor lie exactly parallel to the slots of the stator, then a whole tooth meets a whole tooth at the same moment. The flux jumps, and with it the torque. These ripples are the **slot harmonics**.
 
-The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+**Skew** means: the bars are slightly twisted, by about one slot. Then a bar passes a stator tooth little by little, not all at once. The jumps are smoothed out.
 
-![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
-
-**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
-
-### This question
-Skewing works against the **slot harmonics**. Option **(C)**.
+### This question, step by step
+1. What is smoothed: the ripple by the teeth and slots.
+2. So the torque of the **slot harmonics** is reduced: option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
-- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
-- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
+- **(B)** space harmonics is the main trap. It is a wider word. They also come from the way the winding is spread (5th, 7th). Against those one uses short pitch and distribution. Slot harmonics are one special kind of them.
+- **(A)** Time harmonics come from the supply, for example from an inverter.
+- **(D)** A backward field comes from unbalance.
+
+Skew has three benefits: no locking at the start (cogging), less noise, a smoother torque. The price: a slightly smaller voltage in the bars and a bit more leakage.
+
+Turn the wheel of an electric train toy by hand: you feel the jerks. A skewed rotor feels smooth.
 
 ```remember
-**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
+Skew against **slot** ripple. Short pitch against 5th and 7th.
 ```
 
 **Asked before (APSC):** UTO 2025 Q26.
@@ -4216,24 +4293,25 @@ Skewing works against the **slot harmonics**. Option **(C)**.
 ', solution_md = '**Answer: (C) slot harmonics.**
 
 ### The idea
-Pull a comb across another comb. When the teeth stand just opposite each other, they catch, and it goes in jerks. Now hold one comb a little **slanted**: some teeth catch, while others are just free. It glides smoothly.
+The inside of stator and rotor is not smooth. It has teeth and slots. If the bars of the rotor lie exactly parallel to the slots of the stator, then a whole tooth meets a whole tooth at the same moment. The flux jumps, and with it the torque. These ripples are the **slot harmonics**.
 
-The stator and the rotor of a motor are such combs. The teeth and slots make the field stronger and weaker along the gap. These ripples are the **slot harmonics**. They cause noise, jerking (*cogging*) and small false torques.
+**Skew** means: the bars are slightly twisted, by about one slot. Then a bar passes a stator tooth little by little, not all at once. The jumps are smoothed out.
 
-![A slanted bar lies under a tooth at one end and under a slot at the other](fig:sol-uto-2025-26)
-
-**Skewing** = the rotor bars are set slanted, by about one slot pitch. So each bar feels tooth and slot at the same time, and the ripple cancels along its length.
-
-### This question
-Skewing works against the **slot harmonics**. Option **(C)**.
+### This question, step by step
+1. What is smoothed: the ripple by the teeth and slots.
+2. So the torque of the **slot harmonics** is reduced: option **(C)**.
 
 ### Why not the others
-- **(B) space harmonics** is the main trap. Slot harmonics are one kind of space harmonics, so (B) is not nonsense. But the others (5th, 7th) are fought with **short pitching and distribution** of the winding. For skewing the exact name is slot harmonics.
-- **(A) time harmonics** come from the supply, for example from an inverter. A slanted bar cannot help there.
-- **(D) reverse rotating fields** come from unbalance, or in single-phase motors.
+- **(B)** space harmonics is the main trap. It is a wider word. They also come from the way the winding is spread (5th, 7th). Against those one uses short pitch and distribution. Slot harmonics are one special kind of them.
+- **(A)** Time harmonics come from the supply, for example from an inverter.
+- **(D)** A backward field comes from unbalance.
+
+Skew has three benefits: no locking at the start (cogging), less noise, a smoother torque. The price: a slightly smaller voltage in the bars and a bit more leakage.
+
+Turn the wheel of an electric train toy by hand: you feel the jerks. A skewed rotor feels smooth.
 
 ```remember
-**Skew → slot.** Short pitch, distribution → 5th and 7th. Filter → time harmonics.
+Skew against **slot** ripple. Short pitch against 5th and 7th.
 ```
 
 **Asked before (APSC):** UTO 2025 Q26.
@@ -4247,27 +4325,6 @@ Skewing works against the **slot harmonics**. Option **(C)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'slot harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reverse rotating fields', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-26', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
-<rect x="40" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="66" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="92" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="118" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="144" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="170" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<line x1="72.0" y1="25.0" x2="72.0" y2="125.0" stroke="#e5484d" stroke-width="5"/>
-<text x="110.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bar straight: locks</text>
-<rect x="240" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="266" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="292" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="318" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="344" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<rect x="370" y="25" width="12" height="100" rx="2" fill="#8a8f98" fill-opacity="0.5" stroke="none" stroke-width="1.8"/>
-<line x1="292.0" y1="25.0" x2="318.0" y2="125.0" stroke="#1f9d55" stroke-width="5"/>
-<text x="310.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">bar slanted: smooth</text>
-<text x="110.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator teeth and slots</text>
-<text x="310.0" y="12.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one slot pitch across</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.7';
   IF qid IS NULL THEN
@@ -5378,17 +5435,29 @@ for the combined system on 100 MVA common base is ______ MJ/MVA.
 ', '**Answer: (C) 21.**
 
 ### The idea
-Inertia constant = stored energy ÷ base MVA. Energies may be added, the constants not.
+The constant H tells how much energy sits in the turning rotor, for each MVA of the machine. If two machines swing together, simply add their **energies**. Then divide by the new base.
 
-### This question
-$250\cdot6+150\cdot4 = 2100$ MJ; ÷ 100 = 21. Option **(C)**.
+```formula
+$$H = \frac{\text{stored energy (MJ)}}{\text{base (MVA)}}$$
+```
+
+### This question, step by step
+1. First machine: $250\times6 = 1500$ MJ.
+2. Second: $150\times4 = 600$ MJ.
+3. Together 2100 MJ.
+4. On 100 MVA: $\dfrac{2100}{100} = $ **21 MJ/MVA**, option **(C)**.
 
 ### Why not the others
-- **(B) 10** adds 6 + 4. The great trap.
-- **(A) 5.25** ÷ 400: on its own rating. **(D)** no.
+- **(A) 5.25** divides by 400 MVA, the sum of the ratings. This is the main trap. The question gives the base: 100 MVA.
+- **(B) 10** simply adds 6 and 4. The machines have different sizes, so this is wrong.
+- **(D) 8.4** divides by 250.
+
+H has the unit MJ/MVA, that is, seconds. It says: for so many seconds the rotor could give its rated power out of its swing alone. On its own base H always lies between about 2 and 9 seconds. The 21 seems large, only because the base is small.
+
+Large H means a heavy, slow machine. It is good for stability: the angle grows slowly after a fault, so there is more time to switch off.
 
 ```remember
-**Smaller base, larger number.** The heavy rotor stays the same.
+Do not add H. Add **H × MVA**.
 ```
 ', 'READY', 'NAT', 21, 21, 1, 'REVIEWED', 'gate1994-q4.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5398,17 +5467,29 @@ for the combined system on 100 MVA common base is ______ MJ/MVA.
 ', solution_md = '**Answer: (C) 21.**
 
 ### The idea
-Inertia constant = stored energy ÷ base MVA. Energies may be added, the constants not.
+The constant H tells how much energy sits in the turning rotor, for each MVA of the machine. If two machines swing together, simply add their **energies**. Then divide by the new base.
 
-### This question
-$250\cdot6+150\cdot4 = 2100$ MJ; ÷ 100 = 21. Option **(C)**.
+```formula
+$$H = \frac{\text{stored energy (MJ)}}{\text{base (MVA)}}$$
+```
+
+### This question, step by step
+1. First machine: $250\times6 = 1500$ MJ.
+2. Second: $150\times4 = 600$ MJ.
+3. Together 2100 MJ.
+4. On 100 MVA: $\dfrac{2100}{100} = $ **21 MJ/MVA**, option **(C)**.
 
 ### Why not the others
-- **(B) 10** adds 6 + 4. The great trap.
-- **(A) 5.25** ÷ 400: on its own rating. **(D)** no.
+- **(A) 5.25** divides by 400 MVA, the sum of the ratings. This is the main trap. The question gives the base: 100 MVA.
+- **(B) 10** simply adds 6 and 4. The machines have different sizes, so this is wrong.
+- **(D) 8.4** divides by 250.
+
+H has the unit MJ/MVA, that is, seconds. It says: for so many seconds the rotor could give its rated power out of its swing alone. On its own base H always lies between about 2 and 9 seconds. The 21 seems large, only because the base is small.
+
+Large H means a heavy, slow machine. It is good for stability: the angle grows slowly after a fault, so there is more time to switch off.
 
 ```remember
-**Smaller base, larger number.** The heavy rotor stays the same.
+Do not add H. Add **H × MVA**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 21, nat_max = 21, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6707,16 +6788,36 @@ Static magnetic fields induce currents in closed conducting loops.
 ', '**Answer: (B) False.**
 
 ### The idea
-A magnet lying still beside a ring does nothing. Only when the flux **changes** does a voltage come: by moving, turning or switching.
+A voltage is induced only while the flux through the loop **changes**. A large flux that stands still does nothing. A small one that changes fast does much.
 
-### This question
-Static field, loop at rest: nothing. False: option **(B)**.
+```formula
+$$e = -\frac{d\Phi}{dt}$$
+```
+
+"Static" means: the field does not change with time.
+
+### This question, step by step
+1. The field is constant. The loop is at rest. So the flux through it is constant.
+2. Its change is zero. So the voltage is zero.
+3. No voltage, no current. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** confuses *flux* with *change of flux*. The trap.
+**(A)** is the main trap for those who think of a generator. There the field really is static (a dc field winding), and still a voltage arises. But in a generator the loop **turns**. Its flux changes because of the movement, not because of the field.
+
+So there are three ways to change the flux:
+
+- The field changes (transformer).
+- The loop moves or turns (generator).
+- The loop changes its size.
+
+A static field alone does none of these.
+
+There is one exception from another world: a superconductor. If it is cooled in a static field, currents begin to flow without any change of the field. GATE does not mean this.
+
+Try it with a magnet and a coil: only while you push it in or pull it out does the needle move. If the magnet rests inside, the needle stands at zero, however strong the magnet is.
 
 ```remember
-**e = −dΦ/dt.** (If the loop moves in an uneven static field, then yes: that is a generator.)
+Not the flux, but its **change** makes the voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6726,16 +6827,36 @@ Static magnetic fields induce currents in closed conducting loops.
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-A magnet lying still beside a ring does nothing. Only when the flux **changes** does a voltage come: by moving, turning or switching.
+A voltage is induced only while the flux through the loop **changes**. A large flux that stands still does nothing. A small one that changes fast does much.
 
-### This question
-Static field, loop at rest: nothing. False: option **(B)**.
+```formula
+$$e = -\frac{d\Phi}{dt}$$
+```
+
+"Static" means: the field does not change with time.
+
+### This question, step by step
+1. The field is constant. The loop is at rest. So the flux through it is constant.
+2. Its change is zero. So the voltage is zero.
+3. No voltage, no current. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** confuses *flux* with *change of flux*. The trap.
+**(A)** is the main trap for those who think of a generator. There the field really is static (a dc field winding), and still a voltage arises. But in a generator the loop **turns**. Its flux changes because of the movement, not because of the field.
+
+So there are three ways to change the flux:
+
+- The field changes (transformer).
+- The loop moves or turns (generator).
+- The loop changes its size.
+
+A static field alone does none of these.
+
+There is one exception from another world: a superconductor. If it is cooled in a static field, currents begin to flow without any change of the field. GATE does not mean this.
+
+Try it with a magnet and a coil: only while you push it in or pull it out does the needle move. If the magnet rests inside, the needle stands at zero, however strong the magnet is.
 
 ```remember
-**e = −dΦ/dt.** (If the loop moves in an uneven static field, then yes: that is a generator.)
+Not the flux, but its **change** makes the voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6763,16 +6884,25 @@ A 3-phase induction motor coupled to a pump is operating at normal speed. If one
 ', '**Answer: (B) False.**
 
 ### The idea
-One line gone: the motor becomes a single-phase one. Such a motor cannot **start**, but it can **go on running**.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
 
-### This question
-It keeps turning, a little slower, humming, with about √3 times the current or more. So false: option **(B)**.
+If one line of a three-phase motor is lost, the other two form a single-phase supply. So the motor behaves like a single-phase motor.
+
+### This question, step by step
+1. A single-phase motor cannot **start**, because at standstill the two fields are equally strong.
+2. But this motor is **already running**. For the forward field the slip is small, so its torque is large. For the backward field the slip is nearly 2, its torque is small.
+3. The forward torque wins. The motor **keeps running**, a little slower.
+4. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** true only if it stood still or was heavily loaded. The great trap.
+**(A)** is the main trap. It mixes up "cannot start" with "stops". A bicycle also does not fall over while it is rolling.
+
+But there is a danger. The pump wants the same power as before. Now two lines instead of three must carry it. The current rises to about 1.7 times. Without protection the winding burns in some minutes. This fault, **single phasing**, is one of the most frequent causes of burnt motors, mostly because of one blown fuse.
+
+If the load is too heavy, the motor does stop. Its maximum torque is now smaller.
 
 ```remember
-**Single phasing burns many motors, just because they do not stop.** Hence the overload relay.
+One line lost: running motor runs on **and overheats**. A standing one only hums.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6782,16 +6912,25 @@ A 3-phase induction motor coupled to a pump is operating at normal speed. If one
 ', solution_md = '**Answer: (B) False.**
 
 ### The idea
-One line gone: the motor becomes a single-phase one. Such a motor cannot **start**, but it can **go on running**.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
 
-### This question
-It keeps turning, a little slower, humming, with about √3 times the current or more. So false: option **(B)**.
+If one line of a three-phase motor is lost, the other two form a single-phase supply. So the motor behaves like a single-phase motor.
+
+### This question, step by step
+1. A single-phase motor cannot **start**, because at standstill the two fields are equally strong.
+2. But this motor is **already running**. For the forward field the slip is small, so its torque is large. For the backward field the slip is nearly 2, its torque is small.
+3. The forward torque wins. The motor **keeps running**, a little slower.
+4. The statement is **false**, option **(B)**.
 
 ### Why not the others
-**(A)** true only if it stood still or was heavily loaded. The great trap.
+**(A)** is the main trap. It mixes up "cannot start" with "stops". A bicycle also does not fall over while it is rolling.
+
+But there is a danger. The pump wants the same power as before. Now two lines instead of three must carry it. The current rises to about 1.7 times. Without protection the winding burns in some minutes. This fault, **single phasing**, is one of the most frequent causes of burnt motors, mostly because of one blown fuse.
+
+If the load is too heavy, the motor does stop. Its maximum torque is now smaller.
 
 ```remember
-**Single phasing burns many motors, just because they do not stop.** Hence the overload relay.
+One line lost: running motor runs on **and overheats**. A standing one only hums.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8119,17 +8258,29 @@ will be
 ', '**Answer: (A) increase the chopper frequency keeping its duty cycle constant.**
 
 ### The idea
-The mean hangs on the duty cycle: leave it. The ripple hangs on how long the current has to change: shorten that.
+Two different things are set by two different knobs:
 
-### This question
-Option **(A)**.
+- The **average** current depends only on the duty cycle D.
+- The **ripple** depends on how long the current can run up or down. That is the period, so the frequency.
+
+### This question, step by step
+1. The average shall stay: do not touch D.
+2. The ripple shall become smaller: shorter periods, that is a **higher frequency**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** changes the mean too. The great trap.
-- **(C)** more ripple. **(D)** less mean.
+- **(B)** is the main trap: "increase both in equal ratio". This would double D from 50% to 100%, and the average current would change.
+- **(C)** a lower frequency makes the ripple larger.
+- **(D)** a smaller D lowers the average.
+
+A picture: a shower with hot and cold water in turns. If you switch once in a minute, you freeze and burn. If you switch ten times a second, you feel warm water. The mixture is the same, only the ripple is gone.
+
+Why not take a very high frequency then? At each switching a little energy is lost in the transistor. At high frequency these losses grow. So one looks for a compromise. In 1995 it was some kilohertz, today with new transistors some 100 kHz.
+
+The other way to less ripple is a larger coil. But that costs copper and weight.
 
 ```remember
-**Mean: D. Ripple: 1/f.** Price: more switching loss.
+**D** for the average, **f** (or L) for the ripple.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8140,17 +8291,29 @@ will be
 ', solution_md = '**Answer: (A) increase the chopper frequency keeping its duty cycle constant.**
 
 ### The idea
-The mean hangs on the duty cycle: leave it. The ripple hangs on how long the current has to change: shorten that.
+Two different things are set by two different knobs:
 
-### This question
-Option **(A)**.
+- The **average** current depends only on the duty cycle D.
+- The **ripple** depends on how long the current can run up or down. That is the period, so the frequency.
+
+### This question, step by step
+1. The average shall stay: do not touch D.
+2. The ripple shall become smaller: shorter periods, that is a **higher frequency**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B)** changes the mean too. The great trap.
-- **(C)** more ripple. **(D)** less mean.
+- **(B)** is the main trap: "increase both in equal ratio". This would double D from 50% to 100%, and the average current would change.
+- **(C)** a lower frequency makes the ripple larger.
+- **(D)** a smaller D lowers the average.
+
+A picture: a shower with hot and cold water in turns. If you switch once in a minute, you freeze and burn. If you switch ten times a second, you feel warm water. The mixture is the same, only the ripple is gone.
+
+Why not take a very high frequency then? At each switching a little energy is lost in the transistor. At high frequency these losses grow. So one looks for a compromise. In 1995 it was some kilohertz, today with new transistors some 100 kHz.
+
+The other way to less ripple is a larger coil. But that costs copper and weight.
 
 ```remember
-**Mean: D. Ripple: 1/f.** Price: more switching loss.
+**D** for the average, **f** (or L) for the ripple.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8180,17 +8343,31 @@ small. During starting, the current inrush can be avoided without sacrificing th
 ', '**Answer: (B) low voltage keeping the V/f ratio constant.**
 
 ### The idea
-Start with a **slow** field. The rotor is hardly behind it: little current. Voltage lowered along with it: the flux stays full, so the torque too.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+What do we want? A small current at the start, but the **full** torque. The torque needs flux. So the flux must stay at its normal value: V/f constant.
+
+### This question, step by step
+1. Begin with a low frequency, for example 3 Hz, and the fitting low voltage.
+2. The field turns slowly. The rotor is hardly behind. The slip speed is small, so the current is normal.
+3. The flux is full, so the torque is full.
+4. Then raise both slowly. Option **(B)**.
 
 ### Why not the others
-- **(A)** less current, but torque falls with the square. The great trap.
-- **(C)** full voltage at low frequency: iron saturates, huge current. **(D)** the usual inrush.
+- **(A)** low voltage at **rated** frequency is the main trap. The current is small, but so is the flux. The torque falls with the square. This is what all older starters do.
+- **(C)** rated voltage at low frequency: far too much flux, the iron saturates, the current becomes enormous.
+- **(D)** is direct starting with 6 times the current.
+
+"Without sacrificing the starting torque" is the important phrase. It removes (A).
+
+An electric car or a train starts just in this way: soft, strong, without a current jump.
+
+"Stator resistance negligible" excuses the voltage boost that one needs in reality.
 
 ```remember
-**Soft start by frequency: full torque at rated current.** A lift does it that way.
+Low frequency **and** low voltage: full torque with normal current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8200,17 +8377,31 @@ small. During starting, the current inrush can be avoided without sacrificing th
 ', solution_md = '**Answer: (B) low voltage keeping the V/f ratio constant.**
 
 ### The idea
-Start with a **slow** field. The rotor is hardly behind it: little current. Voltage lowered along with it: the flux stays full, so the torque too.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+What do we want? A small current at the start, but the **full** torque. The torque needs flux. So the flux must stay at its normal value: V/f constant.
+
+### This question, step by step
+1. Begin with a low frequency, for example 3 Hz, and the fitting low voltage.
+2. The field turns slowly. The rotor is hardly behind. The slip speed is small, so the current is normal.
+3. The flux is full, so the torque is full.
+4. Then raise both slowly. Option **(B)**.
 
 ### Why not the others
-- **(A)** less current, but torque falls with the square. The great trap.
-- **(C)** full voltage at low frequency: iron saturates, huge current. **(D)** the usual inrush.
+- **(A)** low voltage at **rated** frequency is the main trap. The current is small, but so is the flux. The torque falls with the square. This is what all older starters do.
+- **(C)** rated voltage at low frequency: far too much flux, the iron saturates, the current becomes enormous.
+- **(D)** is direct starting with 6 times the current.
+
+"Without sacrificing the starting torque" is the important phrase. It removes (A).
+
+An electric car or a train starts just in this way: soft, strong, without a current jump.
+
+"Stator resistance negligible" excuses the voltage boost that one needs in reality.
 
 ```remember
-**Soft start by frequency: full torque at rated current.** A lift does it that way.
+Low frequency **and** low voltage: full torque with normal current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8726,17 +8917,30 @@ ______
 ', '**Answer: (B) 4.**
 
 ### The idea
-An induction motor runs a bit **below** a synchronous speed: 3000, 1500, 1000, 750. The next one above 1250 counts.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-1500: 4 poles. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+An induction motor always runs a **little below** its synchronous speed. So look for the next possible value above 1250.
+
+### This question, step by step
+1. Possible speeds at 50 Hz: 2 poles 3000, 4 poles 1500, 6 poles 1000, 8 poles 750.
+2. 1250 lies between 1000 and 1500. The next above is 1500.
+3. So **4 poles**, option **(B)**. Slip: $\dfrac{250}{1500} = 16.7\%$.
 
 ### Why not the others
-- **(C)** 1000 rpm: it would run **faster** than the field. The trap: 1250 lies just in the middle.
-- **(A)** slip 58%: not stable. **(D)** no.
+- **(C) 6** is the main trap: 1000 is just as near as 1500. But then the motor would run **faster** than its field. That is a generator, not a motor.
+- **(A) 2**: with 3000 rpm the slip would be 58%. Such a motor would not run stably.
+- **(D) 8**: 750 is below 1250.
+
+A slip of 16.7% is quite much. Usual are 2 to 5%. But the word "stably" says that it still lies before the maximum of the torque curve. This is possible in a motor with a large rotor resistance.
+
+In the exam the speed is normally near: 1440, 960, 720. Then the number of poles can be seen at once.
 
 ```remember
-**Always the next higher synchronous speed.**
+Motor: next synchronous speed **above** the given speed.
 ```
 ', 'READY', 'NAT', 4, 4, 1, 'REVIEWED', 'gate1995-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8745,17 +8949,30 @@ ______
 ', solution_md = '**Answer: (B) 4.**
 
 ### The idea
-An induction motor runs a bit **below** a synchronous speed: 3000, 1500, 1000, 750. The next one above 1250 counts.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-1500: 4 poles. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+An induction motor always runs a **little below** its synchronous speed. So look for the next possible value above 1250.
+
+### This question, step by step
+1. Possible speeds at 50 Hz: 2 poles 3000, 4 poles 1500, 6 poles 1000, 8 poles 750.
+2. 1250 lies between 1000 and 1500. The next above is 1500.
+3. So **4 poles**, option **(B)**. Slip: $\dfrac{250}{1500} = 16.7\%$.
 
 ### Why not the others
-- **(C)** 1000 rpm: it would run **faster** than the field. The trap: 1250 lies just in the middle.
-- **(A)** slip 58%: not stable. **(D)** no.
+- **(C) 6** is the main trap: 1000 is just as near as 1500. But then the motor would run **faster** than its field. That is a generator, not a motor.
+- **(A) 2**: with 3000 rpm the slip would be 58%. Such a motor would not run stably.
+- **(D) 8**: 750 is below 1250.
+
+A slip of 16.7% is quite much. Usual are 2 to 5%. But the word "stably" says that it still lies before the maximum of the torque curve. This is possible in a motor with a large rotor resistance.
+
+In the exam the speed is normally near: 1440, 960, 720. Then the number of poles can be seen at once.
 
 ```remember
-**Always the next higher synchronous speed.**
+Motor: next synchronous speed **above** the given speed.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4, nat_max = 4, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8783,19 +9000,31 @@ An induction motor runs a bit **below** a synchronous speed: 3000, 1500, 1000, 7
 ', '**Answer: (B) 0.844.**
 
 ### The idea
-The coils of a phase lie in several slots, so their voltages add as short arrows in a bow. The distribution factor = straight line ÷ length of the bow.
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
+
+```formula
+$$k_d = \frac{\sin(q\gamma/2)}{q\,\sin(\gamma/2)}$$
+```
+
+γ is the angle between two slots (electrical), q the number of slots of one phase group.
 
 ### This question, step by step
-1. Slot angle: $\dfrac{180\cdot8}{36} = 40°$
-2. 120° spread: 3 slots
-3. $\dfrac{\sin60°}{3\sin20°} = 0.844$. Option **(B)**.
+1. Slot angle: $\gamma = \dfrac{180^\circ\times8}{36} = 40^\circ$.
+2. The phase spread is 120°. So $q = \dfrac{120}{40} = 3$ slots.
+3. $k_d = \dfrac{\sin60^\circ}{3\sin20^\circ} = \dfrac{0.866}{1.026} = $ **0.844**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(D)** are the values for 60° spread. The great trap.
-- **(C)** $\sin60°$ alone.
+- **(D) 0.960** is the value for the usual spread of 60°. With 40° slots $q$ would be 1.5. This is the main trap. Read "120° phase spread".
+- **(A) 0.955** is the formula for very many slots with 60°.
+- **(C) 0.866** is only $\sin60^\circ$.
+
+### Check
+For very many slots and 120° the value would be $\dfrac{\sin60^\circ}{\pi/3} = 0.827$. With 3 slots it must be a bit larger: 0.844 ✓.
+
+So a 60° spread gives 13% more voltage from the same copper. That is why it is the usual one.
 
 ```remember
-$k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$. **60° spread: about 0.96; 120°: about 0.84.**
+Wider spread, **smaller** factor: 60° about 0.96, 120° about 0.84, 180° about 0.64.
 ```
 ', 'READY', 'NAT', 0.83, 0.85, 2, 'REVIEWED', 'gate1995-q2.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8803,19 +9032,31 @@ $k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$. **60° spread: about 0.96; 120
 ', solution_md = '**Answer: (B) 0.844.**
 
 ### The idea
-The coils of a phase lie in several slots, so their voltages add as short arrows in a bow. The distribution factor = straight line ÷ length of the bow.
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
+
+```formula
+$$k_d = \frac{\sin(q\gamma/2)}{q\,\sin(\gamma/2)}$$
+```
+
+γ is the angle between two slots (electrical), q the number of slots of one phase group.
 
 ### This question, step by step
-1. Slot angle: $\dfrac{180\cdot8}{36} = 40°$
-2. 120° spread: 3 slots
-3. $\dfrac{\sin60°}{3\sin20°} = 0.844$. Option **(B)**.
+1. Slot angle: $\gamma = \dfrac{180^\circ\times8}{36} = 40^\circ$.
+2. The phase spread is 120°. So $q = \dfrac{120}{40} = 3$ slots.
+3. $k_d = \dfrac{\sin60^\circ}{3\sin20^\circ} = \dfrac{0.866}{1.026} = $ **0.844**, option **(B)**.
 
 ### Why not the others
-- **(A)**, **(D)** are the values for 60° spread. The great trap.
-- **(C)** $\sin60°$ alone.
+- **(D) 0.960** is the value for the usual spread of 60°. With 40° slots $q$ would be 1.5. This is the main trap. Read "120° phase spread".
+- **(A) 0.955** is the formula for very many slots with 60°.
+- **(C) 0.866** is only $\sin60^\circ$.
+
+### Check
+For very many slots and 120° the value would be $\dfrac{\sin60^\circ}{\pi/3} = 0.827$. With 3 slots it must be a bit larger: 0.844 ✓.
+
+So a 60° spread gives 13% more voltage from the same copper. That is why it is the usual one.
 
 ```remember
-$k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$. **60° spread: about 0.96; 120°: about 0.84.**
+Wider spread, **smaller** factor: 60° about 0.96, 120° about 0.84, 180° about 0.64.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.83, nat_max = 0.85, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -8844,17 +9085,30 @@ reduced to ______ (as a fraction) of that when started by means of a star-delta 
 ', '**Answer: (C) 0.75.**
 
 ### The idea
-Autotransformer at half voltage: motor current half, supply current half of that again: a quarter. Star-delta: a third.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$\dfrac{1/4}{1/3} = 0.75$. Option **(C)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+### This question, step by step
+1. Autotransformer with 50%: supply current $0.5^2 = 0.25$ of direct starting.
+2. Star-delta: $\dfrac13$ of direct starting.
+3. Ratio: $\dfrac{0.25}{1/3} = $ **0.75**, option **(C)**.
 
 ### Why not the others
-- **(D) 1.33** upside down. The great trap.
-- **(B)** compared with direct starting. **(A)** only the motor current.
+- **(D) 1.33** is the turned ratio. This is the main trap. Read: autotransformer **compared with** star-delta.
+- **(A) 0.5** takes the motor current instead of the supply current.
+- **(B) 0.25** compares with direct starting.
+
+And the torque? Autotransformer 25%, star-delta 33%. So here the star-delta starter gives more torque, but also takes more current. In both methods current and torque are lowered in the same proportion. That is why they are better than a series resistor: there the torque falls with the square, but the supply current only in proportion.
+
+Star-delta is simple and cheap, but has only one step, and the motor must be made for delta. The autotransformer has taps for 50, 65, 80%. Star-delta is the same as an autotransformer with 57.7%.
 
 ```remember
-**Star-delta = autotransformer with 57.7% tapping.**
+Supply current: autotransformer **x²**, star-delta **1/3**.
 ```
 ', 'READY', 'NAT', 0.75, 0.75, 2, 'REVIEWED', 'gate1995-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -8863,17 +9117,30 @@ reduced to ______ (as a fraction) of that when started by means of a star-delta 
 ', solution_md = '**Answer: (C) 0.75.**
 
 ### The idea
-Autotransformer at half voltage: motor current half, supply current half of that again: a quarter. Star-delta: a third.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$\dfrac{1/4}{1/3} = 0.75$. Option **(C)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+### This question, step by step
+1. Autotransformer with 50%: supply current $0.5^2 = 0.25$ of direct starting.
+2. Star-delta: $\dfrac13$ of direct starting.
+3. Ratio: $\dfrac{0.25}{1/3} = $ **0.75**, option **(C)**.
 
 ### Why not the others
-- **(D) 1.33** upside down. The great trap.
-- **(B)** compared with direct starting. **(A)** only the motor current.
+- **(D) 1.33** is the turned ratio. This is the main trap. Read: autotransformer **compared with** star-delta.
+- **(A) 0.5** takes the motor current instead of the supply current.
+- **(B) 0.25** compares with direct starting.
+
+And the torque? Autotransformer 25%, star-delta 33%. So here the star-delta starter gives more torque, but also takes more current. In both methods current and torque are lowered in the same proportion. That is why they are better than a series resistor: there the torque falls with the square, but the supply current only in proportion.
+
+Star-delta is simple and cheap, but has only one step, and the motor must be made for delta. The autotransformer has taps for 50, 65, 80%. Star-delta is the same as an autotransformer with 57.7%.
 
 ```remember
-**Star-delta = autotransformer with 57.7% tapping.**
+Supply current: autotransformer **x²**, star-delta **1/3**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.75, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9806,17 +10073,35 @@ equal to ______ percentage of the fundamental.
 ', '**Answer: (B) 20.**
 
 ### The idea
-In a square wave the harmonics shrink as 1/n.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$\dfrac15 = 20\%$. Option **(B)**.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+### This question, step by step
+1. Fifth harmonic: $\dfrac15$ of the fundamental.
+2. $\dfrac15 = $ **20%**, option **(B)**.
 
 ### Why not the others
-- **(D) 33.3** the third. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 33.3%** is the third harmonic. This is the main trap for a hasty reader.
+- **(C) 25%** would be the fourth. A square wave has no even harmonics at all: its lower half is the mirror image of the upper one.
+- **(A) 5%** mixes the number 5 with a percentage.
+
+The list for a square wave:
+
+| Harmonic | 3rd | 5th | 7th | 9th | 11th |
+|---|---|---|---|---|---|
+| Part | 33.3% | 20% | 14.3% | 11.1% | 9.1% |
+
+They fall slowly. That is why a square wave is a poor supply for motors: the 5th harmonic makes a field that turns backwards, and it heats the winding.
+
+In a three-phase bridge the 3rd and the 9th vanish between the lines, but the 5th stays with 20%.
+
+How does one get rid of it? With a pulse width in which the 5th is zero: $\sin\dfrac{5d}{2} = 0$, $d = 144^\circ$. Or with fast switching (PWM): then only harmonics of high order are left, and a small filter takes them away.
 
 ```remember
-**3rd 33%, 5th 20%, 7th 14%. Even ones: none.**
+n-th harmonic of a square wave: **1/n**, only odd n.
 ```
 ', 'READY', 'NAT', 20, 20, 1, 'REVIEWED', 'gate1995-q2.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9825,17 +10110,35 @@ equal to ______ percentage of the fundamental.
 ', solution_md = '**Answer: (B) 20.**
 
 ### The idea
-In a square wave the harmonics shrink as 1/n.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$\dfrac15 = 20\%$. Option **(B)**.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+### This question, step by step
+1. Fifth harmonic: $\dfrac15$ of the fundamental.
+2. $\dfrac15 = $ **20%**, option **(B)**.
 
 ### Why not the others
-- **(D) 33.3** the third. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 33.3%** is the third harmonic. This is the main trap for a hasty reader.
+- **(C) 25%** would be the fourth. A square wave has no even harmonics at all: its lower half is the mirror image of the upper one.
+- **(A) 5%** mixes the number 5 with a percentage.
+
+The list for a square wave:
+
+| Harmonic | 3rd | 5th | 7th | 9th | 11th |
+|---|---|---|---|---|---|
+| Part | 33.3% | 20% | 14.3% | 11.1% | 9.1% |
+
+They fall slowly. That is why a square wave is a poor supply for motors: the 5th harmonic makes a field that turns backwards, and it heats the winding.
+
+In a three-phase bridge the 3rd and the 9th vanish between the lines, but the 5th stays with 20%.
+
+How does one get rid of it? With a pulse width in which the 5th is zero: $\sin\dfrac{5d}{2} = 0$, $d = 144^\circ$. Or with fast switching (PWM): then only harmonics of high order are left, and a small filter takes them away.
 
 ```remember
-**3rd 33%, 5th 20%, 7th 14%. Even ones: none.**
+n-th harmonic of a square wave: **1/n**, only odd n.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 20, nat_max = 20, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -9866,17 +10169,35 @@ to the thyristor ThM is ______ μs.
 ', '**Answer: (B) 40.**
 
 ### The idea
-Reverse voltage lasts until the capacitor is empty.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$\dfrac{2\cdot200}{10} = 40\ \mu$s. Option **(B)**. Frequency, duty and L are not needed.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. The capacitor has 200 V, the load current is 10 A.
+2. $t_c = \dfrac{2\ \mu F\times200\ V}{10\ A} = $ **40 µs**, option **(B)**.
 
 ### Why not the others
-- **(C) 80** to full reverse charge. **(D) 140** the ring. The great traps.
-- **(A)** half.
+- **(C) 80** is the time from +200 to −200 V, the whole change. This is the main trap. The thyristor is protected only until zero.
+- **(D) 140** is the time of the swing with the coil: $\pi\sqrt{LC} = \pi\sqrt{10^{-3}\times2\times10^{-6}} = 140$ µs. That is the answer to another question: how long must ThM be on at least?
+- **(A) 20** is half of the right value.
+
+The coil (1 mH), the frequency (400 Hz) and the duty cycle (50%) are not needed. Many questions about this circuit give all the values and ask only for one thing. So first think which formula fits: three things can be asked.
+
+| Asked | Formula |
+|---|---|
+| available turn-off time | $CV/I$ |
+| peak additional current | $V\sqrt{C/L}$ |
+| shortest on time | $\pi\sqrt{LC}$ |
 
 ```remember
-**µF · V ÷ A = µs.**
+Turn-off time contains the **load current**, the swing contains **L**.
 ```
 ', 'READY', 'NAT', 40, 40, 2, 'REVIEWED', 'gate1995-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -9887,17 +10208,35 @@ to the thyristor ThM is ______ μs.
 ', solution_md = '**Answer: (B) 40.**
 
 ### The idea
-Reverse voltage lasts until the capacitor is empty.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$\dfrac{2\cdot200}{10} = 40\ \mu$s. Option **(B)**. Frequency, duty and L are not needed.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. The capacitor has 200 V, the load current is 10 A.
+2. $t_c = \dfrac{2\ \mu F\times200\ V}{10\ A} = $ **40 µs**, option **(B)**.
 
 ### Why not the others
-- **(C) 80** to full reverse charge. **(D) 140** the ring. The great traps.
-- **(A)** half.
+- **(C) 80** is the time from +200 to −200 V, the whole change. This is the main trap. The thyristor is protected only until zero.
+- **(D) 140** is the time of the swing with the coil: $\pi\sqrt{LC} = \pi\sqrt{10^{-3}\times2\times10^{-6}} = 140$ µs. That is the answer to another question: how long must ThM be on at least?
+- **(A) 20** is half of the right value.
+
+The coil (1 mH), the frequency (400 Hz) and the duty cycle (50%) are not needed. Many questions about this circuit give all the values and ask only for one thing. So first think which formula fits: three things can be asked.
+
+| Asked | Formula |
+|---|---|
+| available turn-off time | $CV/I$ |
+| peak additional current | $V\sqrt{C/L}$ |
+| shortest on time | $\pi\sqrt{LC}$ |
 
 ```remember
-**µF · V ÷ A = µs.**
+Turn-off time contains the **load current**, the swing contains **L**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 40, nat_max = 40, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10136,17 +10475,28 @@ Option **(A)**.
 ', '**Answer: (B) $\dfrac{\pi}{2} + \psi$.**
 
 ### The idea
-Put three arrows in order. The armature field lies along the current. The current is ψ ahead of the EMF. The EMF is always 90° ahead of the field that makes it.
+Two rules bring everything into one picture:
 
-### This question
-From armature field back to excitation field: ψ + 90°. Option **(B)**.
+- A coil''s voltage comes from the **change** of its flux. So the emf E is always a quarter turn (90°) away from the field (mmf $F_f$) that makes it.
+- The armature mmf $F_a$ lies in the direction of the current I.
+
+### This question, step by step
+1. Take E at the angle 0. In a motor E is the back voltage, $E = N\dfrac{d\Phi}{dt}$. So E is a quarter turn ahead of the field, and $F_f$ stands at $-\dfrac\pi2$.
+2. The motor takes a leading current. So I is ahead of V, and V is ahead of E (motor). So I is ahead of E by $\psi$.
+3. $F_a$ stands at $+\psi$.
+4. From $F_f$ (at $-\frac\pi2$) to $F_a$ (at $+\psi$): $\dfrac\pi2 + \psi$. Option **(B)**.
 
 ### Why not the others
-- **(C)** a lagging current. The great trap.
-- **(A)** forgets the 90°. **(D)** no.
+- **(C)** $\dfrac\pi2 - \psi$ is the main trap, a sign error.
+- **(A)** forgets the quarter turn.
+- **(D)** mixes the inner and the outer angle.
+
+There is a safe test without any sign rule. A motor with leading current is **overexcited**, and its armature reaction **weakens** the field. To weaken means: the two mmfs stand at more than 90°. Only $\dfrac\pi2 + \psi$ is always more than 90° ✓.
+
+This physical test is worth more than the picture.
 
 ```remember
-**Order from ahead to behind: current, EMF, field.** (Leading motor.)
+Weakening armature reaction: angle **above 90°**. Helping: below.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1995-q1.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10154,17 +10504,28 @@ From armature field back to excitation field: ψ + 90°. Option **(B)**.
 ', solution_md = '**Answer: (B) $\dfrac{\pi}{2} + \psi$.**
 
 ### The idea
-Put three arrows in order. The armature field lies along the current. The current is ψ ahead of the EMF. The EMF is always 90° ahead of the field that makes it.
+Two rules bring everything into one picture:
 
-### This question
-From armature field back to excitation field: ψ + 90°. Option **(B)**.
+- A coil''s voltage comes from the **change** of its flux. So the emf E is always a quarter turn (90°) away from the field (mmf $F_f$) that makes it.
+- The armature mmf $F_a$ lies in the direction of the current I.
+
+### This question, step by step
+1. Take E at the angle 0. In a motor E is the back voltage, $E = N\dfrac{d\Phi}{dt}$. So E is a quarter turn ahead of the field, and $F_f$ stands at $-\dfrac\pi2$.
+2. The motor takes a leading current. So I is ahead of V, and V is ahead of E (motor). So I is ahead of E by $\psi$.
+3. $F_a$ stands at $+\psi$.
+4. From $F_f$ (at $-\frac\pi2$) to $F_a$ (at $+\psi$): $\dfrac\pi2 + \psi$. Option **(B)**.
 
 ### Why not the others
-- **(C)** a lagging current. The great trap.
-- **(A)** forgets the 90°. **(D)** no.
+- **(C)** $\dfrac\pi2 - \psi$ is the main trap, a sign error.
+- **(A)** forgets the quarter turn.
+- **(D)** mixes the inner and the outer angle.
+
+There is a safe test without any sign rule. A motor with leading current is **overexcited**, and its armature reaction **weakens** the field. To weaken means: the two mmfs stand at more than 90°. Only $\dfrac\pi2 + \psi$ is always more than 90° ✓.
+
+This physical test is worth more than the picture.
 
 ```remember
-**Order from ahead to behind: current, EMF, field.** (Leading motor.)
+Weakening armature reaction: angle **above 90°**. Helping: below.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1995-q1.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10192,21 +10553,34 @@ From armature field back to excitation field: ψ + 90°. Option **(B)**.
 ', '**Answer: (B) 1.**
 
 ### The idea
-$Q$ = how strong the coil is against the resistor, at resonance.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
 
 ```formula
-$$Q = \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$$
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
 ```
 
 ### This question, step by step
-1. $\sqrt{\dfrac{0.01}{10^{-4}}} = 10\ \Omega$
-2. $\dfrac{10}{10} = 1$. Option **(B)**.
+1. $LC = 0.01\times100\times10^{-6} = 10^{-6}$. So $\omega_0 = \dfrac{1}{\sqrt{10^{-6}}} = 1000$ rad/s.
+2. Reactance of the coil at resonance: $1000\times0.01 = 10$ Ω.
+3. $Q = \dfrac{10}{10} = $ **1**, option **(B)**.
+
+### Check
+Reactance of the capacitor: $\dfrac{1}{1000\times10^{-4}} = 10$ Ω, the same ✓. At resonance both must be equal.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-**(C) 10** is $\omega_0L$ itself: forgets to divide by $R$. The great trap. **(A)**, **(D)** powers of ten.
+- **(C) 10** stops at the reactance. This is the main trap.
+- **(A) 0.1** and **(D) 100** come from a slip in the powers of ten or a turned fraction.
+
+Q = 1 is a poor resonance. The voltage across the coil is just as large as the supply voltage. In a radio Q is about 100: there 1 V at the input makes 100 V at the coil.
+
+For a **parallel** circuit the formula is turned round: $Q = \dfrac{R}{\omega_0L}$. A large resistance is good there. Here both would give 1, but that is only chance.
 
 ```remember
-**The short way: √(L/C) ÷ R**, no $\omega_0$ needed. $Q = 1$: a very flat peak.
+Series: small R is good. Parallel: large R is good.
 ```
 ', 'READY', 'NAT', 1, 1, 1, 'REVIEWED', 'gate1995-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10214,21 +10588,34 @@ $$Q = \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$$
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-$Q$ = how strong the coil is against the resistor, at resonance.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
 
 ```formula
-$$Q = \frac{\omega_0L}{R} = \frac1R\sqrt{\frac LC}$$
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
 ```
 
 ### This question, step by step
-1. $\sqrt{\dfrac{0.01}{10^{-4}}} = 10\ \Omega$
-2. $\dfrac{10}{10} = 1$. Option **(B)**.
+1. $LC = 0.01\times100\times10^{-6} = 10^{-6}$. So $\omega_0 = \dfrac{1}{\sqrt{10^{-6}}} = 1000$ rad/s.
+2. Reactance of the coil at resonance: $1000\times0.01 = 10$ Ω.
+3. $Q = \dfrac{10}{10} = $ **1**, option **(B)**.
+
+### Check
+Reactance of the capacitor: $\dfrac{1}{1000\times10^{-4}} = 10$ Ω, the same ✓. At resonance both must be equal.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-**(C) 10** is $\omega_0L$ itself: forgets to divide by $R$. The great trap. **(A)**, **(D)** powers of ten.
+- **(C) 10** stops at the reactance. This is the main trap.
+- **(A) 0.1** and **(D) 100** come from a slip in the powers of ten or a turned fraction.
+
+Q = 1 is a poor resonance. The voltage across the coil is just as large as the supply voltage. In a radio Q is about 100: there 1 V at the input makes 100 V at the coil.
+
+For a **parallel** circuit the formula is turned round: $Q = \dfrac{R}{\omega_0L}$. A large resistance is good there. Here both would give 1, but that is only chance.
 
 ```remember
-**The short way: √(L/C) ÷ R**, no $\omega_0$ needed. $Q = 1$: a very flat peak.
+Series: small R is good. Parallel: large R is good.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -11674,17 +12061,32 @@ the same supply voltage, if the motor is changed to star-connection, the startin
 ', '**Answer: (A) 40 Nm.**
 
 ### The idea
-In star each phase gets only $\dfrac{1}{\sqrt3}$ of the voltage. Torque goes with the square: a third.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$\dfrac{120}3 = 40$ Nm. Option **(A)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+In star each winding gets only $\dfrac{1}{\sqrt3}$ of the voltage. The torque goes with the square of the voltage. $\left(\dfrac{1}{\sqrt3}\right)^2 = \dfrac13$.
+
+### This question, step by step
+1. In delta: 120 Nm at the start.
+2. In star: $\dfrac{120}{3} = $ **40 Nm**, option **(A)**.
 
 ### Why not the others
-- 69 (÷ √3) would be the trap.
-- **(B)** the full-load torque. **(C)**, **(D)** no.
+- The number 60 Nm (full load) is given to confuse. **(B) 60** is the main trap: half of 120, or simply the given number.
+- **(C) 90** has no base.
+- **(D) 120** thinks that the torque does not depend on the connection.
+- $\dfrac{120}{\sqrt3} = 69$ would forget the square. It is not offered.
+
+Now think of practice: the load needs 60 Nm. With 40 Nm the motor cannot start with full load! So star-delta is only for machines that start **empty** or lightly: fans, pumps, lathes. A conveyor belt full of stones needs another method.
+
+After the start one switches to delta at about 80% of the speed. If one switches too early, the current jumps nearly to the full starting value, and nothing was gained.
 
 ```remember
-**40 < 60: with full load on it would not start.** Star-delta is for light starts.
+Star instead of delta: torque and supply current both **÷ 3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -11693,17 +12095,32 @@ the same supply voltage, if the motor is changed to star-connection, the startin
 ', solution_md = '**Answer: (A) 40 Nm.**
 
 ### The idea
-In star each phase gets only $\dfrac{1}{\sqrt3}$ of the voltage. Torque goes with the square: a third.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$\dfrac{120}3 = 40$ Nm. Option **(A)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+In star each winding gets only $\dfrac{1}{\sqrt3}$ of the voltage. The torque goes with the square of the voltage. $\left(\dfrac{1}{\sqrt3}\right)^2 = \dfrac13$.
+
+### This question, step by step
+1. In delta: 120 Nm at the start.
+2. In star: $\dfrac{120}{3} = $ **40 Nm**, option **(A)**.
 
 ### Why not the others
-- 69 (÷ √3) would be the trap.
-- **(B)** the full-load torque. **(C)**, **(D)** no.
+- The number 60 Nm (full load) is given to confuse. **(B) 60** is the main trap: half of 120, or simply the given number.
+- **(C) 90** has no base.
+- **(D) 120** thinks that the torque does not depend on the connection.
+- $\dfrac{120}{\sqrt3} = 69$ would forget the square. It is not offered.
+
+Now think of practice: the load needs 60 Nm. With 40 Nm the motor cannot start with full load! So star-delta is only for machines that start **empty** or lightly: fans, pumps, lathes. A conveyor belt full of stones needs another method.
+
+After the start one switches to delta at about 80% of the speed. If one switches too early, the current jumps nearly to the full starting value, and nothing was gained.
 
 ```remember
-**40 < 60: with full load on it would not start.** Star-delta is for light starts.
+Star instead of delta: torque and supply current both **÷ 3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -11731,17 +12148,24 @@ $\dfrac{120}3 = 40$ Nm. Option **(A)**.
 ', '**Answer: (C) Series.**
 
 ### The idea
-In a repulsion motor the rotor current is induced by the same stator current that makes the field. So torque goes with the current **squared**: strong at start, light at speed. That is a series motor.
+In a **repulsion motor** the supply feeds only the stator. The rotor looks like that of a dc machine, with commutator and brushes. But the brushes are connected **with each other**, not with the supply. The current in the rotor is induced by the stator, like in a transformer.
 
-### This question
-Option **(C)**.
+So one and the same current determines both: the field of the stator and the current in the rotor. Just that is the mark of a **series** motor.
+
+### This question, step by step
+1. Field ∝ I, rotor current ∝ I. So the torque ∝ I².
+2. High torque at the start, and the speed falls strongly with load. Without load it would run very fast.
+3. This is the behaviour of a dc **series** motor: option **(C)**.
 
 ### Why not the others
-- **(B) Shunt** nearly constant speed. The trap, since *induction* is involved.
-- **(A)**, **(D)** no.
+- **(B)** shunt is the main trap: a repulsion-**induction** motor, with an additional cage, behaves similar to a shunt or compound motor. But here the plain repulsion motor is asked.
+- **(A)** Separately excited means a constant field, so constant speed.
+- **(D)** Compound lies in between.
+
+It was used where a high starting torque was needed from a single phase, for compressors and pumps on farms. The direction and the torque can be changed by shifting the brushes. Today capacitor motors have replaced it.
 
 ```remember
-**One current makes both field and torque → series character.**
+Same current makes field **and** torque: series character.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -11749,17 +12173,24 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) Series.**
 
 ### The idea
-In a repulsion motor the rotor current is induced by the same stator current that makes the field. So torque goes with the current **squared**: strong at start, light at speed. That is a series motor.
+In a **repulsion motor** the supply feeds only the stator. The rotor looks like that of a dc machine, with commutator and brushes. But the brushes are connected **with each other**, not with the supply. The current in the rotor is induced by the stator, like in a transformer.
 
-### This question
-Option **(C)**.
+So one and the same current determines both: the field of the stator and the current in the rotor. Just that is the mark of a **series** motor.
+
+### This question, step by step
+1. Field ∝ I, rotor current ∝ I. So the torque ∝ I².
+2. High torque at the start, and the speed falls strongly with load. Without load it would run very fast.
+3. This is the behaviour of a dc **series** motor: option **(C)**.
 
 ### Why not the others
-- **(B) Shunt** nearly constant speed. The trap, since *induction* is involved.
-- **(A)**, **(D)** no.
+- **(B)** shunt is the main trap: a repulsion-**induction** motor, with an additional cage, behaves similar to a shunt or compound motor. But here the plain repulsion motor is asked.
+- **(A)** Separately excited means a constant field, so constant speed.
+- **(D)** Compound lies in between.
+
+It was used where a high starting torque was needed from a single phase, for compressors and pumps on farms. The direction and the torque can be changed by shifting the brushes. Today capacitor motors have replaced it.
 
 ```remember
-**One current makes both field and torque → series character.**
+Same current makes field **and** torque: series character.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -11787,16 +12218,32 @@ Option **(C)**.
 ', '**Answer: (D) Stepper motor.**
 
 ### The idea
-A printer must move paper and head by exact small bits. A stepper turns by one fixed angle per pulse: count the pulses, and you know where it stands.
+What must a printer do? Move the head and the paper by small, exact steps, stop, and move again. All this on the command of a computer.
 
-### This question
-Option **(D)**.
+A **stepper motor** turns by a fixed angle for each pulse. The computer only counts the pulses and always knows the position. No sensor is needed.
+
+### This question, step by step
+1. (D) Stepper motor: exact steps, digital control. **Suitable**.
 
 ### Why not the others
-**(B) Hysteresis:** very even speed, for clocks and record players: the trap. **(C)** for small fans. **(A)** no exact position.
+- **(A)** Reluctance motor (synchronous) and **(B)** hysteresis motor run with an exactly constant speed. They were used in clocks, tape recorders and record players. This is the main trap: "exact" is not the same as "in steps".
+- **(C)** Shaded pole motor: simple and cheap, for small fans. Neither exact nor strong.
+
+A small table that is often asked:
+
+| Motor | Typical use |
+|---|---|
+| **stepper** | printer, robot arm, disk drive |
+| hysteresis | clock, record player |
+| shaded pole | small fan, hair dryer |
+| universal | drill, mixer |
+| capacitor run | ceiling fan |
+| series dc | train, crane |
+
+3D printers use the same motor today, mostly with 200 steps for one turn.
 
 ```remember
-**Position by counting, without a sensor.** Printers, 3D printers, CNC.
+Position by **counting pulses**: stepper motor.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -11804,16 +12251,32 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) Stepper motor.**
 
 ### The idea
-A printer must move paper and head by exact small bits. A stepper turns by one fixed angle per pulse: count the pulses, and you know where it stands.
+What must a printer do? Move the head and the paper by small, exact steps, stop, and move again. All this on the command of a computer.
 
-### This question
-Option **(D)**.
+A **stepper motor** turns by a fixed angle for each pulse. The computer only counts the pulses and always knows the position. No sensor is needed.
+
+### This question, step by step
+1. (D) Stepper motor: exact steps, digital control. **Suitable**.
 
 ### Why not the others
-**(B) Hysteresis:** very even speed, for clocks and record players: the trap. **(C)** for small fans. **(A)** no exact position.
+- **(A)** Reluctance motor (synchronous) and **(B)** hysteresis motor run with an exactly constant speed. They were used in clocks, tape recorders and record players. This is the main trap: "exact" is not the same as "in steps".
+- **(C)** Shaded pole motor: simple and cheap, for small fans. Neither exact nor strong.
+
+A small table that is often asked:
+
+| Motor | Typical use |
+|---|---|
+| **stepper** | printer, robot arm, disk drive |
+| hysteresis | clock, record player |
+| shaded pole | small fan, hair dryer |
+| universal | drill, mixer |
+| capacitor run | ceiling fan |
+| series dc | train, crane |
+
+3D printers use the same motor today, mostly with 200 steps for one turn.
 
 ```remember
-**Position by counting, without a sensor.** Printers, 3D printers, CNC.
+Position by **counting pulses**: stepper motor.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -11841,17 +12304,35 @@ Option **(D)**.
 ', '**Answer: (A) 30 degrees.**
 
 ### The idea
-Both windings hang on the same supply. One is thin (much resistance), the other thick (much reactance). So their currents lag differently, but only by about 30°.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
 
-### This question
-Option **(A)**.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+In the resistance split-phase motor there is no capacitor. The two windings are only made differently:
+
+- **Main winding**: thick wire, many turns, deep in the iron. Much reactance, little resistance. Its current lags far behind.
+- **Auxiliary winding**: thin wire. Much resistance, little reactance. Its current lags less.
+
+### This question, step by step
+1. Main current: about 60 to 70° behind the voltage.
+2. Auxiliary current: about 30 to 40° behind.
+3. Difference: around **30°**, option **(A)**.
 
 ### Why not the others
-- **(C) 90** the ideal, only near with a **capacitor**. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 90** is the main trap. That would be the ideal, and a motor with a **capacitor** comes near to it (about 80 to 90°).
+- **(B) 70** is too much for coils alone.
+- **(D) 120** belongs to three phases.
+
+Coils and resistors alone can only make angles between 0 and 90° **behind**. So the difference stays small. A capacitor can bring the current **ahead** of the voltage.
+
+With 30° the torque factor is $\sin30^\circ = 0.5$. So the starting torque is moderate, 1 to 1.5 times the rated one, enough for a fan or a washing machine.
 
 ```remember
-**Small angle, small starting torque: for fans, not for compressors.**
+Without capacitor **30°**, with capacitor nearly 90°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -11859,17 +12340,35 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) 30 degrees.**
 
 ### The idea
-Both windings hang on the same supply. One is thin (much resistance), the other thick (much reactance). So their currents lag differently, but only by about 30°.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
 
-### This question
-Option **(A)**.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+In the resistance split-phase motor there is no capacitor. The two windings are only made differently:
+
+- **Main winding**: thick wire, many turns, deep in the iron. Much reactance, little resistance. Its current lags far behind.
+- **Auxiliary winding**: thin wire. Much resistance, little reactance. Its current lags less.
+
+### This question, step by step
+1. Main current: about 60 to 70° behind the voltage.
+2. Auxiliary current: about 30 to 40° behind.
+3. Difference: around **30°**, option **(A)**.
 
 ### Why not the others
-- **(C) 90** the ideal, only near with a **capacitor**. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 90** is the main trap. That would be the ideal, and a motor with a **capacitor** comes near to it (about 80 to 90°).
+- **(B) 70** is too much for coils alone.
+- **(D) 120** belongs to three phases.
+
+Coils and resistors alone can only make angles between 0 and 90° **behind**. So the difference stays small. A capacitor can bring the current **ahead** of the voltage.
+
+With 30° the torque factor is $\sin30^\circ = 0.5$. So the starting torque is moderate, 1 to 1.5 times the rated one, enough for a fan or a washing machine.
 
 ```remember
-**Small angle, small starting torque: for fans, not for compressors.**
+Without capacitor **30°**, with capacitor nearly 90°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13220,18 +13719,31 @@ then the Q-factor and the active power P consumed by the coil will be affected a
 ', '**Answer: (D) P decreased 4 times, Q is doubled.**
 
 ### The idea
-High $Q$: the coil is nearly all reactance. Twice the frequency: twice the reactance, half the current. And the heat goes with the **square** of the current.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
+
+```formula
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
+```
+
+"High Q" means: the reactance is much larger than the resistance. So the resistance hardly matters for the **current**. But all the power is lost in it.
 
 ### This question, step by step
-1. $Q = \dfrac{\omega L}{R}$: × 2
-2. $P = I^2R$: $(\tfrac12)^2 = \tfrac14$. Option **(D)**.
+1. Twice the frequency: the reactance $\omega L$ doubles. R stays. So Q **doubles**.
+2. The current: $I \approx \dfrac{V}{\omega L}$ is halved.
+3. The power: $P = I^2R$, half the current squared: **one quarter**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(B) halved** forgets the square. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** "P halved" is the main trap: only the current is halved, the square is forgotten.
+- **(C)** P constant would need a constant current.
+- **(A)** has Q in the wrong direction.
+
+One formula for the power in this case: $P \approx \dfrac{V^2R}{(\omega L)^2}$. It shows the 4 at once.
+
+In practice the resistance also rises a little with the frequency, since the current is pressed to the surface of the wire (skin effect). The question leaves this out.
 
 ```remember
-**Same voltage, coil: $P\propto\dfrac{1}{f^2}$.** (The resistance is taken as unchanged.)
+Fixed voltage: more ω, less current. Power goes with the **square** of it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13241,18 +13753,31 @@ then the Q-factor and the active power P consumed by the coil will be affected a
 ', solution_md = '**Answer: (D) P decreased 4 times, Q is doubled.**
 
 ### The idea
-High $Q$: the coil is nearly all reactance. Twice the frequency: twice the reactance, half the current. And the heat goes with the **square** of the current.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
+
+```formula
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
+```
+
+"High Q" means: the reactance is much larger than the resistance. So the resistance hardly matters for the **current**. But all the power is lost in it.
 
 ### This question, step by step
-1. $Q = \dfrac{\omega L}{R}$: × 2
-2. $P = I^2R$: $(\tfrac12)^2 = \tfrac14$. Option **(D)**.
+1. Twice the frequency: the reactance $\omega L$ doubles. R stays. So Q **doubles**.
+2. The current: $I \approx \dfrac{V}{\omega L}$ is halved.
+3. The power: $P = I^2R$, half the current squared: **one quarter**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(B) halved** forgets the square. The great trap.
-- **(A)**, **(C)** no.
+- **(B)** "P halved" is the main trap: only the current is halved, the square is forgotten.
+- **(C)** P constant would need a constant current.
+- **(A)** has Q in the wrong direction.
+
+One formula for the power in this case: $P \approx \dfrac{V^2R}{(\omega L)^2}$. It shows the 4 at once.
+
+In practice the resistance also rises a little with the frequency, since the current is pressed to the surface of the wire (skin effect). The question leaves this out.
 
 ```remember
-**Same voltage, coil: $P\propto\dfrac{1}{f^2}$.** (The resistance is taken as unchanged.)
+Fixed voltage: more ω, less current. Power goes with the **square** of it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13402,17 +13927,31 @@ Voltage series: input resistance up, output resistance down, wider band, steadie
 ', '**Answer: (B) curve II.**
 
 ### The idea
-Synchronous reactance = open-circuit voltage ÷ short-circuit current. With little field both rise straight: ratio constant. With more field the iron is full: the voltage lags behind, the ratio falls.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
 
-### This question
-First flat, then falling: II. Option **(B)**.
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+So for each field current divide the height of the open-circuit curve by the height of the short-circuit line.
+
+### This question, step by step
+1. Small field: both are straight lines through zero. Their ratio is constant. The curve is **flat** at first.
+2. Larger field: the iron gets full. The open-circuit voltage rises only slowly. But the short-circuit current goes on rising straight.
+3. So the ratio **falls**.
+4. Flat, then falling: curve II, option **(B)**.
 
 ### Why not the others
-- **(A)** no saturation. The trap.
-- **(C)**, **(D)** rise: no.
+- **(A)** curve I, always constant, is the main trap. This is the unsaturated value (air-gap line). Many calculations use it, but it is only a simplification.
+- **(C)** curve III, rising, would mean that the voltage rises faster than the current.
+- **(D)** curve IV starts at zero. A reactance is never zero.
+
+Why does the short-circuit line not bend? The armature current works against the field. Only little flux is left, just enough for the small leakage drop. The iron is far from being full.
+
+And why does saturation make a reactance smaller? A reactance says how much flux one ampere makes. In full iron one ampere more makes little flux.
 
 ```remember
-**Saturated reactance is always smaller.**
+Saturation **lowers** $X_s$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13422,17 +13961,31 @@ First flat, then falling: II. Option **(B)**.
 ', solution_md = '**Answer: (B) curve II.**
 
 ### The idea
-Synchronous reactance = open-circuit voltage ÷ short-circuit current. With little field both rise straight: ratio constant. With more field the iron is full: the voltage lags behind, the ratio falls.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
 
-### This question
-First flat, then falling: II. Option **(B)**.
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+So for each field current divide the height of the open-circuit curve by the height of the short-circuit line.
+
+### This question, step by step
+1. Small field: both are straight lines through zero. Their ratio is constant. The curve is **flat** at first.
+2. Larger field: the iron gets full. The open-circuit voltage rises only slowly. But the short-circuit current goes on rising straight.
+3. So the ratio **falls**.
+4. Flat, then falling: curve II, option **(B)**.
 
 ### Why not the others
-- **(A)** no saturation. The trap.
-- **(C)**, **(D)** rise: no.
+- **(A)** curve I, always constant, is the main trap. This is the unsaturated value (air-gap line). Many calculations use it, but it is only a simplification.
+- **(C)** curve III, rising, would mean that the voltage rises faster than the current.
+- **(D)** curve IV starts at zero. A reactance is never zero.
+
+Why does the short-circuit line not bend? The armature current works against the field. Only little flux is left, just enough for the small leakage drop. The iron is far from being full.
+
+And why does saturation make a reactance smaller? A reactance says how much flux one ampere makes. In full iron one ampere more makes little flux.
 
 ```remember
-**Saturated reactance is always smaller.**
+Saturation **lowers** $X_s$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15173,19 +15726,28 @@ ______ dB.
 ', '**Answer: (C) 33.6.**
 
 ### The idea
-Gain margin: by how much may the gain grow until it swings? Routh tells that at once.
+The **gain margin** says by how much the gain may be raised until the loop becomes unstable. The fastest way is over Routh: find the limit of K and compare it with the present K.
 
 ### This question, step by step
-1. $s^3+6s^2+8s+K$: edge at $K = 48$
-2. Now $K = 1$: margin 48 times
-3. $20\log48 = 33.6$ dB. Option **(C)**.
+1. With a gain K: $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+2. Limit: $6\times8 = K$, so $K = 48$.
+3. Now K is 1. So the margin is a factor of 48.
+4. In decibels: $20\log48 = 20\times1.681 = $ **33.6 dB**, option **(C)**.
+
+### Check
+With the frequency: angle −180° at $\omega = \sqrt8$. Size: $\dfrac{1}{\sqrt8\,\sqrt{12}\,\sqrt{24}} = \dfrac{1}{48}$ ✓.
 
 ### Why not the others
-- **(D) 48** as if it were already decibels. The great trap.
-- **(A)**, **(B)** 6, 24 times.
+- **(D) 48** is the factor, not in decibels. This is the main trap.
+- **(A) 15.6** would be a factor of 6: the limit for poles at 0, −1, −2.
+- **(B) 27.6** is a factor of 24, half of 48.
+
+How to get $\log48$ without a calculator? $48 = 6\times8$: $15.6 + 18.1 = 33.7$. (6 is 15.6 dB, 8 is 18.1 dB.)
+
+33.6 dB is a very large reserve. This loop is slow and sleepy. One would raise the gain to about 5 to 8.
 
 ```remember
-**GM = K_edge ÷ K.** 48 ≈ 50: 34 dB. Quick.
+Third order: $K_{limit}$ = **inner product**. Then 20 log(K_limit/K).
 ```
 ', 'READY', 'NAT', 33.4, 33.8, 2, 'REVIEWED', 'gate1997-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15194,19 +15756,28 @@ ______ dB.
 ', solution_md = '**Answer: (C) 33.6.**
 
 ### The idea
-Gain margin: by how much may the gain grow until it swings? Routh tells that at once.
+The **gain margin** says by how much the gain may be raised until the loop becomes unstable. The fastest way is over Routh: find the limit of K and compare it with the present K.
 
 ### This question, step by step
-1. $s^3+6s^2+8s+K$: edge at $K = 48$
-2. Now $K = 1$: margin 48 times
-3. $20\log48 = 33.6$ dB. Option **(C)**.
+1. With a gain K: $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+2. Limit: $6\times8 = K$, so $K = 48$.
+3. Now K is 1. So the margin is a factor of 48.
+4. In decibels: $20\log48 = 20\times1.681 = $ **33.6 dB**, option **(C)**.
+
+### Check
+With the frequency: angle −180° at $\omega = \sqrt8$. Size: $\dfrac{1}{\sqrt8\,\sqrt{12}\,\sqrt{24}} = \dfrac{1}{48}$ ✓.
 
 ### Why not the others
-- **(D) 48** as if it were already decibels. The great trap.
-- **(A)**, **(B)** 6, 24 times.
+- **(D) 48** is the factor, not in decibels. This is the main trap.
+- **(A) 15.6** would be a factor of 6: the limit for poles at 0, −1, −2.
+- **(B) 27.6** is a factor of 24, half of 48.
+
+How to get $\log48$ without a calculator? $48 = 6\times8$: $15.6 + 18.1 = 33.7$. (6 is 15.6 dB, 8 is 18.1 dB.)
+
+33.6 dB is a very large reserve. This loop is slow and sleepy. One would raise the gain to about 5 to 8.
 
 ```remember
-**GM = K_edge ÷ K.** 48 ≈ 50: 34 dB. Quick.
+Third order: $K_{limit}$ = **inner product**. Then 20 log(K_limit/K).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 33.4, nat_max = 33.8, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15301,18 +15872,29 @@ are ours.)
 ', '**Answer: (A) 240 V, 800 rpm.**
 
 ### The idea
-Same flux: V/f constant. Same torque with same flux: same slip **in rpm**, not in per cent.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
+
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
 
 ### This question, step by step
-1. $400\cdot\dfrac{30}{50} = 240$ V
-2. Before 100 rpm behind; now $900-100 = 800$. Option **(A)**.
+1. Same flux: $V = 400\times\dfrac{30}{50} = $ **240 V**.
+2. At 50 Hz the motor gives 100 Nm at 1400 rpm. So it is 100 rpm behind the field (1500).
+3. At 30 Hz the field turns with 900 rpm. For the same torque again 100 rpm behind.
+4. $900 - 100 = $ **800 rpm**. Option **(A)**.
+
+```watchout
+The paper gave no options here. These four are ours.
+```
 
 ### Why not the others
-- **(B) 840** same slip in per cent (6.7%). The great trap.
-- **(C)** full voltage. **(D)** with the rated slip.
+- **(B) 840** keeps the slip in **percent**: $900\times\dfrac{1400}{1500}$. This is the main trap.
+- **(D) 882** uses the rated speed of 1470: $900\times0.98$. But the load of 100 Nm is not at 1470.
+- **(C) 400 V** at 30 Hz would saturate the iron.
+
+Is 100 Nm below the rated torque? Rated: $\dfrac{20\,000}{153.9} = 130$ Nm at 30 rpm slip speed. And 100 Nm needs 100 rpm? This does not fit to a normal motor. The numbers of the question are not realistic, but the way of thinking is right: take the given point.
 
 ```remember
-**The curve slides to the left, its shape stays.** (The options are ours.)
+Constant flux: the same torque = the same **rpm** behind the field.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15323,18 +15905,29 @@ are ours.)
 ', solution_md = '**Answer: (A) 240 V, 800 rpm.**
 
 ### The idea
-Same flux: V/f constant. Same torque with same flux: same slip **in rpm**, not in per cent.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
+
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
 
 ### This question, step by step
-1. $400\cdot\dfrac{30}{50} = 240$ V
-2. Before 100 rpm behind; now $900-100 = 800$. Option **(A)**.
+1. Same flux: $V = 400\times\dfrac{30}{50} = $ **240 V**.
+2. At 50 Hz the motor gives 100 Nm at 1400 rpm. So it is 100 rpm behind the field (1500).
+3. At 30 Hz the field turns with 900 rpm. For the same torque again 100 rpm behind.
+4. $900 - 100 = $ **800 rpm**. Option **(A)**.
+
+```watchout
+The paper gave no options here. These four are ours.
+```
 
 ### Why not the others
-- **(B) 840** same slip in per cent (6.7%). The great trap.
-- **(C)** full voltage. **(D)** with the rated slip.
+- **(B) 840** keeps the slip in **percent**: $900\times\dfrac{1400}{1500}$. This is the main trap.
+- **(D) 882** uses the rated speed of 1470: $900\times0.98$. But the load of 100 Nm is not at 1470.
+- **(C) 400 V** at 30 Hz would saturate the iron.
+
+Is 100 Nm below the rated torque? Rated: $\dfrac{20\,000}{153.9} = 130$ Nm at 30 rpm slip speed. And 100 Nm needs 100 rpm? This does not fit to a normal motor. The numbers of the question are not realistic, but the way of thinking is right: take the given point.
 
 ```remember
-**The curve slides to the left, its shape stays.** (The options are ours.)
+Constant flux: the same torque = the same **rpm** behind the field.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15455,17 +16048,28 @@ ______ m/s (in units of $10^8$ m/s).
 ', '**Answer: (B) 1.73.**
 
 ### The idea
-In a material a wave is slower: by the **root** of $\varepsilon_r$.
+In empty space a wave runs with $3\times10^8$ m/s. In an insulator the material must be polarized all the way. That costs time, and the wave becomes slower.
 
-### This question
-$\dfrac{3}{\sqrt3} = \sqrt3 = 1.73$. Option **(B)**.
+```formula
+$$v = \frac{c}{\sqrt{\varepsilon_r}}$$
+```
+
+(Cable insulation is not magnetic, so $\mu_r = 1$.)
+
+### This question, step by step
+1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3\times10^8 = $ **1.73 × 10⁸ m/s**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.0** divides by 3. The great trap.
-- **(C)** air. **(D)** faster than light: never.
+- **(A) 1.0** divides by 3 instead of √3. This is the main trap.
+- **(C) 3.0** is the speed on an overhead line, where the field is in air.
+- **(D) 5.2** multiplies. But nothing is faster than light. So it falls at once.
+
+What does it mean for a power engineer? A lightning wave runs on the overhead line at nearly the speed of light and in the cable at about half of it. A 1 km cable is passed in 5.8 µs.
+
+When you look for a fault in a cable with a pulse, you must know this speed. The echo comes after the time $t$, and the fault lies at $\dfrac{v\,t}{2}$.
 
 ```remember
-$v = \dfrac{1}{\sqrt{LC}} = \dfrac{c}{\sqrt{\varepsilon_r}}$. In cables about half to two thirds of the speed of light.
+Overhead line: c. Cable: **c/√ε**, about half to two thirds.
 ```
 ', 'READY', 'NAT', 1.72, 1.74, 1, 'REVIEWED', 'gate1997-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15474,17 +16078,28 @@ ______ m/s (in units of $10^8$ m/s).
 ', solution_md = '**Answer: (B) 1.73.**
 
 ### The idea
-In a material a wave is slower: by the **root** of $\varepsilon_r$.
+In empty space a wave runs with $3\times10^8$ m/s. In an insulator the material must be polarized all the way. That costs time, and the wave becomes slower.
 
-### This question
-$\dfrac{3}{\sqrt3} = \sqrt3 = 1.73$. Option **(B)**.
+```formula
+$$v = \frac{c}{\sqrt{\varepsilon_r}}$$
+```
+
+(Cable insulation is not magnetic, so $\mu_r = 1$.)
+
+### This question, step by step
+1. $v = \dfrac{3\times10^8}{\sqrt3} = \sqrt3\times10^8 = $ **1.73 × 10⁸ m/s**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.0** divides by 3. The great trap.
-- **(C)** air. **(D)** faster than light: never.
+- **(A) 1.0** divides by 3 instead of √3. This is the main trap.
+- **(C) 3.0** is the speed on an overhead line, where the field is in air.
+- **(D) 5.2** multiplies. But nothing is faster than light. So it falls at once.
+
+What does it mean for a power engineer? A lightning wave runs on the overhead line at nearly the speed of light and in the cable at about half of it. A 1 km cable is passed in 5.8 µs.
+
+When you look for a fault in a cable with a pulse, you must know this speed. The echo comes after the time $t$, and the fault lies at $\dfrac{v\,t}{2}$.
 
 ```remember
-$v = \dfrac{1}{\sqrt{LC}} = \dfrac{c}{\sqrt{\varepsilon_r}}$. In cables about half to two thirds of the speed of light.
+Overhead line: c. Cable: **c/√ε**, about half to two thirds.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.72, nat_max = 1.74, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1997-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15602,17 +16217,42 @@ paper gave no options; these four are ours.)
 ', '**Answer: (A) 180 V, −10%.**
 
 ### The idea
-Capacitive load: the drop $jXI$ points straight **against** the voltage. So the machine needs less EMF than it gives out.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
 
-### This question
-$200-20 = 180$ V; $\dfrac{180-200}{200} = -10\%$. Option **(A)**.
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+For a purely capacitive load $\cos\phi = 0$ and $\sin\phi = 1$: the drop lies exactly **against** V.
+
+### This question, step by step
+1. Drop: $10\times2 = 20$ V.
+2. $E = 200 - 20 = $ **180 V**.
+3. Regulation: $\dfrac{180 - 200}{200} = $ **−10%**. Option **(A)**.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-- **(B) 220** an inductive load. The great trap.
-- **(C) 201** a resistive one. **(D)** wrong sign.
+- **(B)** 220 V, +10% is right for a purely **inductive** load. This is the main trap.
+- **(C)** 201 V is right for a **resistor**: $\sqrt{200^2 + 20^2}$. There the drop stands across and is hardly felt.
+- **(D)** has the right voltage, but the wrong sign.
+
+So the same machine with the same current of 10 A:
+
+| Load | E | Regulation |
+|---|---|---|
+| coil | 220 V | +10% |
+| resistor | 201 V | +0.5% |
+| capacitor | 180 V | −10% |
+
+How can the terminal voltage be higher than the inner one? The capacitor current magnetizes the machine. It helps the field. Voltage at the end of a long line without load rises for the same reason.
 
 ```remember
-**Leading: load voltage above the EMF, regulation negative.** (The options are ours.)
+Coil: **add**. Capacitor: **subtract**. Resistor: Pythagoras.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15622,17 +16262,42 @@ paper gave no options; these four are ours.)
 ', solution_md = '**Answer: (A) 180 V, −10%.**
 
 ### The idea
-Capacitive load: the drop $jXI$ points straight **against** the voltage. So the machine needs less EMF than it gives out.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
 
-### This question
-$200-20 = 180$ V; $\dfrac{180-200}{200} = -10\%$. Option **(A)**.
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+For a purely capacitive load $\cos\phi = 0$ and $\sin\phi = 1$: the drop lies exactly **against** V.
+
+### This question, step by step
+1. Drop: $10\times2 = 20$ V.
+2. $E = 200 - 20 = $ **180 V**.
+3. Regulation: $\dfrac{180 - 200}{200} = $ **−10%**. Option **(A)**.
+
+```watchout
+The paper gave no options. These four are ours.
+```
 
 ### Why not the others
-- **(B) 220** an inductive load. The great trap.
-- **(C) 201** a resistive one. **(D)** wrong sign.
+- **(B)** 220 V, +10% is right for a purely **inductive** load. This is the main trap.
+- **(C)** 201 V is right for a **resistor**: $\sqrt{200^2 + 20^2}$. There the drop stands across and is hardly felt.
+- **(D)** has the right voltage, but the wrong sign.
+
+So the same machine with the same current of 10 A:
+
+| Load | E | Regulation |
+|---|---|---|
+| coil | 220 V | +10% |
+| resistor | 201 V | +0.5% |
+| capacitor | 180 V | −10% |
+
+How can the terminal voltage be higher than the inner one? The capacitor current magnetizes the machine. It helps the field. Voltage at the end of a long line without load rises for the same reason.
 
 ```remember
-**Leading: load voltage above the EMF, regulation negative.** (The options are ours.)
+Coil: **add**. Capacitor: **subtract**. Resistor: Pythagoras.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16470,18 +17135,30 @@ now doubled, the new resonant frequency is
 ', '**Answer: (D) $f_o/2$.**
 
 ### The idea
-A heavier weight on a softer spring swings slower. $L$ and $C$ both doubled: product four times, root two times. It stands below: **half**.
+A resonance is a swing between coil and capacitor. Larger parts can store more, so filling and emptying takes longer. The swing becomes slower.
 
-### This question
-Option **(D)**.
+```formula
+$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+```
+
+### This question, step by step
+1. Both L and C are doubled: the product LC becomes **four** times as large.
+2. The root of 4 is 2.
+3. So $f_0$ is halved: **f₀/2**, option **(D)**.
 
 ### Why not the others
-- **(A)** goes the wrong way. The near trap.
-- **(C) ¼** forgets the root. The other trap.
-- **(B)** thinks of the resistor, that it helps. It plays no part.
+- **(C)** $f_0/4$ forgets the root. This is the main trap.
+- **(A)** $2f_0$ goes in the wrong direction.
+- **(B)** "still f₀" would be right if only R were changed, or if L were doubled and C halved.
+
+The resistance plays no part in the series circuit. It only decides how sharp the resonance is.
+
+And the Q factor here? $\dfrac{\omega_0L}{R}$: ω₀ is halved, L is doubled, R is doubled. So Q becomes half. That could be the next question.
+
+A picture: a child on a longer swing goes to and fro more slowly. For half the frequency the swing must be **four** times as long. Again the root.
 
 ```remember
-**L and C both × n → f ÷ n.** $\sqrt{L/C}$ stays, and with $R$ doubled $Q$ is halved.
+Both doubled: product × 4, root × 2, frequency **½**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q1.2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16490,18 +17167,30 @@ now doubled, the new resonant frequency is
 ', solution_md = '**Answer: (D) $f_o/2$.**
 
 ### The idea
-A heavier weight on a softer spring swings slower. $L$ and $C$ both doubled: product four times, root two times. It stands below: **half**.
+A resonance is a swing between coil and capacitor. Larger parts can store more, so filling and emptying takes longer. The swing becomes slower.
 
-### This question
-Option **(D)**.
+```formula
+$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+```
+
+### This question, step by step
+1. Both L and C are doubled: the product LC becomes **four** times as large.
+2. The root of 4 is 2.
+3. So $f_0$ is halved: **f₀/2**, option **(D)**.
 
 ### Why not the others
-- **(A)** goes the wrong way. The near trap.
-- **(C) ¼** forgets the root. The other trap.
-- **(B)** thinks of the resistor, that it helps. It plays no part.
+- **(C)** $f_0/4$ forgets the root. This is the main trap.
+- **(A)** $2f_0$ goes in the wrong direction.
+- **(B)** "still f₀" would be right if only R were changed, or if L were doubled and C halved.
+
+The resistance plays no part in the series circuit. It only decides how sharp the resonance is.
+
+And the Q factor here? $\dfrac{\omega_0L}{R}$: ω₀ is halved, L is doubled, R is doubled. So Q becomes half. That could be the next question.
+
+A picture: a child on a longer swing goes to and fro more slowly. For half the frequency the swing must be **four** times as long. Again the root.
 
 ```remember
-**L and C both × n → f ÷ n.** $\sqrt{L/C}$ stays, and with $R$ doubled $Q$ is halved.
+Both doubled: product × 4, root × 2, frequency **½**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q1.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17256,17 +17945,24 @@ induced voltage in each turn is 2 V (rms). The emf of the whole winding is
 ', '**Answer: (D) 1.273T volt.**
 
 ### The idea
-The turns are spread over the whole half circle. Their arrows form a half circle, and the sum is only its **diameter**.
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
 
-### This question
-Diameter ÷ half circle = $\dfrac2\pi = 0.637$: $2T\cdot0.637 = 1.273T$. Option **(D)**.
+Here the coils are spread over the **whole** pole pitch, 180°. Their voltage pointers form a half circle. The sum is not the length of the arc but the straight line between its ends, the diameter.
+
+### This question, step by step
+1. T coils with one turn, 2 V each. The arc has the length 2T.
+2. Half circle: arc $= \dfrac{\pi}{2}\times$ diameter. So diameter $= \dfrac{2}{\pi}\times2T$.
+3. $0.637\times2T = $ **1.273 T volt**, option **(D)**.
 
 ### Why not the others
-- **(A) 2T** as if all were in step. The great trap.
-- **(C)**, **(B)** other factors.
+- **(A) 2T** adds all voltages plainly. This is the main trap. It would be right if all coils lay in the same slot.
+- **(C) 1.414T** is $\dfrac{2T}{\sqrt2}$. It would fit for a spread of 90° with only two pointers.
+- **(B) 1.11T** uses the form factor of a sine, which has nothing to do here.
+
+So with a full winding a third of the voltage is lost. The coils at the edges bring almost nothing. In practice only **two thirds** of the slots are wound in single-phase machines. The factor is then 0.827, and the last third of the copper would add only little.
 
 ```remember
-**Full spread: 2/π.** That is why single-phase machines leave a third of the slots empty.
+Spread 180°: factor **2/π = 0.637**. Arc and diameter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17275,17 +17971,24 @@ induced voltage in each turn is 2 V (rms). The emf of the whole winding is
 ', solution_md = '**Answer: (D) 1.273T volt.**
 
 ### The idea
-The turns are spread over the whole half circle. Their arrows form a half circle, and the sum is only its **diameter**.
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
 
-### This question
-Diameter ÷ half circle = $\dfrac2\pi = 0.637$: $2T\cdot0.637 = 1.273T$. Option **(D)**.
+Here the coils are spread over the **whole** pole pitch, 180°. Their voltage pointers form a half circle. The sum is not the length of the arc but the straight line between its ends, the diameter.
+
+### This question, step by step
+1. T coils with one turn, 2 V each. The arc has the length 2T.
+2. Half circle: arc $= \dfrac{\pi}{2}\times$ diameter. So diameter $= \dfrac{2}{\pi}\times2T$.
+3. $0.637\times2T = $ **1.273 T volt**, option **(D)**.
 
 ### Why not the others
-- **(A) 2T** as if all were in step. The great trap.
-- **(C)**, **(B)** other factors.
+- **(A) 2T** adds all voltages plainly. This is the main trap. It would be right if all coils lay in the same slot.
+- **(C) 1.414T** is $\dfrac{2T}{\sqrt2}$. It would fit for a spread of 90° with only two pointers.
+- **(B) 1.11T** uses the form factor of a sine, which has nothing to do here.
+
+So with a full winding a third of the voltage is lost. The coils at the edges bring almost nothing. In practice only **two thirds** of the slots are wound in single-phase machines. The factor is then 0.827, and the last third of the copper would add only little.
 
 ```remember
-**Full spread: 2/π.** That is why single-phase machines leave a third of the slots empty.
+Spread 180°: factor **2/π = 0.637**. Arc and diameter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20105,17 +20808,32 @@ connecting
 ', '**Answer: (C) a capacitor in series with the auxiliary winding.**
 
 ### The idea
-Two equal windings draw equal currents, both in step: no turning field. One of them must be shifted in time. A capacitor in **its** path does that.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
 
-### This question
-Option **(C)**.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+Here both windings are **identical**. On the same voltage they carry identical currents, at the same time. α is zero, so no torque. Something must shift the current of one of them.
+
+### This question, step by step
+1. A capacitor in series with **one** winding: its current now comes ahead of the voltage.
+2. The other current stays behind. The angle between them becomes large.
+3. So the capacitor belongs in series with the **auxiliary winding**: option **(C)**.
 
 ### Why not the others
-- **(B)** in front of the whole machine: shifts both alike. The great trap.
-- **(A)** across the mains: changes nothing inside. **(D)** one current for both.
+- **(B)** in series with the whole machine is the main trap. It shifts both currents by the same angle. The difference between them stays zero.
+- **(A)** across the mains improves the power factor of the supply, but the motor does not notice it at all.
+- **(D)** both windings in series: then the same current flows in both. α = 0 again.
+
+The ideal: the two axes stand at 90° in space, and the currents at 90° in time. Then the field turns quite round. You can find the right value of the capacitor so that this is true for one speed.
+
+If one wants to change the direction, one exchanges the ends of **one** winding.
 
 ```remember
-**Turning field needs: apart in space AND apart in time.**
+Change only **one** of the two branches.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20124,17 +20842,32 @@ connecting
 ', solution_md = '**Answer: (C) a capacitor in series with the auxiliary winding.**
 
 ### The idea
-Two equal windings draw equal currents, both in step: no turning field. One of them must be shifted in time. A capacitor in **its** path does that.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
 
-### This question
-Option **(C)**.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+Here both windings are **identical**. On the same voltage they carry identical currents, at the same time. α is zero, so no torque. Something must shift the current of one of them.
+
+### This question, step by step
+1. A capacitor in series with **one** winding: its current now comes ahead of the voltage.
+2. The other current stays behind. The angle between them becomes large.
+3. So the capacitor belongs in series with the **auxiliary winding**: option **(C)**.
 
 ### Why not the others
-- **(B)** in front of the whole machine: shifts both alike. The great trap.
-- **(A)** across the mains: changes nothing inside. **(D)** one current for both.
+- **(B)** in series with the whole machine is the main trap. It shifts both currents by the same angle. The difference between them stays zero.
+- **(A)** across the mains improves the power factor of the supply, but the motor does not notice it at all.
+- **(D)** both windings in series: then the same current flows in both. α = 0 again.
+
+The ideal: the two axes stand at 90° in space, and the currents at 90° in time. Then the field turns quite round. You can find the right value of the capacitor so that this is true for one speed.
+
+If one wants to change the direction, one exchanges the ends of **one** winding.
 
 ```remember
-**Turning field needs: apart in space AND apart in time.**
+Change only **one** of the two branches.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21295,17 +22028,28 @@ reconnected using all the coils for single phase operation with a phase spread o
 ', '**Answer: (B) 200 kVA.**
 
 ### The idea
-Same copper, same current. Only the arrows add less well: from a narrow bow (60°) to a half circle (180°).
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
 
-### This question
-$300\cdot\dfrac{0.637}{0.955} = 200$. Option **(B)**.
+The copper stays the same, so each conductor may carry the same current as before. Only the way of adding the voltages changes. Three-phase: three groups, each in itself nearly in step. Single-phase: all in one row, over 180°.
+
+### This question, step by step
+1. Factor for 60°: $\dfrac{\sin30^\circ}{\pi/6} = 0.955$. For 180°: $\dfrac{\sin90^\circ}{\pi/2} = 0.637$.
+2. Before: power $= 3\,E\,I$.
+3. All three groups in series: $E'' = 3E\times\dfrac{0.637}{0.955} = 2E$.
+4. New power: $2\,E\,I$. That is $\dfrac23$ of 300 = **200 kVA**, option **(B)**.
+
+### Check
+With pointers: three pointers of length E with the angles 0°, 60° and 120°. The sum of the outer ones is E, in the direction of the middle one. Together 2E ✓.
 
 ### Why not the others
-- **(D) 300** all coils in use, so same power. The great trap.
-- **(A)** one phase alone. **(C)** no.
+- **(D) 300** thinks: the same copper, the same power. This is the main trap.
+- **(A) 100** uses only one phase.
+- **(C) 250** has no base.
+
+So the same machine gives 50% more power as a three-phase machine. That is one of the reasons why the world uses three phases.
 
 ```remember
-**That is why power is made in three phases: 50% more from the same machine.**
+Single-phase from the same copper: **2/3** of the three-phase power.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate1999-q2.17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21314,17 +22058,28 @@ reconnected using all the coils for single phase operation with a phase spread o
 ', solution_md = '**Answer: (B) 200 kVA.**
 
 ### The idea
-Same copper, same current. Only the arrows add less well: from a narrow bow (60°) to a half circle (180°).
+The coils of one phase do not lie in one slot. They are spread over several. So their voltages do not come at the same moment. They are added like pointers in slightly different directions, and the sum is a little shorter than the plain sum. This ratio is the **distribution factor** $k_d$.
 
-### This question
-$300\cdot\dfrac{0.637}{0.955} = 200$. Option **(B)**.
+The copper stays the same, so each conductor may carry the same current as before. Only the way of adding the voltages changes. Three-phase: three groups, each in itself nearly in step. Single-phase: all in one row, over 180°.
+
+### This question, step by step
+1. Factor for 60°: $\dfrac{\sin30^\circ}{\pi/6} = 0.955$. For 180°: $\dfrac{\sin90^\circ}{\pi/2} = 0.637$.
+2. Before: power $= 3\,E\,I$.
+3. All three groups in series: $E'' = 3E\times\dfrac{0.637}{0.955} = 2E$.
+4. New power: $2\,E\,I$. That is $\dfrac23$ of 300 = **200 kVA**, option **(B)**.
+
+### Check
+With pointers: three pointers of length E with the angles 0°, 60° and 120°. The sum of the outer ones is E, in the direction of the middle one. Together 2E ✓.
 
 ### Why not the others
-- **(D) 300** all coils in use, so same power. The great trap.
-- **(A)** one phase alone. **(C)** no.
+- **(D) 300** thinks: the same copper, the same power. This is the main trap.
+- **(A) 100** uses only one phase.
+- **(C) 250** has no base.
+
+So the same machine gives 50% more power as a three-phase machine. That is one of the reasons why the world uses three phases.
 
 ```remember
-**That is why power is made in three phases: 50% more from the same machine.**
+Single-phase from the same copper: **2/3** of the three-phase power.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate1999-q2.17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22445,17 +23200,30 @@ this motor will be
 ', '**Answer: (B) 50.**
 
 ### The idea
-With each pulse the rotor moves on by one phase. After all 4 phases it has gone **one tooth**.
+A **stepper motor** turns by one fixed small angle for each pulse, like the second hand of a clock.
 
-### This question
-One tooth = $4\cdot1.8° = 7.2°$; $\dfrac{360}{7.2} = 50$ teeth. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{phases}\times\text{rotor teeth}}$, speed $= \dfrac{\text{step angle}\times\text{pulses per second}}{360^\circ}$ in turns per second
+```
+
+### This question, step by step
+1. $1.8^\circ = \dfrac{360^\circ}{4\times N_r}$.
+2. $N_r = \dfrac{360}{4\times1.8} = \dfrac{360}{7.2} = $ **50**, option **(B)**.
+
+### Check
+The other formula with both numbers of teeth: $\dfrac{|N_s - N_r|}{N_sN_r}\times360^\circ = \dfrac{50 - 40}{50\times40}\times360^\circ = 1.8^\circ$ ✓.
 
 ### Why not the others
-- **(A) 40** as on the stator. The great trap: with equal numbers all would line up and nothing would move.
-- **(C)**, **(D)** no.
+- **(A) 40** makes the rotor like the stator. This is the main trap. Then all teeth would stand face to face at the same time, and the motor could not move in small steps.
+- **(C) 100** gives 0.9°.
+- **(D) 80** gives 1.125°.
+
+How does it work? The rotor has a few more teeth than the stator. When the teeth of phase A stand exactly opposite to rotor teeth, those of phase B are displaced by a quarter of a tooth. If B is now switched on, the rotor moves just by this quarter. $\dfrac{360^\circ}{50} = 7.2^\circ$ for a tooth, a quarter of it is 1.8° ✓.
+
+1.8°, or 200 steps for a turn, is the standard motor in printers and 3D printers.
 
 ```remember
-**Step = 360° ÷ (phases × rotor teeth).** 1.8° = 200 steps per turn: the usual one.
+Tooth pitch of the rotor ÷ **phases** = step.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22464,17 +23232,30 @@ this motor will be
 ', solution_md = '**Answer: (B) 50.**
 
 ### The idea
-With each pulse the rotor moves on by one phase. After all 4 phases it has gone **one tooth**.
+A **stepper motor** turns by one fixed small angle for each pulse, like the second hand of a clock.
 
-### This question
-One tooth = $4\cdot1.8° = 7.2°$; $\dfrac{360}{7.2} = 50$ teeth. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{phases}\times\text{rotor teeth}}$, speed $= \dfrac{\text{step angle}\times\text{pulses per second}}{360^\circ}$ in turns per second
+```
+
+### This question, step by step
+1. $1.8^\circ = \dfrac{360^\circ}{4\times N_r}$.
+2. $N_r = \dfrac{360}{4\times1.8} = \dfrac{360}{7.2} = $ **50**, option **(B)**.
+
+### Check
+The other formula with both numbers of teeth: $\dfrac{|N_s - N_r|}{N_sN_r}\times360^\circ = \dfrac{50 - 40}{50\times40}\times360^\circ = 1.8^\circ$ ✓.
 
 ### Why not the others
-- **(A) 40** as on the stator. The great trap: with equal numbers all would line up and nothing would move.
-- **(C)**, **(D)** no.
+- **(A) 40** makes the rotor like the stator. This is the main trap. Then all teeth would stand face to face at the same time, and the motor could not move in small steps.
+- **(C) 100** gives 0.9°.
+- **(D) 80** gives 1.125°.
+
+How does it work? The rotor has a few more teeth than the stator. When the teeth of phase A stand exactly opposite to rotor teeth, those of phase B are displaced by a quarter of a tooth. If B is now switched on, the rotor moves just by this quarter. $\dfrac{360^\circ}{50} = 7.2^\circ$ for a tooth, a quarter of it is 1.8° ✓.
+
+1.8°, or 200 steps for a turn, is the standard motor in printers and 3D printers.
 
 ```remember
-**Step = 360° ÷ (phases × rotor teeth).** 1.8° = 200 steps per turn: the usual one.
+Tooth pitch of the rotor ÷ **phases** = step.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22984,18 +23765,33 @@ impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
 ', '**Answer: (B) (1, −1, −1, 2).**
 
 ### The idea
-Currents are given by voltages: these are the **Y** values. $Z$ is the inverse matrix.
+z-parameters give the voltages from the currents. y-parameters give the currents from the voltages. So one matrix is the **inverse** of the other. For a 2 × 2 matrix: exchange the two on the diagonal, turn the signs of the other two, divide by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b\\ -c & a\end{bmatrix}$$
+```
+
+The given equations tell the currents from the voltages. So they are the **y** parameters.
 
 ### This question, step by step
-1. $Y = \begin{bmatrix}2&1\\1&1\end{bmatrix}$, determinant $2-1 = 1$
-2. Inverse of 2×2: exchange the diagonal, turn the signs beside it, divide: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$. Option **(B)**.
+1. $[y] = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$. Determinant: $2\times1 - 1\times1 = 1$.
+2. Inverse: $\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+3. $(z_{11}, z_{12}, z_{21}, z_{22}) = $ **(1, −1, −1, 2)**, option **(B)**.
+
+### Check
+Product of both: first row $2\times1 + 1\times(-1) = 1$ ✓, $2\times(-1) + 1\times2 = 0$ ✓.
 
 ### Why not the others
-- **(D)** forgets to exchange the diagonal. The great trap.
-- **(C)** forgets the signs. **(A)** copies $Y$.
+- **(A)** just copies the y-values. This is the main trap.
+- **(C)** forgets the minus signs.
+- **(D)** turns the signs but does not exchange the diagonal.
+
+One can also solve the equations directly: subtract the second from the first: $v_1 = i_1 - i_2$. Then $v_2 = i_2 - v_1 = -i_1 + 2i_2$ ✓. This is quick when the numbers are small, and no formula is needed.
+
+A z-matrix with a determinant of zero has no inverse. Then the y-parameters do not exist.
 
 ```remember
-**Exchange, minus, divide.** Test: $2\times1+1\times(-1) = 1$ ✓
+Which side do the currents stand on? i = …: **y**. v = …: **z**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23004,18 +23800,33 @@ impedance parameters ($z_{11}$, $z_{12}$, $z_{21}$, $z_{22}$) are given by
 ', solution_md = '**Answer: (B) (1, −1, −1, 2).**
 
 ### The idea
-Currents are given by voltages: these are the **Y** values. $Z$ is the inverse matrix.
+z-parameters give the voltages from the currents. y-parameters give the currents from the voltages. So one matrix is the **inverse** of the other. For a 2 × 2 matrix: exchange the two on the diagonal, turn the signs of the other two, divide by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b\\ -c & a\end{bmatrix}$$
+```
+
+The given equations tell the currents from the voltages. So they are the **y** parameters.
 
 ### This question, step by step
-1. $Y = \begin{bmatrix}2&1\\1&1\end{bmatrix}$, determinant $2-1 = 1$
-2. Inverse of 2×2: exchange the diagonal, turn the signs beside it, divide: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$. Option **(B)**.
+1. $[y] = \begin{bmatrix}2 & 1\\1 & 1\end{bmatrix}$. Determinant: $2\times1 - 1\times1 = 1$.
+2. Inverse: $\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+3. $(z_{11}, z_{12}, z_{21}, z_{22}) = $ **(1, −1, −1, 2)**, option **(B)**.
+
+### Check
+Product of both: first row $2\times1 + 1\times(-1) = 1$ ✓, $2\times(-1) + 1\times2 = 0$ ✓.
 
 ### Why not the others
-- **(D)** forgets to exchange the diagonal. The great trap.
-- **(C)** forgets the signs. **(A)** copies $Y$.
+- **(A)** just copies the y-values. This is the main trap.
+- **(C)** forgets the minus signs.
+- **(D)** turns the signs but does not exchange the diagonal.
+
+One can also solve the equations directly: subtract the second from the first: $v_1 = i_1 - i_2$. Then $v_2 = i_2 - v_1 = -i_1 + 2i_2$ ✓. This is quick when the numbers are small, and no formula is needed.
+
+A z-matrix with a determinant of zero has no inverse. Then the y-parameters do not exist.
 
 ```remember
-**Exchange, minus, divide.** Test: $2\times1+1\times(-1) = 1$ ✓
+Which side do the currents stand on? i = …: **y**. v = …: **z**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23130,18 +23941,29 @@ The diamond pushes **against** the current, so the resistance gets larger. Test 
 ', '**Answer: (C) $(4.54 - j1.69)$ ohms.**
 
 ### The idea
-Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add what stands in front.
+An ideal transformer 1 : n raises the voltage by n and lowers the current by n. So an impedance on the secondary side looks smaller from the primary side, by the factor $n^2$.
+
+```formula
+$$Z_{seen} = \frac{Z_L}{n^2}$$
+```
 
 ### This question, step by step
-1. $\dfrac{10\angle30°}{16} = 0.54+j0.31$
-2. $+4-j2$: $4.54-j1.69$. Option **(C)**.
+1. The load seen from the primary: $\dfrac{10\angle30^\circ}{4^2} = 0.625\angle30^\circ = 0.541 + j0.3125$ Ω.
+2. In series: 4 Ω and −j2 Ω.
+3. Sum: $4.541 - j1.69$. So **(4.54 − j1.69) Ω**, option **(C)**.
 
 ### Why not the others
-- **(A)** is only the load. **(B)** only the front. The two halves of the trap.
-- **(D)** wrong sign.
+- **(A)** is only the load seen from the primary. This is the main trap, the two parts in front are forgotten.
+- **(B)** $4 - j2$ is only the part in front.
+- **(D)** turns the sign of the capacitor.
+- If you divide by 4 instead of 16, you get $6.2 - j0.75$.
+
+Does the load become smaller or larger? The transformer steps **up**. The secondary has four times the voltage, so four times the current for the same ohms. In the primary this current is again four times as large. So the source sees a load that takes 16 times as much current: 16 times smaller ✓.
+
+Loudspeakers use the opposite: a transformer that makes 8 Ω look like 800 Ω for the amplifier.
 
 ```remember
-**Impedance ÷ n², not ÷ n.** Step-up seen from the low side: smaller.
+Seen from the side with **fewer** turns: smaller, by n².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23151,18 +23973,29 @@ Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add wha
 ', solution_md = '**Answer: (C) $(4.54 - j1.69)$ ohms.**
 
 ### The idea
-Seen through a 1 : 4 transformer a load looks **16** times smaller. Then add what stands in front.
+An ideal transformer 1 : n raises the voltage by n and lowers the current by n. So an impedance on the secondary side looks smaller from the primary side, by the factor $n^2$.
+
+```formula
+$$Z_{seen} = \frac{Z_L}{n^2}$$
+```
 
 ### This question, step by step
-1. $\dfrac{10\angle30°}{16} = 0.54+j0.31$
-2. $+4-j2$: $4.54-j1.69$. Option **(C)**.
+1. The load seen from the primary: $\dfrac{10\angle30^\circ}{4^2} = 0.625\angle30^\circ = 0.541 + j0.3125$ Ω.
+2. In series: 4 Ω and −j2 Ω.
+3. Sum: $4.541 - j1.69$. So **(4.54 − j1.69) Ω**, option **(C)**.
 
 ### Why not the others
-- **(A)** is only the load. **(B)** only the front. The two halves of the trap.
-- **(D)** wrong sign.
+- **(A)** is only the load seen from the primary. This is the main trap, the two parts in front are forgotten.
+- **(B)** $4 - j2$ is only the part in front.
+- **(D)** turns the sign of the capacitor.
+- If you divide by 4 instead of 16, you get $6.2 - j0.75$.
+
+Does the load become smaller or larger? The transformer steps **up**. The secondary has four times the voltage, so four times the current for the same ohms. In the primary this current is again four times as large. So the source sees a load that takes 16 times as much current: 16 times smaller ✓.
+
+Loudspeakers use the opposite: a transformer that makes 8 Ω look like 800 Ω for the amplifier.
 
 ```remember
-**Impedance ÷ n², not ÷ n.** Step-up seen from the low side: smaller.
+Seen from the side with **fewer** turns: smaller, by n².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23300,17 +24133,28 @@ current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. I
 ', '**Answer: (B) 12.5 ohms.**
 
 ### The idea
-For small wobbles a diode is a small resistor: thermal voltage ÷ current. More current, smaller resistor.
+The curve of a diode is bent. For a small signal only the **slope** at the working point counts. The turned value of the slope is the **dynamic resistance**. The higher the dc current, the steeper the curve, the smaller this resistance.
 
-### This question
-$\dfrac{25\ \text{mV}}{2\ \text{mA}} = 12.5\ \Omega$. Option **(B)**.
+```formula
+$$r_d = \frac{dv}{di} = \frac{V_T}{I_D}$$
+```
+
+### This question, step by step
+1. $r_d = \dfrac{25\ \text{mV}}{2\ \text{mA}} = $ **12.5 Ω**, option **(B)**.
 
 ### Why not the others
-- **(C) 50** multiplied. The great trap.
-- **(A)** at 1 mA. **(D)** no.
+- **(A) 25** would be right for 1 mA. This is the main trap, since "25 mV means 25 Ω" sits in the memory.
+- **(C) 50** multiplies by 2 instead of dividing.
+- **(D) 100** has a factor of 8 too much.
+
+Do not mix this up with the **static** resistance, $\dfrac{V}{I} = \dfrac{0.7\ \text{V}}{2\ \text{mA}} = 350$ Ω. It is much larger. It describes the dc point, not the reaction to small changes.
+
+Where does the formula come from? $i = I_Se^{v/V_T}$. Derive: $\dfrac{di}{dv} = \dfrac{i}{V_T}$. The exponential function gives itself back. So the slope is simply the current divided by 25 mV.
+
+The same formula is used for the emitter of a transistor: $r_e = \dfrac{25\ \text{mV}}{I_E}$.
 
 ```remember
-**r = 25 mV ÷ I. Same rule gives the r_e of a transistor.**
+mV ÷ mA = **Ω**. 25 divided by the current in mA.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23319,17 +24163,28 @@ current and $V_T$ is the thermal voltage (= 25 mV), is biased at $I_D = 2$ mA. I
 ', solution_md = '**Answer: (B) 12.5 ohms.**
 
 ### The idea
-For small wobbles a diode is a small resistor: thermal voltage ÷ current. More current, smaller resistor.
+The curve of a diode is bent. For a small signal only the **slope** at the working point counts. The turned value of the slope is the **dynamic resistance**. The higher the dc current, the steeper the curve, the smaller this resistance.
 
-### This question
-$\dfrac{25\ \text{mV}}{2\ \text{mA}} = 12.5\ \Omega$. Option **(B)**.
+```formula
+$$r_d = \frac{dv}{di} = \frac{V_T}{I_D}$$
+```
+
+### This question, step by step
+1. $r_d = \dfrac{25\ \text{mV}}{2\ \text{mA}} = $ **12.5 Ω**, option **(B)**.
 
 ### Why not the others
-- **(C) 50** multiplied. The great trap.
-- **(A)** at 1 mA. **(D)** no.
+- **(A) 25** would be right for 1 mA. This is the main trap, since "25 mV means 25 Ω" sits in the memory.
+- **(C) 50** multiplies by 2 instead of dividing.
+- **(D) 100** has a factor of 8 too much.
+
+Do not mix this up with the **static** resistance, $\dfrac{V}{I} = \dfrac{0.7\ \text{V}}{2\ \text{mA}} = 350$ Ω. It is much larger. It describes the dc point, not the reaction to small changes.
+
+Where does the formula come from? $i = I_Se^{v/V_T}$. Derive: $\dfrac{di}{dv} = \dfrac{i}{V_T}$. The exponential function gives itself back. So the slope is simply the current divided by 25 mV.
+
+The same formula is used for the emitter of a transistor: $r_e = \dfrac{25\ \text{mV}}{I_E}$.
 
 ```remember
-**r = 25 mV ÷ I. Same rule gives the r_e of a transistor.**
+mV ÷ mA = **Ω**. 25 divided by the current in mA.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23358,17 +24213,29 @@ counter is allowed to count up to a value
 ', '**Answer: (B) equal to $2^N - 1$.**
 
 ### The idea
-First slope: the **input**, for a fixed time: the counter runs full. Second slope: the reference, down to zero: that time tells the input.
+A **dual slope** converter works in two phases, like a sand glass:
 
-### This question
-Full count: $2^N-1$. Option **(B)**.
+1. The unknown voltage fills an integrator for a **fixed** time.
+2. A known reference empties it. The time for this is measured. It is proportional to the input.
+
+The question asks for the **first** phase.
+
+### This question, step by step
+1. The fixed time is given by the counter itself: it simply runs through its whole range.
+2. With N bits the highest number is $2^N - 1$. Then it jumps to zero, and the second phase begins.
+3. Option **(B)**.
 
 ### Why not the others
-- **(C)** that is the second slope. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** proportional to $V_a$ is the main trap. It is right for the **second** phase. Read: "when the input signal is being integrated".
+- **(A)** $2^N - 2$ is one too few.
+- **(D)** has no base.
+
+Why so complicated? Because the errors cancel. The resistor, the capacitor and the clock may change a little with temperature. They act in both phases in the same way. So each good digital multimeter works like this.
+
+If the fixed phase is chosen as 20 ms, the hum of 50 Hz is integrated over a full period and vanishes. The price: such a converter is slow, about 25 values in a second.
 
 ```remember
-**Slow but very exact; hum of 50 Hz averages out.** In multimeters.
+Phase 1: **fixed time**. Phase 2: time ∝ input.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23377,17 +24244,29 @@ counter is allowed to count up to a value
 ', solution_md = '**Answer: (B) equal to $2^N - 1$.**
 
 ### The idea
-First slope: the **input**, for a fixed time: the counter runs full. Second slope: the reference, down to zero: that time tells the input.
+A **dual slope** converter works in two phases, like a sand glass:
 
-### This question
-Full count: $2^N-1$. Option **(B)**.
+1. The unknown voltage fills an integrator for a **fixed** time.
+2. A known reference empties it. The time for this is measured. It is proportional to the input.
+
+The question asks for the **first** phase.
+
+### This question, step by step
+1. The fixed time is given by the counter itself: it simply runs through its whole range.
+2. With N bits the highest number is $2^N - 1$. Then it jumps to zero, and the second phase begins.
+3. Option **(B)**.
 
 ### Why not the others
-- **(C)** that is the second slope. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** proportional to $V_a$ is the main trap. It is right for the **second** phase. Read: "when the input signal is being integrated".
+- **(A)** $2^N - 2$ is one too few.
+- **(D)** has no base.
+
+Why so complicated? Because the errors cancel. The resistor, the capacitor and the clock may change a little with temperature. They act in both phases in the same way. So each good digital multimeter works like this.
+
+If the fixed phase is chosen as 20 ms, the hum of 50 Hz is integrated over a full period and vanishes. The price: such a converter is slow, about 25 values in a second.
 
 ```remember
-**Slow but very exact; hum of 50 Hz averages out.** In multimeters.
+Phase 1: **fixed time**. Phase 2: time ∝ input.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23586,19 +24465,33 @@ Lower speed: the lost back emf must fall on a **resistor**. Subtract the motor''
 ', '**Answer: (B) 90%.**
 
 ### The idea
-Follow the power: stator loss off, then the slip part, then friction.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
 
 ### This question, step by step
-1. $40-1 = 39$
-2. $\cdot0.975 = 38.03$
-3. $-2 = 36.03$: 90%. Option **(B)**.
+1. 6 poles: $N_s = 1000$ rpm. $s = \dfrac{25}{1000} = 0.025$.
+2. Air gap: $40 - 1 = 39$ kW.
+3. Mechanical: $39\times0.975 = 38.03$ kW.
+4. Output: $38.03 - 2 = 36.03$ kW.
+5. Efficiency: $\dfrac{36.03}{40} = $ **90%**, option **(B)**.
 
 ### Why not the others
-- **(A) 92.5** forgets the rotor copper loss. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 92.5%** is $\dfrac{37}{40}$: only the two given losses were taken off. This is the main trap. The copper loss of the rotor is hidden in the speed: $0.025\times39 = 0.98$ kW.
+- **(C) 91%** and **(D) 88%** come from a wrong slip or a loss counted twice.
+
+GATE asked nearly the same question again in 2021, with 2.025 kW instead of 2. So this chain of power is worth knowing well.
+
+A second way is to add all losses: $1 + 0.975 + 2 = 3.975$ kW. $\dfrac{40 - 3.975}{40} = 90.1\%$ ✓.
+
+The voltage is again not needed.
 
 ```remember
-**2.5% of 39 = 1 kW: the third loss, hidden in the speed.**
+Three leaks: stator, **rotor (s × P_g)**, friction. The middle one is never written in the question.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23607,19 +24500,33 @@ Follow the power: stator loss off, then the slip part, then friction.
 ', solution_md = '**Answer: (B) 90%.**
 
 ### The idea
-Follow the power: stator loss off, then the slip part, then friction.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
 
 ### This question, step by step
-1. $40-1 = 39$
-2. $\cdot0.975 = 38.03$
-3. $-2 = 36.03$: 90%. Option **(B)**.
+1. 6 poles: $N_s = 1000$ rpm. $s = \dfrac{25}{1000} = 0.025$.
+2. Air gap: $40 - 1 = 39$ kW.
+3. Mechanical: $39\times0.975 = 38.03$ kW.
+4. Output: $38.03 - 2 = 36.03$ kW.
+5. Efficiency: $\dfrac{36.03}{40} = $ **90%**, option **(B)**.
 
 ### Why not the others
-- **(A) 92.5** forgets the rotor copper loss. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 92.5%** is $\dfrac{37}{40}$: only the two given losses were taken off. This is the main trap. The copper loss of the rotor is hidden in the speed: $0.025\times39 = 0.98$ kW.
+- **(C) 91%** and **(D) 88%** come from a wrong slip or a loss counted twice.
+
+GATE asked nearly the same question again in 2021, with 2.025 kW instead of 2. So this chain of power is worth knowing well.
+
+A second way is to add all losses: $1 + 0.975 + 2 = 3.975$ kW. $\dfrac{40 - 3.975}{40} = 90.1\%$ ✓.
+
+The voltage is again not needed.
 
 ```remember
-**2.5% of 39 = 1 kW: the third loss, hidden in the speed.**
+Three leaks: stator, **rotor (s × P_g)**, friction. The middle one is never written in the question.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23648,19 +24555,33 @@ voltage regulation of the alternator at 100 A load at 0.8 leading power factor i
 ', '**Answer: (B) −8.9%.**
 
 ### The idea
-Leading load: EMF probably below the voltage. So a negative value is expected; only one is.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
 
 ### This question, step by step
-1. $I = 80+j60$
-2. $(80+j60)(0.8+j4.94) = -232+j443$
-3. $|1768+j443| = 1822$ V: $\dfrac{-178}{2000} = -8.9\%$. Option **(B)**.
+1. $V\cos\phi = 1600$, $V\sin\phi = 1200$.
+2. $IR = 80$ V, $IX = 494$ V.
+3. Leading: $E = \sqrt{(1600 + 80)^2 + (1200 - 494)^2} = \sqrt{1680^2 + 706^2}$.
+4. $= \sqrt{2\,822\,400 + 498\,436} = 1822$ V.
+5. $\dfrac{1822 - 2000}{2000} = $ **−8.9%**, option **(B)**.
 
 ### Why not the others
-- **(C) 14**, **(A)** positive: as if lagging. The great trap.
-- **(D)** at a smaller lead.
+- **(A) 7%** is the value for **unity** power factor: $\sqrt{2080^2 + 494^2} = 2138$ V. This is a good trap.
+- With **lagging** current it would be +19%. This is the usual main trap: plus instead of minus. It is not offered.
+- **(C) 14%** has no clear base.
+- **(D) 0%** would come at a power factor of about 0.96 leading.
+
+Only one option is negative. And with 0.8 leading and a large reactance the result must be negative. So the answer is clear without calculating. But careful: with a small angle of lead it can still be positive.
+
+Notice: the drop itself is 500 V, a quarter of the voltage. But the terminal voltage changes only by 178 V, because the drop does not lie in the direction of V.
 
 ```remember
-**By sign alone solved.** Always ask first: up or down?
+Leading: **−IX**, and mostly a **negative** regulation.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23669,19 +24590,33 @@ voltage regulation of the alternator at 100 A load at 0.8 leading power factor i
 ', solution_md = '**Answer: (B) −8.9%.**
 
 ### The idea
-Leading load: EMF probably below the voltage. So a negative value is expected; only one is.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
 
 ### This question, step by step
-1. $I = 80+j60$
-2. $(80+j60)(0.8+j4.94) = -232+j443$
-3. $|1768+j443| = 1822$ V: $\dfrac{-178}{2000} = -8.9\%$. Option **(B)**.
+1. $V\cos\phi = 1600$, $V\sin\phi = 1200$.
+2. $IR = 80$ V, $IX = 494$ V.
+3. Leading: $E = \sqrt{(1600 + 80)^2 + (1200 - 494)^2} = \sqrt{1680^2 + 706^2}$.
+4. $= \sqrt{2\,822\,400 + 498\,436} = 1822$ V.
+5. $\dfrac{1822 - 2000}{2000} = $ **−8.9%**, option **(B)**.
 
 ### Why not the others
-- **(C) 14**, **(A)** positive: as if lagging. The great trap.
-- **(D)** at a smaller lead.
+- **(A) 7%** is the value for **unity** power factor: $\sqrt{2080^2 + 494^2} = 2138$ V. This is a good trap.
+- With **lagging** current it would be +19%. This is the usual main trap: plus instead of minus. It is not offered.
+- **(C) 14%** has no clear base.
+- **(D) 0%** would come at a power factor of about 0.96 leading.
+
+Only one option is negative. And with 0.8 leading and a large reactance the result must be negative. So the answer is clear without calculating. But careful: with a small angle of lead it can still be positive.
+
+Notice: the drop itself is 500 V, a quarter of the voltage. But the terminal voltage changes only by 178 V, because the drop does not lie in the direction of V.
 
 ```remember
-**By sign alone solved.** Always ask first: up or down?
+Leading: **−IX**, and mostly a **negative** regulation.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23810,17 +24745,30 @@ other two cases respectively will be in the ratios
 ', '**Answer: (B) 1 : 2 : $\dfrac{1}{0.75}$.**
 
 ### The idea
-A chain is as strong as its weakest link. The longest section decides.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-Middle: sections ½, ½: twice. At 75%: sections ¾ and ¼: $\dfrac{1}{0.75} = 1.33$. Option **(B)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+A source in between holds the voltage there. So the line is cut into two shorter lines. A chain is as strong as its weakest link: the **longer** part decides.
+
+### This question, step by step
+1. Without the third source: $\dfrac{V^2}{X}$. Ratio 1.
+2. Source in the middle: each part has $\dfrac X2$. Each can carry $\dfrac{2V^2}{X}$. Ratio 2.
+3. Source at 75%: parts of 0.75 X and 0.25 X. The long one can carry $\dfrac{V^2}{0.75X}$, the short one $\dfrac{4V^2}{X}$. The long one decides: ratio $\dfrac{1}{0.75} = 1.33$.
+4. $1 : 2 : \dfrac{1}{0.75}$, option **(B)**.
 
 ### Why not the others
-- **(C)** 4 by the short section. The great trap.
-- **(D)**, **(A)** no.
+- **(C) 1 : 2 : 4** takes the short part of 25%. This is the main trap. The power must go through **both** parts.
+- **(D)** squares everything.
+- **(A)** sees no benefit.
+
+So the middle is the best place. This is why **SVC and STATCOM** are placed near the middle of long lines. They hold the voltage there by reactive power and double the possible power, without a new line.
+
+With two such sources, at a third and two thirds, it would be three times.
 
 ```remember
-**The best place for support is the middle.**
+The **longest** section limits. Best place: the middle.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23831,17 +24779,30 @@ other two cases respectively will be in the ratios
 ', solution_md = '**Answer: (B) 1 : 2 : $\dfrac{1}{0.75}$.**
 
 ### The idea
-A chain is as strong as its weakest link. The longest section decides.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
 
-### This question
-Middle: sections ½, ½: twice. At 75%: sections ¾ and ¼: $\dfrac{1}{0.75} = 1.33$. Option **(B)**.
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+A source in between holds the voltage there. So the line is cut into two shorter lines. A chain is as strong as its weakest link: the **longer** part decides.
+
+### This question, step by step
+1. Without the third source: $\dfrac{V^2}{X}$. Ratio 1.
+2. Source in the middle: each part has $\dfrac X2$. Each can carry $\dfrac{2V^2}{X}$. Ratio 2.
+3. Source at 75%: parts of 0.75 X and 0.25 X. The long one can carry $\dfrac{V^2}{0.75X}$, the short one $\dfrac{4V^2}{X}$. The long one decides: ratio $\dfrac{1}{0.75} = 1.33$.
+4. $1 : 2 : \dfrac{1}{0.75}$, option **(B)**.
 
 ### Why not the others
-- **(C)** 4 by the short section. The great trap.
-- **(D)**, **(A)** no.
+- **(C) 1 : 2 : 4** takes the short part of 25%. This is the main trap. The power must go through **both** parts.
+- **(D)** squares everything.
+- **(A)** sees no benefit.
+
+So the middle is the best place. This is why **SVC and STATCOM** are placed near the middle of long lines. They hold the voltage there by reactive power and double the possible power, without a new line.
+
+With two such sources, at a third and two thirds, it would be three times.
 
 ```remember
-**The best place for support is the middle.**
+The **longest** section limits. Best place: the middle.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25023,17 +25984,27 @@ no load. The magnetization curve for rated armature current, 0.8 power factor le
 ', '**Answer: (C) curve C.**
 
 ### The idea
-At zero voltage it is a short circuit: the load angle does not matter there. So all curves for rated current begin at the **same** point. Then: leading current helps the field, so less field is needed for the same voltage.
+All these curves show the terminal voltage over the field current, at the same armature current. Two questions decide:
 
-### This question
-Same start, above the unity curve: C. Option **(C)**.
+- Where does the curve **begin** (V = 0)?
+- Does the load current **help** the field or weaken it?
+
+### This question, step by step
+1. At V = 0 the machine is short-circuited. There the power factor of a load has no meaning. So all curves for rated current begin at the **same** point. A (from the origin) and B (another point) fall.
+2. Leading current helps the field. So for the same voltage **less** field current is needed.
+3. The curve lies left of the unity curve: **C**, option **(C)**.
 
 ### Why not the others
-- **(D)** lagging. The great trap.
-- **(A)**, **(B)** begin elsewhere.
+- **(D)** curve D is right for a **lagging** load. This is the main trap. The lagging current weakens the field, so more field current is needed.
+- **(A)** starts from the origin. This is only possible without load.
+- **(B)** starts at a smaller field current: this would be a smaller armature current.
+
+An order to remember, for the same voltage, from little to much field current: leading, unity, lagging. In a power station the operator does just this: when the load becomes more inductive, the field is increased.
+
+The curve for zero power factor lagging lies furthest to the right. It is used for the Potier triangle.
 
 ```remember
-**Leading helps, lagging weakens (generator).**
+Same current: **one starting point**. Leading: up and left.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25044,17 +26015,27 @@ no load. The magnetization curve for rated armature current, 0.8 power factor le
 ', solution_md = '**Answer: (C) curve C.**
 
 ### The idea
-At zero voltage it is a short circuit: the load angle does not matter there. So all curves for rated current begin at the **same** point. Then: leading current helps the field, so less field is needed for the same voltage.
+All these curves show the terminal voltage over the field current, at the same armature current. Two questions decide:
 
-### This question
-Same start, above the unity curve: C. Option **(C)**.
+- Where does the curve **begin** (V = 0)?
+- Does the load current **help** the field or weaken it?
+
+### This question, step by step
+1. At V = 0 the machine is short-circuited. There the power factor of a load has no meaning. So all curves for rated current begin at the **same** point. A (from the origin) and B (another point) fall.
+2. Leading current helps the field. So for the same voltage **less** field current is needed.
+3. The curve lies left of the unity curve: **C**, option **(C)**.
 
 ### Why not the others
-- **(D)** lagging. The great trap.
-- **(A)**, **(B)** begin elsewhere.
+- **(D)** curve D is right for a **lagging** load. This is the main trap. The lagging current weakens the field, so more field current is needed.
+- **(A)** starts from the origin. This is only possible without load.
+- **(B)** starts at a smaller field current: this would be a smaller armature current.
+
+An order to remember, for the same voltage, from little to much field current: leading, unity, lagging. In a power station the operator does just this: when the load becomes more inductive, the field is increased.
+
+The curve for zero power factor lagging lies furthest to the right. It is used for the Potier triangle.
 
 ```remember
-**Leading helps, lagging weakens (generator).**
+Same current: **one starting point**. Leading: up and left.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25385,17 +26366,34 @@ Inrush → **2nd** harmonic. Over-excitation (too much voltage) → **5th** harm
 ', '**Answer: (D) unstable with two poles on the right half s-plane.**
 
 ### The idea
-The curve passes left of −1. With its mirror half (negative frequencies) it goes round −1 **twice**.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-$P = 0$, $N = 2$: $Z = 2$. Option **(D)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. All poles of the open loop lie in the left half or at the origin. P = 0.
+2. The plot crosses the negative real axis at −1.42. So −1 lies inside.
+3. The plot for negative ω is the mirror image. Both halves together go **twice** round −1. N = 2.
+4. $Z = 0 + 2 = $ **2**: unstable with two poles, option **(D)**.
 
 ### Why not the others
-- **(C)** one pole: the great trap. Complex poles cross the axis in **pairs**.
-- **(A)**, **(B)** the gain margin is below 1.
+- **(C)** one pole is the main trap: only the drawn half is counted. With one crossing for positive ω the poles always go over the border as a **pair**, one above and one below.
+- **(B)** would need −1 exactly.
+- **(A)** is the usual hope.
+
+### Check
+With an example: $\dfrac{K}{s(s + 1)(s + 2)}$. It crosses at $-\dfrac K6$. For −1.42 K = 8.5. Routh: $s^3 + 3s^2 + 2s + 8.5$: $3\times2 < 8.5$, two changes of sign, two poles ✓.
+
+When would it be one pole? If the plot went through the real axis at ω = 0, for example with an unstable plant.
+
+GATE asked the same again in 2009, there with the answer "unstable".
 
 ```remember
-**Three poles, too much gain: always two on the right** (the third runs left).
+One crossing left of −1 for ω > 0: a **pair**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q1.14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25405,17 +26403,34 @@ $P = 0$, $N = 2$: $Z = 2$. Option **(D)**.
 ', solution_md = '**Answer: (D) unstable with two poles on the right half s-plane.**
 
 ### The idea
-The curve passes left of −1. With its mirror half (negative frequencies) it goes round −1 **twice**.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-$P = 0$, $N = 2$: $Z = 2$. Option **(D)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. All poles of the open loop lie in the left half or at the origin. P = 0.
+2. The plot crosses the negative real axis at −1.42. So −1 lies inside.
+3. The plot for negative ω is the mirror image. Both halves together go **twice** round −1. N = 2.
+4. $Z = 0 + 2 = $ **2**: unstable with two poles, option **(D)**.
 
 ### Why not the others
-- **(C)** one pole: the great trap. Complex poles cross the axis in **pairs**.
-- **(A)**, **(B)** the gain margin is below 1.
+- **(C)** one pole is the main trap: only the drawn half is counted. With one crossing for positive ω the poles always go over the border as a **pair**, one above and one below.
+- **(B)** would need −1 exactly.
+- **(A)** is the usual hope.
+
+### Check
+With an example: $\dfrac{K}{s(s + 1)(s + 2)}$. It crosses at $-\dfrac K6$. For −1.42 K = 8.5. Routh: $s^3 + 3s^2 + 2s + 8.5$: $3\times2 < 8.5$, two changes of sign, two poles ✓.
+
+When would it be one pole? If the plot went through the real axis at ω = 0, for example with an unstable plant.
+
+GATE asked the same again in 2009, there with the answer "unstable".
 
 ```remember
-**Three poles, too much gain: always two on the right** (the third runs left).
+One crossing left of −1 for ω > 0: a **pair**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q1.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26534,19 +27549,33 @@ factor should be
 ', '**Answer: (D) 0.92.**
 
 ### The idea
-EMF and voltage equally long: the drop $XI$ closes an **isosceles** triangle.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+Zero regulation: E is just as large as V. The voltage does not change when the load goes away. Draw it: V and E are two equal sides of a triangle, the drop $IX_s$ is the short side. An isosceles triangle.
 
 ### This question, step by step
-1. $V = 254$, $XI = 200$ V
-2. $\sin\theta = \dfrac{XI}{2V} = 0.394$
-3. $\cos\theta = 0.92$ leading. Option **(D)**.
+1. $V = \dfrac{440}{\sqrt3} = 254$ V. $IX_s = 200$ V.
+2. In an isosceles triangle the height cuts the short side in the middle: $\sin\theta = \dfrac{IX_s/2}{V} = \dfrac{100}{254} = 0.394$.
+3. $\cos\theta = \sqrt{1 - 0.155} = $ **0.92**, leading. Option **(D)**.
 
 ### Why not the others
-- **(C) 0.39** is the sine. The great trap.
-- **(A)**, **(B)** no.
+- **(C) 0.39** is $\sin\theta$. This is the main trap, one step too early.
+- **(A) 0.82** and **(B) 0.47** have no clear base.
+- With the line voltage 440: $\sin\theta = 0.227$, $\cos\theta = 0.97$. It is not offered.
+
+### Check
+$E = \sqrt{(254\times0.92)^2 + (254\times0.394 - 200)^2} = \sqrt{233.5^2 + 100^2} = 254$ ✓.
+
+So with 0.92 leading the voltage stays. If the current leads more, the regulation is negative. If it leads less, positive. The larger the current, the more lead is needed: for 10 A $\sin\theta = 0.2$, power factor 0.98.
 
 ```remember
-**Zero regulation: sin θ = XI ÷ 2V.**
+Zero regulation: $\sin\theta = \dfrac{IX_s}{2V}$, **leading**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26556,19 +27585,33 @@ factor should be
 ', solution_md = '**Answer: (D) 0.92.**
 
 ### The idea
-EMF and voltage equally long: the drop $XI$ closes an **isosceles** triangle.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+Zero regulation: E is just as large as V. The voltage does not change when the load goes away. Draw it: V and E are two equal sides of a triangle, the drop $IX_s$ is the short side. An isosceles triangle.
 
 ### This question, step by step
-1. $V = 254$, $XI = 200$ V
-2. $\sin\theta = \dfrac{XI}{2V} = 0.394$
-3. $\cos\theta = 0.92$ leading. Option **(D)**.
+1. $V = \dfrac{440}{\sqrt3} = 254$ V. $IX_s = 200$ V.
+2. In an isosceles triangle the height cuts the short side in the middle: $\sin\theta = \dfrac{IX_s/2}{V} = \dfrac{100}{254} = 0.394$.
+3. $\cos\theta = \sqrt{1 - 0.155} = $ **0.92**, leading. Option **(D)**.
 
 ### Why not the others
-- **(C) 0.39** is the sine. The great trap.
-- **(A)**, **(B)** no.
+- **(C) 0.39** is $\sin\theta$. This is the main trap, one step too early.
+- **(A) 0.82** and **(B) 0.47** have no clear base.
+- With the line voltage 440: $\sin\theta = 0.227$, $\cos\theta = 0.97$. It is not offered.
+
+### Check
+$E = \sqrt{(254\times0.92)^2 + (254\times0.394 - 200)^2} = \sqrt{233.5^2 + 100^2} = 254$ ✓.
+
+So with 0.92 leading the voltage stays. If the current leads more, the regulation is negative. If it leads less, positive. The larger the current, the more lead is needed: for 10 A $\sin\theta = 0.2$, power factor 0.98.
 
 ```remember
-**Zero regulation: sin θ = XI ÷ 2V.**
+Zero regulation: $\sin\theta = \dfrac{IX_s}{2V}$, **leading**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26659,16 +27702,37 @@ frequency for a total load of 400 MW is
 ', '**Answer: (B) 48.0 Hz.**
 
 ### The idea
-One grid, one frequency. The two powers together make 400.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-$2500+5100-150f = 400$: $f = 48$. Option **(B)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+Here each line is given as a formula. The unknown is the common frequency. Both powers together must cover the load.
+
+### This question, step by step
+1. $50(50 - f) + 100(51 - f) = 400$.
+2. $2500 + 5100 - 150f = 400$.
+3. $150f = 7200$, so $f = $ **48.0 Hz**, option **(B)**.
+
+### Check
+$P_1 = 50\times2 = 100$ MW, $P_2 = 100\times3 = 300$ MW. Together 400 ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)**: put them in: 475, 325, 250 MW. Trying the options is just as quick.
+- **(C) 48.5**: $75 + 250 = 325$ MW. Too little.
+- **(A) 47.5**: $125 + 350 = 475$. Too much.
+- **(D) 49.0**: $50 + 200 = 250$.
+
+So one can also just test the options. Take the middle one first, 48.0, and you are ready.
+
+Why does the second unit give three times as much? Two reasons: it starts at a higher frequency (51 instead of 50), and its line is flatter (100 MW for each hertz instead of 50).
+
+If now 150 MW more load came, the frequency would fall by exactly 1 Hz: unit 1 takes 50, unit 2 takes 100 MW. The sum of both slopes, 150 MW/Hz, is the stiffness of the system.
 
 ```remember
-**Check: 100 + 300 = 400 ✓.** The unit set to 51 Hz carries more.
+One equation: **sum of all powers = load**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26679,16 +27743,37 @@ frequency for a total load of 400 MW is
 ', solution_md = '**Answer: (B) 48.0 Hz.**
 
 ### The idea
-One grid, one frequency. The two powers together make 400.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-$2500+5100-150f = 400$: $f = 48$. Option **(B)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+Here each line is given as a formula. The unknown is the common frequency. Both powers together must cover the load.
+
+### This question, step by step
+1. $50(50 - f) + 100(51 - f) = 400$.
+2. $2500 + 5100 - 150f = 400$.
+3. $150f = 7200$, so $f = $ **48.0 Hz**, option **(B)**.
+
+### Check
+$P_1 = 50\times2 = 100$ MW, $P_2 = 100\times3 = 300$ MW. Together 400 ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)**: put them in: 475, 325, 250 MW. Trying the options is just as quick.
+- **(C) 48.5**: $75 + 250 = 325$ MW. Too little.
+- **(A) 47.5**: $125 + 350 = 475$. Too much.
+- **(D) 49.0**: $50 + 200 = 250$.
+
+So one can also just test the options. Take the middle one first, 48.0, and you are ready.
+
+Why does the second unit give three times as much? Two reasons: it starts at a higher frequency (51 instead of 50), and its line is flatter (100 MW for each hertz instead of 50).
+
+If now 150 MW more load came, the frequency would fall by exactly 1 Hz: unit 1 takes 50, unit 2 takes 100 MW. The sum of both slopes, 150 MW/Hz, is the stiffness of the system.
 
 ```remember
-**Check: 100 + 300 = 400 ✓.** The unit set to 51 Hz carries more.
+One equation: **sum of all powers = load**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27007,16 +28092,27 @@ the S/H circuit should be less than
 ', '**Answer: (D) 2.5 μA.**
 
 ### The idea
-Leaking is current × time. It may only take 0.5% of the charge.
+The sample-and-hold circuit keeps the voltage in a capacitor while the converter works. But the capacitor leaks a little, like a bucket with a tiny hole. It must not lose too much in this time.
 
-### This question
-$0.005\cdot0.1\ \text{nF}\cdot5 = 2.5\cdot10^{-12}$ C in 1 µs: 2.5 µA. Option **(D)**.
+```formula
+charge $= C\,V$, lost charge $= I\,t$
+```
+
+### This question, step by step
+1. Charge: $0.1\ \text{nF}\times5\ \text{V} = 0.5$ nC.
+2. Allowed loss: 0.5% of it: $0.0025$ nC $= 2.5$ pC.
+3. In 1 µs: $I = \dfrac{2.5\ \text{pC}}{1\ \mu s} = $ **2.5 µA**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(B)**, **(A)** powers of ten: the great trap.
+- **(C) 25.0 µA**, **(B) 0.25 mA** and **(A) 2.5 mA** have the same digits with other powers of ten. This is the main trap: 0.5% is $0.005$, not 0.05 or 0.5.
+
+### Check
+The other way: allowed voltage loss $0.005\times5 = 25$ mV in 1 µs. $I = C\,\dfrac{\Delta V}{\Delta t} = 0.1\ \text{nF}\times\dfrac{25\ \text{mV}}{1\ \mu s} = 2.5$ µA ✓.
+
+With a larger capacitor more leakage would be allowed. But it would also take longer to charge it at the beginning. So a compromise is needed.
 
 ```remember
-**I = C·ΔV ÷ t: here ΔV = 25 mV.**
+I = C · ΔV/Δt. Percent first as a **decimal**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27027,16 +28123,27 @@ the S/H circuit should be less than
 ', solution_md = '**Answer: (D) 2.5 μA.**
 
 ### The idea
-Leaking is current × time. It may only take 0.5% of the charge.
+The sample-and-hold circuit keeps the voltage in a capacitor while the converter works. But the capacitor leaks a little, like a bucket with a tiny hole. It must not lose too much in this time.
 
-### This question
-$0.005\cdot0.1\ \text{nF}\cdot5 = 2.5\cdot10^{-12}$ C in 1 µs: 2.5 µA. Option **(D)**.
+```formula
+charge $= C\,V$, lost charge $= I\,t$
+```
+
+### This question, step by step
+1. Charge: $0.1\ \text{nF}\times5\ \text{V} = 0.5$ nC.
+2. Allowed loss: 0.5% of it: $0.0025$ nC $= 2.5$ pC.
+3. In 1 µs: $I = \dfrac{2.5\ \text{pC}}{1\ \mu s} = $ **2.5 µA**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(B)**, **(A)** powers of ten: the great trap.
+- **(C) 25.0 µA**, **(B) 0.25 mA** and **(A) 2.5 mA** have the same digits with other powers of ten. This is the main trap: 0.5% is $0.005$, not 0.05 or 0.5.
+
+### Check
+The other way: allowed voltage loss $0.005\times5 = 25$ mV in 1 µs. $I = C\,\dfrac{\Delta V}{\Delta t} = 0.1\ \text{nF}\times\dfrac{25\ \text{mV}}{1\ \mu s} = 2.5$ µA ✓.
+
+With a larger capacitor more leakage would be allowed. But it would also take longer to charge it at the beginning. So a compromise is needed.
 
 ```remember
-**I = C·ΔV ÷ t: here ΔV = 25 mV.**
+I = C · ΔV/Δt. Percent first as a **decimal**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27266,17 +28373,34 @@ time duration of conduction of each feedback diode in a cycle?
 ', '**Answer: (A) 5 ms.**
 
 ### The idea
-In a pure coil the current lags by a quarter. In each half cycle it first still flows the old way (diodes), then the new way (transistors): half and half.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-Half of 10 ms: 5 ms; each diode has one half cycle: 5 ms. Option **(A)**.
+Look at the signs. The current of a pure coil is behind the voltage by a **quarter** of a period. So in each half period the current first has the wrong sign, then the right one.
+
+```formula
+wrong sign: **diodes**. Right sign: **transistors**.
+```
+
+### This question, step by step
+1. Period: 20 ms. Positive voltage from 0 to 10 ms.
+2. The current starts at −peak and reaches zero after 5 ms. During this time the diodes of this pair carry it.
+3. From 5 to 10 ms the transistors of this pair.
+4. In the negative half the other pair works.
+5. So each diode conducts **5 ms** in one period, option **(A)**.
 
 ### Why not the others
-- **(B) 10** the whole half cycle. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 10 ms** is the main trap: this is the time of all diodes together, or the on time of a pair.
+- **(C) 20 ms** is the whole period.
+- **(D) 2.5 ms** has no base.
+
+The order in one period: D1D2 – T1T2 – D3D4 – T3T4, 5 ms each.
+
+With a pure coil diodes and transistors work equally long. This must be so: the load uses no energy, so the diodes give back exactly what the transistors have taken. With a resistance in the load the diodes conduct for a shorter time. With a pure resistor they never conduct.
+
+"Average load current is zero" makes the triangle symmetrical.
 
 ```remember
-**Pure coil: diodes and transistors share equally. Pure R: diodes idle.**
+Pure L: each part gets **a quarter** of the period.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2001-q2.25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27286,17 +28410,34 @@ time duration of conduction of each feedback diode in a cycle?
 ', solution_md = '**Answer: (A) 5 ms.**
 
 ### The idea
-In a pure coil the current lags by a quarter. In each half cycle it first still flows the old way (diodes), then the new way (transistors): half and half.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-Half of 10 ms: 5 ms; each diode has one half cycle: 5 ms. Option **(A)**.
+Look at the signs. The current of a pure coil is behind the voltage by a **quarter** of a period. So in each half period the current first has the wrong sign, then the right one.
+
+```formula
+wrong sign: **diodes**. Right sign: **transistors**.
+```
+
+### This question, step by step
+1. Period: 20 ms. Positive voltage from 0 to 10 ms.
+2. The current starts at −peak and reaches zero after 5 ms. During this time the diodes of this pair carry it.
+3. From 5 to 10 ms the transistors of this pair.
+4. In the negative half the other pair works.
+5. So each diode conducts **5 ms** in one period, option **(A)**.
 
 ### Why not the others
-- **(B) 10** the whole half cycle. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 10 ms** is the main trap: this is the time of all diodes together, or the on time of a pair.
+- **(C) 20 ms** is the whole period.
+- **(D) 2.5 ms** has no base.
+
+The order in one period: D1D2 – T1T2 – D3D4 – T3T4, 5 ms each.
+
+With a pure coil diodes and transistors work equally long. This must be so: the load uses no energy, so the diodes give back exactly what the transistors have taken. With a resistance in the load the diodes conduct for a shorter time. With a pure resistor they never conduct.
+
+"Average load current is zero" makes the triangle symmetrical.
 
 ```remember
-**Pure coil: diodes and transistors share equally. Pure R: diodes idle.**
+Pure L: each part gets **a quarter** of the period.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2001-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27895,17 +29036,27 @@ ideal diode. The values of the peak output voltage (V0) are
 ', '**Answer: (B) 4 V in the positive half cycle and 5 V in the negative half cycle.**
 
 ### The idea
-First the divider: at most 5 V. Then: does the Zener branch open?
+Always first: what would the output be **without** the diodes? Then: does the branch with the diodes begin to conduct at this voltage?
 
-### This question
-Plus: $3.3+0.7 = 4$ V < 5: held at 4. Minus: D is shut (up to 50 V): nothing holds: 5 V. Option **(B)**.
+### This question, step by step
+1. Without diodes: 1 kΩ and 1 kΩ halve the input. Peak 5 V.
+2. **Positive half**: the Zener breaks through at 3.3 V, the diode D is in forward direction with 0.7 V. Together 4 V. This is less than 5. So the output is cut at **4 V**.
+3. **Negative half**: D is in reverse direction. It would need 50 V. Nothing flows in the branch. The output is the plain divider: peak **5 V**.
+4. Option **(B)**.
+
+```watchout
+The value of the load is cut off in our copy of the paper. We take 1 kΩ. This is the only simple value that leads to one of the options.
+```
 
 ### Why not the others
-- **(A)** as if D conducted in reverse. The great trap.
-- **(C)**, **(D)** no.
+- **(D)** 4 V on both sides would need two Zeners against each other. This is the main trap.
+- **(A)** 3.3 forgets the 0.7 V of the diode D. And 1.4 V would be right if both conducted in the negative half.
+- **(C)** 3.3 V on both sides has no base.
+
+What is D good for? Without it the Zener would short-circuit the whole negative half at −0.7 V.
 
 ```remember
-**Zener + diode in series: works one way only.**
+Two parts in series conduct only if **both** can.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2002-q1.12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27917,17 +29068,27 @@ ideal diode. The values of the peak output voltage (V0) are
 ', solution_md = '**Answer: (B) 4 V in the positive half cycle and 5 V in the negative half cycle.**
 
 ### The idea
-First the divider: at most 5 V. Then: does the Zener branch open?
+Always first: what would the output be **without** the diodes? Then: does the branch with the diodes begin to conduct at this voltage?
 
-### This question
-Plus: $3.3+0.7 = 4$ V < 5: held at 4. Minus: D is shut (up to 50 V): nothing holds: 5 V. Option **(B)**.
+### This question, step by step
+1. Without diodes: 1 kΩ and 1 kΩ halve the input. Peak 5 V.
+2. **Positive half**: the Zener breaks through at 3.3 V, the diode D is in forward direction with 0.7 V. Together 4 V. This is less than 5. So the output is cut at **4 V**.
+3. **Negative half**: D is in reverse direction. It would need 50 V. Nothing flows in the branch. The output is the plain divider: peak **5 V**.
+4. Option **(B)**.
+
+```watchout
+The value of the load is cut off in our copy of the paper. We take 1 kΩ. This is the only simple value that leads to one of the options.
+```
 
 ### Why not the others
-- **(A)** as if D conducted in reverse. The great trap.
-- **(C)**, **(D)** no.
+- **(D)** 4 V on both sides would need two Zeners against each other. This is the main trap.
+- **(A)** 3.3 forgets the 0.7 V of the diode D. And 1.4 V would be right if both conducted in the negative half.
+- **(C)** 3.3 V on both sides has no base.
+
+What is D good for? Without it the Zener would short-circuit the whole negative half at −0.7 V.
 
 ```remember
-**Zener + diode in series: works one way only.**
+Two parts in series conduct only if **both** can.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2002-q1.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28199,40 +29360,72 @@ $\ln(2x) = \ln x + 0.69$. In line formulas, doubling a distance changes $L$ and 
     VALUES (subj, tid, 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1) has a speed governor which maintains its...', 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1)
 has a speed governor which maintains its speed constant at the rated value, while the other generators (G2 and G3)
 have governors with a droop of 5%. If the load of the system is increased, then in steady state
-', '**Answer: (B) generation of G1 alone is increased while G2 and G3 are unchanged.**
+', '**Answer: (B) generation of G1 alone is increased while generation of G2 and G3 is unchanged.**
 
 ### The idea
-A droop governor acts only when the frequency has fallen. But G1 holds the frequency quite fast. So the other two notice nothing.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-G1 takes all of it: option **(B)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+A governor with droop only acts when the frequency has changed. A governor **without** droop (isochronous) does not rest until the frequency is exactly at its old value.
+
+### This question, step by step
+1. The load rises, the frequency falls a little. All three begin to help.
+2. But G1 goes on until the frequency is quite back at 50 Hz.
+3. Then for G2 and G3 everything is as before: the old frequency, so the old power.
+4. G1 alone carries the additional load: option **(B)**.
 
 ### Why not the others
-- **(C)** equal machines, so equal shares. The great trap: right if all three had droop.
-- **(A)**, **(D)** no.
+- **(A)** is just the wrong way round. This is the main trap: "G1 keeps its speed, so it does nothing". But in order to keep the speed, it must do all the work.
+- **(C)** equal shares would come from equal droops.
+- **(D)** mixes both ideas.
+
+A good picture: three people carry a table. Two of them give way a little when the weight grows. One is stubborn and holds his height exactly. Then the whole additional weight lies on him.
+
+What happens if two generators have no droop? They fight each other. Tiny differences in their measurements let one take everything and the other nothing. So in a network at most **one** may be isochronous.
 
 ```remember
-**No frequency change, no reaction.** Two such constant-speed units together would fight each other.
+No droop = takes **all** changes, until it is full.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1) has a speed governor which maintains its...'), stem_md = 'Consider a power system with three identical generators. The transmission losses are negligible. One generator (G1)
 has a speed governor which maintains its speed constant at the rated value, while the other generators (G2 and G3)
 have governors with a droop of 5%. If the load of the system is increased, then in steady state
-', solution_md = '**Answer: (B) generation of G1 alone is increased while G2 and G3 are unchanged.**
+', solution_md = '**Answer: (B) generation of G1 alone is increased while generation of G2 and G3 is unchanged.**
 
 ### The idea
-A droop governor acts only when the frequency has fallen. But G1 holds the frequency quite fast. So the other two notice nothing.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-G1 takes all of it: option **(B)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+A governor with droop only acts when the frequency has changed. A governor **without** droop (isochronous) does not rest until the frequency is exactly at its old value.
+
+### This question, step by step
+1. The load rises, the frequency falls a little. All three begin to help.
+2. But G1 goes on until the frequency is quite back at 50 Hz.
+3. Then for G2 and G3 everything is as before: the old frequency, so the old power.
+4. G1 alone carries the additional load: option **(B)**.
 
 ### Why not the others
-- **(C)** equal machines, so equal shares. The great trap: right if all three had droop.
-- **(A)**, **(D)** no.
+- **(A)** is just the wrong way round. This is the main trap: "G1 keeps its speed, so it does nothing". But in order to keep the speed, it must do all the work.
+- **(C)** equal shares would come from equal droops.
+- **(D)** mixes both ideas.
+
+A good picture: three people carry a table. Two of them give way a little when the weight grows. One is stubborn and holds his height exactly. Then the whole additional weight lies on him.
+
+What happens if two generators have no droop? They fight each other. Tiny differences in their measurements let one take everything and the other nothing. So in a network at most **one** may be isochronous.
 
 ```remember
-**No frequency change, no reaction.** Two such constant-speed units together would fight each other.
+No droop = takes **all** changes, until it is full.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29130,17 +30323,22 @@ supply is
 ', '**Answer: (C) 0 rpm.**
 
 ### The idea
-Torque needs two fields with the **same** number of poles. Four against six: at some places they pull, at others they push. Together nothing.
+A torque arises when two magnetic fields stand against each other and hold their angle. For this both must have the **same number of poles**. A field with 4 poles and one with 6 poles do not fit together. At some places they pull forward, at others backward. Over the whole circle the sum is zero.
 
-### This question
-It does not start: 0 rpm. Option **(C)**.
+### This question, step by step
+1. Stator: 4 poles. Rotor winding: 6 poles.
+2. The 4-pole field does not even induce proper currents in a 6-pole winding. Its flux through the coils cancels.
+3. No average torque: the motor stands still, **0 rpm**, option **(C)**.
 
 ### Why not the others
-- **(A) 1500**, **(D) 1000** the synchronous speeds of 4 and 6 poles. The great trap.
-- **(B)** the difference.
+- **(A) 1500** is the synchronous speed of the stator. This is the main trap. One takes the number of poles of the stator and does not wonder about the rotor.
+- **(D) 1000** is the speed for 6 poles.
+- **(B) 500** is the difference of the two.
+
+With a **cage rotor** it would be different. A cage has no winding with fixed poles. Its bars take any pattern that the stator gives. So with a cage the same stator would run at nearly 1500 rpm. This is also why cage motors can be made with a switch for two speeds.
 
 ```remember
-**A cage has no fixed poles:** it takes on those of the stator. A wound rotor cannot.
+Wound rotor: poles must **match**. Cage: matches by itself.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29150,17 +30348,22 @@ supply is
 ', solution_md = '**Answer: (C) 0 rpm.**
 
 ### The idea
-Torque needs two fields with the **same** number of poles. Four against six: at some places they pull, at others they push. Together nothing.
+A torque arises when two magnetic fields stand against each other and hold their angle. For this both must have the **same number of poles**. A field with 4 poles and one with 6 poles do not fit together. At some places they pull forward, at others backward. Over the whole circle the sum is zero.
 
-### This question
-It does not start: 0 rpm. Option **(C)**.
+### This question, step by step
+1. Stator: 4 poles. Rotor winding: 6 poles.
+2. The 4-pole field does not even induce proper currents in a 6-pole winding. Its flux through the coils cancels.
+3. No average torque: the motor stands still, **0 rpm**, option **(C)**.
 
 ### Why not the others
-- **(A) 1500**, **(D) 1000** the synchronous speeds of 4 and 6 poles. The great trap.
-- **(B)** the difference.
+- **(A) 1500** is the synchronous speed of the stator. This is the main trap. One takes the number of poles of the stator and does not wonder about the rotor.
+- **(D) 1000** is the speed for 6 poles.
+- **(B) 500** is the difference of the two.
+
+With a **cage rotor** it would be different. A cage has no winding with fixed poles. Its bars take any pattern that the stator gives. So with a cage the same stator would run at nearly 1500 rpm. This is also why cage motors can be made with a switch for two speeds.
 
 ```remember
-**A cage has no fixed poles:** it takes on those of the stator. A wound rotor cannot.
+Wound rotor: poles must **match**. Cage: matches by itself.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30350,17 +31553,26 @@ Walk from B towards the generator, until earth. A resistor in the neutral carrie
 ', '**Answer: (B) Plot (b).**
 
 ### The idea
-Just solve: $s^2+K = 0$, so $s = \pm j\sqrt K$. Always exactly on the vertical axis, ever higher.
+The **root locus** shows where the poles of the closed loop move when the gain K grows. Here the equation is so simple that we can solve it directly.
 
-### This question
-Up and down the $j\omega$ axis: option **(B)**.
+### This question, step by step
+1. $1 + \dfrac{K}{s^2} = 0$, so $s^2 = -K$.
+2. $s = \pm j\sqrt K$.
+3. For each positive K both poles are purely imaginary. They start at the origin and move up and down **on the imaginary axis**.
+4. Plot **(b)**, option **(B)**.
+
+### Check
+By the rules: two poles, no zero. Two asymptotes at ±90°, starting from the centre of the poles, the origin ✓.
 
 ### Why not the others
-- **(D)** bends to the left: only with a zero on the left. The great trap: one wishes it so.
-- **(A)** would be $-K$. **(C)** no.
+- **(D)** branches bending to the left is the main trap. We would like to have it, but it needs a **zero** on the left side, for example from a PD controller.
+- **(C)** bending to the right would come from an additional pole on the left.
+- **(A)** along the real axis would be right for $\dfrac{-K}{s^2}$, positive feedback.
+
+What does it mean? The system swings for ever, whatever K is. Example: a satellite in space without friction. If you only push it back in proportion to the error, it swings to and fro without end. It needs a brake: the derivative part.
 
 ```remember
-**Double integrator alone: swings for ever.** One helps it with a zero (PD, lead).
+$\dfrac{K}{s^2}$: poles **on** the axis, never stable. Cure: a zero on the left.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30370,17 +31582,26 @@ Up and down the $j\omega$ axis: option **(B)**.
 ', solution_md = '**Answer: (B) Plot (b).**
 
 ### The idea
-Just solve: $s^2+K = 0$, so $s = \pm j\sqrt K$. Always exactly on the vertical axis, ever higher.
+The **root locus** shows where the poles of the closed loop move when the gain K grows. Here the equation is so simple that we can solve it directly.
 
-### This question
-Up and down the $j\omega$ axis: option **(B)**.
+### This question, step by step
+1. $1 + \dfrac{K}{s^2} = 0$, so $s^2 = -K$.
+2. $s = \pm j\sqrt K$.
+3. For each positive K both poles are purely imaginary. They start at the origin and move up and down **on the imaginary axis**.
+4. Plot **(b)**, option **(B)**.
+
+### Check
+By the rules: two poles, no zero. Two asymptotes at ±90°, starting from the centre of the poles, the origin ✓.
 
 ### Why not the others
-- **(D)** bends to the left: only with a zero on the left. The great trap: one wishes it so.
-- **(A)** would be $-K$. **(C)** no.
+- **(D)** branches bending to the left is the main trap. We would like to have it, but it needs a **zero** on the left side, for example from a PD controller.
+- **(C)** bending to the right would come from an additional pole on the left.
+- **(A)** along the real axis would be right for $\dfrac{-K}{s^2}$, positive feedback.
+
+What does it mean? The system swings for ever, whatever K is. Example: a satellite in space without friction. If you only push it back in proportion to the error, it swings to and fro without end. It needs a brake: the derivative part.
 
 ```remember
-**Double integrator alone: swings for ever.** One helps it with a zero (PD, lead).
+$\dfrac{K}{s^2}$: poles **on** the axis, never stable. Cure: a zero on the left.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30968,17 +32189,30 @@ the voltage drop across
 ', '**Answer: (A) Synchronous reactance.**
 
 ### The idea
-P and Q have the same field. Above is the EMF without load, below the voltage with full zero-pf current. The difference is **all** that is lost inside.
+Read the two curves at the **same field current**, straight up and down:
 
-### This question
-$E-V = X_sI$: option **(A)**.
+- on X: the voltage without load. This is the inner voltage E.
+- on Y: the voltage with full load at zero power factor lagging. This is V.
+
+### This question, step by step
+1. PQ is the difference $E - V$.
+2. At zero power factor lagging the drop lies in the same line as V. So $E = V + IX_s$ exactly.
+3. PQ $= I\,X_s$: the drop in the **synchronous reactance**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(D)** Potier or leakage: only a **part** of PQ, found with the Potier triangle. The great trap.
-- **(B)** the other part.
+- **(C)** Potier reactance and **(D)** leakage reactance are the main trap, since the same two curves are used for the **Potier triangle**. But there one goes horizontally from Q, then up along a line parallel to the air-gap line. The height of this small triangle is the leakage drop. It is much smaller than PQ.
+- **(B)** The magnetizing reactance is the other part: $X_s$ = leakage + magnetizing. So PQ also contains it, but not alone.
+
+So the line PQ has two parts: the leakage drop, and the effect of the armature reaction.
+
+```watchout
+The paper prints "asynchronous generator". The curves belong to a synchronous one.
+```
+
+Because the iron is saturated here, PQ gives the **saturated** value of $X_s$.
 
 ```remember
-**Synchronous = leakage + armature reaction.** Vertical at the same field: the whole.
+Straight **down** between the curves: $X_s$. Small triangle: leakage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30990,17 +32224,30 @@ the voltage drop across
 ', solution_md = '**Answer: (A) Synchronous reactance.**
 
 ### The idea
-P and Q have the same field. Above is the EMF without load, below the voltage with full zero-pf current. The difference is **all** that is lost inside.
+Read the two curves at the **same field current**, straight up and down:
 
-### This question
-$E-V = X_sI$: option **(A)**.
+- on X: the voltage without load. This is the inner voltage E.
+- on Y: the voltage with full load at zero power factor lagging. This is V.
+
+### This question, step by step
+1. PQ is the difference $E - V$.
+2. At zero power factor lagging the drop lies in the same line as V. So $E = V + IX_s$ exactly.
+3. PQ $= I\,X_s$: the drop in the **synchronous reactance**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(D)** Potier or leakage: only a **part** of PQ, found with the Potier triangle. The great trap.
-- **(B)** the other part.
+- **(C)** Potier reactance and **(D)** leakage reactance are the main trap, since the same two curves are used for the **Potier triangle**. But there one goes horizontally from Q, then up along a line parallel to the air-gap line. The height of this small triangle is the leakage drop. It is much smaller than PQ.
+- **(B)** The magnetizing reactance is the other part: $X_s$ = leakage + magnetizing. So PQ also contains it, but not alone.
+
+So the line PQ has two parts: the leakage drop, and the effect of the armature reaction.
+
+```watchout
+The paper prints "asynchronous generator". The curves belong to a synchronous one.
+```
+
+Because the iron is saturated here, PQ gives the **saturated** value of $X_s$.
 
 ```remember
-**Synchronous = leakage + armature reaction.** Vertical at the same field: the whole.
+Straight **down** between the curves: $X_s$. Small triangle: leakage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31253,17 +32500,31 @@ machines will be
 ', '**Answer: (C) 32.58°.**
 
 ### The idea
-Between the two inner voltages lie all three reactances in a row.
+Between two machines lies a chain of reactances. The inner voltages stand at the two ends. The power depends on the angle between them.
 
-### This question
-$X = 2.8$; $\sin\delta = \dfrac{0.5\cdot2.8}{2.6} = 0.538$: 32.6°. Option **(C)**.
+```formula
+$$P = \frac{E_1E_2}{X_{total}}\sin\delta$$
+```
+
+### This question, step by step
+1. All in series: $1.1 + 0.5 + 1.2 = 2.8$ pu.
+2. Largest possible power: $\dfrac{2.0\times1.3}{2.8} = 0.929$ pu.
+3. $\sin\delta = \dfrac{0.5}{0.929} = 0.538$.
+4. $\delta = $ **32.58°**, option **(C)**.
 
 ### Why not the others
-- **(A) 57.4** the cosine. **(D) 122.6** 90° more. The traps.
-- **(B)** no.
+- **(A) 57.42** is $90^\circ - 32.58^\circ$: cosine instead of sine. This is the main trap.
+- **(D) 122.58** is $90^\circ + 32.58^\circ$. (The second solution of the sine would be 147.42°. It is unstable.)
+- **(B) 1°** has no base.
+
+A quick look: $\sin30^\circ = 0.5$. So for 0.538 the angle is a bit above 30° ✓.
+
+Is this safe? The machine uses 54% of the largest power. There is a good reserve. In practice one stays below 30 to 35°, so that a fault does not push the angle beyond the limit.
+
+Which reactances belong to the chain? Those of **both** machines and the line, because the given voltages are the **inner** ones. If the terminal voltages were given, only the line would count.
 
 ```remember
-**Rotor angle between machines: X from inside to inside.**
+Inner voltages: **all** reactances in series. sin, not cos.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31274,17 +32535,31 @@ machines will be
 ', solution_md = '**Answer: (C) 32.58°.**
 
 ### The idea
-Between the two inner voltages lie all three reactances in a row.
+Between two machines lies a chain of reactances. The inner voltages stand at the two ends. The power depends on the angle between them.
 
-### This question
-$X = 2.8$; $\sin\delta = \dfrac{0.5\cdot2.8}{2.6} = 0.538$: 32.6°. Option **(C)**.
+```formula
+$$P = \frac{E_1E_2}{X_{total}}\sin\delta$$
+```
+
+### This question, step by step
+1. All in series: $1.1 + 0.5 + 1.2 = 2.8$ pu.
+2. Largest possible power: $\dfrac{2.0\times1.3}{2.8} = 0.929$ pu.
+3. $\sin\delta = \dfrac{0.5}{0.929} = 0.538$.
+4. $\delta = $ **32.58°**, option **(C)**.
 
 ### Why not the others
-- **(A) 57.4** the cosine. **(D) 122.6** 90° more. The traps.
-- **(B)** no.
+- **(A) 57.42** is $90^\circ - 32.58^\circ$: cosine instead of sine. This is the main trap.
+- **(D) 122.58** is $90^\circ + 32.58^\circ$. (The second solution of the sine would be 147.42°. It is unstable.)
+- **(B) 1°** has no base.
+
+A quick look: $\sin30^\circ = 0.5$. So for 0.538 the angle is a bit above 30° ✓.
+
+Is this safe? The machine uses 54% of the largest power. There is a good reserve. In practice one stays below 30 to 35°, so that a fault does not push the angle beyond the limit.
+
+Which reactances belong to the chain? Those of **both** machines and the line, because the given voltages are the **inner** ones. If the terminal voltages were given, only the line would count.
 
 ```remember
-**Rotor angle between machines: X from inside to inside.**
+Inner voltages: **all** reactances in series. sin, not cos.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32334,16 +33609,28 @@ is correct for DC machines, synchronous machines and induction machines respecti
 ', '**Answer: (A) P, S; Q, T; R, U.**
 
 ### The idea
-Ask of each machine: where is DC, where AC? **DC machine:** poles outside with DC, AC inside the rotor (the commutator turns it round). **Synchronous:** AC outside, DC on the rotor by slip rings. **Induction:** AC in both.
+Ask for each machine: where is direct current, where alternating current?
 
-### This question
-P, S; Q, T; R, U: option **(A)**.
+| Machine | Stator | Rotor |
+|---|---|---|
+| **DC** | dc in the field poles | ac in the armature coils, turned over by the commutator |
+| **Synchronous** | ac, three-phase | dc field, over slip rings |
+| **Induction** | ac, three-phase | ac, induced |
+
+### This question, step by step
+1. DC machine: P (stator dc, rotor ac) and S (poles on the stator, commutator on the rotor).
+2. Synchronous machine: Q (stator ac, rotor dc) and T (poles and slip rings on the rotor).
+3. Induction machine: R (both ac) and U (both with polyphase windings).
+4. **P, S; Q, T; R, U**: option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** mix. The trap: *rotor current AC* in a DC machine sounds odd but is right.
+- **(C)** exchanges the last two. This is the main trap. It has the first pair right.
+- **(B)** and **(D)** begin with a wrong pair for the dc machine.
+
+The point that surprises: in a dc machine the current in the **rotor** is ac. Each coil passes a north pole and then a south pole, so its current must turn over. The commutator does this. Outside, at the brushes, it is dc.
 
 ```remember
-**The commutator is a rotating switch: AC inside, DC outside.**
+Rotor of a dc machine: **ac** inside. The commutator is a mechanical rectifier.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32354,16 +33641,28 @@ is correct for DC machines, synchronous machines and induction machines respecti
 ', solution_md = '**Answer: (A) P, S; Q, T; R, U.**
 
 ### The idea
-Ask of each machine: where is DC, where AC? **DC machine:** poles outside with DC, AC inside the rotor (the commutator turns it round). **Synchronous:** AC outside, DC on the rotor by slip rings. **Induction:** AC in both.
+Ask for each machine: where is direct current, where alternating current?
 
-### This question
-P, S; Q, T; R, U: option **(A)**.
+| Machine | Stator | Rotor |
+|---|---|---|
+| **DC** | dc in the field poles | ac in the armature coils, turned over by the commutator |
+| **Synchronous** | ac, three-phase | dc field, over slip rings |
+| **Induction** | ac, three-phase | ac, induced |
+
+### This question, step by step
+1. DC machine: P (stator dc, rotor ac) and S (poles on the stator, commutator on the rotor).
+2. Synchronous machine: Q (stator ac, rotor dc) and T (poles and slip rings on the rotor).
+3. Induction machine: R (both ac) and U (both with polyphase windings).
+4. **P, S; Q, T; R, U**: option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** mix. The trap: *rotor current AC* in a DC machine sounds odd but is right.
+- **(C)** exchanges the last two. This is the main trap. It has the first pair right.
+- **(B)** and **(D)** begin with a wrong pair for the dc machine.
+
+The point that surprises: in a dc machine the current in the **rotor** is ac. Each coil passes a north pole and then a south pole, so its current must turn over. The commutator does this. Outside, at the brushes, it is dc.
 
 ```remember
-**The commutator is a rotating switch: AC inside, DC outside.**
+Rotor of a dc machine: **ac** inside. The commutator is a mechanical rectifier.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32456,17 +33755,30 @@ the same. (R) The stator current remains the same. (S) The p.u. slip remains the
 ', '**Answer: (B) P, Q and R.**
 
 ### The idea
-V and f both halved: flux stays. Same torque: same rotor current: same slip **in rpm**.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-P yes, Q yes, R yes. S no: the same rpm on half the speed is **double** the slip in per unit. Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+Follow the chain: same flux → same torque needs the same rotor current → this needs the same induced voltage in the rotor → the same speed difference between rotor and field.
+
+### This question, step by step
+1. (Q) flux ∝ V/f: both halved, so the same. **True**.
+2. (P) the difference of speeds stays. **True**.
+3. (R) rotor current the same, magnetizing current the same: the stator current stays. **True**.
+4. (S) slip in per unit: the same difference, but divided by half of the synchronous speed. It **doubles**. False.
+5. P, Q and R: option **(B)**.
 
 ### Why not the others
-- **(A)** takes S along. The great trap.
-- **(C)**, **(D)** contain S too: S alone decides.
+- **(A)** all is the main trap: (S) sounds like (P). But one is in rpm, the other a ratio.
+- **(C)** takes (S) and leaves (P).
+- **(D)** leaves the flux.
+
+Example: 1500 and 1450 rpm: 50 rpm, 3.3%. At half the frequency: 750 and 700 rpm: 50 rpm, 6.7% ✓.
+
+What about the power? The torque is the same, the speed about half. So the motor gives about half of its power, though it takes the same current. At low speed its own fan cools badly. So for long running at low speed an extra fan is needed.
 
 ```remember
-**Slip speed stays, slip in % grows as f falls.**
+rpm behind: **same**. Slip in %: grows as f falls.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32477,17 +33789,30 @@ the same. (R) The stator current remains the same. (S) The p.u. slip remains the
 ', solution_md = '**Answer: (B) P, Q and R.**
 
 ### The idea
-V and f both halved: flux stays. Same torque: same rotor current: same slip **in rpm**.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-P yes, Q yes, R yes. S no: the same rpm on half the speed is **double** the slip in per unit. Option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+Follow the chain: same flux → same torque needs the same rotor current → this needs the same induced voltage in the rotor → the same speed difference between rotor and field.
+
+### This question, step by step
+1. (Q) flux ∝ V/f: both halved, so the same. **True**.
+2. (P) the difference of speeds stays. **True**.
+3. (R) rotor current the same, magnetizing current the same: the stator current stays. **True**.
+4. (S) slip in per unit: the same difference, but divided by half of the synchronous speed. It **doubles**. False.
+5. P, Q and R: option **(B)**.
 
 ### Why not the others
-- **(A)** takes S along. The great trap.
-- **(C)**, **(D)** contain S too: S alone decides.
+- **(A)** all is the main trap: (S) sounds like (P). But one is in rpm, the other a ratio.
+- **(C)** takes (S) and leaves (P).
+- **(D)** leaves the flux.
+
+Example: 1500 and 1450 rpm: 50 rpm, 3.3%. At half the frequency: 750 and 700 rpm: 50 rpm, 6.7% ✓.
+
+What about the power? The torque is the same, the speed about half. So the motor gives about half of its power, though it takes the same current. At low speed its own fan cools badly. So for long running at low speed an extra fan is needed.
 
 ```remember
-**Slip speed stays, slip in % grows as f falls.**
+rpm behind: **same**. Slip in %: grows as f falls.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34498,16 +35823,31 @@ in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current 
 ', '**Answer: (A) 0.48 A.**
 
 ### The idea
-While on, the coil has 60 minus 12 V.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$\dfrac{48\cdot200\ \mu\text{s}}{20\ \text{mH}} = 0.48$ A. Option **(A)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+While the chopper gives 60 V, the coil has the source on one side and the battery on the other. So the coil sees the **difference**.
+
+### This question, step by step
+1. On time: 200 µs. Coil voltage: $60 - 12 = 48$ V.
+2. $\Delta i = \dfrac{48\times200\ \mu s}{20\ \text{mH}} = \dfrac{48\times0.2\ \text{ms}}{20\ \text{mH}} = $ **0.48 A**, option **(A)**.
+
+### Check
+Off time: 800 µs with −12 V: $\dfrac{12\times0.8}{20} = 0.48$ A ✓. Equal, as it must be. This also shows: $0.2\times60 = 12$ V, just the voltage of the battery.
 
 ### Why not the others
-0.6 (with 60 V) would be the great trap. **(B)**, **(C)**, **(D)** no.
+- **(D) 1** and similar values: with the full 60 V one gets 0.6 A. This is the usual trap, forgetting the battery.
+- **(B) 1.2** and **(C) 2.4** come from slips such as the whole period or a factor of 5.
+
+The charging current of 5 A is not needed. It is the average. The current swings between 4.76 and 5.24 A.
+
+If you write milliseconds with millihenries, no powers of ten appear. This saves time and mistakes.
 
 ```remember
-**Check with off-time: 12 V · 800 µs = the same 9.6 mVs ✓.**
+Always find the voltage **across the coil** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q87', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34516,16 +35856,31 @@ in every 1 ms (duty ratio 0.2). The peak to peak ripple in the charging current 
 ', solution_md = '**Answer: (A) 0.48 A.**
 
 ### The idea
-While on, the coil has 60 minus 12 V.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$\dfrac{48\cdot200\ \mu\text{s}}{20\ \text{mH}} = 0.48$ A. Option **(A)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+While the chopper gives 60 V, the coil has the source on one side and the battery on the other. So the coil sees the **difference**.
+
+### This question, step by step
+1. On time: 200 µs. Coil voltage: $60 - 12 = 48$ V.
+2. $\Delta i = \dfrac{48\times200\ \mu s}{20\ \text{mH}} = \dfrac{48\times0.2\ \text{ms}}{20\ \text{mH}} = $ **0.48 A**, option **(A)**.
+
+### Check
+Off time: 800 µs with −12 V: $\dfrac{12\times0.8}{20} = 0.48$ A ✓. Equal, as it must be. This also shows: $0.2\times60 = 12$ V, just the voltage of the battery.
 
 ### Why not the others
-0.6 (with 60 V) would be the great trap. **(B)**, **(C)**, **(D)** no.
+- **(D) 1** and similar values: with the full 60 V one gets 0.6 A. This is the usual trap, forgetting the battery.
+- **(B) 1.2** and **(C) 2.4** come from slips such as the whole period or a factor of 5.
+
+The charging current of 5 A is not needed. It is the average. The current swings between 4.76 and 5.24 A.
+
+If you write milliseconds with millihenries, no powers of ten appear. This saves time and mistakes.
 
 ```remember
-**Check with off-time: 12 V · 800 µs = the same 9.6 mVs ✓.**
+Always find the voltage **across the coil** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34723,17 +36078,29 @@ speed of the motor is
 ', '**Answer: (C) 2340 rpm.**
 
 ### The idea
-2850 rpm at 50 Hz: next above is 3000: two poles, slip 5%. At 40 Hz the field runs at 2400.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Half the slip 2.5%: $2400\cdot0.975 = 2340$. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+### This question, step by step
+1. 2850 rpm at 50 Hz: the next synchronous speed above is 3000. A 2-pole motor. Rated slip: $\dfrac{150}{3000} = 5\%$.
+2. At 40 Hz: $N_s = \dfrac{120\times40}{2} = 2400$ rpm.
+3. Half the rated slip: 2.5%.
+4. $2400\times0.975 = $ **2340 rpm**, option **(C)**.
 
 ### Why not the others
-- **(B) 2280** full slip. The great trap.
-- **(A)** no slip. **(D)** no.
+- **(B) 2280** takes the full 5%. This is the main trap, the word "half" is overlooked.
+- **(A) 2400** is the synchronous speed.
+- **(D) 2790** takes off 60 rpm from 2850, or keeps 50 Hz.
+
+Here the slip is given in percent ("half the rated slip"). So use it as it is. In other questions the load is constant, and then the difference in rpm stays the same. With half of the torque and constant flux one would have 75 rpm behind: 2325 rpm. This is not offered, so the paper means percent.
+
+Read what is given: slip, or torque.
 
 ```remember
-**First the poles from the nameplate speed.** With slip taken in rpm (75) it would be 2325, not offered.
+Poles from the nameplate, then new **N_s**, then the slip.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q90', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34743,17 +36110,29 @@ speed of the motor is
 ', solution_md = '**Answer: (C) 2340 rpm.**
 
 ### The idea
-2850 rpm at 50 Hz: next above is 3000: two poles, slip 5%. At 40 Hz the field runs at 2400.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Half the slip 2.5%: $2400\cdot0.975 = 2340$. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+### This question, step by step
+1. 2850 rpm at 50 Hz: the next synchronous speed above is 3000. A 2-pole motor. Rated slip: $\dfrac{150}{3000} = 5\%$.
+2. At 40 Hz: $N_s = \dfrac{120\times40}{2} = 2400$ rpm.
+3. Half the rated slip: 2.5%.
+4. $2400\times0.975 = $ **2340 rpm**, option **(C)**.
 
 ### Why not the others
-- **(B) 2280** full slip. The great trap.
-- **(A)** no slip. **(D)** no.
+- **(B) 2280** takes the full 5%. This is the main trap, the word "half" is overlooked.
+- **(A) 2400** is the synchronous speed.
+- **(D) 2790** takes off 60 rpm from 2850, or keeps 50 Hz.
+
+Here the slip is given in percent ("half the rated slip"). So use it as it is. In other questions the load is constant, and then the difference in rpm stays the same. With half of the torque and constant flux one would have 75 rpm behind: 2325 rpm. This is not offered, so the paper means percent.
+
+Read what is given: slip, or torque.
 
 ```remember
-**First the poles from the nameplate speed.** With slip taken in rpm (75) it would be 2325, not offered.
+Poles from the nameplate, then new **N_s**, then the slip.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35716,18 +37095,33 @@ Where flux comes **out** into the gap is north; where it goes in is south. And t
 ', '**Answer: (D) +4 V and −7 V.**
 
 ### The idea
-A branch without a resistor holds hard; a branch with one only shares.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
+
+Take the two half-waves one after the other. The two branches look alike, but one of them has a resistor and the other has not.
 
 ### This question, step by step
-1. Plus: right branch: exactly +4 V
-2. Minus: −10 and −4 V joined by two equal resistors: in the middle: −7 V. Option **(D)**.
+**Positive half**
+
+1. The right diode closes when the output wants to go above +4 V. No resistor in this branch: the output is held at exactly **+4 V**.
+
+**Negative half**
+
+2. The left diode closes below −4 V. But here a 10 kΩ lies in the branch. The output is not held, only divided.
+3. At the peak: −10 V at one end, −4 V at the other, two equal resistors between. The middle: $\dfrac{-10 - 4}{2} = $ **−7 V**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(B)** overlooks the 10 kΩ in the left branch. The great trap.
-- **(C)** sides swapped. **(A)** no clipping.
+- **(B)** +4 and −4 forgets the resistor in the left branch. This is the main trap.
+- **(C)** has the two sides exchanged.
+- **(A)** forgets the diodes.
+
+### Check
+Current in the negative peak: $\dfrac{10 - 4}{20\ k} = 0.3$ mA. $-10 + 0.3\times10 = -7$ ✓.
+
+So a resistor in the diode branch makes a "soft" clipper: the peak is not cut off, only pressed together.
 
 ```remember
-**Two equal resistors: the mean of both ends.**
+No resistor: **hard** limit. With resistor: middle of the two voltages.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35737,18 +37131,33 @@ A branch without a resistor holds hard; a branch with one only shares.
 ', solution_md = '**Answer: (D) +4 V and −7 V.**
 
 ### The idea
-A branch without a resistor holds hard; a branch with one only shares.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
+
+Take the two half-waves one after the other. The two branches look alike, but one of them has a resistor and the other has not.
 
 ### This question, step by step
-1. Plus: right branch: exactly +4 V
-2. Minus: −10 and −4 V joined by two equal resistors: in the middle: −7 V. Option **(D)**.
+**Positive half**
+
+1. The right diode closes when the output wants to go above +4 V. No resistor in this branch: the output is held at exactly **+4 V**.
+
+**Negative half**
+
+2. The left diode closes below −4 V. But here a 10 kΩ lies in the branch. The output is not held, only divided.
+3. At the peak: −10 V at one end, −4 V at the other, two equal resistors between. The middle: $\dfrac{-10 - 4}{2} = $ **−7 V**.
+4. Option **(D)**.
 
 ### Why not the others
-- **(B)** overlooks the 10 kΩ in the left branch. The great trap.
-- **(C)** sides swapped. **(A)** no clipping.
+- **(B)** +4 and −4 forgets the resistor in the left branch. This is the main trap.
+- **(C)** has the two sides exchanged.
+- **(A)** forgets the diodes.
+
+### Check
+Current in the negative peak: $\dfrac{10 - 4}{20\ k} = 0.3$ mA. $-10 + 0.3\times10 = -7$ ✓.
+
+So a resistor in the diode branch makes a "soft" clipper: the peak is not cut off, only pressed together.
 
 ```remember
-**Two equal resistors: the mean of both ends.**
+No resistor: **hard** limit. With resistor: middle of the two voltages.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36990,17 +38399,24 @@ Highest value: **holding torque**. Option **(D)**.
 ', '**Answer: (B) Brushless dc motor.**
 
 ### The idea
-Turn a DC motor inside out: windings outside, magnet inside on the rotor. Now electronics switch the current instead of brushes.
+Look at the word "**definitely**". Some motors may have a magnet in the rotor, but only one type always has it.
 
-### This question
-Always a magnet on the rotor: option **(B)**.
+### This question, step by step
+1. (A) DC commutator motor: the rotor is the wound armature. Magnets, if any, sit in the stator. No.
+2. (B) **Brushless dc motor**: just the other way round. The windings are in the stator, and the magnet turns. Because the rotor needs no current, there are no brushes. **Always**.
+3. (C) Stepper motor: there are three kinds. One with magnet, one hybrid, and one with plain iron (variable reluctance). So only perhaps.
+4. (D) Reluctance motor: plain iron with teeth. Never.
+5. Option **(B)**.
 
 ### Why not the others
-- **(C) Stepper**: some have a magnet, others only iron teeth. The great trap: read *definitely*.
-- **(A)** wound rotor. **(D)** bare iron.
+**(C)** is the main trap. The most common stepper motors do have a magnet. But not definitely.
+
+How does the brushless motor know when to switch the current? Sensors (Hall) tell the position of the magnet, and transistors do the work of the commutator. So it is a dc motor turned inside out, with an electronic commutator.
+
+You find it in computer fans, drones, electric scooters and hard disks. No brushes means: no sparks, no wear, long life.
 
 ```remember
-**BLDC: fans, e-bikes, drones.** No brushes, no sparks.
+Brushless: the **magnet turns**, the copper stands still.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37008,17 +38424,24 @@ Always a magnet on the rotor: option **(B)**.
 ', solution_md = '**Answer: (B) Brushless dc motor.**
 
 ### The idea
-Turn a DC motor inside out: windings outside, magnet inside on the rotor. Now electronics switch the current instead of brushes.
+Look at the word "**definitely**". Some motors may have a magnet in the rotor, but only one type always has it.
 
-### This question
-Always a magnet on the rotor: option **(B)**.
+### This question, step by step
+1. (A) DC commutator motor: the rotor is the wound armature. Magnets, if any, sit in the stator. No.
+2. (B) **Brushless dc motor**: just the other way round. The windings are in the stator, and the magnet turns. Because the rotor needs no current, there are no brushes. **Always**.
+3. (C) Stepper motor: there are three kinds. One with magnet, one hybrid, and one with plain iron (variable reluctance). So only perhaps.
+4. (D) Reluctance motor: plain iron with teeth. Never.
+5. Option **(B)**.
 
 ### Why not the others
-- **(C) Stepper**: some have a magnet, others only iron teeth. The great trap: read *definitely*.
-- **(A)** wound rotor. **(D)** bare iron.
+**(C)** is the main trap. The most common stepper motors do have a magnet. But not definitely.
+
+How does the brushless motor know when to switch the current? Sensors (Hall) tell the position of the magnet, and transistors do the work of the commutator. So it is a dc motor turned inside out, with an electronic commutator.
+
+You find it in computer fans, drones, electric scooters and hard disks. No brushes means: no sparks, no wear, long life.
 
 ```remember
-**BLDC: fans, e-bikes, drones.** No brushes, no sparks.
+Brushless: the **magnet turns**, the copper stands still.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37128,17 +38551,27 @@ Cap-**start**: best **starting torque**. Cap-**run**: best **power factor** and 
 ', '**Answer: (A) Field energy is equal to the co-energy.**
 
 ### The idea
-Draw flux linkage over current. Energy is the area on the left of the curve, co-energy the area below. With a straight line both are equal triangles.
+Draw the flux linkage λ over the current i. Two areas belong to each point of the curve:
 
-### This question
-Linear: equal: option **(A)**.
+- **Field energy**: the area between the curve and the λ axis (left of the curve). It is really stored.
+- **Co-energy**: the area below the curve, to the i axis. It is only a help for calculating forces.
+
+Together they fill the rectangle $\lambda\,i$.
+
+### This question, step by step
+1. Linear circuit: the curve is a straight line from the origin.
+2. It cuts the rectangle into two equal triangles.
+3. Both are $\dfrac12\lambda i = \dfrac12Li^2$. So field energy = co-energy: option **(A)**.
 
 ### Why not the others
-- **(C)** true for saturated iron: the curve bends, co-energy is larger. The great trap.
-- **(B)**, **(D)** never.
+- **(C)** "field energy is smaller" is the main trap. It is true with **saturation**. Then the curve bends to the right, and the area below becomes larger.
+- **(B)** would need a curve that bends upwards.
+- **(D)** would mean no current.
+
+Why do we need the co-energy at all? The force of a magnet is its change when the iron moves, with the current held constant: $F = \dfrac{\partial W''}{\partial x}$. In a linear circuit one may take either of the two, since they are equal.
 
 ```remember
-**Linear: both ½LI². Saturated: co-energy larger.**
+Linear: **equal**. Saturated: co-energy is larger.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -37146,17 +38579,27 @@ Linear: equal: option **(A)**.
 ', solution_md = '**Answer: (A) Field energy is equal to the co-energy.**
 
 ### The idea
-Draw flux linkage over current. Energy is the area on the left of the curve, co-energy the area below. With a straight line both are equal triangles.
+Draw the flux linkage λ over the current i. Two areas belong to each point of the curve:
 
-### This question
-Linear: equal: option **(A)**.
+- **Field energy**: the area between the curve and the λ axis (left of the curve). It is really stored.
+- **Co-energy**: the area below the curve, to the i axis. It is only a help for calculating forces.
+
+Together they fill the rectangle $\lambda\,i$.
+
+### This question, step by step
+1. Linear circuit: the curve is a straight line from the origin.
+2. It cuts the rectangle into two equal triangles.
+3. Both are $\dfrac12\lambda i = \dfrac12Li^2$. So field energy = co-energy: option **(A)**.
 
 ### Why not the others
-- **(C)** true for saturated iron: the curve bends, co-energy is larger. The great trap.
-- **(B)**, **(D)** never.
+- **(C)** "field energy is smaller" is the main trap. It is true with **saturation**. Then the curve bends to the right, and the area below becomes larger.
+- **(B)** would need a curve that bends upwards.
+- **(D)** would mean no current.
+
+Why do we need the co-energy at all? The force of a magnet is its change when the iron moves, with the current held constant: $F = \dfrac{\partial W''}{\partial x}$. In a linear circuit one may take either of the two, since they are equal.
 
 ```remember
-**Linear: both ½LI². Saturated: co-energy larger.**
+Linear: **equal**. Saturated: co-energy is larger.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -37980,18 +39423,29 @@ The element $Y_{22}$ of the corresponding Y matrix of the same network is given 
 ', '**Answer: (D) 1.8.**
 
 ### The idea
-$Y$ is the inverse of $Z$. In the inverse of a 2×2 matrix the two on the diagonal **change places**.
+z-parameters give the voltages from the currents. y-parameters give the currents from the voltages. So one matrix is the **inverse** of the other. For a 2 × 2 matrix: exchange the two on the diagonal, turn the signs of the other two, divide by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b\\ -c & a\end{bmatrix}$$
+```
 
 ### This question, step by step
-1. Determinant: $0.54-0.04 = 0.5$
-2. $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = 1.8$. Option **(D)**.
+1. Determinant: $0.9\times0.6 - 0.2\times0.2 = 0.54 - 0.04 = 0.5$.
+2. In the inverse the diagonal is exchanged. So $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = $ **1.8**, option **(D)**.
 
 ### Why not the others
-- **(A) 1.2** $= \dfrac{0.6}{0.5}$: the wrong one of the two. The great trap.
-- **(C) −0.4** is $Y_{12}$. **(B)** the same without sign.
+- **(A) 1.2** is $\dfrac{0.6}{0.5}$. That is $Y_{11}$. This is the main trap: the exchange is forgotten.
+- **(C) −0.4** is $Y_{12}$, and **(B) 0.4** the same without the sign.
+
+So all four options are elements of the inverse. The question only tests whether you know which belongs where.
+
+### Check
+$Y_{22}$ means: what current flows into port 2 if 1 V lies there and port 1 is short-circuited? With port 1 short: $I_1 = -\dfrac{0.2}{0.9}I_2$. $V_2 = 0.6I_2 - \dfrac{0.04}{0.9}I_2 = 0.5556\,I_2$. So $\dfrac{1}{0.5556} = 1.8$ ✓.
+
+A common mistake is $\dfrac{1}{Z_{22}} = 1.67$. That would be the admittance with port 1 **open**.
 
 ```remember
-**Exchange, minus, divide.** $\frac{1}{0.6} = 1.67$ would be the slip of turning over a single element.
+$Y_{22}$ gets **Z₁₁**, divided by the determinant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38000,18 +39454,29 @@ The element $Y_{22}$ of the corresponding Y matrix of the same network is given 
 ', solution_md = '**Answer: (D) 1.8.**
 
 ### The idea
-$Y$ is the inverse of $Z$. In the inverse of a 2×2 matrix the two on the diagonal **change places**.
+z-parameters give the voltages from the currents. y-parameters give the currents from the voltages. So one matrix is the **inverse** of the other. For a 2 × 2 matrix: exchange the two on the diagonal, turn the signs of the other two, divide by the determinant.
+
+```formula
+$$\begin{bmatrix} a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b\\ -c & a\end{bmatrix}$$
+```
 
 ### This question, step by step
-1. Determinant: $0.54-0.04 = 0.5$
-2. $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = 1.8$. Option **(D)**.
+1. Determinant: $0.9\times0.6 - 0.2\times0.2 = 0.54 - 0.04 = 0.5$.
+2. In the inverse the diagonal is exchanged. So $Y_{22} = \dfrac{Z_{11}}{0.5} = \dfrac{0.9}{0.5} = $ **1.8**, option **(D)**.
 
 ### Why not the others
-- **(A) 1.2** $= \dfrac{0.6}{0.5}$: the wrong one of the two. The great trap.
-- **(C) −0.4** is $Y_{12}$. **(B)** the same without sign.
+- **(A) 1.2** is $\dfrac{0.6}{0.5}$. That is $Y_{11}$. This is the main trap: the exchange is forgotten.
+- **(C) −0.4** is $Y_{12}$, and **(B) 0.4** the same without the sign.
+
+So all four options are elements of the inverse. The question only tests whether you know which belongs where.
+
+### Check
+$Y_{22}$ means: what current flows into port 2 if 1 V lies there and port 1 is short-circuited? With port 1 short: $I_1 = -\dfrac{0.2}{0.9}I_2$. $V_2 = 0.6I_2 - \dfrac{0.04}{0.9}I_2 = 0.5556\,I_2$. So $\dfrac{1}{0.5556} = 1.8$ ✓.
+
+A common mistake is $\dfrac{1}{Z_{22}} = 1.67$. That would be the admittance with port 1 **open**.
 
 ```remember
-**Exchange, minus, divide.** $\frac{1}{0.6} = 1.67$ would be the slip of turning over a single element.
+$Y_{22}$ gets **Z₁₁**, divided by the determinant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38040,16 +39505,26 @@ the rotor position will definitely not develop
 ', '**Answer: (D) reluctance torque.**
 
 ### The idea
-Reluctance torque arises when the iron path gets better or worse with the angle, so when the **self**-inductance changes. Here it does not.
+A piece of iron turns itself so that the magnetic flux has the easiest way. This gives a torque even without any current in the rotor. It is called **reluctance torque**. For this the way of the flux must depend on the position of the rotor. Then the **self-inductance** changes when the rotor turns.
 
-### This question
-Constant self-inductance: no reluctance torque: option **(D)**.
+```formula
+$$T = \frac12i_s^2\frac{dL_s}{d\theta} + \frac12i_r^2\frac{dL_r}{d\theta} + i_si_r\frac{dM}{d\theta}$$
+```
+
+### This question, step by step
+1. Here $L_s$ and $L_r$ do not depend on the position. The first two parts are zero.
+2. These two are the reluctance torque. So it cannot exist: option **(D)**.
+3. The third part, with the mutual inductance M, is still possible.
 
 ### Why not the others
-**(A)**, **(B)** can come from the **mutual** inductance, which still changes with the angle. The great trap. **(C)** comes from the rotor iron''s lag.
+- **(B)** synchronizing torque is the main trap. It can come from the third part: a round rotor with a dc field, such as in a turbo generator, has it.
+- **(A)** Starting torque: an induction motor has a round rotor and starts well.
+- **(C)** Hysteresis torque comes from the material, not from the shape.
+
+A round rotor in a round stator: no position is better than another. A rotor with visible poles: it wants to stand in the direction of the field.
 
 ```remember
-$T = \tfrac12i^2\dfrac{dL}{d\theta}+i_1i_2\dfrac{dM}{d\theta}$. **L: reluctance. M: all the rest.**
+L changes with the angle: **reluctance** torque. M changes: the usual torque of two currents.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38058,16 +39533,26 @@ the rotor position will definitely not develop
 ', solution_md = '**Answer: (D) reluctance torque.**
 
 ### The idea
-Reluctance torque arises when the iron path gets better or worse with the angle, so when the **self**-inductance changes. Here it does not.
+A piece of iron turns itself so that the magnetic flux has the easiest way. This gives a torque even without any current in the rotor. It is called **reluctance torque**. For this the way of the flux must depend on the position of the rotor. Then the **self-inductance** changes when the rotor turns.
 
-### This question
-Constant self-inductance: no reluctance torque: option **(D)**.
+```formula
+$$T = \frac12i_s^2\frac{dL_s}{d\theta} + \frac12i_r^2\frac{dL_r}{d\theta} + i_si_r\frac{dM}{d\theta}$$
+```
+
+### This question, step by step
+1. Here $L_s$ and $L_r$ do not depend on the position. The first two parts are zero.
+2. These two are the reluctance torque. So it cannot exist: option **(D)**.
+3. The third part, with the mutual inductance M, is still possible.
 
 ### Why not the others
-**(A)**, **(B)** can come from the **mutual** inductance, which still changes with the angle. The great trap. **(C)** comes from the rotor iron''s lag.
+- **(B)** synchronizing torque is the main trap. It can come from the third part: a round rotor with a dc field, such as in a turbo generator, has it.
+- **(A)** Starting torque: an induction motor has a round rotor and starts well.
+- **(C)** Hysteresis torque comes from the material, not from the shape.
+
+A round rotor in a round stator: no position is better than another. A rotor with visible poles: it wants to stand in the direction of the field.
 
 ```remember
-$T = \tfrac12i^2\dfrac{dL}{d\theta}+i_1i_2\dfrac{dM}{d\theta}$. **L: reluctance. M: all the rest.**
+L changes with the angle: **reluctance** torque. M changes: the usual torque of two currents.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38506,17 +39991,28 @@ at full load is
 ', '**Answer: (C) 99.47 Nm.**
 
 ### The idea
-Output torque = output power ÷ the **real** speed of the shaft.
+Power is torque times angular speed. For the torque at the **shaft** take the output power and the speed of the **shaft**, not that of the field.
 
-### This question
-1440 rpm = 150.8 rad/s: $\dfrac{15\,000}{150.8} = 99.5$ Nm. Option **(C)**.
+```formula
+$$T = \frac{P_{out}}{\omega_{rotor}}$$
+```
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{4} = 1500$ rpm. With 4% slip: $N = 1440$ rpm.
+2. $\omega = \dfrac{2\pi\times1440}{60} = 150.8$ rad/s.
+3. $T = \dfrac{15\,000}{150.8} = $ **99.47 Nm**, option **(C)**.
 
 ### Why not the others
-- **(B) 95.5** with 1500 rpm. The great trap.
-- **(A)** in turns without 60: $\cdot\dfrac{1}{60}$. **(D)** 24 per second without 2π.
+- **(B) 95.50** uses 1500 rpm. This is the main trap. The synchronous speed belongs to the **air-gap** power, not to the output.
+- **(A) 1.66** is $99.47/60$: a unit was mixed up.
+- **(D) 624.73** is $2\pi$ times the right value.
+
+A handy form: $T = 9.55\,\dfrac{P\ \text{(W)}}{N\ \text{(rpm)}}$. Here $9.55\times\dfrac{15\,000}{1440} = 99.5$ ✓.
+
+Rule of thumb: a 4-pole motor gives about 6.6 Nm for each kilowatt. For 15 kW about 100 Nm ✓. An 8-pole motor of the same power gives twice as much, and it is also bigger and heavier.
 
 ```remember
-**Air-gap power ÷ synchronous speed = shaft power ÷ rotor speed.** Never mix.
+Output power goes with **rotor** speed. Air-gap power goes with synchronous speed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38525,17 +40021,28 @@ at full load is
 ', solution_md = '**Answer: (C) 99.47 Nm.**
 
 ### The idea
-Output torque = output power ÷ the **real** speed of the shaft.
+Power is torque times angular speed. For the torque at the **shaft** take the output power and the speed of the **shaft**, not that of the field.
 
-### This question
-1440 rpm = 150.8 rad/s: $\dfrac{15\,000}{150.8} = 99.5$ Nm. Option **(C)**.
+```formula
+$$T = \frac{P_{out}}{\omega_{rotor}}$$
+```
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{4} = 1500$ rpm. With 4% slip: $N = 1440$ rpm.
+2. $\omega = \dfrac{2\pi\times1440}{60} = 150.8$ rad/s.
+3. $T = \dfrac{15\,000}{150.8} = $ **99.47 Nm**, option **(C)**.
 
 ### Why not the others
-- **(B) 95.5** with 1500 rpm. The great trap.
-- **(A)** in turns without 60: $\cdot\dfrac{1}{60}$. **(D)** 24 per second without 2π.
+- **(B) 95.50** uses 1500 rpm. This is the main trap. The synchronous speed belongs to the **air-gap** power, not to the output.
+- **(A) 1.66** is $99.47/60$: a unit was mixed up.
+- **(D) 624.73** is $2\pi$ times the right value.
+
+A handy form: $T = 9.55\,\dfrac{P\ \text{(W)}}{N\ \text{(rpm)}}$. Here $9.55\times\dfrac{15\,000}{1440} = 99.5$ ✓.
+
+Rule of thumb: a 4-pole motor gives about 6.6 Nm for each kilowatt. For 15 kW about 100 Nm ✓. An 8-pole motor of the same power gives twice as much, and it is also bigger and heavier.
 
 ```remember
-**Air-gap power ÷ synchronous speed = shaft power ÷ rotor speed.** Never mix.
+Output power goes with **rotor** speed. Air-gap power goes with synchronous speed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38564,17 +40071,32 @@ rpm is
 ', '**Answer: (B) 30.**
 
 ### The idea
-1.8° per step = 200 steps for one turn.
+A **stepper motor** turns by one fixed small angle for each pulse, like the second hand of a clock.
 
-### This question
-100 steps per second = half a turn per second = 30 rpm. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{phases}\times\text{rotor teeth}}$, speed $= \dfrac{\text{step angle}\times\text{pulses per second}}{360^\circ}$ in turns per second
+```
+
+### This question, step by step
+1. Each second: $100\times1.8^\circ = 180^\circ$. Half a turn.
+2. In a minute: $60\times\dfrac12 = $ **30 turns**. 30 rpm, option **(B)**.
+
+### Check
+200 steps make one turn. 100 steps per second: 2 seconds for a turn. 30 turns in a minute ✓.
 
 ### Why not the others
-- **(C) 60** one turn per second. The trap.
-- **(A)**, **(D)** no.
+- **(C) 60** thinks of a step angle of 3.6°. This is the main trap: "2-phase" might tempt you to multiply by 2. But the step angle is already given as 1.8°. The number of phases is contained in it.
+- **(A) 15** divides by 2 instead.
+- **(D) 90** has no base.
+
+The great advantage of a stepper: count the pulses and you know the position. No sensor is needed. 100 pulses always make half a turn. The speed is set by the pulse frequency.
+
+The weak point: if the load is too heavy or the pulses come too fast, the motor misses a step, and nobody notices it.
+
+"Bipolar" means that the current in each coil is turned round. It needs four switches for each coil, but it uses the copper fully.
 
 ```remember
-**Speed = pulse rate ÷ steps per turn × 60.** The pulses alone set it.
+Steps per second ÷ **steps per turn** × 60 = rpm.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38583,17 +40105,32 @@ rpm is
 ', solution_md = '**Answer: (B) 30.**
 
 ### The idea
-1.8° per step = 200 steps for one turn.
+A **stepper motor** turns by one fixed small angle for each pulse, like the second hand of a clock.
 
-### This question
-100 steps per second = half a turn per second = 30 rpm. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{phases}\times\text{rotor teeth}}$, speed $= \dfrac{\text{step angle}\times\text{pulses per second}}{360^\circ}$ in turns per second
+```
+
+### This question, step by step
+1. Each second: $100\times1.8^\circ = 180^\circ$. Half a turn.
+2. In a minute: $60\times\dfrac12 = $ **30 turns**. 30 rpm, option **(B)**.
+
+### Check
+200 steps make one turn. 100 steps per second: 2 seconds for a turn. 30 turns in a minute ✓.
 
 ### Why not the others
-- **(C) 60** one turn per second. The trap.
-- **(A)**, **(D)** no.
+- **(C) 60** thinks of a step angle of 3.6°. This is the main trap: "2-phase" might tempt you to multiply by 2. But the step angle is already given as 1.8°. The number of phases is contained in it.
+- **(A) 15** divides by 2 instead.
+- **(D) 90** has no base.
+
+The great advantage of a stepper: count the pulses and you know the position. No sensor is needed. 100 pulses always make half a turn. The speed is set by the pulse frequency.
+
+The weak point: if the load is too heavy or the pulses come too fast, the motor misses a step, and nobody notices it.
+
+"Bipolar" means that the current in each coil is turned round. It needs four switches for each coil, but it uses the copper fully.
 
 ```remember
-**Speed = pulse rate ÷ steps per turn × 60.** The pulses alone set it.
+Steps per second ÷ **steps per turn** × 60 = rpm.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -38759,17 +40296,31 @@ operating at full load rated conditions will be
 ', '**Answer: (B) 15.79 kA.**
 
 ### The idea
-500 MW is real power, so the power factor belongs into the sum.
+A plain power question. The only care needed: is the given power in **MW** or in **MVA**?
 
-### This question
-$\dfrac{500\cdot10^6}{\sqrt3\cdot21\,500\cdot0.85} = 15.79$ kA. Option **(B)**.
+```formula
+$$I_L = \frac{P}{\sqrt3\,V_L\cos\phi}$$
+```
+
+### This question, step by step
+1. MVA: $\dfrac{500}{0.85} = 588.2$.
+2. $I_L = \dfrac{588.2\times10^6}{\sqrt3\times21.5\times10^3} = \dfrac{588.2}{37.24}$ kA $= $ **15.79 kA**, option **(B)**.
 
 ### Why not the others
-- **(A) 13.43** without power factor. The great trap.
-- **(D) 27.36** without √3. **(C)** without both.
+- **(A) 13.43** forgets the power factor. This is the main trap.
+- **(D) 27.36** forgets the √3.
+- **(C) 23.25** forgets both.
+
+So each option belongs to a certain mistake. Such a list helps you: if you find 13.43, ask at once "did I use the power factor?".
+
+Turbines are rated in MW, because they give only real power. Generators and transformers are rated in MVA, because their windings feel the whole current. In this question the size of the generator is given like a turbine.
+
+15 800 A flows in each phase! For such currents the conductors are aluminium pipes in closed housings, and the stator bars are hollow: water flows through them. The machine is cooled with hydrogen in addition.
+
+Quick estimate: $\dfrac{500}{1.73\times21.5} \approx 13.4$, then divide by 0.85: a bit more than 15 ✓.
 
 ```remember
-**MW: divide by pf. MVA: do not.**
+MW given: divide by **cos φ** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -38778,17 +40329,31 @@ operating at full load rated conditions will be
 ', solution_md = '**Answer: (B) 15.79 kA.**
 
 ### The idea
-500 MW is real power, so the power factor belongs into the sum.
+A plain power question. The only care needed: is the given power in **MW** or in **MVA**?
 
-### This question
-$\dfrac{500\cdot10^6}{\sqrt3\cdot21\,500\cdot0.85} = 15.79$ kA. Option **(B)**.
+```formula
+$$I_L = \frac{P}{\sqrt3\,V_L\cos\phi}$$
+```
+
+### This question, step by step
+1. MVA: $\dfrac{500}{0.85} = 588.2$.
+2. $I_L = \dfrac{588.2\times10^6}{\sqrt3\times21.5\times10^3} = \dfrac{588.2}{37.24}$ kA $= $ **15.79 kA**, option **(B)**.
 
 ### Why not the others
-- **(A) 13.43** without power factor. The great trap.
-- **(D) 27.36** without √3. **(C)** without both.
+- **(A) 13.43** forgets the power factor. This is the main trap.
+- **(D) 27.36** forgets the √3.
+- **(C) 23.25** forgets both.
+
+So each option belongs to a certain mistake. Such a list helps you: if you find 13.43, ask at once "did I use the power factor?".
+
+Turbines are rated in MW, because they give only real power. Generators and transformers are rated in MVA, because their windings feel the whole current. In this question the size of the generator is given like a turbine.
+
+15 800 A flows in each phase! For such currents the conductors are aluminium pipes in closed housings, and the stator bars are hollow: water flows through them. The machine is cooled with hydrogen in addition.
+
+Quick estimate: $\dfrac{500}{1.73\times21.5} \approx 13.4$, then divide by 0.85: a bit more than 15 ✓.
 
 ```remember
-**MW: divide by pf. MVA: do not.**
+MW given: divide by **cos φ** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39234,18 +40799,35 @@ The accelerating torque in the generator in MNm at the time of the fault will be
 ', '**Answer: (B) 1.018.**
 
 ### The idea
-The turbine still pushes fully, the grid takes 40% less. This surplus speeds the rotor up.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+Here the question asks for the torque. Power divided by the angular speed gives torque.
 
 ### This question, step by step
-1. 400 MW; surplus 160 MW
-2. ÷ 157 rad/s (4 poles): 1.018 MNm. Option **(B)**.
+1. Before the fault: $500\times0.8 = 400$ MW, from the turbine and to the network.
+2. During the fault the output is 40% lower: $0.6\times400 = 240$ MW.
+3. The turbine goes on with 400 MW. Too much: 160 MW.
+4. 4 poles: 1500 rpm, $\omega = 157.1$ rad/s.
+5. $T = \dfrac{160\times10^6}{157.1} = 1.018\times10^6$ Nm $= $ **1.018 MNm**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.528** the remaining 60%. The great trap.
-- **(D) 0.509** with 2 poles. **(C)** no.
+- With 500 instead of 400 MW one gets 1.27. This is the main trap (it is not offered): MVA is not MW.
+- **(A) 1.528** takes the 240 MW that still go out. That is the braking torque.
+- **(D) 0.509** takes 3000 rpm, as for 2 poles.
+- **(C) 0.848** has no clear base.
+
+"Reducing **by** 40%" means: 60% are left. "Reducing **to** 40%" would be another thing.
+
+What does 1 MNm mean? It is like 100 tonnes hanging at an arm of 1 m. And still the heavy rotor needs some tenths of a second to move noticeably.
 
 ```remember
-**Torque = surplus power ÷ speed.**
+Accelerating power = turbine − electrical. Torque = ÷ **ω of the shaft**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39255,18 +40837,35 @@ The accelerating torque in the generator in MNm at the time of the fault will be
 ', solution_md = '**Answer: (B) 1.018.**
 
 ### The idea
-The turbine still pushes fully, the grid takes 40% less. This surplus speeds the rotor up.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+Here the question asks for the torque. Power divided by the angular speed gives torque.
 
 ### This question, step by step
-1. 400 MW; surplus 160 MW
-2. ÷ 157 rad/s (4 poles): 1.018 MNm. Option **(B)**.
+1. Before the fault: $500\times0.8 = 400$ MW, from the turbine and to the network.
+2. During the fault the output is 40% lower: $0.6\times400 = 240$ MW.
+3. The turbine goes on with 400 MW. Too much: 160 MW.
+4. 4 poles: 1500 rpm, $\omega = 157.1$ rad/s.
+5. $T = \dfrac{160\times10^6}{157.1} = 1.018\times10^6$ Nm $= $ **1.018 MNm**, option **(B)**.
 
 ### Why not the others
-- **(A) 1.528** the remaining 60%. The great trap.
-- **(D) 0.509** with 2 poles. **(C)** no.
+- With 500 instead of 400 MW one gets 1.27. This is the main trap (it is not offered): MVA is not MW.
+- **(A) 1.528** takes the 240 MW that still go out. That is the braking torque.
+- **(D) 0.509** takes 3000 rpm, as for 2 poles.
+- **(C) 0.848** has no clear base.
+
+"Reducing **by** 40%" means: 60% are left. "Reducing **to** 40%" would be another thing.
+
+What does 1 MNm mean? It is like 100 tonnes hanging at an arm of 1 m. And still the heavy rotor needs some tenths of a second to move noticeably.
 
 ```remember
-**Torque = surplus power ÷ speed.**
+Accelerating power = turbine − electrical. Torque = ÷ **ω of the shaft**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39367,17 +40966,25 @@ At 50 Hz: **poles × rpm = 6000**. Always an even number. Hydro: many poles, sal
 ', '**Answer: (C) 0 mA.**
 
 ### The idea
-Guess, then test. D₁ on: X at 0 V: 5 mA come, but −8 V sucks away 8 mA. D₁ would have to run backwards.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-It cannot: D₁ is off. Option **(C)**. Test: X = −1.5 V: shut ✓.
+### This question, step by step
+1. Guess: $D_1$ is closed. Then the point X is at 0 V.
+2. From the left comes $\dfrac{5 - 0}{1\ k} = 5$ mA. To the right goes $\dfrac{0 - (-8)}{1\ k} = 8$ mA.
+3. So $D_1$ would have to give the missing 3 mA **upwards**, against its arrow. Impossible. The guess was wrong.
+4. $D_1$ is open: its current is **0**, option **(C)**.
+
+### Check
+With $D_1$ open: one circle with 13 V and 2 kΩ: 6.5 mA. $V_X = 5 - 6.5 = -1.5$ V. The diode has a negative voltage at its tail: really blocked ✓.
 
 ### Why not the others
-- **(D) −3** the wrong guess believed. The great trap.
-- **(B)**, **(A)** single branches.
+- **(D) −3** is the result of the wrong guess. This is the main trap. A diode never has a negative current. If one comes out, the diode is open.
+- **(B) 5** and **(A) 8** are the two currents in the resistors under the wrong guess.
+
+In this way each diode question can be solved, also with three or four diodes. Mostly the first or second guess is right. A quick look helps: the right side pulls more strongly (8 V) than the left side pushes (5 V). So X must go below zero.
 
 ```remember
-**A negative diode current = the guess was wrong.**
+Negative diode current in the result: diode **open**, start again.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39387,17 +40994,25 @@ It cannot: D₁ is off. Option **(C)**. Test: X = −1.5 V: shut ✓.
 ', solution_md = '**Answer: (C) 0 mA.**
 
 ### The idea
-Guess, then test. D₁ on: X at 0 V: 5 mA come, but −8 V sucks away 8 mA. D₁ would have to run backwards.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-It cannot: D₁ is off. Option **(C)**. Test: X = −1.5 V: shut ✓.
+### This question, step by step
+1. Guess: $D_1$ is closed. Then the point X is at 0 V.
+2. From the left comes $\dfrac{5 - 0}{1\ k} = 5$ mA. To the right goes $\dfrac{0 - (-8)}{1\ k} = 8$ mA.
+3. So $D_1$ would have to give the missing 3 mA **upwards**, against its arrow. Impossible. The guess was wrong.
+4. $D_1$ is open: its current is **0**, option **(C)**.
+
+### Check
+With $D_1$ open: one circle with 13 V and 2 kΩ: 6.5 mA. $V_X = 5 - 6.5 = -1.5$ V. The diode has a negative voltage at its tail: really blocked ✓.
 
 ### Why not the others
-- **(D) −3** the wrong guess believed. The great trap.
-- **(B)**, **(A)** single branches.
+- **(D) −3** is the result of the wrong guess. This is the main trap. A diode never has a negative current. If one comes out, the diode is open.
+- **(B) 5** and **(A) 8** are the two currents in the resistors under the wrong guess.
+
+In this way each diode question can be solved, also with three or four diodes. Mostly the first or second guess is right. A quick look helps: the right side pulls more strongly (8 V) than the left side pushes (5 V). So X must go below zero.
 
 ```remember
-**A negative diode current = the guess was wrong.**
+Negative diode current in the result: diode **open**, start again.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41020,17 +42635,33 @@ state is
 ', '**Answer: (A) 1.6 A.**
 
 ### The idea
-The diode works only in the pause: 20% of the time.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{80}{10} = 8$ A; $0.2\cdot8 = 1.6$ A. Option **(A)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The load current is smooth and never stops. But it takes two ways in turns: through the switch, then through the diode.
+
+### This question, step by step
+1. Load voltage: $0.8\times100 = 80$ V.
+2. Load current: $\dfrac{80}{10} = 8$ A.
+3. The diode carries it only in the off time, 20% of the period: $0.2\times8 = $ **1.6 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 6.4** the switch. The great trap.
-- **(C)** the load. **(D)** no.
+- **(B) 6.4** is the average current of the **switch**: $0.8\times8$. This is the main trap.
+- **(C) 8.0** is the load current. The diode has this value while it conducts, but the question asks for the average.
+- **(D) 10.0** is $\dfrac{100}{10}$, without the chopper.
+
+### Check
+Switch and diode together: $6.4 + 1.6 = 8$ ✓.
+
+For which D has the diode the most work? Its average is $(1 - D)\times D\times\dfrac{V}{R}$. This is largest at $D = 0.5$: 2.5 A. So when you choose the diode, do not take the case of the question but the worst case.
+
+The coil has no average voltage, so the whole 80 V lie at the resistor.
 
 ```remember
-**Switch D, diode 1 − D: together the load.**
+Diode: **(1 − D)** × load current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q87', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41042,17 +42673,33 @@ state is
 ', solution_md = '**Answer: (A) 1.6 A.**
 
 ### The idea
-The diode works only in the pause: 20% of the time.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{80}{10} = 8$ A; $0.2\cdot8 = 1.6$ A. Option **(A)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The load current is smooth and never stops. But it takes two ways in turns: through the switch, then through the diode.
+
+### This question, step by step
+1. Load voltage: $0.8\times100 = 80$ V.
+2. Load current: $\dfrac{80}{10} = 8$ A.
+3. The diode carries it only in the off time, 20% of the period: $0.2\times8 = $ **1.6 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 6.4** the switch. The great trap.
-- **(C)** the load. **(D)** no.
+- **(B) 6.4** is the average current of the **switch**: $0.8\times8$. This is the main trap.
+- **(C) 8.0** is the load current. The diode has this value while it conducts, but the question asks for the average.
+- **(D) 10.0** is $\dfrac{100}{10}$, without the chopper.
+
+### Check
+Switch and diode together: $6.4 + 1.6 = 8$ ✓.
+
+For which D has the diode the most work? Its average is $(1 - D)\times D\times\dfrac{V}{R}$. This is largest at $D = 0.5$: 2.5 A. So when you choose the diode, do not take the case of the question but the worst case.
+
+The coil has no average voltage, so the whole 80 V lie at the resistor.
 
 ```remember
-**Switch D, diode 1 − D: together the load.**
+Diode: **(1 − D)** × load current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41084,17 +42731,36 @@ $\dfrac{80}{10} = 8$ A; $0.2\cdot8 = 1.6$ A. Option **(A)**.
 ', '**Answer: (D) 40 A.**
 
 ### The idea
-S₁ carries load plus ring.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$200\sqrt{\dfrac{2}{200}} = 20$ A; $+\,20 = 40$ A. Option **(D)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+When S1 is switched on, two currents run through it at the same time: the load current, and the swing that turns the capacitor round.
+
+### This question, step by step
+1. Swing: $200\sqrt{\dfrac{2\times10^{-6}}{200\times10^{-6}}} = 200\times\sqrt{0.01} = 200\times0.1 = 20$ A.
+2. Load: 20 A.
+3. Together: **40 A**, option **(D)**.
 
 ### Why not the others
-- **(B) 20** only one of the two. The great trap.
-- **(A)** the mean load. **(C)** no.
+- **(B) 20** is only one of the two parts. This is the main trap, since both have the same value.
+- **(A) 10** takes the average of the load with D = 0.5. But the peak is asked.
+- **(C) 30** adds half of one part.
+
+The ratings (400 V, 60 A) are the limits of the device. 40 A is below 60, so the choice is fine. They are not needed for the answer.
+
+Where does the formula of the swing come from? All the energy of the capacitor goes over into the coil: $\dfrac12CV^2 = \dfrac12LI^2$. So $I = V\sqrt{\dfrac CL}$. You need not learn it by heart.
+
+A larger coil would make the peak smaller, but the swing would last longer.
 
 ```remember
-**That is why the main thyristor is rated 60 A for a 20 A load.**
+Peak in the main thyristor = **load + V√(C/L)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2004-q88', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41104,17 +42770,36 @@ $200\sqrt{\dfrac{2}{200}} = 20$ A; $+\,20 = 40$ A. Option **(D)**.
 ', solution_md = '**Answer: (D) 40 A.**
 
 ### The idea
-S₁ carries load plus ring.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$200\sqrt{\dfrac{2}{200}} = 20$ A; $+\,20 = 40$ A. Option **(D)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+When S1 is switched on, two currents run through it at the same time: the load current, and the swing that turns the capacitor round.
+
+### This question, step by step
+1. Swing: $200\sqrt{\dfrac{2\times10^{-6}}{200\times10^{-6}}} = 200\times\sqrt{0.01} = 200\times0.1 = 20$ A.
+2. Load: 20 A.
+3. Together: **40 A**, option **(D)**.
 
 ### Why not the others
-- **(B) 20** only one of the two. The great trap.
-- **(A)** the mean load. **(C)** no.
+- **(B) 20** is only one of the two parts. This is the main trap, since both have the same value.
+- **(A) 10** takes the average of the load with D = 0.5. But the peak is asked.
+- **(C) 30** adds half of one part.
+
+The ratings (400 V, 60 A) are the limits of the device. 40 A is below 60, so the choice is fine. They are not needed for the answer.
+
+Where does the formula of the swing come from? All the energy of the capacitor goes over into the coil: $\dfrac12CV^2 = \dfrac12LI^2$. So $I = V\sqrt{\dfrac CL}$. You need not learn it by heart.
+
+A larger coil would make the peak smaller, but the swing would last longer.
 
 ```remember
-**That is why the main thyristor is rated 60 A for a 20 A load.**
+Peak in the main thyristor = **load + V√(C/L)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2004-q88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41602,16 +43287,25 @@ function is
 ', '**Answer: (A) $\dfrac{K}{s^3}$.**
 
 ### The idea
-All three branches start at **one** point, the origin. Branches start at the poles. So all three poles are there.
+Each branch of a root locus **starts** at an open-loop pole. In the picture all three branches start at the origin, and they are straight lines. So all three poles must lie at the origin.
 
-### This question
-$s^3 = -K$: directions 60°, 180°, 300° ✓. Option **(A)**.
+### This question, step by step
+1. Test with $\dfrac{K}{s^3}$: $s^3 = -K$.
+2. The three solutions have the same size $\sqrt[3]K$ and the angles 60°, 180° and 300°.
+3. These are just the three rays in the picture: one along the negative real axis, two at ±60°, through $1 \pm j\sqrt3$.
+4. Option **(A)**.
 
 ### Why not the others
-**(B)** one at −1, **(C)** at ±j, **(D)** at ±1: they would start there. **(B)** is the near trap: only two at the origin.
+- **(B)** has a pole at −1. One branch would start there. The other two would leave the origin upwards and downwards and only later bend. This is the main trap.
+- **(C)** has poles at ±j, two branches start on the imaginary axis.
+- **(D)** has poles at ±1.
+
+Far away from the origin all four look the same: three poles without a zero always give asymptotes at 60°, 180°, 300°. The difference lies only near the start.
+
+Two of the branches go into the right half at once. So the system is unstable for every positive K. Three integrators in a row cannot be held by a simple gain.
 
 ```remember
-**Start = poles, end = zeros (or infinity).** Check the point $1+j\sqrt3$: angle 60° ✓.
+Branches begin at the **poles**. Straight rays from one point: all poles there.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41622,16 +43316,25 @@ function is
 ', solution_md = '**Answer: (A) $\dfrac{K}{s^3}$.**
 
 ### The idea
-All three branches start at **one** point, the origin. Branches start at the poles. So all three poles are there.
+Each branch of a root locus **starts** at an open-loop pole. In the picture all three branches start at the origin, and they are straight lines. So all three poles must lie at the origin.
 
-### This question
-$s^3 = -K$: directions 60°, 180°, 300° ✓. Option **(A)**.
+### This question, step by step
+1. Test with $\dfrac{K}{s^3}$: $s^3 = -K$.
+2. The three solutions have the same size $\sqrt[3]K$ and the angles 60°, 180° and 300°.
+3. These are just the three rays in the picture: one along the negative real axis, two at ±60°, through $1 \pm j\sqrt3$.
+4. Option **(A)**.
 
 ### Why not the others
-**(B)** one at −1, **(C)** at ±j, **(D)** at ±1: they would start there. **(B)** is the near trap: only two at the origin.
+- **(B)** has a pole at −1. One branch would start there. The other two would leave the origin upwards and downwards and only later bend. This is the main trap.
+- **(C)** has poles at ±j, two branches start on the imaginary axis.
+- **(D)** has poles at ±1.
+
+Far away from the origin all four look the same: three poles without a zero always give asymptotes at 60°, 180°, 300°. The difference lies only near the start.
+
+Two of the branches go into the right half at once. So the system is unstable for every positive K. Three integrators in a row cannot be held by a simple gain.
 
 ```remember
-**Start = poles, end = zeros (or infinity).** Check the point $1+j\sqrt3$: angle 60° ✓.
+Branches begin at the **poles**. Straight rays from one point: all poles there.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41881,17 +43584,31 @@ and Z. Which one of them represents the operation at a slip greater than 1?
 ', '**Answer: (A) W.**
 
 ### The idea
-Slip over 1 means: the rotor turns **against** the field: negative speed.
+The slip is $\dfrac{N_s - N}{N_s}$. When is it larger than 1? Only if N is **negative**. The rotor then turns against the field.
 
-### This question
-Only W lies left of zero. Option **(A)**.
+### This question, step by step
+1. W: negative speed. $N_s - N$ is larger than $N_s$. So $s > 1$. **This is it.**
+2. X and Y: between standstill and synchronous speed. $0 < s < 1$, motor.
+3. Z: faster than the field. $s < 0$, generator, the torque is negative.
+4. Option **(A)**.
 
 ### Why not the others
-- **(D) Z** above synchronous speed: slip below 0. The great trap.
-- **(B)**, **(C)** between 0 and 1.
+- **(D) Z** is the main trap: "greater than the synchronous speed" and "slip greater than 1" sound alike. But above the synchronous speed the slip is below zero.
+- **(B) X** lies on the unstable side before the peak, the slip is between $s_m$ and 1.
+
+Run along the curve from left to right:
+
+| Point | Speed | Slip | Mode |
+|---|---|---|---|
+| W | backwards | > 1 | brake |
+| X | low | near 1 | starting up |
+| Y | near $N_s$ | small | normal running |
+| Z | above $N_s$ | < 0 | generator |
+
+At W the torque still points forward, while the rotor goes backward. So it brakes. A crane uses this to let a heavy load down slowly.
 
 ```remember
-**From left to right: brake, motor, generator.**
+Speed axis to the **left** of zero: slip above 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41902,17 +43619,31 @@ and Z. Which one of them represents the operation at a slip greater than 1?
 ', solution_md = '**Answer: (A) W.**
 
 ### The idea
-Slip over 1 means: the rotor turns **against** the field: negative speed.
+The slip is $\dfrac{N_s - N}{N_s}$. When is it larger than 1? Only if N is **negative**. The rotor then turns against the field.
 
-### This question
-Only W lies left of zero. Option **(A)**.
+### This question, step by step
+1. W: negative speed. $N_s - N$ is larger than $N_s$. So $s > 1$. **This is it.**
+2. X and Y: between standstill and synchronous speed. $0 < s < 1$, motor.
+3. Z: faster than the field. $s < 0$, generator, the torque is negative.
+4. Option **(A)**.
 
 ### Why not the others
-- **(D) Z** above synchronous speed: slip below 0. The great trap.
-- **(B)**, **(C)** between 0 and 1.
+- **(D) Z** is the main trap: "greater than the synchronous speed" and "slip greater than 1" sound alike. But above the synchronous speed the slip is below zero.
+- **(B) X** lies on the unstable side before the peak, the slip is between $s_m$ and 1.
+
+Run along the curve from left to right:
+
+| Point | Speed | Slip | Mode |
+|---|---|---|---|
+| W | backwards | > 1 | brake |
+| X | low | near 1 | starting up |
+| Y | near $N_s$ | small | normal running |
+| Z | above $N_s$ | < 0 | generator |
+
+At W the torque still points forward, while the rotor goes backward. So it brakes. A crane uses this to let a heavy load down slowly.
 
 ```remember
-**From left to right: brake, motor, generator.**
+Speed axis to the **left** of zero: slip above 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42447,17 +44178,25 @@ PMMC → average. Moving iron, dynamometer, thermocouple, electrostatic → r.m.
 ', '**Answer: (A) 0 mA.**
 
 ### The idea
-The current enters at the top: D₁ is an easy way to the middle. Then it goes down the lower 2 kΩ. The middle is at +2 V.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-D₂ points up from 0 V to +2 V: shut. Option **(A)**.
+### This question, step by step
+1. The 1 mA comes in at the top. It can go through the upper 2 kΩ or through $D_1$, which lies beside it and points down. An ideal diode is a short circuit, so all goes through $D_1$.
+2. Now it stands at the middle point. Down it goes through the lower 2 kΩ: 2 V. The middle point is 2 V **above** the bottom.
+3. $D_2$ points from the bottom up to the middle. Its tail is at 0 V, its head at 2 V. Blocked.
+4. So $I = $ **0**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(B)** the great trap: "it shares with D₂". But D₂ points the wrong way.
-- **(D)** no.
+- **(C) 1 mA** is the current in $D_1$. This is the main trap: the current of the wrong diode.
+- **(B) 0.5** divides the current between two ways. But $D_2$ is no way down, it points up.
+- **(D) 2** cannot be: a branch cannot have more than the source gives.
+
+Why can the current not flow up in $D_2$ and down in the resistor beside it? Such a circle would need a voltage source that drives it. There is none in it.
+
+A current source always finds its way. So first follow its current from plus to minus and ask at each branching: where is it easiest?
 
 ```remember
-**A diode never carries current uphill.**
+Follow the source current. A diode beside a resistor, in the right direction, takes **all**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42467,17 +44206,25 @@ D₂ points up from 0 V to +2 V: shut. Option **(A)**.
 ', solution_md = '**Answer: (A) 0 mA.**
 
 ### The idea
-The current enters at the top: D₁ is an easy way to the middle. Then it goes down the lower 2 kΩ. The middle is at +2 V.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-D₂ points up from 0 V to +2 V: shut. Option **(A)**.
+### This question, step by step
+1. The 1 mA comes in at the top. It can go through the upper 2 kΩ or through $D_1$, which lies beside it and points down. An ideal diode is a short circuit, so all goes through $D_1$.
+2. Now it stands at the middle point. Down it goes through the lower 2 kΩ: 2 V. The middle point is 2 V **above** the bottom.
+3. $D_2$ points from the bottom up to the middle. Its tail is at 0 V, its head at 2 V. Blocked.
+4. So $I = $ **0**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(B)** the great trap: "it shares with D₂". But D₂ points the wrong way.
-- **(D)** no.
+- **(C) 1 mA** is the current in $D_1$. This is the main trap: the current of the wrong diode.
+- **(B) 0.5** divides the current between two ways. But $D_2$ is no way down, it points up.
+- **(D) 2** cannot be: a branch cannot have more than the source gives.
+
+Why can the current not flow up in $D_2$ and down in the resistor beside it? Such a circle would need a voltage source that drives it. There is none in it.
+
+A current source always finds its way. So first follow its current from plus to minus and ask at each branching: where is it easiest?
 
 ```remember
-**A diode never carries current uphill.**
+Follow the source current. A diode beside a resistor, in the right direction, takes **all**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44288,17 +46035,22 @@ rated value,
 ', '**Answer: (D) there is negligible change in the speed but the stator current decreases.**
 
 ### The idea
-Without load the motor only needs to magnetise its iron and overcome friction. Half voltage: half flux: about half the magnetising current. The speed still sticks close to synchronous.
+A motor without load needs hardly any torque, only for its own friction. And its current is almost only **magnetizing** current. Ask separately for speed and current.
 
-### This question
-Option **(D)**.
+### This question, step by step
+1. **Speed**: half the voltage gives a quarter of the torque. But a tiny torque is enough. The slip rises from about 0.1% to 0.4%. The speed is practically the **same**.
+2. **Current**: the magnetizing current is $\dfrac{V}{X_m}$. Half the voltage, about half the current. It **decreases**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(A)** true **under load**: less voltage, more slip, more current. The great trap.
-- **(B)**, **(C)** half right.
+- **(A)** is the main trap. It is true for a **loaded** motor. The load wants the same power. With less voltage the motor must take more current, and it runs slower. That is why low voltage burns motors in summer. But without load this does not happen.
+- **(C)** forgets the magnetizing current.
+- **(B)** would need a noticeable change of speed.
+
+This idea is also used to save energy: a motor that often runs with little load is switched from delta to star. The voltage at each winding falls, the magnetizing current and the core losses, too.
 
 ```remember
-**Hence energy savers for idling motors.** With load the same trick burns the motor.
+Lower voltage: **loaded** motor more current, **empty** motor less.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44307,17 +46059,22 @@ rated value,
 ', solution_md = '**Answer: (D) there is negligible change in the speed but the stator current decreases.**
 
 ### The idea
-Without load the motor only needs to magnetise its iron and overcome friction. Half voltage: half flux: about half the magnetising current. The speed still sticks close to synchronous.
+A motor without load needs hardly any torque, only for its own friction. And its current is almost only **magnetizing** current. Ask separately for speed and current.
 
-### This question
-Option **(D)**.
+### This question, step by step
+1. **Speed**: half the voltage gives a quarter of the torque. But a tiny torque is enough. The slip rises from about 0.1% to 0.4%. The speed is practically the **same**.
+2. **Current**: the magnetizing current is $\dfrac{V}{X_m}$. Half the voltage, about half the current. It **decreases**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(A)** true **under load**: less voltage, more slip, more current. The great trap.
-- **(B)**, **(C)** half right.
+- **(A)** is the main trap. It is true for a **loaded** motor. The load wants the same power. With less voltage the motor must take more current, and it runs slower. That is why low voltage burns motors in summer. But without load this does not happen.
+- **(C)** forgets the magnetizing current.
+- **(B)** would need a noticeable change of speed.
+
+This idea is also used to save energy: a motor that often runs with little load is switched from delta to star. The voltage at each winding falls, the magnetizing current and the core losses, too.
 
 ```remember
-**Hence energy savers for idling motors.** With load the same trick burns the motor.
+Lower voltage: **loaded** motor more current, **empty** motor less.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44347,17 +46104,28 @@ torque to the full load torque is approximately equal to
 ', '**Answer: (B) 1.44.**
 
 ### The idea
-Torque ∝ $\dfrac{I^2R}{s}$. At start the current is 6 times, but the slip 25 times as large.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$36\cdot0.04 = 1.44$. Option **(B)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+### This question, step by step
+1. Current ratio: 6. Squared: 36.
+2. Slip at full load: 0.04.
+3. $36\times0.04 = $ **1.44**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.24** forgets the square. The great trap.
-- **(D)** as if torque went with current. **(C)** no.
+- **(A) 0.24** is $6\times0.04$, the square is forgotten. This is the main trap.
+- **(D) 6.00** thinks: six times the current, six times the torque.
+- **(C) 2.40** has no clear base; it is $6\times0.4$.
+
+A surprising result: six times the current gives only 1.44 times the torque. Where does all the current go? At the start the rotor current lags far behind (much reactance at 50 Hz). It stands badly to the field and pulls weakly. At full load the rotor frequency is only 2 Hz, and the current is nearly in phase.
+
+A motor with a larger slip (more rotor resistance) would have a better start, but more losses in running. So one builds rotors with two cages, or deep bars. They have a large resistance at 50 Hz and a small one at 2 Hz.
 
 ```remember
-$\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$. **Six times the current for just 1.4 times the torque.**
+**Square** of the current ratio, times the full-load slip.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44367,17 +46135,28 @@ torque to the full load torque is approximately equal to
 ', solution_md = '**Answer: (B) 1.44.**
 
 ### The idea
-Torque ∝ $\dfrac{I^2R}{s}$. At start the current is 6 times, but the slip 25 times as large.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$36\cdot0.04 = 1.44$. Option **(B)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+### This question, step by step
+1. Current ratio: 6. Squared: 36.
+2. Slip at full load: 0.04.
+3. $36\times0.04 = $ **1.44**, option **(B)**.
 
 ### Why not the others
-- **(A) 0.24** forgets the square. The great trap.
-- **(D)** as if torque went with current. **(C)** no.
+- **(A) 0.24** is $6\times0.04$, the square is forgotten. This is the main trap.
+- **(D) 6.00** thinks: six times the current, six times the torque.
+- **(C) 2.40** has no clear base; it is $6\times0.4$.
+
+A surprising result: six times the current gives only 1.44 times the torque. Where does all the current go? At the start the rotor current lags far behind (much reactance at 50 Hz). It stands badly to the field and pulls weakly. At full load the rotor frequency is only 2 Hz, and the current is nearly in phase.
+
+A motor with a larger slip (more rotor resistance) would have a better start, but more losses in running. So one builds rotors with two cages, or deep bars. They have a large resistance at 50 Hz and a small one at 2 Hz.
 
 ```remember
-$\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$. **Six times the current for just 1.4 times the torque.**
+**Square** of the current ratio, times the full-load slip.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44405,17 +46184,29 @@ $\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$. **Six t
 ', '**Answer: (B) quick acceleration.**
 
 ### The idea
-More rotor resistance moves the peak of the torque down towards standstill. So the motor pulls strongly at low speed and is soon up.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
 
-### This question
-Option **(B)**.
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+For a fan a rotor with high resistance is taken. The peak of the torque then lies near the start.
+
+### This question, step by step
+1. Large torque at low speeds: the fan **accelerates quickly**. Option **(B)**.
+2. A further benefit: the curve falls gently, without a sharp peak. If the voltage is lowered, the speed really goes down. That is how a fan regulator works.
 
 ### Why not the others
-- **(C)** the opposite: more heat in the rotor. The trap.
-- **(A)** higher, not lower. **(D)** nothing to do with it.
+- **(C)** high efficiency is the main trap, because one hopes for it. But high resistance means more loss in the rotor and more slip. The efficiency becomes **worse**.
+- **(A)** low starting torque: just the opposite.
+- **(D)** The size depends on the torque and the cooling, not on this.
+
+Would a normal cage with small resistance not be better? It would have 2% slip and a steep curve. With half the voltage it would either run at nearly the same speed or stop. No speed control would be possible.
+
+A fan also has a friendly load: its torque grows with the square of the speed. At low speed it needs almost nothing. So it is stable also on the part of the curve where other loads would stop.
 
 ```remember
-**High rotor resistance: strong start, poor efficiency.** For a small fan that is acceptable.
+High rotor resistance: good **start**, easy speed control, poor efficiency.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44423,17 +46214,29 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) quick acceleration.**
 
 ### The idea
-More rotor resistance moves the peak of the torque down towards standstill. So the motor pulls strongly at low speed and is soon up.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
 
-### This question
-Option **(B)**.
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+For a fan a rotor with high resistance is taken. The peak of the torque then lies near the start.
+
+### This question, step by step
+1. Large torque at low speeds: the fan **accelerates quickly**. Option **(B)**.
+2. A further benefit: the curve falls gently, without a sharp peak. If the voltage is lowered, the speed really goes down. That is how a fan regulator works.
 
 ### Why not the others
-- **(C)** the opposite: more heat in the rotor. The trap.
-- **(A)** higher, not lower. **(D)** nothing to do with it.
+- **(C)** high efficiency is the main trap, because one hopes for it. But high resistance means more loss in the rotor and more slip. The efficiency becomes **worse**.
+- **(A)** low starting torque: just the opposite.
+- **(D)** The size depends on the torque and the cooling, not on this.
+
+Would a normal cage with small resistance not be better? It would have 2% slip and a steep curve. With half the voltage it would either run at nearly the same speed or stop. No speed control would be possible.
+
+A fan also has a friendly load: its torque grows with the square of the speed. At low speed it needs almost nothing. So it is stable also on the part of the curve where other loads would stop.
 
 ```remember
-**High rotor resistance: strong start, poor efficiency.** For a small fan that is acceptable.
+High rotor resistance: good **start**, easy speed control, poor efficiency.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44465,17 +46268,26 @@ the considered speed range.
 ', '**Answer: (A) Both [a] and [r] are true and [r] is the correct reason for [a].**
 
 ### The idea
-The peak torque depends on the flux: on $\left(\dfrac Vf\right)^2$. Keep V/f and you keep the flux, so also the peak.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Both true, one follows from the other: option **(A)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+For assertion and reason always three questions: Is the first true? Is the second true? Does the second **explain** the first?
+
+### This question, step by step
+1. Assertion: the largest torque stays the same over a wide range. **True**: $T_{max} \propto \left(\dfrac Vf\right)^2$ (without stator resistance).
+2. Reason: with constant V/f the flux stays at its rated value. **True**.
+3. Connection: torque comes from flux and current. If the flux is kept, the largest torque is kept. So the second explains the first.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** true but no link. The trap.
-- **(C)**, **(D)** no.
+- **(B)** is the main trap in such questions: both true, but one doubts the connection. Say the sentence with "because": "The maximum torque remains constant, **because** the flux is kept constant." It sounds right ✓.
+- **(D)** and **(C)** deny one of them.
+
+"Over a wide range" and "almost constant" are careful words. At very low speed the resistance of the stator disturbs. And above 50 Hz the voltage cannot rise any more: the flux falls, and with it the torque ($\propto \frac{1}{f^2}$). But the question speaks only of the range below the synchronous speed.
 
 ```remember
-**Only at very low speed the peak sinks:** the stator resistance eats voltage.
+Test assertion and reason with the word **"because"**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44487,17 +46299,26 @@ the considered speed range.
 ', solution_md = '**Answer: (A) Both [a] and [r] are true and [r] is the correct reason for [a].**
 
 ### The idea
-The peak torque depends on the flux: on $\left(\dfrac Vf\right)^2$. Keep V/f and you keep the flux, so also the peak.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Both true, one follows from the other: option **(A)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+For assertion and reason always three questions: Is the first true? Is the second true? Does the second **explain** the first?
+
+### This question, step by step
+1. Assertion: the largest torque stays the same over a wide range. **True**: $T_{max} \propto \left(\dfrac Vf\right)^2$ (without stator resistance).
+2. Reason: with constant V/f the flux stays at its rated value. **True**.
+3. Connection: torque comes from flux and current. If the flux is kept, the largest torque is kept. So the second explains the first.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** true but no link. The trap.
-- **(C)**, **(D)** no.
+- **(B)** is the main trap in such questions: both true, but one doubts the connection. Say the sentence with "because": "The maximum torque remains constant, **because** the flux is kept constant." It sounds right ✓.
+- **(D)** and **(C)** deny one of them.
+
+"Over a wide range" and "almost constant" are careful words. At very low speed the resistance of the stator disturbs. And above 50 Hz the voltage cannot rise any more: the flux falls, and with it the torque ($\propto \frac{1}{f^2}$). But the question speaks only of the range below the synchronous speed.
 
 ```remember
-**Only at very low speed the peak sinks:** the stator resistance eats voltage.
+Test assertion and reason with the word **"because"**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44794,19 +46615,34 @@ Same $b$: the loads are shared in the **inverse** ratio of the $P^2$ coefficient
 constants are obtained. Given that, $C = 0.025\angle45°$, the value of $Z_2$ is
 
 ![Two networks in cascade: first a series impedance Z1 = 10 at 30 degrees ohm, then a shunt impedance Z2](fig:q-gate2005-62)
-', '**Answer: (B) $40\angle-45^\circ$ Ω.**
+', '**Answer: (B) $40\angle-45°$ Ω.**
 
 ### The idea
-In a chain of nets one multiplies the ABCD matrices. $C$ = the current that is needed for one volt at the open end. That goes only through $Z_2$.
+ABCD constants connect the input with the output. For a chain of networks their matrices are multiplied. But for a single constant it is often faster to go back to its **meaning**:
 
-### This question
-$C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \Omega$. Option **(B)**.
+```formula
+$$C = \frac{I_1}{V_2}\ \text{with the output open}$$
+```
+
+### This question, step by step
+1. Output open: the whole input current flows through $Z_1$ and then through $Z_2$ to ground.
+2. $V_2$ is the voltage at $Z_2$: $V_2 = I_1Z_2$.
+3. So $C = \dfrac{1}{Z_2}$.
+4. $Z_2 = \dfrac{1}{0.025\angle45^\circ} = $ **40∠−45° Ω**, option **(B)**.
 
 ### Why not the others
-**(A)** is $Z_1$, copied. **(C)**, **(D)** no. The trap: the angle must **turn its sign** when one divides.
+- **(A)** $10\angle30^\circ$ is $Z_1$. This is the main trap.
+- **(C)** and **(D)** have no base.
+- $40\angle45^\circ$ would forget to turn the angle. When dividing by an angle, its sign changes.
+
+$Z_1$ is not needed. It would appear in A and B: $A = 1 + \dfrac{Z_1}{Z_2}$, $B = Z_1$.
+
+The angle −45° means a resistor with a capacitor. As in a transmission line, whose capacitance lies to ground.
+
+C is an admittance, in siemens. So for a shunt element it is just its admittance.
 
 ```remember
-**C has the unit siemens, B ohm, A and D none.** So C is always one over an impedance. $\frac{1}{0.025} = 40$.
+Shunt element: **C = 1/Z**. Series element: B = Z.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44814,19 +46650,34 @@ $C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \
 constants are obtained. Given that, $C = 0.025\angle45°$, the value of $Z_2$ is
 
 ![Two networks in cascade: first a series impedance Z1 = 10 at 30 degrees ohm, then a shunt impedance Z2](fig:q-gate2005-62)
-', solution_md = '**Answer: (B) $40\angle-45^\circ$ Ω.**
+', solution_md = '**Answer: (B) $40\angle-45°$ Ω.**
 
 ### The idea
-In a chain of nets one multiplies the ABCD matrices. $C$ = the current that is needed for one volt at the open end. That goes only through $Z_2$.
+ABCD constants connect the input with the output. For a chain of networks their matrices are multiplied. But for a single constant it is often faster to go back to its **meaning**:
 
-### This question
-$C = \dfrac1{Z_2}\Rightarrow Z_2 = \dfrac{1}{0.025\angle45°} = 40\angle-45°\ \Omega$. Option **(B)**.
+```formula
+$$C = \frac{I_1}{V_2}\ \text{with the output open}$$
+```
+
+### This question, step by step
+1. Output open: the whole input current flows through $Z_1$ and then through $Z_2$ to ground.
+2. $V_2$ is the voltage at $Z_2$: $V_2 = I_1Z_2$.
+3. So $C = \dfrac{1}{Z_2}$.
+4. $Z_2 = \dfrac{1}{0.025\angle45^\circ} = $ **40∠−45° Ω**, option **(B)**.
 
 ### Why not the others
-**(A)** is $Z_1$, copied. **(C)**, **(D)** no. The trap: the angle must **turn its sign** when one divides.
+- **(A)** $10\angle30^\circ$ is $Z_1$. This is the main trap.
+- **(C)** and **(D)** have no base.
+- $40\angle45^\circ$ would forget to turn the angle. When dividing by an angle, its sign changes.
+
+$Z_1$ is not needed. It would appear in A and B: $A = 1 + \dfrac{Z_1}{Z_2}$, $B = Z_1$.
+
+The angle −45° means a resistor with a capacitor. As in a transmission line, whose capacitance lies to ground.
+
+C is an admittance, in siemens. So for a shunt element it is just its admittance.
 
 ```remember
-**C has the unit siemens, B ohm, A and D none.** So C is always one over an impedance. $\frac{1}{0.025} = 40$.
+Shunt element: **C = 1/Z**. Series element: B = Z.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44879,18 +46730,32 @@ the double circuits is tripped, the resulting steady state stability power limit
 ', '**Answer: (D) 5.0 p.u.**
 
 ### The idea
-Greatest power = 1 ÷ total reactance. The transformer stays, only the line part doubles.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+The largest power tells us the whole reactance. From it take off the transformer, and what is left are the two lines in parallel.
 
 ### This question, step by step
-1. $\dfrac{1}{6.25} = 0.16$; lines $0.16-0.12 = 0.04$
-2. One line: 0.08; total 0.20: 5. Option **(D)**.
+1. Total: $X = \dfrac{1\times1}{6.25} = 0.16$ pu.
+2. Two lines in parallel: $0.16 - 0.12 = 0.04$. So one line has $0.08$.
+3. With one line: $0.12 + 0.08 = 0.20$.
+4. $\dfrac{1}{0.20} = $ **5.0 pu**, option **(D)**.
 
 ### Why not the others
-- **(B) 3.125** just half. The great trap.
-- **(A)**, **(C)** more than before: no.
+- **(B) 3.125** halves the power. This is the main trap. Only the line part doubles, the transformer remains as it is.
+- **(A) 12.5** doubles it: wrong direction.
+- **(C) 10.0** has no base; perhaps $\dfrac{1}{0.1}$.
+
+So the loss of a whole line costs only 20% of the limit. The reason is the transformer: with 0.12 it makes up most of the reactance. To raise the limit here, a third line would bring little. A better transformer would bring more.
+
+Always look which link of the chain is the largest.
+
+Such a test, "one element out", is done in real networks for each line. It is called **n − 1**.
 
 ```remember
-**Only what changes may change: the 0.12 stays.**
+First from the limit back to **X**. Then change only the part that really changes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44901,18 +46766,32 @@ the double circuits is tripped, the resulting steady state stability power limit
 ', solution_md = '**Answer: (D) 5.0 p.u.**
 
 ### The idea
-Greatest power = 1 ÷ total reactance. The transformer stays, only the line part doubles.
+Two buses are joined by a reactance X. Two simple rules tell where the power flows:
+
+- **Active power** flows from the **leading** angle to the lagging one: $P = \dfrac{V_1V_2}{X}\sin\delta$.
+- **Reactive power** flows from the **higher** voltage to the lower one: $Q_1 = \dfrac{V_1}{X}(V_1 - V_2\cos\delta)$.
+
+The largest power tells us the whole reactance. From it take off the transformer, and what is left are the two lines in parallel.
 
 ### This question, step by step
-1. $\dfrac{1}{6.25} = 0.16$; lines $0.16-0.12 = 0.04$
-2. One line: 0.08; total 0.20: 5. Option **(D)**.
+1. Total: $X = \dfrac{1\times1}{6.25} = 0.16$ pu.
+2. Two lines in parallel: $0.16 - 0.12 = 0.04$. So one line has $0.08$.
+3. With one line: $0.12 + 0.08 = 0.20$.
+4. $\dfrac{1}{0.20} = $ **5.0 pu**, option **(D)**.
 
 ### Why not the others
-- **(B) 3.125** just half. The great trap.
-- **(A)**, **(C)** more than before: no.
+- **(B) 3.125** halves the power. This is the main trap. Only the line part doubles, the transformer remains as it is.
+- **(A) 12.5** doubles it: wrong direction.
+- **(C) 10.0** has no base; perhaps $\dfrac{1}{0.1}$.
+
+So the loss of a whole line costs only 20% of the limit. The reason is the transformer: with 0.12 it makes up most of the reactance. To raise the limit here, a third line would bring little. A better transformer would bring more.
+
+Always look which link of the chain is the largest.
+
+Such a test, "one element out", is done in real networks for each line. It is called **n − 1**.
 
 ```remember
-**Only what changes may change: the 0.12 stays.**
+First from the limit back to **X**. Then change only the part that really changes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45551,17 +47430,33 @@ The input is at the minus side: plus in, minus out. Option **(D)**. The diodes o
 ', '**Answer: (D) $X_1 \cdot \overline{X_2}$.**
 
 ### The idea
-NMOS: transistors side by side towards ground: any 1 pulls down: NOR.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
 
-### This question
-First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. Option **(D)**.
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+Take the circuit in two steps.
+
+### This question, step by step
+1. First stage: one transistor with $X_1$. An inverter: the point A = $\overline{X_1}$.
+2. Second stage: two transistors in parallel, with A and $X_2$. NOR: $Q = \overline{A + X_2}$.
+3. Insert: $Q = \overline{\overline{X_1} + X_2}$.
+4. De Morgan: turn each over and change + to ·: $Q = X_1\cdot\overline{X_2}$, option **(D)**.
+
+### Check
+Test $X_1 = 1$, $X_2 = 0$: A = 0, both lower transistors open. Q = 1 ✓. In every other case one of them is closed.
 
 ### Why not the others
-- **(A)** forgets the first inverter. The great trap.
-- **(C)**, **(B)** no.
+- **(A)** $\overline{X_1 + X_2}$ overlooks the inverter in front. This is the main trap.
+- **(C)** has the two inputs exchanged.
+- **(B)** would need the transistors in series.
+
+What are the "load transistors" at the top? They take the place of resistors. On a chip a transistor is much smaller than a resistor.
+
+Go from the input to the output, stage by stage, and give each point in between a name. Then such circuits are easy.
 
 ```remember
-**Parallel to ground: NOR. In series: NAND.**
+Parallel to ground: **NOR**. In front an inverter: turn this input over.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45571,17 +47466,33 @@ First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. 
 ', solution_md = '**Answer: (D) $X_1 \cdot \overline{X_2}$.**
 
 ### The idea
-NMOS: transistors side by side towards ground: any 1 pulls down: NOR.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
 
-### This question
-First $\bar X_1$; then NOR with $X_2$: $\overline{\bar X_1+X_2} = X_1\bar X_2$. Option **(D)**.
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+Take the circuit in two steps.
+
+### This question, step by step
+1. First stage: one transistor with $X_1$. An inverter: the point A = $\overline{X_1}$.
+2. Second stage: two transistors in parallel, with A and $X_2$. NOR: $Q = \overline{A + X_2}$.
+3. Insert: $Q = \overline{\overline{X_1} + X_2}$.
+4. De Morgan: turn each over and change + to ·: $Q = X_1\cdot\overline{X_2}$, option **(D)**.
+
+### Check
+Test $X_1 = 1$, $X_2 = 0$: A = 0, both lower transistors open. Q = 1 ✓. In every other case one of them is closed.
 
 ### Why not the others
-- **(A)** forgets the first inverter. The great trap.
-- **(C)**, **(B)** no.
+- **(A)** $\overline{X_1 + X_2}$ overlooks the inverter in front. This is the main trap.
+- **(C)** has the two inputs exchanged.
+- **(B)** would need the transistors in series.
+
+What are the "load transistors" at the top? They take the place of resistors. On a chip a transistor is much smaller than a resistor.
+
+Go from the input to the output, stage by stage, and give each point in between a name. Then such circuits are easy.
 
 ```remember
-**Parallel to ground: NOR. In series: NAND.**
+Parallel to ground: **NOR**. In front an inverter: turn this input over.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45991,17 +47902,32 @@ R has one advantage over P: a transistor can be switched **off** at any time. A 
 ', '**Answer: (C) 0.125 A.**
 
 ### The idea
-The coil is big (time constant 40 ms against 1 ms): the current hardly moves. Then the straight-line formula holds.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{100\cdot0.25\cdot10^{-3}}{0.2} = 0.125$ A. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+Here a coil and a resistor are the load. The exact ripple would need exponential functions. But look at the time constant: $\dfrac LR = \dfrac{200\ \text{mH}}{5} = 40$ ms. The period is only 1 ms. So the curves are practically straight lines, and the simple formula is good.
+
+### This question, step by step
+1. $\Delta I = \dfrac{V\,D(1 - D)\,T}{L}$.
+2. $\dfrac{100\times0.5\times0.5\times1\ \text{ms}}{200\ \text{mH}} = \dfrac{25}{200} = $ **0.125 A**, option **(C)**.
+
+### Check
+In steps: output 50 V, coil voltage while on $100 - 50 = 50$ V, for 0.5 ms: $\dfrac{50\times0.5}{200} = 0.125$ ✓.
 
 ### Why not the others
-- **(D) 0.25** takes 100 V over the coil instead of 50. The great trap.
-- **(A)** the mean. **(B)** no.
+- **(D) 0.25** takes the full 100 V at the coil, or the whole period. This is the main trap.
+- **(B) 0.5** has both mistakes.
+- **(A) 10** is the average current, $\dfrac{50}{5}$.
+
+So the current swings between 9.94 and 10.06 A. Only about 1%. With such a large coil one may call it "ripple free".
+
+When is the straight line allowed? If $\dfrac LR$ is at least five times the period.
 
 ```remember
-$\Delta I = \dfrac{VD(1-D)}{fL}$.
+First compare **L/R with T**. Then straight lines.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -46010,17 +47936,32 @@ $\Delta I = \dfrac{VD(1-D)}{fL}$.
 ', solution_md = '**Answer: (C) 0.125 A.**
 
 ### The idea
-The coil is big (time constant 40 ms against 1 ms): the current hardly moves. Then the straight-line formula holds.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{100\cdot0.25\cdot10^{-3}}{0.2} = 0.125$ A. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+Here a coil and a resistor are the load. The exact ripple would need exponential functions. But look at the time constant: $\dfrac LR = \dfrac{200\ \text{mH}}{5} = 40$ ms. The period is only 1 ms. So the curves are practically straight lines, and the simple formula is good.
+
+### This question, step by step
+1. $\Delta I = \dfrac{V\,D(1 - D)\,T}{L}$.
+2. $\dfrac{100\times0.5\times0.5\times1\ \text{ms}}{200\ \text{mH}} = \dfrac{25}{200} = $ **0.125 A**, option **(C)**.
+
+### Check
+In steps: output 50 V, coil voltage while on $100 - 50 = 50$ V, for 0.5 ms: $\dfrac{50\times0.5}{200} = 0.125$ ✓.
 
 ### Why not the others
-- **(D) 0.25** takes 100 V over the coil instead of 50. The great trap.
-- **(A)** the mean. **(B)** no.
+- **(D) 0.25** takes the full 100 V at the coil, or the whole period. This is the main trap.
+- **(B) 0.5** has both mistakes.
+- **(A) 10** is the average current, $\dfrac{50}{5}$.
+
+So the current swings between 9.94 and 10.06 A. Only about 1%. With such a large coil one may call it "ripple free".
+
+When is the straight line allowed? If $\dfrac LR$ is at least five times the period.
 
 ```remember
-$\Delta I = \dfrac{VD(1-D)}{fL}$.
+First compare **L/R with T**. Then straight lines.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -46448,19 +48389,37 @@ Read the matrix as two small equations and solve from the bottom.
 ', '**Answer: (B) 7.2 kV.**
 
 ### The idea
-At unity power factor the drop $XI$ stands at right angles to the voltage: Pythagoras.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+At unity power factor $\cos\phi = 1$ and $\sin\phi = 0$: the drop stands at right angles to V. A plain Pythagoras.
 
 ### This question, step by step
-1. $I = 87.5$ A; $XI = 1750$ V; $V = 3810$ V
-2. $E = \sqrt{3810^2+1750^2} = 4193$ V
-3. $\cdot\sqrt3 = 7.26$ kV. Option **(B)**.
+1. $I = \dfrac{1000}{\sqrt3\times6.6} = 87.5$ A.
+2. $V_{ph} = \dfrac{6600}{\sqrt3} = 3810$ V.
+3. Drop: $87.5\times20 = 1750$ V.
+4. $E_{ph} = \sqrt{3810^2 + 1750^2} = 4193$ V.
+5. Line: $4193\times\sqrt3 = 7262$ V $\approx$ **7.2 kV**, option **(B)**.
 
 ### Why not the others
-- **(C) 9.6** adds straight. The great trap.
-- **(A)** subtracts. **(D)** no.
+- **(C) 9.6** adds the two as plain numbers: $5560\times\sqrt3$. This is the main trap.
+- **(A) 5.5** does the same and forgets the √3 at the end.
+- **(D) 12.5** has no clear base.
+
+E must be larger than 6.6 kV, but not by much, since the drop stands across. So 7.2 is the only sensible option.
+
+### Check
+In per unit: $Z_{base} = \dfrac{6.6^2}{1} = 43.56$ Ω. $X_s = 0.459$. $E = \sqrt{1 + 0.459^2} = 1.10$. $1.10\times6.6 = 7.26$ kV ✓. Two lines only.
+
+Load angle: $\tan\delta = 0.459$, $\delta = 24.7^\circ$. It is needed in the second part of the question.
 
 ```remember
-**Right angle at unity: E only a little larger than V.**
+Unity power factor: **Pythagoras**, V and IX at right angles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q83a', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -46470,19 +48429,37 @@ At unity power factor the drop $XI$ stands at right angles to the voltage: Pytha
 ', solution_md = '**Answer: (B) 7.2 kV.**
 
 ### The idea
-At unity power factor the drop $XI$ stands at right angles to the voltage: Pythagoras.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+At unity power factor $\cos\phi = 1$ and $\sin\phi = 0$: the drop stands at right angles to V. A plain Pythagoras.
 
 ### This question, step by step
-1. $I = 87.5$ A; $XI = 1750$ V; $V = 3810$ V
-2. $E = \sqrt{3810^2+1750^2} = 4193$ V
-3. $\cdot\sqrt3 = 7.26$ kV. Option **(B)**.
+1. $I = \dfrac{1000}{\sqrt3\times6.6} = 87.5$ A.
+2. $V_{ph} = \dfrac{6600}{\sqrt3} = 3810$ V.
+3. Drop: $87.5\times20 = 1750$ V.
+4. $E_{ph} = \sqrt{3810^2 + 1750^2} = 4193$ V.
+5. Line: $4193\times\sqrt3 = 7262$ V $\approx$ **7.2 kV**, option **(B)**.
 
 ### Why not the others
-- **(C) 9.6** adds straight. The great trap.
-- **(A)** subtracts. **(D)** no.
+- **(C) 9.6** adds the two as plain numbers: $5560\times\sqrt3$. This is the main trap.
+- **(A) 5.5** does the same and forgets the √3 at the end.
+- **(D) 12.5** has no clear base.
+
+E must be larger than 6.6 kV, but not by much, since the drop stands across. So 7.2 is the only sensible option.
+
+### Check
+In per unit: $Z_{base} = \dfrac{6.6^2}{1} = 43.56$ Ω. $X_s = 0.459$. $E = \sqrt{1 + 0.459^2} = 1.10$. $1.10\times6.6 = 7.26$ kV ✓. Two lines only.
+
+Load angle: $\tan\delta = 0.459$, $\delta = 24.7^\circ$. It is needed in the second part of the question.
 
 ```remember
-**Right angle at unity: E only a little larger than V.**
+Unity power factor: **Pythagoras**, V and IX at right angles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q83a', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -46956,17 +48933,30 @@ $x^n e^{-ax}$ has its top at $x = \dfrac na$. Worth knowing by heart.
 ', '**Answer: (C) $\sqrt{5}$.**
 
 ### The idea
-Slopes in x and y, then Pythagoras.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$(x, \tfrac{2y}{3}) = (1, 2)$: $\sqrt5$. Option **(C)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+Magnitude of the gradient: its length.
+
+### This question, step by step
+1. By x: $\dfrac{2x}{2} = x$. At x = 1: 1.
+2. By y: $\dfrac{2y}{3}$. At y = 3: 2.
+3. Length: $\sqrt{1 + 4} = $ **√5**, option **(C)**.
 
 ### Why not the others
-- **(A)** y taken as 1. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $\sqrt{\dfrac{13}{9}} = \sqrt{1 + \dfrac49}$: here y = 1 was put in instead of 3. This is the main trap, the point was read wrongly.
+- **(D)** $\dfrac92$ and **(B)** its root come from squaring wrongly.
+- $u(1, 3) = 0.5 + 3 = 3.5$ would be the value of the field, not its slope.
+
+What does this field look like? Lines of equal value are ellipses around the origin. The gradient stands at a right angle to these lines and points outwards. At (1, 3) it points in the direction (1, 2).
+
+In electrical engineering you know this: the potential V is such a field, and $\vec E = -\nabla V$. Lines of equal potential are the ellipses, the field lines go at right angles to them.
 
 ```remember
-**Gradient: vector. Its size: a number.**
+Squares: derive (2 comes down), insert, **Pythagoras**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -46974,17 +48964,30 @@ $(x, \tfrac{2y}{3}) = (1, 2)$: $\sqrt5$. Option **(C)**.
 ', solution_md = '**Answer: (C) $\sqrt{5}$.**
 
 ### The idea
-Slopes in x and y, then Pythagoras.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$(x, \tfrac{2y}{3}) = (1, 2)$: $\sqrt5$. Option **(C)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+Magnitude of the gradient: its length.
+
+### This question, step by step
+1. By x: $\dfrac{2x}{2} = x$. At x = 1: 1.
+2. By y: $\dfrac{2y}{3}$. At y = 3: 2.
+3. Length: $\sqrt{1 + 4} = $ **√5**, option **(C)**.
 
 ### Why not the others
-- **(A)** y taken as 1. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $\sqrt{\dfrac{13}{9}} = \sqrt{1 + \dfrac49}$: here y = 1 was put in instead of 3. This is the main trap, the point was read wrongly.
+- **(D)** $\dfrac92$ and **(B)** its root come from squaring wrongly.
+- $u(1, 3) = 0.5 + 3 = 3.5$ would be the value of the field, not its slope.
+
+What does this field look like? Lines of equal value are ellipses around the origin. The gradient stands at a right angle to these lines and points outwards. At (1, 3) it points in the direction (1, 2).
+
+In electrical engineering you know this: the potential V is such a field, and $\vec E = -\nabla V$. Lines of equal potential are the ellipses, the field lines go at right angles to them.
 
 ```remember
-**Gradient: vector. Its size: a number.**
+Squares: derive (2 comes down), insert, **Pythagoras**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49265,16 +51268,28 @@ Select the correct answer.
 ', '**Answer: (D) 1, 2 and 4 are true.**
 
 ### The idea
-What flows away from a place is missing there afterwards. Like a bank account: outflow = fall of the balance. Charge is never lost.
+Think of a room with people. If more go out than come in, the number inside falls. Nobody vanishes, nobody appears from nothing. The same is true for charge:
 
-### This question
-1 ✓ continuity, 2 ✓ in words, 4 ✓ conservation. 3 ✗: Maxwell''s divergence equations speak of $D$ and $B$. Option **(D)**.
+- $\nabla\cdot\vec J$ is what flows **out** of a small volume.
+- $-\dfrac{\partial\rho}{\partial t}$ is how fast the charge inside **falls**.
+
+### This question, step by step
+1. (1) "Continuity equation": this is its name. True.
+2. (2) Outflow = decrease of the charge: just what we said. True.
+3. (3) "Maxwell''s divergence equation": false. Those are $\nabla\cdot\vec D = \rho$ and $\nabla\cdot\vec B = 0$.
+4. (4) Conservation of charge: true.
+5. 1, 2 and 4: option **(D)**.
 
 ### Why not the others
-**(B)**, **(C)** hold 3. The trap: *it contains a divergence*. **(A)** forgets 1.
+- **(B)** and **(C)** contain (3). This is the main trap: there is a divergence in the equation, so it looks like Maxwell. But look what stands behind the ∇: here J, the current density.
+- **(A)** forgets the name (1).
+
+Is there a connection with Maxwell? Yes. The continuity equation was known before. It did not fit with Ampere''s old law. So Maxwell added the displacement current $\dfrac{\partial D}{\partial t}$, and then all was consistent.
+
+With steady dc the charge nowhere changes: $\nabla\cdot\vec J = 0$. That is **Kirchhoff''s current law**.
 
 ```remember
-**Maxwell added ∂D/∂t to Ampere just so that this equation holds.**
+div **J**: continuity. div **D**, div **B**: Maxwell.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49287,16 +51302,28 @@ Select the correct answer.
 ', solution_md = '**Answer: (D) 1, 2 and 4 are true.**
 
 ### The idea
-What flows away from a place is missing there afterwards. Like a bank account: outflow = fall of the balance. Charge is never lost.
+Think of a room with people. If more go out than come in, the number inside falls. Nobody vanishes, nobody appears from nothing. The same is true for charge:
 
-### This question
-1 ✓ continuity, 2 ✓ in words, 4 ✓ conservation. 3 ✗: Maxwell''s divergence equations speak of $D$ and $B$. Option **(D)**.
+- $\nabla\cdot\vec J$ is what flows **out** of a small volume.
+- $-\dfrac{\partial\rho}{\partial t}$ is how fast the charge inside **falls**.
+
+### This question, step by step
+1. (1) "Continuity equation": this is its name. True.
+2. (2) Outflow = decrease of the charge: just what we said. True.
+3. (3) "Maxwell''s divergence equation": false. Those are $\nabla\cdot\vec D = \rho$ and $\nabla\cdot\vec B = 0$.
+4. (4) Conservation of charge: true.
+5. 1, 2 and 4: option **(D)**.
 
 ### Why not the others
-**(B)**, **(C)** hold 3. The trap: *it contains a divergence*. **(A)** forgets 1.
+- **(B)** and **(C)** contain (3). This is the main trap: there is a divergence in the equation, so it looks like Maxwell. But look what stands behind the ∇: here J, the current density.
+- **(A)** forgets the name (1).
+
+Is there a connection with Maxwell? Yes. The continuity equation was known before. It did not fit with Ampere''s old law. So Maxwell added the displacement current $\dfrac{\partial D}{\partial t}$, and then all was consistent.
+
+With steady dc the charge nowhere changes: $\nabla\cdot\vec J = 0$. That is **Kirchhoff''s current law**.
 
 ```remember
-**Maxwell added ∂D/∂t to Ampere just so that this equation holds.**
+div **J**: continuity. div **D**, div **B**: Maxwell.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49905,40 +51932,68 @@ Fair sharing: **equal per-unit impedances**, each on its own rating.
     VALUES (subj, tid, 'The speed of a 4-pole induction motor is controlled by varying the supply frequency while maintaining the ratio of supply voltage to supply frequency (V/f)...', 'The speed of a 4-pole induction motor is controlled by varying the supply frequency while maintaining the ratio of
 supply voltage to supply frequency (V/f) constant. At rated frequency of 50 Hz and rated voltage of 400 V its speed is
 1440 rpm. Find the speed at 30 Hz, if the load torque is constant.
-', '**Answer: (C) 840.**
+', '**Answer: (C) 840 rpm.**
 
 ### The idea
-Same flux, same torque: same slip in **rpm**.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-60 rpm behind; at 30 Hz: $900-60 = 840$. Option **(C)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+### This question, step by step
+1. At 50 Hz: field 1500 rpm, rotor 1440 rpm. It is **60 rpm** behind.
+2. At 30 Hz: field $\dfrac{120\times30}{4} = 900$ rpm.
+3. Same torque, same flux: again 60 rpm behind.
+4. $900 - 60 = $ **840 rpm**, option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (B), 864. This would come from the same slip in percent. But with constant flux and torque it is the difference in rpm that stays. We keep (C).
+```
 
 ### Why not the others
-- **(B) 864** same 4%. The great trap.
-- **(A) 882**, **(D)** no.
+- **(B) 864** is $900\times0.96$. This is the main trap.
+- **(A) 882** takes 2% slip.
+- **(D) 828** takes 8%.
+
+Why does the difference stay? The rotor bars must feel the same change of flux, so that the same voltage and the same current arise. For this they must fall behind by the same number of turns in a minute.
+
+In frequency: rotor current of 2 Hz in both cases. $\dfrac{120\times(30 - 2)}{4} = 840$ ✓. This is the fastest way: rotor frequency stays.
 
 ```remember
-**V/f: N = N_s(new) − old slip speed.**
+Take the **rotor frequency** (here 2 Hz) from one case to the other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The speed of a 4-pole induction motor is controlled by varying the supply frequency while maintaining the ratio of supply voltage to supply frequency (V/f)...'), stem_md = 'The speed of a 4-pole induction motor is controlled by varying the supply frequency while maintaining the ratio of
 supply voltage to supply frequency (V/f) constant. At rated frequency of 50 Hz and rated voltage of 400 V its speed is
 1440 rpm. Find the speed at 30 Hz, if the load torque is constant.
-', solution_md = '**Answer: (C) 840.**
+', solution_md = '**Answer: (C) 840 rpm.**
 
 ### The idea
-Same flux, same torque: same slip in **rpm**.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-60 rpm behind; at 30 Hz: $900-60 = 840$. Option **(C)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+### This question, step by step
+1. At 50 Hz: field 1500 rpm, rotor 1440 rpm. It is **60 rpm** behind.
+2. At 30 Hz: field $\dfrac{120\times30}{4} = 900$ rpm.
+3. Same torque, same flux: again 60 rpm behind.
+4. $900 - 60 = $ **840 rpm**, option **(C)**.
+
+```watchout
+The answer list in our copy of the paper says (B), 864. This would come from the same slip in percent. But with constant flux and torque it is the difference in rpm that stays. We keep (C).
+```
 
 ### Why not the others
-- **(B) 864** same 4%. The great trap.
-- **(A) 882**, **(D)** no.
+- **(B) 864** is $900\times0.96$. This is the main trap.
+- **(A) 882** takes 2% slip.
+- **(D) 828** takes 8%.
+
+Why does the difference stay? The rotor bars must feel the same change of flux, so that the same voltage and the same current arise. For this they must fall behind by the same number of turns in a minute.
+
+In frequency: rotor current of 2 Hz in both cases. $\dfrac{120\times(30 - 2)}{4} = 840$ ✓. This is the fastest way: rotor frequency stays.
 
 ```remember
-**V/f: N = N_s(new) − old slip speed.**
+Take the **rotor frequency** (here 2 Hz) from one case to the other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -49968,18 +52023,27 @@ direct-on-line is (use approximate equivalent circuit model)
 ', '**Answer: (A) 63.6 Nm.**
 
 ### The idea
-At start slip 1: current from the whole impedance. Torque = heat in the rotor ÷ synchronous speed.
+Torque comes from the power that crosses the air gap, divided by the **synchronous** angular speed. At the start the slip is 1. So the whole air-gap power is copper loss in the rotor.
+
+```formula
+$$T = \frac{3\,I_2^2\,r_2/s}{\omega_s}$$
+```
 
 ### This question, step by step
-1. $Z = \sqrt{1.5^2+2.4^2} = 2.83$; $I = \dfrac{231}{2.83} = 81.6$ A
-2. $\dfrac{3\cdot81.6^2\cdot0.5}{157} = 63.6$ Nm. Option **(A)**.
+1. Phase voltage: $\dfrac{400}{\sqrt3} = 230.9$ V.
+2. Impedance (without $x_m$): $\sqrt{(1 + 0.5)^2 + (1.2 + 1.2)^2} = \sqrt{2.25 + 5.76} = 2.83$ Ω.
+3. $I_2 = \dfrac{230.9}{2.83} = 81.6$ A.
+4. $\omega_s = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s.
+5. $T = \dfrac{3\times81.6^2\times0.5}{157.1} = $ **63.6 Nm**, option **(A)**.
 
 ### Why not the others
-- **(C) 190.8** with 400 V per phase: three times. The great trap: *star*.
-- **(B)**, **(D)** without the stator''s resistance.
+- **(C) 190.8** takes the line voltage 400 V as the phase voltage. This makes it three times too large: $3\times63.6$. This is the main trap, "star connected" says it.
+- **(B) 74.3** and **(D) 222.9** are again related by the factor 3. They leave out the stator resistance in the impedance or use a similar slip.
+
+The start current of 82 A is large, but the torque is modest. The reason is the small rotor resistance.
 
 ```remember
-**Starting torque ∝ rotor resistance × current².** So a big current alone does not help.
+Start: s = 1. Phase voltage! And **ω_s**, never the rotor speed (it is zero).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -49989,18 +52053,27 @@ direct-on-line is (use approximate equivalent circuit model)
 ', solution_md = '**Answer: (A) 63.6 Nm.**
 
 ### The idea
-At start slip 1: current from the whole impedance. Torque = heat in the rotor ÷ synchronous speed.
+Torque comes from the power that crosses the air gap, divided by the **synchronous** angular speed. At the start the slip is 1. So the whole air-gap power is copper loss in the rotor.
+
+```formula
+$$T = \frac{3\,I_2^2\,r_2/s}{\omega_s}$$
+```
 
 ### This question, step by step
-1. $Z = \sqrt{1.5^2+2.4^2} = 2.83$; $I = \dfrac{231}{2.83} = 81.6$ A
-2. $\dfrac{3\cdot81.6^2\cdot0.5}{157} = 63.6$ Nm. Option **(A)**.
+1. Phase voltage: $\dfrac{400}{\sqrt3} = 230.9$ V.
+2. Impedance (without $x_m$): $\sqrt{(1 + 0.5)^2 + (1.2 + 1.2)^2} = \sqrt{2.25 + 5.76} = 2.83$ Ω.
+3. $I_2 = \dfrac{230.9}{2.83} = 81.6$ A.
+4. $\omega_s = \dfrac{2\pi\times1500}{60} = 157.1$ rad/s.
+5. $T = \dfrac{3\times81.6^2\times0.5}{157.1} = $ **63.6 Nm**, option **(A)**.
 
 ### Why not the others
-- **(C) 190.8** with 400 V per phase: three times. The great trap: *star*.
-- **(B)**, **(D)** without the stator''s resistance.
+- **(C) 190.8** takes the line voltage 400 V as the phase voltage. This makes it three times too large: $3\times63.6$. This is the main trap, "star connected" says it.
+- **(B) 74.3** and **(D) 222.9** are again related by the factor 3. They leave out the stator resistance in the impedance or use a similar slip.
+
+The start current of 82 A is large, but the torque is modest. The reason is the small rotor resistance.
 
 ```remember
-**Starting torque ∝ rotor resistance × current².** So a big current alone does not help.
+Start: s = 1. Phase voltage! And **ω_s**, never the rotor speed (it is zero).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -50030,18 +52103,27 @@ no load test and core loss in blocked rotor test, estimate motor''s full load ef
 ', '**Answer: (B) 81%.**
 
 ### The idea
-No-load test: the fixed losses. Blocked rotor: the copper loss, but at 15 A. Bring it to 20 A with the square.
+Two simple tests replace a full load test:
+
+- **No load**: the power goes into iron and friction. These losses are always there: the **fixed** loss.
+- **Blocked rotor** with low voltage: the power goes into the copper. This loss goes with the **square** of the current.
 
 ### This question, step by step
-1. $762\cdot\left(\dfrac{20}{15}\right)^2 = 1355$ W
-2. $\dfrac{10\,000}{10\,000+1002+1355} = 81\%$. Option **(B)**.
+1. Fixed loss: 1002 W.
+2. Copper loss at 15 A: 762 W. At 20 A: $762\times\left(\dfrac{20}{15}\right)^2 = 762\times1.778 = 1355$ W.
+3. Efficiency: $\dfrac{10\,000}{10\,000 + 1002 + 1355} = \dfrac{10\,000}{12\,357} = $ **81%**, option **(B)**.
 
 ### Why not the others
-- **(D) 85** with 762 W. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 85%** takes 762 W without the change to 20 A: $\dfrac{10}{11.76} = 85\%$. This is the main trap.
+- **(C) 82.4%** raises it only in proportion: $762\times1.333 = 1016$ W, not with the square: about 83%.
+- **(A) 76%** has a loss too much.
+
+The same two tests are known from the transformer: open circuit and short circuit. An induction motor is a transformer whose secondary may turn.
+
+Compare: a transformer of this size reaches 97%. The motor has an air gap, friction and a larger magnetizing current. So 81% is normal for an old 10 kW motor.
 
 ```remember
-**(4/3)² = 1.78.** Always look at which current the test ran.
+Copper loss: × **(current ratio)²**. Fixed loss stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -50051,18 +52133,27 @@ no load test and core loss in blocked rotor test, estimate motor''s full load ef
 ', solution_md = '**Answer: (B) 81%.**
 
 ### The idea
-No-load test: the fixed losses. Blocked rotor: the copper loss, but at 15 A. Bring it to 20 A with the square.
+Two simple tests replace a full load test:
+
+- **No load**: the power goes into iron and friction. These losses are always there: the **fixed** loss.
+- **Blocked rotor** with low voltage: the power goes into the copper. This loss goes with the **square** of the current.
 
 ### This question, step by step
-1. $762\cdot\left(\dfrac{20}{15}\right)^2 = 1355$ W
-2. $\dfrac{10\,000}{10\,000+1002+1355} = 81\%$. Option **(B)**.
+1. Fixed loss: 1002 W.
+2. Copper loss at 15 A: 762 W. At 20 A: $762\times\left(\dfrac{20}{15}\right)^2 = 762\times1.778 = 1355$ W.
+3. Efficiency: $\dfrac{10\,000}{10\,000 + 1002 + 1355} = \dfrac{10\,000}{12\,357} = $ **81%**, option **(B)**.
 
 ### Why not the others
-- **(D) 85** with 762 W. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 85%** takes 762 W without the change to 20 A: $\dfrac{10}{11.76} = 85\%$. This is the main trap.
+- **(C) 82.4%** raises it only in proportion: $762\times1.333 = 1016$ W, not with the square: about 83%.
+- **(A) 76%** has a loss too much.
+
+The same two tests are known from the transformer: open circuit and short circuit. An induction motor is a transformer whose secondary may turn.
+
+Compare: a transformer of this size reaches 97%. The motor has an air gap, friction and a larger magnetizing current. So 81% is normal for an old 10 kW motor.
 
 ```remember
-**(4/3)² = 1.78.** Always look at which current the test ran.
+Copper loss: × **(current ratio)²**. Fixed loss stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51107,17 +53198,33 @@ represents a stable closed loop system?
 ', '**Answer: (A) (1) only.**
 
 ### The idea
-Look only at one thing: where does the curve cross the negative real axis? Between 0 and −1: good. Beyond: bad.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-(1) inside: stable. (2) goes round −1. (3), (4) cross left of −1. Option **(A)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+A simple rule for stable open loops: walk along the plot from ω = 0 to ω = ∞. If the point −1 always stays on your **left**, the closed loop is stable.
+
+### This question, step by step
+1. Plot (1) crosses the negative axis between −1 and 0. The point −1 stays outside, on the left. **Stable**.
+2. Plot (2) goes round −1. Unstable.
+3. Plots (3) and (4) cross to the left of −1. The point lies inside. Unstable.
+4. Only (1): option **(A)**.
 
 ### Why not the others
-**(D)** takes (2) too: the trap, since it comes from above and looks different.
-**(B)**, **(C)** no.
+- **(D)** (1) and (2) is the main trap. (2) comes from above. It looks unusual, but it encloses −1.
+- **(C)** and **(B)** turn it round.
+- Plot (4) dips below the axis near −1. One could think it saves itself. But the crossing on the left has already happened.
+
+The picture also tells **how** stable it is. The nearer the crossing at −1, the smaller the reserve. If it crosses at −0.5, the gain may be doubled. Good designs have a crossing between −0.3 and −0.5.
+
+"ω = 0 to ∞" is only half of the plot. The other half is the mirror image and never changes the decision.
 
 ```remember
-**Walk along the curve with growing ω: −1 must lie on your left hand.**
+Walk along: −1 on the **left hand** = stable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51128,17 +53235,33 @@ represents a stable closed loop system?
 ', solution_md = '**Answer: (A) (1) only.**
 
 ### The idea
-Look only at one thing: where does the curve cross the negative real axis? Between 0 and −1: good. Beyond: bad.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-(1) inside: stable. (2) goes round −1. (3), (4) cross left of −1. Option **(A)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+A simple rule for stable open loops: walk along the plot from ω = 0 to ω = ∞. If the point −1 always stays on your **left**, the closed loop is stable.
+
+### This question, step by step
+1. Plot (1) crosses the negative axis between −1 and 0. The point −1 stays outside, on the left. **Stable**.
+2. Plot (2) goes round −1. Unstable.
+3. Plots (3) and (4) cross to the left of −1. The point lies inside. Unstable.
+4. Only (1): option **(A)**.
 
 ### Why not the others
-**(D)** takes (2) too: the trap, since it comes from above and looks different.
-**(B)**, **(C)** no.
+- **(D)** (1) and (2) is the main trap. (2) comes from above. It looks unusual, but it encloses −1.
+- **(C)** and **(B)** turn it round.
+- Plot (4) dips below the axis near −1. One could think it saves itself. But the crossing on the left has already happened.
+
+The picture also tells **how** stable it is. The nearer the crossing at −1, the smaller the reserve. If it crosses at −0.5, the gain may be doubled. Good designs have a crossing between −0.3 and −0.5.
+
+"ω = 0 to ∞" is only half of the plot. The other half is the mirror image and never changes the decision.
 
 ```remember
-**Walk along the curve with growing ω: −1 must lie on your left hand.**
+Walk along: −1 on the **left hand** = stable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51571,17 +53694,26 @@ of the circuit will be (the options are drawn in the figure)
 ', '**Answer: (A) $V_o = 10$ V for $V_i < 10$ V, and $V_o = V_i$ above.**
 
 ### The idea
-No load: the 10 V cell alone sets the output. The 5 V cell can never win against it.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-Only when the input exceeds 10 V does D₁ open: then the output follows. Option **(A)**.
+There is no load ($R_L$ infinite). So in rest no current flows, and the 2 Ω has no voltage. The output is then held by the 10 V cell.
+
+### This question, step by step
+1. Input low: $D_1$ is blocked. The output is at 10 V.
+2. $D_2$ has 5 V at its tail and 10 V at its head: blocked. It never conducts, because the output never falls below 10 V.
+3. As long as $V_i < 10$ V, nothing changes: a **flat line at 10 V**.
+4. When $V_i > 10$ V, $D_1$ closes, and the output follows the input: slope 1.
+5. Graph **(A)**.
 
 ### Why not the others
-- **(C)** both cells at work. The great trap.
-- **(B)**, **(D)** no.
+- **(B)** flat at 5 V is the main trap: one thinks the 5 V cell decides. But the stronger cell, 10 V, is there first.
+- **(C)** limits at 10 V from above. For this the diode of the 10 V cell would have to point in the other direction, or there would be a resistor at the input. Here the input is connected directly through $D_1$.
+- **(D)** is a normal upper limiter.
+
+So this circuit takes the **larger** of two values: $V_o = \max(V_i, 10)$. The 5 V branch has no use at all. In the exam one such useless part is often built in.
 
 ```remember
-**The highest voltage wins (diodes towards the output).**
+Several cells through diodes to one point: the **highest** wins.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51592,17 +53724,26 @@ of the circuit will be (the options are drawn in the figure)
 ', solution_md = '**Answer: (A) $V_o = 10$ V for $V_i < 10$ V, and $V_o = V_i$ above.**
 
 ### The idea
-No load: the 10 V cell alone sets the output. The 5 V cell can never win against it.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-Only when the input exceeds 10 V does D₁ open: then the output follows. Option **(A)**.
+There is no load ($R_L$ infinite). So in rest no current flows, and the 2 Ω has no voltage. The output is then held by the 10 V cell.
+
+### This question, step by step
+1. Input low: $D_1$ is blocked. The output is at 10 V.
+2. $D_2$ has 5 V at its tail and 10 V at its head: blocked. It never conducts, because the output never falls below 10 V.
+3. As long as $V_i < 10$ V, nothing changes: a **flat line at 10 V**.
+4. When $V_i > 10$ V, $D_1$ closes, and the output follows the input: slope 1.
+5. Graph **(A)**.
 
 ### Why not the others
-- **(C)** both cells at work. The great trap.
-- **(B)**, **(D)** no.
+- **(B)** flat at 5 V is the main trap: one thinks the 5 V cell decides. But the stronger cell, 10 V, is there first.
+- **(C)** limits at 10 V from above. For this the diode of the 10 V cell would have to point in the other direction, or there would be a resistor at the input. Here the input is connected directly through $D_1$.
+- **(D)** is a normal upper limiter.
+
+So this circuit takes the **larger** of two values: $V_o = \max(V_i, 10)$. The 5 V branch has no use at all. In the exam one such useless part is often built in.
 
 ```remember
-**The highest voltage wins (diodes towards the output).**
+Several cells through diodes to one point: the **highest** wins.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -51967,17 +54108,22 @@ then the states of the two transistors will be
 ', '**Answer: (C) $Q_1$ reverse ON and $Q_2$ ON.**
 
 ### The idea
-Input high: the emitter of Q₁ is higher than its base: shut. The current then flows from the base **through the collector** into Q₂.
+A TTL gate has a strange input: the signal goes to the **emitter** of $Q_1$. The base gets its current through 4 kΩ. Where does this current go? It has two ways: through the emitter to the input, or through the collector into the base of $Q_2$.
 
-### This question
-Q₁ works backwards, Q₂ gets base current: on. Output low. Option **(C)**.
+### This question, step by step
+1. The input is high, 3 V. For the way through the emitter the base would have to be at 3.7 V.
+2. The other way needs only two junctions in series: $0.7 + 0.7 = 1.4$ V. This is easier. So the base stays at 1.4 V.
+3. The emitter (3 V) is higher than the base (1.4 V): blocked. The collector junction conducts. So $Q_1$ works with exchanged roles: **reverse ON**.
+4. Its current flows into the base of $Q_2$: $Q_2$ is **ON**. The output is low, as in a NOT gate ✓.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** that is for a low input. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** is the state for a **low** input: then the current goes through the emitter, and $Q_2$ is off. This is the main trap.
+- **(B)** contradicts itself: if $Q_1$ sends its current to $Q_2$, this one must conduct.
+- **(D)** $Q_2$ has a normal position, never reverse.
 
 ```remember
-**TTL input high: Q₁ reverse, Q₂ on. Low: Q₁ on, Q₂ off.**
+TTL: input high → current to the right → output **low**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -51988,17 +54134,22 @@ then the states of the two transistors will be
 ', solution_md = '**Answer: (C) $Q_1$ reverse ON and $Q_2$ ON.**
 
 ### The idea
-Input high: the emitter of Q₁ is higher than its base: shut. The current then flows from the base **through the collector** into Q₂.
+A TTL gate has a strange input: the signal goes to the **emitter** of $Q_1$. The base gets its current through 4 kΩ. Where does this current go? It has two ways: through the emitter to the input, or through the collector into the base of $Q_2$.
 
-### This question
-Q₁ works backwards, Q₂ gets base current: on. Output low. Option **(C)**.
+### This question, step by step
+1. The input is high, 3 V. For the way through the emitter the base would have to be at 3.7 V.
+2. The other way needs only two junctions in series: $0.7 + 0.7 = 1.4$ V. This is easier. So the base stays at 1.4 V.
+3. The emitter (3 V) is higher than the base (1.4 V): blocked. The collector junction conducts. So $Q_1$ works with exchanged roles: **reverse ON**.
+4. Its current flows into the base of $Q_2$: $Q_2$ is **ON**. The output is low, as in a NOT gate ✓.
+5. Option **(C)**.
 
 ### Why not the others
-- **(A)** that is for a low input. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** is the state for a **low** input: then the current goes through the emitter, and $Q_2$ is off. This is the main trap.
+- **(B)** contradicts itself: if $Q_1$ sends its current to $Q_2$, this one must conduct.
+- **(D)** $Q_2$ has a normal position, never reverse.
 
 ```remember
-**TTL input high: Q₁ reverse, Q₂ on. Low: Q₁ on, Q₂ off.**
+TTL: input high → current to the right → output **low**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52064,17 +54215,29 @@ be the possible cause of this error?
 ', '**Answer: (C) The connection from the counter to DAC is not proper.**
 
 ### The idea
-Write what is seen in bits beside what should be: 6 = 110 shows as 011 = 3. The bits are in **reverse order**.
+The student sees 7, 3, 5, 1, 6, 2, 4, 0 instead of 7, 6, 5, 4, 3, 2, 1, 0. Decimal numbers do not tell much. Write them in **binary**, because that is what runs in the wires.
 
-### This question
-Wires swapped, highest with lowest. Option **(C)**.
+### This question, step by step
+| Expected | binary | seen | binary |
+|---|---|---|---|
+| 6 | 110 | 3 | 011 |
+| 5 | 101 | 5 | 101 |
+| 4 | 100 | 1 | 001 |
+| 3 | 011 | 6 | 110 |
+| 1 | 001 | 4 | 100 |
+
+1. Each number is the right one, read **backwards**.
+2. So the highest and the lowest wire are exchanged. The middle one is right.
+3. The **connection** from the counter to the converter is wrong: option **(C)**.
 
 ### Why not the others
-- **(B)** then values would be missing; all 8 come. The great trap.
-- **(A)**, **(D)** steps of odd size.
+- **(B)** the counter is the main trap: the order looks wrong. But every number from 7 to 0 comes exactly once. A broken counter would not do this.
+- **(A)** and **(D)** wrong resistors would give wrong heights of the steps, not clean whole numbers in another order.
+
+5, 7, 2 and 0 are the same when read backwards. So these steps are at the right place. This is a good hint.
 
 ```remember
-**7, 5, 2, 0 look the same backwards: these stay right.**
+Digital fault: write it in **binary** and compare bit by bit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52086,17 +54249,29 @@ be the possible cause of this error?
 ', solution_md = '**Answer: (C) The connection from the counter to DAC is not proper.**
 
 ### The idea
-Write what is seen in bits beside what should be: 6 = 110 shows as 011 = 3. The bits are in **reverse order**.
+The student sees 7, 3, 5, 1, 6, 2, 4, 0 instead of 7, 6, 5, 4, 3, 2, 1, 0. Decimal numbers do not tell much. Write them in **binary**, because that is what runs in the wires.
 
-### This question
-Wires swapped, highest with lowest. Option **(C)**.
+### This question, step by step
+| Expected | binary | seen | binary |
+|---|---|---|---|
+| 6 | 110 | 3 | 011 |
+| 5 | 101 | 5 | 101 |
+| 4 | 100 | 1 | 001 |
+| 3 | 011 | 6 | 110 |
+| 1 | 001 | 4 | 100 |
+
+1. Each number is the right one, read **backwards**.
+2. So the highest and the lowest wire are exchanged. The middle one is right.
+3. The **connection** from the counter to the converter is wrong: option **(C)**.
 
 ### Why not the others
-- **(B)** then values would be missing; all 8 come. The great trap.
-- **(A)**, **(D)** steps of odd size.
+- **(B)** the counter is the main trap: the order looks wrong. But every number from 7 to 0 comes exactly once. A broken counter would not do this.
+- **(A)** and **(D)** wrong resistors would give wrong heights of the steps, not clean whole numbers in another order.
+
+5, 7, 2 and 0 are the same when read backwards. So these steps are at the right place. This is a good hint.
 
 ```remember
-**7, 5, 2, 0 look the same backwards: these stay right.**
+Digital fault: write it in **binary** and compare bit by bit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52794,20 +54969,26 @@ induced emf (in volts), for a two phase connection is approximately
 ', '**Answer: (C) 1617.**
 
 ### The idea
-Now only two phases share the coils: more turns each, but spread wider. And two phases stand 90° apart: line = **√2** × phase.
+The machine has 48 coils. They are now divided between **two** phases. For the voltage of a phase we need the number of turns and the two factors of the winding.
 
 ### This question, step by step
-1. 240 turns: 1332 V without factors
-2. 6 slots per group: $k_d = 0.903$; $k_p = 0.951$: 1143 V
-3. $\cdot\sqrt2 = 1617$. Option **(C)**.
+1. Slots per pole and phase: $\dfrac{48}{4\times2} = 6$. Slot angle: $\dfrac{180^\circ\times4}{48} = 15^\circ$.
+2. $k_d = \dfrac{\sin45^\circ}{6\sin7.5^\circ} = 0.903$. $k_p = \cos18^\circ = 0.951$.
+3. Double layer: 48 slots, 48 coils. $48\times10 = 480$ turns, for each phase 240.
+4. $E_{ph} = 4.44\times50\times240\times0.025\times0.903\times0.951 = 1144$ V.
+5. The two phases stand at 90°. Between the lines: $\sqrt2\times1144 = $ **1617 V**, option **(C)**.
+
+```watchout
+The wording of the connection is not clear in our copies of the paper. Only a two-phase connection leads to these numbers. Some answer lists give (A) 1143. That is the voltage of one **phase**, not line to line.
+```
 
 ### Why not the others
-- **(A) 1143** the phase. The great trap; with √3 it would be 1980.
-- **(B)** without factors.
-- **(D)** no.
+- **(A) 1143** stops at the phase voltage. This is the main trap.
+- **(D) 1791** is $\sqrt2\times1266$: the distribution factor was forgotten.
+- **(B) 1332** has no clear base.
 
 ```remember
-**90° apart: √2. 120° apart: √3.**
+Two phases: **√2** between the lines. Three phases: √3.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gate2006-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52817,20 +54998,26 @@ induced emf (in volts), for a two phase connection is approximately
 ', solution_md = '**Answer: (C) 1617.**
 
 ### The idea
-Now only two phases share the coils: more turns each, but spread wider. And two phases stand 90° apart: line = **√2** × phase.
+The machine has 48 coils. They are now divided between **two** phases. For the voltage of a phase we need the number of turns and the two factors of the winding.
 
 ### This question, step by step
-1. 240 turns: 1332 V without factors
-2. 6 slots per group: $k_d = 0.903$; $k_p = 0.951$: 1143 V
-3. $\cdot\sqrt2 = 1617$. Option **(C)**.
+1. Slots per pole and phase: $\dfrac{48}{4\times2} = 6$. Slot angle: $\dfrac{180^\circ\times4}{48} = 15^\circ$.
+2. $k_d = \dfrac{\sin45^\circ}{6\sin7.5^\circ} = 0.903$. $k_p = \cos18^\circ = 0.951$.
+3. Double layer: 48 slots, 48 coils. $48\times10 = 480$ turns, for each phase 240.
+4. $E_{ph} = 4.44\times50\times240\times0.025\times0.903\times0.951 = 1144$ V.
+5. The two phases stand at 90°. Between the lines: $\sqrt2\times1144 = $ **1617 V**, option **(C)**.
+
+```watchout
+The wording of the connection is not clear in our copies of the paper. Only a two-phase connection leads to these numbers. Some answer lists give (A) 1143. That is the voltage of one **phase**, not line to line.
+```
 
 ### Why not the others
-- **(A) 1143** the phase. The great trap; with √3 it would be 1980.
-- **(B)** without factors.
-- **(D)** no.
+- **(A) 1143** stops at the phase voltage. This is the main trap.
+- **(D) 1791** is $\sqrt2\times1266$: the distribution factor was forgotten.
+- **(B) 1332** has no clear base.
 
 ```remember
-**90° apart: √2. 120° apart: √3.**
+Two phases: **√2** between the lines. Three phases: √3.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gate2006-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52860,16 +55047,24 @@ component of phase emf (in volts), for a three phase star connection is
 ', '**Answer: (A) 0.**
 
 ### The idea
-For the fifth harmonic every angle counts fivefold. The coil is shortened by 36°, that is 180° for the fifth: both coil sides then see the same, and the voltages cancel.
+A coil has two sides. If it is a bit narrower than the pole pitch, the voltages of the two sides are no longer in step. For the fundamental the shift is 36°. For the 5th harmonic the same distance is $5\times36^\circ = 180^\circ$. The two sides then work exactly **against** each other.
 
-### This question
-$\cos(5\cdot18°) = \cos90° = 0$. Option **(A)**.
+```formula
+pitch factor for the harmonic n: $\displaystyle\cos\frac{n\beta}{2}$, with β = angle of shortening
+```
+
+### This question, step by step
+1. $n = 5$, $\beta = 36^\circ$: $\cos90^\circ = 0$.
+2. So the 5th harmonic vanishes completely: **0 V**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** values: the trap: to look for the flux of the fifth. It is not given and not needed.
+- **(B) 269**, **(C) 281** and **(D) 808** come from calculating with other factors. All this work is not needed. This is the main trap: starting a long calculation.
+- The question does not even tell how large the 5th harmonic of the flux is. So the answer can only be zero! Without this number no other value could be found.
+
+The rule behind: shorten the coil by $\dfrac{180^\circ}{n}$, and the harmonic n is gone. For the 7th it would be 25.7°. In practice one takes about 30°, between both. Then the 5th and the 7th are both small (0.26).
 
 ```remember
-**Shorten by $\dfrac{180°}{n}$ and the nth harmonic is gone:** 36° kills the 5th.
+Shortened by **1/n** of the pole pitch: harmonic n = 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52879,16 +55074,24 @@ component of phase emf (in volts), for a three phase star connection is
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-For the fifth harmonic every angle counts fivefold. The coil is shortened by 36°, that is 180° for the fifth: both coil sides then see the same, and the voltages cancel.
+A coil has two sides. If it is a bit narrower than the pole pitch, the voltages of the two sides are no longer in step. For the fundamental the shift is 36°. For the 5th harmonic the same distance is $5\times36^\circ = 180^\circ$. The two sides then work exactly **against** each other.
 
-### This question
-$\cos(5\cdot18°) = \cos90° = 0$. Option **(A)**.
+```formula
+pitch factor for the harmonic n: $\displaystyle\cos\frac{n\beta}{2}$, with β = angle of shortening
+```
+
+### This question, step by step
+1. $n = 5$, $\beta = 36^\circ$: $\cos90^\circ = 0$.
+2. So the 5th harmonic vanishes completely: **0 V**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** values: the trap: to look for the flux of the fifth. It is not given and not needed.
+- **(B) 269**, **(C) 281** and **(D) 808** come from calculating with other factors. All this work is not needed. This is the main trap: starting a long calculation.
+- The question does not even tell how large the 5th harmonic of the flux is. So the answer can only be zero! Without this number no other value could be found.
+
+The rule behind: shorten the coil by $\dfrac{180^\circ}{n}$, and the harmonic n is gone. For the 7th it would be 25.7°. In practice one takes about 30°, between both. Then the 5th and the 7th are both small (0.26).
 
 ```remember
-**Shorten by $\dfrac{180°}{n}$ and the nth harmonic is gone:** 36° kills the 5th.
+Shortened by **1/n** of the pole pitch: harmonic n = 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52920,17 +55123,34 @@ frequency is 50 Hz. The initial accelerating power (in pu) will be
 ', '**Answer: (C) 0.56.**
 
 ### The idea
-A heavy rotor cannot jump: in the first moment the angle is still 30°. Only the network has changed.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
 
-### This question
-$1.1\cdot0.8\cdot\sin30° = 0.44$; $1-0.44 = 0.56$. Option **(C)**.
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The question only asks for the accelerating power in the first moment. The angle is still 30°.
+
+### This question, step by step
+1. During the fault: $P_e = E\,V\,Y\sin\delta = 1.1\times1\times0.8\times\sin30^\circ$.
+2. $= 0.88\times0.5 = 0.44$ pu.
+3. $P_a = 1.0 - 0.44 = $ **0.56 pu**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.6** forgets the 1.1. The great trap.
-- **(A)** no output at all. **(D)** no.
+- **(A) 1.0** thinks that a three-phase fault stops all power. This is the main trap. It is true for a fault at the terminals of the generator. But here it lies in the middle of **one** of two lines. Over the other line some power still flows.
+- **(B) 0.6** uses 1.0 instead of 1.1 for the inner voltage: $1 - 0.4$.
+- **(D) 0.4** is this output itself.
+
+"Transfer admittance" is just $\dfrac1X$ between the two voltages. 0.8 pu means X = 1.25 pu during the fault.
+
+What was it before? $1.0 = 1.1\,Y\sin30^\circ$, so $Y = 1.82$. The fault has cut it to less than a half.
+
+The next question of the pair asks for the acceleration: $\dfrac{180\times50}{5}\times0.56 = 1008$ degrees per s².
 
 ```remember
-**Surplus = turbine − what still goes out.**
+At the first moment: **old angle**, new admittance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q74', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -52942,17 +55162,34 @@ frequency is 50 Hz. The initial accelerating power (in pu) will be
 ', solution_md = '**Answer: (C) 0.56.**
 
 ### The idea
-A heavy rotor cannot jump: in the first moment the angle is still 30°. Only the network has changed.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
 
-### This question
-$1.1\cdot0.8\cdot\sin30° = 0.44$; $1-0.44 = 0.56$. Option **(C)**.
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The question only asks for the accelerating power in the first moment. The angle is still 30°.
+
+### This question, step by step
+1. During the fault: $P_e = E\,V\,Y\sin\delta = 1.1\times1\times0.8\times\sin30^\circ$.
+2. $= 0.88\times0.5 = 0.44$ pu.
+3. $P_a = 1.0 - 0.44 = $ **0.56 pu**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.6** forgets the 1.1. The great trap.
-- **(A)** no output at all. **(D)** no.
+- **(A) 1.0** thinks that a three-phase fault stops all power. This is the main trap. It is true for a fault at the terminals of the generator. But here it lies in the middle of **one** of two lines. Over the other line some power still flows.
+- **(B) 0.6** uses 1.0 instead of 1.1 for the inner voltage: $1 - 0.4$.
+- **(D) 0.4** is this output itself.
+
+"Transfer admittance" is just $\dfrac1X$ between the two voltages. 0.8 pu means X = 1.25 pu during the fault.
+
+What was it before? $1.0 = 1.1\,Y\sin30^\circ$, so $Y = 1.82$. The fault has cut it to less than a half.
+
+The next question of the pair asks for the acceleration: $\dfrac{180\times50}{5}\times0.56 = 1008$ degrees per s².
 
 ```remember
-**Surplus = turbine − what still goes out.**
+At the first moment: **old angle**, new admittance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -52982,17 +55219,38 @@ the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/
 ', '**Answer: (B) 1800X, 0.056.**
 
 ### The idea
-Swing equation: the surplus turns the heavy rotor faster. In degrees the factor is $\dfrac{180f}{H}$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
 
-### This question
-$\dfrac{180\cdot50}{5} = 1800$; $M = \dfrac{500}{9000} = 0.056$. Option **(B)**.
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The question gives the accelerating power as X and wants the acceleration, and also the constant M.
+
+### This question, step by step
+1. Acceleration: $\dfrac{180\times50}{5}X = $ **1800 X** degrees/s².
+2. $M = \dfrac{\text{stored energy}}{180\,f} = \dfrac{100\times5}{180\times50} = \dfrac{500}{9000} = $ **0.056**.
+3. Option **(B)**.
+
+### Check
+Together: $\alpha = \dfrac{P_a}{M} = \dfrac{100X}{0.0556} = 1800X$ ✓. So both answers belong together.
+
+```watchout
+The answer list in our copy of the paper says (C). But there the acceleration stands upside down: X/1800. A larger push must give a larger acceleration, and 1800 X is right. We keep (B).
+```
 
 ### Why not the others
-- **(A)** in radians. The great trap: *elect deg*.
-- **(C)** upside down. **(D)** no.
+- **(C)** is therefore the main trap.
+- **(A)** and **(D)** contain 31.4 and 18. These belong to radians: $\dfrac{\pi f}{H} = 31.4$. The unit in the question is **degrees**.
+
+With radians: $31.4X$ rad/s², and $31.4\times57.3 = 1800$ ✓.
+
+So 1 pu of push would turn the rotor by $\frac12\times1800\times0.1^2 = 9$ degrees in the first 0.1 seconds.
 
 ```remember
-**Degrees: 180f. Radians: πf.**
+Degrees: **180 f / H**. Radians: π f / H.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q75', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53002,17 +55260,38 @@ the initial acceleration in elect deg/sec², and the inertia constant in MJ-sec/
 ', solution_md = '**Answer: (B) 1800X, 0.056.**
 
 ### The idea
-Swing equation: the surplus turns the heavy rotor faster. In degrees the factor is $\dfrac{180f}{H}$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
 
-### This question
-$\dfrac{180\cdot50}{5} = 1800$; $M = \dfrac{500}{9000} = 0.056$. Option **(B)**.
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The question gives the accelerating power as X and wants the acceleration, and also the constant M.
+
+### This question, step by step
+1. Acceleration: $\dfrac{180\times50}{5}X = $ **1800 X** degrees/s².
+2. $M = \dfrac{\text{stored energy}}{180\,f} = \dfrac{100\times5}{180\times50} = \dfrac{500}{9000} = $ **0.056**.
+3. Option **(B)**.
+
+### Check
+Together: $\alpha = \dfrac{P_a}{M} = \dfrac{100X}{0.0556} = 1800X$ ✓. So both answers belong together.
+
+```watchout
+The answer list in our copy of the paper says (C). But there the acceleration stands upside down: X/1800. A larger push must give a larger acceleration, and 1800 X is right. We keep (B).
+```
 
 ### Why not the others
-- **(A)** in radians. The great trap: *elect deg*.
-- **(C)** upside down. **(D)** no.
+- **(C)** is therefore the main trap.
+- **(A)** and **(D)** contain 31.4 and 18. These belong to radians: $\dfrac{\pi f}{H} = 31.4$. The unit in the question is **degrees**.
+
+With radians: $31.4X$ rad/s², and $31.4\times57.3 = 1800$ ✓.
+
+So 1 pu of push would turn the rotor by $\frac12\times1800\times0.1^2 = 9$ degrees in the first 0.1 seconds.
 
 ```remember
-**Degrees: 180f. Radians: πf.**
+Degrees: **180 f / H**. Radians: π f / H.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53043,17 +55322,25 @@ its roll off respectively are
 ', '**Answer: (A) $1/(1 + RCs)$, −20 dB/decade.**
 
 ### The idea
-Output at the capacitor: slow voltages it follows, fast ones it swallows: low pass. One storage element: one pole: −20 dB per decade.
+Before a signal is sampled, all too high frequencies must be removed. Otherwise they come back as wrong low ones (**aliasing**). So a **low-pass** filter is needed. The capacitor does this: for high frequencies it is nearly a short circuit, and its voltage becomes small.
 
-### This question
-$\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
+### This question, step by step
+1. Voltage divider, output at the capacitor: $\dfrac{1/sC}{R + 1/sC} = \dfrac{1}{1 + RCs}$.
+2. One pole: above the corner frequency the gain falls by **20 dB per decade**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C) −40** would need two capacitors. The great trap.
-- **(D)** output at the resistor: high pass. **(B)** no fraction: would grow.
+- **(D)** $\dfrac{RCs}{1 + RCs}$ is the voltage at the **resistor**: a high-pass. This is the main trap. It lets through just what should be removed.
+- **(C)** has the right function, but −40 dB per decade needs two poles.
+- **(B)** $1 + RCs$ would amplify the high frequencies.
+
+### Check
+Test at the two ends: s = 0 must give 1 (low frequencies pass), s → ∞ must give 0. Only (A) and (C) do. Then count the poles ✓.
+
+The values, 1 Ω and 1 F, give the corner at 1 rad/s. The data about the converter are for the second part of this linked question.
 
 ```remember
-**Poles × 20 dB/decade.** Anti-aliasing: take off the high tones **before** sampling.
+Output at **C**: low-pass. One pole: −20 dB per decade.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q78', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53064,17 +55351,25 @@ its roll off respectively are
 ', solution_md = '**Answer: (A) $1/(1 + RCs)$, −20 dB/decade.**
 
 ### The idea
-Output at the capacitor: slow voltages it follows, fast ones it swallows: low pass. One storage element: one pole: −20 dB per decade.
+Before a signal is sampled, all too high frequencies must be removed. Otherwise they come back as wrong low ones (**aliasing**). So a **low-pass** filter is needed. The capacitor does this: for high frequencies it is nearly a short circuit, and its voltage becomes small.
 
-### This question
-$\dfrac{1/sC}{R+1/sC} = \dfrac{1}{1+RCs}$. Option **(A)**.
+### This question, step by step
+1. Voltage divider, output at the capacitor: $\dfrac{1/sC}{R + 1/sC} = \dfrac{1}{1 + RCs}$.
+2. One pole: above the corner frequency the gain falls by **20 dB per decade**.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C) −40** would need two capacitors. The great trap.
-- **(D)** output at the resistor: high pass. **(B)** no fraction: would grow.
+- **(D)** $\dfrac{RCs}{1 + RCs}$ is the voltage at the **resistor**: a high-pass. This is the main trap. It lets through just what should be removed.
+- **(C)** has the right function, but −40 dB per decade needs two poles.
+- **(B)** $1 + RCs$ would amplify the high frequencies.
+
+### Check
+Test at the two ends: s = 0 must give 1 (low frequencies pass), s → ∞ must give 0. Only (A) and (C) do. Then count the poles ✓.
+
+The values, 1 Ω and 1 F, give the corner at 1 rad/s. The data about the converter are for the second part of this linked question.
 
 ```remember
-**Poles × 20 dB/decade.** Anti-aliasing: take off the high tones **before** sampling.
+Output at **C**: low-pass. One pole: −20 dB per decade.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53105,17 +55400,28 @@ corner) at the filter output at which the filter attenuation just exceeds the SN
 ', '**Answer: (B) 50 dB, 2.5 decades.**
 
 ### The idea
-Each bit gives about 6 dB. A simple RC falls 20 dB per decade.
+A converter with N bits can only give steps. The rounding error is like a small noise. With each additional bit the steps are halved, so the noise falls by 6 dB.
 
-### This question
-$6.02\cdot8+1.76 = 50$ dB; $\dfrac{50}{20} = 2.5$. Option **(B)**.
+```formula
+signal to noise (full sine) $= 6.02N + 1.76$ dB
+```
+
+The filter in front must weaken the unwanted high frequencies so much that they disappear in this noise.
+
+### This question, step by step
+1. $N = 8$: $48.2 + 1.8 = 49.9 \approx $ **50 dB**.
+2. The RC filter has one pole: 20 dB for each decade.
+3. $\dfrac{50}{20} = $ **2.5 decades**.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** 2 decades only give 40. The great trap.
-- **(C)**, **(D)** ten bits.
+- **(D)** and **(C)** have 60 dB. This would be a 10-bit converter.
+- **(A)** 2 decades give only 40 dB. This is the main trap, rounding down. But the attenuation must **exceed** 50 dB.
+
+What does 2.5 decades mean? A factor of $10^{2.5} = 316$. So if signals up to 1 kHz are wanted, everything is surely removed only above 316 kHz. The sampling would have to be very fast. That is why in practice filters of higher order are used. With 4 poles 0.6 decades would be enough.
 
 ```remember
-**6N + 2 dB.**
+One bit = **6 dB**. One pole = **20 dB per decade**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q79', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53126,17 +55432,28 @@ corner) at the filter output at which the filter attenuation just exceeds the SN
 ', solution_md = '**Answer: (B) 50 dB, 2.5 decades.**
 
 ### The idea
-Each bit gives about 6 dB. A simple RC falls 20 dB per decade.
+A converter with N bits can only give steps. The rounding error is like a small noise. With each additional bit the steps are halved, so the noise falls by 6 dB.
 
-### This question
-$6.02\cdot8+1.76 = 50$ dB; $\dfrac{50}{20} = 2.5$. Option **(B)**.
+```formula
+signal to noise (full sine) $= 6.02N + 1.76$ dB
+```
+
+The filter in front must weaken the unwanted high frequencies so much that they disappear in this noise.
+
+### This question, step by step
+1. $N = 8$: $48.2 + 1.8 = 49.9 \approx $ **50 dB**.
+2. The RC filter has one pole: 20 dB for each decade.
+3. $\dfrac{50}{20} = $ **2.5 decades**.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** 2 decades only give 40. The great trap.
-- **(C)**, **(D)** ten bits.
+- **(D)** and **(C)** have 60 dB. This would be a 10-bit converter.
+- **(A)** 2 decades give only 40 dB. This is the main trap, rounding down. But the attenuation must **exceed** 50 dB.
+
+What does 2.5 decades mean? A factor of $10^{2.5} = 316$. So if signals up to 1 kHz are wanted, everything is surely removed only above 316 kHz. The sampling would have to be very fast. That is why in practice filters of higher order are used. With 4 poles 0.6 decades would be enough.
 
 ```remember
-**6N + 2 dB.**
+One bit = **6 dB**. One pole = **20 dB per decade**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -53483,17 +55800,34 @@ which the SCR M should be ON is
 ', '**Answer: (B) 140.**
 
 ### The idea
-Before M can be turned off again, the capacitor must have turned over: half a swing.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+When M is fired, the capacitor begins to swing round. Only when it is completely turned, it is ready for the next switching off. If M is switched off too early, the capacitor is not ready, and the next commutation fails. So M must be on at least for this time.
+
+### This question, step by step
+1. It is half of a full swing: $\pi\sqrt{LC}$.
+2. $\sqrt{2\times10^{-3}\times1\times10^{-6}} = \sqrt{2\times10^{-9}} = 44.7$ µs.
+3. $\pi\times44.7 = $ **140 µs**, option **(B)**.
 
 ### Why not the others
-- **(A) 280** a full swing. The great trap.
-- **(C)** a quarter. **(D)** no.
+- **(A) 280** is the full swing, $2\pi\sqrt{LC}$. This is the main trap. After a full swing the capacitor would be back where it was. The diode in the circuit stops it at the half.
+- **(C) 70** is a quarter: then the capacitor is just empty.
+- **(D) 0** forgets the preparation.
+
+At 1 kHz the period is 1000 µs. So the duty ratio cannot be smaller than 0.14. The motor always gets at least 14% of the voltage. That is a disadvantage of this circuit. A transistor does not have it.
+
+The load current does not matter here.
 
 ```remember
-**Smallest on-time: π√(LC).** So the lowest duty is not zero.
+Shortest on time: **half a swing**, π√(LC).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q84', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -53506,17 +55840,34 @@ which the SCR M should be ON is
 ', solution_md = '**Answer: (B) 140.**
 
 ### The idea
-Before M can be turned off again, the capacitor must have turned over: half a swing.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$\pi\sqrt{2\cdot10^{-3}\cdot10^{-6}} = 140\ \mu$s. Option **(B)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+When M is fired, the capacitor begins to swing round. Only when it is completely turned, it is ready for the next switching off. If M is switched off too early, the capacitor is not ready, and the next commutation fails. So M must be on at least for this time.
+
+### This question, step by step
+1. It is half of a full swing: $\pi\sqrt{LC}$.
+2. $\sqrt{2\times10^{-3}\times1\times10^{-6}} = \sqrt{2\times10^{-9}} = 44.7$ µs.
+3. $\pi\times44.7 = $ **140 µs**, option **(B)**.
 
 ### Why not the others
-- **(A) 280** a full swing. The great trap.
-- **(C)** a quarter. **(D)** no.
+- **(A) 280** is the full swing, $2\pi\sqrt{LC}$. This is the main trap. After a full swing the capacitor would be back where it was. The diode in the circuit stops it at the half.
+- **(C) 70** is a quarter: then the capacitor is just empty.
+- **(D) 0** forgets the preparation.
+
+At 1 kHz the period is 1000 µs. So the duty ratio cannot be smaller than 0.14. The motor always gets at least 14% of the voltage. That is a disadvantage of this circuit. A transistor does not have it.
+
+The load current does not matter here.
 
 ```remember
-**Smallest on-time: π√(LC).** So the lowest duty is not zero.
+Shortest on time: **half a swing**, π√(LC).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -54202,16 +56553,26 @@ tripping is
 ', '**Answer: (C) 0.67.**
 
 ### The idea
-At the turning point the rotor stands still for a moment (against the field). It swings back only if the line pulls at least as strongly as the turbine pushes.
+The rotor swings to and fro like a pendulum. At the outermost point, 130°, it stands still for a moment (compared with the network). Just then a line is lost. Now it depends on the **force** at this point: does it pull back or push further out?
 
-### This question
-$\dfrac{\sin130°}{0.1+x} \ge 1$: $x \le 0.766-0.1 = 0.67$. Option **(C)**.
+### This question, step by step
+1. The rotor comes back only if the electrical power is at least as large as the push: $P_e \ge P_m = 1$.
+2. With one line: $P_e = \dfrac{1\times1}{0.1 + x}\sin130^\circ$.
+3. $\sin130^\circ = \sin50^\circ = 0.766$.
+4. $\dfrac{0.766}{0.1 + x} \ge 1$, so $x \le 0.766 - 0.1 = $ **0.67 pu**, option **(C)**.
 
 ### Why not the others
-0.766 (forgets the 0.1) would be the great trap; **(B)** lies near it. **(A)**, **(D)** no.
+- **(A) 0.87** adds the 0.1 instead of subtracting it. This is the main trap.
+- **(B) 0.74** and **(D) 0.54** use another angle, or cosine: $\cos50^\circ = 0.643$ gives 0.54.
+
+Why is no equal-area calculation needed? Because the speed is zero at this moment. There is no gained energy that must be braked. Only the direction of the force counts.
+
+A picture: a swing at its highest point. If somebody now changes the rope, it does not matter how fast it was before.
+
+If the line had tripped in the middle of the swing, at full speed, it would be much more dangerous.
 
 ```remember
-**At the peak only the balance of forces counts, no area needed.**
+Speed zero: only compare **P_e with P_m** at this angle.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54226,16 +56587,26 @@ tripping is
 ', solution_md = '**Answer: (C) 0.67.**
 
 ### The idea
-At the turning point the rotor stands still for a moment (against the field). It swings back only if the line pulls at least as strongly as the turbine pushes.
+The rotor swings to and fro like a pendulum. At the outermost point, 130°, it stands still for a moment (compared with the network). Just then a line is lost. Now it depends on the **force** at this point: does it pull back or push further out?
 
-### This question
-$\dfrac{\sin130°}{0.1+x} \ge 1$: $x \le 0.766-0.1 = 0.67$. Option **(C)**.
+### This question, step by step
+1. The rotor comes back only if the electrical power is at least as large as the push: $P_e \ge P_m = 1$.
+2. With one line: $P_e = \dfrac{1\times1}{0.1 + x}\sin130^\circ$.
+3. $\sin130^\circ = \sin50^\circ = 0.766$.
+4. $\dfrac{0.766}{0.1 + x} \ge 1$, so $x \le 0.766 - 0.1 = $ **0.67 pu**, option **(C)**.
 
 ### Why not the others
-0.766 (forgets the 0.1) would be the great trap; **(B)** lies near it. **(A)**, **(D)** no.
+- **(A) 0.87** adds the 0.1 instead of subtracting it. This is the main trap.
+- **(B) 0.74** and **(D) 0.54** use another angle, or cosine: $\cos50^\circ = 0.643$ gives 0.54.
+
+Why is no equal-area calculation needed? Because the speed is zero at this moment. There is no gained energy that must be braked. Only the direction of the force counts.
+
+A picture: a swing at its highest point. If somebody now changes the rope, it does not matter how fast it was before.
+
+If the line had tripped in the middle of the swing, at full speed, it would be much more dangerous.
 
 ```remember
-**At the peak only the balance of forces counts, no area needed.**
+Speed zero: only compare **P_e with P_m** at this angle.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -54555,18 +56926,25 @@ $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes asymptotic to the line
 ', '**Answer: (B) $x = -3/4$.**
 
 ### The idea
-With one integrator the curve comes from far below. But not straight under the origin: a little to the left. How far? That is the real part for ω → 0.
+A system with one integrator starts at infinity, straight down. But not along the imaginary axis itself. It comes along a vertical line **beside** it. This line is wanted.
 
 ### This question, step by step
-1. For small $s$: $\dfrac{1}{(1+s)(2+s)}\approx\dfrac12\left(1-\dfrac32s\right)$
-2. Divided by $s$: $\dfrac1{2s}-\dfrac34$. Option **(B)**.
+1. For small s: $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{2 + 3s + \ldots} \approx \dfrac12\left(1 - \dfrac32s\right)$.
+2. Divide by s: $G \approx \dfrac{1}{2s} - \dfrac34$.
+3. With $s = j\omega$ the first part is purely imaginary. The real part is $-\dfrac34$.
+4. The line is **x = −3/4**, option **(B)**.
 
 ### Why not the others
-- **(A) x = 0** neglects the other poles. The great trap.
-- **(C)**, **(D)** sloping lines: no.
+- **(A)** x = 0 is the main trap: "angle −90°, so along the axis". The direction is right, but the line is shifted.
+- **(C)** contains $\frac16$. That is the point where the plot crosses the real axis (at $\omega = \sqrt2$).
+- **(D)** is an inclined line. For ω → 0 the direction is vertical.
+
+There is a short formula: for $\dfrac{K}{s(1 + sT_1)(1 + sT_2)}$ the line is at $-K(T_1 + T_2)$. Here $K = \frac12$, $T_1 = 1$, $T_2 = \frac12$: $-\frac12\times1.5 = -0.75$ ✓.
+
+The more the time constants, the further left the start.
 
 ```remember
-**Asymptote = −K × (sum of time constants):** $-\dfrac12\left(1+\dfrac12\right) = -\dfrac34$.
+Type 1: vertical line at **−K × (sum of the time constants)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -54575,18 +56953,25 @@ $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes asymptotic to the line
 ', solution_md = '**Answer: (B) $x = -3/4$.**
 
 ### The idea
-With one integrator the curve comes from far below. But not straight under the origin: a little to the left. How far? That is the real part for ω → 0.
+A system with one integrator starts at infinity, straight down. But not along the imaginary axis itself. It comes along a vertical line **beside** it. This line is wanted.
 
 ### This question, step by step
-1. For small $s$: $\dfrac{1}{(1+s)(2+s)}\approx\dfrac12\left(1-\dfrac32s\right)$
-2. Divided by $s$: $\dfrac1{2s}-\dfrac34$. Option **(B)**.
+1. For small s: $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{2 + 3s + \ldots} \approx \dfrac12\left(1 - \dfrac32s\right)$.
+2. Divide by s: $G \approx \dfrac{1}{2s} - \dfrac34$.
+3. With $s = j\omega$ the first part is purely imaginary. The real part is $-\dfrac34$.
+4. The line is **x = −3/4**, option **(B)**.
 
 ### Why not the others
-- **(A) x = 0** neglects the other poles. The great trap.
-- **(C)**, **(D)** sloping lines: no.
+- **(A)** x = 0 is the main trap: "angle −90°, so along the axis". The direction is right, but the line is shifted.
+- **(C)** contains $\frac16$. That is the point where the plot crosses the real axis (at $\omega = \sqrt2$).
+- **(D)** is an inclined line. For ω → 0 the direction is vertical.
+
+There is a short formula: for $\dfrac{K}{s(1 + sT_1)(1 + sT_2)}$ the line is at $-K(T_1 + T_2)$. Here $K = \frac12$, $T_1 = 1$, $T_2 = \frac12$: $-\frac12\times1.5 = -0.75$ ✓.
+
+The more the time constants, the further left the start.
 
 ```remember
-**Asymptote = −K × (sum of time constants):** $-\dfrac12\left(1+\dfrac12\right) = -\dfrac34$.
+Type 1: vertical line at **−K × (sum of the time constants)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -55158,17 +57543,28 @@ synchronous reactance is
 ', '**Answer: (C) 0.666.**
 
 ### The idea
-Short-circuit ratio = field for rated voltage ÷ field for rated current. Its inverse is the saturated reactance in p.u.
+The **short-circuit ratio** compares two field currents:
 
-### This question
-$\dfrac{15}{10} = 1.5$; $\dfrac1{1.5} = 0.666$. Option **(C)**.
+```formula
+$$SCR = \frac{\text{field current for rated voltage, open}}{\text{field current for rated current, short-circuited}},\qquad X_s\,(\text{pu}) = \frac{1}{SCR}$$
+```
+
+### This question, step by step
+1. $SCR = \dfrac{15}{10} = 1.5$.
+2. $X_s = \dfrac{1}{1.5} = $ **0.666 pu**, option **(C)**.
+
+Why is it the reciprocal? At 15 A field: open-circuit voltage 1 pu, short-circuit current 1.5 pu. The ratio of voltage and current is $\dfrac{1}{1.5}$. So it is the usual rule $Z_s = \dfrac{V_{oc}}{I_{sc}}$, only in per unit.
 
 ### Why not the others
-- **(B) 1.5** the ratio itself. The great trap.
-- **(A)**, **(D)** add √3.
+- **(B) 1.5** is the SCR. This is the main trap.
+- **(D) 0.577** is $\dfrac{1}{\sqrt3}$ and **(A) 1.731** is about √3. They catch those who look for a √3. In per unit there is none.
+
+The kVA and the 415 V are not needed, except for ohms: $0.666\times\dfrac{415^2}{100\,000} = 1.15$ Ω.
+
+What does the SCR tell? A large SCR means a small reactance: a stiff machine with a large air gap, stable, but heavy and dear. Hydro machines have about 1 to 1.5, turbo machines about 0.5 to 0.6.
 
 ```remember
-**X (pu, saturated) = 1 ÷ SCR.** No voltage or kVA needed.
+$X_s = \dfrac{1}{SCR}$ in per unit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -55178,17 +57574,28 @@ synchronous reactance is
 ', solution_md = '**Answer: (C) 0.666.**
 
 ### The idea
-Short-circuit ratio = field for rated voltage ÷ field for rated current. Its inverse is the saturated reactance in p.u.
+The **short-circuit ratio** compares two field currents:
 
-### This question
-$\dfrac{15}{10} = 1.5$; $\dfrac1{1.5} = 0.666$. Option **(C)**.
+```formula
+$$SCR = \frac{\text{field current for rated voltage, open}}{\text{field current for rated current, short-circuited}},\qquad X_s\,(\text{pu}) = \frac{1}{SCR}$$
+```
+
+### This question, step by step
+1. $SCR = \dfrac{15}{10} = 1.5$.
+2. $X_s = \dfrac{1}{1.5} = $ **0.666 pu**, option **(C)**.
+
+Why is it the reciprocal? At 15 A field: open-circuit voltage 1 pu, short-circuit current 1.5 pu. The ratio of voltage and current is $\dfrac{1}{1.5}$. So it is the usual rule $Z_s = \dfrac{V_{oc}}{I_{sc}}$, only in per unit.
 
 ### Why not the others
-- **(B) 1.5** the ratio itself. The great trap.
-- **(A)**, **(D)** add √3.
+- **(B) 1.5** is the SCR. This is the main trap.
+- **(D) 0.577** is $\dfrac{1}{\sqrt3}$ and **(A) 1.731** is about √3. They catch those who look for a √3. In per unit there is none.
+
+The kVA and the 415 V are not needed, except for ohms: $0.666\times\dfrac{415^2}{100\,000} = 1.15$ Ω.
+
+What does the SCR tell? A large SCR means a small reactance: a stiff machine with a large air gap, stable, but heavy and dear. Hydro machines have about 1 to 1.5, turbo machines about 0.5 to 0.6.
 
 ```remember
-**X (pu, saturated) = 1 ÷ SCR.** No voltage or kVA needed.
+$X_s = \dfrac{1}{SCR}$ in per unit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -55217,17 +57624,31 @@ motor is
 ', '**Answer: (B) $6^\circ$.**
 
 ### The idea
-Three stacks, each turned by a third of a tooth pitch. One pulse moves on by this third.
+In a **multi-stack** motor several small motors sit one behind the other on the same shaft. Each has the same number of teeth in stator and rotor. But the stacks are shifted against each other by a part of a tooth. When the next stack is switched on, the shaft turns by just this part.
 
-### This question
-Pitch $\dfrac{360}{20} = 18°$; ÷ 3: 6°. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{teeth}\times\text{stacks}}$
+```
+
+### This question, step by step
+1. Tooth pitch: $\dfrac{360^\circ}{20} = 18^\circ$.
+2. Three stacks: $\dfrac{18^\circ}{3} = $ **6°**, option **(B)**.
 
 ### Why not the others
-- **(D) 18** the whole pitch. The great trap.
-- **(A)**, **(C)** half steps.
+- **(D) 18** is the tooth pitch. This is the main trap, the last step is missing.
+- **(C) 9** divides by 2.
+- **(A) 3** divides by 6.
+
+Number of steps for one turn: $\dfrac{360}{6} = 60$.
+
+Compare with the **single-stack** motor: there stator and rotor must have different numbers of teeth, and the step is also $\dfrac{360^\circ}{m\,N_r}$. So one and the same formula: phases × rotor teeth. Only the reason is different.
+
+"Variable reluctance": plain iron teeth, no magnet. Without current the shaft can be turned freely.
+
+To get smaller steps: more teeth or more stacks.
 
 ```remember
-**Multi-stack: 360° ÷ (stacks × teeth).**
+Tooth pitch ÷ **number of stacks**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2007-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -55236,17 +57657,31 @@ motor is
 ', solution_md = '**Answer: (B) $6^\circ$.**
 
 ### The idea
-Three stacks, each turned by a third of a tooth pitch. One pulse moves on by this third.
+In a **multi-stack** motor several small motors sit one behind the other on the same shaft. Each has the same number of teeth in stator and rotor. But the stacks are shifted against each other by a part of a tooth. When the next stack is switched on, the shaft turns by just this part.
 
-### This question
-Pitch $\dfrac{360}{20} = 18°$; ÷ 3: 6°. Option **(B)**.
+```formula
+step angle $= \dfrac{360^\circ}{\text{teeth}\times\text{stacks}}$
+```
+
+### This question, step by step
+1. Tooth pitch: $\dfrac{360^\circ}{20} = 18^\circ$.
+2. Three stacks: $\dfrac{18^\circ}{3} = $ **6°**, option **(B)**.
 
 ### Why not the others
-- **(D) 18** the whole pitch. The great trap.
-- **(A)**, **(C)** half steps.
+- **(D) 18** is the tooth pitch. This is the main trap, the last step is missing.
+- **(C) 9** divides by 2.
+- **(A) 3** divides by 6.
+
+Number of steps for one turn: $\dfrac{360}{6} = 60$.
+
+Compare with the **single-stack** motor: there stator and rotor must have different numbers of teeth, and the step is also $\dfrac{360^\circ}{m\,N_r}$. So one and the same formula: phases × rotor teeth. Only the reason is different.
+
+"Variable reluctance": plain iron teeth, no magnet. Without current the shaft can be turned freely.
+
+To get smaller steps: more teeth or more stacks.
 
 ```remember
-**Multi-stack: 360° ÷ (stacks × teeth).**
+Tooth pitch ÷ **number of stacks**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2007-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56452,22 +58887,31 @@ voltage and rated frequency. Neglect the stator resistance and rotational losses
 ', '**Answer: (D) 26.79%.**
 
 ### The idea
-Without stator resistance the torque depends only on how slip stands to the slip at the peak.
+If the stator resistance is neglected, the whole torque curve follows from two values, its peak and the slip of the peak:
 
 ```formula
-$$\frac{T}{T_{max}} = \frac{2}{\frac{s}{s_m}+\frac{s_m}{s}}$$
+$$\frac{T}{T_{max}} = \frac{2}{\dfrac{s}{s_m} + \dfrac{s_m}{s}}$$
 ```
 
+At the start the slip is 1. The two torques are given: 150% and 300%. Their ratio is one half.
+
 ### This question, step by step
-1. Start: $s = 1$, ratio $\dfrac{150}{300} = \dfrac12$
-2. $\dfrac1{s_m}+s_m = 4$
-3. $s_m = 2-\sqrt3 = 0.268$. Option **(D)**.
+1. $\dfrac{T_{start}}{T_{max}} = \dfrac{150}{300} = 0.5 = \dfrac{2}{\dfrac{1}{s_m} + s_m}$.
+2. $\dfrac{1}{s_m} + s_m = 4$, so $s_m^2 - 4s_m + 1 = 0$.
+3. $s_m = 2 - \sqrt3 = 0.268$. (The other solution is 3.73, not possible for a normal motor.)
+4. **26.79%**, option **(D)**.
 
 ### Why not the others
-**(A)** about half. **(B)**, **(C)** no. Trap: the second root 3.73 lies above 1.
+- **(A)**, **(B)**, **(C)** are smaller. Test (A): $\dfrac{1}{0.135} + 0.135 = 7.5$, ratio 0.27. Not 0.5.
+- A common mistake is to put the rated torque into this equation. Then the rated slip would be needed. But it is not known. This is the main trap.
+
+### Check
+$\dfrac{1}{0.268} + 0.268 = 3.732 + 0.268 = 4$ ✓. The two solutions are always reciprocal to each other.
+
+What about the rated slip? $\dfrac{T_{rated}}{T_{max}} = \dfrac13$: $\dfrac{s_m}{s} + \dfrac{s}{s_m} = 6$, so $\dfrac{s}{s_m} = 0.17$ and $s = 4.6\%$. A reasonable value.
 
 ```remember
-**Kloss''s formula: needs only ratios.** Check: 3.73 + 0.27 = 4 ✓.
+Start: s = 1. Then a **quadratic** equation, take the root below 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56476,22 +58920,31 @@ voltage and rated frequency. Neglect the stator resistance and rotational losses
 ', solution_md = '**Answer: (D) 26.79%.**
 
 ### The idea
-Without stator resistance the torque depends only on how slip stands to the slip at the peak.
+If the stator resistance is neglected, the whole torque curve follows from two values, its peak and the slip of the peak:
 
 ```formula
-$$\frac{T}{T_{max}} = \frac{2}{\frac{s}{s_m}+\frac{s_m}{s}}$$
+$$\frac{T}{T_{max}} = \frac{2}{\dfrac{s}{s_m} + \dfrac{s_m}{s}}$$
 ```
 
+At the start the slip is 1. The two torques are given: 150% and 300%. Their ratio is one half.
+
 ### This question, step by step
-1. Start: $s = 1$, ratio $\dfrac{150}{300} = \dfrac12$
-2. $\dfrac1{s_m}+s_m = 4$
-3. $s_m = 2-\sqrt3 = 0.268$. Option **(D)**.
+1. $\dfrac{T_{start}}{T_{max}} = \dfrac{150}{300} = 0.5 = \dfrac{2}{\dfrac{1}{s_m} + s_m}$.
+2. $\dfrac{1}{s_m} + s_m = 4$, so $s_m^2 - 4s_m + 1 = 0$.
+3. $s_m = 2 - \sqrt3 = 0.268$. (The other solution is 3.73, not possible for a normal motor.)
+4. **26.79%**, option **(D)**.
 
 ### Why not the others
-**(A)** about half. **(B)**, **(C)** no. Trap: the second root 3.73 lies above 1.
+- **(A)**, **(B)**, **(C)** are smaller. Test (A): $\dfrac{1}{0.135} + 0.135 = 7.5$, ratio 0.27. Not 0.5.
+- A common mistake is to put the rated torque into this equation. Then the rated slip would be needed. But it is not known. This is the main trap.
+
+### Check
+$\dfrac{1}{0.268} + 0.268 = 3.732 + 0.268 = 4$ ✓. The two solutions are always reciprocal to each other.
+
+What about the rated slip? $\dfrac{T_{rated}}{T_{max}} = \dfrac13$: $\dfrac{s_m}{s} + \dfrac{s}{s_m} = 6$, so $\dfrac{s}{s_m} = 0.17$ and $s = 4.6\%$. A reasonable value.
 
 ```remember
-**Kloss''s formula: needs only ratios.** Check: 3.73 + 0.27 = 4 ✓.
+Start: s = 1. Then a **quadratic** equation, take the root below 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56765,18 +59218,30 @@ If an autotransformer is used for reduced voltage starting to provide 1.5 per un
 ', '**Answer: (C) 78.25%.**
 
 ### The idea
-First the torque at full voltage. Then torque goes with the voltage squared.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
+
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+First the torque with full voltage. Then see how much the voltage may be lowered so that 1.5 pu are left.
 
 ### This question, step by step
-1. $7^2\cdot0.05 = 2.45$
-2. $x^2 = \dfrac{1.5}{2.45} = 0.612$; $x = 0.7825$. Option **(C)**.
+1. Direct: $7^2\times0.05 = 2.45$ pu.
+2. With the tapping x: the torque goes with x²: $2.45\,x^2 = 1.5$.
+3. $x^2 = 0.612$, $x = 0.7825 = $ **78.25%**, option **(C)**.
 
 ### Why not the others
-- **(A)** $\dfrac1{\sqrt3}$: star-delta. The trap.
-- 61% forgets the root. **(B)**, **(D)** no.
+- 61.2% would be $x^2$ without the root. This is the usual main trap, though it is not offered.
+- **(A) 57.77%** is $\dfrac{1}{\sqrt3}$, the value of a star-delta starter.
+- **(B) 72.56%** and **(D) 81.33%** lie near and force you to calculate exactly. Test: $0.7256^2\times2.45 = 1.29$ and $0.8133^2\times2.45 = 1.62$.
+
+What current does the supply give then? $7\times0.612 = 4.29$ times the full-load current. The motor itself has $7\times0.7825 = 5.48$.
+
+Without a calculator: $0.78^2 = 0.608$ and $0.612$ is needed: a bit more than 0.78 ✓.
 
 ```remember
-**Torque ∝ tapping².**
+Torque ∝ **x²**. So take the root at the end.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56787,18 +59252,30 @@ If an autotransformer is used for reduced voltage starting to provide 1.5 per un
 ', solution_md = '**Answer: (C) 78.25%.**
 
 ### The idea
-First the torque at full voltage. Then torque goes with the voltage squared.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
+
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+First the torque with full voltage. Then see how much the voltage may be lowered so that 1.5 pu are left.
 
 ### This question, step by step
-1. $7^2\cdot0.05 = 2.45$
-2. $x^2 = \dfrac{1.5}{2.45} = 0.612$; $x = 0.7825$. Option **(C)**.
+1. Direct: $7^2\times0.05 = 2.45$ pu.
+2. With the tapping x: the torque goes with x²: $2.45\,x^2 = 1.5$.
+3. $x^2 = 0.612$, $x = 0.7825 = $ **78.25%**, option **(C)**.
 
 ### Why not the others
-- **(A)** $\dfrac1{\sqrt3}$: star-delta. The trap.
-- 61% forgets the root. **(B)**, **(D)** no.
+- 61.2% would be $x^2$ without the root. This is the usual main trap, though it is not offered.
+- **(A) 57.77%** is $\dfrac{1}{\sqrt3}$, the value of a star-delta starter.
+- **(B) 72.56%** and **(D) 81.33%** lie near and force you to calculate exactly. Test: $0.7256^2\times2.45 = 1.29$ and $0.8133^2\times2.45 = 1.62$.
+
+What current does the supply give then? $7\times0.612 = 4.29$ times the full-load current. The motor itself has $7\times0.7825 = 5.48$.
+
+Without a calculator: $0.78^2 = 0.608$ and $0.612$ is needed: a bit more than 0.78 ✓.
 
 ```remember
-**Torque ∝ tapping².**
+Torque ∝ **x²**. So take the root at the end.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56829,17 +59306,31 @@ If a star-delta starter is used to start this induction motor, the per unit star
 ', '**Answer: (B) 0.816.**
 
 ### The idea
-Star start: a third of the torque.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$\dfrac{49\cdot0.05}{3} = \dfrac{2.45}{3} = 0.816$. Option **(B)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+Star-delta lowers the torque to a third.
+
+### This question, step by step
+1. Direct: $7^2\times0.05 = 49\times0.05 = 2.45$ pu.
+2. Star-delta: $\dfrac{2.45}{3} = $ **0.816 pu**, option **(B)**.
 
 ### Why not the others
-- 1.41 (÷ √3) would be the trap.
-- **(A)**, **(C)** half, **(D)** no.
+- **(C) 1.225** is half of 2.45. This is a trap for those who think of 50%.
+- $\dfrac{2.45}{\sqrt3} = 1.41$ forgets the square. This is the usual main trap.
+- **(A) 0.607** and **(D) 1.616** have no clear base.
+
+What does 0.816 mean? The motor can start loads up to about 80% of the full-load torque. For a pump, which needs little torque at the beginning, this is quite enough.
+
+Current from the supply: $\dfrac73 = 2.33$ times the full-load current, instead of 7.
+
+These three questions (71 to 73) belong together. All use the same number 2.45: direct starting. So calculate it once and write it down. For 71: $2.45x^2 = 1.5$. For 72: $\dfrac{2.45}{3}$. For 73: backwards from the torque to the current.
 
 ```remember
-**Star-delta: torque and line current both to a third.**
+Direct: I² · s. Star-delta: **a third** of it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q72', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56850,17 +59341,31 @@ If a star-delta starter is used to start this induction motor, the per unit star
 ', solution_md = '**Answer: (B) 0.816.**
 
 ### The idea
-Star start: a third of the torque.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$\dfrac{49\cdot0.05}{3} = \dfrac{2.45}{3} = 0.816$. Option **(B)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+Star-delta lowers the torque to a third.
+
+### This question, step by step
+1. Direct: $7^2\times0.05 = 49\times0.05 = 2.45$ pu.
+2. Star-delta: $\dfrac{2.45}{3} = $ **0.816 pu**, option **(B)**.
 
 ### Why not the others
-- 1.41 (÷ √3) would be the trap.
-- **(A)**, **(C)** half, **(D)** no.
+- **(C) 1.225** is half of 2.45. This is a trap for those who think of 50%.
+- $\dfrac{2.45}{\sqrt3} = 1.41$ forgets the square. This is the usual main trap.
+- **(A) 0.607** and **(D) 1.616** have no clear base.
+
+What does 0.816 mean? The motor can start loads up to about 80% of the full-load torque. For a pump, which needs little torque at the beginning, this is quite enough.
+
+Current from the supply: $\dfrac73 = 2.33$ times the full-load current, instead of 7.
+
+These three questions (71 to 73) belong together. All use the same number 2.45: direct starting. So calculate it once and write it down. For 71: $2.45x^2 = 1.5$. For 72: $\dfrac{2.45}{3}$. For 73: backwards from the torque to the current.
 
 ```remember
-**Star-delta: torque and line current both to a third.**
+Direct: I² · s. Star-delta: **a third** of it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -56891,16 +59396,33 @@ If a starting torque of 0.5 per unit is required then the per unit starting curr
 ', '**Answer: (C) 3.16.**
 
 ### The idea
-Same formula, now solved for the current.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$I^2 = \dfrac{0.5}{0.05} = 10$: 3.16. Option **(C)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+This time it is used backwards: the torque is given, the current is wanted.
+
+### This question, step by step
+1. $0.5 = I^2\times0.05$.
+2. $I^2 = 10$.
+3. $I = \sqrt{10} = $ **3.16 pu**, option **(C)**.
 
 ### Why not the others
-**(B)**, **(A)**, **(D)** no. The trap: 3.5 (half of 7): torque does not go straight with current.
+- 10 would be $I^2$. This is the main trap, the root is forgotten. It is not offered, so one notices it.
+- **(A) 4.65**: $4.65^2\times0.05 = 1.08$ pu. More than twice of what is needed.
+- **(B) 3.75**: 0.70 pu.
+- **(D) 2.13**: 0.23 pu. Too little.
+
+So one can also test the options: which one gives 0.5?
+
+Is this the current of the **motor** or of the supply? The formula speaks of the motor. With a series resistor both are equal. With an autotransformer the supply would give less: $x = \dfrac{3.16}{7} = 0.45$, supply current $0.45\times3.16 = 1.43$ pu. That is only a fifth of direct starting, with a torque of 0.5.
+
+The number 7 is not needed for the question itself.
 
 ```remember
-**This is the current in the motor.** With an autotransformer the supply gives less.
+$I = \sqrt{T/s}$, all in per unit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q73', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -56911,16 +59433,33 @@ If a starting torque of 0.5 per unit is required then the per unit starting curr
 ', solution_md = '**Answer: (C) 3.16.**
 
 ### The idea
-Same formula, now solved for the current.
+Torque ∝ (rotor current)² × resistance ÷ slip. Compare start (slip 1) with full load:
 
-### This question
-$I^2 = \dfrac{0.5}{0.05} = 10$: 3.16. Option **(C)**.
+```formula
+$$\frac{T_{start}}{T_{full}} = \left(\frac{I_{start}}{I_{full}}\right)^2\times s_{full}$$
+```
+
+This time it is used backwards: the torque is given, the current is wanted.
+
+### This question, step by step
+1. $0.5 = I^2\times0.05$.
+2. $I^2 = 10$.
+3. $I = \sqrt{10} = $ **3.16 pu**, option **(C)**.
 
 ### Why not the others
-**(B)**, **(A)**, **(D)** no. The trap: 3.5 (half of 7): torque does not go straight with current.
+- 10 would be $I^2$. This is the main trap, the root is forgotten. It is not offered, so one notices it.
+- **(A) 4.65**: $4.65^2\times0.05 = 1.08$ pu. More than twice of what is needed.
+- **(B) 3.75**: 0.70 pu.
+- **(D) 2.13**: 0.23 pu. Too little.
+
+So one can also test the options: which one gives 0.5?
+
+Is this the current of the **motor** or of the supply? The formula speaks of the motor. With a series resistor both are equal. With an autotransformer the supply would give less: $x = \dfrac{3.16}{7} = 0.45$, supply current $0.45\times3.16 = 1.43$ pu. That is only a fifth of direct starting, with a torque of 0.5.
+
+The number 7 is not needed for the question itself.
 
 ```remember
-**This is the current in the motor.** With an autotransformer the supply gives less.
+$I = \sqrt{T/s}$, all in per unit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2007-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57403,17 +59942,28 @@ Linear phase needs symmetry: the coefficients must look the same from front and 
 ', '**Answer: (D) maximum of the static torque with the phase winding unexcited.**
 
 ### The idea
-Turn an unplugged stepper motor by hand: it clicks from notch to notch. The magnet holds it even without current. The strongest hold is the **detent** torque.
+Turn the shaft of an old printer motor with your fingers, with no wire connected. You feel small bumps: it wants to rest at certain places. This is the **detent torque**. It comes from the permanent magnet in the rotor, which pulls the teeth towards the stator teeth.
 
-### This question
-Unexcited, maximum: option **(D)**.
+| | winding | meaning |
+|---|---|---|
+| **holding torque** | with current | the largest torque that it can hold against |
+| **detent torque** | **without** current | the same, only from the magnet |
+
+### This question, step by step
+1. "Detent": no current, so **unexcited**.
+2. It is a limit: the largest load before the shaft slips. So **maximum**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(B)** excited: the **holding** torque. The great trap.
-- **(A)**, **(C)** minimum: no.
+- **(B)** is the main trap: this is the **holding** torque.
+- **(A)** and **(C)** "minimum" has no sense. The static torque goes through zero at each rest position. The interesting value is always the greatest one.
+
+Which stepper motors have a detent torque? Permanent magnet and hybrid types. A variable reluctance motor has only plain iron, so its detent torque is nearly zero. The shaft turns freely without current.
+
+Use: when the supply fails, the detent torque keeps the position of a light load, for example of a valve. It is about 5 to 10% of the holding torque.
 
 ```remember
-**Detent: without current. Holding: with current.**
+**De**tent = **de**-energized. Holding = with current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2008-q13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57421,17 +59971,28 @@ Unexcited, maximum: option **(D)**.
 ', solution_md = '**Answer: (D) maximum of the static torque with the phase winding unexcited.**
 
 ### The idea
-Turn an unplugged stepper motor by hand: it clicks from notch to notch. The magnet holds it even without current. The strongest hold is the **detent** torque.
+Turn the shaft of an old printer motor with your fingers, with no wire connected. You feel small bumps: it wants to rest at certain places. This is the **detent torque**. It comes from the permanent magnet in the rotor, which pulls the teeth towards the stator teeth.
 
-### This question
-Unexcited, maximum: option **(D)**.
+| | winding | meaning |
+|---|---|---|
+| **holding torque** | with current | the largest torque that it can hold against |
+| **detent torque** | **without** current | the same, only from the magnet |
+
+### This question, step by step
+1. "Detent": no current, so **unexcited**.
+2. It is a limit: the largest load before the shaft slips. So **maximum**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(B)** excited: the **holding** torque. The great trap.
-- **(A)**, **(C)** minimum: no.
+- **(B)** is the main trap: this is the **holding** torque.
+- **(A)** and **(C)** "minimum" has no sense. The static torque goes through zero at each rest position. The interesting value is always the greatest one.
+
+Which stepper motors have a detent torque? Permanent magnet and hybrid types. A variable reluctance motor has only plain iron, so its detent torque is nearly zero. The shaft turns freely without current.
+
+Use: when the supply fails, the detent torque keeps the position of a light load, for example of a valve. It is about 5 to 10% of the holding torque.
 
 ```remember
-**Detent: without current. Holding: with current.**
+**De**tent = **de**-energized. Holding = with current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2008-q13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -57649,18 +60210,24 @@ Reduce to **one** capacitor and **one** resistor. The current source asleep is a
 ', '**Answer: (C) 3 rad/s.**
 
 ### The idea
-Resonance means: no imaginary part. With a resistor beside the capacitor the simple formula is a bit off. So do it by hand.
+Resonance means: seen from the terminals the circuit looks like a pure resistor. The imaginary part of the impedance is zero. The simple formula $\dfrac{1}{\sqrt{LC}}$ is valid only for pure series or pure parallel circuits. Here a resistor lies beside the capacitor, so we must calculate.
 
 ### This question, step by step
-1. $1\ \Omega\parallel1$ F: $\dfrac{1}{1+j\omega} = \dfrac{1-j\omega}{1+\omega^2}$
-2. $0.1\omega = \dfrac{\omega}{1+\omega^2}\Rightarrow1+\omega^2 = 10$
-3. $\omega = 3$. Option **(C)**.
+1. Parallel pair (1 F, 1 Ω): $Z_p = \dfrac{1}{1 + j\omega} = \dfrac{1 - j\omega}{1 + \omega^2}$.
+2. Its imaginary part: $-\dfrac{\omega}{1 + \omega^2}$. The coil brings $+0.1\omega$.
+3. Together zero: $0.1\omega = \dfrac{\omega}{1 + \omega^2}$.
+4. $1 + \omega^2 = 10$, so $\omega = $ **3 rad/s**, option **(C)**.
 
 ### Why not the others
-$\dfrac{1}{\sqrt{LC}} = 3.16$: the great trap. It would lead to (C) too, by luck. **(D) 4** if one rounds up.
+- $\dfrac{1}{\sqrt{0.1\times1}} = 3.16$ is the simple formula. This is the main trap. It would be rounded to 3, so here one can be right for the wrong reason.
+- **(A)**, **(B)** and **(D)**: test ω = 2: $0.2$ against $\frac25 = 0.4$. Not equal.
+
+What is the impedance at resonance? The real part: $\dfrac{1}{1 + 9} = 0.1$ Ω. The 1 Ω appears ten times smaller.
+
+If the coil were 1 H or more, $1 + \omega^2 = \dfrac1L \le 1$ would have no solution: no resonance at all.
 
 ```remember
-$\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers the resonance.**
+Mixed circuit: **imaginary part = 0**, not the simple formula.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -57670,18 +60237,24 @@ $\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers th
 ', solution_md = '**Answer: (C) 3 rad/s.**
 
 ### The idea
-Resonance means: no imaginary part. With a resistor beside the capacitor the simple formula is a bit off. So do it by hand.
+Resonance means: seen from the terminals the circuit looks like a pure resistor. The imaginary part of the impedance is zero. The simple formula $\dfrac{1}{\sqrt{LC}}$ is valid only for pure series or pure parallel circuits. Here a resistor lies beside the capacitor, so we must calculate.
 
 ### This question, step by step
-1. $1\ \Omega\parallel1$ F: $\dfrac{1}{1+j\omega} = \dfrac{1-j\omega}{1+\omega^2}$
-2. $0.1\omega = \dfrac{\omega}{1+\omega^2}\Rightarrow1+\omega^2 = 10$
-3. $\omega = 3$. Option **(C)**.
+1. Parallel pair (1 F, 1 Ω): $Z_p = \dfrac{1}{1 + j\omega} = \dfrac{1 - j\omega}{1 + \omega^2}$.
+2. Its imaginary part: $-\dfrac{\omega}{1 + \omega^2}$. The coil brings $+0.1\omega$.
+3. Together zero: $0.1\omega = \dfrac{\omega}{1 + \omega^2}$.
+4. $1 + \omega^2 = 10$, so $\omega = $ **3 rad/s**, option **(C)**.
 
 ### Why not the others
-$\dfrac{1}{\sqrt{LC}} = 3.16$: the great trap. It would lead to (C) too, by luck. **(D) 4** if one rounds up.
+- $\dfrac{1}{\sqrt{0.1\times1}} = 3.16$ is the simple formula. This is the main trap. It would be rounded to 3, so here one can be right for the wrong reason.
+- **(A)**, **(B)** and **(D)**: test ω = 2: $0.2$ against $\frac25 = 0.4$. Not equal.
+
+What is the impedance at resonance? The real part: $\dfrac{1}{1 + 9} = 0.1$ Ω. The 1 Ω appears ten times smaller.
+
+If the coil were 1 H or more, $1 + \omega^2 = \dfrac1L \le 1$ would have no solution: no resonance at all.
 
 ```remember
-$\omega^2 = \dfrac{1}{LC}-\dfrac{1}{(RC)^2} = 10-1$. **A lossy partner lowers the resonance.**
+Mixed circuit: **imaginary part = 0**, not the simple formula.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58174,17 +60747,27 @@ Then if $\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$, the Fourier Transform of 
 ', '**Answer: (C) $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.**
 
 ### The idea
-A box moved to the right by ½ and its mirror moved to the left by ½. Moving gives only a turning factor $e^{\mp j\omega/2}$. The two factors together make $2\cos\dfrac\omega2$.
+x(t) is a pulse from 0 to 1. x(−t) is its mirror image, from −1 to 0. Both together make one long pulse from −1 to 1.
 
-### This question
-Option **(C)**.
+### This question, step by step
+The way over shifting:
+
+1. A pulse of width 1 around zero has $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)$.
+2. Shifted by ½ to the right: times $e^{-j\omega/2}$. To the left: times $e^{+j\omega/2}$.
+3. Sum of both factors: $2\cos\dfrac\omega2$.
+4. $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac\omega2\right)$, option **(C)**.
+
+### Check
+Directly: the pulse from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$. And $2\,\dfrac{\sin(\omega/2)}{\omega/2}\cos\dfrac\omega2 = \dfrac{2\sin\omega}{\omega}$ ✓.
 
 ### Why not the others
-- **(D)** sine would be the **difference** of the two.
-- **(B)** forgets the shift. The great trap. **(A)** also the 2.
+Two quick tests decide it without any calculation:
+
+- At ω = 0 the transform is the area, 2. **(A)** gives 1, **(D)** gives 0. Both fall.
+- A pulse of width 2 has its first zero at $\omega = \pi$. **(B)** has it only at 2π. This is the main trap. In (C) the cosine is zero there ✓.
 
 ```remember
-**Other look:** together it is one box from −1 to 1: $\dfrac{2\sin\omega}{\omega}$: the same, since $\sin\omega = 2\sin\frac\omega2\cos\frac\omega2$ ✓. At ω = 0: area 2 ✓.
+Test the options: **area** at ω = 0, first zero at **2π ÷ width**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58193,17 +60776,27 @@ Then if $\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$, the Fourier Transform of 
 ', solution_md = '**Answer: (C) $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac{\omega}{2}\right)$.**
 
 ### The idea
-A box moved to the right by ½ and its mirror moved to the left by ½. Moving gives only a turning factor $e^{\mp j\omega/2}$. The two factors together make $2\cos\dfrac\omega2$.
+x(t) is a pulse from 0 to 1. x(−t) is its mirror image, from −1 to 0. Both together make one long pulse from −1 to 1.
 
-### This question
-Option **(C)**.
+### This question, step by step
+The way over shifting:
+
+1. A pulse of width 1 around zero has $\text{sinc}\left(\dfrac{\omega}{2\pi}\right)$.
+2. Shifted by ½ to the right: times $e^{-j\omega/2}$. To the left: times $e^{+j\omega/2}$.
+3. Sum of both factors: $2\cos\dfrac\omega2$.
+4. $2\,\text{sinc}\left(\dfrac{\omega}{2\pi}\right)\cos\left(\dfrac\omega2\right)$, option **(C)**.
+
+### Check
+Directly: the pulse from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$. And $2\,\dfrac{\sin(\omega/2)}{\omega/2}\cos\dfrac\omega2 = \dfrac{2\sin\omega}{\omega}$ ✓.
 
 ### Why not the others
-- **(D)** sine would be the **difference** of the two.
-- **(B)** forgets the shift. The great trap. **(A)** also the 2.
+Two quick tests decide it without any calculation:
+
+- At ω = 0 the transform is the area, 2. **(A)** gives 1, **(D)** gives 0. Both fall.
+- A pulse of width 2 has its first zero at $\omega = \pi$. **(B)** has it only at 2π. This is the main trap. In (C) the cosine is zero there ✓.
 
 ```remember
-**Other look:** together it is one box from −1 to 1: $\dfrac{2\sin\omega}{\omega}$: the same, since $\sin\omega = 2\sin\frac\omega2\cos\frac\omega2$ ✓. At ω = 0: area 2 ✓.
+Test the options: **area** at ω = 0, first zero at **2π ÷ width**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -58341,17 +60934,28 @@ $C_2$ will be
 ', '**Answer: (D) $v_{c1} = 5$ V, $v_{c2} = -10$ V.**
 
 ### The idea
-C₁ is filled to the peak. In the other half the source and C₁ add up, and fill C₂ with twice the peak, but from below.
+With ideal diodes and no load a capacitor behaves like a one-way street: it is filled to the highest voltage that is offered and then keeps it for ever.
 
-### This question
-C₂: 10 V, top negative; marked plus at the top: −10. Option **(D)**.
+### This question, step by step
+**Positive half**
+
+1. $D_1$ conducts down and puts the right end of $C_1$ to the bottom wire. $C_1$ lies directly at the source and charges to the peak: **5 V**, plus on the side of the source.
+
+**Negative half**
+
+2. The point after $C_1$ is at $v_s - 5$. At the lowest moment: $-5 - 5 = -10$ V.
+3. $D_2$ points **towards** this point. So it pulls the output down, to −10 V.
+4. The plus sign of $C_2$ is at the top. So $v_{c2} = $ **−10 V**.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** the right size, wrong sign. The great trap.
-- **(A)**, **(B)** swapped.
+- **(C)** has +10 V. This is the main trap. The values are right, but the direction of $D_2$ was not looked at. Turned round, both diodes would give +10 V.
+- **(A)** and **(B)** have the two values exchanged. The first capacitor only ever gets one peak.
+
+In a doubler the first capacitor gets one peak, the second gets two. This is always so. Only the sign must be found from the arrows.
 
 ```remember
-**Clamper + peak detector = doubler. Watch the marked polarity.**
+First capacitor **V_m**, second **2 V_m**. Sign: where does $D_2$ point?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -58363,17 +60967,28 @@ $C_2$ will be
 ', solution_md = '**Answer: (D) $v_{c1} = 5$ V, $v_{c2} = -10$ V.**
 
 ### The idea
-C₁ is filled to the peak. In the other half the source and C₁ add up, and fill C₂ with twice the peak, but from below.
+With ideal diodes and no load a capacitor behaves like a one-way street: it is filled to the highest voltage that is offered and then keeps it for ever.
 
-### This question
-C₂: 10 V, top negative; marked plus at the top: −10. Option **(D)**.
+### This question, step by step
+**Positive half**
+
+1. $D_1$ conducts down and puts the right end of $C_1$ to the bottom wire. $C_1$ lies directly at the source and charges to the peak: **5 V**, plus on the side of the source.
+
+**Negative half**
+
+2. The point after $C_1$ is at $v_s - 5$. At the lowest moment: $-5 - 5 = -10$ V.
+3. $D_2$ points **towards** this point. So it pulls the output down, to −10 V.
+4. The plus sign of $C_2$ is at the top. So $v_{c2} = $ **−10 V**.
+5. Option **(D)**.
 
 ### Why not the others
-- **(C)** the right size, wrong sign. The great trap.
-- **(A)**, **(B)** swapped.
+- **(C)** has +10 V. This is the main trap. The values are right, but the direction of $D_2$ was not looked at. Turned round, both diodes would give +10 V.
+- **(A)** and **(B)** have the two values exchanged. The first capacitor only ever gets one peak.
+
+In a doubler the first capacitor gets one peak, the second gets two. This is always so. Only the sign must be found from the arrows.
 
 ```remember
-**Clamper + peak detector = doubler. Watch the marked polarity.**
+First capacitor **V_m**, second **2 V_m**. Sign: where does $D_2$ point?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59184,18 +61799,30 @@ rotor resistance at standstill is 7.8 Ω, then the effective rotor resistance in
 ', '**Answer: (A) 2 Ω.**
 
 ### The idea
-Two half fields: each branch gets half of the rotor resistance, divided by the slip **for that field**. Forward: s. Backward: 2 − s.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
+
+In the equivalent circuit each field has its own branch. Each gets **half** of the rotor resistance, divided by its own slip:
+
+```formula
+forward: $\dfrac{R_2}{2s}$, backward: $\dfrac{R_2}{2(2 - s)}$
+```
 
 ### This question, step by step
-1. $s = \dfrac{75}{1500} = 0.05$; backward 1.95
-2. $\dfrac{7.8}{2\cdot1.95} = 2\ \Omega$. Option **(A)**.
+1. $N_s = 1500$ rpm, $s = \dfrac{1500 - 1425}{1500} = 0.05$.
+2. Backward slip: $2 - 0.05 = 1.95$.
+3. $\dfrac{7.8/2}{1.95} = \dfrac{3.9}{1.95} = $ **2 Ω**, option **(A)**.
 
 ### Why not the others
-- **(C) 78** the forward branch. The great trap.
-- **(B) 4** forgets the half. **(D)** both.
+- **(C) 78** is the **forward** branch: $\dfrac{3.9}{0.05}$. This is the main trap.
+- **(B) 4** forgets the half: $\dfrac{7.8}{1.95}$.
+- **(D) 156** forgets the half in the forward branch.
+
+So all four options are "right" for some question. Two decisions: forward or backward, half or whole.
+
+What do the numbers mean? The same current runs through both branches. The power is $I^2R$. In the forward branch it is 78, in the backward branch 2. So the forward torque is about 40 times the backward one. At standstill both would be 3.9 Ω: equal, no torque.
 
 ```remember
-**Large forward (78), small backward (2): so the motor pulls forward.**
+Backward branch is always the **small** one: about a quarter of $R_2$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59204,18 +61831,30 @@ rotor resistance at standstill is 7.8 Ω, then the effective rotor resistance in
 ', solution_md = '**Answer: (A) 2 Ω.**
 
 ### The idea
-Two half fields: each branch gets half of the rotor resistance, divided by the slip **for that field**. Forward: s. Backward: 2 − s.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
+
+In the equivalent circuit each field has its own branch. Each gets **half** of the rotor resistance, divided by its own slip:
+
+```formula
+forward: $\dfrac{R_2}{2s}$, backward: $\dfrac{R_2}{2(2 - s)}$
+```
 
 ### This question, step by step
-1. $s = \dfrac{75}{1500} = 0.05$; backward 1.95
-2. $\dfrac{7.8}{2\cdot1.95} = 2\ \Omega$. Option **(A)**.
+1. $N_s = 1500$ rpm, $s = \dfrac{1500 - 1425}{1500} = 0.05$.
+2. Backward slip: $2 - 0.05 = 1.95$.
+3. $\dfrac{7.8/2}{1.95} = \dfrac{3.9}{1.95} = $ **2 Ω**, option **(A)**.
 
 ### Why not the others
-- **(C) 78** the forward branch. The great trap.
-- **(B) 4** forgets the half. **(D)** both.
+- **(C) 78** is the **forward** branch: $\dfrac{3.9}{0.05}$. This is the main trap.
+- **(B) 4** forgets the half: $\dfrac{7.8}{1.95}$.
+- **(D) 156** forgets the half in the forward branch.
+
+So all four options are "right" for some question. Two decisions: forward or backward, half or whole.
+
+What do the numbers mean? The same current runs through both branches. The power is $I^2R$. In the forward branch it is 78, in the backward branch 2. So the forward torque is about 40 times the backward one. At standstill both would be 3.9 Ω: equal, no torque.
 
 ```remember
-**Large forward (78), small backward (2): so the motor pulls forward.**
+Backward branch is always the **small** one: about a quarter of $R_2$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59245,18 +61884,33 @@ of the motor will be
 ', '**Answer: (C) 25.01 kW.**
 
 ### The idea
-Air-gap power = what is left after the **stator** has taken its share: its copper and its iron. Rotor copper and friction come only behind the gap.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
+
+The question asks for the power in the **air gap**. So stop there. Only what is lost **before** the air gap is taken off: copper and iron of the stator.
 
 ### This question, step by step
-1. In: $\sqrt3\cdot400\cdot50\cdot0.8 = 27.71$ kW
-2. $-1.5-1.2 = 25.01$. Option **(C)**.
+1. Input: $\sqrt3\times400\times50\times0.8 = 27\,713$ W.
+2. Stator copper: $27\,713 - 1500 = 26\,213$ W.
+3. Core loss: $26\,213 - 1200 = 25\,013$ W.
+4. **25.01 kW**, option **(C)**.
 
 ### Why not the others
-- **(B) 24.11** rotor copper taken off too. The great trap.
-- **(D) 26.21** forgets the iron. **(A)** friction too.
+- **(D) 26.21** forgets the core loss. This is the main trap. The iron loss sits mostly in the stator, because the rotor has only a small frequency.
+- **(B) 24.11** goes on and takes off the rotor copper loss (900 W). This is the mechanical power.
+- **(A) 23.06** also takes off the friction (1050 W). This is the output.
+
+So all four options are stations on the same way. The question only tests whether you know where the air gap is.
+
+What else could be asked? The slip: $\dfrac{900}{25\,013} = 3.6\%$. The output, 23.06 kW, is $\dfrac{23\,060}{746} = 30.9$ hp ✓, near to the 30 hp on the plate.
 
 ```remember
-**Stator copper + iron | GAP | rotor copper + friction.**
+Before the gap: **stator copper + core**. After it: rotor copper, friction.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59266,18 +61920,33 @@ of the motor will be
 ', solution_md = '**Answer: (C) 25.01 kW.**
 
 ### The idea
-Air-gap power = what is left after the **stator** has taken its share: its copper and its iron. Rotor copper and friction come only behind the gap.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
+
+The question asks for the power in the **air gap**. So stop there. Only what is lost **before** the air gap is taken off: copper and iron of the stator.
 
 ### This question, step by step
-1. In: $\sqrt3\cdot400\cdot50\cdot0.8 = 27.71$ kW
-2. $-1.5-1.2 = 25.01$. Option **(C)**.
+1. Input: $\sqrt3\times400\times50\times0.8 = 27\,713$ W.
+2. Stator copper: $27\,713 - 1500 = 26\,213$ W.
+3. Core loss: $26\,213 - 1200 = 25\,013$ W.
+4. **25.01 kW**, option **(C)**.
 
 ### Why not the others
-- **(B) 24.11** rotor copper taken off too. The great trap.
-- **(D) 26.21** forgets the iron. **(A)** friction too.
+- **(D) 26.21** forgets the core loss. This is the main trap. The iron loss sits mostly in the stator, because the rotor has only a small frequency.
+- **(B) 24.11** goes on and takes off the rotor copper loss (900 W). This is the mechanical power.
+- **(A) 23.06** also takes off the friction (1050 W). This is the output.
+
+So all four options are stations on the same way. The question only tests whether you know where the air gap is.
+
+What else could be asked? The slip: $\dfrac{900}{25\,013} = 3.6\%$. The output, 23.06 kW, is $\dfrac{23\,060}{746} = 30.9$ hp ✓, near to the 30 hp on the plate.
 
 ```remember
-**Stator copper + iron | GAP | rotor copper + friction.**
+Before the gap: **stator copper + core**. After it: rotor copper, friction.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -59573,17 +62242,25 @@ supply 0.5 per unit of power, then the critical clearing time of the circuit bre
 ', '**Answer: (D) increase beyond 0.28 s.**
 
 ### The idea
-Each machine now carries only half: during the fault its rotor is pushed only half as hard. It also starts from a smaller angle. So it takes **longer** to run away.
+The **critical clearing time** is the time that the breaker may take at most. If the rotors are pushed hard, they run away soon, and the time is short. If they are pushed gently, there is more time.
 
-### This question
-Option **(D)**.
+### This question, step by step
+Before: one machine with 1.0 pu. Now: two machines with 0.5 pu each.
+
+1. During the fault each rotor is pushed only by 0.5 instead of 1.0. With the same H it speeds up **half as fast**.
+2. Two machines in parallel have a smaller inner reactance. The starting angle is smaller, and the greatest power is higher. So more room is left for the swing.
+3. Both help. The critical time becomes **longer** than 0.28 s: option **(D)**.
 
 ### Why not the others
-- **(A)**, **(B)** more machines, more trouble. The great trap.
-- **(C)** no.
+- **(A)** and **(B)** are the main traps: "two machines, twice the problem, half the time". But the total power is the same, and it now sits on twice the weight.
+- **(C)** would need that nothing had changed.
+
+See it as one large machine: 1.0 pu on a rotor of double weight. With only this effect the time would grow by √2, to 0.4 s. The smaller reactance adds a bit more.
+
+Practical rule: machines that run at part load are more stable. In critical hours an additional machine is therefore kept running.
 
 ```remember
-**Less load per machine = more time.** $t_{cr}\propto\dfrac{1}{\sqrt{P_m}}$.
+Less push, more weight, less X: **more** time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -59597,17 +62274,25 @@ supply 0.5 per unit of power, then the critical clearing time of the circuit bre
 ', solution_md = '**Answer: (D) increase beyond 0.28 s.**
 
 ### The idea
-Each machine now carries only half: during the fault its rotor is pushed only half as hard. It also starts from a smaller angle. So it takes **longer** to run away.
+The **critical clearing time** is the time that the breaker may take at most. If the rotors are pushed hard, they run away soon, and the time is short. If they are pushed gently, there is more time.
 
-### This question
-Option **(D)**.
+### This question, step by step
+Before: one machine with 1.0 pu. Now: two machines with 0.5 pu each.
+
+1. During the fault each rotor is pushed only by 0.5 instead of 1.0. With the same H it speeds up **half as fast**.
+2. Two machines in parallel have a smaller inner reactance. The starting angle is smaller, and the greatest power is higher. So more room is left for the swing.
+3. Both help. The critical time becomes **longer** than 0.28 s: option **(D)**.
 
 ### Why not the others
-- **(A)**, **(B)** more machines, more trouble. The great trap.
-- **(C)** no.
+- **(A)** and **(B)** are the main traps: "two machines, twice the problem, half the time". But the total power is the same, and it now sits on twice the weight.
+- **(C)** would need that nothing had changed.
+
+See it as one large machine: 1.0 pu on a rotor of double weight. With only this effect the time would grow by √2, to 0.4 s. The smaller reactance adds a bit more.
+
+Practical rule: machines that run at part load are more stable. In critical hours an additional machine is therefore kept running.
 
 ```remember
-**Less load per machine = more time.** $t_{cr}\propto\dfrac{1}{\sqrt{P_m}}$.
+Less push, more weight, less X: **more** time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -62457,17 +65142,32 @@ In the event of increased load power demand, which of the following will happen?
 ', '**Answer: (C) Generator-1 will share more power compared to Generator-2.**
 
 ### The idea
-All see the same fall of frequency. The one with the **smallest** droop reacts most.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-0.02, 0.04, 0.03: order 1, 3, 2. So 1 more than 2: option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+### This question, step by step
+1. The same change of frequency for all three. So compare $\dfrac1R$.
+2. Generator 1: $\dfrac{1}{0.02} = 50$. Generator 2: $\dfrac{1}{0.04} = 25$. Generator 3: $\dfrac{1}{0.03} = 33.3$.
+3. Order: 1, then 3, then 2.
+4. Only the statement "Generator 1 more than Generator 2" fits: option **(C)**.
 
 ### Why not the others
-- **(B)** 3 has the best efficiency. The great trap: the governor does not know it.
-- **(D)** 2 takes least. **(A)** only with equal droop.
+- **(B)** and **(D)** put a generator with larger R in front. This is the main trap: "larger regulation, regulates more". It is the opposite. A large value means that the speed may fall far before the machine helps.
+- **(A)** equal shares would need equal R.
+
+The efficiency (20, 30, 40%) is only there to confuse. In the first seconds nobody asks what the power costs. Only later, in the economic dispatch, the cheap unit is loaded more.
+
+All values are on the same base of 100 MVA. So they can be compared directly. If each were given on its own rating, one would first have to convert.
+
+Shares of 10 MW more load: $\dfrac{50}{108.3}\times10 = 4.6$ MW, 2.3 and 3.1 MW.
 
 ```remember
-**Share ∝ 1 ÷ droop.** Economy comes later, by dispatch.
+Share ∝ **1/R**. Efficiency has no say.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -62483,17 +65183,32 @@ In the event of increased load power demand, which of the following will happen?
 ', solution_md = '**Answer: (C) Generator-1 will share more power compared to Generator-2.**
 
 ### The idea
-All see the same fall of frequency. The one with the **smallest** droop reacts most.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-0.02, 0.04, 0.03: order 1, 3, 2. So 1 more than 2: option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+### This question, step by step
+1. The same change of frequency for all three. So compare $\dfrac1R$.
+2. Generator 1: $\dfrac{1}{0.02} = 50$. Generator 2: $\dfrac{1}{0.04} = 25$. Generator 3: $\dfrac{1}{0.03} = 33.3$.
+3. Order: 1, then 3, then 2.
+4. Only the statement "Generator 1 more than Generator 2" fits: option **(C)**.
 
 ### Why not the others
-- **(B)** 3 has the best efficiency. The great trap: the governor does not know it.
-- **(D)** 2 takes least. **(A)** only with equal droop.
+- **(B)** and **(D)** put a generator with larger R in front. This is the main trap: "larger regulation, regulates more". It is the opposite. A large value means that the speed may fall far before the machine helps.
+- **(A)** equal shares would need equal R.
+
+The efficiency (20, 30, 40%) is only there to confuse. In the first seconds nobody asks what the power costs. Only later, in the economic dispatch, the cheap unit is loaded more.
+
+All values are on the same base of 100 MVA. So they can be compared directly. If each were given on its own rating, one would first have to convert.
+
+Shares of 10 MW more load: $\dfrac{50}{108.3}\times10 = 4.6$ MW, 2.3 and 3.1 MW.
 
 ```remember
-**Share ∝ 1 ÷ droop.** Economy comes later, by dispatch.
+Share ∝ **1/R**. Efficiency has no say.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -62980,19 +65695,31 @@ currents in the windings are in the directions shown. Parameters of each winding
 ', '**Answer: (C) does not rotate.**
 
 ### The idea
-A turning field needs two currents **apart in time**. Look at the angle of each winding: tan φ = X ÷ R.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
+
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+So calculate the angle of each current. At first sight both windings look different: one has ten or a hundred times larger values than the other. But the angle depends only on the **ratio** X/R.
 
 ### This question, step by step
-1. Main: $\dfrac{10}{0.1} = 100$
-2. Auxiliary: $\dfrac{1000}{1} = 100$
-3. Same angle: both in step: no start. Option **(C)**.
+1. Main winding: $X = 2\pi\times50\times\dfrac{0.1}{\pi} = 10$ Ω, $R = 0.1$ Ω. Ratio 100. Angle 89.4°.
+2. Auxiliary winding: $X = 2\pi\times50\times\dfrac{10}{\pi} = 1000$ Ω, $R = 1$ Ω. Ratio 1000. Angle 89.9°.
+3. Difference: only **0.5°**. $\sin0.5^\circ = 0.009$.
+4. The auxiliary current is also tiny: 0.22 A against 22 A.
+5. The torque is practically zero. The motor **does not rotate**: option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** think: two crossed windings are enough. The great trap.
-- **(D)** nothing gives a push.
+- **(A)** and **(B)** are the main traps. One looks at the arrows of the axes and starts to think about the direction. But first there must be a torque.
+- **(D)** "momentarily" has no reason: nothing changes after switching on.
+
+What would help? A high **resistance** in the auxiliary winding, or a capacitor in series with it. With 1000 Ω of resistance the angle would be 45°.
 
 ```remember
-**Same X/R = same angle = no torque**, however different the windings are in size.
+First compare **X/R** of both windings. Equal ratio: no start.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2009-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -63004,19 +65731,31 @@ currents in the windings are in the directions shown. Parameters of each winding
 ', solution_md = '**Answer: (C) does not rotate.**
 
 ### The idea
-A turning field needs two currents **apart in time**. Look at the angle of each winding: tan φ = X ÷ R.
+One winding with ac makes a field that only goes up and down, it does not turn. Such a motor cannot start. A second winding helps if its current comes at **another time**. The starting torque is
+
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+```
+
+where α is the angle between the two currents.
+
+So calculate the angle of each current. At first sight both windings look different: one has ten or a hundred times larger values than the other. But the angle depends only on the **ratio** X/R.
 
 ### This question, step by step
-1. Main: $\dfrac{10}{0.1} = 100$
-2. Auxiliary: $\dfrac{1000}{1} = 100$
-3. Same angle: both in step: no start. Option **(C)**.
+1. Main winding: $X = 2\pi\times50\times\dfrac{0.1}{\pi} = 10$ Ω, $R = 0.1$ Ω. Ratio 100. Angle 89.4°.
+2. Auxiliary winding: $X = 2\pi\times50\times\dfrac{10}{\pi} = 1000$ Ω, $R = 1$ Ω. Ratio 1000. Angle 89.9°.
+3. Difference: only **0.5°**. $\sin0.5^\circ = 0.009$.
+4. The auxiliary current is also tiny: 0.22 A against 22 A.
+5. The torque is practically zero. The motor **does not rotate**: option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** think: two crossed windings are enough. The great trap.
-- **(D)** nothing gives a push.
+- **(A)** and **(B)** are the main traps. One looks at the arrows of the axes and starts to think about the direction. But first there must be a torque.
+- **(D)** "momentarily" has no reason: nothing changes after switching on.
+
+What would help? A high **resistance** in the auxiliary winding, or a capacitor in series with it. With 1000 Ω of resistance the angle would be 45°.
 
 ```remember
-**Same X/R = same angle = no torque**, however different the windings are in size.
+First compare **X/R** of both windings. Equal ratio: no start.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2009-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64423,17 +67162,27 @@ $\int_{-\infty}^{\infty}|X(\omega)|^2d\omega$ {where $X(\omega)$ is the Fourier 
 ', '**Answer: (D) $4\pi$.**
 
 ### The idea
-Energy is the same whether counted in time or in frequency (**Parseval**). In time it is child''s play: height² × width.
+The energy of a signal is the same, whether you count it moment by moment or frequency by frequency. This is **Parseval''s** theorem. So we can choose the easier side.
 
-### This question
-$1\times2 = 2$. $\int|X|^2d\omega = 2\pi\times2 = 4\pi$. Option **(D)**.
+```formula
+$$\int|x(t)|^2dt = \frac{1}{2\pi}\int|X(\omega)|^2d\omega$$
+```
+
+### This question, step by step
+1. In time it is easy: height 1, squared 1, width 2. Energy $= 2$.
+2. $\displaystyle\int|X(\omega)|^2d\omega = 2\pi\times2 = $ **4π**, option **(D)**.
 
 ### Why not the others
-- **(A) 2** forgets the $2\pi$. The great trap.
-- **(C)** $X(0)^2$. **(B)** half.
+- **(A) 2** forgets the factor 2π. This is the main trap. The factor appears whenever one integrates over ω (rad/s). Over f (hertz) it would not be there.
+- **(B) 2π** takes the energy as 1.
+- **(C) 4** is the square of the area, $X(0)^2$.
+
+The other way would be to integrate $\left(\dfrac{2\sin\omega}{\omega}\right)^2$ from −∞ to ∞. That is much harder. And so you get this integral as a gift: $\displaystyle\int\dfrac{\sin^2\omega}{\omega^2}d\omega = \pi$.
+
+The integral **without** the square, $\displaystyle\int X(\omega)\,d\omega$, would be another question: $2\pi\,x(0) = 2\pi$. That is option (B).
 
 ```remember
-$\int|x|^2dt = \dfrac{1}{2\pi}\int|X|^2d\omega$. **Over $f$ in hertz there is no 2π.**
+With the square: Parseval, **2π × energy**. Without: 2π × x(0).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64444,17 +67193,27 @@ $\int_{-\infty}^{\infty}|X(\omega)|^2d\omega$ {where $X(\omega)$ is the Fourier 
 ', solution_md = '**Answer: (D) $4\pi$.**
 
 ### The idea
-Energy is the same whether counted in time or in frequency (**Parseval**). In time it is child''s play: height² × width.
+The energy of a signal is the same, whether you count it moment by moment or frequency by frequency. This is **Parseval''s** theorem. So we can choose the easier side.
 
-### This question
-$1\times2 = 2$. $\int|X|^2d\omega = 2\pi\times2 = 4\pi$. Option **(D)**.
+```formula
+$$\int|x(t)|^2dt = \frac{1}{2\pi}\int|X(\omega)|^2d\omega$$
+```
+
+### This question, step by step
+1. In time it is easy: height 1, squared 1, width 2. Energy $= 2$.
+2. $\displaystyle\int|X(\omega)|^2d\omega = 2\pi\times2 = $ **4π**, option **(D)**.
 
 ### Why not the others
-- **(A) 2** forgets the $2\pi$. The great trap.
-- **(C)** $X(0)^2$. **(B)** half.
+- **(A) 2** forgets the factor 2π. This is the main trap. The factor appears whenever one integrates over ω (rad/s). Over f (hertz) it would not be there.
+- **(B) 2π** takes the energy as 1.
+- **(C) 4** is the square of the area, $X(0)^2$.
+
+The other way would be to integrate $\left(\dfrac{2\sin\omega}{\omega}\right)^2$ from −∞ to ∞. That is much harder. And so you get this integral as a gift: $\displaystyle\int\dfrac{\sin^2\omega}{\omega^2}d\omega = \pi$.
+
+The integral **without** the square, $\displaystyle\int X(\omega)\,d\omega$, would be another question: $2\pi\,x(0) = 2\pi$. That is option (B).
 
 ```remember
-$\int|x|^2dt = \dfrac{1}{2\pi}\int|X|^2d\omega$. **Over $f$ in hertz there is no 2π.**
+With the square: Parseval, **2π × energy**. Without: 2π × x(0).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -64756,18 +67515,25 @@ Maxwell''s trick: measure a coil with a **capacitor**, since good capacitors are
 ', '**Answer: (A) Plot (A).**
 
 ### The idea
-A polar plot is fixed by its beginning, its end and its asymptote.
+Two things fix a polar plot: where it **begins** (ω → 0) and where it **ends** (ω → ∞). Find both from the angle.
 
 ### This question, step by step
-1. Begin: −90°, very large: far **below**: B, C out
-2. End: −270° = +90°: enters the origin from **above**
-3. Asymptote: $-\dfrac34$ (not $-\dfrac16$). Option **(A)**.
+1. Angle: $-90^\circ - \tan^{-1}\omega - \tan^{-1}\dfrac\omega2$. From −90° to −270°.
+2. Begin: −90°, so far **below**. (B) and (C) start above: they fall.
+3. End: −270° is the same as +90°. So it comes into the origin from **above** ✓ for both that are left.
+4. Which line at the start? For small s: $G \approx \dfrac{1}{2s} - \dfrac34$. So at **−3/4**.
+5. Plot **(A)**.
 
 ### Why not the others
-- **(D)** has −1/6: that is the crossing of the axis. The great trap.
+- **(D)** has the line at −1/6. This is the main trap. −1/6 is a real number of this system, but it is the point where the plot crosses the real axis, at $\omega = \sqrt2$: $\dfrac{1}{\sqrt2\times\sqrt3\times\sqrt6} = \dfrac16$.
+- **(B)** is the mirror image: the plot for negative ω.
+
+The same function was asked in 2007 with the line alone. So the value $-\frac34$ is worth knowing.
+
+With a gain K the crossing is at $-\dfrac K6$. The closed loop is stable for K < 6.
 
 ```remember
-**−1/6 = crossing ($\omega = \sqrt2$: $-\dfrac{1}{2\cdot3}$). −3/4 = asymptote.** Both belong to this function.
+First beginning and end. Then the line. Do not confuse line and **crossing**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -64777,18 +67543,25 @@ A polar plot is fixed by its beginning, its end and its asymptote.
 ', solution_md = '**Answer: (A) Plot (A).**
 
 ### The idea
-A polar plot is fixed by its beginning, its end and its asymptote.
+Two things fix a polar plot: where it **begins** (ω → 0) and where it **ends** (ω → ∞). Find both from the angle.
 
 ### This question, step by step
-1. Begin: −90°, very large: far **below**: B, C out
-2. End: −270° = +90°: enters the origin from **above**
-3. Asymptote: $-\dfrac34$ (not $-\dfrac16$). Option **(A)**.
+1. Angle: $-90^\circ - \tan^{-1}\omega - \tan^{-1}\dfrac\omega2$. From −90° to −270°.
+2. Begin: −90°, so far **below**. (B) and (C) start above: they fall.
+3. End: −270° is the same as +90°. So it comes into the origin from **above** ✓ for both that are left.
+4. Which line at the start? For small s: $G \approx \dfrac{1}{2s} - \dfrac34$. So at **−3/4**.
+5. Plot **(A)**.
 
 ### Why not the others
-- **(D)** has −1/6: that is the crossing of the axis. The great trap.
+- **(D)** has the line at −1/6. This is the main trap. −1/6 is a real number of this system, but it is the point where the plot crosses the real axis, at $\omega = \sqrt2$: $\dfrac{1}{\sqrt2\times\sqrt3\times\sqrt6} = \dfrac16$.
+- **(B)** is the mirror image: the plot for negative ω.
+
+The same function was asked in 2007 with the line alone. So the value $-\frac34$ is worth knowing.
+
+With a gain K the crossing is at $-\dfrac K6$. The closed loop is stable for K < 6.
 
 ```remember
-**−1/6 = crossing ($\omega = \sqrt2$: $-\dfrac{1}{2\cdot3}$). −3/4 = asymptote.** Both belong to this function.
+First beginning and end. Then the line. Do not confuse line and **crossing**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -65157,17 +67930,33 @@ the induction machine is also connected to a 50 Hz, three-phase source, the phas
 ', '**Answer: (C) the dc machine acts as a motor, and the induction machine acts as a generator.**
 
 ### The idea
-Compare with 1500 rpm. The set runs at 1600: faster than the field. So the induction machine is pushed and gives power back.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Someone must push: the DC machine is the motor. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Two machines on one shaft. Who drives whom? Look at the induction machine: does it run faster or slower than its field?
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{4} = 1500$ rpm.
+2. The dc machine has brought the shaft to 1600 rpm. That is above 1500.
+3. So the slip is negative. The induction machine is a **generator**. It brakes the shaft.
+4. Somebody must push against this brake: the dc machine. It is the **motor**.
+5. Option **(C)**.
 
 ### Why not the others
-- **(B)** below 1500 rpm. The great trap.
-- **(A)**, **(D)** both alike: who would drive, who take?
+- **(B)** is the main trap: the exact opposite. It would be right if the dc machine ran at 1400 rpm.
+- **(A)** and **(D)** are impossible: one cannot have two generators without someone who drives, nor two motors without a load.
+
+What happens to the speed? As soon as the brake acts, it falls a little, and the dc machine takes more current. It settles between 1500 and 1600.
+
+"The phase sequence being consistent" means: the field turns in the same direction as the shaft. Otherwise the slip would be about 2 and the machine would brake very hard.
+
+By the way, one of the two gives power, the other takes it: so energy flows from the battery to the grid.
 
 ```remember
-**Above the field speed: generator.** Like a train downhill feeding back.
+Above synchronous speed: **generator**. The other one must drive.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -65178,17 +67967,33 @@ the induction machine is also connected to a 50 Hz, three-phase source, the phas
 ', solution_md = '**Answer: (C) the dc machine acts as a motor, and the induction machine acts as a generator.**
 
 ### The idea
-Compare with 1500 rpm. The set runs at 1600: faster than the field. So the induction machine is pushed and gives power back.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Someone must push: the DC machine is the motor. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Two machines on one shaft. Who drives whom? Look at the induction machine: does it run faster or slower than its field?
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{4} = 1500$ rpm.
+2. The dc machine has brought the shaft to 1600 rpm. That is above 1500.
+3. So the slip is negative. The induction machine is a **generator**. It brakes the shaft.
+4. Somebody must push against this brake: the dc machine. It is the **motor**.
+5. Option **(C)**.
 
 ### Why not the others
-- **(B)** below 1500 rpm. The great trap.
-- **(A)**, **(D)** both alike: who would drive, who take?
+- **(B)** is the main trap: the exact opposite. It would be right if the dc machine ran at 1400 rpm.
+- **(A)** and **(D)** are impossible: one cannot have two generators without someone who drives, nor two motors without a load.
+
+What happens to the speed? As soon as the brake acts, it falls a little, and the dc machine takes more current. It settles between 1500 and 1600.
+
+"The phase sequence being consistent" means: the field turns in the same direction as the shaft. Otherwise the slip would be about 2 and the machine would brake very hard.
+
+By the way, one of the two gives power, the other takes it: so energy flows from the battery to the grid.
 
 ```remember
-**Above the field speed: generator.** Like a train downhill feeding back.
+Above synchronous speed: **generator**. The other one must drive.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66065,17 +68870,39 @@ The Laplace transform of $g(t)$ is
 ', '**Answer: (C) $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.**
 
 ### The idea
-A box = step up at the beginning, step down at the end. A step at $a$: $\dfrac{e^{-as}}{s}$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+A pulse is a step up and later a step down.
+
+### This question, step by step
+1. g goes up at 3 and down at 5: $g(t) = u(t - 3) - u(t - 5)$.
+2. $G(s) = \dfrac{e^{-3s} - e^{-5s}}{s}$.
+3. Take $e^{-3s}$ out: $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$, option **(C)**.
+
+### Check
+The area is 2. For very small s: $1 - e^{-2s} \approx 2s$. $G(0) = 2$ ✓.
 
 ### Why not the others
-- **(B)** the sign turned. The great trap: looks nearly right.
-- **(A)**, **(D)** $e^{+}$: would be before time 0.
+- **(B)** has the signs exchanged. This is the main trap. Its value at s = 0 would be −2, a negative area.
+- **(A)** and **(D)** have $e^{+3s}$ and $e^{+5s}$. A plus in the exponent means: earlier, before zero. Our pulse comes later.
+
+The form of (C) tells a story: a pulse of the length 2, $\dfrac{1 - e^{-2s}}{s}$, and then a delay of 3. So one can write it down directly.
+
+The first part of this question connects f and g: $g(t) = f\left(\dfrac t2 - 1.5\right)$, stretched to double length and shifted.
 
 ```remember
-**Check: $s\to0$ gives the area, +2.** (B) gives −2.
+Step up at a: $+\dfrac{e^{-as}}{s}$. Step down at b: $-\dfrac{e^{-bs}}{s}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -66087,17 +68914,39 @@ The Laplace transform of $g(t)$ is
 ', solution_md = '**Answer: (C) $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$.**
 
 ### The idea
-A box = step up at the beginning, step down at the end. A step at $a$: $\dfrac{e^{-as}}{s}$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{e^{-3s}-e^{-5s}}{s}$. Take out $e^{-3s}$: option **(C)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+A pulse is a step up and later a step down.
+
+### This question, step by step
+1. g goes up at 3 and down at 5: $g(t) = u(t - 3) - u(t - 5)$.
+2. $G(s) = \dfrac{e^{-3s} - e^{-5s}}{s}$.
+3. Take $e^{-3s}$ out: $\dfrac{e^{-3s}}{s}\left(1 - e^{-2s}\right)$, option **(C)**.
+
+### Check
+The area is 2. For very small s: $1 - e^{-2s} \approx 2s$. $G(0) = 2$ ✓.
 
 ### Why not the others
-- **(B)** the sign turned. The great trap: looks nearly right.
-- **(A)**, **(D)** $e^{+}$: would be before time 0.
+- **(B)** has the signs exchanged. This is the main trap. Its value at s = 0 would be −2, a negative area.
+- **(A)** and **(D)** have $e^{+3s}$ and $e^{+5s}$. A plus in the exponent means: earlier, before zero. Our pulse comes later.
+
+The form of (C) tells a story: a pulse of the length 2, $\dfrac{1 - e^{-2s}}{s}$, and then a delay of 3. So one can write it down directly.
+
+The first part of this question connects f and g: $g(t) = f\left(\dfrac t2 - 1.5\right)$, stretched to double length and shifted.
 
 ```remember
-**Check: $s\to0$ gives the area, +2.** (B) gives −2.
+Step up at a: $+\dfrac{e^{-as}}{s}$. Step down at b: $-\dfrac{e^{-bs}}{s}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -66982,17 +69831,35 @@ $F_1(s)$ with the Laplace variable set as $s = \sigma + j\omega$. If $G(s) = \df
 ', '**Answer: (B) an ideal delayed impulse $\delta(t - \tau)$.**
 
 ### The idea
-$F_1$ times its mirror is just $|F_1|^2$: cancels with the bottom. What is left is only the trace of the delay.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$G = e^{-s\tau}$: option **(B)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+The expression looks frightening, but it is only a puzzle. A complex number times its conjugate is the square of its size: $F_1F_1^* = |F_1|^2$.
+
+### This question, step by step
+1. The delayed function: $F_2(s) = e^{-s\tau}F_1(s)$.
+2. $G(s) = \dfrac{e^{-s\tau}F_1F_1^*}{|F_1|^2} = e^{-s\tau}$.
+3. An impulse has the transform 1. With the delay: $e^{-s\tau}$.
+4. So the result is $\delta(t - \tau)$, a **delayed impulse**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the delay. The great trap.
-- **(C)**, **(D)** a step would need $\dfrac1s$.
+- **(A)** forgets the delay. This is the main trap.
+- **(C)** and **(D)** are steps. They would need an additional $\dfrac1s$.
+
+What is this good for? Suppose you have two recordings of the same sound, one a bit later. You do not know the delay. This calculation makes a sharp peak just at the delay τ, whatever the sound was. So one finds the distance of an aeroplane or the place of a leak in a pipe (from the noise at two points).
 
 ```remember
-**1 ↔ δ(t). $e^{-s\tau}$ ↔ δ(t−τ).** So one finds the delay of an echo (radar, phase correlation).
+Strange expression with * and | |: **z·z\* = |z|²**. Then it cancels.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -67001,17 +69868,35 @@ $F_1(s)$ with the Laplace variable set as $s = \sigma + j\omega$. If $G(s) = \df
 ', solution_md = '**Answer: (B) an ideal delayed impulse $\delta(t - \tau)$.**
 
 ### The idea
-$F_1$ times its mirror is just $|F_1|^2$: cancels with the bottom. What is left is only the trace of the delay.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$G = e^{-s\tau}$: option **(B)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+The expression looks frightening, but it is only a puzzle. A complex number times its conjugate is the square of its size: $F_1F_1^* = |F_1|^2$.
+
+### This question, step by step
+1. The delayed function: $F_2(s) = e^{-s\tau}F_1(s)$.
+2. $G(s) = \dfrac{e^{-s\tau}F_1F_1^*}{|F_1|^2} = e^{-s\tau}$.
+3. An impulse has the transform 1. With the delay: $e^{-s\tau}$.
+4. So the result is $\delta(t - \tau)$, a **delayed impulse**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the delay. The great trap.
-- **(C)**, **(D)** a step would need $\dfrac1s$.
+- **(A)** forgets the delay. This is the main trap.
+- **(C)** and **(D)** are steps. They would need an additional $\dfrac1s$.
+
+What is this good for? Suppose you have two recordings of the same sound, one a bit later. You do not know the delay. This calculation makes a sharp peak just at the delay τ, whatever the sound was. So one finds the distance of an aeroplane or the place of a leak in a pipe (from the noise at two points).
 
 ```remember
-**1 ↔ δ(t). $e^{-s\tau}$ ↔ δ(t−τ).** So one finds the delay of an echo (radar, phase correlation).
+Strange expression with * and | |: **z·z\* = |z|²**. Then it cancels.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -67555,16 +70440,30 @@ Step response: starts at **0**, ends at **H(0)**. Two checks, no integral needed
 ', '**Answer: (B) 45°.**
 
 ### The idea
-In a salient machine the angle comes from the **q-axis** reactance.
+A **salient-pole** machine has a small gap at the poles (d-axis) and a large one between them (q-axis). So it has two reactances. For the power angle only the q-axis is needed:
 
-### This question
-$\tan\delta = \dfrac{I X_q}{V} = \dfrac{1\cdot1}{1} = 1$: 45°. Option **(B)**.
+```formula
+$$\tan\delta = \frac{IX_q\cos\phi}{V + IX_q\sin\phi}\quad\text{(lagging current)}$$
+```
+
+Why $X_q$? The sum $V + jIX_q$ points exactly in the direction of E. So it gives the angle. For the **length** of E one needs $X_d$ as well.
+
+### This question, step by step
+1. Rated values: V = 1, I = 1. Unity power factor: $\cos\phi = 1$, $\sin\phi = 0$.
+2. $\tan\delta = \dfrac{1\times1.0}{1} = 1$.
+3. $\delta = $ **45°**, option **(B)**.
 
 ### Why not the others
-50.2° with $X_d$ would be the great trap. **(A)**, **(C)**, **(D)** no.
+- With $X_d = 1.2$ one gets $\tan\delta = 1.2$ and 50°. This is the main trap. It is not offered, so one notices it.
+- **(A) 30°**, **(C) 60°** and **(D) 90°** are only round angles.
+
+And how large is E? $|V + jIX_q| = 1.414$. $I_d = I\sin45^\circ = 0.707$. $E = 1.414 + (1.2 - 1.0)\times0.707 = 1.556$ pu.
+
+### Check
+Power: $\dfrac{1.556}{1.2}\sin45^\circ + \dfrac12\left(\dfrac{1}{1.0} - \dfrac{1}{1.2}\right)\sin90^\circ = 0.917 + 0.083 = 1$ ✓.
 
 ```remember
-**Angle: X_q. Size of E: then X_d.**
+Angle: **X_q** alone. Length: X_d too.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -67572,16 +70471,30 @@ $\tan\delta = \dfrac{I X_q}{V} = \dfrac{1\cdot1}{1} = 1$: 45°. Option **(B)**.
 ', solution_md = '**Answer: (B) 45°.**
 
 ### The idea
-In a salient machine the angle comes from the **q-axis** reactance.
+A **salient-pole** machine has a small gap at the poles (d-axis) and a large one between them (q-axis). So it has two reactances. For the power angle only the q-axis is needed:
 
-### This question
-$\tan\delta = \dfrac{I X_q}{V} = \dfrac{1\cdot1}{1} = 1$: 45°. Option **(B)**.
+```formula
+$$\tan\delta = \frac{IX_q\cos\phi}{V + IX_q\sin\phi}\quad\text{(lagging current)}$$
+```
+
+Why $X_q$? The sum $V + jIX_q$ points exactly in the direction of E. So it gives the angle. For the **length** of E one needs $X_d$ as well.
+
+### This question, step by step
+1. Rated values: V = 1, I = 1. Unity power factor: $\cos\phi = 1$, $\sin\phi = 0$.
+2. $\tan\delta = \dfrac{1\times1.0}{1} = 1$.
+3. $\delta = $ **45°**, option **(B)**.
 
 ### Why not the others
-50.2° with $X_d$ would be the great trap. **(A)**, **(C)**, **(D)** no.
+- With $X_d = 1.2$ one gets $\tan\delta = 1.2$ and 50°. This is the main trap. It is not offered, so one notices it.
+- **(A) 30°**, **(C) 60°** and **(D) 90°** are only round angles.
+
+And how large is E? $|V + jIX_q| = 1.414$. $I_d = I\sin45^\circ = 0.707$. $E = 1.414 + (1.2 - 1.0)\times0.707 = 1.556$ pu.
+
+### Check
+Power: $\dfrac{1.556}{1.2}\sin45^\circ + \dfrac12\left(\dfrac{1}{1.0} - \dfrac{1}{1.2}\right)\sin90^\circ = 0.917 + 0.083 = 1$ ✓.
 
 ```remember
-**Angle: X_q. Size of E: then X_d.**
+Angle: **X_q** alone. Length: X_d too.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -68039,20 +70952,26 @@ First the **rules**, then the table with the old values.
 Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is
 
 ![Four Vo against Vi graphs. A: 0 for negative input, slope 1 up to 4.3 V, then flat at 4.3 V. B: flat at 4.3 V, slope 1 from 4.3 to 10 V, then flat at 10 V. C: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, then flat at 5.7 V. D: flat at −5.7 V, slope 1 from −5.7 to 10 V, then flat at 10 V](fig:q-gate2011-q47-2)
-', '**Answer: (C) flat at −0.7 V, slope 1 up to 5.7 V, then flat at 5.7 V.**
+', '**Answer: (C) Characteristic (C).**
 
 ### The idea
-Who opens first on each side? Above: diode with 5 V: 5.7. Below: the Zener as a plain diode: −0.7.
+A clipper with two branches. Find for each branch the output voltage at which it begins to conduct. Between these two levels nothing conducts, and the output simply follows the input.
 
-### This question
-Option **(C)**. The Zener''s 10 V is never reached.
+### This question, step by step
+1. Upwards, diode D with the battery: at $5 + 0.7 = $ **5.7 V**.
+2. Upwards, the Zener: it would break through at 10 V. But the output never comes there, D holds it at 5.7 V.
+3. Downwards, the Zener: its arrow points up. For a negative output it works like a normal diode. It conducts at **−0.7 V**.
+4. So: flat at −0.7 V, slope 1, flat at 5.7 V. Graph **(C)**.
 
 ### Why not the others
-- **(D)** the Zener''s 10 V. The great trap.
-- **(A)**, **(B)** 4.3: the 0.7 taken away.
+- **(D)** has −5.7 and 10. This is the main trap: battery and Zener were exchanged.
+- **(A)** has $5 - 0.7 = 4.3$: the drop of the diode was subtracted. The output must first overcome the battery **and** the diode.
+- **(B)** mixes 4.3 with the 10 V.
+
+A Zener in one direction is a normal diode. This is easily forgotten. So one Zener alone already clips on both sides: at $V_Z$ and at −0.7 V.
 
 ```remember
-**The first one to open rules.**
+Limit = battery **+** 0.7. Zener: $V_Z$ in one direction, **0.7** in the other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -68063,20 +70982,26 @@ Option **(C)**. The Zener''s 10 V is never reached.
 Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is
 
 ![Four Vo against Vi graphs. A: 0 for negative input, slope 1 up to 4.3 V, then flat at 4.3 V. B: flat at 4.3 V, slope 1 from 4.3 to 10 V, then flat at 10 V. C: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, then flat at 5.7 V. D: flat at −5.7 V, slope 1 from −5.7 to 10 V, then flat at 10 V](fig:q-gate2011-q47-2)
-', solution_md = '**Answer: (C) flat at −0.7 V, slope 1 up to 5.7 V, then flat at 5.7 V.**
+', solution_md = '**Answer: (C) Characteristic (C).**
 
 ### The idea
-Who opens first on each side? Above: diode with 5 V: 5.7. Below: the Zener as a plain diode: −0.7.
+A clipper with two branches. Find for each branch the output voltage at which it begins to conduct. Between these two levels nothing conducts, and the output simply follows the input.
 
-### This question
-Option **(C)**. The Zener''s 10 V is never reached.
+### This question, step by step
+1. Upwards, diode D with the battery: at $5 + 0.7 = $ **5.7 V**.
+2. Upwards, the Zener: it would break through at 10 V. But the output never comes there, D holds it at 5.7 V.
+3. Downwards, the Zener: its arrow points up. For a negative output it works like a normal diode. It conducts at **−0.7 V**.
+4. So: flat at −0.7 V, slope 1, flat at 5.7 V. Graph **(C)**.
 
 ### Why not the others
-- **(D)** the Zener''s 10 V. The great trap.
-- **(A)**, **(B)** 4.3: the 0.7 taken away.
+- **(D)** has −5.7 and 10. This is the main trap: battery and Zener were exchanged.
+- **(A)** has $5 - 0.7 = 4.3$: the drop of the diode was subtracted. The output must first overcome the battery **and** the diode.
+- **(B)** mixes 4.3 with the 10 V.
+
+A Zener in one direction is a normal diode. This is easily forgotten. So one Zener alone already clips on both sides: at $V_Z$ and at −0.7 V.
 
 ```remember
-**The first one to open rules.**
+Limit = battery **+** 0.7. Zener: $V_Z$ in one direction, **0.7** in the other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -69875,18 +72800,32 @@ generator is 5 MW-s/MVA and the generator reactance is 1 pu. The critical cleari
 ', '**Answer: (D) 79.6.**
 
 ### The idea
-Dead short: nothing goes out. After clearing the old curve is back. The critical angle is where both areas just balance.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+Short circuit at the terminals: no power goes out. After clearing, everything is as before.
+
+```formula
+$$\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$$
+```
 
 ### This question, step by step
-1. $P_{max} = \dfrac{1.5}{1.5} = 1$; $\sin\delta_0 = 0.5$: 30°, far limit 150°
-2. $\cos\delta_c = \dfrac{2\pi}{3}\cdot0.5+\cos150° = 1.047-0.866 = 0.181$
-3. 79.6°. Option **(D)**.
+1. $X = 1 + 0.5 = 1.5$. $P_{max} = \dfrac{1.5\times1}{1.5} = 1$ pu.
+2. Start: $\sin\delta_0 = 0.5$, so $\delta_0 = 30^\circ$.
+3. $\pi - 2\delta_0 = 120^\circ = 2.094$ rad.
+4. $\cos\delta_c = 2.094\times0.5 - 0.866 = 0.181$.
+5. $\delta_c = $ **79.6°**, option **(D)**.
+
+### Check
+Area while speeding up: $0.5\times(79.6^\circ - 30^\circ) = 0.433$. Area while braking from 79.6° to 150°: $(\cos79.6^\circ - \cos150^\circ) - 0.5\times1.229 = 1.047 - 0.614 = 0.433$ ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** no. Trap: taking 1.5 as peak: forgets the reactance 1.5.
+- The main trap is to leave the 120° in degrees.
+- **(A) 53.5**, **(B) 60.2** and **(C) 70.8** have cosines of 0.59, 0.50 and 0.33. They come from a wrong starting angle or a missing term.
+
+The constant H = 5 is not needed. It decides **how long** it takes to reach this angle, not the angle itself. The time would be $\sqrt{\dfrac{2\times49.6^\circ}{900}} = 0.33$ s.
 
 ```remember
-$\cos\delta_c = (\pi-2\delta_0)\sin\delta_0-\cos\delta_0$. **For δ₀ = 30°: 79.6°.**
+Critical **angle**: without H. Critical **time**: with H.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2012-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -69895,18 +72834,32 @@ generator is 5 MW-s/MVA and the generator reactance is 1 pu. The critical cleari
 ', solution_md = '**Answer: (D) 79.6.**
 
 ### The idea
-Dead short: nothing goes out. After clearing the old curve is back. The critical angle is where both areas just balance.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+Short circuit at the terminals: no power goes out. After clearing, everything is as before.
+
+```formula
+$$\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$$
+```
 
 ### This question, step by step
-1. $P_{max} = \dfrac{1.5}{1.5} = 1$; $\sin\delta_0 = 0.5$: 30°, far limit 150°
-2. $\cos\delta_c = \dfrac{2\pi}{3}\cdot0.5+\cos150° = 1.047-0.866 = 0.181$
-3. 79.6°. Option **(D)**.
+1. $X = 1 + 0.5 = 1.5$. $P_{max} = \dfrac{1.5\times1}{1.5} = 1$ pu.
+2. Start: $\sin\delta_0 = 0.5$, so $\delta_0 = 30^\circ$.
+3. $\pi - 2\delta_0 = 120^\circ = 2.094$ rad.
+4. $\cos\delta_c = 2.094\times0.5 - 0.866 = 0.181$.
+5. $\delta_c = $ **79.6°**, option **(D)**.
+
+### Check
+Area while speeding up: $0.5\times(79.6^\circ - 30^\circ) = 0.433$. Area while braking from 79.6° to 150°: $(\cos79.6^\circ - \cos150^\circ) - 0.5\times1.229 = 1.047 - 0.614 = 0.433$ ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** no. Trap: taking 1.5 as peak: forgets the reactance 1.5.
+- The main trap is to leave the 120° in degrees.
+- **(A) 53.5**, **(B) 60.2** and **(C) 70.8** have cosines of 0.59, 0.50 and 0.33. They come from a wrong starting angle or a missing term.
+
+The constant H = 5 is not needed. It decides **how long** it takes to reach this angle, not the angle itself. The time would be $\sqrt{\dfrac{2\times49.6^\circ}{900}} = 0.33$ s.
 
 ```remember
-$\cos\delta_c = (\pi-2\delta_0)\sin\delta_0-\cos\delta_0$. **For δ₀ = 30°: 79.6°.**
+Critical **angle**: without H. Critical **time**: with H.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71664,18 +74617,34 @@ $V_0\approx\dfrac{V_i}{4}\times\dfrac{\Delta R}{R}$: $3\times0.01 = 30$ mV. Two 
 ', '**Answer: (B) 125 and 250.**
 
 ### The idea
-The series resistor always carries 50 mA. They share: Zener and load.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
+
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+Here the current through 100 Ω is always the same: both its ends have fixed voltages. The Zener and the load share it. What the one does not take, the other must take.
 
 ### This question, step by step
-1. Zener needs 10: load at most 40 mA: $\dfrac{5}{0.04} = 125\ \Omega$
-2. No load: all 50 mA in the Zener: 250 mW. Option **(B)**.
+1. $I_s = \dfrac{10 - 5}{100} = 50$ mA.
+2. **Smallest load resistance**: the Zener needs at least 10 mA (knee current). For the load are left 40 mA. $R_L = \dfrac{5}{40\ \text{mA}} = $ **125 Ω**.
+3. **Power of the Zener**: worst case without load, all 50 mA: $5\times50 = $ **250 mW**.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** half the power. The great trap: think of no load.
-- **(C)**, **(D)** no.
+- **(A)** 125 mW takes the Zener with 25 mA, or only half of the current. This is the main trap. For the rating always think of the load being pulled out.
+- **(C)** and **(D)** with 250 Ω: the load would take only 20 mA.
+- If you forget the knee current, you get $\dfrac{5}{50} = 100$ Ω. It is not offered.
+
+Both answers come from the two extreme cases: once the load takes as much as possible, once nothing.
+
+A Zener without load works hardest. This is contrary to most devices, which are cool without load.
 
 ```remember
-**Two worst cases: full load for R, no load for P.**
+Load: $I_s - I_{knee}$. Rating: $V_Z\times I_s$ (load removed).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -71685,18 +74654,34 @@ The series resistor always carries 50 mA. They share: Zener and load.
 ', solution_md = '**Answer: (B) 125 and 250.**
 
 ### The idea
-The series resistor always carries 50 mA. They share: Zener and load.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
+
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+Here the current through 100 Ω is always the same: both its ends have fixed voltages. The Zener and the load share it. What the one does not take, the other must take.
 
 ### This question, step by step
-1. Zener needs 10: load at most 40 mA: $\dfrac{5}{0.04} = 125\ \Omega$
-2. No load: all 50 mA in the Zener: 250 mW. Option **(B)**.
+1. $I_s = \dfrac{10 - 5}{100} = 50$ mA.
+2. **Smallest load resistance**: the Zener needs at least 10 mA (knee current). For the load are left 40 mA. $R_L = \dfrac{5}{40\ \text{mA}} = $ **125 Ω**.
+3. **Power of the Zener**: worst case without load, all 50 mA: $5\times50 = $ **250 mW**.
+4. Option **(B)**.
 
 ### Why not the others
-- **(A)** half the power. The great trap: think of no load.
-- **(C)**, **(D)** no.
+- **(A)** 125 mW takes the Zener with 25 mA, or only half of the current. This is the main trap. For the rating always think of the load being pulled out.
+- **(C)** and **(D)** with 250 Ω: the load would take only 20 mA.
+- If you forget the knee current, you get $\dfrac{5}{50} = 100$ Ω. It is not offered.
+
+Both answers come from the two extreme cases: once the load takes as much as possible, once nothing.
+
+A Zener without load works hardest. This is contrary to most devices, which are cool without load.
 
 ```remember
-**Two worst cases: full load for R, no load for P.**
+Load: $I_s - I_{knee}$. Rating: $V_Z\times I_s$ (load removed).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71983,17 +74968,24 @@ Thevenin voltage: take the load **off**. Then $I_2 = 0$. With it the first diamo
 ', '**Answer: (D) 0 for all $t$.**
 
 ### The idea
-W and X stand exactly alike: same diodes above, same below. So they always have the same voltage.
+It looks like a bridge rectifier, but look at the arrows. The four diodes are not placed like those of a bridge. Both upper ones point to Y, both lower ones come from Z. W and X are in exactly the **same** situation.
 
-### This question
-No difference, no current in the 1 kΩ: 0. Option **(D)**.
+### This question, step by step
+1. Y positive: all four diodes would have to conduct against their arrows. Nothing flows. No current in the resistor WX: 0 V.
+2. Z positive: the current goes from Z through both lower diodes to W and X, and through both upper ones to Y. All four are closed.
+3. Then W and X are both connected directly with Z. So they have the same voltage. Again 0 V between them.
+4. **0 for all t**: option **(D)**.
 
 ### Why not the others
-- **(B)**, **(C)** half waves: the great trap: it looks like a bridge rectifier, but the diodes point otherwise.
-- **(A)** no.
+- **(B)** is a positive half-wave and **(C)** a negative one. This is the main trap: seeing the picture and thinking "rectifier".
+- **(A)** $\sin\omega t$: 1000 V with 1 kΩ, a play with the numbers.
+
+The large voltage of 1000 V should impress you. The symmetry decides: if two points have the same neighbours in the same way, they have the same voltage. Then nothing flows between them.
+
+A real bridge has at each of the points W and X one arrow coming in from Y and one from Z.
 
 ```remember
-**Symmetry first, calculation after.**
+Look for **symmetry** first. Equal neighbours, equal voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72003,17 +74995,24 @@ No difference, no current in the 1 kΩ: 0. Option **(D)**.
 ', solution_md = '**Answer: (D) 0 for all $t$.**
 
 ### The idea
-W and X stand exactly alike: same diodes above, same below. So they always have the same voltage.
+It looks like a bridge rectifier, but look at the arrows. The four diodes are not placed like those of a bridge. Both upper ones point to Y, both lower ones come from Z. W and X are in exactly the **same** situation.
 
-### This question
-No difference, no current in the 1 kΩ: 0. Option **(D)**.
+### This question, step by step
+1. Y positive: all four diodes would have to conduct against their arrows. Nothing flows. No current in the resistor WX: 0 V.
+2. Z positive: the current goes from Z through both lower diodes to W and X, and through both upper ones to Y. All four are closed.
+3. Then W and X are both connected directly with Z. So they have the same voltage. Again 0 V between them.
+4. **0 for all t**: option **(D)**.
 
 ### Why not the others
-- **(B)**, **(C)** half waves: the great trap: it looks like a bridge rectifier, but the diodes point otherwise.
-- **(A)** no.
+- **(B)** is a positive half-wave and **(C)** a negative one. This is the main trap: seeing the picture and thinking "rectifier".
+- **(A)** $\sin\omega t$: 1000 V with 1 kΩ, a play with the numbers.
+
+The large voltage of 1000 V should impress you. The symmetry decides: if two points have the same neighbours in the same way, they have the same voltage. Then nothing flows between them.
+
+A real bridge has at each of the points W and X one arrow coming in from Y and one from Z.
 
 ```remember
-**Symmetry first, calculation after.**
+Look for **symmetry** first. Equal neighbours, equal voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72345,17 +75344,29 @@ then the Boolean expression for Z is
 ', '**Answer: (B) $\overline{X}Y$.**
 
 ### The idea
-The resistor pulls Z up. Two hands can pull it down: the transistor (X = 1) and the diode (Y = 0).
+The output Z is pulled up to 5 V by the resistor. Two things can pull it down: the transistor (if X = 1) and the diode (if Y = 0, because then the current can flow into the terminal Y).
 
-### This question
-Z is 1 only if neither pulls: X = 0 and Y = 1. Option **(B)**.
+### This question, step by step
+| X | Y | Transistor | Diode | Z |
+|---|---|---|---|---|
+| 0 | 0 | off | pulls down | 0 |
+| 0 | 1 | off | no | **1** |
+| 1 | 0 | on | – | 0 |
+| 1 | 1 | on | blocked | 0 |
+
+Z is 1 only for X = 0 and Y = 1: $Z = \overline X\,Y$, option **(B)**.
 
 ### Why not the others
-- **(D)** treats the diode as if Y = 1 pulled. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** $\overline{XY}$ is the main trap: a transistor and a diode at the input look like the old DTL NAND. But here the diode sits at the **output**, and its arrow points to Y.
+- **(C)** has both exchanged.
+- **(A)** forgets that the transistor turns X over.
+
+In words: Z = (not X) AND Y. The transistor alone gives $\overline X$. The diode with the pull-up resistor makes an AND of it with Y. "Several things that can pull a line down" always gives an AND of their not-active states. This is called **wired AND**.
+
+Four lines of a table take 30 seconds and are safe.
 
 ```remember
-**Diode pointing to the input: AND.**
+Ask: what can pull Z **down**? Z is 1 only if none does.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72366,17 +75377,29 @@ then the Boolean expression for Z is
 ', solution_md = '**Answer: (B) $\overline{X}Y$.**
 
 ### The idea
-The resistor pulls Z up. Two hands can pull it down: the transistor (X = 1) and the diode (Y = 0).
+The output Z is pulled up to 5 V by the resistor. Two things can pull it down: the transistor (if X = 1) and the diode (if Y = 0, because then the current can flow into the terminal Y).
 
-### This question
-Z is 1 only if neither pulls: X = 0 and Y = 1. Option **(B)**.
+### This question, step by step
+| X | Y | Transistor | Diode | Z |
+|---|---|---|---|---|
+| 0 | 0 | off | pulls down | 0 |
+| 0 | 1 | off | no | **1** |
+| 1 | 0 | on | – | 0 |
+| 1 | 1 | on | blocked | 0 |
+
+Z is 1 only for X = 0 and Y = 1: $Z = \overline X\,Y$, option **(B)**.
 
 ### Why not the others
-- **(D)** treats the diode as if Y = 1 pulled. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** $\overline{XY}$ is the main trap: a transistor and a diode at the input look like the old DTL NAND. But here the diode sits at the **output**, and its arrow points to Y.
+- **(C)** has both exchanged.
+- **(A)** forgets that the transistor turns X over.
+
+In words: Z = (not X) AND Y. The transistor alone gives $\overline X$. The diode with the pull-up resistor makes an AND of it with Y. "Several things that can pull a line down" always gives an AND of their not-active states. This is called **wired AND**.
+
+Four lines of a table take 30 seconds and are safe.
 
 ```remember
-**Diode pointing to the input: AND.**
+Ask: what can pull Z **down**? Z is 1 only if none does.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72560,16 +75583,31 @@ One stage after the other. First: two inputs, so two parts.
 ', '**Answer: (C) $(q_1R_1 + q_2R_2)/(R_1 + R_2)$.**
 
 ### The idea
-In series reactances add and resistances add. $Q$ is one divided by the other. So write each reactance as $q\times R$.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
 
-### This question
-$Q = \dfrac{q_1R_1+q_2R_2}{R_1+R_2}$. Option **(C)**.
+```formula
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
+```
+
+In a series circuit two things simply add: the reactances and the resistances. The Q factors themselves do **not** add. So go back from Q to the reactance, add, and form the ratio again.
+
+### This question, step by step
+1. Reactances: $X_1 = q_1R_1$, $X_2 = q_2R_2$.
+2. Sum: $q_1R_1 + q_2R_2$. (No magnetic coupling, so nothing else.)
+3. Resistances: $R_1 + R_2$.
+4. $Q = \dfrac{q_1R_1 + q_2R_2}{R_1 + R_2}$, option **(C)**.
 
 ### Why not the others
-$Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible at all!
+- **(A)** is only the upper part. This is the main trap. It has the unit ohm, but Q is a pure number.
+- **(D)** also has ohms, **(B)** has 1/ohm. So a look at the units leaves only (C)!
+
+### Check
+Two equal coils: $\dfrac{2qR}{2R} = q$ ✓. Two equal bells do not ring longer than one.
+
+The result is an average with weights. The coil with the larger resistance counts more. So the total Q lies always **between** $q_1$ and $q_2$.
 
 ```remember
-**A weighted average:** the coil with the larger resistance counts more. Two equal coils: $Q$ unchanged ✓ (test: only (C) gives it).
+Q has **no unit**. First test for the options.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72577,16 +75615,31 @@ $Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible 
 ', solution_md = '**Answer: (C) $(q_1R_1 + q_2R_2)/(R_1 + R_2)$.**
 
 ### The idea
-In series reactances add and resistances add. $Q$ is one divided by the other. So write each reactance as $q\times R$.
+The **Q factor** (quality) tells how much energy swings to and fro compared with what is lost in the resistance. A good bell rings long: high Q. A wooden box only says "tock": low Q.
 
-### This question
-$Q = \dfrac{q_1R_1+q_2R_2}{R_1+R_2}$. Option **(C)**.
+```formula
+series circuit: $\displaystyle Q = \frac{\omega_0L}{R} = \frac{1}{\omega_0CR}$
+```
+
+In a series circuit two things simply add: the reactances and the resistances. The Q factors themselves do **not** add. So go back from Q to the reactance, add, and form the ratio again.
+
+### This question, step by step
+1. Reactances: $X_1 = q_1R_1$, $X_2 = q_2R_2$.
+2. Sum: $q_1R_1 + q_2R_2$. (No magnetic coupling, so nothing else.)
+3. Resistances: $R_1 + R_2$.
+4. $Q = \dfrac{q_1R_1 + q_2R_2}{R_1 + R_2}$, option **(C)**.
 
 ### Why not the others
-$Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible at all!
+- **(A)** is only the upper part. This is the main trap. It has the unit ohm, but Q is a pure number.
+- **(D)** also has ohms, **(B)** has 1/ohm. So a look at the units leaves only (C)!
+
+### Check
+Two equal coils: $\dfrac{2qR}{2R} = q$ ✓. Two equal bells do not ring longer than one.
+
+The result is an average with weights. The coil with the larger resistance counts more. So the total Q lies always **between** $q_1$ and $q_2$.
 
 ```remember
-**A weighted average:** the coil with the larger resistance counts more. Two equal coils: $Q$ unchanged ✓ (test: only (C) gives it).
+Q has **no unit**. First test for the options.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -72614,17 +75667,26 @@ $Q$ has no unit. (A), (D) are ohms, (B) is one per ohm. So only (C) is possible 
 ', '**Answer: (B) 98.**
 
 ### The idea
-The negative sequence makes a field that runs **backwards**. The rotor meets it head-on.
+If the three phases are not quite equal, a second, weaker field appears. It turns **backwards**. This is the **negative sequence**. The rotor runs towards it. So it sees this field pass very fast, like a train that comes from the opposite direction.
 
-### This question
-$1500+1440 = 2940$ rpm; $\dfrac{2940\cdot4}{120} = 98$ Hz. Option **(B)**.
+### This question, step by step
+1. $N_s = 1500$ rpm, backwards. The rotor: 1440 rpm, forwards.
+2. Their speeds add: $1500 + 1440 = 2940$ rpm.
+3. Frequency: $\dfrac{4\times2940}{120} = $ **98 Hz**, option **(B)**.
+
+### Check
+With the slip: $s = 0.04$. For the backward field the slip is $2 - s = 1.96$. $1.96\times50 = 98$ ✓.
 
 ### Why not the others
-- **(A) 100** forgets the slip. The trap.
-- **(D) 48** the rotor alone. **(C)** no.
+- **(A) 100** forgets the slip of the rotor. This is the main trap.
+- **(D) 48** is $0.96\times50$, the speed of the rotor as a frequency.
+- **(C) 52** is $50 + 2$.
+- 2 Hz would be the frequency of the normal, forward current.
+
+Why is unbalance so dangerous for a motor? This 98 Hz current runs only in the outer skin of the rotor bars and heats them strongly. Moreover the backward field is met with a small impedance, as at the start. So 5% unbalance of the voltage gives about 30% unbalance of the current.
 
 ```remember
-**Backward slip = 2 − s.** Nearly 100 Hz in the rotor: heats it badly, hence protection against unbalance.
+Backward field: slip **2 − s**, nearly twice the supply frequency.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -72632,17 +75694,26 @@ $1500+1440 = 2940$ rpm; $\dfrac{2940\cdot4}{120} = 98$ Hz. Option **(B)**.
 ', solution_md = '**Answer: (B) 98.**
 
 ### The idea
-The negative sequence makes a field that runs **backwards**. The rotor meets it head-on.
+If the three phases are not quite equal, a second, weaker field appears. It turns **backwards**. This is the **negative sequence**. The rotor runs towards it. So it sees this field pass very fast, like a train that comes from the opposite direction.
 
-### This question
-$1500+1440 = 2940$ rpm; $\dfrac{2940\cdot4}{120} = 98$ Hz. Option **(B)**.
+### This question, step by step
+1. $N_s = 1500$ rpm, backwards. The rotor: 1440 rpm, forwards.
+2. Their speeds add: $1500 + 1440 = 2940$ rpm.
+3. Frequency: $\dfrac{4\times2940}{120} = $ **98 Hz**, option **(B)**.
+
+### Check
+With the slip: $s = 0.04$. For the backward field the slip is $2 - s = 1.96$. $1.96\times50 = 98$ ✓.
 
 ### Why not the others
-- **(A) 100** forgets the slip. The trap.
-- **(D) 48** the rotor alone. **(C)** no.
+- **(A) 100** forgets the slip of the rotor. This is the main trap.
+- **(D) 48** is $0.96\times50$, the speed of the rotor as a frequency.
+- **(C) 52** is $50 + 2$.
+- 2 Hz would be the frequency of the normal, forward current.
+
+Why is unbalance so dangerous for a motor? This 98 Hz current runs only in the outer skin of the rotor bars and heats them strongly. Moreover the backward field is met with a small impedance, as at the start. So 5% unbalance of the voltage gives about 30% unbalance of the current.
 
 ```remember
-**Backward slip = 2 − s.** Nearly 100 Hz in the rotor: heats it badly, hence protection against unbalance.
+Backward field: slip **2 − s**, nearly twice the supply frequency.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -73854,16 +76925,31 @@ Each phase is the sum of its three parts. Carry the given ones to phase a, find 
 ', '**Answer: (C) $x^2\mathbf{a}_x + y^2\mathbf{a}_y + z^2\mathbf{a}_z$.**
 
 ### The idea
-B has no divergence. Now look: does the x-part contain an $x$, the y-part a $y$, the z-part a $z$? If none does, the divergence is 0 at once.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge" where they could start. In mathematics this is said by the divergence.
 
-### This question
-A, B, D: none contains its own letter: 0. C: $2x+2y+2z$: not 0. Option **(C)**.
+```formula
+$$\nabla\cdot\vec B = 0\quad\text{always}$$
+```
+
+So test each field: derive the x-part by x, the y-part by y, the z-part by z, and add. For a magnetic field the result must be zero.
+
+### This question, step by step
+1. (A) $y^2$ by x: 0. $z^2$ by y: 0. $x^2$ by z: 0. Sum 0. Possible.
+2. (B) and (D): in each part its own letter is missing. Sum 0. Possible.
+3. (C) $x^2$ by x: $2x$. $y^2$ by y: $2y$. $z^2$ by z: $2z$. Sum $2x + 2y + 2z$. Not zero.
+4. So **(C)** cannot be a magnetic field.
 
 ### Why not the others
-They all could be a B field. The trap: the question asks which does **not** fit.
+The question asks which one does **not** fit. This is the main trap: three fields are possible, only one is wrong.
+
+**(D)** looks complicated with its products, but it is no problem: the x-part $y^2z^2$ contains no x.
+
+A quick view without deriving: look for the field whose x-part contains x itself. If each part misses its own letter, the divergence is zero.
+
+Caution: this is enough, but not necessary. A field like $x\,\mathbf a_x - y\,\mathbf a_y$ contains the own letters and still has $1 - 1 = 0$.
 
 ```remember
-**No own letter → no divergence.** Two seconds.
+Magnetic field: **div = 0**. Own letter missing in each part: surely fine.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -73871,16 +76957,31 @@ They all could be a B field. The trap: the question asks which does **not** fit.
 ', solution_md = '**Answer: (C) $x^2\mathbf{a}_x + y^2\mathbf{a}_y + z^2\mathbf{a}_z$.**
 
 ### The idea
-B has no divergence. Now look: does the x-part contain an $x$, the y-part a $y$, the z-part a $z$? If none does, the divergence is 0 at once.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge" where they could start. In mathematics this is said by the divergence.
 
-### This question
-A, B, D: none contains its own letter: 0. C: $2x+2y+2z$: not 0. Option **(C)**.
+```formula
+$$\nabla\cdot\vec B = 0\quad\text{always}$$
+```
+
+So test each field: derive the x-part by x, the y-part by y, the z-part by z, and add. For a magnetic field the result must be zero.
+
+### This question, step by step
+1. (A) $y^2$ by x: 0. $z^2$ by y: 0. $x^2$ by z: 0. Sum 0. Possible.
+2. (B) and (D): in each part its own letter is missing. Sum 0. Possible.
+3. (C) $x^2$ by x: $2x$. $y^2$ by y: $2y$. $z^2$ by z: $2z$. Sum $2x + 2y + 2z$. Not zero.
+4. So **(C)** cannot be a magnetic field.
 
 ### Why not the others
-They all could be a B field. The trap: the question asks which does **not** fit.
+The question asks which one does **not** fit. This is the main trap: three fields are possible, only one is wrong.
+
+**(D)** looks complicated with its products, but it is no problem: the x-part $y^2z^2$ contains no x.
+
+A quick view without deriving: look for the field whose x-part contains x itself. If each part misses its own letter, the divergence is zero.
+
+Caution: this is enough, but not necessary. A field like $x\,\mathbf a_x - y\,\mathbf a_y$ contains the own letters and still has $1 - 1 = 0$.
 
 ```remember
-**No own letter → no divergence.** Two seconds.
+Magnetic field: **div = 0**. Own letter missing in each part: surely fine.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -74045,19 +77146,31 @@ full load torque is
 ', '**Answer: (C) 1.948.**
 
 ### The idea
-Slip at the peak = resistance ÷ reactance. Then the formula with the ratios.
+If the stator resistance is neglected, the whole torque curve follows from two values, its peak and the slip of the peak:
+
+```formula
+$$\frac{T}{T_{max}} = \frac{2}{\dfrac{s}{s_m} + \dfrac{s_m}{s}}$$
+```
+
+Here we need it the other way round: $\dfrac{T_{max}}{T} = \dfrac12\left(\dfrac{s_m}{s} + \dfrac{s}{s_m}\right)$.
 
 ### This question, step by step
-1. $s_m = \dfrac{0.1}{0.92} = 0.1087$
-2. $\dfrac{s_m}{s} = 3.62$
-3. $\tfrac12(3.62+0.28) = 1.95$. Option **(C)**.
+1. Slip at the peak: $s_m = \dfrac{R_2}{X_2} = \dfrac{0.1}{0.92} = 0.1087$.
+2. $\dfrac{s_m}{s} = \dfrac{0.1087}{0.03} = 3.623$.
+3. The reciprocal: 0.276.
+4. $\dfrac{3.623 + 0.276}{2} = 1.95$. Nearest: **1.948**, option **(C)**.
 
 ### Why not the others
-- 1.81 (forgets the small term) would be the trap.
-- **(A)**, **(B)**, **(D)** no.
+- **(A)**, **(B)** and **(D)** come from slips such as a wrong $s_m$. 
+- Leaving out the small second part gives 1.81. This is a common trap: "s is small, so forget it". The difference is 8%.
+
+### Check
+A typical motor has a maximum torque of 2 to 2.5 times the rated torque. 1.95 fits ✓.
+
+What does this number mean in practice? It is the reserve. If the load for a short time becomes twice as large, the motor just stops (pull-out). If the voltage falls to 70%, the maximum torque falls to a half ($0.7^2$), and the motor stops even at normal load.
 
 ```remember
-$\dfrac{T_{max}}{T} = \tfrac12\left(\dfrac{s_m}{s}+\dfrac{s}{s_m}\right)$. **Typical motors: about 2.**
+Ratio and its **reciprocal**, add, halve.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -74066,19 +77179,31 @@ full load torque is
 ', solution_md = '**Answer: (C) 1.948.**
 
 ### The idea
-Slip at the peak = resistance ÷ reactance. Then the formula with the ratios.
+If the stator resistance is neglected, the whole torque curve follows from two values, its peak and the slip of the peak:
+
+```formula
+$$\frac{T}{T_{max}} = \frac{2}{\dfrac{s}{s_m} + \dfrac{s_m}{s}}$$
+```
+
+Here we need it the other way round: $\dfrac{T_{max}}{T} = \dfrac12\left(\dfrac{s_m}{s} + \dfrac{s}{s_m}\right)$.
 
 ### This question, step by step
-1. $s_m = \dfrac{0.1}{0.92} = 0.1087$
-2. $\dfrac{s_m}{s} = 3.62$
-3. $\tfrac12(3.62+0.28) = 1.95$. Option **(C)**.
+1. Slip at the peak: $s_m = \dfrac{R_2}{X_2} = \dfrac{0.1}{0.92} = 0.1087$.
+2. $\dfrac{s_m}{s} = \dfrac{0.1087}{0.03} = 3.623$.
+3. The reciprocal: 0.276.
+4. $\dfrac{3.623 + 0.276}{2} = 1.95$. Nearest: **1.948**, option **(C)**.
 
 ### Why not the others
-- 1.81 (forgets the small term) would be the trap.
-- **(A)**, **(B)**, **(D)** no.
+- **(A)**, **(B)** and **(D)** come from slips such as a wrong $s_m$. 
+- Leaving out the small second part gives 1.81. This is a common trap: "s is small, so forget it". The difference is 8%.
+
+### Check
+A typical motor has a maximum torque of 2 to 2.5 times the rated torque. 1.95 fits ✓.
+
+What does this number mean in practice? It is the reserve. If the load for a short time becomes twice as large, the motor just stops (pull-out). If the voltage falls to 70%, the maximum torque falls to a half ($0.7^2$), and the motor stops even at normal load.
 
 ```remember
-$\dfrac{T_{max}}{T} = \tfrac12\left(\dfrac{s_m}{s}+\dfrac{s}{s_m}\right)$. **Typical motors: about 2.**
+Ratio and its **reciprocal**, add, halve.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76019,17 +79144,24 @@ Dots on the same side: volts **add**. Rating = V_out × I of the series winding.
 ', '**Answer: (B) −2 V to −4 V.**
 
 ### The idea
-Both batteries have the plus at the bottom: so the limits are −1 V and −2 V at the **output**. The input is twice that.
+First look at the batteries: the longer line is plus. Here both have plus **below**. So both make a negative voltage at the diode. Then ask: for which output is no diode closed?
 
-### This question
-Between: no diode conducts, output = half: input −2 to −4 V. Option **(B)**.
+### This question, step by step
+1. First diode, pointing down, with the 1 V cell: it closes when the output is above **−1 V**.
+2. Second diode, pointing up, with the 2 V cell: it closes when the output is below **−2 V**.
+3. Both are open only for an output between −2 and −1 V.
+4. Then the circuit is a plain divider of two equal resistors: $v_o = \dfrac{v_i}{2}$.
+5. So the input lies between **−4 V and −2 V**. Outside of this the output is clipped: option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the divider. The great trap.
-- **(C)**, **(D)** a battery turned round.
+- **(A)** −1 to −2 is the range of the **output**. This is the main trap: the divider was forgotten.
+- **(D)** +2 to −4 would be right if the 1 V cell were turned round. This is the second trap, it was built in on purpose.
+- **(C)** has both mistakes.
+
+A strange clipper: it even clips an input of 0 V. The output is then −1 V. Such a thing nobody builds, but it tests whether you look closely.
 
 ```remember
-**Asked: input or output? Read twice.**
+Plates of the battery: **long = plus**. Then output range × divider.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s2-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76039,17 +79171,24 @@ Between: no diode conducts, output = half: input −2 to −4 V. Option **(B)**.
 ', solution_md = '**Answer: (B) −2 V to −4 V.**
 
 ### The idea
-Both batteries have the plus at the bottom: so the limits are −1 V and −2 V at the **output**. The input is twice that.
+First look at the batteries: the longer line is plus. Here both have plus **below**. So both make a negative voltage at the diode. Then ask: for which output is no diode closed?
 
-### This question
-Between: no diode conducts, output = half: input −2 to −4 V. Option **(B)**.
+### This question, step by step
+1. First diode, pointing down, with the 1 V cell: it closes when the output is above **−1 V**.
+2. Second diode, pointing up, with the 2 V cell: it closes when the output is below **−2 V**.
+3. Both are open only for an output between −2 and −1 V.
+4. Then the circuit is a plain divider of two equal resistors: $v_o = \dfrac{v_i}{2}$.
+5. So the input lies between **−4 V and −2 V**. Outside of this the output is clipped: option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the divider. The great trap.
-- **(C)**, **(D)** a battery turned round.
+- **(A)** −1 to −2 is the range of the **output**. This is the main trap: the divider was forgotten.
+- **(D)** +2 to −4 would be right if the 1 V cell were turned round. This is the second trap, it was built in on purpose.
+- **(C)** has both mistakes.
+
+A strange clipper: it even clips an input of 0 V. The output is then −1 V. Such a thing nobody builds, but it tests whether you look closely.
 
 ```remember
-**Asked: input or output? Read twice.**
+Plates of the battery: **long = plus**. Then output range × divider.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -76927,17 +80066,35 @@ their respective droop characteristics, the frequency of the power system in Hz 
 ', '**Answer: (C) 50.00.**
 
 ### The idea
-One frequency for both. Each gives 1 MW for every hertz it has been pulled down.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-$(51.5-f)+(51-f) = 2.5$: $f = 50$. Option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+With a droop of 1 Hz for each MW it is very simple: each generator gives as many megawatts as the frequency lies below its own no-load value.
+
+### This question, step by step
+1. $P_1 = 51.5 - f$, $P_2 = 51 - f$.
+2. Together: $102.5 - 2f = 2.5$.
+3. $f = $ **50.00 Hz**, option **(C)**.
+
+### Check
+$P_1 = 1.5$ MW, $P_2 = 1$ MW. Sum 2.5 ✓.
 
 ### Why not the others
-- **(A) 48.75** 2.5 Hz under the mean: forgets that two share. The great trap.
-- **(B)**, **(D)** no.
+- **(D) 51.25** is the average of the two no-load values. This is the main trap: the load was forgotten.
+- **(A) 48.75** takes the full 2.5 Hz off the average, as if one generator alone carried the load. But two share it, so only half: 1.25 Hz.
+- **(B) 49.50** has no clear base.
+
+A short way: average 51.25, load per machine 1.25 MW, so 1.25 Hz lower: 50 ✓. This works when both droops are equal.
+
+The generator with the higher no-load frequency takes more. By turning this value up or down (at the speed changer) the operator decides who gives how much. The droop itself is left alone.
 
 ```remember
-**Check: 1.5 + 1 = 2.5 MW ✓.**
+Equal droop: **average − load per machine × droop**.
 ```
 ', 'READY', 'NAT', 49.9, 50.1, 2, 'OFFICIAL_KEY', 'gate2014-s2-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -76946,17 +80103,35 @@ their respective droop characteristics, the frequency of the power system in Hz 
 ', solution_md = '**Answer: (C) 50.00.**
 
 ### The idea
-One frequency for both. Each gives 1 MW for every hertz it has been pulled down.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-$(51.5-f)+(51-f) = 2.5$: $f = 50$. Option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+With a droop of 1 Hz for each MW it is very simple: each generator gives as many megawatts as the frequency lies below its own no-load value.
+
+### This question, step by step
+1. $P_1 = 51.5 - f$, $P_2 = 51 - f$.
+2. Together: $102.5 - 2f = 2.5$.
+3. $f = $ **50.00 Hz**, option **(C)**.
+
+### Check
+$P_1 = 1.5$ MW, $P_2 = 1$ MW. Sum 2.5 ✓.
 
 ### Why not the others
-- **(A) 48.75** 2.5 Hz under the mean: forgets that two share. The great trap.
-- **(B)**, **(D)** no.
+- **(D) 51.25** is the average of the two no-load values. This is the main trap: the load was forgotten.
+- **(A) 48.75** takes the full 2.5 Hz off the average, as if one generator alone carried the load. But two share it, so only half: 1.25 Hz.
+- **(B) 49.50** has no clear base.
+
+A short way: average 51.25, load per machine 1.25 MW, so 1.25 Hz lower: 50 ✓. This works when both droops are equal.
+
+The generator with the higher no-load frequency takes more. By turning this value up or down (at the speed changer) the operator decides who gives how much. The droop itself is left alone.
 
 ```remember
-**Check: 1.5 + 1 = 2.5 MW ✓.**
+Equal droop: **average − load per machine × droop**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 49.9, nat_max = 50.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -77228,18 +80403,26 @@ On the axis: **odd** powers = 0 gives ω, **even** powers = 0 gives K.
 ', '**Answer: (A) 3.2, 5.0.**
 
 ### The idea
-Bring each factor to the form *1 + …*. The number that is left over is the gain constant.
+For a Bode plot each factor is written in such a way that it is **1 at low frequency**: $1 + \dfrac sa$. What is left in front is the gain term.
 
 ### This question, step by step
-1. $\dfrac{5\times4}{0.25\times25} = \dfrac{20}{6.25} = 3.2$
-2. Corners: 4, 0.25, and $\sqrt{25} = 5$. Highest 5. Option **(A)**.
+1. $5(s + 4) = 20\left(1 + \dfrac s4\right)$.
+2. $s + 0.25 = 0.25(1 + 4s)$.
+3. $s^2 + 4s + 25 = 25\left(1 + \ldots\right)$.
+4. Gain: $\dfrac{20}{0.25\times25} = \dfrac{20}{6.25} = $ **3.2**.
+5. Corners: 0.25, 4, and $\sqrt{25} = 5$. The highest: **5.0**.
+6. Option **(A)**.
 
 ### Why not the others
-- **(C) 4** forgets the quadratic. The great trap.
-- **(B)**, **(D) 16** divide by 1.25: slips.
+- **(C)** has 4 as the highest corner. This is the main trap: the quadratic factor was overlooked, or its middle number 4 was taken. The corner of $s^2 + 2\zeta\omega_ns + \omega_n^2$ is $\omega_n$.
+- **(D)** and **(B)** have 16. That is $\dfrac{20}{0.25\times5}$: 5 instead of 25.
+
+The s in the denominator (integrator) has no corner. It gives a slope of −20 from the beginning.
+
+The gain term is not the value at dc, since that is infinite here. It is the value that the first line has at ω = 1: $20\log3.2 = 10$ dB.
 
 ```remember
-**Quadratic: corner at $\omega_n$**, the root of the last number.
+Quadratic factor: corner = **root of the last number**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -77247,18 +80430,26 @@ Bring each factor to the form *1 + …*. The number that is left over is the gai
 ', solution_md = '**Answer: (A) 3.2, 5.0.**
 
 ### The idea
-Bring each factor to the form *1 + …*. The number that is left over is the gain constant.
+For a Bode plot each factor is written in such a way that it is **1 at low frequency**: $1 + \dfrac sa$. What is left in front is the gain term.
 
 ### This question, step by step
-1. $\dfrac{5\times4}{0.25\times25} = \dfrac{20}{6.25} = 3.2$
-2. Corners: 4, 0.25, and $\sqrt{25} = 5$. Highest 5. Option **(A)**.
+1. $5(s + 4) = 20\left(1 + \dfrac s4\right)$.
+2. $s + 0.25 = 0.25(1 + 4s)$.
+3. $s^2 + 4s + 25 = 25\left(1 + \ldots\right)$.
+4. Gain: $\dfrac{20}{0.25\times25} = \dfrac{20}{6.25} = $ **3.2**.
+5. Corners: 0.25, 4, and $\sqrt{25} = 5$. The highest: **5.0**.
+6. Option **(A)**.
 
 ### Why not the others
-- **(C) 4** forgets the quadratic. The great trap.
-- **(B)**, **(D) 16** divide by 1.25: slips.
+- **(C)** has 4 as the highest corner. This is the main trap: the quadratic factor was overlooked, or its middle number 4 was taken. The corner of $s^2 + 2\zeta\omega_ns + \omega_n^2$ is $\omega_n$.
+- **(D)** and **(B)** have 16. That is $\dfrac{20}{0.25\times5}$: 5 instead of 25.
+
+The s in the denominator (integrator) has no corner. It gives a slope of −20 from the beginning.
+
+The gain term is not the value at dc, since that is infinite here. It is the value that the first line has at ω = 1: $20\log3.2 = 10$ dB.
 
 ```remember
-**Quadratic: corner at $\omega_n$**, the root of the last number.
+Quadratic factor: corner = **root of the last number**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -78708,17 +81899,34 @@ In films wheels seem to turn wrongly: too few pictures. A wave of $f$, sampled a
 ', '**Answer: (B) $X(\omega)$ is real and $Y(\omega)$ is imaginary.**
 
 ### The idea
-Real and even → transform real. Real and odd → imaginary. And differentiating turns even into odd ($t^2\to2t$, $\cos\to-\sin$).
+Even and odd parts go different ways in the Fourier transform:
 
-### This question
-Option **(B)**.
+| Real signal | Transform |
+|---|---|
+| **even** (mirror image) | **real** |
+| **odd** (turned image) | **imaginary** |
+
+(Even signals are built from cosines, odd ones from sines, and the sine brings the j.)
+
+### This question, step by step
+1. $x(t)$ is even: $X(\omega)$ is **real**.
+2. The derivative of an even function is odd. Example: $t^2$ becomes $2t$. On the left the curve falls, on the right it rises.
+3. So $Y(\omega)$ is **imaginary**. Option **(B)**.
+
+### Check
+By the rule for derivatives: $Y(\omega) = j\omega X(\omega)$. A real number times $j$ is imaginary ✓.
 
 ### Why not the others
-- **(A)** thinks differentiating changes nothing. The great trap.
-- **(C)**, **(D)** put $x$ on the wrong side.
+- **(A)** forgets that the derivative changes the symmetry. This is the main trap.
+- **(D)** has the two exchanged.
+- **(C)** would need x to be odd.
+
+Why "non constant"? The derivative of a constant is zero, and zero is real and imaginary at the same time. The words only exclude this special case.
+
+"Real" is silently meant for x(t). For a complex signal the table would not hold.
 
 ```remember
-$Y = j\omega X$: **the $j$ does it.**
+Derivative: even ↔ odd. In the transform: **× jω**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-q35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -78726,17 +81934,34 @@ $Y = j\omega X$: **the $j$ does it.**
 ', solution_md = '**Answer: (B) $X(\omega)$ is real and $Y(\omega)$ is imaginary.**
 
 ### The idea
-Real and even → transform real. Real and odd → imaginary. And differentiating turns even into odd ($t^2\to2t$, $\cos\to-\sin$).
+Even and odd parts go different ways in the Fourier transform:
 
-### This question
-Option **(B)**.
+| Real signal | Transform |
+|---|---|
+| **even** (mirror image) | **real** |
+| **odd** (turned image) | **imaginary** |
+
+(Even signals are built from cosines, odd ones from sines, and the sine brings the j.)
+
+### This question, step by step
+1. $x(t)$ is even: $X(\omega)$ is **real**.
+2. The derivative of an even function is odd. Example: $t^2$ becomes $2t$. On the left the curve falls, on the right it rises.
+3. So $Y(\omega)$ is **imaginary**. Option **(B)**.
+
+### Check
+By the rule for derivatives: $Y(\omega) = j\omega X(\omega)$. A real number times $j$ is imaginary ✓.
 
 ### Why not the others
-- **(A)** thinks differentiating changes nothing. The great trap.
-- **(C)**, **(D)** put $x$ on the wrong side.
+- **(A)** forgets that the derivative changes the symmetry. This is the main trap.
+- **(D)** has the two exchanged.
+- **(C)** would need x to be odd.
+
+Why "non constant"? The derivative of a constant is zero, and zero is real and imaginary at the same time. The words only exclude this special case.
+
+"Real" is silently meant for x(t). For a complex signal the table would not hold.
 
 ```remember
-$Y = j\omega X$: **the $j$ does it.**
+Derivative: even ↔ odd. In the transform: **× jω**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -79243,18 +82468,30 @@ respectively, then $P_{max}$ (in pu) is ________.
 ', '**Answer: (B) 0.23.**
 
 ### The idea
-The surplus area under the curve becomes speed of the rotor. Speed is given, so the area is known, so also $P_{max}$.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+The gained speed tells how large the accelerating area is. This is just like in mechanics: work = kinetic energy.
+
+```formula
+$$\left(\frac{d\delta}{dt}\right)^2 = \frac{2\pi f}{H}\int(P_m - P_e)\,d\delta$$
+```
 
 ### This question, step by step
-1. $\dfrac{3.762^2}{62.83} = 0.225$ (with $\dfrac{2\pi f}{H} = 62.83$)
-2. Push of the turbine: 15° = 0.262
-3. The difference 0.0366 $= P_{max}(\cos30°-\cos45°) = 0.159P_{max}$: 0.23. Option **(B)**.
+1. $\dfrac{2\pi\times50}{5} = 62.83$. $3.762^2 = 14.15$. So the area is $\dfrac{14.15}{62.83} = 0.2252$.
+2. Push of the turbine from 30° to 45°: $1\times15^\circ = 0.2618$ (in radians).
+3. Braking: $P_{max}(\cos30^\circ - \cos45^\circ) = 0.1589\,P_{max}$.
+4. $0.2618 - 0.1589\,P_{max} = 0.2252$.
+5. $P_{max} = \dfrac{0.0366}{0.1589} = $ **0.23 pu**, option **(B)** (official range 0.22 to 0.24).
 
 ### Why not the others
-**(C)**, **(D)**, **(A)** no. The trap: 15 in degrees instead of 0.262.
+- The main trap is to leave the 15° in degrees. Areas need **radians**.
+- **(A) 0.10**: then the braking would be only 0.016, and the speed would be larger.
+- **(C) 0.50** and **(D) 1.00**: with 1.00 the braking would be 0.159, and the speed only 2.54 rad/s.
+
+Without braking at all the speed would be $\sqrt{62.83\times0.2618} = 4.06$. We have 3.76, a bit less. So the braking is small ✓.
 
 ```remember
-**Areas always with radians.**
+Speed² ∝ **area**. Angles in radians.
 ```
 ', 'READY', 'NAT', 0.22, 0.24, 3, 'OFFICIAL_KEY', 'gate2014-s3-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -79268,18 +82505,30 @@ respectively, then $P_{max}$ (in pu) is ________.
 ', solution_md = '**Answer: (B) 0.23.**
 
 ### The idea
-The surplus area under the curve becomes speed of the rotor. Speed is given, so the area is known, so also $P_{max}$.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+The gained speed tells how large the accelerating area is. This is just like in mechanics: work = kinetic energy.
+
+```formula
+$$\left(\frac{d\delta}{dt}\right)^2 = \frac{2\pi f}{H}\int(P_m - P_e)\,d\delta$$
+```
 
 ### This question, step by step
-1. $\dfrac{3.762^2}{62.83} = 0.225$ (with $\dfrac{2\pi f}{H} = 62.83$)
-2. Push of the turbine: 15° = 0.262
-3. The difference 0.0366 $= P_{max}(\cos30°-\cos45°) = 0.159P_{max}$: 0.23. Option **(B)**.
+1. $\dfrac{2\pi\times50}{5} = 62.83$. $3.762^2 = 14.15$. So the area is $\dfrac{14.15}{62.83} = 0.2252$.
+2. Push of the turbine from 30° to 45°: $1\times15^\circ = 0.2618$ (in radians).
+3. Braking: $P_{max}(\cos30^\circ - \cos45^\circ) = 0.1589\,P_{max}$.
+4. $0.2618 - 0.1589\,P_{max} = 0.2252$.
+5. $P_{max} = \dfrac{0.0366}{0.1589} = $ **0.23 pu**, option **(B)** (official range 0.22 to 0.24).
 
 ### Why not the others
-**(C)**, **(D)**, **(A)** no. The trap: 15 in degrees instead of 0.262.
+- The main trap is to leave the 15° in degrees. Areas need **radians**.
+- **(A) 0.10**: then the braking would be only 0.016, and the speed would be larger.
+- **(C) 0.50** and **(D) 1.00**: with 1.00 the braking would be 0.159, and the speed only 2.54 rad/s.
+
+Without braking at all the speed would be $\sqrt{62.83\times0.2618} = 4.06$. We have 3.76, a bit less. So the braking is small ✓.
 
 ```remember
-**Areas always with radians.**
+Speed² ∝ **area**. Angles in radians.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.22, nat_max = 0.24, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -82531,18 +85780,34 @@ fault occurs at the terminal of the generator. Assuming the input mechanical pow
 ', '**Answer: (B) 5.9.**
 
 ### The idea
-Short circuit at the terminals: nothing goes out. Constant push: the angle grows like a falling stone: $\tfrac12\alpha t^2$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+A short circuit directly at the terminals: the voltage there is zero, so no active power goes out at all. $P_e = 0$. The push is constant.
 
 ### This question, step by step
-1. $\alpha = \dfrac{180\cdot50}{2} = 4500$ °/s²
-2. $\tfrac12\cdot4500\cdot0.0004 = 0.9°$: 5.9. Option **(B)**.
+1. $\alpha = \dfrac{180\times50}{2}\times1 = 4500$ degrees/s².
+2. $\Delta\delta = \dfrac12\times4500\times0.02^2 = 2250\times0.0004 = 0.9^\circ$.
+3. $\delta = 5 + 0.9 = $ **5.9°**, option **(B)** (official range 5.7 to 6.1).
 
 ### Why not the others
-- **(C) 6.8** forgets the ½. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 6.8** forgets the ½. This is the main trap.
+- **(A) 5.0** thinks nothing happens in such a short time.
+- **(D) 9.5** has a wrong unit or time.
+
+The time of 0.02 s is one period of the 50 Hz. So in one period the rotor moves only by one degree. But it goes with the **square** of the time: after 0.1 s it would be 22.5°, after 0.2 s already 90°. So the breakers must open within about 5 periods.
+
+H = 2 is a light machine. With H = 6 everything would take longer, by the factor √3.
+
+It is the same formula as for a falling stone.
 
 ```remember
-**In one cycle hardly 1°: that is why fast breakers save the day.**
+Constant push: **½ α t²**. The time enters squared.
 ```
 ', 'READY', 'NAT', 5.7, 6.1, 2, 'OFFICIAL_KEY', 'gate2015-s1-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -82551,18 +85816,34 @@ fault occurs at the terminal of the generator. Assuming the input mechanical pow
 ', solution_md = '**Answer: (B) 5.9.**
 
 ### The idea
-Short circuit at the terminals: nothing goes out. Constant push: the angle grows like a falling stone: $\tfrac12\alpha t^2$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+A short circuit directly at the terminals: the voltage there is zero, so no active power goes out at all. $P_e = 0$. The push is constant.
 
 ### This question, step by step
-1. $\alpha = \dfrac{180\cdot50}{2} = 4500$ °/s²
-2. $\tfrac12\cdot4500\cdot0.0004 = 0.9°$: 5.9. Option **(B)**.
+1. $\alpha = \dfrac{180\times50}{2}\times1 = 4500$ degrees/s².
+2. $\Delta\delta = \dfrac12\times4500\times0.02^2 = 2250\times0.0004 = 0.9^\circ$.
+3. $\delta = 5 + 0.9 = $ **5.9°**, option **(B)** (official range 5.7 to 6.1).
 
 ### Why not the others
-- **(C) 6.8** forgets the ½. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 6.8** forgets the ½. This is the main trap.
+- **(A) 5.0** thinks nothing happens in such a short time.
+- **(D) 9.5** has a wrong unit or time.
+
+The time of 0.02 s is one period of the 50 Hz. So in one period the rotor moves only by one degree. But it goes with the **square** of the time: after 0.1 s it would be 22.5°, after 0.2 s already 90°. So the breakers must open within about 5 periods.
+
+H = 2 is a light machine. With H = 6 everything would take longer, by the factor √3.
+
+It is the same formula as for a falling stone.
 
 ```remember
-**In one cycle hardly 1°: that is why fast breakers save the day.**
+Constant push: **½ α t²**. The time enters squared.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5.7, nat_max = 6.1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -83676,18 +86957,26 @@ Same input + added outputs = **parallel**. When unsure, put 1 for all blocks and
 ', '**Answer: (D) Root locus of modified system never transits to unstable region.**
 
 ### The idea
-A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
+A zero attracts the branches of the root locus. If it lies in the left half, it pulls the locus to the left. So the system becomes more stable. The question is only: is it enough that the locus never crosses the border?
 
 ### This question, step by step
-1. $s^3+3s^2+(2+K)s+3K = 0$
-2. $3(2+K)>3K$: $6>0$: always true. Option **(D)**.
+1. New equation: $s(s + 1)(s + 2) + K(s + 3) = 0$.
+2. Multiplied out: $s^3 + 3s^2 + (2 + K)s + 3K = 0$.
+3. Third order is stable if (inner product) > (outer product): $3(2 + K) > 3K$.
+4. That means $6 > 0$. Always true. The gain K has dropped out.
+5. So the locus **never** goes into the unstable region: option **(D)**.
+
+### Check
+By the asymptotes: 3 poles − 1 zero = 2 branches to infinity, vertical, at $\sigma = \dfrac{(0 - 1 - 2) - (-3)}{2} = 0$. They come closer and closer to the imaginary axis, but do not cross ✓.
 
 ### Why not the others
-**(A)**, **(B)** expect only a shifted crossing. The trap: here it vanishes altogether.
-**(C)** nothing changed: no.
+- **(A)** "at a higher frequency" is the main trap. A zero does move the crossing upwards. If it were at −4, further left, there would be a crossing. At −3 it is just the limit.
+- **(B)** and **(C)** contradict the effect of a zero.
+
+Without the zero the limit was $K = 6$ at $\omega = \sqrt2$.
 
 ```remember
-**Asymptote now at $\dfrac{-3+3}{2} = 0$:** they come close to the axis, but never over it. A zero nearer than −3 is quite safe.
+Third order: **inner product > outer product**. If K cancels: stable always.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -83696,18 +86985,26 @@ A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
 ', solution_md = '**Answer: (D) Root locus of modified system never transits to unstable region.**
 
 ### The idea
-A zero on the left pulls the branches to the left. Is it enough? Ask Routh.
+A zero attracts the branches of the root locus. If it lies in the left half, it pulls the locus to the left. So the system becomes more stable. The question is only: is it enough that the locus never crosses the border?
 
 ### This question, step by step
-1. $s^3+3s^2+(2+K)s+3K = 0$
-2. $3(2+K)>3K$: $6>0$: always true. Option **(D)**.
+1. New equation: $s(s + 1)(s + 2) + K(s + 3) = 0$.
+2. Multiplied out: $s^3 + 3s^2 + (2 + K)s + 3K = 0$.
+3. Third order is stable if (inner product) > (outer product): $3(2 + K) > 3K$.
+4. That means $6 > 0$. Always true. The gain K has dropped out.
+5. So the locus **never** goes into the unstable region: option **(D)**.
+
+### Check
+By the asymptotes: 3 poles − 1 zero = 2 branches to infinity, vertical, at $\sigma = \dfrac{(0 - 1 - 2) - (-3)}{2} = 0$. They come closer and closer to the imaginary axis, but do not cross ✓.
 
 ### Why not the others
-**(A)**, **(B)** expect only a shifted crossing. The trap: here it vanishes altogether.
-**(C)** nothing changed: no.
+- **(A)** "at a higher frequency" is the main trap. A zero does move the crossing upwards. If it were at −4, further left, there would be a crossing. At −3 it is just the limit.
+- **(B)** and **(C)** contradict the effect of a zero.
+
+Without the zero the limit was $K = 6$ at $\omega = \sqrt2$.
 
 ```remember
-**Asymptote now at $\dfrac{-3+3}{2} = 0$:** they come close to the axis, but never over it. A zero nearer than −3 is quite safe.
+Third order: **inner product > outer product**. If K cancels: stable always.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -84601,17 +87898,28 @@ Its Fourier Transform is
 ', '**Answer: (A) $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.**
 
 ### The idea
-Multiplying by $e^{j10t}$ in time = tuning up: the whole spectrum moves to the right by 10. The box from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$.
+The basic pair: a pulse of height 1 from −1 to 1 has the transform $\dfrac{2\sin\omega}{\omega}$. All others are made of it by shifting and stretching.
 
-### This question
-Put $\omega-10$ for **each** $\omega$: option **(A)**.
+The signal is this pulse, multiplied by a turning pointer $e^{j10t}$. Such a multiplication does not change the shape of the spectrum. It only **moves** it to the frequency 10. This is what a radio transmitter does.
+
+```formula
+$$x(t)\,e^{j\omega_0t} \leftrightarrow X(\omega - \omega_0)$$
+```
+
+### This question, step by step
+1. Pulse: $\dfrac{2\sin\omega}{\omega}$.
+2. Replace **each** ω by ω − 10: $\dfrac{2\sin(\omega - 10)}{\omega - 10}$, option **(A)**.
+
+### Check
+At ω = 10: directly $\displaystyle\int_{-1}^{1}e^{j10t}e^{-j10t}dt = 2$. The formula also gives 2 ✓.
 
 ### Why not the others
-- **(C)** only below. The great trap.
-- **(D)** a factor $e^{j\ldots\omega}$ would be a shift in **time**. **(B)** both mixed.
+- **(C)** changes only the lower ω. This is the main trap. At ω = 10 it would be infinite, since $\sin10 \ne 0$. Impossible for a finite pulse.
+- **(D)** is the rule for a shift in **time**. The two rules are mirror images, do not mix them.
+- **(B)** has an additional factor $e^{j10}$. It would come from a pulse that does not lie in the middle.
 
 ```remember
-**$e^{j\omega_0t}$ in time → shift in frequency. Shift in time → $e^{-j\omega t_0}$ in frequency.** Crosswise.
+Factor $e^{j\omega_0t}$ in time: spectrum **shifts**. Shift in time: factor in the spectrum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -84623,17 +87931,28 @@ Its Fourier Transform is
 ', solution_md = '**Answer: (A) $\dfrac{2\sin(\omega - 10)}{\omega - 10}$.**
 
 ### The idea
-Multiplying by $e^{j10t}$ in time = tuning up: the whole spectrum moves to the right by 10. The box from −1 to 1 has $\dfrac{2\sin\omega}{\omega}$.
+The basic pair: a pulse of height 1 from −1 to 1 has the transform $\dfrac{2\sin\omega}{\omega}$. All others are made of it by shifting and stretching.
 
-### This question
-Put $\omega-10$ for **each** $\omega$: option **(A)**.
+The signal is this pulse, multiplied by a turning pointer $e^{j10t}$. Such a multiplication does not change the shape of the spectrum. It only **moves** it to the frequency 10. This is what a radio transmitter does.
+
+```formula
+$$x(t)\,e^{j\omega_0t} \leftrightarrow X(\omega - \omega_0)$$
+```
+
+### This question, step by step
+1. Pulse: $\dfrac{2\sin\omega}{\omega}$.
+2. Replace **each** ω by ω − 10: $\dfrac{2\sin(\omega - 10)}{\omega - 10}$, option **(A)**.
+
+### Check
+At ω = 10: directly $\displaystyle\int_{-1}^{1}e^{j10t}e^{-j10t}dt = 2$. The formula also gives 2 ✓.
 
 ### Why not the others
-- **(C)** only below. The great trap.
-- **(D)** a factor $e^{j\ldots\omega}$ would be a shift in **time**. **(B)** both mixed.
+- **(C)** changes only the lower ω. This is the main trap. At ω = 10 it would be infinite, since $\sin10 \ne 0$. Impossible for a finite pulse.
+- **(D)** is the rule for a shift in **time**. The two rules are mirror images, do not mix them.
+- **(B)** has an additional factor $e^{j10}$. It would come from a pulse that does not lie in the middle.
 
 ```remember
-**$e^{j\omega_0t}$ in time → shift in frequency. Shift in time → $e^{-j\omega t_0}$ in frequency.** Crosswise.
+Factor $e^{j\omega_0t}$ in time: spectrum **shifts**. Shift in time: factor in the spectrum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -85976,17 +89295,31 @@ A square wave is a sum of sines. The first one is a little higher than the squar
 ', '**Answer: (A) 0.**
 
 ### The idea
-Two identical coils on one core, joined so that they fight. The flux of one kills the flux of the other completely. No flux, no inductance.
+Two coils in series share a part of their flux. If the fluxes help each other, the total inductance is larger than the plain sum. If they work against each other, it is smaller.
 
-### This question
-$L+L-2L = 0$. Option **(A)**.
+```formula
+$$L = L_1 + L_2 \pm 2M,\qquad M \le \sqrt{L_1L_2}$$
+```
+
+"On the same core" means: the coupling can be perfect. Then all the flux of one coil also goes through the other. $M = \sqrt{L\times L} = L$.
+
+### This question, step by step
+1. In series, against each other: $L + L - 2L = 0$.
+2. So the smallest α is **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.5** is two coils side by side **without** coupling. The great trap.
-- **(C) 1** side by side, helping. **(D) 2** in a row without coupling. The largest: 4, in a row, helping.
+- **(B) 0.5** is for two coils in **parallel** without coupling. This is the main trap. The word "same core" is then forgotten.
+- **(C) 1** is for parallel with perfect coupling in the same direction: like one coil.
+- **(D) 2** is for series without coupling.
+
+And the largest value? In series, helping: $L + L + 2L = 4L$. So with two coils one can get anything from 0 to 4 L.
+
+What does zero mean? The same current makes equal and opposite fluxes. The core notices nothing. A coil wound in this way (bifilar) is used when one wants a resistor of wire **without** inductance.
+
+A residual current breaker works like this: the currents to and fro cancel in the core. Only if some current is lost through a person, a flux remains and trips it.
 
 ```remember
-**From 0 to 4L.** Wire-wound resistors are wound so, with the wire folded double: *non-inductive winding*.
+Perfect coupling: M = L. Series: **0 to 4 L**.
 ```
 ', 'READY', 'NAT', 0, 0, 2, 'OFFICIAL_KEY', 'gate2015-s2-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -85994,17 +89327,31 @@ $L+L-2L = 0$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Two identical coils on one core, joined so that they fight. The flux of one kills the flux of the other completely. No flux, no inductance.
+Two coils in series share a part of their flux. If the fluxes help each other, the total inductance is larger than the plain sum. If they work against each other, it is smaller.
 
-### This question
-$L+L-2L = 0$. Option **(A)**.
+```formula
+$$L = L_1 + L_2 \pm 2M,\qquad M \le \sqrt{L_1L_2}$$
+```
+
+"On the same core" means: the coupling can be perfect. Then all the flux of one coil also goes through the other. $M = \sqrt{L\times L} = L$.
+
+### This question, step by step
+1. In series, against each other: $L + L - 2L = 0$.
+2. So the smallest α is **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.5** is two coils side by side **without** coupling. The great trap.
-- **(C) 1** side by side, helping. **(D) 2** in a row without coupling. The largest: 4, in a row, helping.
+- **(B) 0.5** is for two coils in **parallel** without coupling. This is the main trap. The word "same core" is then forgotten.
+- **(C) 1** is for parallel with perfect coupling in the same direction: like one coil.
+- **(D) 2** is for series without coupling.
+
+And the largest value? In series, helping: $L + L + 2L = 4L$. So with two coils one can get anything from 0 to 4 L.
+
+What does zero mean? The same current makes equal and opposite fluxes. The core notices nothing. A coil wound in this way (bifilar) is used when one wants a resistor of wire **without** inductance.
+
+A residual current breaker works like this: the currents to and fro cancel in the core. Only if some current is lost through a person, a flux remains and trips it.
 
 ```remember
-**From 0 to 4L.** Wire-wound resistors are wound so, with the wire folded double: *non-inductive winding*.
+Perfect coupling: M = L. Series: **0 to 4 L**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86314,18 +89661,28 @@ it occurs at 15% slip. The actual rotor resistance is 0.03 Ω/phase. The value o
 ', '**Answer: (B) 0.17.**
 
 ### The idea
-Peak at start: whole rotor resistance = reactance. The reactance follows from the 15%.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
 
 ### This question, step by step
-1. $X = \dfrac{0.03}{0.15} = 0.2\ \Omega$
-2. $0.2-0.03 = 0.17$. Option **(B)**.
+1. From $s_m = \dfrac{R_2}{X_2}$: $X_2 = \dfrac{0.03}{0.15} = 0.2$ Ω.
+2. Peak at the start: $s_m = 1$, so the whole resistance must be 0.2 Ω.
+3. Additional: $0.2 - 0.03 = $ **0.17 Ω**, option **(B)** (official range 0.16 to 0.18).
 
 ### Why not the others
-- **(C) 0.20** the whole. The great trap: *external*.
-- **(A)**, **(D)** no.
+- **(C) 0.20** is the total. This is the main trap. The question asks for the **external** part.
+- **(A) 0.03** is the winding itself.
+- **(D) 0.45** is $0.03\times15$: 15% read as 15.
+
+Without $X_2$: the slip of the peak shall become $\dfrac{1}{0.15} = 6.67$ times as large. So the resistance must also be 6.67 times as large: $0.2$ ✓.
+
+The 225% is not needed. It only says how high the peak is. And the height does not change with the resistance. So this motor starts with 2.25 times its full-load torque, the best that it can do. With only its own resistance the starting torque would be $\dfrac{2\times2.25}{\frac{1}{0.15} + 0.15} = 0.66$.
 
 ```remember
-**The 225% is not needed.** Do not let extra data stop you.
+Resistance ∝ slip of the peak. Take off the **own** resistance.
 ```
 ', 'READY', 'NAT', 0.16, 0.18, 2, 'OFFICIAL_KEY', 'gate2015-s2-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86334,18 +89691,28 @@ it occurs at 15% slip. The actual rotor resistance is 0.03 Ω/phase. The value o
 ', solution_md = '**Answer: (B) 0.17.**
 
 ### The idea
-Peak at start: whole rotor resistance = reactance. The reactance follows from the 15%.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
 
 ### This question, step by step
-1. $X = \dfrac{0.03}{0.15} = 0.2\ \Omega$
-2. $0.2-0.03 = 0.17$. Option **(B)**.
+1. From $s_m = \dfrac{R_2}{X_2}$: $X_2 = \dfrac{0.03}{0.15} = 0.2$ Ω.
+2. Peak at the start: $s_m = 1$, so the whole resistance must be 0.2 Ω.
+3. Additional: $0.2 - 0.03 = $ **0.17 Ω**, option **(B)** (official range 0.16 to 0.18).
 
 ### Why not the others
-- **(C) 0.20** the whole. The great trap: *external*.
-- **(A)**, **(D)** no.
+- **(C) 0.20** is the total. This is the main trap. The question asks for the **external** part.
+- **(A) 0.03** is the winding itself.
+- **(D) 0.45** is $0.03\times15$: 15% read as 15.
+
+Without $X_2$: the slip of the peak shall become $\dfrac{1}{0.15} = 6.67$ times as large. So the resistance must also be 6.67 times as large: $0.2$ ✓.
+
+The 225% is not needed. It only says how high the peak is. And the height does not change with the resistance. So this motor starts with 2.25 times its full-load torque, the best that it can do. With only its own resistance the starting torque would be $\dfrac{2\times2.25}{\frac{1}{0.15} + 0.15} = 0.66$.
 
 ```remember
-**The 225% is not needed.** Do not let extra data stop you.
+Resistance ∝ slip of the peak. Take off the **own** resistance.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.16, nat_max = 0.18, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -86841,17 +90208,37 @@ Bottom: $s^2-$ trace $\cdot s+$ determinant. Top: from the equations.
 ', '**Answer: (A) $\dfrac{5}{s^2 - 4s + 29}$.**
 
 ### The idea
-First the plain sine: $\dfrac{5}{s^2+25}$. Then $e^{2t}$: put $s-2$ for each $s$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$(s-2)^2+25 = s^2-4s+29$. Option **(A)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+### This question, step by step
+1. $\sin5t$: $\dfrac{5}{s^2 + 25}$.
+2. Times $e^{2t}$: replace s by $s - 2$: $\dfrac{5}{(s - 2)^2 + 25}$.
+3. Multiply out: $s^2 - 4s + 4 + 25 = s^2 - 4s + 29$.
+4. $\dfrac{5}{s^2 - 4s + 29}$, option **(A)**.
 
 ### Why not the others
-- **(C)** $s-2$ on top: that is the **cosine**. The great trap.
-- **(B)** 5 instead of 25 and no shift. **(D)** no.
+- **(C)** has $s - 2$ above. That is the **cosine**. This is the main trap.
+- **(B)** has $s^2 + 5$ instead of $s^2 + 25$, and no shift.
+- **(D)** is $5e^{-5t}$.
+- $s^2 + 4s + 29$ would belong to $e^{-2t}$. It is not offered here, but watch the sign.
+
+What does the function do? It is a swing that grows, because $e^{2t}$ rises. The poles lie at $2 \pm j5$, in the right half: unstable. One can read this from the middle term: a **minus** in front of 4s means growing.
+
+So from the denominator $s^2 - 4s + 29$ you read: half of 4 is 2 (growth), $29 - 4 = 25$, the root is 5 (frequency).
 
 ```remember
-**Sine: ω above. Cosine: s above.** Growing: $s-2$. Dying: $s+2$.
+Sine: number above. Cosine: **s** above. $e^{at}$: s − a.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -86859,17 +90246,37 @@ $(s-2)^2+25 = s^2-4s+29$. Option **(A)**.
 ', solution_md = '**Answer: (A) $\dfrac{5}{s^2 - 4s + 29}$.**
 
 ### The idea
-First the plain sine: $\dfrac{5}{s^2+25}$. Then $e^{2t}$: put $s-2$ for each $s$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$(s-2)^2+25 = s^2-4s+29$. Option **(A)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+### This question, step by step
+1. $\sin5t$: $\dfrac{5}{s^2 + 25}$.
+2. Times $e^{2t}$: replace s by $s - 2$: $\dfrac{5}{(s - 2)^2 + 25}$.
+3. Multiply out: $s^2 - 4s + 4 + 25 = s^2 - 4s + 29$.
+4. $\dfrac{5}{s^2 - 4s + 29}$, option **(A)**.
 
 ### Why not the others
-- **(C)** $s-2$ on top: that is the **cosine**. The great trap.
-- **(B)** 5 instead of 25 and no shift. **(D)** no.
+- **(C)** has $s - 2$ above. That is the **cosine**. This is the main trap.
+- **(B)** has $s^2 + 5$ instead of $s^2 + 25$, and no shift.
+- **(D)** is $5e^{-5t}$.
+- $s^2 + 4s + 29$ would belong to $e^{-2t}$. It is not offered here, but watch the sign.
+
+What does the function do? It is a swing that grows, because $e^{2t}$ rises. The poles lie at $2 \pm j5$, in the right half: unstable. One can read this from the middle term: a **minus** in front of 4s means growing.
+
+So from the denominator $s^2 - 4s + 29$ you read: half of 4 is 2 (growth), $29 - 4 = 25$, the root is 5 (frequency).
 
 ```remember
-**Sine: ω above. Cosine: s above.** Growing: $s-2$. Dying: $s+2$.
+Sine: number above. Cosine: **s** above. $e^{at}$: s − a.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -87499,17 +90906,31 @@ Field along the surface: **H equal**, B as μ_r.
 ', '**Answer: (C) has an inverse relation with the synchronous speed.**
 
 ### The idea
-Peak slip = rotor resistance ÷ rotor reactance. The reactance grows with frequency, and so does the synchronous speed.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
 
-### This question
-Half the frequency: double the peak slip: option **(C)**.
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+Now the frequency is changed. What happens to R and X?
+
+### This question, step by step
+1. $s_m = \dfrac{R_2}{X_2}$. The resistance stays. The reactance is $2\pi fL_2$.
+2. So $s_m \propto \dfrac1f$.
+3. The synchronous speed is $\propto f$.
+4. So $s_m \propto \dfrac{1}{N_s}$: an **inverse relation**, option **(C)**.
 
 ### Why not the others
-- **(B)** constant is the slip **in rpm** at the peak. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** "remains constant" is the main trap. What stays constant is the **difference of speeds** at the peak: $s_m\times N_s$. And also the height of the peak. But the slip as a ratio changes.
+- **(A)** has the direction wrong.
+- **(D)** forgets the reactance.
+
+Example: $s_m = 0.2$ at 50 Hz: the peak lies 300 rpm below 1500. At 25 Hz: again 300 rpm, but below 750. So $s_m = 0.4$ ✓. At 10 Hz: 300 below 300: $s_m = 1$. The peak lies exactly at the start! So with a low starting frequency the motor starts with its maximum torque.
+
+This shows again: the curve only slides to the left.
 
 ```remember
-$s_m = \dfrac{R}{2\pi fL}$. **At very low f it reaches 1: peak torque at start.**
+Peak: same height, same **rpm** distance, slip ∝ 1/f.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -87517,17 +90938,31 @@ $s_m = \dfrac{R}{2\pi fL}$. **At very low f it reaches 1: peak torque at start.*
 ', solution_md = '**Answer: (C) has an inverse relation with the synchronous speed.**
 
 ### The idea
-Peak slip = rotor resistance ÷ rotor reactance. The reactance grows with frequency, and so does the synchronous speed.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
 
-### This question
-Half the frequency: double the peak slip: option **(C)**.
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+Now the frequency is changed. What happens to R and X?
+
+### This question, step by step
+1. $s_m = \dfrac{R_2}{X_2}$. The resistance stays. The reactance is $2\pi fL_2$.
+2. So $s_m \propto \dfrac1f$.
+3. The synchronous speed is $\propto f$.
+4. So $s_m \propto \dfrac{1}{N_s}$: an **inverse relation**, option **(C)**.
 
 ### Why not the others
-- **(B)** constant is the slip **in rpm** at the peak. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** "remains constant" is the main trap. What stays constant is the **difference of speeds** at the peak: $s_m\times N_s$. And also the height of the peak. But the slip as a ratio changes.
+- **(A)** has the direction wrong.
+- **(D)** forgets the reactance.
+
+Example: $s_m = 0.2$ at 50 Hz: the peak lies 300 rpm below 1500. At 25 Hz: again 300 rpm, but below 750. So $s_m = 0.4$ ✓. At 10 Hz: 300 below 300: $s_m = 1$. The peak lies exactly at the start! So with a low starting frequency the motor starts with its maximum torque.
+
+This shows again: the curve only slides to the left.
 
 ```remember
-$s_m = \dfrac{R}{2\pi fL}$. **At very low f it reaches 1: peak torque at start.**
+Peak: same height, same **rpm** distance, slip ∝ 1/f.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -87861,17 +91296,33 @@ are ideal, the duty cycle of the buck converter is ________.
 ', '**Answer: (A) 0.4.**
 
 ### The idea
-A coil in steady state: what it gets in volt-seconds it must give back.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$30D = 20(1-D)$: $D = 0.4$. Option **(A)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+The picture gives the voltage of the coil directly: +30 V and −20 V. More is not needed.
+
+### This question, step by step
+1. $30\times D = 20\times(1 - D)$.
+2. $50D = 20$.
+3. $D = $ **0.4**, option **(A)**.
+
+### Check
+With the circuit: off: the coil has $-V_o$, so $V_o = 20$ V. On: $V_g - V_o = 30$, so $V_g = 50$ V. Buck: $\dfrac{20}{50} = 0.4$ ✓.
 
 ### Why not the others
-- **(B) 0.6** is 1 − D. The great trap.
-- **(C)** $\dfrac{20}{30}$. **(D)** no.
+- **(B) 0.6** is $1 - D$. This is the main trap. Test: the larger voltage must have the **shorter** time. 30 V is larger, so the on time is below a half.
+- **(C) 0.67** is $\dfrac{20}{30}$, a ratio of the two voltages. That is $\dfrac{D}{1 - D}$, not D.
+- **(D) 0.33** is $1 - \dfrac23$.
+
+A picture: a tank that is filled fast and emptied slowly. If the level is to stay the same, it must be filled for a shorter time.
+
+This balance works for every converter, also for one that you have never seen. So it is the most important tool of the whole chapter.
 
 ```remember
-**Volt-seconds plus = volt-seconds minus.** Input 50, output 20: 0.4 ✓.
+$D = \dfrac{\text{off voltage}}{\text{on + off voltage}}$. The **other** voltage stands above.
 ```
 ', 'READY', 'NAT', 0.39, 0.41, 1, 'OFFICIAL_KEY', 'gate2016-s1-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -87885,17 +91336,33 @@ are ideal, the duty cycle of the buck converter is ________.
 ', solution_md = '**Answer: (A) 0.4.**
 
 ### The idea
-A coil in steady state: what it gets in volt-seconds it must give back.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$30D = 20(1-D)$: $D = 0.4$. Option **(A)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+The picture gives the voltage of the coil directly: +30 V and −20 V. More is not needed.
+
+### This question, step by step
+1. $30\times D = 20\times(1 - D)$.
+2. $50D = 20$.
+3. $D = $ **0.4**, option **(A)**.
+
+### Check
+With the circuit: off: the coil has $-V_o$, so $V_o = 20$ V. On: $V_g - V_o = 30$, so $V_g = 50$ V. Buck: $\dfrac{20}{50} = 0.4$ ✓.
 
 ### Why not the others
-- **(B) 0.6** is 1 − D. The great trap.
-- **(C)** $\dfrac{20}{30}$. **(D)** no.
+- **(B) 0.6** is $1 - D$. This is the main trap. Test: the larger voltage must have the **shorter** time. 30 V is larger, so the on time is below a half.
+- **(C) 0.67** is $\dfrac{20}{30}$, a ratio of the two voltages. That is $\dfrac{D}{1 - D}$, not D.
+- **(D) 0.33** is $1 - \dfrac23$.
+
+A picture: a tank that is filled fast and emptied slowly. If the level is to stay the same, it must be filled for a shorter time.
+
+This balance works for every converter, also for one that you have never seen. So it is the most important tool of the whole chapter.
 
 ```remember
-**Volt-seconds plus = volt-seconds minus.** Input 50, output 20: 0.4 ✓.
+$D = \dfrac{\text{off voltage}}{\text{on + off voltage}}$. The **other** voltage stands above.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.39, nat_max = 0.41, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -88608,17 +92075,30 @@ the output $B_0$ as a Boolean function of $X_2$, $X_1$, and $X_0$ is
 ', '**Answer: (A) $X_0\left[\overline{X_2 \oplus X_1}\right]$.**
 
 ### The idea
-A thermometer: from below, one comparator after the other goes to 1. Count the ones and write the count in binary.
+A **flash** converter asks all questions at once: is the input above step 1? above step 2? above step 3? The answers look like a thermometer: they fill up from below. $X_0$ first, then $X_1$, then $X_2$.
 
-### This question
-Count 0, 1, 2, 3: $B_0$ = 0, 1, 0, 1. So $B_0 = 1$ for $X_2X_1X_0$ = 001 and 111: X₀ = 1 and X₂ = X₁. Option **(A)**.
+### This question, step by step
+1. Steps of the resistor chain: $3\ V\times\dfrac{100}{600} = 0.5$ V, $\dfrac{300}{600}$: 1.5 V, $\dfrac{500}{600}$: 2.5 V.
+2. The four cases:
+
+| Input | $X_2X_1X_0$ | $B_1B_0$ |
+|---|---|---|
+| below 0.5 V | 000 | 00 |
+| 0.5 to 1.5 V | 001 | 01 |
+| 1.5 to 2.5 V | 011 | 10 |
+| above 2.5 V | 111 | 11 |
+
+3. $B_0 = 1$ for 001 and 111. In both $X_0 = 1$, and $X_2 = X_1$.
+4. "Equal" is XNOR: $B_0 = X_0\,[\overline{X_2 \oplus X_1}]$, option **(A)**.
 
 ### Why not the others
-- **(C)** gives 1 for 011: count 2. The great trap.
-- **(B)**, **(D)** $\bar X_0$: only at zero.
+- **(C)** has XOR instead. This is the main trap. Test 111: XOR = 0, but $B_0$ must be 1.
+- **(B)** and **(D)** have $\overline{X_0}$. At 000 (B) would give 1.
+
+A flash converter with N bits needs $2^N - 1$ comparators: 3 for 2 bits, 255 for 8 bits. It is very fast and very expensive.
 
 ```remember
-**Flash: 2ⁿ − 1 comparators. Fast, but big.**
+Thermometer code. **Test** the options at 000 and 111.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -88629,17 +92109,30 @@ the output $B_0$ as a Boolean function of $X_2$, $X_1$, and $X_0$ is
 ', solution_md = '**Answer: (A) $X_0\left[\overline{X_2 \oplus X_1}\right]$.**
 
 ### The idea
-A thermometer: from below, one comparator after the other goes to 1. Count the ones and write the count in binary.
+A **flash** converter asks all questions at once: is the input above step 1? above step 2? above step 3? The answers look like a thermometer: they fill up from below. $X_0$ first, then $X_1$, then $X_2$.
 
-### This question
-Count 0, 1, 2, 3: $B_0$ = 0, 1, 0, 1. So $B_0 = 1$ for $X_2X_1X_0$ = 001 and 111: X₀ = 1 and X₂ = X₁. Option **(A)**.
+### This question, step by step
+1. Steps of the resistor chain: $3\ V\times\dfrac{100}{600} = 0.5$ V, $\dfrac{300}{600}$: 1.5 V, $\dfrac{500}{600}$: 2.5 V.
+2. The four cases:
+
+| Input | $X_2X_1X_0$ | $B_1B_0$ |
+|---|---|---|
+| below 0.5 V | 000 | 00 |
+| 0.5 to 1.5 V | 001 | 01 |
+| 1.5 to 2.5 V | 011 | 10 |
+| above 2.5 V | 111 | 11 |
+
+3. $B_0 = 1$ for 001 and 111. In both $X_0 = 1$, and $X_2 = X_1$.
+4. "Equal" is XNOR: $B_0 = X_0\,[\overline{X_2 \oplus X_1}]$, option **(A)**.
 
 ### Why not the others
-- **(C)** gives 1 for 011: count 2. The great trap.
-- **(B)**, **(D)** $\bar X_0$: only at zero.
+- **(C)** has XOR instead. This is the main trap. Test 111: XOR = 0, but $B_0$ must be 1.
+- **(B)** and **(D)** have $\overline{X_0}$. At 000 (B) would give 1.
+
+A flash converter with N bits needs $2^N - 1$ comparators: 3 for 2 bits, 255 for 8 bits. It is very fast and very expensive.
 
 ```remember
-**Flash: 2ⁿ − 1 comparators. Fast, but big.**
+Thermometer code. **Test** the options at 000 and 111.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -89238,19 +92731,28 @@ quadrature-axis reactance ($X_q$) of 0.6 pu. Resistance of the machine is neglig
 ', '**Answer: (B) 1.61.**
 
 ### The idea
-Motor: $E$ = voltage **minus** drop. Leading motor: over-excited, so $E$ clearly above 1. First the direction with $X_q$, then the added part with $X_d-X_q$.
+Salient-pole machine: two reactances. The way has always two steps. First find the direction of E with $X_q$. Then correct the length with $X_d - X_q$.
+
+For a **motor** the drops are taken off: $V - jX_qI$.
 
 ### This question, step by step
-1. $1-j0.6(0.8+j0.6) = 1.36-j0.48$: size 1.44, angle −19.4°
-2. Current to q-axis: $36.9+19.4 = 56.3°$: $I_d = 0.83$
-3. $1.44+0.2\cdot0.83 = 1.61$. Option **(B)**.
+1. Leading current: $I = 0.8 + j0.6$.
+2. $V - jX_qI = 1 - j0.6(0.8 + j0.6) = 1 + 0.36 - j0.48 = 1.36 - j0.48$.
+3. Length: $\sqrt{1.36^2 + 0.48^2} = 1.442$. Angle: −19.4°.
+4. Angle between the current and this direction: $36.9^\circ + 19.4^\circ = 56.3^\circ$. $I_d = \sin56.3^\circ = 0.832$.
+5. $E = 1.442 + (0.8 - 0.6)\times0.832 = 1.442 + 0.166 = $ **1.61**, option **(B)** (official range 1.58 to 1.62).
 
 ### Why not the others
-- **(A) 1.44** stops after step 1. The great trap.
-- **(D)**, **(C)** no.
+- **(A) 1.44** stops after the first step. This is the main trap.
+- **(C) 0.80** uses plus: $1 + jX_qI = 0.64 + j0.48$. This is the sign of a generator.
+- **(D) 1.30** has no clear base.
+
+A sensible test: a motor with leading current is **overexcited**. So E must be clearly larger than 1. (C) falls at once.
+
+By chance the simple formula with $X_d$ alone also gives 1.61. Do not count on it. With other numbers it would be off.
 
 ```remember
-**Two steps: direction by X_q, length plus (X_d − X_q)·I_d.**
+Motor: **V − jX_q·I**, then add $(X_d - X_q)I_d$.
 ```
 ', 'READY', 'NAT', 1.58, 1.62, 3, 'OFFICIAL_KEY', 'gate2016-s1-q48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -89260,19 +92762,28 @@ quadrature-axis reactance ($X_q$) of 0.6 pu. Resistance of the machine is neglig
 ', solution_md = '**Answer: (B) 1.61.**
 
 ### The idea
-Motor: $E$ = voltage **minus** drop. Leading motor: over-excited, so $E$ clearly above 1. First the direction with $X_q$, then the added part with $X_d-X_q$.
+Salient-pole machine: two reactances. The way has always two steps. First find the direction of E with $X_q$. Then correct the length with $X_d - X_q$.
+
+For a **motor** the drops are taken off: $V - jX_qI$.
 
 ### This question, step by step
-1. $1-j0.6(0.8+j0.6) = 1.36-j0.48$: size 1.44, angle −19.4°
-2. Current to q-axis: $36.9+19.4 = 56.3°$: $I_d = 0.83$
-3. $1.44+0.2\cdot0.83 = 1.61$. Option **(B)**.
+1. Leading current: $I = 0.8 + j0.6$.
+2. $V - jX_qI = 1 - j0.6(0.8 + j0.6) = 1 + 0.36 - j0.48 = 1.36 - j0.48$.
+3. Length: $\sqrt{1.36^2 + 0.48^2} = 1.442$. Angle: −19.4°.
+4. Angle between the current and this direction: $36.9^\circ + 19.4^\circ = 56.3^\circ$. $I_d = \sin56.3^\circ = 0.832$.
+5. $E = 1.442 + (0.8 - 0.6)\times0.832 = 1.442 + 0.166 = $ **1.61**, option **(B)** (official range 1.58 to 1.62).
 
 ### Why not the others
-- **(A) 1.44** stops after step 1. The great trap.
-- **(D)**, **(C)** no.
+- **(A) 1.44** stops after the first step. This is the main trap.
+- **(C) 0.80** uses plus: $1 + jX_qI = 0.64 + j0.48$. This is the sign of a generator.
+- **(D) 1.30** has no clear base.
+
+A sensible test: a motor with leading current is **overexcited**. So E must be clearly larger than 1. (C) falls at once.
+
+By chance the simple formula with $X_d$ alone also gives 1.61. Do not count on it. With other numbers it would be off.
 
 ```remember
-**Two steps: direction by X_q, length plus (X_d − X_q)·I_d.**
+Motor: **V − jX_q·I**, then add $(X_d - X_q)I_d$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.58, nat_max = 1.62, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90366,17 +93877,28 @@ is ________.
 ', '**Answer: (B) 6.**
 
 ### The idea
-Multiplying by a cosine of 1 kHz makes two copies of the spectrum: one moved up by 1, one down by 1.
+When a signal is multiplied by a cosine, its spectrum is copied to two new places: once moved up and once moved down by the frequency of the cosine. This is called **modulation**.
 
-### This question
-Highest: $5+1 = 6$ kHz. Option **(B)**.
+### This question, step by step
+1. Which frequency has the cosine? $2000\pi t = 2\pi\times1000\,t$. So 1000 Hz = 1 kHz.
+2. The signal covers −5 to +5 kHz.
+3. Moved by +1: −4 to 6. Moved by −1: −6 to 4.
+4. The highest frequency: $5 + 1 = $ **6 kHz**, option **(B)**.
 
 ### Why not the others
-- **(D) 7** adds 2: takes 2000π as 2 kHz. The great trap.
-- **(C) 4** the lower copy. **(A)** no shift.
+- **(D) 7** takes the cosine as 2 kHz: it reads 2000π as 2000. This is the main trap. Always divide by 2π.
+- **(C) 4** is $5 - 1$: the lower edge of the one copy.
+- **(A) 5** forgets the modulation.
+
+### Check
+With the formula for a single tone: $\cos A\cos B = \dfrac12[\cos(A + B) + \cos(A - B)]$. The highest tone, 5 kHz, becomes 6 and 4 ✓.
+
+The next question would be the sampling rate: at least $2\times6 = 12$ kHz.
+
+And for $x^2(t)$? There the signal is multiplied by itself: $5 + 5 = 10$ kHz.
 
 ```remember
-$2000\pi t = 2\pi\cdot1000\,t$: **always split off the 2π first.** Tones multiply → frequencies add and subtract.
+Product in time: the highest frequencies **add**.
 ```
 ', 'READY', 'NAT', 6, 6, 1, 'OFFICIAL_KEY', 'gate2016-s2-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90385,17 +93907,28 @@ is ________.
 ', solution_md = '**Answer: (B) 6.**
 
 ### The idea
-Multiplying by a cosine of 1 kHz makes two copies of the spectrum: one moved up by 1, one down by 1.
+When a signal is multiplied by a cosine, its spectrum is copied to two new places: once moved up and once moved down by the frequency of the cosine. This is called **modulation**.
 
-### This question
-Highest: $5+1 = 6$ kHz. Option **(B)**.
+### This question, step by step
+1. Which frequency has the cosine? $2000\pi t = 2\pi\times1000\,t$. So 1000 Hz = 1 kHz.
+2. The signal covers −5 to +5 kHz.
+3. Moved by +1: −4 to 6. Moved by −1: −6 to 4.
+4. The highest frequency: $5 + 1 = $ **6 kHz**, option **(B)**.
 
 ### Why not the others
-- **(D) 7** adds 2: takes 2000π as 2 kHz. The great trap.
-- **(C) 4** the lower copy. **(A)** no shift.
+- **(D) 7** takes the cosine as 2 kHz: it reads 2000π as 2000. This is the main trap. Always divide by 2π.
+- **(C) 4** is $5 - 1$: the lower edge of the one copy.
+- **(A) 5** forgets the modulation.
+
+### Check
+With the formula for a single tone: $\cos A\cos B = \dfrac12[\cos(A + B) + \cos(A - B)]$. The highest tone, 5 kHz, becomes 6 and 4 ✓.
+
+The next question would be the sampling rate: at least $2\times6 = 12$ kHz.
+
+And for $x^2(t)$? There the signal is multiplied by itself: $5 + 5 = 10$ kHz.
 
 ```remember
-$2000\pi t = 2\pi\cdot1000\,t$: **always split off the 2π first.** Tones multiply → frequencies add and subtract.
+Product in time: the highest frequencies **add**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90568,18 +94101,27 @@ The average power consumed by the load, in W, is___________.
 ', '**Answer: (B) 250.**
 
 ### The idea
-A current wave can only work with a voltage wave of the **same** frequency. The voltage has only the first. So the 3rd and the 5th current earn nothing.
+A current only gives average power together with a voltage of the **same frequency**. If the frequencies are different, they are sometimes in step and sometimes against each other, and over time it all cancels.
 
-### This question
-$\dfrac{100\times10}{2}\cos60° = 250$ W. Option **(B)**.
+```formula
+$$P = \sum\frac12V_nI_n\cos\varphi_n\qquad\text{(peak values)}$$
+```
+
+### This question, step by step
+1. The voltage has only the fundamental, 100 V.
+2. The current has a fundamental of 10 A, 60° behind.
+3. $P = \dfrac12\times100\times10\times\cos60^\circ = 500\times0.5 = $ **250 W**, option **(B)**.
+4. The currents of 3ω and 5ω give nothing.
 
 ### Why not the others
-- **(A) 500** forgets the ½ or the cosine. The trap.
-- **(C) 433** uses the sine of 60°.
-- **(D) 285** brings in the other currents.
+- **(A) 500** forgets the $\cos60^\circ$. This is the main trap.
+- **(C) 433** uses $\sin60^\circ$. That is the reactive power.
+- **(D) 285** has no clear base; it seems to add something for the harmonics.
+
+Do the harmonics really do no harm? They heat the cables: the rms current is $\sqrt{\dfrac{100 + 4 + 25}{2}} = 8.03$ A instead of 7.07 A. But for the load they bring no power. So the power factor becomes $\dfrac{250}{70.7\times8.03} = 0.44$.
 
 ```remember
-**Different frequencies: power zero.** But the extra currents still heat the **wires**: that is why harmonics are bad.
+Power only between **equal frequencies**. Peak values: do not forget the ½.
 ```
 ', 'READY', 'NAT', 249, 251, 1, 'OFFICIAL_KEY', 'gate2016-s2-q12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -90590,18 +94132,27 @@ The average power consumed by the load, in W, is___________.
 ', solution_md = '**Answer: (B) 250.**
 
 ### The idea
-A current wave can only work with a voltage wave of the **same** frequency. The voltage has only the first. So the 3rd and the 5th current earn nothing.
+A current only gives average power together with a voltage of the **same frequency**. If the frequencies are different, they are sometimes in step and sometimes against each other, and over time it all cancels.
 
-### This question
-$\dfrac{100\times10}{2}\cos60° = 250$ W. Option **(B)**.
+```formula
+$$P = \sum\frac12V_nI_n\cos\varphi_n\qquad\text{(peak values)}$$
+```
+
+### This question, step by step
+1. The voltage has only the fundamental, 100 V.
+2. The current has a fundamental of 10 A, 60° behind.
+3. $P = \dfrac12\times100\times10\times\cos60^\circ = 500\times0.5 = $ **250 W**, option **(B)**.
+4. The currents of 3ω and 5ω give nothing.
 
 ### Why not the others
-- **(A) 500** forgets the ½ or the cosine. The trap.
-- **(C) 433** uses the sine of 60°.
-- **(D) 285** brings in the other currents.
+- **(A) 500** forgets the $\cos60^\circ$. This is the main trap.
+- **(C) 433** uses $\sin60^\circ$. That is the reactive power.
+- **(D) 285** has no clear base; it seems to add something for the harmonics.
+
+Do the harmonics really do no harm? They heat the cables: the rms current is $\sqrt{\dfrac{100 + 4 + 25}{2}} = 8.03$ A instead of 7.07 A. But for the load they bring no power. So the power factor becomes $\dfrac{250}{70.7\times8.03} = 0.44$.
 
 ```remember
-**Different frequencies: power zero.** But the extra currents still heat the **wires**: that is why harmonics are bad.
+Power only between **equal frequencies**. Peak values: do not forget the ½.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 249, nat_max = 251, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -90983,17 +94534,30 @@ If the input is $\cos(t)$ and the steady state output is $A\cos(t + \alpha)$, th
 ', '**Answer: (A) 0.707.**
 
 ### The idea
-A steady sine comes out with the size times $|H(j\omega)|$. Here $\omega = 1$, just the corner.
+If you send a sine or cosine into a linear system, the same frequency comes out. Only its size and its angle change. How much, tells the transfer function at **s = jω**.
 
-### This question
-$\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
+```formula
+$$A = |H(j\omega)|\times\text{input size}$$
+```
+
+### This question, step by step
+1. $\cos(t)$ has ω = 1.
+2. $H(j1) = \dfrac{1}{1 + j}$.
+3. Size: $\dfrac{1}{\sqrt{1 + 1}} = $ **0.707**, option **(A)**.
 
 ### Why not the others
-- **(C) ½** adds 1 + 1 straight. The great trap.
-- **(D)** upside down. **(B)** at DC.
+- **(C) 0.5** forgets the root: $\dfrac{1}{1 + 1}$. This is the main trap. A complex number has the size $\sqrt{\text{real}^2 + \text{imaginary}^2}$.
+- **(B) 1** is the gain at dc.
+- **(D) 1.414** is the turned value.
+
+The angle: $-45^\circ$. So the output is $0.707\cos(t - 45^\circ)$.
+
+Here ω is just the corner frequency of the system. There every first-order system has 70.7% (−3 dB) and −45°. If you recognize this, no calculation is needed.
+
+"Steady state" means: after the beginning. In the first seconds there is an additional part $e^{-t}$, which dies away.
 
 ```remember
-**At the corner: 0.707, −3 dB, −45°.** So α = −45°.
+At the corner frequency: **0.707 and −45°**.
 ```
 ', 'READY', 'NAT', 0.69, 0.72, 1, 'OFFICIAL_KEY', 'gate2016-s2-q18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91005,17 +94569,30 @@ If the input is $\cos(t)$ and the steady state output is $A\cos(t + \alpha)$, th
 ', solution_md = '**Answer: (A) 0.707.**
 
 ### The idea
-A steady sine comes out with the size times $|H(j\omega)|$. Here $\omega = 1$, just the corner.
+If you send a sine or cosine into a linear system, the same frequency comes out. Only its size and its angle change. How much, tells the transfer function at **s = jω**.
 
-### This question
-$\dfrac{1}{|1+j|} = \dfrac{1}{\sqrt2}$. Option **(A)**.
+```formula
+$$A = |H(j\omega)|\times\text{input size}$$
+```
+
+### This question, step by step
+1. $\cos(t)$ has ω = 1.
+2. $H(j1) = \dfrac{1}{1 + j}$.
+3. Size: $\dfrac{1}{\sqrt{1 + 1}} = $ **0.707**, option **(A)**.
 
 ### Why not the others
-- **(C) ½** adds 1 + 1 straight. The great trap.
-- **(D)** upside down. **(B)** at DC.
+- **(C) 0.5** forgets the root: $\dfrac{1}{1 + 1}$. This is the main trap. A complex number has the size $\sqrt{\text{real}^2 + \text{imaginary}^2}$.
+- **(B) 1** is the gain at dc.
+- **(D) 1.414** is the turned value.
+
+The angle: $-45^\circ$. So the output is $0.707\cos(t - 45^\circ)$.
+
+Here ω is just the corner frequency of the system. There every first-order system has 70.7% (−3 dB) and −45°. If you recognize this, no calculation is needed.
+
+"Steady state" means: after the beginning. In the first seconds there is an additional part $e^{-t}$, which dies away.
 
 ```remember
-**At the corner: 0.707, −3 dB, −45°.** So α = −45°.
+At the corner frequency: **0.707 and −45°**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.69, nat_max = 0.72, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -91127,17 +94704,37 @@ The peak voltage across the solid-state switch (S), in volt, is ____________.
 ', '**Answer: (A) 60.**
 
 ### The idea
-In a buck-boost the output is **upside down**. Switched off, the switch hangs between +24 and −36 V.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-$24+36 = 60$ V. Option **(A)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+When the switch is open, what voltage lies across it? One side is at the source, +24 V. The other side is at the coil. While the diode conducts, this point is connected with the output, and the output is **negative**: −36 V.
+
+### This question, step by step
+1. Left side of the switch: +24 V.
+2. Right side: −36 V.
+3. Difference: $24 - (-36) = $ **60 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 36** as in a boost. **(D) 12** the difference. The great traps.
-- **(C)** no.
+- **(D) 12** subtracts the two. This is the main trap. It would be right if the output had the same direction as the input. But in a buck-boost it is upside down. Look at the plus sign at the bottom of the load.
+- **(B) 36** and **(C) 24** take only one of the voltages.
+
+The diode has to stand the same 60 V, when the switch is closed.
+
+Compare the three converters:
+
+| Converter | Voltage at the open switch |
+|---|---|
+| Buck | input |
+| Boost | output |
+| **Buck-boost** | input **+** output |
+
+So the buck-boost needs the strongest transistor. The power, the frequency, the coil and the capacitor were not needed. A transistor for 100 V would be chosen in practice, with some reserve.
 
 ```remember
-**Buck: V_in. Boost: V_out. Buck-boost: both together.**
+Upside-down output: voltages **add**.
 ```
 ', 'READY', 'NAT', 59.5, 60.5, 2, 'OFFICIAL_KEY', 'gate2016-s2-q20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -91149,17 +94746,37 @@ The peak voltage across the solid-state switch (S), in volt, is ____________.
 ', solution_md = '**Answer: (A) 60.**
 
 ### The idea
-In a buck-boost the output is **upside down**. Switched off, the switch hangs between +24 and −36 V.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-$24+36 = 60$ V. Option **(A)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+When the switch is open, what voltage lies across it? One side is at the source, +24 V. The other side is at the coil. While the diode conducts, this point is connected with the output, and the output is **negative**: −36 V.
+
+### This question, step by step
+1. Left side of the switch: +24 V.
+2. Right side: −36 V.
+3. Difference: $24 - (-36) = $ **60 V**, option **(A)**.
 
 ### Why not the others
-- **(B) 36** as in a boost. **(D) 12** the difference. The great traps.
-- **(C)** no.
+- **(D) 12** subtracts the two. This is the main trap. It would be right if the output had the same direction as the input. But in a buck-boost it is upside down. Look at the plus sign at the bottom of the load.
+- **(B) 36** and **(C) 24** take only one of the voltages.
+
+The diode has to stand the same 60 V, when the switch is closed.
+
+Compare the three converters:
+
+| Converter | Voltage at the open switch |
+|---|---|
+| Buck | input |
+| Boost | output |
+| **Buck-boost** | input **+** output |
+
+So the buck-boost needs the strongest transistor. The power, the frequency, the coil and the capacitor were not needed. A transistor for 100 V would be chosen in practice, with some reserve.
 
 ```remember
-**Buck: V_in. Boost: V_out. Buck-boost: both together.**
+Upside-down output: voltages **add**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 59.5, nat_max = 60.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92188,17 +95805,23 @@ stator winding. The starting line current at a reduced voltage of 110 V, in ampe
 ', '**Answer: (A) 31.8.**
 
 ### The idea
-At start the motor is just a fixed impedance. So the current goes **straight** with the voltage.
+At the start the rotor stands still, the slip is 1. The motor is then a fixed impedance, like a coil with a resistor. For a fixed impedance the current goes simply **in proportion** to the voltage (Ohm''s law).
 
-### This question
-$120\cdot\dfrac{110}{415} = 31.8$ A. Option **(A)**.
+### This question, step by step
+1. $120\times\dfrac{110}{415} = \dfrac{13\,200}{415} = $ **31.8 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 8.4** with the square: that is for the **torque**. The great trap.
-- **(C)** ÷ √3 more, **(D)** × √3: delta before and after, nothing changes.
+- **(B) 8.4** uses the square: $120\times0.265^2$. This is the main trap. The square belongs to the **torque**, not to the current.
+- **(C) 18.4** divides by √3, and **(D) 55.1** multiplies by √3. But nothing was changed in the connection. Line current before, line current after: no root is needed.
+
+Such a test with low voltage is really made: the **blocked rotor test**. One cannot apply the full voltage, because the current would be too large and the rotor is held. So one measures at 110 V and calculates the value for 415 V, just this proportion in the other direction.
+
+In reality the current at full voltage is a bit larger than calculated. The iron of the teeth saturates and the leakage reactance falls.
+
+At which voltage would the motor take its rated current, say 20 A? $415\times\dfrac{20}{120} = 69$ V.
 
 ```remember
-**Voltage half: current half, torque a quarter.**
+Start: current ∝ **V**, torque ∝ **V²**.
 ```
 ', 'READY', 'NAT', 31, 33, 1, 'OFFICIAL_KEY', 'gate2016-s2-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92207,17 +95830,23 @@ stator winding. The starting line current at a reduced voltage of 110 V, in ampe
 ', solution_md = '**Answer: (A) 31.8.**
 
 ### The idea
-At start the motor is just a fixed impedance. So the current goes **straight** with the voltage.
+At the start the rotor stands still, the slip is 1. The motor is then a fixed impedance, like a coil with a resistor. For a fixed impedance the current goes simply **in proportion** to the voltage (Ohm''s law).
 
-### This question
-$120\cdot\dfrac{110}{415} = 31.8$ A. Option **(A)**.
+### This question, step by step
+1. $120\times\dfrac{110}{415} = \dfrac{13\,200}{415} = $ **31.8 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 8.4** with the square: that is for the **torque**. The great trap.
-- **(C)** ÷ √3 more, **(D)** × √3: delta before and after, nothing changes.
+- **(B) 8.4** uses the square: $120\times0.265^2$. This is the main trap. The square belongs to the **torque**, not to the current.
+- **(C) 18.4** divides by √3, and **(D) 55.1** multiplies by √3. But nothing was changed in the connection. Line current before, line current after: no root is needed.
+
+Such a test with low voltage is really made: the **blocked rotor test**. One cannot apply the full voltage, because the current would be too large and the rotor is held. So one measures at 110 V and calculates the value for 415 V, just this proportion in the other direction.
+
+In reality the current at full voltage is a bit larger than calculated. The iron of the teeth saturates and the leakage reactance falls.
+
+At which voltage would the motor take its rated current, say 20 A? $415\times\dfrac{20}{120} = 69$ V.
 
 ```remember
-**Voltage half: current half, torque a quarter.**
+Start: current ∝ **V**, torque ∝ **V²**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 31, nat_max = 33, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -92486,17 +96115,30 @@ Considering continuous inductor current, the rms current in the solid state swit
 ', '**Answer: (A) 3.51.**
 
 ### The idea
-Little step-up, so the switch is on only briefly: $D = 0.1$. A current for a fraction D: rms = I · √D.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{4000}{360} = 11.1$ A; $\cdot\sqrt{0.1} = 3.51$ A. Option **(A)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The switch carries the coil current, but only for the part D. For heat the **rms** value counts. A current I that flows only for a part D of the time has the rms value $I\sqrt D$.
+
+### This question, step by step
+1. $1 - D = \dfrac{360}{400} = 0.9$, so $D = 0.1$.
+2. Source current: $\dfrac{4000}{360} = 11.1$ A. (Large coil, so nearly constant.)
+3. Switch: $11.1\times\sqrt{0.1} = 11.1\times0.316 = $ **3.51 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 1.11** the mean. **(B) 11.1** the coil. The great traps.
-- **(D)** the diode.
+- **(C) 1.11** is the **average**, $11.1\times0.1$. This is the main trap. The question asks for rms.
+- **(D) 10.5** is the rms value of the diode, $11.1\sqrt{0.9}$.
+- **(B) 11.1** is the coil itself.
+
+Why the root? The square of the current is $I^2$ for a part D of the time and 0 for the rest. The mean of it is $D\,I^2$, and the root of this is $I\sqrt D$.
+
+For a MOSFET the loss is $I_{rms}^2R_{on}$, so rms is needed. For an IGBT or a diode, with a nearly constant voltage drop, the average is needed. Know which one the question wants.
 
 ```remember
-**Mean: · D. rms: · √D.**
+Pulse with share D: average **D·I**, rms **√D·I**.
 ```
 ', 'READY', 'NAT', 3.0, 4.0, 2, 'OFFICIAL_KEY', 'gate2016-s2-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -92507,17 +96149,30 @@ Considering continuous inductor current, the rms current in the solid state swit
 ', solution_md = '**Answer: (A) 3.51.**
 
 ### The idea
-Little step-up, so the switch is on only briefly: $D = 0.1$. A current for a fraction D: rms = I · √D.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{4000}{360} = 11.1$ A; $\cdot\sqrt{0.1} = 3.51$ A. Option **(A)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The switch carries the coil current, but only for the part D. For heat the **rms** value counts. A current I that flows only for a part D of the time has the rms value $I\sqrt D$.
+
+### This question, step by step
+1. $1 - D = \dfrac{360}{400} = 0.9$, so $D = 0.1$.
+2. Source current: $\dfrac{4000}{360} = 11.1$ A. (Large coil, so nearly constant.)
+3. Switch: $11.1\times\sqrt{0.1} = 11.1\times0.316 = $ **3.51 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 1.11** the mean. **(B) 11.1** the coil. The great traps.
-- **(D)** the diode.
+- **(C) 1.11** is the **average**, $11.1\times0.1$. This is the main trap. The question asks for rms.
+- **(D) 10.5** is the rms value of the diode, $11.1\sqrt{0.9}$.
+- **(B) 11.1** is the coil itself.
+
+Why the root? The square of the current is $I^2$ for a part D of the time and 0 for the rest. The mean of it is $D\,I^2$, and the root of this is $I\sqrt D$.
+
+For a MOSFET the loss is $I_{rms}^2R_{on}$, so rms is needed. For an IGBT or a diode, with a nearly constant voltage drop, the average is needed. Know which one the question wants.
 
 ```remember
-**Mean: · D. rms: · √D.**
+Pulse with share D: average **D·I**, rms **√D·I**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.0, nat_max = 4.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93801,16 +97456,24 @@ $A_1, B_1, C_1, D_1, A_2, B_2, C_2$, and $D_2$ are the generalized circuit const
 ', '**Answer: (D) $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$.**
 
 ### The idea
-A chain: multiply the matrices. Then for the whole: $V_1 = AV_3+BI_3$. Open: $V_T = \dfrac{V_1}{A}$. Shorted: $I = \dfrac{V_1}{B}$. So $Z_T = \dfrac BA$.
+First make one network out of the two: multiply the matrices. Then use the two tests for a Thevenin source: open circuit and short circuit.
 
-### This question
-$A = A_1A_2+B_1C_2$, $B = A_1B_2+B_1D_2$. Option **(D)**.
+### This question, step by step
+1. First row of the product: $A = A_1A_2 + B_1C_2$, $B = A_1B_2 + B_1D_2$.
+2. So $V_1 = A\,V_3 + B\,I_3$.
+3. Open ($I_3 = 0$): $V_T = \dfrac{V_1}{A}$.
+4. Short ($V_3 = 0$): $I_{sc} = \dfrac{V_1}{B}$.
+5. $Z_T = \dfrac{V_T}{I_{sc}} = \dfrac BA$.
+6. $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2}$, $Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$, option **(D)**.
 
 ### Why not the others
-Both must have the **same** bottom, $A$. (A) and (B) have two different ones: out. (C) adds in place of multiplying. The trap.
+- **(A)** and **(B)** have different denominators in the two answers. But both must be A. This is the main trap: A of the chain is not only $A_1A_2$.
+- **(C)** adds A₁ and A₂. For a chain one multiplies.
+
+A quick test with a trivial second network ($A_2 = D_2 = 1$, $B_2 = C_2 = 0$): the result must be $\dfrac{V_1}{A_1}$ and $\dfrac{B_1}{A_1}$. (D) gives this ✓. (C) gives $\dfrac{V_1}{A_1 + 1}$: wrong.
 
 ```remember
-**$V_T = V_1/A$, $Z_T = B/A$.** Row times column.
+Behind any ABCD network: $V_T = V_1/A$, $Z_T = B/A$. **Same** denominator.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93832,16 +97495,24 @@ $A_1, B_1, C_1, D_1, A_2, B_2, C_2$, and $D_2$ are the generalized circuit const
 ', solution_md = '**Answer: (D) $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$.**
 
 ### The idea
-A chain: multiply the matrices. Then for the whole: $V_1 = AV_3+BI_3$. Open: $V_T = \dfrac{V_1}{A}$. Shorted: $I = \dfrac{V_1}{B}$. So $Z_T = \dfrac BA$.
+First make one network out of the two: multiply the matrices. Then use the two tests for a Thevenin source: open circuit and short circuit.
 
-### This question
-$A = A_1A_2+B_1C_2$, $B = A_1B_2+B_1D_2$. Option **(D)**.
+### This question, step by step
+1. First row of the product: $A = A_1A_2 + B_1C_2$, $B = A_1B_2 + B_1D_2$.
+2. So $V_1 = A\,V_3 + B\,I_3$.
+3. Open ($I_3 = 0$): $V_T = \dfrac{V_1}{A}$.
+4. Short ($V_3 = 0$): $I_{sc} = \dfrac{V_1}{B}$.
+5. $Z_T = \dfrac{V_T}{I_{sc}} = \dfrac BA$.
+6. $V_T = \dfrac{V_1}{A_1A_2 + B_1C_2}$, $Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$, option **(D)**.
 
 ### Why not the others
-Both must have the **same** bottom, $A$. (A) and (B) have two different ones: out. (C) adds in place of multiplying. The trap.
+- **(A)** and **(B)** have different denominators in the two answers. But both must be A. This is the main trap: A of the chain is not only $A_1A_2$.
+- **(C)** adds A₁ and A₂. For a chain one multiplies.
+
+A quick test with a trivial second network ($A_2 = D_2 = 1$, $B_2 = C_2 = 0$): the result must be $\dfrac{V_1}{A_1}$ and $\dfrac{B_1}{A_1}$. (D) gives this ✓. (C) gives $\dfrac{V_1}{A_1 + 1}$: wrong.
 
 ```remember
-**$V_T = V_1/A$, $Z_T = B/A$.** Row times column.
+Behind any ABCD network: $V_T = V_1/A$, $Z_T = B/A$. **Same** denominator.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -93911,18 +97582,27 @@ where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse resp
 ', '**Answer: (B) $-2e^{-2t}u(t) + 7e^{-5t}u(t)$.**
 
 ### The idea
-Write $H(s)$ from the equation, split it into two simple parts, each gives an $e$.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
 ### This question, step by step
-1. $H = \dfrac{5s+4}{(s+2)(s+5)}$
-2. At −2: $\dfrac{-6}{3} = -2$
-3. At −5: $\dfrac{-21}{-3} = 7$. Option **(B)**.
+1. $H(s) = \dfrac{5s + 4}{s^2 + 7s + 10} = \dfrac{5s + 4}{(s + 2)(s + 5)}$.
+2. Factor at $s = -2$: $\dfrac{-10 + 4}{-2 + 5} = \dfrac{-6}{3} = -2$.
+3. Factor at $s = -5$: $\dfrac{-25 + 4}{-5 + 2} = \dfrac{-21}{-3} = 7$.
+4. $-2e^{-2t}u(t) + 7e^{-5t}u(t)$, option **(B)**.
+
+### Check
+At the beginning: $-2 + 7 = 5$. The rule: $\lim sH(s) = 5$ ✓. Area: $-1 + \dfrac75 = 0.4 = H(0)$ ✓.
 
 ### Why not the others
-- **(A)** both signs turned. **(D)**, **(C)** the numbers at the wrong $e$. The great trap.
+- **(C)** $7 - 2 = 5$ also begins with 5. So it passes the first test, but the factors are exchanged. This is the main trap. Its area would be $3.5 - 0.4 = 3.1$.
+- **(A)** and **(D)** begin with −5: wrong sign. They fall at once.
+
+A trick for the exam: the first test takes 5 seconds and leaves two options. Then calculate only **one** factor.
+
+Do not exchange the right side: $4x + 5\dot x$ gives $5s + 4$, not $4s + 5$. The order in the text is chosen to confuse.
 
 ```remember
-**Quick check: $h(0^+)$ = 5** (highest coefficients): $-2+7 = 5$ ✓. Only (B) and (C) pass, (A), (D) give −5. Then one cover-up decides.
+Cover one factor and insert its zero (cover-up rule).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93934,18 +97614,27 @@ where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse resp
 ', solution_md = '**Answer: (B) $-2e^{-2t}u(t) + 7e^{-5t}u(t)$.**
 
 ### The idea
-Write $H(s)$ from the equation, split it into two simple parts, each gives an $e$.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
 ### This question, step by step
-1. $H = \dfrac{5s+4}{(s+2)(s+5)}$
-2. At −2: $\dfrac{-6}{3} = -2$
-3. At −5: $\dfrac{-21}{-3} = 7$. Option **(B)**.
+1. $H(s) = \dfrac{5s + 4}{s^2 + 7s + 10} = \dfrac{5s + 4}{(s + 2)(s + 5)}$.
+2. Factor at $s = -2$: $\dfrac{-10 + 4}{-2 + 5} = \dfrac{-6}{3} = -2$.
+3. Factor at $s = -5$: $\dfrac{-25 + 4}{-5 + 2} = \dfrac{-21}{-3} = 7$.
+4. $-2e^{-2t}u(t) + 7e^{-5t}u(t)$, option **(B)**.
+
+### Check
+At the beginning: $-2 + 7 = 5$. The rule: $\lim sH(s) = 5$ ✓. Area: $-1 + \dfrac75 = 0.4 = H(0)$ ✓.
 
 ### Why not the others
-- **(A)** both signs turned. **(D)**, **(C)** the numbers at the wrong $e$. The great trap.
+- **(C)** $7 - 2 = 5$ also begins with 5. So it passes the first test, but the factors are exchanged. This is the main trap. Its area would be $3.5 - 0.4 = 3.1$.
+- **(A)** and **(D)** begin with −5: wrong sign. They fall at once.
+
+A trick for the exam: the first test takes 5 seconds and leaves two options. Then calculate only **one** factor.
+
+Do not exchange the right side: $4x + 5\dot x$ gives $5s + 4$, not $4s + 5$. The order in the text is chosen to confuse.
 
 ```remember
-**Quick check: $h(0^+)$ = 5** (highest coefficients): $-2+7 = 5$ ✓. Only (B) and (C) pass, (A), (D) give −5. Then one cover-up decides.
+Cover one factor and insert its zero (cover-up rule).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -94460,17 +98149,38 @@ Plus: follower. Minus: diode shut, R pulls to 0. Option **(A)**.
 ', '**Answer: (B) NOR.**
 
 ### The idea
-Two transistors side by side: either of them is enough to pull the output down.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
 
-### This question
-1 only for 00: NOR. Option **(B)**.
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+It is the same with bipolar transistors: a high input at the base closes the switch.
+
+### This question, step by step
+1. Both transistors lie in parallel, from the output to ground.
+2. V₁ high: the output is pulled to 0. V₂ high: also. Both: also.
+3. Only if both are low, the output stays at 5 V.
+
+| V₁ | V₂ | Output |
+|---|---|---|
+| 0 | 0 | **1** |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+4. This is **NOR**, option **(B)**.
 
 ### Why not the others
-- **(C) NAND** in series. The great trap.
-- **(A)**, **(D)** no.
+- **(C) NAND** is the main trap. It would need the transistors one above the other.
+- **(A) NOT** has only one input.
+- **(D) XOR** would give 1 for 01 and 10.
+
+Is the base current large enough? $\dfrac{5 - 0.7}{1\ k} = 4.3$ mA. The collector current is at most 5 mA. So a gain of 2 would be enough. The transistor is fully closed ✓.
+
+This was the first family of logic circuits (RTL). The computer of the Apollo spacecraft was built of just such NOR gates.
 
 ```remember
-**Parallel NOR, series NAND.**
+Parallel → **NOR**, series → **NAND**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -94480,17 +98190,38 @@ Two transistors side by side: either of them is enough to pull the output down.
 ', solution_md = '**Answer: (B) NOR.**
 
 ### The idea
-Two transistors side by side: either of them is enough to pull the output down.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
 
-### This question
-1 only for 00: NOR. Option **(B)**.
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+It is the same with bipolar transistors: a high input at the base closes the switch.
+
+### This question, step by step
+1. Both transistors lie in parallel, from the output to ground.
+2. V₁ high: the output is pulled to 0. V₂ high: also. Both: also.
+3. Only if both are low, the output stays at 5 V.
+
+| V₁ | V₂ | Output |
+|---|---|---|
+| 0 | 0 | **1** |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+4. This is **NOR**, option **(B)**.
 
 ### Why not the others
-- **(C) NAND** in series. The great trap.
-- **(A)**, **(D)** no.
+- **(C) NAND** is the main trap. It would need the transistors one above the other.
+- **(A) NOT** has only one input.
+- **(D) XOR** would give 1 for 01 and 10.
+
+Is the base current large enough? $\dfrac{5 - 0.7}{1\ k} = 4.3$ mA. The collector current is at most 5 mA. So a gain of 2 would be enough. The transistor is fully closed ✓.
+
+This was the first family of logic circuits (RTL). The computer of the Apollo spacecraft was built of just such NOR gates.
 
 ```remember
-**Parallel NOR, series NAND.**
+Parallel → **NOR**, series → **NAND**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -95744,18 +99475,25 @@ $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer u
 ', '**Answer: (B) 1.220.**
 
 ### The idea
-From the start angle to the farthest angle: work of the turbine = work of the line.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+A line is taken out. The rotor wants to go to a larger angle, overshoots, and stands still for a moment at the greatest angle. From the start to this point the work of the turbine and the work of the electrical brake are equal.
 
 ### This question, step by step
-1. $\delta_0 = \sin^{-1}\dfrac{1}{1.5} = 0.730$ rad
-2. $1.221-0.730 = P_{max}(\cos0.730-\cos1.221) = 0.403P_{max}$
-3. 1.22. Option **(B)**.
+1. Start: $1.5\sin\delta_0 = 1$, so $\delta_0 = 41.8^\circ = 0.7297$ rad. $\cos\delta_0 = 0.7454$.
+2. Work of the turbine: $1\times(1.221 - 0.7297) = 0.4913$.
+3. Work of the brake: $P_{max}(\cos\delta_0 - \cos1.221) = P_{max}(0.7454 - 0.3428) = 0.4026\,P_{max}$.
+4. $P_{max} = \dfrac{0.4913}{0.4026} = $ **1.220 pu**, option **(B)** (official range 1.20 to 1.24).
 
 ### Why not the others
-1.064 $= \dfrac{1}{\sin1.221}$: **(A)**, the great trap: at the peak there is no balance, it is just turning. **(C)**, **(D)** no.
+- **(A) 1.064** is $\dfrac{1}{\sin1.221}$. This is the main trap: it takes the greatest angle as a place of rest. But there the brake is stronger than the push, and the rotor turns back.
+- **(D) 1.500** is the value with both lines.
+- **(C) 1.342** has no clear base.
+
+Where will it rest in the end? $\sin\delta = \dfrac{1}{1.22}$: 55°. It lies between the start (41.8°) and the greatest angle (70°), nearly in the middle ✓.
 
 ```remember
-**Farthest angle: areas equal, not powers.**
+Greatest angle: speed zero, but **not** balance. Equal areas.
 ```
 ', 'READY', 'NAT', 1.2, 1.24, 3, 'OFFICIAL_KEY', 'gate2017-s1-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -95767,18 +99505,25 @@ $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer u
 ', solution_md = '**Answer: (B) 1.220.**
 
 ### The idea
-From the start angle to the farthest angle: work of the turbine = work of the line.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+A line is taken out. The rotor wants to go to a larger angle, overshoots, and stands still for a moment at the greatest angle. From the start to this point the work of the turbine and the work of the electrical brake are equal.
 
 ### This question, step by step
-1. $\delta_0 = \sin^{-1}\dfrac{1}{1.5} = 0.730$ rad
-2. $1.221-0.730 = P_{max}(\cos0.730-\cos1.221) = 0.403P_{max}$
-3. 1.22. Option **(B)**.
+1. Start: $1.5\sin\delta_0 = 1$, so $\delta_0 = 41.8^\circ = 0.7297$ rad. $\cos\delta_0 = 0.7454$.
+2. Work of the turbine: $1\times(1.221 - 0.7297) = 0.4913$.
+3. Work of the brake: $P_{max}(\cos\delta_0 - \cos1.221) = P_{max}(0.7454 - 0.3428) = 0.4026\,P_{max}$.
+4. $P_{max} = \dfrac{0.4913}{0.4026} = $ **1.220 pu**, option **(B)** (official range 1.20 to 1.24).
 
 ### Why not the others
-1.064 $= \dfrac{1}{\sin1.221}$: **(A)**, the great trap: at the peak there is no balance, it is just turning. **(C)**, **(D)** no.
+- **(A) 1.064** is $\dfrac{1}{\sin1.221}$. This is the main trap: it takes the greatest angle as a place of rest. But there the brake is stronger than the push, and the rotor turns back.
+- **(D) 1.500** is the value with both lines.
+- **(C) 1.342** has no clear base.
+
+Where will it rest in the end? $\sin\delta = \dfrac{1}{1.22}$: 55°. It lies between the start (41.8°) and the greatest angle (70°), nearly in the middle ✓.
 
 ```remember
-**Farthest angle: areas equal, not powers.**
+Greatest angle: speed zero, but **not** balance. Equal areas.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.2, nat_max = 1.24, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97551,18 +101296,24 @@ circuit. The starting current (in Ampere) for this motor when connected to an 80
 ', '**Answer: (C) 70.1.**
 
 ### The idea
-At 20 Hz the reactances are only a third. The resistances stay.
+Two things change here: the voltage and the frequency. Resistances do not notice the frequency. Reactances do: $X = 2\pi fL$.
 
 ### This question, step by step
-1. $X = \dfrac{0.82}{3} = 0.273$; $R = 0.6$; $Z = 0.659\ \Omega$
-2. $\dfrac{80/\sqrt3}{0.659} = 70.1$ A. Option **(C)**.
+1. Reactance at 20 Hz: $(0.41 + 0.41)\times\dfrac{20}{60} = 0.273$ Ω.
+2. Resistance: $0.3 + 0.3 = 0.6$ Ω (at the start the slip is 1).
+3. $Z = \sqrt{0.6^2 + 0.273^2} = \sqrt{0.4347} = 0.659$ Ω.
+4. Phase voltage: $\dfrac{80}{\sqrt3} = 46.2$ V.
+5. $I = \dfrac{46.2}{0.659} = $ **70.1 A**, option **(C)** (official range 69 to 71).
 
 ### Why not the others
-- **(A) 45.5** old reactance. The great trap.
-- **(D) 121.3** forgets √3. **(B)** no.
+- **(A) 45.5** keeps the reactance of 60 Hz: $\dfrac{46.2}{1.016}$. This is the main trap.
+- **(D) 121.3** takes 80 V as the phase voltage.
+- **(B) 56.3** has no clear base.
+
+Compare with direct starting at 208 V, 60 Hz: $\dfrac{120}{1.016} = 118$ A. So the converter gives a softer start, and yet a good torque: $\dfrac{3\times70.1^2\times0.3}{41.9} = 106$ Nm, against $\dfrac{3\times118^2\times0.3}{125.7} = 100$ Nm. Less current **and** more torque! This is why converters are used.
 
 ```remember
-**New frequency → first all reactances anew.**
+New frequency: scale **X only**.
 ```
 ', 'READY', 'NAT', 69, 71, 2, 'OFFICIAL_KEY', 'gate2017-s2-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97571,18 +101322,24 @@ circuit. The starting current (in Ampere) for this motor when connected to an 80
 ', solution_md = '**Answer: (C) 70.1.**
 
 ### The idea
-At 20 Hz the reactances are only a third. The resistances stay.
+Two things change here: the voltage and the frequency. Resistances do not notice the frequency. Reactances do: $X = 2\pi fL$.
 
 ### This question, step by step
-1. $X = \dfrac{0.82}{3} = 0.273$; $R = 0.6$; $Z = 0.659\ \Omega$
-2. $\dfrac{80/\sqrt3}{0.659} = 70.1$ A. Option **(C)**.
+1. Reactance at 20 Hz: $(0.41 + 0.41)\times\dfrac{20}{60} = 0.273$ Ω.
+2. Resistance: $0.3 + 0.3 = 0.6$ Ω (at the start the slip is 1).
+3. $Z = \sqrt{0.6^2 + 0.273^2} = \sqrt{0.4347} = 0.659$ Ω.
+4. Phase voltage: $\dfrac{80}{\sqrt3} = 46.2$ V.
+5. $I = \dfrac{46.2}{0.659} = $ **70.1 A**, option **(C)** (official range 69 to 71).
 
 ### Why not the others
-- **(A) 45.5** old reactance. The great trap.
-- **(D) 121.3** forgets √3. **(B)** no.
+- **(A) 45.5** keeps the reactance of 60 Hz: $\dfrac{46.2}{1.016}$. This is the main trap.
+- **(D) 121.3** takes 80 V as the phase voltage.
+- **(B) 56.3** has no clear base.
+
+Compare with direct starting at 208 V, 60 Hz: $\dfrac{120}{1.016} = 118$ A. So the converter gives a softer start, and yet a good torque: $\dfrac{3\times70.1^2\times0.3}{41.9} = 106$ Nm, against $\dfrac{3\times118^2\times0.3}{125.7} = 100$ Nm. Less current **and** more torque! This is why converters are used.
 
 ```remember
-**New frequency → first all reactances anew.**
+New frequency: scale **X only**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 69, nat_max = 71, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97611,19 +101368,36 @@ armature resistance and magnetic saturation, its voltage regulation (in % with r
 ', '**Answer: (A) −14.6.**
 
 ### The idea
-Same field: 5 A gives rated current in short circuit and 360 V open. So at rated current just 360 V are lost inside.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+The nice point: at a field of 5 A the short-circuit current is the rated one, and the open-circuit voltage is 360 V. On short circuit the whole inner voltage is lost in $X_s$. So $IX_s = 360$ V at rated current. No current must be calculated.
 
 ### This question, step by step
-1. Delta: 400 V per phase
-2. Leading 0.8: $E = 400-360\cdot0.6+j360\cdot0.8 = 184+j288$
-3. $342$ V: $\dfrac{342-400}{400} = -14.6\%$. Option **(A)**.
+1. Delta: phase voltage = line voltage = 400 V.
+2. $V\cos\phi = 320$, $V\sin\phi = 240$.
+3. Leading: $240 - 360 = -120$.
+4. $E = \sqrt{320^2 + 120^2} = 341.8$ V.
+5. $\dfrac{341.8 - 400}{400} = $ **−14.6%**, option **(A)** (official range −15 to −14).
 
 ### Why not the others
-- **(D) 70** as lagging. The great trap.
-- **(C)** sign. **(B)** no.
+- **(D) 70.0** is for lagging: $\sqrt{320^2 + 600^2} = 680$ V. This is the main trap.
+- **(C) 14.6** has lost the sign.
+- **(B) −7.1** has no clear base.
+
+In per unit it is still shorter: $X_s = \dfrac{360}{400} = 0.9$. $E = \sqrt{0.8^2 + (0.6 - 0.9)^2} = \sqrt{0.73} = 0.854$. So −14.6% ✓.
+
+In star the result would be the same in percent, since both voltages would be divided by √3.
+
+Without a calculator: $\sqrt{0.73}$: $0.85^2 = 0.7225$, so 0.854.
 
 ```remember
-**No reactance in ohms needed: the drop in volts is given straight away.**
+Rated short-circuit current: the open-circuit voltage **is** $IX_s$.
 ```
 ', 'READY', 'NAT', -15, -14, 3, 'OFFICIAL_KEY', 'gate2017-s2-q44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -97632,19 +101406,36 @@ armature resistance and magnetic saturation, its voltage regulation (in % with r
 ', solution_md = '**Answer: (A) −14.6.**
 
 ### The idea
-Same field: 5 A gives rated current in short circuit and 360 V open. So at rated current just 360 V are lost inside.
+Think of the machine as an inner voltage E behind the reactance $X_s$. The terminal voltage V is what is left after the drop. With V as the start line:
+
+```formula
+$$E = \sqrt{(V\cos\phi + IR)^2 + (V\sin\phi \pm IX_s)^2}$$
+```
+
+**+** for a lagging current, **−** for a leading one. Regulation $= \dfrac{E - V}{V}$: how much the voltage jumps when the load goes away.
+
+The nice point: at a field of 5 A the short-circuit current is the rated one, and the open-circuit voltage is 360 V. On short circuit the whole inner voltage is lost in $X_s$. So $IX_s = 360$ V at rated current. No current must be calculated.
 
 ### This question, step by step
-1. Delta: 400 V per phase
-2. Leading 0.8: $E = 400-360\cdot0.6+j360\cdot0.8 = 184+j288$
-3. $342$ V: $\dfrac{342-400}{400} = -14.6\%$. Option **(A)**.
+1. Delta: phase voltage = line voltage = 400 V.
+2. $V\cos\phi = 320$, $V\sin\phi = 240$.
+3. Leading: $240 - 360 = -120$.
+4. $E = \sqrt{320^2 + 120^2} = 341.8$ V.
+5. $\dfrac{341.8 - 400}{400} = $ **−14.6%**, option **(A)** (official range −15 to −14).
 
 ### Why not the others
-- **(D) 70** as lagging. The great trap.
-- **(C)** sign. **(B)** no.
+- **(D) 70.0** is for lagging: $\sqrt{320^2 + 600^2} = 680$ V. This is the main trap.
+- **(C) 14.6** has lost the sign.
+- **(B) −7.1** has no clear base.
+
+In per unit it is still shorter: $X_s = \dfrac{360}{400} = 0.9$. $E = \sqrt{0.8^2 + (0.6 - 0.9)^2} = \sqrt{0.73} = 0.854$. So −14.6% ✓.
+
+In star the result would be the same in percent, since both voltages would be divided by √3.
+
+Without a calculator: $\sqrt{0.73}$: $0.85^2 = 0.7225$, so 0.854.
 
 ```remember
-**No reactance in ohms needed: the drop in volts is given straight away.**
+Rated short-circuit current: the open-circuit voltage **is** $IX_s$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = -15, nat_max = -14, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98260,18 +102051,30 @@ larger unit is ______ MW.
 ', '**Answer: (C) 400.**
 
 ### The idea
-Same speed for both, so the same fall. The unit with less droop is loaded higher.
+Two units in parallel have the same frequency, so the same drop in percent. Call it $x$. A unit gives its full rating when the drop equals its own regulation.
+
+```formula
+$$P = \text{rating}\times\frac{x}{\text{regulation}}$$
+```
 
 ### This question, step by step
-1. Fall $x$ %: $300\cdot\dfrac x6+400\cdot\dfrac x4 = 50x+100x = 600$: $x = 4$
-2. Larger: 400 MW: just full. Option **(C)**.
+1. 300 MW, 6%: $300\times\dfrac x6 = 50x$.
+2. 400 MW, 4%: $400\times\dfrac x4 = 100x$.
+3. Together: $150x = 600$, so $x = 4$.
+4. Larger unit: $100\times4 = $ **400 MW**, option **(C)** (official range 395 to 405).
+
+### Check
+The other one: 200 MW. Sum 600 ✓. The larger unit is just at its full rating.
 
 ### Why not the others
-- **(B) 343** by rating. The great trap.
-- **(A)** the smaller unit. **(D)** more than its rating.
+- **(B) 343** divides by the ratings, $600\times\dfrac47$. This is the main trap. It is right only if both have the same regulation in percent.
+- **(A) 200** is the smaller unit.
+- **(D) 450** is above the rating of 400. Impossible.
+
+So the larger unit is full, while the smaller one has still 100 MW in reserve. This is a bad sharing. If the load rises further, the larger one is overloaded. That is why in practice all units get the **same** regulation in percent, mostly 4 or 5%. Then each is loaded in proportion to its size.
 
 ```remember
-**By rating only with equal per cent droop.**
+Slope in MW per percent: **rating ÷ regulation**. Share in this ratio.
 ```
 ', 'READY', 'NAT', 395, 405, 2, 'OFFICIAL_KEY', 'gate2017-s2-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98280,18 +102083,30 @@ larger unit is ______ MW.
 ', solution_md = '**Answer: (C) 400.**
 
 ### The idea
-Same speed for both, so the same fall. The unit with less droop is loaded higher.
+Two units in parallel have the same frequency, so the same drop in percent. Call it $x$. A unit gives its full rating when the drop equals its own regulation.
+
+```formula
+$$P = \text{rating}\times\frac{x}{\text{regulation}}$$
+```
 
 ### This question, step by step
-1. Fall $x$ %: $300\cdot\dfrac x6+400\cdot\dfrac x4 = 50x+100x = 600$: $x = 4$
-2. Larger: 400 MW: just full. Option **(C)**.
+1. 300 MW, 6%: $300\times\dfrac x6 = 50x$.
+2. 400 MW, 4%: $400\times\dfrac x4 = 100x$.
+3. Together: $150x = 600$, so $x = 4$.
+4. Larger unit: $100\times4 = $ **400 MW**, option **(C)** (official range 395 to 405).
+
+### Check
+The other one: 200 MW. Sum 600 ✓. The larger unit is just at its full rating.
 
 ### Why not the others
-- **(B) 343** by rating. The great trap.
-- **(A)** the smaller unit. **(D)** more than its rating.
+- **(B) 343** divides by the ratings, $600\times\dfrac47$. This is the main trap. It is right only if both have the same regulation in percent.
+- **(A) 200** is the smaller unit.
+- **(D) 450** is above the rating of 400. Impossible.
+
+So the larger unit is full, while the smaller one has still 100 MW in reserve. This is a bad sharing. If the load rises further, the larger one is overloaded. That is why in practice all units get the **same** regulation in percent, mostly 4 or 5%. Then each is loaded in proportion to its size.
 
 ```remember
-**By rating only with equal per cent droop.**
+Slope in MW per percent: **rating ÷ regulation**. Share in this ratio.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 395, nat_max = 405, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -98320,19 +102135,38 @@ electrical degrees. If the load is suddenly removed, assuming the acceleration i
 ', '**Answer: (B) 12.7.**
 
 ### The idea
-Load gone: 60 MW too much. Constant acceleration, then $\tfrac12\alpha t^2$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+Here not H is given but the stored energy itself, 1000 MJ. So use megawatts directly.
+
+```formula
+$$\alpha = \frac{180\,f\,P_a}{\text{stored energy}}$$
+```
 
 ### This question, step by step
-1. $\alpha = \dfrac{180\cdot50\cdot60}{1000} = 540$ °/s²
-2. 5 cycles = 0.1 s: $\tfrac12\cdot540\cdot0.01 = 2.7°$
-3. 12.7. Option **(B)**.
+1. The load is gone: $P_a = 60$ MW.
+2. $\alpha = \dfrac{180\times50\times60}{1000} = 540$ degrees/s².
+3. 5 periods: $t = \dfrac{5}{50} = 0.1$ s.
+4. $\Delta\delta = \dfrac12\times540\times0.01 = 2.7^\circ$.
+5. $\delta = 10 + 2.7 = $ **12.7°**, option **(B)** (official range 12.5 to 12.9).
 
 ### Why not the others
-- **(C) 15.4** forgets the ½. **(D) 20.8** with 10 cycles. The great traps.
-- **(A)** no.
+- **(D) 20.8** takes 10 periods: $\frac12\times540\times0.04 = 10.8$. This is the main trap. The 10 periods only say how long the push stays constant. Asked is the angle after **5**.
+- **(C) 15.4** forgets the ½.
+- **(A) 11.4** takes half of the change.
+
+The rating (250 MVA, 0.8) is not needed. With 200 MW, the full load, one would get a wrong answer. The machine gives only 60 MW at the moment.
+
+For 2 poles electrical and mechanical degrees are the same.
 
 ```remember
-**The 250 MVA are not needed: the energy is given directly.**
+Energy given: use **MW**, not pu. Count the periods: ÷ 50.
 ```
 ', 'READY', 'NAT', 12.5, 12.9, 3, 'OFFICIAL_KEY', 'gate2017-s2-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -98341,19 +102175,38 @@ electrical degrees. If the load is suddenly removed, assuming the acceleration i
 ', solution_md = '**Answer: (B) 12.7.**
 
 ### The idea
-Load gone: 60 MW too much. Constant acceleration, then $\tfrac12\alpha t^2$.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+Here not H is given but the stored energy itself, 1000 MJ. So use megawatts directly.
+
+```formula
+$$\alpha = \frac{180\,f\,P_a}{\text{stored energy}}$$
+```
 
 ### This question, step by step
-1. $\alpha = \dfrac{180\cdot50\cdot60}{1000} = 540$ °/s²
-2. 5 cycles = 0.1 s: $\tfrac12\cdot540\cdot0.01 = 2.7°$
-3. 12.7. Option **(B)**.
+1. The load is gone: $P_a = 60$ MW.
+2. $\alpha = \dfrac{180\times50\times60}{1000} = 540$ degrees/s².
+3. 5 periods: $t = \dfrac{5}{50} = 0.1$ s.
+4. $\Delta\delta = \dfrac12\times540\times0.01 = 2.7^\circ$.
+5. $\delta = 10 + 2.7 = $ **12.7°**, option **(B)** (official range 12.5 to 12.9).
 
 ### Why not the others
-- **(C) 15.4** forgets the ½. **(D) 20.8** with 10 cycles. The great traps.
-- **(A)** no.
+- **(D) 20.8** takes 10 periods: $\frac12\times540\times0.04 = 10.8$. This is the main trap. The 10 periods only say how long the push stays constant. Asked is the angle after **5**.
+- **(C) 15.4** forgets the ½.
+- **(A) 11.4** takes half of the change.
+
+The rating (250 MVA, 0.8) is not needed. With 200 MW, the full load, one would get a wrong answer. The machine gives only 60 MW at the moment.
+
+For 2 poles electrical and mechanical degrees are the same.
 
 ```remember
-**The 250 MVA are not needed: the energy is given directly.**
+Energy given: use **MW**, not pu. Count the periods: ÷ 50.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.5, nat_max = 12.9, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -99738,17 +103591,29 @@ decimal place). (ln denotes the logarithm to base e)
 ', '**Answer: (C) 10.0.**
 
 ### The idea
-A double pole at −10 means: $te^{-10t}$. The $t$ in front comes from the square.
+Two pairs belong together:
 
-### This question
-At $t = 1$: $1\cdot e^{-10}$. $|\ln| = 10$. Option **(C)**.
+- $e^{-at}u(t)$ has the transform $\dfrac{1}{a + j\omega}$.
+- $t\,e^{-at}u(t)$ has the transform $\dfrac{1}{(a + j\omega)^2}$.
+
+The square below means: a factor $t$ in the time signal.
+
+### This question, step by step
+1. Here $a = 10$. So $x(t) = t\,e^{-10t}$ for $t > 0$.
+2. At $t = 1$: $x(1) = 1\times e^{-10}$.
+3. $\ln x(1) = -10$. The size of it: **10.0**, option **(C)** (official range 9.5 to 10.5).
 
 ### Why not the others
-- **(D) 20** doubles because of the square. The great trap.
-- **(B) 2.3** $= \ln10$. **(A)** no.
+- **(D) 20.0** doubles the exponent because of the square. This is the main trap: squaring in frequency is a **convolution** in time, not a squaring.
+- **(B) 2.3** is $\ln10$.
+- **(A) 1.0** mixes up something with $t = 1$.
+
+Why do they ask for t = 1 and the logarithm? At t = 1 the factor t disappears, and ln removes the e. So the answer is a clean number. At t = 2 it would be $|\ln2 - 20| = 19.3$.
+
+It is the same table as for the Laplace transform, with $s$ replaced by $j\omega$.
 
 ```remember
-$\dfrac{1}{(a+j\omega)^2}\leftrightarrow te^{-at}u(t)$. At $t=1$ the factor $t$ is harmless: chosen on purpose.
+$\dfrac{1}{(a + j\omega)^2}$ ↔ **t · e^(−at)**.
 ```
 ', 'READY', 'NAT', 9.5, 10.5, 2, 'OFFICIAL_KEY', 'gate2018-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -99757,17 +103622,29 @@ decimal place). (ln denotes the logarithm to base e)
 ', solution_md = '**Answer: (C) 10.0.**
 
 ### The idea
-A double pole at −10 means: $te^{-10t}$. The $t$ in front comes from the square.
+Two pairs belong together:
 
-### This question
-At $t = 1$: $1\cdot e^{-10}$. $|\ln| = 10$. Option **(C)**.
+- $e^{-at}u(t)$ has the transform $\dfrac{1}{a + j\omega}$.
+- $t\,e^{-at}u(t)$ has the transform $\dfrac{1}{(a + j\omega)^2}$.
+
+The square below means: a factor $t$ in the time signal.
+
+### This question, step by step
+1. Here $a = 10$. So $x(t) = t\,e^{-10t}$ for $t > 0$.
+2. At $t = 1$: $x(1) = 1\times e^{-10}$.
+3. $\ln x(1) = -10$. The size of it: **10.0**, option **(C)** (official range 9.5 to 10.5).
 
 ### Why not the others
-- **(D) 20** doubles because of the square. The great trap.
-- **(B) 2.3** $= \ln10$. **(A)** no.
+- **(D) 20.0** doubles the exponent because of the square. This is the main trap: squaring in frequency is a **convolution** in time, not a squaring.
+- **(B) 2.3** is $\ln10$.
+- **(A) 1.0** mixes up something with $t = 1$.
+
+Why do they ask for t = 1 and the logarithm? At t = 1 the factor t disappears, and ln removes the e. So the answer is a clean number. At t = 2 it would be $|\ln2 - 20| = 19.3$.
+
+It is the same table as for the Laplace transform, with $s$ replaced by $j\omega$.
 
 ```remember
-$\dfrac{1}{(a+j\omega)^2}\leftrightarrow te^{-at}u(t)$. At $t=1$ the factor $t$ is harmless: chosen on purpose.
+$\dfrac{1}{(a + j\omega)^2}$ ↔ **t · e^(−at)**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 9.5, nat_max = 10.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -100429,20 +104306,26 @@ no-load lagging power factor of the motor is ____________ (up to 3 decimal place
 ', '**Answer: (B) 0.106.**
 
 ### The idea
-At synchronous speed: forward slip 0, its rotor branch is open: only the magnetising half (120 Ω). Backward slip 2: small resistance, nearly a short.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
+
+The circuit has two parts in series: a forward and a backward one. Without load the rotor runs almost with the field, so $s = 0$. Then the forward rotor branch $\dfrac{R_2''}{2s}$ is infinite, that is, open.
 
 ### This question, step by step
-1. Forward: $j120$
-2. Backward: $\dfrac{12}{4}+j6 = 3+j6$, beside $j120$: about $2.7+j5.8$
-3. Sum with $12+j12$: $14.7+j137.8$
-4. $\dfrac{14.7}{138.6} = 0.106$. Option **(B)**.
+1. Forward part: only $j\dfrac{240}{2} = j120$ Ω.
+2. Backward rotor branch: $\dfrac{12}{2\times2} + j6 = 3 + j6$ Ω, in parallel with j120.
+3. Parallel: $\dfrac{(3 + j6)\,j120}{3 + j126} = 2.72 + j5.78$ Ω.
+4. All together: $12 + j12 + j120 + 2.72 + j5.78 = 14.72 + j137.8$ Ω.
+5. $\cos\phi = \dfrac{14.72}{\sqrt{14.72^2 + 137.8^2}} = \dfrac{14.72}{138.6} = $ **0.106**, option **(B)** (official range 0.104 to 0.112).
 
 ### Why not the others
-- **(A) 0.087** forgets the backward resistance. The great trap.
-- **(D)** the sine. **(C)** double.
+- **(A) 0.087** leaves out the resistance of the backward branch: $\dfrac{12}{138}$. This is the main trap.
+- **(D) 0.994** is the sine instead of the cosine.
+- **(C) 0.213** is twice the right value.
+
+A faster way: j120 is much larger than $3 + j6$, so neglect it. $\dfrac{15}{138} = 0.109$. This is good enough.
 
 ```remember
-**No load: poor power factor, nearly pure magnetising current.**
+No load: forward branch **open**, backward branch with slip **2**.
 ```
 ', 'READY', 'NAT', 0.104, 0.112, 3, 'OFFICIAL_KEY', 'gate2018-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -100453,20 +104336,26 @@ no-load lagging power factor of the motor is ____________ (up to 3 decimal place
 ', solution_md = '**Answer: (B) 0.106.**
 
 ### The idea
-At synchronous speed: forward slip 0, its rotor branch is open: only the magnetising half (120 Ω). Backward slip 2: small resistance, nearly a short.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
+
+The circuit has two parts in series: a forward and a backward one. Without load the rotor runs almost with the field, so $s = 0$. Then the forward rotor branch $\dfrac{R_2''}{2s}$ is infinite, that is, open.
 
 ### This question, step by step
-1. Forward: $j120$
-2. Backward: $\dfrac{12}{4}+j6 = 3+j6$, beside $j120$: about $2.7+j5.8$
-3. Sum with $12+j12$: $14.7+j137.8$
-4. $\dfrac{14.7}{138.6} = 0.106$. Option **(B)**.
+1. Forward part: only $j\dfrac{240}{2} = j120$ Ω.
+2. Backward rotor branch: $\dfrac{12}{2\times2} + j6 = 3 + j6$ Ω, in parallel with j120.
+3. Parallel: $\dfrac{(3 + j6)\,j120}{3 + j126} = 2.72 + j5.78$ Ω.
+4. All together: $12 + j12 + j120 + 2.72 + j5.78 = 14.72 + j137.8$ Ω.
+5. $\cos\phi = \dfrac{14.72}{\sqrt{14.72^2 + 137.8^2}} = \dfrac{14.72}{138.6} = $ **0.106**, option **(B)** (official range 0.104 to 0.112).
 
 ### Why not the others
-- **(A) 0.087** forgets the backward resistance. The great trap.
-- **(D)** the sine. **(C)** double.
+- **(A) 0.087** leaves out the resistance of the backward branch: $\dfrac{12}{138}$. This is the main trap.
+- **(D) 0.994** is the sine instead of the cosine.
+- **(C) 0.213** is twice the right value.
+
+A faster way: j120 is much larger than $3 + j6$, so neglect it. $\dfrac{15}{138} = 0.109$. This is good enough.
 
 ```remember
-**No load: poor power factor, nearly pure magnetising current.**
+No load: forward branch **open**, backward branch with slip **2**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.104, nat_max = 0.112, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -101253,17 +105142,36 @@ Which one of the following options is correct?
 ', '**Answer: (B) Statement I is false and statement II is true.**
 
 ### The idea
-Each time the slope gets 20 steeper: one pole. A zero would bend it **upwards**. It never does.
+Read a Bode magnitude plot from left to right:
 
-### This question
-−20, −40, −60: three poles, no zero: I ✗. Three poles: $3\times(-90°) = -270° = -\dfrac{3\pi}2$: II ✓. Option **(B)**.
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
+
+### This question, step by step
+**Statement I**
+
+1. Beginning −20: one pole at the origin.
+2. At ω = 1: −40. One more pole.
+3. At ω = 20: −60. One more pole.
+4. The line never bends upwards. So **no** zero. Three poles, no zero: the statement is **false**.
+
+**Statement II**
+
+5. Each pole turns the phase by −90° in the end: $3\times(-90^\circ) = -270^\circ = -\dfrac{3\pi}{2}$. **True**.
+6. Option **(B)**.
 
 ### Why not the others
-- **(C)** believes I because of *three poles*. The great trap: read to the end.
-- **(A)**, **(D)** no.
+- **(C)** is the main trap: three poles are right, and one reads over "and one zero".
+- **(A)** and **(D)** do not trust the phase.
+
+"Minimum phase" is the important word. It says: no zeros or poles in the right half and no delay. Only then does the slope tell the phase. With a delay the phase would go on to minus infinity, and the magnitude plot would look the same.
+
+There is a simple connection at the end: slope −20 n dB per decade ↔ phase −90° n. Here n = 3.
 
 ```remember
-**Minimum phase: final slope −20n ↔ final phase −90n°.**
+Bend up = zero. **No bend up, no zero.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-q29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -101281,17 +105189,36 @@ Which one of the following options is correct?
 ', solution_md = '**Answer: (B) Statement I is false and statement II is true.**
 
 ### The idea
-Each time the slope gets 20 steeper: one pole. A zero would bend it **upwards**. It never does.
+Read a Bode magnitude plot from left to right:
 
-### This question
-−20, −40, −60: three poles, no zero: I ✗. Three poles: $3\times(-90°) = -270° = -\dfrac{3\pi}2$: II ✓. Option **(B)**.
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
+
+### This question, step by step
+**Statement I**
+
+1. Beginning −20: one pole at the origin.
+2. At ω = 1: −40. One more pole.
+3. At ω = 20: −60. One more pole.
+4. The line never bends upwards. So **no** zero. Three poles, no zero: the statement is **false**.
+
+**Statement II**
+
+5. Each pole turns the phase by −90° in the end: $3\times(-90^\circ) = -270^\circ = -\dfrac{3\pi}{2}$. **True**.
+6. Option **(B)**.
 
 ### Why not the others
-- **(C)** believes I because of *three poles*. The great trap: read to the end.
-- **(A)**, **(D)** no.
+- **(C)** is the main trap: three poles are right, and one reads over "and one zero".
+- **(A)** and **(D)** do not trust the phase.
+
+"Minimum phase" is the important word. It says: no zeros or poles in the right half and no delay. Only then does the slope tell the phase. With a delay the phase would go on to minus infinity, and the magnitude plot would look the same.
+
+There is a simple connection at the end: slope −20 n dB per decade ↔ phase −90° n. Here n = 3.
 
 ```remember
-**Minimum phase: final slope −20n ↔ final phase −90n°.**
+Bend up = zero. **No bend up, no zero.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-q29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103109,17 +107036,26 @@ circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to d
 ', '**Answer: (D) Small $R_1$ and large $R_2$.**
 
 ### The idea
-It is a **solar cell**. The series resistor is in the way: small. The one across it leaks: large.
+A current source, a diode beside it, a resistor beside and one in series: this is the picture of a **solar cell**. The light drives the current. The two resistors are its faults:
 
-### This question
-Option **(D)**.
+- $R_2$, parallel: a leak in the cell. Current is lost through it.
+- $R_1$, in series: the resistance of the contacts. Voltage is lost in it.
+
+### This question, step by step
+1. Loss in $R_1$: $I^2R_1$. It must be **small**.
+2. Loss in $R_2$: $\dfrac{V^2}{R_2}$. It must be **large**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(C)** just the opposite. The great trap.
-- **(A)**, **(B)** one of them wrong.
+- **(C)** is just the opposite, the worst possible cell.
+- **(A)** and **(B)** have only one of the two right. The main trap is a hasty "resistors are bad, so both small". A small resistor in parallel is a short circuit.
+
+$V > 0$ and $I < 0$ only says: the current flows out at the plus side. So the circuit **gives** power.
+
+The rule is general. A good voltage source has a small series resistance, a good current source has a large parallel one. The same thinking fits to a battery, a transformer (large magnetizing branch, small series part) and an amplifier.
 
 ```remember
-**In the way: small. Beside: large.**
+Series: **small**. Parallel: **large**. Then nothing is lost.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103130,17 +107066,26 @@ circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to d
 ', solution_md = '**Answer: (D) Small $R_1$ and large $R_2$.**
 
 ### The idea
-It is a **solar cell**. The series resistor is in the way: small. The one across it leaks: large.
+A current source, a diode beside it, a resistor beside and one in series: this is the picture of a **solar cell**. The light drives the current. The two resistors are its faults:
 
-### This question
-Option **(D)**.
+- $R_2$, parallel: a leak in the cell. Current is lost through it.
+- $R_1$, in series: the resistance of the contacts. Voltage is lost in it.
+
+### This question, step by step
+1. Loss in $R_1$: $I^2R_1$. It must be **small**.
+2. Loss in $R_2$: $\dfrac{V^2}{R_2}$. It must be **large**.
+3. Option **(D)**.
 
 ### Why not the others
-- **(C)** just the opposite. The great trap.
-- **(A)**, **(B)** one of them wrong.
+- **(C)** is just the opposite, the worst possible cell.
+- **(A)** and **(B)** have only one of the two right. The main trap is a hasty "resistors are bad, so both small". A small resistor in parallel is a short circuit.
+
+$V > 0$ and $I < 0$ only says: the current flows out at the plus side. So the circuit **gives** power.
+
+The rule is general. A good voltage source has a small series resistance, a good current source has a large parallel one. The same thinking fits to a battery, a transformer (large magnetizing branch, small series part) and an amplifier.
 
 ```remember
-**In the way: small. Beside: large.**
+Series: **small**. Parallel: **large**. Then nothing is lost.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -103204,19 +107149,25 @@ Option **(D)**.
 ', '**Answer: (B) −0.09.**
 
 ### The idea
-In reverse the current runs towards a ceiling, $I_S$. At −0.03 V it has 63% of it. 1.5 times is 95%.
+A diode with reverse voltage lets only a small current through. With more reverse voltage it soon reaches its final value, $-I_S$. Near zero volts it is still on the way there.
 
 ### This question, step by step
-1. $nV_T = 30$ mV
-2. $1-e^{-x} = 1.5\cdot0.632 = 0.948$: $x \approx 3$
-3. $-3\cdot0.03 = -0.09$ V. Option **(B)**.
+1. $nV_T = \dfrac{15}{13}\times26 = 30$ mV.
+2. At −30 mV: $I_1 = I_S(e^{-1} - 1) = -0.632\,I_S$.
+3. 1.5 times: $-0.948\,I_S$.
+4. $e^{V/30\,mV} = 1 - 0.948 = 0.052$.
+5. $e^{-3} = 0.050$. So $V \approx -3\times30 = -90$ mV $= $ **−0.09 V**, option **(B)**.
 
 ### Why not the others
-- **(A) −0.02** less voltage, less current. The great trap.
-- **(C)**, **(D)** far beyond.
+- **(A) −0.02** is even less reverse voltage. There the current would be smaller.
+- **(C)** and **(D)** are far beyond. There the current is $-I_S$, that is 1.58 times $I_1$. This is the main trap: "1.5 times, so somewhere far away".
+
+You know the curve from the charging of a capacitor: after one time constant 63%, after two 86%, after three 95%. Here: at 30 mV 63%, and $1.5\times63\% = 95\%$: three steps, 90 mV ✓. So no calculator is needed.
+
+The numbers $\frac{15}{13}$ and 26 were chosen to give 30.
 
 ```remember
-**63%, 86%, 95%: 1, 2, 3 steps.** As with RC.
+63%, 86%, **95%**: 1, 2, 3 constants. Here the constant is $nV_T$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2020-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -103224,19 +107175,25 @@ In reverse the current runs towards a ceiling, $I_S$. At −0.03 V it has 63% of
 ', solution_md = '**Answer: (B) −0.09.**
 
 ### The idea
-In reverse the current runs towards a ceiling, $I_S$. At −0.03 V it has 63% of it. 1.5 times is 95%.
+A diode with reverse voltage lets only a small current through. With more reverse voltage it soon reaches its final value, $-I_S$. Near zero volts it is still on the way there.
 
 ### This question, step by step
-1. $nV_T = 30$ mV
-2. $1-e^{-x} = 1.5\cdot0.632 = 0.948$: $x \approx 3$
-3. $-3\cdot0.03 = -0.09$ V. Option **(B)**.
+1. $nV_T = \dfrac{15}{13}\times26 = 30$ mV.
+2. At −30 mV: $I_1 = I_S(e^{-1} - 1) = -0.632\,I_S$.
+3. 1.5 times: $-0.948\,I_S$.
+4. $e^{V/30\,mV} = 1 - 0.948 = 0.052$.
+5. $e^{-3} = 0.050$. So $V \approx -3\times30 = -90$ mV $= $ **−0.09 V**, option **(B)**.
 
 ### Why not the others
-- **(A) −0.02** less voltage, less current. The great trap.
-- **(C)**, **(D)** far beyond.
+- **(A) −0.02** is even less reverse voltage. There the current would be smaller.
+- **(C)** and **(D)** are far beyond. There the current is $-I_S$, that is 1.58 times $I_1$. This is the main trap: "1.5 times, so somewhere far away".
+
+You know the curve from the charging of a capacitor: after one time constant 63%, after two 86%, after three 95%. Here: at 30 mV 63%, and $1.5\times63\% = 95\%$: three steps, 90 mV ✓. So no calculator is needed.
+
+The numbers $\frac{15}{13}$ and 26 were chosen to give 30.
 
 ```remember
-**63%, 86%, 95%: 1, 2, 3 steps.** As with RC.
+63%, 86%, **95%**: 1, 2, 3 constants. Here the constant is $nV_T$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -104162,18 +108119,28 @@ __________.
 ', '**Answer: (B) 138.63.**
 
 ### The idea
-The wire''s field gets weaker with distance, so one must add up strip by strip over the loop: that gives a logarithm.
+**Mutual inductance** says: how much flux does 1 A in the one conductor send through the other? The field of a long wire becomes weaker with the distance. So we must add up the flux in thin strips.
+
+```formula
+$$B = \frac{\mu_0I}{2\pi r},\qquad M = \frac{\Phi}{I}$$
+```
 
 ### This question, step by step
-1. $\Phi = \dfrac{\mu_0I}{2\pi}\cdot1\cdot\ln\dfrac21$
-2. $M = \dfrac\Phi I = 2\times10^{-7}\cdot0.693 = 138.6$ nH. Option **(B)**.
+1. The loop reaches from $r = 1$ m to $r = 2$ m and is 1 m high.
+2. $\Phi = \displaystyle\int_1^2\dfrac{\mu_0I}{2\pi r}\times1\,dr = \dfrac{\mu_0I}{2\pi}\ln2$.
+3. $M = \dfrac{\mu_0}{2\pi}\ln2 = 2\times10^{-7}\times0.6931 = 138.6\times10^{-9}$ H.
+4. **138.63 nH**, option **(B)** (official range 138.10 to 139.20).
 
 ### Why not the others
-- **(D) 277** the flux for 2 A, not divided. The great trap.
-- **(C) 200** field at 1 m everywhere. **(A)** at 2 m.
+- **(D) 277.26** is the flux for 2 A, in nWb. This is the main trap. M does not depend on the current.
+- **(C) 200.00** forgets the logarithm: field at the near side times the area.
+- **(A) 100.00** takes the field at the far side.
+
+### Check
+The right value must lie between (A) and (C), since the field in the loop lies between those two. Only (B) does ✓.
 
 ```remember
-$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{\text{far}}{\text{near}}$. **The current cancels.** Between 100 and 200 ✓.
+$\dfrac{\mu_0}{2\pi} = 2\times10^{-7}$. Then × height × **ln(far/near)**.
 ```
 ', 'READY', 'NAT', 138.1, 139.2, 2, 'OFFICIAL_KEY', 'gate2020-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -104184,18 +108151,28 @@ __________.
 ', solution_md = '**Answer: (B) 138.63.**
 
 ### The idea
-The wire''s field gets weaker with distance, so one must add up strip by strip over the loop: that gives a logarithm.
+**Mutual inductance** says: how much flux does 1 A in the one conductor send through the other? The field of a long wire becomes weaker with the distance. So we must add up the flux in thin strips.
+
+```formula
+$$B = \frac{\mu_0I}{2\pi r},\qquad M = \frac{\Phi}{I}$$
+```
 
 ### This question, step by step
-1. $\Phi = \dfrac{\mu_0I}{2\pi}\cdot1\cdot\ln\dfrac21$
-2. $M = \dfrac\Phi I = 2\times10^{-7}\cdot0.693 = 138.6$ nH. Option **(B)**.
+1. The loop reaches from $r = 1$ m to $r = 2$ m and is 1 m high.
+2. $\Phi = \displaystyle\int_1^2\dfrac{\mu_0I}{2\pi r}\times1\,dr = \dfrac{\mu_0I}{2\pi}\ln2$.
+3. $M = \dfrac{\mu_0}{2\pi}\ln2 = 2\times10^{-7}\times0.6931 = 138.6\times10^{-9}$ H.
+4. **138.63 nH**, option **(B)** (official range 138.10 to 139.20).
 
 ### Why not the others
-- **(D) 277** the flux for 2 A, not divided. The great trap.
-- **(C) 200** field at 1 m everywhere. **(A)** at 2 m.
+- **(D) 277.26** is the flux for 2 A, in nWb. This is the main trap. M does not depend on the current.
+- **(C) 200.00** forgets the logarithm: field at the near side times the area.
+- **(A) 100.00** takes the field at the far side.
+
+### Check
+The right value must lie between (A) and (C), since the field in the loop lies between those two. Only (B) does ✓.
 
 ```remember
-$M = \dfrac{\mu_0a}{2\pi}\ln\dfrac{\text{far}}{\text{near}}$. **The current cancels.** Between 100 and 200 ✓.
+$\dfrac{\mu_0}{2\pi} = 2\times10^{-7}$. Then × height × **ln(far/near)**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 138.1, nat_max = 139.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -105173,23 +109150,29 @@ Begin, end, speed.
 ', '**Answer: (A) $\dfrac{23s^2 + 46s + 20}{4s + 5}$.**
 
 ### The idea
-What does the primary feel of the secondary? The *reflected* part:
+Write the two loops with the coupling. The secondary current works back on the primary. Its effect is called **reflected impedance**.
 
 ```formula
-$$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
+$$Z_{in} = R_1 + sL_1 - \frac{(sM)^2}{R_2 + sL_2}$$
 ```
 
 ### This question, step by step
-1. $4+6s-\dfrac{s^2}{4s+5}$
-2. $(6s+4)(4s+5) = 24s^2+46s+20$
-3. Minus $s^2$: $23s^2$. Option **(A)**.
+1. $Z_{in} = 4 + 6s - \dfrac{s^2}{4s + 5}$.
+2. Common denominator: $(6s + 4)(4s + 5) = 24s^2 + 46s + 20$.
+3. Minus $s^2$: $\dfrac{23s^2 + 46s + 20}{4s + 5}$, option **(A)**.
 
 ### Why not the others
-- **(D) 25 s²** adds. The great trap: with $s$ it is **minus**. (With $\omega$: $+(\omega M)^2$, for $s^2 = -\omega^2$.)
-- **(B)**, **(C)** forget the secondary.
+- **(D)** has $25s^2$, a plus sign. This is the main trap. With jω one has learnt "$+\dfrac{\omega^2M^2}{Z_2}$". But $s^2 = -\omega^2$. So with s there is a **minus**.
+- **(B)** $6s + 4$ forgets the coupling.
+- **(C)** $7s + 4$ adds M to the coil.
+
+### Check
+At s = 0 (dc): $\dfrac{20}{5} = 4$ Ω: only the resistor ✓. For very large s: $\dfrac{23}{4}s = 5.75s$: the coil looks smaller than 6 H ✓. With (D) it would be 6.25, larger than the coil itself. Impossible.
+
+The dots do not matter here, since M appears squared.
 
 ```remember
-**The dots do not matter:** M stands squared.
+With s: **minus** (sM)². With jω: plus (ωM)².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -105199,23 +109182,29 @@ $$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
 ', solution_md = '**Answer: (A) $\dfrac{23s^2 + 46s + 20}{4s + 5}$.**
 
 ### The idea
-What does the primary feel of the secondary? The *reflected* part:
+Write the two loops with the coupling. The secondary current works back on the primary. Its effect is called **reflected impedance**.
 
 ```formula
-$$Z_{in} = R_1+sL_1-\frac{(sM)^2}{sL_2+R_L}$$
+$$Z_{in} = R_1 + sL_1 - \frac{(sM)^2}{R_2 + sL_2}$$
 ```
 
 ### This question, step by step
-1. $4+6s-\dfrac{s^2}{4s+5}$
-2. $(6s+4)(4s+5) = 24s^2+46s+20$
-3. Minus $s^2$: $23s^2$. Option **(A)**.
+1. $Z_{in} = 4 + 6s - \dfrac{s^2}{4s + 5}$.
+2. Common denominator: $(6s + 4)(4s + 5) = 24s^2 + 46s + 20$.
+3. Minus $s^2$: $\dfrac{23s^2 + 46s + 20}{4s + 5}$, option **(A)**.
 
 ### Why not the others
-- **(D) 25 s²** adds. The great trap: with $s$ it is **minus**. (With $\omega$: $+(\omega M)^2$, for $s^2 = -\omega^2$.)
-- **(B)**, **(C)** forget the secondary.
+- **(D)** has $25s^2$, a plus sign. This is the main trap. With jω one has learnt "$+\dfrac{\omega^2M^2}{Z_2}$". But $s^2 = -\omega^2$. So with s there is a **minus**.
+- **(B)** $6s + 4$ forgets the coupling.
+- **(C)** $7s + 4$ adds M to the coil.
+
+### Check
+At s = 0 (dc): $\dfrac{20}{5} = 4$ Ω: only the resistor ✓. For very large s: $\dfrac{23}{4}s = 5.75s$: the coil looks smaller than 6 H ✓. With (D) it would be 6.25, larger than the coil itself. Impossible.
+
+The dots do not matter here, since M appears squared.
 
 ```remember
-**The dots do not matter:** M stands squared.
+With s: **minus** (sM)². With jω: plus (ωM)².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106100,17 +110089,32 @@ $X(\omega)$ is ______.
 ', '**Answer: (B) 1.**
 
 ### The idea
-For a signal that is never negative the transform is largest at $\omega = 0$: there all parts pull together. And its value there is simply the **area**.
+At ω = 0 the factor $e^{-j\omega t}$ is 1. So the Fourier transform there is simply the **area** under the signal. In the other direction, the signal at t = 0 is the area under the transform, divided by 2π.
 
-### This question
-Triangle: $\tfrac12\times2\times1 = 1$. Option **(B)**.
+```formula
+$$X(0) = \int x(t)\,dt,\qquad x(0) = \frac{1}{2\pi}\int X(\omega)\,d\omega$$
+```
+
+If a signal is **never negative**, the transform is largest just at ω = 0. For all other frequencies the turning factor makes some parts cancel each other. So nothing can be larger than the plain area.
+
+### This question, step by step
+1. The signal is a triangle with the base from −1 to 1 and the height 1.
+2. Area: $\dfrac12\times2\times1 = $ **1**, option **(B)**.
+
+### Check
+The full transform is $\left(\dfrac{\sin(\omega/2)}{\omega/2}\right)^2$. Its largest value, at ω = 0, is 1 ✓.
 
 ### Why not the others
-- **(C) 2** the base only, or a box. The great trap.
-- **(D)** with 2π. **(A)** half.
+- **(C) 2** is the area of a **rectangle** of the same width. This is the main trap.
+- **(A) 0.5** takes only one half of the triangle.
+- **(D) 6.28** has a 2π that does not belong here. It appears only in the way back.
+
+No formula for the transform was needed. It would have cost two minutes.
+
+If the signal also had negative parts, this short way would not work. The maximum could then lie at another frequency. For a pure tone it lies at the frequency of the tone.
 
 ```remember
-$X(0) = \int x\,dt$. For $\omega\ne0$ the parts turn and partly cancel.
+Signal ≥ 0: maximum of |X| = **area**.
 ```
 ', 'READY', 'NAT', 1, 1, 2, 'OFFICIAL_KEY', 'gate2021-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106119,17 +110123,32 @@ $X(\omega)$ is ______.
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-For a signal that is never negative the transform is largest at $\omega = 0$: there all parts pull together. And its value there is simply the **area**.
+At ω = 0 the factor $e^{-j\omega t}$ is 1. So the Fourier transform there is simply the **area** under the signal. In the other direction, the signal at t = 0 is the area under the transform, divided by 2π.
 
-### This question
-Triangle: $\tfrac12\times2\times1 = 1$. Option **(B)**.
+```formula
+$$X(0) = \int x(t)\,dt,\qquad x(0) = \frac{1}{2\pi}\int X(\omega)\,d\omega$$
+```
+
+If a signal is **never negative**, the transform is largest just at ω = 0. For all other frequencies the turning factor makes some parts cancel each other. So nothing can be larger than the plain area.
+
+### This question, step by step
+1. The signal is a triangle with the base from −1 to 1 and the height 1.
+2. Area: $\dfrac12\times2\times1 = $ **1**, option **(B)**.
+
+### Check
+The full transform is $\left(\dfrac{\sin(\omega/2)}{\omega/2}\right)^2$. Its largest value, at ω = 0, is 1 ✓.
 
 ### Why not the others
-- **(C) 2** the base only, or a box. The great trap.
-- **(D)** with 2π. **(A)** half.
+- **(C) 2** is the area of a **rectangle** of the same width. This is the main trap.
+- **(A) 0.5** takes only one half of the triangle.
+- **(D) 6.28** has a 2π that does not belong here. It appears only in the way back.
+
+No formula for the transform was needed. It would have cost two minutes.
+
+If the signal also had negative parts, this short way would not work. The maximum could then lie at another frequency. For a pure tone it lies at the frequency of the tone.
 
 ```remember
-$X(0) = \int x\,dt$. For $\omega\ne0$ the parts turn and partly cancel.
+Signal ≥ 0: maximum of |X| = **area**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106220,19 +110239,29 @@ ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and st
 ', '**Answer: (B) 0.52.**
 
 ### The idea
-Most torque where rotor resistance = slip × reactance. At start the slip is 1, so the resistance must be as large as the reactance.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+For the maximum torque at the **start** the peak must lie at slip 1. So the rotor resistance must become as large as its reactance.
 
 ### This question, step by step
-1. $s_m = \dfrac{100}{750} = \dfrac2{15}$
-2. $X = \dfrac{0.08}{2/15} = 0.6\ \Omega$
-3. Add $0.6-0.08 = 0.52$. Option **(B)**.
+1. $N_s = \dfrac{120\times50}{8} = 750$ rpm.
+2. Now: $s_m = \dfrac{750 - 650}{750} = \dfrac{2}{15}$.
+3. $X_2 = \dfrac{R_2}{s_m} = 0.08\times\dfrac{15}{2} = 0.6$ Ω.
+4. Wanted: $R_2 + R_{ext} = 0.6$. So $R_{ext} = 0.6 - 0.08 = $ **0.52 Ω**, option **(B)** (official range 0.50 to 0.54).
 
 ### Why not the others
-- **(C) 0.60** the whole. The great trap: *additional*.
-- **(D)** adds. **(A)** no.
+- **(C) 0.60** is the total resistance. This is the main trap. The question asks for the **additional** one.
+- **(D) 0.68** adds instead of subtracting.
+- **(A) 0.07** has no clear base.
+
+After the start the additional resistance is taken out step by step. The motor then runs with small slip and small losses. A cage motor cannot do this. That is the advantage of slip rings, for cranes and mills that must start under full load.
 
 ```remember
-**More rotor resistance moves the peak, but does not raise it.**
+Peak at start: total rotor resistance = **X**. Then subtract what is already there.
 ```
 ', 'READY', 'NAT', 0.5, 0.54, 2, 'OFFICIAL_KEY', 'gate2021-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106241,19 +110270,29 @@ ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and st
 ', solution_md = '**Answer: (B) 0.52.**
 
 ### The idea
-Most torque where rotor resistance = slip × reactance. At start the slip is 1, so the resistance must be as large as the reactance.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+For the maximum torque at the **start** the peak must lie at slip 1. So the rotor resistance must become as large as its reactance.
 
 ### This question, step by step
-1. $s_m = \dfrac{100}{750} = \dfrac2{15}$
-2. $X = \dfrac{0.08}{2/15} = 0.6\ \Omega$
-3. Add $0.6-0.08 = 0.52$. Option **(B)**.
+1. $N_s = \dfrac{120\times50}{8} = 750$ rpm.
+2. Now: $s_m = \dfrac{750 - 650}{750} = \dfrac{2}{15}$.
+3. $X_2 = \dfrac{R_2}{s_m} = 0.08\times\dfrac{15}{2} = 0.6$ Ω.
+4. Wanted: $R_2 + R_{ext} = 0.6$. So $R_{ext} = 0.6 - 0.08 = $ **0.52 Ω**, option **(B)** (official range 0.50 to 0.54).
 
 ### Why not the others
-- **(C) 0.60** the whole. The great trap: *additional*.
-- **(D)** adds. **(A)** no.
+- **(C) 0.60** is the total resistance. This is the main trap. The question asks for the **additional** one.
+- **(D) 0.68** adds instead of subtracting.
+- **(A) 0.07** has no clear base.
+
+After the start the additional resistance is taken out step by step. The motor then runs with small slip and small losses. A cage motor cannot do this. That is the advantage of slip rings, for cranes and mills that must start under full load.
 
 ```remember
-**More rotor resistance moves the peak, but does not raise it.**
+Peak at start: total rotor resistance = **X**. Then subtract what is already there.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.5, nat_max = 0.54, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -106587,18 +110626,29 @@ $\dot x = -(1+K)x$. Pole −2: $K = 1$. Option **(A)**.
 ', '**Answer: (B) 51.1.**
 
 ### The idea
-The 22 Ω is a little spy: its voltage tells the primary current. The open secondary then shows $\omega MI$.
+In an open secondary coil no current flows. So its voltage comes only from the current in the primary coil, through the mutual inductance.
+
+```formula
+$$V_2 = \omega M I_1$$
+```
+
+The 22 Ω resistor is there to measure this current.
 
 ### This question, step by step
-1. $I = \dfrac{5}{22} = 0.227$ A
-2. $M = \dfrac{7.3}{2\pi\times10^5\times0.227} = 51.1\ \mu$H. Option **(B)**.
+1. $I_1 = \dfrac{5.0}{22} = 0.2273$ A (peak to peak).
+2. $\omega = 2\pi\times100\,000 = 6.283\times10^5$.
+3. $M = \dfrac{7.3}{6.283\times10^5\times0.2273} = 51.1\times10^{-6}$ H $= $ **51.1 µH**, option **(B)** (official range 50 to 52).
 
 ### Why not the others
-- **(D) 321** forgets the $2\pi$. The great trap.
-- **(C) 102** doubles, **(A) 16** no.
+- **(D) 321.2** forgets the 2π. This is the main trap. Hertz are not radians.
+- **(C) 102.2** and **(A) 16.1**: a factor of 2 too much, or π too little. Often from changing only one of the voltages from peak to peak to peak.
+
+Must we change to rms values? No. Both are given in the same way (peak to peak). In the ratio the factor cancels. But if one were rms and the other peak to peak, one would have to change.
+
+The self inductance of the primary is not needed: we have measured the current directly.
 
 ```remember
-**Peak-to-peak on both sides: leave it so**, it goes out. $V_2 = \omega MI_1$, whatever the secondary''s own resistance, for no current flows there.
+$M = \dfrac{V_2}{\omega I_1}$. Same kind of value for both.
 ```
 ', 'READY', 'NAT', 50, 52, 2, 'OFFICIAL_KEY', 'gate2021-q50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -106608,18 +110658,29 @@ The 22 Ω is a little spy: its voltage tells the primary current. The open secon
 ', solution_md = '**Answer: (B) 51.1.**
 
 ### The idea
-The 22 Ω is a little spy: its voltage tells the primary current. The open secondary then shows $\omega MI$.
+In an open secondary coil no current flows. So its voltage comes only from the current in the primary coil, through the mutual inductance.
+
+```formula
+$$V_2 = \omega M I_1$$
+```
+
+The 22 Ω resistor is there to measure this current.
 
 ### This question, step by step
-1. $I = \dfrac{5}{22} = 0.227$ A
-2. $M = \dfrac{7.3}{2\pi\times10^5\times0.227} = 51.1\ \mu$H. Option **(B)**.
+1. $I_1 = \dfrac{5.0}{22} = 0.2273$ A (peak to peak).
+2. $\omega = 2\pi\times100\,000 = 6.283\times10^5$.
+3. $M = \dfrac{7.3}{6.283\times10^5\times0.2273} = 51.1\times10^{-6}$ H $= $ **51.1 µH**, option **(B)** (official range 50 to 52).
 
 ### Why not the others
-- **(D) 321** forgets the $2\pi$. The great trap.
-- **(C) 102** doubles, **(A) 16** no.
+- **(D) 321.2** forgets the 2π. This is the main trap. Hertz are not radians.
+- **(C) 102.2** and **(A) 16.1**: a factor of 2 too much, or π too little. Often from changing only one of the voltages from peak to peak to peak.
+
+Must we change to rms values? No. Both are given in the same way (peak to peak). In the ratio the factor cancels. But if one were rms and the other peak to peak, one would have to change.
+
+The self inductance of the primary is not needed: we have measured the current directly.
 
 ```remember
-**Peak-to-peak on both sides: leave it so**, it goes out. $V_2 = \omega MI_1$, whatever the secondary''s own resistance, for no current flows there.
+$M = \dfrac{V_2}{\omega I_1}$. Same kind of value for both.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 52, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-q50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108053,20 +112114,31 @@ $I_{in}$ is drawn **out** of the input: so the output is positive: plus. Option 
 ', '**Answer: (B) 12.**
 
 ### The idea
-Ampere: current density = curl of H. Three crosswise differences, then Pythagoras in space.
+Where a current flows, the magnetic field runs around it. So from the whirl (the **curl**) of H one finds the current density. This is Ampere''s law in point form.
 
-### This question, step by step (x = 1, y = 2, z = 1)
-1. $J_x = 2x^2yz^2 = 4$
-2. $J_y = -2xy^2z^2 = -8$
-3. $J_z = 2xy^2 = 8$
-4. $\sqrt{16+64+64} = 12$. Option **(B)**.
+```formula
+$$\vec J = \nabla\times\vec H$$
+```
+
+### This question, step by step
+At (1, 2, 1):
+
+1. $J_x = \dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 2x^2yz^2 - 0 = 4$.
+2. $J_y = \dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2xy^2z^2 = -8$.
+3. $J_z = \dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 2xy^2 - 0 = 8$.
+4. Size: $\sqrt{16 + 64 + 64} = \sqrt{144} = $ **12**, option **(B)**.
 
 ### Why not the others
-- **(D) 20** adds straight. The great trap.
-- **(A)**, **(C)** only one or two parts.
+- **(D) 20** adds the numbers: $4 + 8 + 8$. This is the main trap. Components at right angles are added with squares.
+- **(A) 8** is only one component.
+- **(C) 16** adds two of them.
+
+Without a calculator: take out 4. Then $(1, -2, 2)$ with the size $\sqrt{1 + 4 + 4} = 3$. $4\times3 = 12$ ✓. The triple 1, 2, 2 with 3 is a favourite of the exam.
+
+First derive with the letters, only then put in the numbers. The other way round all derivatives would be zero.
 
 ```remember
-**4, 8, 8 → 12** (like 1, 2, 2 → 3).
+Curl: own letter **never** appears. Then squares and root.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108074,20 +112146,31 @@ Ampere: current density = curl of H. Three crosswise differences, then Pythagora
 ', solution_md = '**Answer: (B) 12.**
 
 ### The idea
-Ampere: current density = curl of H. Three crosswise differences, then Pythagoras in space.
+Where a current flows, the magnetic field runs around it. So from the whirl (the **curl**) of H one finds the current density. This is Ampere''s law in point form.
 
-### This question, step by step (x = 1, y = 2, z = 1)
-1. $J_x = 2x^2yz^2 = 4$
-2. $J_y = -2xy^2z^2 = -8$
-3. $J_z = 2xy^2 = 8$
-4. $\sqrt{16+64+64} = 12$. Option **(B)**.
+```formula
+$$\vec J = \nabla\times\vec H$$
+```
+
+### This question, step by step
+At (1, 2, 1):
+
+1. $J_x = \dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 2x^2yz^2 - 0 = 4$.
+2. $J_y = \dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2xy^2z^2 = -8$.
+3. $J_z = \dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 2xy^2 - 0 = 8$.
+4. Size: $\sqrt{16 + 64 + 64} = \sqrt{144} = $ **12**, option **(B)**.
 
 ### Why not the others
-- **(D) 20** adds straight. The great trap.
-- **(A)**, **(C)** only one or two parts.
+- **(D) 20** adds the numbers: $4 + 8 + 8$. This is the main trap. Components at right angles are added with squares.
+- **(A) 8** is only one component.
+- **(C) 16** adds two of them.
+
+Without a calculator: take out 4. Then $(1, -2, 2)$ with the size $\sqrt{1 + 4 + 4} = 3$. $4\times3 = 12$ ✓. The triple 1, 2, 2 with 3 is a favourite of the exam.
+
+First derive with the letters, only then put in the numbers. The other way round all derivatives would be zero.
 
 ```remember
-**4, 8, 8 → 12** (like 1, 2, 2 → 3).
+Curl: own letter **never** appears. Then squares and root.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108115,17 +112198,28 @@ Ampere: current density = curl of H. Three crosswise differences, then Pythagora
 ', '**Answer: (D) $8e^{-4t}u(t)$.**
 
 ### The idea
-First free the derivative of its factor: times 4. Then read off.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
-### This question
-$y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
+Here the ¼ stands at the derivative. So first bring the equation to the normal form, with 1 in front of the derivative. Multiply everything by 4.
+
+### This question, step by step
+1. $\dfrac{dy}{dt} + 4y = 8x$.
+2. $H(s) = \dfrac{8}{s + 4}$.
+3. $h(t) = $ **8e^(−4t) u(t)**, option **(D)**.
+
+### Check
+Area: $\dfrac84 = 2$. In steady state: $y = 2x$ ✓.
 
 ### Why not the others
-- **(B)** multiplies only the left side. The great trap.
-- **(A)**, **(C)** take ¼ as the speed; ¼ s is the **time constant**.
+- **(B)** $2e^{-4t}$ forgets that the right side is also multiplied by 4. This is the main trap. Its area would be only ½.
+- **(A)** and **(C)** have the exponent $-\frac14$. But ¼ is the **time constant**, and the exponent has its turned value, 4.
+
+With the time constant form it can be written at once: gain K = 2, time constant T = ¼: $h(t) = \dfrac KTe^{-t/T} = 8e^{-4t}$ ✓.
+
+So the area test is worth it: (A) has 8, (B) 0.5, (C) 32, (D) 2. Only one fits to "y = 2x in the end".
 
 ```remember
-**Area of h = DC gain = 2:** $\dfrac84 = 2$ ✓. (B) gives ½, (C) 32.
+$h = \dfrac KT e^{-t/T}$. Area = **dc gain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108133,17 +112227,28 @@ $y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
 ', solution_md = '**Answer: (D) $8e^{-4t}u(t)$.**
 
 ### The idea
-First free the derivative of its factor: times 4. Then read off.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
-### This question
-$y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
+Here the ¼ stands at the derivative. So first bring the equation to the normal form, with 1 in front of the derivative. Multiply everything by 4.
+
+### This question, step by step
+1. $\dfrac{dy}{dt} + 4y = 8x$.
+2. $H(s) = \dfrac{8}{s + 4}$.
+3. $h(t) = $ **8e^(−4t) u(t)**, option **(D)**.
+
+### Check
+Area: $\dfrac84 = 2$. In steady state: $y = 2x$ ✓.
 
 ### Why not the others
-- **(B)** multiplies only the left side. The great trap.
-- **(A)**, **(C)** take ¼ as the speed; ¼ s is the **time constant**.
+- **(B)** $2e^{-4t}$ forgets that the right side is also multiplied by 4. This is the main trap. Its area would be only ½.
+- **(A)** and **(C)** have the exponent $-\frac14$. But ¼ is the **time constant**, and the exponent has its turned value, 4.
+
+With the time constant form it can be written at once: gain K = 2, time constant T = ¼: $h(t) = \dfrac KTe^{-t/T} = 8e^{-4t}$ ✓.
+
+So the area test is worth it: (A) has 8, (B) 0.5, (C) 32, (D) 2. Only one fits to "y = 2x in the end".
 
 ```remember
-**Area of h = DC gain = 2:** $\dfrac84 = 2$ ✓. (B) gives ½, (C) 32.
+$h = \dfrac KT e^{-t/T}$. Area = **dc gain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108171,19 +112276,25 @@ $y''+4y = 8x$: $h = 8e^{-4t}u(t)$. Option **(D)**.
 ', '**Answer: (C) $7\sin(42\pi t) + 4\cos(45\pi t)$.**
 
 ### The idea
-$\dfrac{\sin Wt}{\pi t}$ is a low pass up to $W$. The factor $2\cos40\pi t$ moves it up to $40\pi$: a band pass.
+The impulse response is a well-known filter in disguise:
+
+- $\dfrac{\sin Wt}{\pi t}$ is the ideal **low-pass**: it lets through everything from −W to W with the gain 1.
+- The factor $2\cos\omega_0t$ moves this window to $\omega_0$ and $-\omega_0$, with the gain 1. The low-pass becomes a **band-pass**.
 
 ### This question, step by step
-1. Low pass: ±10π
-2. Moved: 30π to 50π, gain 1
-3. 42π and 45π pass, 10π and 15π not. Option **(C)**.
+1. Low-pass: $W = 10\pi$. The window is from −10π to 10π.
+2. Moved to 40π: from **30π to 50π**.
+3. The input has the frequencies 10π, 15π, 42π, 45π. Only 42π and 45π lie in the window.
+4. They pass unchanged: $7\sin(42\pi t) + 4\cos(45\pi t)$, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the moving. The great trap.
-- **(B)**, **(D)** mix.
+- **(A)** is the output of a low-pass (with a larger W). This is the main trap: the cosine was overlooked.
+- **(B)** and **(D)** mix one from below and one from above. A single window cannot do this.
+
+Why is the gain 1 and not 2? The cosine splits the window in two halves of ½ each. The factor 2 in front repairs this.
 
 ```remember
-**The 2 before the cosine just mends the ½ of the modulation:** gain stays 1.
+$\dfrac{\sin Wt}{\pi t}$: window ±W. × 2cos ω₀t: window around **ω₀**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108191,19 +112302,25 @@ $\dfrac{\sin Wt}{\pi t}$ is a low pass up to $W$. The factor $2\cos40\pi t$ move
 ', solution_md = '**Answer: (C) $7\sin(42\pi t) + 4\cos(45\pi t)$.**
 
 ### The idea
-$\dfrac{\sin Wt}{\pi t}$ is a low pass up to $W$. The factor $2\cos40\pi t$ moves it up to $40\pi$: a band pass.
+The impulse response is a well-known filter in disguise:
+
+- $\dfrac{\sin Wt}{\pi t}$ is the ideal **low-pass**: it lets through everything from −W to W with the gain 1.
+- The factor $2\cos\omega_0t$ moves this window to $\omega_0$ and $-\omega_0$, with the gain 1. The low-pass becomes a **band-pass**.
 
 ### This question, step by step
-1. Low pass: ±10π
-2. Moved: 30π to 50π, gain 1
-3. 42π and 45π pass, 10π and 15π not. Option **(C)**.
+1. Low-pass: $W = 10\pi$. The window is from −10π to 10π.
+2. Moved to 40π: from **30π to 50π**.
+3. The input has the frequencies 10π, 15π, 42π, 45π. Only 42π and 45π lie in the window.
+4. They pass unchanged: $7\sin(42\pi t) + 4\cos(45\pi t)$, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the moving. The great trap.
-- **(B)**, **(D)** mix.
+- **(A)** is the output of a low-pass (with a larger W). This is the main trap: the cosine was overlooked.
+- **(B)** and **(D)** mix one from below and one from above. A single window cannot do this.
+
+Why is the gain 1 and not 2? The cosine splits the window in two halves of ½ each. The factor 2 in front repairs this.
 
 ```remember
-**The 2 before the cosine just mends the ½ of the modulation:** gain stays 1.
+$\dfrac{\sin Wt}{\pi t}$: window ±W. × 2cos ω₀t: window around **ω₀**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108469,17 +112586,32 @@ shared in MW, by the 250 MW generating unit is _________. (round off to nearest 
 ', '**Answer: (B) 200.**
 
 ### The idea
-Same frequency, same fall for both. MW per per cent: rating ÷ droop.
+Two units in parallel have the same frequency, so the same drop in percent. Call it $x$. A unit gives its full rating when the drop equals its own regulation.
 
-### This question
-$\dfrac{250}{6} = 41.7$; $\dfrac{400}{6.4} = 62.5$: 2 : 3. $500\cdot\dfrac25 = 200$. Option **(B)**.
+```formula
+$$P = \text{rating}\times\frac{x}{\text{regulation}}$$
+```
+
+### This question, step by step
+1. 250 MW, 6%: $\dfrac{250}{6} = 41.67$ MW for each percent.
+2. 400 MW, 6.4%: $\dfrac{400}{6.4} = 62.5$ MW for each percent.
+3. Together: 104.17. For 500 MW: $x = 4.8\%$.
+4. First unit: $41.67\times4.8 = $ **200 MW**, option **(B)**.
+
+### Check
+Second unit: $62.5\times4.8 = 300$ MW. Sum 500 ✓.
 
 ### Why not the others
-- **(A) 192** by rating. The great trap.
-- **(D)** the other unit. **(C)** no.
+- **(A) 192** divides by the ratings: $500\times\dfrac{250}{650}$. This is the main trap. The regulations are nearly equal (6 and 6.4%), so the two results lie close together. (The official key accepts 188 to 192 as well as 198 to 202.)
+- **(D) 300** is the other unit.
+- **(C) 250** is its full rating.
+
+Without a calculator: $\dfrac{P_1}{P_2} = \dfrac{250}{6}\times\dfrac{6.4}{400} = \dfrac{1600}{2400} = \dfrac23$. So $\dfrac25$ of 500 = 200 ✓.
+
+The unit with the slightly smaller percentage takes a bit more than its fair part: 80% of its rating against 75%.
 
 ```remember
-**Check the limit too: 200 < 250 ✓, 300 < 400 ✓.**
+Ratio of the shares: $\dfrac{\text{rating}_1}{R_1} : \dfrac{\text{rating}_2}{R_2}$.
 ```
 ', 'READY', 'NAT', 198, 202, 2, 'OFFICIAL_KEY', 'gate2022-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108488,17 +112620,32 @@ shared in MW, by the 250 MW generating unit is _________. (round off to nearest 
 ', solution_md = '**Answer: (B) 200.**
 
 ### The idea
-Same frequency, same fall for both. MW per per cent: rating ÷ droop.
+Two units in parallel have the same frequency, so the same drop in percent. Call it $x$. A unit gives its full rating when the drop equals its own regulation.
 
-### This question
-$\dfrac{250}{6} = 41.7$; $\dfrac{400}{6.4} = 62.5$: 2 : 3. $500\cdot\dfrac25 = 200$. Option **(B)**.
+```formula
+$$P = \text{rating}\times\frac{x}{\text{regulation}}$$
+```
+
+### This question, step by step
+1. 250 MW, 6%: $\dfrac{250}{6} = 41.67$ MW for each percent.
+2. 400 MW, 6.4%: $\dfrac{400}{6.4} = 62.5$ MW for each percent.
+3. Together: 104.17. For 500 MW: $x = 4.8\%$.
+4. First unit: $41.67\times4.8 = $ **200 MW**, option **(B)**.
+
+### Check
+Second unit: $62.5\times4.8 = 300$ MW. Sum 500 ✓.
 
 ### Why not the others
-- **(A) 192** by rating. The great trap.
-- **(D)** the other unit. **(C)** no.
+- **(A) 192** divides by the ratings: $500\times\dfrac{250}{650}$. This is the main trap. The regulations are nearly equal (6 and 6.4%), so the two results lie close together. (The official key accepts 188 to 192 as well as 198 to 202.)
+- **(D) 300** is the other unit.
+- **(C) 250** is its full rating.
+
+Without a calculator: $\dfrac{P_1}{P_2} = \dfrac{250}{6}\times\dfrac{6.4}{400} = \dfrac{1600}{2400} = \dfrac23$. So $\dfrac25$ of 500 = 200 ✓.
+
+The unit with the slightly smaller percentage takes a bit more than its fair part: 80% of its rating against 75%.
 
 ```remember
-**Check the limit too: 200 < 250 ✓, 300 < 400 ✓.**
+Ratio of the shares: $\dfrac{\text{rating}_1}{R_1} : \dfrac{\text{rating}_2}{R_2}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 198, nat_max = 202, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108526,18 +112673,34 @@ $\dfrac{250}{6} = 41.7$; $\dfrac{400}{6.4} = 62.5$: 2 : 3. $500\cdot\dfrac25 = 2
 ', '**Answer: (B) 75.**
 
 ### The idea
-The formula gives electrical degrees. With 4 poles one turn of the shaft is two electrical ones: halve it.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The formula gives **electrical** degrees. The question asks for **mechanical** ones. With 4 poles one turn of the shaft has two electrical turns. So the mechanical angle is half as large.
 
 ### This question, step by step
-1. Energy 300 MJ: $\alpha = \dfrac{9000\cdot5}{300} = 150$ electrical
-2. ÷ 2 = 75 mechanical. Option **(B)**.
+1. Stored energy: $20\times15 = 300$ MJ.
+2. Push: $15 - 10 = 5$ MW.
+3. $\alpha = \dfrac{180\times50\times5}{300} = 150$ electrical degrees/s².
+4. Divided by 2 pole pairs: **75** mechanical degrees/s², option **(B)** (official range 74 to 76).
 
 ### Why not the others
-- **(C) 150** electrical. The great trap.
-- **(A)** halved twice. **(D)** no.
+- **(C) 150** is still electrical. This is the main trap.
+- **(D) 300** multiplies by 2 instead of dividing.
+- **(A) 37.5** divides by the number of poles, 4.
+
+### Check
+Directly with mechanics: 1500 rpm = 9000 degrees/s. Energy $= \frac12J\omega^2$, power $= J\omega\alpha$. So $\alpha = \dfrac{P\,\omega}{2\times\text{energy}} = \dfrac{5\times9000}{600} = 75$ ✓. In this way the poles come in by the speed.
+
+The voltage of 11.2 kV is not needed.
 
 ```remember
-**Mechanical = electrical ÷ pole pairs.**
+Mechanical degrees = electrical ÷ **pole pairs**.
 ```
 ', 'READY', 'NAT', 74, 76, 2, 'OFFICIAL_KEY', 'gate2022-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108545,18 +112708,34 @@ The formula gives electrical degrees. With 4 poles one turn of the shaft is two 
 ', solution_md = '**Answer: (B) 75.**
 
 ### The idea
-The formula gives electrical degrees. With 4 poles one turn of the shaft is two electrical ones: halve it.
+In steady running the turbine pushes just as strongly as the generator brakes. If the electrical power suddenly falls, the rest of the push speeds up the rotor. How fast? That depends on its weight, given by H. This is the **swing equation**.
+
+```formula
+$$\alpha = \frac{180\,f}{H}\,(P_m - P_e)\ \ \text{electrical degrees per s}^2\ \ (P\text{ in pu})$$
+```
+
+The angle itself cannot jump. At first it is still at its old value, then $\Delta\delta = \dfrac12\alpha t^2$.
+
+The formula gives **electrical** degrees. The question asks for **mechanical** ones. With 4 poles one turn of the shaft has two electrical turns. So the mechanical angle is half as large.
 
 ### This question, step by step
-1. Energy 300 MJ: $\alpha = \dfrac{9000\cdot5}{300} = 150$ electrical
-2. ÷ 2 = 75 mechanical. Option **(B)**.
+1. Stored energy: $20\times15 = 300$ MJ.
+2. Push: $15 - 10 = 5$ MW.
+3. $\alpha = \dfrac{180\times50\times5}{300} = 150$ electrical degrees/s².
+4. Divided by 2 pole pairs: **75** mechanical degrees/s², option **(B)** (official range 74 to 76).
 
 ### Why not the others
-- **(C) 150** electrical. The great trap.
-- **(A)** halved twice. **(D)** no.
+- **(C) 150** is still electrical. This is the main trap.
+- **(D) 300** multiplies by 2 instead of dividing.
+- **(A) 37.5** divides by the number of poles, 4.
+
+### Check
+Directly with mechanics: 1500 rpm = 9000 degrees/s. Energy $= \frac12J\omega^2$, power $= J\omega\alpha$. So $\alpha = \dfrac{P\,\omega}{2\times\text{energy}} = \dfrac{5\times9000}{600} = 75$ ✓. In this way the poles come in by the speed.
+
+The voltage of 11.2 kV is not needed.
 
 ```remember
-**Mechanical = electrical ÷ pole pairs.**
+Mechanical degrees = electrical ÷ **pole pairs**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 74, nat_max = 76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108721,17 +112900,35 @@ impedance of the induction motor and no load current of the autotransformer is n
 ', '**Answer: (C) 0.63.**
 
 ### The idea
-The tapping lowers the voltage, so the motor current ($x$). And the transformer lowers it once more towards the supply ($x$ again). Together $x^2$.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$x^2 = \dfrac25$: $x = 0.63$. Option **(C)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+### This question, step by step
+1. The question speaks of the current **from the supply**. With an autotransformer: $x^2\times5I = 2I$.
+2. $x^2 = 0.4$.
+3. $x = \sqrt{0.4} = $ **0.63**, option **(C)** (official range 0.61 to 0.65).
 
 ### Why not the others
-- **(B) 0.40** only once: motor current. The great trap: *from the supply*.
-- **(A)** 0.4 squared. **(D)** no.
+- **(B) 0.40** uses x instead of x². This is the main trap. It would be right for the current of the **motor**.
+- **(A) 0.16** squares instead of taking the root: $0.4^2$.
+- **(D) 0.80** is $2\times0.4$.
+
+Why the square? Lower voltage makes the motor current smaller by x. And the transformer makes it smaller once more by x, on the way to the supply: a low voltage with a large current becomes a high voltage with a small current.
+
+### Check
+Motor voltage 0.63: motor current $0.63\times5 = 3.16$. Supply: $0.63\times3.16 = 2.0$ ✓.
+
+The starting torque falls to 40%. If the load needs more, this method does not work.
+
+A series reactor would need x = 0.4 for the same supply current. The torque would then be only 16%.
 
 ```remember
-**Autotransformer start: supply current AND torque ∝ x².**
+**Supply** current: x². **Motor** current: x.
 ```
 ', 'READY', 'NAT', 0.61, 0.65, 2, 'OFFICIAL_KEY', 'gate2022-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -108740,17 +112937,35 @@ impedance of the induction motor and no load current of the autotransformer is n
 ', solution_md = '**Answer: (C) 0.63.**
 
 ### The idea
-The tapping lowers the voltage, so the motor current ($x$). And the transformer lowers it once more towards the supply ($x$ again). Together $x^2$.
+Starting with less voltage. With the voltage at the motor lowered to the part $x$:
 
-### This question
-$x^2 = \dfrac25$: $x = 0.63$. Option **(C)**.
+| | motor current | supply current | torque |
+|---|---|---|---|
+| resistor or reactor | x | x | x² |
+| autotransformer | x | **x²** | x² |
+| star-delta | 1/√3 per winding | **1/3** | 1/3 |
+
+### This question, step by step
+1. The question speaks of the current **from the supply**. With an autotransformer: $x^2\times5I = 2I$.
+2. $x^2 = 0.4$.
+3. $x = \sqrt{0.4} = $ **0.63**, option **(C)** (official range 0.61 to 0.65).
 
 ### Why not the others
-- **(B) 0.40** only once: motor current. The great trap: *from the supply*.
-- **(A)** 0.4 squared. **(D)** no.
+- **(B) 0.40** uses x instead of x². This is the main trap. It would be right for the current of the **motor**.
+- **(A) 0.16** squares instead of taking the root: $0.4^2$.
+- **(D) 0.80** is $2\times0.4$.
+
+Why the square? Lower voltage makes the motor current smaller by x. And the transformer makes it smaller once more by x, on the way to the supply: a low voltage with a large current becomes a high voltage with a small current.
+
+### Check
+Motor voltage 0.63: motor current $0.63\times5 = 3.16$. Supply: $0.63\times3.16 = 2.0$ ✓.
+
+The starting torque falls to 40%. If the load needs more, this method does not work.
+
+A series reactor would need x = 0.4 for the same supply current. The torque would then be only 16%.
 
 ```remember
-**Autotransformer start: supply current AND torque ∝ x².**
+**Supply** current: x². **Motor** current: x.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.61, nat_max = 0.65, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -109664,18 +113879,28 @@ An ideal voltage source is a wall. It holds its two points at 8 V, and what happ
 ', '**Answer: (D) $2.51e^{-1.047s}$.**
 
 ### The idea
-Same loudness at all frequencies, phase a straight line: nothing but a **delay** with a constant gain.
+The magnitude is the same for all frequencies. But the phase falls, and in a **straight line** with ω. Which system does this? A **time delay**. It changes nothing in the size, it only comes later. For fast swings the same delay is a larger angle.
+
+```formula
+$G(s) = K\,e^{-sT}$, phase $= -\omega T$ (in radians)
+```
 
 ### This question, step by step
-1. 8 dB = 2.51: B, C out
-2. $\omega T = 60° = \dfrac\pi3 = 1.047$. Option **(D)**.
+1. 8 dB: $K = 10^{8/20} = 10^{0.4} = 2.51$.
+2. At ω = 1 the phase is −60° = −1.047 rad. So $T = 1.047$ s.
+3. **2.51 e^(−1.047s)**, option **(D)**.
 
 ### Why not the others
-- **(A) 0.032** wrong: must be in radian at ω = 1. The great trap would be 60 itself.
-- **(C)** exchanges the numbers. **(B)** a pole: size would fall.
+- **(A)** has T = 0.032. The angle was changed wrongly. This is the main trap: T needs radians.
+- **(C)** exchanges the two numbers.
+- **(B)** has a pole. Then the magnitude would fall.
+
+Without a calculator: 6 dB is a factor of 2, so 8 dB is a bit more: 2.5. And 60° is $\dfrac\pi3 \approx 1.05$ ✓.
+
+Where do such delays come from? From a conveyor belt, from a pipe in which hot water must first arrive, from a digital controller. They are dangerous for stability: they add phase, without making the signal smaller.
 
 ```remember
-$e^{-sT}$: **size 1, phase −ωT (radian).**
+Flat magnitude + straight phase = **delay**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -109685,18 +113910,28 @@ $e^{-sT}$: **size 1, phase −ωT (radian).**
 ', solution_md = '**Answer: (D) $2.51e^{-1.047s}$.**
 
 ### The idea
-Same loudness at all frequencies, phase a straight line: nothing but a **delay** with a constant gain.
+The magnitude is the same for all frequencies. But the phase falls, and in a **straight line** with ω. Which system does this? A **time delay**. It changes nothing in the size, it only comes later. For fast swings the same delay is a larger angle.
+
+```formula
+$G(s) = K\,e^{-sT}$, phase $= -\omega T$ (in radians)
+```
 
 ### This question, step by step
-1. 8 dB = 2.51: B, C out
-2. $\omega T = 60° = \dfrac\pi3 = 1.047$. Option **(D)**.
+1. 8 dB: $K = 10^{8/20} = 10^{0.4} = 2.51$.
+2. At ω = 1 the phase is −60° = −1.047 rad. So $T = 1.047$ s.
+3. **2.51 e^(−1.047s)**, option **(D)**.
 
 ### Why not the others
-- **(A) 0.032** wrong: must be in radian at ω = 1. The great trap would be 60 itself.
-- **(C)** exchanges the numbers. **(B)** a pole: size would fall.
+- **(A)** has T = 0.032. The angle was changed wrongly. This is the main trap: T needs radians.
+- **(C)** exchanges the two numbers.
+- **(B)** has a pole. Then the magnitude would fall.
+
+Without a calculator: 6 dB is a factor of 2, so 8 dB is a bit more: 2.5. And 60° is $\dfrac\pi3 \approx 1.05$ ✓.
+
+Where do such delays come from? From a conveyor belt, from a pipe in which hot water must first arrive, from a digital controller. They are dangerous for stability: they add phase, without making the signal smaller.
 
 ```remember
-$e^{-sT}$: **size 1, phase −ωT (radian).**
+Flat magnitude + straight phase = **delay**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -110056,19 +114291,25 @@ For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is
 ', '**Answer: (C) 66H.**
 
 ### The idea
-Look at the staircase: the first step comes at **half** a step height (9.8 mV). So this converter does not cut off, it **rounds** to the nearest number.
+A converter with 8 bits cuts 5 V into 256 steps of 19.6 mV. But where does each step change? The figure shows: from 00 to 01 already at **9.8 mV**, half a step. So this converter **rounds** to the nearest step.
 
 ### This question, step by step
-1. $\dfrac{1992.2}{19.6} = 101.6$
-2. Rounded: 102
-3. $102 = 6\times16+6$: 66H. Option **(C)**.
+1. $\dfrac{1992.2\ \text{mV}}{19.6\ \text{mV}} = 101.6$ steps.
+2. Rounded: 102.
+3. In hex: $102 = 6\times16 + 6 = $ **66H**, option **(C)**.
 
 ### Why not the others
-- **(B) 65H** (101) cuts off. The great trap.
-- **(A)**, **(D)** one further away.
+- **(B) 65H** is 101: cut off instead of rounded. This is the main trap. Many converters do cut off. Only the figure tells which kind this one is.
+- **(A) 64H** = 100 and **(D) 67H** = 103 are one step further away.
+
+With the exact step $\dfrac{5}{256} = 19.53$ mV: $\dfrac{1992.2}{19.53} = 102.0$. Again 102 ✓.
+
+Why half a step? Then the error is at most ±½ step. If it only cut off, the error would be between 0 and 1 step, always in the same direction.
+
+Hexadecimal: divide by 16, the result is the first digit, the rest the second.
 
 ```remember
-**First step at ½ LSB: round. At 1 LSB: cut off.** So the error is never more than half a step.
+First change at **half** a step: the converter rounds.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -110080,19 +114321,25 @@ For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is
 ', solution_md = '**Answer: (C) 66H.**
 
 ### The idea
-Look at the staircase: the first step comes at **half** a step height (9.8 mV). So this converter does not cut off, it **rounds** to the nearest number.
+A converter with 8 bits cuts 5 V into 256 steps of 19.6 mV. But where does each step change? The figure shows: from 00 to 01 already at **9.8 mV**, half a step. So this converter **rounds** to the nearest step.
 
 ### This question, step by step
-1. $\dfrac{1992.2}{19.6} = 101.6$
-2. Rounded: 102
-3. $102 = 6\times16+6$: 66H. Option **(C)**.
+1. $\dfrac{1992.2\ \text{mV}}{19.6\ \text{mV}} = 101.6$ steps.
+2. Rounded: 102.
+3. In hex: $102 = 6\times16 + 6 = $ **66H**, option **(C)**.
 
 ### Why not the others
-- **(B) 65H** (101) cuts off. The great trap.
-- **(A)**, **(D)** one further away.
+- **(B) 65H** is 101: cut off instead of rounded. This is the main trap. Many converters do cut off. Only the figure tells which kind this one is.
+- **(A) 64H** = 100 and **(D) 67H** = 103 are one step further away.
+
+With the exact step $\dfrac{5}{256} = 19.53$ mV: $\dfrac{1992.2}{19.53} = 102.0$. Again 102 ✓.
+
+Why half a step? Then the error is at most ±½ step. If it only cut off, the error would be between 0 and 1 step, always in the same direction.
+
+Hexadecimal: divide by 16, the result is the first digit, the rest the second.
 
 ```remember
-**First step at ½ LSB: round. At 1 LSB: cut off.** So the error is never more than half a step.
+First change at **half** a step: the converter rounds.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -111077,17 +115324,24 @@ Nothing changes when every flip-flop is already holding what it would load.
 ', '**Answer: (C) 250.**
 
 ### The idea
-Do not believe the Zener. Suppose it works: then 500 mA would flow and the base would need 5 mA. But the 7 kΩ brings only 1.4. So it is **off**.
+Here the Zener lies between the base and the output. It limits the current: if the voltage at the 10 Ω wants to go above 5 V, it conducts and takes away base current. But first test **whether** it does.
 
-### This question
-$25 = I_B(7000+100\cdot30)$: 2.5 mA; $I_E = 250$ mA. Option **(C)**.
+### This question, step by step
+1. Guess: the Zener conducts. Then 10 Ω has 5 V: $I_E = 500$ mA. The 20 Ω has 10 V. The base is at 15 V. The 7 kΩ gives only $\dfrac{10}{7} = 1.4$ mA. But the transistor needs $\dfrac{500}{100} = 5$ mA. Contradiction: the Zener is **off**.
+2. Without the Zener: $25 = 7000\,I_B + 30\times100\,I_B = 10\,000\,I_B$.
+3. $I_B = 2.5$ mA, $I_E = 100\times2.5 = $ **250 mA**, option **(C)** (official range 245 to 255).
+
+### Check
+Voltage at the Zener: $0.25\times10 = 2.5$ V. Below 5 V, so it is really off ✓.
 
 ### Why not the others
-- **(D) 500** Zener believed. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 500** believes in the Zener. This is the main trap. A Zener drawn in a circuit does not always work.
+- **(B) 200** and **(A) 100** come from slips with β.
+
+Seen from the base, each ohm in the emitter counts 100 times ($1 + \beta$). So 30 Ω become 3 kΩ. Together with 7 kΩ just 10 kΩ: a round number, a good sign.
 
 ```remember
-**Test: 2.5 V over 10 Ω: less than 5: Zener off ✓.**
+First **test** the Zener: does the calculated voltage reach $V_Z$?
 ```
 ', 'READY', 'NAT', 245, 255, 3, 'OFFICIAL_KEY', 'gate2023-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -111097,17 +115351,24 @@ $25 = I_B(7000+100\cdot30)$: 2.5 mA; $I_E = 250$ mA. Option **(C)**.
 ', solution_md = '**Answer: (C) 250.**
 
 ### The idea
-Do not believe the Zener. Suppose it works: then 500 mA would flow and the base would need 5 mA. But the 7 kΩ brings only 1.4. So it is **off**.
+Here the Zener lies between the base and the output. It limits the current: if the voltage at the 10 Ω wants to go above 5 V, it conducts and takes away base current. But first test **whether** it does.
 
-### This question
-$25 = I_B(7000+100\cdot30)$: 2.5 mA; $I_E = 250$ mA. Option **(C)**.
+### This question, step by step
+1. Guess: the Zener conducts. Then 10 Ω has 5 V: $I_E = 500$ mA. The 20 Ω has 10 V. The base is at 15 V. The 7 kΩ gives only $\dfrac{10}{7} = 1.4$ mA. But the transistor needs $\dfrac{500}{100} = 5$ mA. Contradiction: the Zener is **off**.
+2. Without the Zener: $25 = 7000\,I_B + 30\times100\,I_B = 10\,000\,I_B$.
+3. $I_B = 2.5$ mA, $I_E = 100\times2.5 = $ **250 mA**, option **(C)** (official range 245 to 255).
+
+### Check
+Voltage at the Zener: $0.25\times10 = 2.5$ V. Below 5 V, so it is really off ✓.
 
 ### Why not the others
-- **(D) 500** Zener believed. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 500** believes in the Zener. This is the main trap. A Zener drawn in a circuit does not always work.
+- **(B) 200** and **(A) 100** come from slips with β.
+
+Seen from the base, each ohm in the emitter counts 100 times ($1 + \beta$). So 30 Ω become 3 kΩ. Together with 7 kΩ just 10 kΩ: a round number, a good sign.
 
 ```remember
-**Test: 2.5 V over 10 Ω: less than 5: Zener off ✓.**
+First **test** the Zener: does the calculated voltage reach $V_Z$?
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 245, nat_max = 255, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112598,36 +116859,60 @@ Two phases: two *balanced sets*: both equal (1, 1) and both opposite (1, −1). 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous...', 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous generators?
-', '**Answer: (B, D) AGC acts globally on frequency by the mechanical power, AVR locally on voltage by the field current.**
+', '**Answer: (B), (D).**
 
 ### The idea
-Frequency is the same in the whole grid: who changes it, changes it for all. Voltage is a local matter. And: steam → P → frequency; field current → Q → voltage.
+A generator has two controllers. Keep them apart as two pairs:
 
-### This question
-**(B)** and **(D)**.
+| Controller | Turns | Acts on | Reach |
+|---|---|---|---|
+| **AGC** (generation) | steam or water valve | active power, **frequency** | the whole network |
+| **AVR** (voltage) | **field current** | reactive power, **voltage** | the neighbourhood |
+
+### This question, step by step
+1. (B) AGC global on the frequency, AVR local on the voltage: **true**.
+2. (D) AGC sets the mechanical power, AVR the field current: **true**.
+3. (A) and (C) have both exchanged: false.
+4. So **(B) and (D)**.
 
 ### Why not the others
-**(A)**, **(C)** just turned round. The trap: read which one comes first.
+(A) and (C) are the main traps for those who only know the letters. This is a question with several right answers. After the first right one, go on testing.
+
+Why is the frequency global? All synchronous machines run in step. If the frequency falls in Gujarat, it falls in Assam at the same moment.
+
+Why is the voltage local? Reactive power cannot travel far, since the lines themselves swallow it. So the voltage must be held at each place: by the generators nearby, by capacitors and reactors.
 
 ```remember
-**AGC: steam valve, slow. AVR: field, fast.**
+**P ↔ f ↔ steam**, global. **Q ↔ V ↔ field**, local.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous...'), stem_md = 'Which of the following options is/are correct for the Automatic Generation Control (AGC) and Automatic Voltage Regulator (AVR) installed with synchronous generators?
-', solution_md = '**Answer: (B, D) AGC acts globally on frequency by the mechanical power, AVR locally on voltage by the field current.**
+', solution_md = '**Answer: (B), (D).**
 
 ### The idea
-Frequency is the same in the whole grid: who changes it, changes it for all. Voltage is a local matter. And: steam → P → frequency; field current → Q → voltage.
+A generator has two controllers. Keep them apart as two pairs:
 
-### This question
-**(B)** and **(D)**.
+| Controller | Turns | Acts on | Reach |
+|---|---|---|---|
+| **AGC** (generation) | steam or water valve | active power, **frequency** | the whole network |
+| **AVR** (voltage) | **field current** | reactive power, **voltage** | the neighbourhood |
+
+### This question, step by step
+1. (B) AGC global on the frequency, AVR local on the voltage: **true**.
+2. (D) AGC sets the mechanical power, AVR the field current: **true**.
+3. (A) and (C) have both exchanged: false.
+4. So **(B) and (D)**.
 
 ### Why not the others
-**(A)**, **(C)** just turned round. The trap: read which one comes first.
+(A) and (C) are the main traps for those who only know the letters. This is a question with several right answers. After the first right one, go on testing.
+
+Why is the frequency global? All synchronous machines run in step. If the frequency falls in Gujarat, it falls in Assam at the same moment.
+
+Why is the voltage local? Reactive power cannot travel far, since the lines themselves swallow it. So the voltage must be held at each place: by the generators nearby, by capacitors and reactors.
 
 ```remember
-**AGC: steam valve, slow. AVR: field, fast.**
+**P ↔ f ↔ steam**, global. **Q ↔ V ↔ field**, local.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -112984,18 +117269,32 @@ $$\bar H(r, \theta, \phi) = \frac{1}{r^3}(\hat rP\cos\theta + \hat\theta\sin\the
 ', '**Answer: (C) 2.**
 
 ### The idea
-Magnetic lines close on themselves: no divergence. This demand fixes $P$.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge" where they could start. In mathematics this is said by the divergence.
+
+```formula
+$$\nabla\cdot\vec B = 0\quad\text{always}$$
+```
+
+In free space this is also true for H. So the unknown P must be such that the divergence vanishes. In spherical coordinates the formula has extra factors, because the space becomes wider outside.
+
+```formula
+$$\nabla\cdot\vec H = \frac{1}{r^2}\frac{\partial(r^2H_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta\,H_\theta)}{\partial\theta}$$
+```
 
 ### This question, step by step
-1. r part: $\dfrac{1}{r^2}\dfrac{d}{dr}\dfrac{P\cos\theta}{r} = -\dfrac{P\cos\theta}{r^4}$
-2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{d}{d\theta}\dfrac{\sin^2\theta}{r^3} = \dfrac{2\cos\theta}{r^4}$
-3. Sum 0: $P = 2$. Option **(C)**.
+1. First part: $r^2H_r = \dfrac{P\cos\theta}{r}$. Derived: $-\dfrac{P\cos\theta}{r^2}$. With $\dfrac{1}{r^2}$: $-\dfrac{P\cos\theta}{r^4}$.
+2. Second part: $\sin\theta\,H_\theta = \dfrac{\sin^2\theta}{r^3}$. Derived: $\dfrac{2\sin\theta\cos\theta}{r^3}$. With the factor: $\dfrac{2\cos\theta}{r^4}$.
+3. Sum zero: $P = $ **2**, option **(C)**.
 
 ### Why not the others
-**(D) 3** takes the power of $r$. The trap. **(A)**, **(B)** no.
+- **(B) 1** forgets the factors with r and sin θ. This is the main trap.
+- **(A) 0** would leave no radial part.
+- **(D) 3** has no base.
+
+You can also know it by heart: this is the field of a small bar magnet (a **dipole**). At the pole (θ = 0) it is twice as strong as at the side (θ = 90°) at the same distance. The magnetic field of the earth is just so: 60 µT at the poles and 30 µT at the equator.
 
 ```remember
-**This is the little magnet (dipole):** at the pole twice as strong as at the equator. Just like the Earth.
+Dipole: **2 cos θ** and **sin θ**, falling with 1/r³.
 ```
 ', 'READY', 'NAT', 2, 2, 3, 'OFFICIAL_KEY', 'gate2024-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113006,18 +117305,32 @@ $$\bar H(r, \theta, \phi) = \frac{1}{r^3}(\hat rP\cos\theta + \hat\theta\sin\the
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-Magnetic lines close on themselves: no divergence. This demand fixes $P$.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge" where they could start. In mathematics this is said by the divergence.
+
+```formula
+$$\nabla\cdot\vec B = 0\quad\text{always}$$
+```
+
+In free space this is also true for H. So the unknown P must be such that the divergence vanishes. In spherical coordinates the formula has extra factors, because the space becomes wider outside.
+
+```formula
+$$\nabla\cdot\vec H = \frac{1}{r^2}\frac{\partial(r^2H_r)}{\partial r} + \frac{1}{r\sin\theta}\frac{\partial(\sin\theta\,H_\theta)}{\partial\theta}$$
+```
 
 ### This question, step by step
-1. r part: $\dfrac{1}{r^2}\dfrac{d}{dr}\dfrac{P\cos\theta}{r} = -\dfrac{P\cos\theta}{r^4}$
-2. θ part: $\dfrac{1}{r\sin\theta}\dfrac{d}{d\theta}\dfrac{\sin^2\theta}{r^3} = \dfrac{2\cos\theta}{r^4}$
-3. Sum 0: $P = 2$. Option **(C)**.
+1. First part: $r^2H_r = \dfrac{P\cos\theta}{r}$. Derived: $-\dfrac{P\cos\theta}{r^2}$. With $\dfrac{1}{r^2}$: $-\dfrac{P\cos\theta}{r^4}$.
+2. Second part: $\sin\theta\,H_\theta = \dfrac{\sin^2\theta}{r^3}$. Derived: $\dfrac{2\sin\theta\cos\theta}{r^3}$. With the factor: $\dfrac{2\cos\theta}{r^4}$.
+3. Sum zero: $P = $ **2**, option **(C)**.
 
 ### Why not the others
-**(D) 3** takes the power of $r$. The trap. **(A)**, **(B)** no.
+- **(B) 1** forgets the factors with r and sin θ. This is the main trap.
+- **(A) 0** would leave no radial part.
+- **(D) 3** has no base.
+
+You can also know it by heart: this is the field of a small bar magnet (a **dipole**). At the pole (θ = 0) it is twice as strong as at the side (θ = 90°) at the same distance. The magnetic field of the earth is just so: 60 µT at the poles and 30 µT at the equator.
 
 ```remember
-**This is the little magnet (dipole):** at the pole twice as strong as at the equator. Just like the Earth.
+Dipole: **2 cos θ** and **sin θ**, falling with 1/r³.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -113050,19 +117363,31 @@ connected in series with each phase of the rotor winding is __________ (rounded 
 ', '**Answer: (A) 0.28.**
 
 ### The idea
-Peak torque at start: the rotor resistance (seen from the stator) must be as large as **all the rest**: stator resistance and both reactances. Then carry the added part over to the rotor side.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+Here the stator resistance is **not** neglected. For the peak at the start ($s_m = 1$) the whole rotor resistance, seen from the stator, must equal the root.
 
 ### This question, step by step
-1. $\sqrt{3^2+4^2} = 5\ \Omega$
-2. To add: $5-2.5 = 2.5$
-3. ÷ 3²: 0.28 Ω. Option **(A)**.
+1. $\sqrt{R_s^2 + (X_s + X_r'')^2} = \sqrt{3^2 + 4^2} = 5$ Ω.
+2. We have 2.5 Ω. Missing: $5 - 2.5 = 2.5$ Ω, **seen from the stator**.
+3. The real resistor is on the rotor side. Resistances are changed with the **square** of the turns ratio: $\dfrac{2.5}{3^2} = $ **0.28 Ω**, option **(A)** (official range 0.26 to 0.29).
 
 ### Why not the others
-- **(C) 2.5** on the stator side. The great trap.
-- **(B)** divided by 3. **(D)** the whole.
+- **(C) 2.50** is still on the stator side. This is the main trap.
+- **(B) 0.83** divides by 3 only once.
+- **(D) 5.00** is the total.
+- With $R_s$ neglected one would get $4 - 2.5 = 1.5$ and 0.17. This is not offered.
+
+Which way does the ratio go? The stator has three times as many turns, so it has the higher voltage and the higher impedance. On the rotor side all ohms are smaller, by the factor 9.
+
+The numbers 3, 4, 5 were chosen kindly.
 
 ```remember
-**Impedance goes with the turns ratio squared.**
+Three steps: root, **subtract** what is there, divide by **ratio²**.
 ```
 ', 'READY', 'NAT', 0.26, 0.29, 2, 'OFFICIAL_KEY', 'gate2024-q54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113075,19 +117400,31 @@ connected in series with each phase of the rotor winding is __________ (rounded 
 ', solution_md = '**Answer: (A) 0.28.**
 
 ### The idea
-Peak torque at start: the rotor resistance (seen from the stator) must be as large as **all the rest**: stator resistance and both reactances. Then carry the added part over to the rotor side.
+The torque of an induction motor has a peak. It lies at that slip where the resistance of the rotor circuit equals the rest of the impedance. With a larger rotor resistance the peak moves to a larger slip, but it does **not** become higher.
+
+```formula
+slip at maximum torque: $\displaystyle s_m = \frac{R_2}{\sqrt{R_1^2 + (X_1 + X_2)^2}}\ \ \left(\approx\frac{R_2}{X_2}\right)$
+```
+
+Here the stator resistance is **not** neglected. For the peak at the start ($s_m = 1$) the whole rotor resistance, seen from the stator, must equal the root.
 
 ### This question, step by step
-1. $\sqrt{3^2+4^2} = 5\ \Omega$
-2. To add: $5-2.5 = 2.5$
-3. ÷ 3²: 0.28 Ω. Option **(A)**.
+1. $\sqrt{R_s^2 + (X_s + X_r'')^2} = \sqrt{3^2 + 4^2} = 5$ Ω.
+2. We have 2.5 Ω. Missing: $5 - 2.5 = 2.5$ Ω, **seen from the stator**.
+3. The real resistor is on the rotor side. Resistances are changed with the **square** of the turns ratio: $\dfrac{2.5}{3^2} = $ **0.28 Ω**, option **(A)** (official range 0.26 to 0.29).
 
 ### Why not the others
-- **(C) 2.5** on the stator side. The great trap.
-- **(B)** divided by 3. **(D)** the whole.
+- **(C) 2.50** is still on the stator side. This is the main trap.
+- **(B) 0.83** divides by 3 only once.
+- **(D) 5.00** is the total.
+- With $R_s$ neglected one would get $4 - 2.5 = 1.5$ and 0.17. This is not offered.
+
+Which way does the ratio go? The stator has three times as many turns, so it has the higher voltage and the higher impedance. On the rotor side all ohms are smaller, by the factor 9.
+
+The numbers 3, 4, 5 were chosen kindly.
 
 ```remember
-**Impedance goes with the turns ratio squared.**
+Three steps: root, **subtract** what is there, divide by **ratio²**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.26, nat_max = 0.29, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -113183,18 +117520,27 @@ _______ times $P_{max}$ (rounded off to 2 decimal places).
 ', '**Answer: (A) 0.11.**
 
 ### The idea
-At the critical angle both areas are equal. The braking one can be worked out: from 90° to the last possible angle.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+The area during the fault cannot be calculated, since its curve is not given. But at the **critical** clearing angle both areas are equal. So calculate the other one, after the fault.
 
 ### This question, step by step
-1. Last angle: $\dfrac{\sin\delta}{\sqrt2} = 0.5$: 135°
-2. Area: $\dfrac{1}{\sqrt2}(\cos90°-\cos135°)-0.5\cdot\dfrac\pi4 = 0.5-0.393 = 0.107$. Option **(A)**.
+1. Where does the braking end? $\dfrac{1}{\sqrt2}\sin\delta = 0.5$, so $\sin\delta = 0.707$. The second solution: $180^\circ - 45^\circ = 135^\circ$.
+2. Braking area from 90° to 135° (in parts of $P_{max}$): $\displaystyle\int\dfrac{\sin\delta}{\sqrt2}d\delta = \dfrac{1}{\sqrt2}(\cos90^\circ - \cos135^\circ) = 0.5$.
+3. Minus the work of the turbine: $0.5\times\dfrac\pi4 = 0.393$.
+4. $0.5 - 0.393 = 0.107 \approx $ **0.11**, option **(A)** (official range 0.10 to 0.12).
 
 ### Why not the others
-- **(C) 0.50** forgets the turbine part. The great trap.
-- **(D)** adds. **(B)** double.
+- **(C) 0.50** forgets the work of the turbine. This is the main trap.
+- **(D) 0.89** adds instead of subtracting.
+- **(B) 0.21** is twice the right value.
+
+"The accelerating area" is asked, but we calculated the decelerating one. The word "critical" allows this.
+
+Always sketch the three curves: before, during, after the fault, and the straight line of the turbine. Then the limits are seen at once.
 
 ```remember
-**The curve during the fault is unknown: so go by the other area.**
+Critical: **both areas equal**. Calculate the one whose curve you know.
 ```
 ', 'READY', 'NAT', 0.1, 0.12, 3, 'OFFICIAL_KEY', 'gate2024-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113206,18 +117552,27 @@ _______ times $P_{max}$ (rounded off to 2 decimal places).
 ', solution_md = '**Answer: (A) 0.11.**
 
 ### The idea
-At the critical angle both areas are equal. The braking one can be worked out: from 90° to the last possible angle.
+The rotor is like a ball that rolls. While $P_m > P_e$ it gains speed (**accelerating area**). While $P_e > P_m$ it is braked (**decelerating area**). It turns round where both areas are equal. If there is not enough area for braking, it falls out of step.
+
+The area during the fault cannot be calculated, since its curve is not given. But at the **critical** clearing angle both areas are equal. So calculate the other one, after the fault.
 
 ### This question, step by step
-1. Last angle: $\dfrac{\sin\delta}{\sqrt2} = 0.5$: 135°
-2. Area: $\dfrac{1}{\sqrt2}(\cos90°-\cos135°)-0.5\cdot\dfrac\pi4 = 0.5-0.393 = 0.107$. Option **(A)**.
+1. Where does the braking end? $\dfrac{1}{\sqrt2}\sin\delta = 0.5$, so $\sin\delta = 0.707$. The second solution: $180^\circ - 45^\circ = 135^\circ$.
+2. Braking area from 90° to 135° (in parts of $P_{max}$): $\displaystyle\int\dfrac{\sin\delta}{\sqrt2}d\delta = \dfrac{1}{\sqrt2}(\cos90^\circ - \cos135^\circ) = 0.5$.
+3. Minus the work of the turbine: $0.5\times\dfrac\pi4 = 0.393$.
+4. $0.5 - 0.393 = 0.107 \approx $ **0.11**, option **(A)** (official range 0.10 to 0.12).
 
 ### Why not the others
-- **(C) 0.50** forgets the turbine part. The great trap.
-- **(D)** adds. **(B)** double.
+- **(C) 0.50** forgets the work of the turbine. This is the main trap.
+- **(D) 0.89** adds instead of subtracting.
+- **(B) 0.21** is twice the right value.
+
+"The accelerating area" is asked, but we calculated the decelerating one. The word "critical" allows this.
+
+Always sketch the three curves: before, during, after the fault, and the straight line of the turbine. Then the limits are seen at once.
 
 ```remember
-**The curve during the fault is unknown: so go by the other area.**
+Critical: **both areas equal**. Calculate the one whose curve you know.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.1, nat_max = 0.12, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -113560,18 +117915,24 @@ Margin 50°: the whole phase must be −130° where the whole gain is 1. The int
 ', '**Answer: (B) 1.67.**
 
 ### The idea
-D₁ holds the node at 3 V. The resistor to ground wants 3 mA. D₂ brings a part; D₁ gives the rest.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
 ### This question, step by step
-1. Left: 5 V behind 0.5 kΩ, then 1 kΩ: $\dfrac{5-3}{1.5} = 1.33$ mA
-2. $3-1.33 = 1.67$ mA. Option **(B)**.
+1. Guess: both diodes are closed. Then the right point is at 3 V.
+2. From it 1 kΩ goes to ground: 3 mA.
+3. Left side: the divider of 10 V with two 1 kΩ is like a source of 5 V with 0.5 kΩ.
+4. Through $D_2$ comes $\dfrac{5 - 3}{0.5 + 1} = 1.33$ mA. Positive, so $D_2$ is really closed ✓.
+5. $D_1$ gives the rest: $3 - 1.33 = $ **1.67 mA**. Positive ✓. Option **(B)** (official range 1.64 to 1.70).
 
 ### Why not the others
-- **(C) 3** without D₂. **(D)** added. The great traps.
-- **(A)** forgets the divider''s own 0.5 kΩ.
+- **(A) 1.00** forgets the 0.5 kΩ of the divider: $3 - 2 = 1$. This is the main trap. A divider that is loaded no longer gives 5 V.
+- **(C) 3.00** thinks that $D_2$ is open.
+- **(D) 4.33** adds instead of subtracting.
+
+What would happen without $D_1$? The right point would be at $\dfrac{5}{2.5}\times1 = 2$ V. This is less than 3 V. So $D_1$ must close ✓. This test at the beginning saves the guessing.
 
 ```remember
-**Positive answers in both diodes ✓.**
+Loaded divider: replace it by **half the voltage and half the resistor** (Thevenin).
 ```
 ', 'READY', 'NAT', 1.64, 1.7, 2, 'OFFICIAL_KEY', 'gate2024-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -113581,18 +117942,24 @@ D₁ holds the node at 3 V. The resistor to ground wants 3 mA. D₂ brings a par
 ', solution_md = '**Answer: (B) 1.67.**
 
 ### The idea
-D₁ holds the node at 3 V. The resistor to ground wants 3 mA. D₂ brings a part; D₁ gives the rest.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
 ### This question, step by step
-1. Left: 5 V behind 0.5 kΩ, then 1 kΩ: $\dfrac{5-3}{1.5} = 1.33$ mA
-2. $3-1.33 = 1.67$ mA. Option **(B)**.
+1. Guess: both diodes are closed. Then the right point is at 3 V.
+2. From it 1 kΩ goes to ground: 3 mA.
+3. Left side: the divider of 10 V with two 1 kΩ is like a source of 5 V with 0.5 kΩ.
+4. Through $D_2$ comes $\dfrac{5 - 3}{0.5 + 1} = 1.33$ mA. Positive, so $D_2$ is really closed ✓.
+5. $D_1$ gives the rest: $3 - 1.33 = $ **1.67 mA**. Positive ✓. Option **(B)** (official range 1.64 to 1.70).
 
 ### Why not the others
-- **(C) 3** without D₂. **(D)** added. The great traps.
-- **(A)** forgets the divider''s own 0.5 kΩ.
+- **(A) 1.00** forgets the 0.5 kΩ of the divider: $3 - 2 = 1$. This is the main trap. A divider that is loaded no longer gives 5 V.
+- **(C) 3.00** thinks that $D_2$ is open.
+- **(D) 4.33** adds instead of subtracting.
+
+What would happen without $D_1$? The right point would be at $\dfrac{5}{2.5}\times1 = 2$ V. This is less than 3 V. So $D_1$ must close ✓. This test at the beginning saves the guessing.
 
 ```remember
-**Positive answers in both diodes ✓.**
+Loaded divider: replace it by **half the voltage and half the resistor** (Thevenin).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.64, nat_max = 1.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -115971,17 +120338,32 @@ Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off 
 ', '**Answer: (D) 200.**
 
 ### The idea
-$h(0)$ is the area under $H$, divided by $2\pi$. A box: width × height.
+At ω = 0 the factor $e^{-j\omega t}$ is 1. So the Fourier transform there is simply the **area** under the signal. In the other direction, the signal at t = 0 is the area under the transform, divided by 2π.
 
-### This question
-Width $400\pi$, height 1: $\dfrac{400\pi}{2\pi} = 200$. Option **(D)**.
+```formula
+$$X(0) = \int x(t)\,dt,\qquad x(0) = \frac{1}{2\pi}\int X(\omega)\,d\omega$$
+```
+
+So $h(0)$ needs no sine and no limit. It is only the area of a rectangle.
+
+### This question, step by step
+1. The window goes from −200π to 200π: width **400π**. Height 1. Area 400π.
+2. $h(0) = \dfrac{400\pi}{2\pi} = $ **200**, option **(D)**.
+
+### Check
+With the full formula: $h(t) = \dfrac{\sin200\pi t}{\pi t}$. For very small t: $\dfrac{200\pi t}{\pi t} = 200$ ✓.
 
 ### Why not the others
-- **(B) 100** takes only one side. The great trap.
-- **(C) 400** divides by π. **(A)** no.
+- **(B) 100** takes only the positive half, from 0 to 200π. This is the main trap. The absolute value $|\omega|$ means both sides.
+- **(C) 400** forgets the ½ of 2π.
+- **(A) 50** has lost a factor of four.
+
+In hertz it is even simpler: the band is from −100 to 100 Hz, so 200 Hz wide. And $h(0)$ = area over the frequency in Hz = 200. The 2π disappears.
+
+The wider the band, the higher and narrower the impulse response. In the limit of an infinite band it becomes the impulse itself.
 
 ```remember
-**In hertz: from −100 to 100: 200.** No 2π needed. $h = \dfrac{\sin200\pi t}{\pi t}$.
+h(0) = **two-sided bandwidth in Hz** (gain 1).
 ```
 ', 'READY', 'NAT', 200, 200, 1, 'OFFICIAL_KEY', 'gate2025-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -115993,17 +120375,32 @@ Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off 
 ', solution_md = '**Answer: (D) 200.**
 
 ### The idea
-$h(0)$ is the area under $H$, divided by $2\pi$. A box: width × height.
+At ω = 0 the factor $e^{-j\omega t}$ is 1. So the Fourier transform there is simply the **area** under the signal. In the other direction, the signal at t = 0 is the area under the transform, divided by 2π.
 
-### This question
-Width $400\pi$, height 1: $\dfrac{400\pi}{2\pi} = 200$. Option **(D)**.
+```formula
+$$X(0) = \int x(t)\,dt,\qquad x(0) = \frac{1}{2\pi}\int X(\omega)\,d\omega$$
+```
+
+So $h(0)$ needs no sine and no limit. It is only the area of a rectangle.
+
+### This question, step by step
+1. The window goes from −200π to 200π: width **400π**. Height 1. Area 400π.
+2. $h(0) = \dfrac{400\pi}{2\pi} = $ **200**, option **(D)**.
+
+### Check
+With the full formula: $h(t) = \dfrac{\sin200\pi t}{\pi t}$. For very small t: $\dfrac{200\pi t}{\pi t} = 200$ ✓.
 
 ### Why not the others
-- **(B) 100** takes only one side. The great trap.
-- **(C) 400** divides by π. **(A)** no.
+- **(B) 100** takes only the positive half, from 0 to 200π. This is the main trap. The absolute value $|\omega|$ means both sides.
+- **(C) 400** forgets the ½ of 2π.
+- **(A) 50** has lost a factor of four.
+
+In hertz it is even simpler: the band is from −100 to 100 Hz, so 200 Hz wide. And $h(0)$ = area over the frequency in Hz = 200. The 2π disappears.
+
+The wider the band, the higher and narrower the impulse response. In the limit of an infinite band it becomes the impulse itself.
 
 ```remember
-**In hertz: from −100 to 100: 200.** No 2π needed. $h = \dfrac{\sin200\pi t}{\pi t}$.
+h(0) = **two-sided bandwidth in Hz** (gain 1).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 200, nat_max = 200, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -118022,18 +122419,36 @@ Which of the following is the correct option for Boolean logical expression of t
 ', '**Answer: (D) OUT = $\overline{AB}\,C$, P = 7.5 mW.**
 
 ### The idea
-OUT falls when any way to ground is closed: A and B together, or the third switch, which is driven by $\bar C$.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
+
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+The question has two parts: the logic and the greatest power. The power is only drawn when a resistor has a closed way to ground.
 
 ### This question, step by step
-1. OUT = $\overline{AB+\bar C} = \overline{AB}\cdot C$
-2. Power: both branches closed for A = B = C = 1: $\dfrac{25}{5}+\dfrac{25}{10} = 7.5$ mW. Option **(D)**.
+**Logic**
+
+1. Transistor C with 10 kΩ: an inverter. Its output $\overline C$ drives the third transistor.
+2. OUT is pulled down by A and B in series, **or** by the third one: $\text{OUT} = \overline{AB + \overline C}$.
+3. De Morgan: $\overline{AB}\cdot C$.
+
+**Power**
+
+4. Branch with 5 kΩ: $\dfrac{25}{5} = 5$ mW when OUT = 0.
+5. Branch with 10 kΩ: $\dfrac{25}{10} = 2.5$ mW when C = 1.
+6. Both at once? A = B = C = 1: yes. So **7.5 mW**.
+7. Option **(D)**.
 
 ### Why not the others
-- **(A)** the right logic, but only 5 mW. The great trap.
-- **(B)**, **(C)** wrong logic.
+- **(A)** has the **same logic**, only written in another way. This is the main trap. But 5 mW is not the maximum. One must look for a case in which both branches conduct.
+- **(B)** has A + B, that is, A and B in parallel.
+- **(C)** has the right power but a wrong logic.
+
+V² by kilo-ohm gives milliwatt. So no powers of ten are needed.
 
 ```remember
-**V²/R with kΩ gives mW.**
+Greatest power: look for the input where **all** branches conduct.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2026-q46', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -118045,18 +122460,36 @@ Which of the following is the correct option for Boolean logical expression of t
 ', solution_md = '**Answer: (D) OUT = $\overline{AB}\,C$, P = 7.5 mW.**
 
 ### The idea
-OUT falls when any way to ground is closed: A and B together, or the third switch, which is driven by $\bar C$.
+Think of each transistor as a switch between the output and ground. The resistor at the top pulls the output up to 1. A closed switch pulls it down to 0.
+
+- Two switches **in parallel**: either one is enough. The output is 0 if A **or** B: NOR.
+- Two **in series**: both are needed. The output is 0 if A **and** B: NAND.
+
+The question has two parts: the logic and the greatest power. The power is only drawn when a resistor has a closed way to ground.
 
 ### This question, step by step
-1. OUT = $\overline{AB+\bar C} = \overline{AB}\cdot C$
-2. Power: both branches closed for A = B = C = 1: $\dfrac{25}{5}+\dfrac{25}{10} = 7.5$ mW. Option **(D)**.
+**Logic**
+
+1. Transistor C with 10 kΩ: an inverter. Its output $\overline C$ drives the third transistor.
+2. OUT is pulled down by A and B in series, **or** by the third one: $\text{OUT} = \overline{AB + \overline C}$.
+3. De Morgan: $\overline{AB}\cdot C$.
+
+**Power**
+
+4. Branch with 5 kΩ: $\dfrac{25}{5} = 5$ mW when OUT = 0.
+5. Branch with 10 kΩ: $\dfrac{25}{10} = 2.5$ mW when C = 1.
+6. Both at once? A = B = C = 1: yes. So **7.5 mW**.
+7. Option **(D)**.
 
 ### Why not the others
-- **(A)** the right logic, but only 5 mW. The great trap.
-- **(B)**, **(C)** wrong logic.
+- **(A)** has the **same logic**, only written in another way. This is the main trap. But 5 mW is not the maximum. One must look for a case in which both branches conduct.
+- **(B)** has A + B, that is, A and B in parallel.
+- **(C)** has the right power but a wrong logic.
+
+V² by kilo-ohm gives milliwatt. So no powers of ten are needed.
 
 ```remember
-**V²/R with kΩ gives mW.**
+Greatest power: look for the input where **all** branches conduct.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -118720,18 +123153,25 @@ Neglecting rotational losses, the actual per phase rotor winding resistance is _
 ', '**Answer: (A) 0.09.**
 
 ### The idea
-Same torque: $\dfrac Rs$ stays. Four times the slip needs four times the resistance.
+In the equivalent circuit the rotor resistance and the slip appear only together, as $\dfrac{R_2}{s}$. If the supply and the torque are the same, this ratio must be the same. So more resistance simply means more slip, in the same proportion.
 
 ### This question, step by step
-1. Slips: $\dfrac{24}{1500} = 0.016$, $\dfrac{96}{1500} = 0.064$: fourfold
-2. $R+0.27 = 4R$: $R = 0.09$. Option **(A)**.
+1. Without: $1500 - 1476 = 24$ rpm behind.
+2. With 0.27 Ω: $1500 - 1404 = 96$ rpm behind. **Four times** as much.
+3. So the resistance is also four times: $R_2 + 0.27 = 4R_2$.
+4. $3R_2 = 0.27$, $R_2 = $ **0.09 Ω**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.36** the whole after adding. The great trap.
-- **(B)** 0.27 ÷ 4. **(D)** no.
+- **(C) 0.36** is the total with the additional resistor. This is the main trap.
+- **(B) 0.07** is $\dfrac{0.27}{4}$: one forgets that the own resistance is also there.
+- **(D) 0.25** has no base.
+
+This is the old way to control the speed of a slip-ring motor. It is simple, but the additional slip power is burnt in the resistor. At 1404 rpm the slip is 6.4%, so 6.4% of the air-gap power are lost instead of 1.6%. For half the speed it would be 50%!
+
+The formula is exact, also for large slips, since both reactances stay the same.
 
 ```remember
-**Resistance ∝ slip at constant torque.** Voltage, power and reactance are not needed.
+Constant torque: **R₂/s = constant**. Work with the ratio of the rpm.
 ```
 ', 'READY', 'NAT', 0.09, 0.09, 2, 'OFFICIAL_KEY', 'gate2026-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -118743,18 +123183,25 @@ Neglecting rotational losses, the actual per phase rotor winding resistance is _
 ', solution_md = '**Answer: (A) 0.09.**
 
 ### The idea
-Same torque: $\dfrac Rs$ stays. Four times the slip needs four times the resistance.
+In the equivalent circuit the rotor resistance and the slip appear only together, as $\dfrac{R_2}{s}$. If the supply and the torque are the same, this ratio must be the same. So more resistance simply means more slip, in the same proportion.
 
 ### This question, step by step
-1. Slips: $\dfrac{24}{1500} = 0.016$, $\dfrac{96}{1500} = 0.064$: fourfold
-2. $R+0.27 = 4R$: $R = 0.09$. Option **(A)**.
+1. Without: $1500 - 1476 = 24$ rpm behind.
+2. With 0.27 Ω: $1500 - 1404 = 96$ rpm behind. **Four times** as much.
+3. So the resistance is also four times: $R_2 + 0.27 = 4R_2$.
+4. $3R_2 = 0.27$, $R_2 = $ **0.09 Ω**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.36** the whole after adding. The great trap.
-- **(B)** 0.27 ÷ 4. **(D)** no.
+- **(C) 0.36** is the total with the additional resistor. This is the main trap.
+- **(B) 0.07** is $\dfrac{0.27}{4}$: one forgets that the own resistance is also there.
+- **(D) 0.25** has no base.
+
+This is the old way to control the speed of a slip-ring motor. It is simple, but the additional slip power is burnt in the resistor. At 1404 rpm the slip is 6.4%, so 6.4% of the air-gap power are lost instead of 1.6%. For half the speed it would be 50%!
+
+The formula is exact, also for large slips, since both reactances stay the same.
 
 ```remember
-**Resistance ∝ slip at constant torque.** Voltage, power and reactance are not needed.
+Constant torque: **R₂/s = constant**. Work with the ratio of the rpm.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.09, nat_max = 0.09, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

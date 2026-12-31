@@ -19774,16 +19774,28 @@ Sense check: the average is $np = 1$ bad bulb. So 0, 1 and 2 are common: 0.35, 0
 ', '**Answer: (A) 1.**
 
 ### The idea
-Gradient, then its part along the arrow (length 1!).
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+### This question, step by step
+1. Derivatives: by x: $y^2 + 2zx$, by y: $2xy + z^2$, by z: $2yz + x^2$.
+2. At (2, −1, 1): $1 + 4 = 5$, $-4 + 1 = -3$, $-2 + 4 = 2$.
+3. Length of the direction: $\sqrt{1 + 4 + 4} = 3$.
+4. Dot product: $\dfrac{5\times1 - 3\times2 + 2\times2}{3} = \dfrac33 = $ **1**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is 3 (not divided by the length), not listed.
+- 3 would be the result without dividing by the length. This is the usual main trap. It is not offered here.
+- **(B)**, **(C)**, **(D)** lie near 1. They come from small slips, or from another length such as $\sqrt{10}$: $\dfrac{3}{3.16} = 0.95$.
+
+Watch: each term of the function contains **two** letters. So it appears in two of the derivatives. $zx^2$ gives $2zx$ by x and $x^2$ by z. Most mistakes happen here.
+
+The number means: if you go one tiny step in the direction p, the function rises by as much as the step is long. The greatest possible rise would be $\sqrt{25 + 9 + 4} = 6.2$.
 
 ```remember
-**(1, 2, 2): length 3.**
+Gradient, insert the point, then **unit** vector.
 ```
 
 *Official key: A.*
@@ -19793,16 +19805,28 @@ $\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.**
 
 ### The idea
-Gradient, then its part along the arrow (length 1!).
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+### This question, step by step
+1. Derivatives: by x: $y^2 + 2zx$, by y: $2xy + z^2$, by z: $2yz + x^2$.
+2. At (2, −1, 1): $1 + 4 = 5$, $-4 + 1 = -3$, $-2 + 4 = 2$.
+3. Length of the direction: $\sqrt{1 + 4 + 4} = 3$.
+4. Dot product: $\dfrac{5\times1 - 3\times2 + 2\times2}{3} = \dfrac33 = $ **1**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is 3 (not divided by the length), not listed.
+- 3 would be the result without dividing by the length. This is the usual main trap. It is not offered here.
+- **(B)**, **(C)**, **(D)** lie near 1. They come from small slips, or from another length such as $\sqrt{10}$: $\dfrac{3}{3.16} = 0.95$.
+
+Watch: each term of the function contains **two** letters. So it appears in two of the derivatives. $zx^2$ gives $2zx$ by x and $x^2$ by z. Most mistakes happen here.
+
+The number means: if you go one tiny step in the direction p, the function rises by as much as the step is long. The greatest possible rise would be $\sqrt{25 + 9 + 4} = 6.2$.
 
 ```remember
-**(1, 2, 2): length 3.**
+Gradient, insert the point, then **unit** vector.
 ```
 
 *Official key: A.*
@@ -19834,17 +19858,33 @@ $\nabla = (5,-3,2)$; $\dfrac{5-6+4}{3} = 1$. Option **(A)**.
 ', '**Answer: (B) $20\hat\imath + 7\hat\jmath + 12\hat k$.**
 
 ### The idea
-Steepest way up: the gradient.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$8+12 = 20$; $7$; $6xz = 12$. Option **(B)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+The question asks for the direction of the fastest increase. That is the gradient itself.
+
+### This question, step by step
+1. By x: $8x + 7y + 3z^2$. At (1, 0, 2): $8 + 0 + 12 = 20$.
+2. By y: $7x = 7$.
+3. By z: $6xz = 12$.
+4. $20\hat\imath + 7\hat\jmath + 12\hat k$, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets z. The great trap.
-- **(C)** y = 0, but the slope is 7x. **(D)** no.
+- **(C)** has no y part. This is the main trap: y = 0 at the point, so the term $7xy$ seems to be zero. The term **is** zero there, but its slope in the y direction is not. A road can be at sea level and still go up.
+- **(A)** forgets the z part.
+- **(D)** forgets both.
+
+So: first derive, then insert the point. Never the other way round.
+
+And the direction of the fastest **decrease**? Just the opposite arrow, $-20, -7, -12$. A computer that learns uses this: it goes step by step against the gradient, downhill (gradient descent).
+
+A direction in which nothing changes stands at a right angle to the gradient, for example $(7, -20, 0)$.
 
 ```remember
-**First differentiate, then put in the point.**
+Fastest rise = **∇f**. Derive first, insert later.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19852,17 +19892,33 @@ $8+12 = 20$; $7$; $6xz = 12$. Option **(B)**.
 ', solution_md = '**Answer: (B) $20\hat\imath + 7\hat\jmath + 12\hat k$.**
 
 ### The idea
-Steepest way up: the gradient.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$8+12 = 20$; $7$; $6xz = 12$. Option **(B)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+The question asks for the direction of the fastest increase. That is the gradient itself.
+
+### This question, step by step
+1. By x: $8x + 7y + 3z^2$. At (1, 0, 2): $8 + 0 + 12 = 20$.
+2. By y: $7x = 7$.
+3. By z: $6xz = 12$.
+4. $20\hat\imath + 7\hat\jmath + 12\hat k$, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets z. The great trap.
-- **(C)** y = 0, but the slope is 7x. **(D)** no.
+- **(C)** has no y part. This is the main trap: y = 0 at the point, so the term $7xy$ seems to be zero. The term **is** zero there, but its slope in the y direction is not. A road can be at sea level and still go up.
+- **(A)** forgets the z part.
+- **(D)** forgets both.
+
+So: first derive, then insert the point. Never the other way round.
+
+And the direction of the fastest **decrease**? Just the opposite arrow, $-20, -7, -12$. A computer that learns uses this: it goes step by step against the gradient, downhill (gradient descent).
+
+A direction in which nothing changes stands at a right angle to the gradient, for example $(7, -20, 0)$.
 
 ```remember
-**First differentiate, then put in the point.**
+Fastest rise = **∇f**. Derive first, insert later.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19896,17 +19952,32 @@ The magnitude of the maximum rate of change of the function at the point $(1, 1)
 ', '**Answer: (A) 10.**
 
 ### The idea
-Greatest rate = length of the gradient.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$2+3+1 = 6$; $4+3+1 = 8$; $\sqrt{36+64} = 10$. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+"Magnitude of the maximum rate of change" is the **length** of the gradient.
+
+### This question, step by step
+1. By $x_1$: $2x_1 + 3 + x_2$. At (1, 1): $2 + 3 + 1 = 6$.
+2. By $x_2$: $4x_2 + 3 + x_1$. At (1, 1): $4 + 3 + 1 = 8$.
+3. Length: $\sqrt{36 + 64} = \sqrt{100} = $ **10**, option **(A)**.
 
 ### Why not the others
-- **(B) 14** added. **(D) 100** no root. The great traps.
-- **(C)** no.
+- **(B) 14** adds 6 and 8. This is the main trap. The two directions stand at right angles, so use Pythagoras.
+- **(D) 100** forgets the root.
+- **(C) 7** is their average.
+
+The product $x_1x_2$ appears in both derivatives. This is easily forgotten: then one would get 5 and 7, and $\sqrt{74} = 8.6$.
+
+6, 8, 10 is the triangle 3, 4, 5 doubled. If such numbers appear in the exam, you are most probably right.
+
+Picture: a slope that rises by 6 to the east and by 8 to the north. If you go straight uphill, it rises by 10.
 
 ```remember
-**6-8-10.**
+Greatest rate = $\sqrt{\text{sum of the squares}}$ of the derivatives.
 ```
 ', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19918,17 +19989,32 @@ The magnitude of the maximum rate of change of the function at the point $(1, 1)
 ', solution_md = '**Answer: (A) 10.**
 
 ### The idea
-Greatest rate = length of the gradient.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$2+3+1 = 6$; $4+3+1 = 8$; $\sqrt{36+64} = 10$. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+"Magnitude of the maximum rate of change" is the **length** of the gradient.
+
+### This question, step by step
+1. By $x_1$: $2x_1 + 3 + x_2$. At (1, 1): $2 + 3 + 1 = 6$.
+2. By $x_2$: $4x_2 + 3 + x_1$. At (1, 1): $4 + 3 + 1 = 8$.
+3. Length: $\sqrt{36 + 64} = \sqrt{100} = $ **10**, option **(A)**.
 
 ### Why not the others
-- **(B) 14** added. **(D) 100** no root. The great traps.
-- **(C)** no.
+- **(B) 14** adds 6 and 8. This is the main trap. The two directions stand at right angles, so use Pythagoras.
+- **(D) 100** forgets the root.
+- **(C) 7** is their average.
+
+The product $x_1x_2$ appears in both derivatives. This is easily forgotten: then one would get 5 and 7, and $\sqrt{74} = 8.6$.
+
+6, 8, 10 is the triangle 3, 4, 5 doubled. If such numbers appear in the exam, you are most probably right.
+
+Picture: a slope that rises by 6 to the east and by 8 to the north. If you go straight uphill, it rises by 10.
 
 ```remember
-**6-8-10.**
+Greatest rate = $\sqrt{\text{sum of the squares}}$ of the derivatives.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19958,17 +20044,29 @@ $2+3+1 = 6$; $4+3+1 = 8$; $\sqrt{36+64} = 10$. Option **(A)**.
 ', '**Answer: (C) 7.**
 
 ### The idea
-Logs of products: split them first.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$5\ln x+3\ln y+4\ln z$: $(5,3,4)$; $\dfrac{10+3+8}{3} = 7$. Option **(C)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+First make the function simpler. A logarithm of a product is a **sum** of logarithms.
+
+### This question, step by step
+1. $2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
+2. Gradient: $\left(\dfrac5x, \dfrac3y, \dfrac4z\right)$. At (1, 1, 1): $(5, 3, 4)$.
+3. Length of u: $\sqrt{4 + 1 + 4} = 3$.
+4. $\dfrac{5\times2 + 3\times1 + 4\times2}{3} = \dfrac{21}{3} = $ **7**, option **(C)**.
 
 ### Why not the others
-- **(D) 21** not divided by 3. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 21** forgets to divide by 3. This is the main trap.
+- **(B)** $\dfrac{7}{5\sqrt2}$ divides also by the length of the gradient, $\sqrt{50}$. That would be the cosine of the angle between the two: 0.99.
+- **(A) 0** is the value of the function itself, since $\ln1 = 0$. The value says nothing about the slope.
+
+The cosine 0.99 shows: u points nearly in the direction of the gradient. So 7 is almost the greatest possible rate, $\sqrt{50} = 7.07$. A good check ✓: the result can never be larger than this.
 
 ```remember
-**At 1 the slope of ln is 1.**
+Split the logs first. Result ≤ **|∇f|** always.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19976,17 +20074,29 @@ $5\ln x+3\ln y+4\ln z$: $(5,3,4)$; $\dfrac{10+3+8}{3} = 7$. Option **(C)**.
 ', solution_md = '**Answer: (C) 7.**
 
 ### The idea
-Logs of products: split them first.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$5\ln x+3\ln y+4\ln z$: $(5,3,4)$; $\dfrac{10+3+8}{3} = 7$. Option **(C)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+First make the function simpler. A logarithm of a product is a **sum** of logarithms.
+
+### This question, step by step
+1. $2\ln x + 2\ln y + \ln y + \ln z + 3\ln x + 3\ln z = 5\ln x + 3\ln y + 4\ln z$.
+2. Gradient: $\left(\dfrac5x, \dfrac3y, \dfrac4z\right)$. At (1, 1, 1): $(5, 3, 4)$.
+3. Length of u: $\sqrt{4 + 1 + 4} = 3$.
+4. $\dfrac{5\times2 + 3\times1 + 4\times2}{3} = \dfrac{21}{3} = $ **7**, option **(C)**.
 
 ### Why not the others
-- **(D) 21** not divided by 3. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 21** forgets to divide by 3. This is the main trap.
+- **(B)** $\dfrac{7}{5\sqrt2}$ divides also by the length of the gradient, $\sqrt{50}$. That would be the cosine of the angle between the two: 0.99.
+- **(A) 0** is the value of the function itself, since $\ln1 = 0$. The value says nothing about the slope.
+
+The cosine 0.99 shows: u points nearly in the direction of the gradient. So 7 is almost the greatest possible rate, $\sqrt{50} = 7.07$. A good check ✓: the result can never be larger than this.
 
 ```remember
-**At 1 the slope of ln is 1.**
+Split the logs first. Result ≤ **|∇f|** always.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20020,17 +20130,30 @@ at the origin in the direction of the point $(1, 2)$ is __________ (round off to
 ', '**Answer: (A) 0.**
 
 ### The idea
-Gradient at 0: (1, 0). Direction: (1, 2), length √5.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$\dfrac{1}{\sqrt5} = 0.45$: rounded 0. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+"In the direction of the point (1, 2)", seen from the origin: the arrow (1, 2).
+
+### This question, step by step
+1. Gradient: $(2x + 1,\ 2y)$. At the origin: $(1, 0)$.
+2. Length of the arrow: $\sqrt{1 + 4} = \sqrt5 = 2.236$.
+3. Rate: $\dfrac{1\times1 + 0\times2}{2.236} = 0.447$.
+4. Rounded to the nearest integer: **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** not divided. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1** forgets to divide by the length. This is the main trap. It is just rounded to an integer already, so it looks good.
+- **(C) 2** and **(D) 3** use the gradient at the point (1, 2). But the question asks "**at** the origin".
+
+A strange answer, zero, though the function does rise. It comes only from the rounding. In the exam many will have doubted here. Trust the calculation and follow the instruction: "nearest integer".
+
+What is the direction with the greatest rate at the origin? Along x, with 1. In the direction (1, 2), at 63° to it, only $\cos63^\circ = 0.447$ of it remains ✓.
 
 ```remember
-**The rounding asked for makes it 0, not the maths.**
+"At" gives the **point**, "towards" gives the **direction**.
 ```
 ', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-2025-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20042,17 +20165,30 @@ at the origin in the direction of the point $(1, 2)$ is __________ (round off to
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Gradient at 0: (1, 0). Direction: (1, 2), length √5.
+The **gradient** ∇f is an arrow that points where f rises fastest. Its length is this fastest rate. In any other direction the rise is smaller. It is the part of the arrow in this direction: the dot product with the **unit** vector.
 
-### This question
-$\dfrac{1}{\sqrt5} = 0.45$: rounded 0. Option **(A)**.
+```formula
+$$\text{rate in direction } \vec u = \nabla f\cdot\frac{\vec u}{|\vec u|}$$
+```
+
+"In the direction of the point (1, 2)", seen from the origin: the arrow (1, 2).
+
+### This question, step by step
+1. Gradient: $(2x + 1,\ 2y)$. At the origin: $(1, 0)$.
+2. Length of the arrow: $\sqrt{1 + 4} = \sqrt5 = 2.236$.
+3. Rate: $\dfrac{1\times1 + 0\times2}{2.236} = 0.447$.
+4. Rounded to the nearest integer: **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 1** not divided. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 1** forgets to divide by the length. This is the main trap. It is just rounded to an integer already, so it looks good.
+- **(C) 2** and **(D) 3** use the gradient at the point (1, 2). But the question asks "**at** the origin".
+
+A strange answer, zero, though the function does rise. It comes only from the rounding. In the exam many will have doubted here. Trust the calculation and follow the instruction: "nearest integer".
+
+What is the direction with the greatest rate at the origin? Along x, with 1. In the direction (1, 2), at 63° to it, only $\cos63^\circ = 0.447$ of it remains ✓.
 
 ```remember
-**The rounding asked for makes it 0, not the maths.**
+"At" gives the **point**, "towards" gives the **direction**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20086,17 +20222,32 @@ is
 ', '**Answer: (A) $2z\cos z^2$.**
 
 ### The idea
-Each part by its own letter only. Then look what cancels.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-x part: $-\cos xy+xy\sin xy$. y part: $\cos xy-xy\sin xy$. Together 0. z part is left. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+### This question, step by step
+1. First component by x: $-(x\cos xy + y)$. Product rule: $-\cos xy + xy\sin xy$.
+2. Second by y: $y\cos xy$: $\cos xy - xy\sin xy$.
+3. These two cancel completely.
+4. Third by z: $\sin z^2$ gives $2z\cos z^2$. The $x^2 + y^2$ contain no z: 0.
+5. Sum: **2z cos z²**, option **(A)**.
 
 ### Why not the others
-- **(B)** a rest that does not cancel. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** has a remaining $\sin xy$: a slip in the product rule. This is the main trap.
+- **(C)** derives $\sin z^2$ as $-\cos z$, forgetting the chain rule.
+- **(D)** "none of these" tempts you when the calculation looks ugly.
+
+The first two components look terrible, but they are built so that they cancel. If in the exam such long terms disappear, it is a sign that you are right.
+
+Before deriving, cross out everything that does not contain the own letter: $-y$ in the first component, $x^2 + y^2$ in the third. This saves time.
+
+Chain rule for $\sin z^2$: outside cosine, inside $2z$.
 
 ```remember
-**x² + y² in the z part: no z, no share.**
+Own letter only. Ugly terms usually **cancel**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20108,17 +20259,32 @@ is
 ', solution_md = '**Answer: (A) $2z\cos z^2$.**
 
 ### The idea
-Each part by its own letter only. Then look what cancels.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-x part: $-\cos xy+xy\sin xy$. y part: $\cos xy-xy\sin xy$. Together 0. z part is left. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+### This question, step by step
+1. First component by x: $-(x\cos xy + y)$. Product rule: $-\cos xy + xy\sin xy$.
+2. Second by y: $y\cos xy$: $\cos xy - xy\sin xy$.
+3. These two cancel completely.
+4. Third by z: $\sin z^2$ gives $2z\cos z^2$. The $x^2 + y^2$ contain no z: 0.
+5. Sum: **2z cos z²**, option **(A)**.
 
 ### Why not the others
-- **(B)** a rest that does not cancel. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** has a remaining $\sin xy$: a slip in the product rule. This is the main trap.
+- **(C)** derives $\sin z^2$ as $-\cos z$, forgetting the chain rule.
+- **(D)** "none of these" tempts you when the calculation looks ugly.
+
+The first two components look terrible, but they are built so that they cancel. If in the exam such long terms disappear, it is a sign that you are right.
+
+Before deriving, cross out everything that does not contain the own letter: $-y$ in the first component, $x^2 + y^2$ in the third. This saves time.
+
+Chain rule for $\sin z^2$: outside cosine, inside $2z$.
 
 ```remember
-**x² + y² in the z part: no z, no share.**
+Own letter only. Ugly terms usually **cancel**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20149,17 +20315,30 @@ x part: $-\cos xy+xy\sin xy$. y part: $\cos xy-xy\sin xy$. Together 0. z part is
 ', '**Answer: (A) 3.**
 
 ### The idea
-Divergence is a number: 1 + 1 + 1.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+The field $\vec r$ is simply $(x, y, z)$: at each point an arrow that points away from the origin and is as long as the distance.
+
+### This question, step by step
+1. $\dfrac{\partial x}{\partial x} = 1$, $\dfrac{\partial y}{\partial y} = 1$, $\dfrac{\partial z}{\partial z} = 1$.
+2. Sum: **3**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(D)** vectors: the great trap.
-- **(B)** no.
+- **(C)** and **(D)** are vectors. A divergence is a number. They fall at once. (D) is the main trap for those who know the 3 but add the arrows.
+- **(B)** $\dfrac1r$ is wrong. Something with $\frac1r$ appears for the **unit** vector: $\nabla\cdot\hat r = \dfrac2r$.
+
+The 3 is simply the number of dimensions. In the plane it would be 2.
+
+You can check it with a sphere. The flux out of a sphere with the radius R: field R times surface $4\pi R^2$, so $4\pi R^3$. Divided by the volume $\frac43\pi R^3$: 3 ✓. This is the divergence theorem.
+
+Learn these three together: $\nabla\cdot\vec r = 3$, $\nabla\times\vec r = 0$, $\nabla r = \hat r$.
 
 ```remember
-**div r = 3, curl r = 0.**
+Divergence: a **number**. For $\vec r$: 3.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20167,17 +20346,30 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) 3.**
 
 ### The idea
-Divergence is a number: 1 + 1 + 1.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+The field $\vec r$ is simply $(x, y, z)$: at each point an arrow that points away from the origin and is as long as the distance.
+
+### This question, step by step
+1. $\dfrac{\partial x}{\partial x} = 1$, $\dfrac{\partial y}{\partial y} = 1$, $\dfrac{\partial z}{\partial z} = 1$.
+2. Sum: **3**, option **(A)**.
 
 ### Why not the others
-- **(C)**, **(D)** vectors: the great trap.
-- **(B)** no.
+- **(C)** and **(D)** are vectors. A divergence is a number. They fall at once. (D) is the main trap for those who know the 3 but add the arrows.
+- **(B)** $\dfrac1r$ is wrong. Something with $\frac1r$ appears for the **unit** vector: $\nabla\cdot\hat r = \dfrac2r$.
+
+The 3 is simply the number of dimensions. In the plane it would be 2.
+
+You can check it with a sphere. The flux out of a sphere with the radius R: field R times surface $4\pi R^2$, so $4\pi R^3$. Divided by the volume $\frac43\pi R^3$: 3 ✓. This is the divergence theorem.
+
+Learn these three together: $\nabla\cdot\vec r = 3$, $\nabla\times\vec r = 0$, $\nabla r = \hat r$.
 
 ```remember
-**div r = 3, curl r = 0.**
+Divergence: a **number**. For $\vec r$: 3.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20207,17 +20399,34 @@ Option **(A)**.
 ', '**Answer: (A) $x^2y + y^2z + z^2x$.**
 
 ### The idea
-Product rule: $\nabla\cdot(f\mathbf v) = f\,\nabla\cdot\mathbf v+\mathbf v\cdot\nabla f$.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0. So all is left. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+For a product of a number field f and a vector field v there is a product rule, just as in one dimension:
+
+```formula
+$$\nabla\cdot(f\vec v) = f\,(\nabla\cdot\vec v) + \vec v\cdot\nabla f$$
+```
+
+### This question, step by step
+1. Divergence of $\vec v = (y, z, x)$: y by x is 0, z by y is 0, x by z is 0. Together **0**.
+2. So the first part vanishes.
+3. $\vec v\cdot\nabla f = \nabla\cdot(f\vec v) = $ **x²y + y²z + z²x**, option **(A)**.
 
 ### Why not the others
-- **(D)** the great trap: "0" is the other part.
-- **(B)**, **(C)** no.
+- The main trap is to look for f. It is not given and not needed. Who tries to find it loses minutes.
+- **(D) 0** is the divergence of v, a value on the way.
+- **(B)** and **(C)** look like derivatives of the given expression.
+
+If a question gives so little (f is unknown!), then there must be a rule that makes the unknown part disappear. Here it is the zero divergence.
+
+A field with zero divergence is like water: nothing is created or lost. In such a flow $\vec v\cdot\nabla f$ tells how fast a quantity f, for example temperature, is carried along.
 
 ```remember
-**First the easy part: div v.**
+First look: is **∇·v = 0**? Then the rest is given.
 ```
 
 *Official key: A.*
@@ -20227,17 +20436,34 @@ $\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0
 ', solution_md = '**Answer: (A) $x^2y + y^2z + z^2x$.**
 
 ### The idea
-Product rule: $\nabla\cdot(f\mathbf v) = f\,\nabla\cdot\mathbf v+\mathbf v\cdot\nabla f$.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0. So all is left. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+For a product of a number field f and a vector field v there is a product rule, just as in one dimension:
+
+```formula
+$$\nabla\cdot(f\vec v) = f\,(\nabla\cdot\vec v) + \vec v\cdot\nabla f$$
+```
+
+### This question, step by step
+1. Divergence of $\vec v = (y, z, x)$: y by x is 0, z by y is 0, x by z is 0. Together **0**.
+2. So the first part vanishes.
+3. $\vec v\cdot\nabla f = \nabla\cdot(f\vec v) = $ **x²y + y²z + z²x**, option **(A)**.
 
 ### Why not the others
-- **(D)** the great trap: "0" is the other part.
-- **(B)**, **(C)** no.
+- The main trap is to look for f. It is not given and not needed. Who tries to find it loses minutes.
+- **(D) 0** is the divergence of v, a value on the way.
+- **(B)** and **(C)** look like derivatives of the given expression.
+
+If a question gives so little (f is unknown!), then there must be a rule that makes the unknown part disappear. Here it is the zero divergence.
+
+A field with zero divergence is like water: nothing is created or lost. In such a flow $\vec v\cdot\nabla f$ tells how fast a quantity f, for example temperature, is carried along.
 
 ```remember
-**First the easy part: div v.**
+First look: is **∇·v = 0**? Then the rest is given.
 ```
 
 *Official key: A.*
@@ -20269,17 +20495,37 @@ $\mathbf v = (y, z, x)$: each part does not contain its own letter: divergence 0
 ', '**Answer: (A) 45.**
 
 ### The idea
-Product rule: two parts.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$u\cdot9 = 27$; $\mathbf A\cdot\nabla u = 4+6+8 = 18$. Together 45. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+One can multiply out. But the product rule is quicker:
+
+```formula
+$$\nabla\cdot(u\vec A) = u\,(\nabla\cdot\vec A) + \vec A\cdot\nabla u$$
+```
+
+### This question, step by step
+At (1, 1, 1):
+
+1. $u = 3$. $\nabla\cdot\vec A = 2 + 3 + 4 = 9$. Product: 27.
+2. $\nabla u = (2, 2, 2)$, $\vec A = (2, 3, 4)$. Dot product: $4 + 6 + 8 = 18$.
+3. $27 + 18 = $ **45**, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** one part only. The great trap.
-- **(D)** no.
+- **(B) 27** forgets that u also changes. This is the main trap.
+- **(C) 18** is only the second part.
+- **(D) 9** is the divergence of A alone.
+
+So three options are pieces of the way. When you find your result among the options, ask whether it is really the end.
+
+### Check
+Multiplied out, only the x part: $(x^2 + y^2 + z^2)\,2x$ by x: $6x^2 + 2y^2 + 2z^2 = 10$. In the same way y: $3(x^2 + 3y^2 + z^2) = 15$, z: $4(\ldots) = 20$. Sum 45 ✓.
 
 ```remember
-**u·div A + A·grad u.**
+Product rule: **two** parts. Do not stop after the first.
 ```
 
 *Official key: 45.*
@@ -20289,17 +20535,37 @@ $u\cdot9 = 27$; $\mathbf A\cdot\nabla u = 4+6+8 = 18$. Together 45. Option **(A)
 ', solution_md = '**Answer: (A) 45.**
 
 ### The idea
-Product rule: two parts.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$u\cdot9 = 27$; $\mathbf A\cdot\nabla u = 4+6+8 = 18$. Together 45. Option **(A)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+One can multiply out. But the product rule is quicker:
+
+```formula
+$$\nabla\cdot(u\vec A) = u\,(\nabla\cdot\vec A) + \vec A\cdot\nabla u$$
+```
+
+### This question, step by step
+At (1, 1, 1):
+
+1. $u = 3$. $\nabla\cdot\vec A = 2 + 3 + 4 = 9$. Product: 27.
+2. $\nabla u = (2, 2, 2)$, $\vec A = (2, 3, 4)$. Dot product: $4 + 6 + 8 = 18$.
+3. $27 + 18 = $ **45**, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** one part only. The great trap.
-- **(D)** no.
+- **(B) 27** forgets that u also changes. This is the main trap.
+- **(C) 18** is only the second part.
+- **(D) 9** is the divergence of A alone.
+
+So three options are pieces of the way. When you find your result among the options, ask whether it is really the end.
+
+### Check
+Multiplied out, only the x part: $(x^2 + y^2 + z^2)\,2x$ by x: $6x^2 + 2y^2 + 2z^2 = 10$. In the same way y: $3(x^2 + 3y^2 + z^2) = 15$, z: $4(\ldots) = 20$. Sum 45 ✓.
 
 ```remember
-**u·div A + A·grad u.**
+Product rule: **two** parts. Do not stop after the first.
 ```
 
 *Official key: 45.*
@@ -20395,17 +20661,27 @@ A printed answer list gives (A). But the value in the centre is 0, so the integr
 ', '**Answer: (B) 0.**
 
 ### The idea
-On the x axis y = 0. Only the x part counts: $y^2x$.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-0. Option **(B)**.
+On the x-axis everything becomes simple: $y = 0$, $z = 0$, and only dx is there.
+
+### This question, step by step
+1. $d\vec l = dx\,\hat a_x$. So only the x component counts.
+2. $F_x = y^2x = 0$, because y = 0.
+3. The integral is **0**, option **(B)**.
 
 ### Why not the others
-- **(A) −2.33** takes $-x^2$, but this points along z. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 2.33** and **(A) −2.33** take the z component, $-x^2$: $\displaystyle\int_1^2x^2dx = \dfrac73$. This is the main trap. The field is not zero on the axis. But this part stands at a right angle to the way. It does no work.
+- **(D) 7** forgets also the $\frac13$.
+
+A picture: you walk along a road and a strong wind blows from the side. It neither helps nor hinders you on the way.
+
+So always two steps: which components point along the way? And what are their values on the way? Everything else may be ignored, no matter how complicated it looks.
+
+A whole question that needs no calculation: 10 seconds.
 
 ```remember
-**First: which part lies along the path?**
+Only the component **along** the path counts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20413,17 +20689,27 @@ On the x axis y = 0. Only the x part counts: $y^2x$.
 ', solution_md = '**Answer: (B) 0.**
 
 ### The idea
-On the x axis y = 0. Only the x part counts: $y^2x$.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-0. Option **(B)**.
+On the x-axis everything becomes simple: $y = 0$, $z = 0$, and only dx is there.
+
+### This question, step by step
+1. $d\vec l = dx\,\hat a_x$. So only the x component counts.
+2. $F_x = y^2x = 0$, because y = 0.
+3. The integral is **0**, option **(B)**.
 
 ### Why not the others
-- **(A) −2.33** takes $-x^2$, but this points along z. The great trap.
-- **(C)**, **(D)** no.
+- **(C) 2.33** and **(A) −2.33** take the z component, $-x^2$: $\displaystyle\int_1^2x^2dx = \dfrac73$. This is the main trap. The field is not zero on the axis. But this part stands at a right angle to the way. It does no work.
+- **(D) 7** forgets also the $\frac13$.
+
+A picture: you walk along a road and a strong wind blows from the side. It neither helps nor hinders you on the way.
+
+So always two steps: which components point along the way? And what are their values on the way? Everything else may be ignored, no matter how complicated it looks.
+
+A whole question that needs no calculation: 10 seconds.
 
 ```remember
-**First: which part lies along the path?**
+Only the component **along** the path counts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20453,17 +20739,24 @@ On the x axis y = 0. Only the x part counts: $y^2x$.
 ', '**Answer: (D) 0.**
 
 ### The idea
-On the line y = 2 − x. Then $dy = -dx$.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$x(x+y) = 2x$, $y(x+y) = 2y$: $\int_0^2(2x-2y)dx = \int(4x-4) = 0$. Option **(D)**.
+### This question, step by step
+1. The line from (0, 2) to (2, 0): $y = 2 - x$. So $dy = -dx$. x runs from 0 to 2.
+2. $(x^2 + xy)\,dx + (y^2 + xy)(-dx) = (x^2 - y^2)\,dx$. The $xy$ cancels.
+3. $x^2 - (2 - x)^2 = 4x - 4$.
+4. $\displaystyle\int_0^2(4x - 4)\,dx = 8 - 8 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(C) 8** forgets the minus of dy. The great trap.
-- **(A)**, **(B)** halves.
+- **(B) 4** and **(C) 8** come from forgetting that $dy = -dx$. This is the main trap. With a plus sign one adds what should cancel.
+- **(A) −8** is only the second part.
+
+Could one have seen it? Yes: the field is symmetric in x and y. The line is also symmetric. On the first half of the way y is larger and pushes back, on the second half x is larger and pushes forward. Both are equal.
+
+Is it zero for every way? No. Test: $\dfrac{\partial F_y}{\partial x} = y$ and $\dfrac{\partial F_x}{\partial y} = x$. Not equal. So this field has no potential, and another way between the same points would give another value.
 
 ```remember
-**On the line x + y = 2: put it in first.**
+Straight line: y through x, and do not forget **dy = slope · dx**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20471,17 +20764,24 @@ $x(x+y) = 2x$, $y(x+y) = 2y$: $\int_0^2(2x-2y)dx = \int(4x-4) = 0$. Option **(D)
 ', solution_md = '**Answer: (D) 0.**
 
 ### The idea
-On the line y = 2 − x. Then $dy = -dx$.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$x(x+y) = 2x$, $y(x+y) = 2y$: $\int_0^2(2x-2y)dx = \int(4x-4) = 0$. Option **(D)**.
+### This question, step by step
+1. The line from (0, 2) to (2, 0): $y = 2 - x$. So $dy = -dx$. x runs from 0 to 2.
+2. $(x^2 + xy)\,dx + (y^2 + xy)(-dx) = (x^2 - y^2)\,dx$. The $xy$ cancels.
+3. $x^2 - (2 - x)^2 = 4x - 4$.
+4. $\displaystyle\int_0^2(4x - 4)\,dx = 8 - 8 = $ **0**, option **(D)**.
 
 ### Why not the others
-- **(C) 8** forgets the minus of dy. The great trap.
-- **(A)**, **(B)** halves.
+- **(B) 4** and **(C) 8** come from forgetting that $dy = -dx$. This is the main trap. With a plus sign one adds what should cancel.
+- **(A) −8** is only the second part.
+
+Could one have seen it? Yes: the field is symmetric in x and y. The line is also symmetric. On the first half of the way y is larger and pushes back, on the second half x is larger and pushes forward. Both are equal.
+
+Is it zero for every way? No. Test: $\dfrac{\partial F_y}{\partial x} = y$ and $\dfrac{\partial F_x}{\partial y} = x$. Not equal. So this field has no potential, and another way between the same points would give another value.
 
 ```remember
-**On the line x + y = 2: put it in first.**
+Straight line: y through x, and do not forget **dy = slope · dx**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20517,20 +20817,28 @@ The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the c
 ', '**Answer: (A) $-3$.**
 
 ### The idea
-Put y = x² and dy = 2x dx.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$x^2-2x^2 = -x^2$; from −1 to 2: −3. Option **(A)**.
+First the test for a potential: $\dfrac{\partial(-x)}{\partial x} = -1$, $\dfrac{\partial y}{\partial y} = 1$. Not equal. So the way matters, and we must calculate.
+
+### This question, step by step
+1. On the parabola: $y = x^2$, $dy = 2x\,dx$.
+2. $y\,dx - x\,dy = x^2dx - 2x^2dx = -x^2\,dx$.
+3. x runs from −1 to 2: $-\left[\dfrac{x^3}{3}\right]_{-1}^{2} = -\dfrac{8 - (-1)}{3} = -\dfrac93 = $ **−3**, option **(A)** (official range −3.05 to −2.95).
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3** has the wrong sign. This is the main trap: $\vec F = y\,\hat a_x - x\,\hat a_y$, the minus belongs to the second part.
+- **(C) −9** forgets the $\frac13$.
+- **(D) 0** believes in a potential.
+- If one starts at the origin, one gets −2.67. The curve begins at −1.
+
+This field turns like a wheel, clockwise around the origin. Our way goes from left to right **below**, so against this turning (seen from above the origin it runs counterclockwise). That is why the result is negative ✓.
 
 ```remember
-**The start is x = −1, not 0.**
+Both: **y** and **dy** from the curve. Limits from the picture.
 ```
 
-*Official key: −3.05 to −2.95.*
+*Official key: −3.05.*
 ', 'READY', 'NAT', -3.05, -2.95, 2, 'OFFICIAL_KEY', 'gate-2020-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\vec ax$ and $\vec ay$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by $$\vec F = \vec ax\,y - \vec ay\,x$$...'), stem_md = 'Let $\vec a_x$ and $\vec a_y$ be unit vectors along $x$ and $y$ directions, respectively. A vector function is given by
@@ -20543,20 +20851,28 @@ The line integral of the above function $\int_C \vec F\cdot d\vec l$ along the c
 ', solution_md = '**Answer: (A) $-3$.**
 
 ### The idea
-Put y = x² and dy = 2x dx.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$x^2-2x^2 = -x^2$; from −1 to 2: −3. Option **(A)**.
+First the test for a potential: $\dfrac{\partial(-x)}{\partial x} = -1$, $\dfrac{\partial y}{\partial y} = 1$. Not equal. So the way matters, and we must calculate.
+
+### This question, step by step
+1. On the parabola: $y = x^2$, $dy = 2x\,dx$.
+2. $y\,dx - x\,dy = x^2dx - 2x^2dx = -x^2\,dx$.
+3. x runs from −1 to 2: $-\left[\dfrac{x^3}{3}\right]_{-1}^{2} = -\dfrac{8 - (-1)}{3} = -\dfrac93 = $ **−3**, option **(A)** (official range −3.05 to −2.95).
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 3** has the wrong sign. This is the main trap: $\vec F = y\,\hat a_x - x\,\hat a_y$, the minus belongs to the second part.
+- **(C) −9** forgets the $\frac13$.
+- **(D) 0** believes in a potential.
+- If one starts at the origin, one gets −2.67. The curve begins at −1.
+
+This field turns like a wheel, clockwise around the origin. Our way goes from left to right **below**, so against this turning (seen from above the origin it runs counterclockwise). That is why the result is negative ✓.
 
 ```remember
-**The start is x = −1, not 0.**
+Both: **y** and **dy** from the curve. Limits from the picture.
 ```
 
-*Official key: −3.05 to −2.95.*
+*Official key: −3.05.*
 ', status = 'READY', answer_type = 'NAT', nat_min = -3.05, nat_max = -2.95, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20605,17 +20921,25 @@ $x^2-2x^2 = -x^2$; from −1 to 2: −3. Option **(A)**.
 ', '**Answer: (A) 4.42.**
 
 ### The idea
-Write all with t: field and step.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$5t^2+5t^2\cdot2t+t^3 = 5t^2+11t^3$: $\tfrac53+\tfrac{11}4 = 4.42$. Option **(A)**.
+### This question, step by step
+1. The path: $x = t$, $y = t^2$, $z = t$. So $dx = dt$, $dy = 2t\,dt$, $dz = dt$. t from 0 to 1.
+2. $F_x = 5xz = 5t^2$. $F_y = 3x^2 + 2y = 5t^2$. $F_z = x^2z = t^3$.
+3. Together: $5t^2 + 5t^2\times2t + t^3 = 5t^2 + 11t^3$.
+4. $\displaystyle\int_0^1 = \dfrac53 + \dfrac{11}{4} = 1.667 + 2.75 = $ **4.42**, option **(A)** (official range 4.40 to 4.45).
 
 ### Why not the others
-- **(B) 3.58** dy = dt. The great trap.
-- **(C)**, **(D)** one part.
+- **(B) 3.58** takes $dy = dt$ and forgets the $2t$: $\dfrac{10}{3} + \dfrac14$. This is the main trap.
+- **(C) 1.67** is only the first part.
+- **(D) 2.75** is only the second.
+
+Is there a potential? Test: $\dfrac{\partial F_y}{\partial x} = 6x$, $\dfrac{\partial F_x}{\partial y} = 0$. No. So the path matters, and that is why the question gives it exactly.
+
+Write three columns: the coordinate, its differential, the component of F. Then multiply line by line and add. In this order nothing is forgotten.
 
 ```remember
-**dy = 2t dt: do not forget the inner slope.**
+Three times: component **× derivative of the coordinate**.
 ```
 
 *Official key: 4.40 to 4.45.*
@@ -20625,17 +20949,25 @@ $5t^2+5t^2\cdot2t+t^3 = 5t^2+11t^3$: $\tfrac53+\tfrac{11}4 = 4.42$. Option **(A)
 ', solution_md = '**Answer: (A) 4.42.**
 
 ### The idea
-Write all with t: field and step.
+A line integral adds up "force times way" along a path. The plan: describe the path with one letter, put it into the field **and** into dx, dy, dz, then integrate.
 
-### This question
-$5t^2+5t^2\cdot2t+t^3 = 5t^2+11t^3$: $\tfrac53+\tfrac{11}4 = 4.42$. Option **(A)**.
+### This question, step by step
+1. The path: $x = t$, $y = t^2$, $z = t$. So $dx = dt$, $dy = 2t\,dt$, $dz = dt$. t from 0 to 1.
+2. $F_x = 5xz = 5t^2$. $F_y = 3x^2 + 2y = 5t^2$. $F_z = x^2z = t^3$.
+3. Together: $5t^2 + 5t^2\times2t + t^3 = 5t^2 + 11t^3$.
+4. $\displaystyle\int_0^1 = \dfrac53 + \dfrac{11}{4} = 1.667 + 2.75 = $ **4.42**, option **(A)** (official range 4.40 to 4.45).
 
 ### Why not the others
-- **(B) 3.58** dy = dt. The great trap.
-- **(C)**, **(D)** one part.
+- **(B) 3.58** takes $dy = dt$ and forgets the $2t$: $\dfrac{10}{3} + \dfrac14$. This is the main trap.
+- **(C) 1.67** is only the first part.
+- **(D) 2.75** is only the second.
+
+Is there a potential? Test: $\dfrac{\partial F_y}{\partial x} = 6x$, $\dfrac{\partial F_x}{\partial y} = 0$. No. So the path matters, and that is why the question gives it exactly.
+
+Write three columns: the coordinate, its differential, the component of F. Then multiply line by line and add. In this order nothing is forgotten.
 
 ```remember
-**dy = 2t dt: do not forget the inner slope.**
+Three times: component **× derivative of the coordinate**.
 ```
 
 *Official key: 4.40 to 4.45.*
@@ -20671,17 +21003,35 @@ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
 ', '**Answer: (B) 2.**
 
 ### The idea
-"A path", without saying which: so it must not matter: a potential.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-$\phi = x^2y^2+z$: $1+1 = 2$. Option **(B)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+The question says "**a** path" without telling which one. This already shows: the path cannot matter. So there must be a potential.
+
+### This question, step by step
+1. $2xy^2\,dx + 2x^2y\,dy$ is the change of $x^2y^2$. And $dz$ is the change of $z$.
+2. So $\phi = x^2y^2 + z$.
+3. End (1, 1, 1): $1 + 1 = 2$. Start: 0.
+4. The value is **2**, option **(B)**.
+
+### Check
+Along the straight line $x = y = z = t$: $2t^3 + 2t^3 + 1$, integrated from 0 to 1: $\dfrac12 + \dfrac12 + 1 = 2$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** parts counted twice: $x^2y^2$ covers both terms. The great trap.
-- **(A)** a closed path.
+- **(C) 4** and **(D) 6** put the point into the integrand: $2 + 2 + 1$, without integrating. This is the main trap.
+- **(A) 0** would be right for a closed way.
+
+How does one find φ? Take the first part and integrate it by x: $x^2y^2$. Then test whether its derivative by y fits: $2x^2y$ ✓. Then add the part with z.
+
+"Exact differential", "conservative field", "independent of the path" and "curl = 0" all mean the same.
 
 ```remember
-**Path not given → end minus start.**
+No path given → look for **φ**.
 ```
 
 *Official key: B.*
@@ -20695,17 +21045,35 @@ along a path joining the origin $(0, 0, 0)$ and the point $(1, 1, 1)$ is
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-"A path", without saying which: so it must not matter: a potential.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-$\phi = x^2y^2+z$: $1+1 = 2$. Option **(B)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+The question says "**a** path" without telling which one. This already shows: the path cannot matter. So there must be a potential.
+
+### This question, step by step
+1. $2xy^2\,dx + 2x^2y\,dy$ is the change of $x^2y^2$. And $dz$ is the change of $z$.
+2. So $\phi = x^2y^2 + z$.
+3. End (1, 1, 1): $1 + 1 = 2$. Start: 0.
+4. The value is **2**, option **(B)**.
+
+### Check
+Along the straight line $x = y = z = t$: $2t^3 + 2t^3 + 1$, integrated from 0 to 1: $\dfrac12 + \dfrac12 + 1 = 2$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** parts counted twice: $x^2y^2$ covers both terms. The great trap.
-- **(A)** a closed path.
+- **(C) 4** and **(D) 6** put the point into the integrand: $2 + 2 + 1$, without integrating. This is the main trap.
+- **(A) 0** would be right for a closed way.
+
+How does one find φ? Take the first part and integrate it by x: $x^2y^2$. Then test whether its derivative by y fits: $2x^2y$ ✓. Then add the part with z.
+
+"Exact differential", "conservative field", "independent of the path" and "curl = 0" all mean the same.
 
 ```remember
-**Path not given → end minus start.**
+No path given → look for **φ**.
 ```
 
 *Official key: B.*
@@ -20743,16 +21111,30 @@ is __________ (up to 2 decimal places).
 ', '**Answer: (A) 0.**
 
 ### The idea
-Is there a potential? $\phi = xy^2+x^2y$ ✓. Then only the ends count.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-At both ends one of x, y is 0: $0-0 = 0$. Option **(A)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+### This question, step by step
+1. Test: $\dfrac{\partial}{\partial y}(y^2 + 2xy) = 2y + 2x$. $\dfrac{\partial}{\partial x}(2xy + x^2) = 2y + 2x$. Equal: there is a potential.
+2. Find it: $\phi = xy^2 + x^2y$. By x: $y^2 + 2xy$ ✓. By y: $2xy + x^2$ ✓.
+3. Start (3, 0): 0. End (0, 3): 0.
+4. Difference: **0**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to go along the circle.
+- The main trap is the circle: one begins with $x = 3\cos\theta$ and gets a long integral with third powers. It works, but it costs five minutes.
+- **(B) 9** and **(C) 18** look like $3^2$ and $2\times3^2$, values that one guesses from the radius.
+
+$\phi = xy(x + y)$. It is zero whenever one of the coordinates is zero. So on both axes. Therefore **every** way from one axis to the other gives zero.
+
+If you see a line integral with a strange curve, always do this test first. In GATE about every second question of this kind has a potential.
 
 ```remember
-**Test: ∂P/∂y = ∂Q/∂x.**
+Cross derivatives equal → only the **ends** count.
 ```
 
 *Official key: 0.*
@@ -20768,16 +21150,30 @@ is __________ (up to 2 decimal places).
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Is there a potential? $\phi = xy^2+x^2y$ ✓. Then only the ends count.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-At both ends one of x, y is 0: $0-0 = 0$. Option **(A)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+### This question, step by step
+1. Test: $\dfrac{\partial}{\partial y}(y^2 + 2xy) = 2y + 2x$. $\dfrac{\partial}{\partial x}(2xy + x^2) = 2y + 2x$. Equal: there is a potential.
+2. Find it: $\phi = xy^2 + x^2y$. By x: $y^2 + 2xy$ ✓. By y: $2xy + x^2$ ✓.
+3. Start (3, 0): 0. End (0, 3): 0.
+4. Difference: **0**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** the great trap is to go along the circle.
+- The main trap is the circle: one begins with $x = 3\cos\theta$ and gets a long integral with third powers. It works, but it costs five minutes.
+- **(B) 9** and **(C) 18** look like $3^2$ and $2\times3^2$, values that one guesses from the radius.
+
+$\phi = xy(x + y)$. It is zero whenever one of the coordinates is zero. So on both axes. Therefore **every** way from one axis to the other gives zero.
+
+If you see a line integral with a strange curve, always do this test first. In GATE about every second question of this kind has a potential.
 
 ```remember
-**Test: ∂P/∂y = ∂Q/∂x.**
+Cross derivatives equal → only the **ends** count.
 ```
 
 *Official key: 0.*
@@ -20821,17 +21217,35 @@ At both ends one of x, y is 0: $0-0 = 0$. Option **(A)**.
 ', '**Answer: (A) 139.**
 
 ### The idea
-Integral of a gradient: end minus start. The corners do not matter.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+Here it is even said directly: grad f. So the function is known, and the way with its three pieces does not matter.
+
+### This question, step by step
+1. End (2, 6, −1): $2\times8 + 3\times36 - 4 = 16 + 108 - 4 = 120$.
+2. Start (−3, −3, 2): $2\times(-27) + 3\times9 + 8 = -54 + 27 + 8 = -19$.
+3. $120 - (-19) = $ **139**, option **(A)**.
 
 ### Why not the others
-- **(D) 101** added with the sign. The great trap.
-- **(B)**, **(C)** one end.
+- **(D) 101** is $120 - 19$. This is the main trap: minus a negative number is plus.
+- **(B) 120** takes only the end.
+- **(C) −19** takes only the start.
+
+The two corners in between, (2, −3, 2) and (2, 6, 2), are not needed.
+
+### Check
+By pieces: along x from −3 to 2: $2(8 + 27) = 70$. Along y from −3 to 6: $3(36 - 9) = 81$. Along z from 2 to −1: $4\times(-3) = -12$. Sum 139 ✓.
+
+A cube keeps the sign, a square loses it: $(-3)^3 = -27$, $(-3)^2 = 9$. Here both appear in one line, a favourite place for slips.
 
 ```remember
-**As with height: only top and bottom count.**
+grad f: **f(end) − f(start)**. Put brackets around negative numbers.
 ```
 
 *Official key: 139.*
@@ -20841,17 +21255,35 @@ End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
 ', solution_md = '**Answer: (A) 139.**
 
 ### The idea
-Integral of a gradient: end minus start. The corners do not matter.
+If the field is a **gradient** of some function φ, it is like height on a mountain. The way does not matter, only the heights of the two ends.
 
-### This question
-End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
+```formula
+$$\int_C\nabla\phi\cdot d\vec r = \phi(\text{end}) - \phi(\text{start})$$
+```
+
+Test in the plane: $\dfrac{\partial F_y}{\partial x} = \dfrac{\partial F_x}{\partial y}$.
+
+Here it is even said directly: grad f. So the function is known, and the way with its three pieces does not matter.
+
+### This question, step by step
+1. End (2, 6, −1): $2\times8 + 3\times36 - 4 = 16 + 108 - 4 = 120$.
+2. Start (−3, −3, 2): $2\times(-27) + 3\times9 + 8 = -54 + 27 + 8 = -19$.
+3. $120 - (-19) = $ **139**, option **(A)**.
 
 ### Why not the others
-- **(D) 101** added with the sign. The great trap.
-- **(B)**, **(C)** one end.
+- **(D) 101** is $120 - 19$. This is the main trap: minus a negative number is plus.
+- **(B) 120** takes only the end.
+- **(C) −19** takes only the start.
+
+The two corners in between, (2, −3, 2) and (2, 6, 2), are not needed.
+
+### Check
+By pieces: along x from −3 to 2: $2(8 + 27) = 70$. Along y from −3 to 6: $3(36 - 9) = 81$. Along z from 2 to −1: $4\times(-3) = -12$. Sum 139 ✓.
+
+A cube keeps the sign, a square loses it: $(-3)^3 = -27$, $(-3)^2 = 9$. Here both appear in one line, a favourite place for slips.
 
 ```remember
-**As with height: only top and bottom count.**
+grad f: **f(end) − f(start)**. Put brackets around negative numbers.
 ```
 
 *Official key: 139.*
@@ -20883,17 +21315,33 @@ End: $16+108-4 = 120$. Start: $-54+27+8 = -19$. 139. Option **(A)**.
 ', '**Answer: (C) 10.**
 
 ### The idea
-Divergence constant: times the volume.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$2+5+3 = 10$; volume 1. Option **(C)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+Here all three derivatives are plain numbers. So the divergence is the same at each point. Then the integral over the volume is just a multiplication.
+
+### This question, step by step
+1. $\dfrac{\partial(2x)}{\partial x} + \dfrac{\partial(5y)}{\partial y} + \dfrac{\partial(3z)}{\partial z} = 2 + 5 + 3 = 10$.
+2. The cube has the volume 1.
+3. $10\times1 = $ **10**, option **(C)**.
+
+### Check
+Through the six faces of the cube: at $x = 1$ the flow out is 2, at $x = 0$ it is 0. At $y = 1$: 5. At $z = 1$: 3. Together 10 ✓. This is the divergence theorem.
 
 ### Why not the others
-- **(D)** halved. The great trap: as if one still had to integrate x.
-- **(A)**, **(B)** a part left out.
+- **(A) 3** counts only the number of dimensions, as for $\nabla\cdot\vec r$. This is a trap for those who learnt it by heart.
+- **(D) 5** takes only the largest part, or halves the result (as if x were integrated once more).
+- **(B) 8** loses the 2.
+
+What would change with a cube of the edge 2? The volume would be 8 and the answer 80. With a sphere of radius 1: $10\times\frac43\pi = 41.9$.
+
+In electricity the divergence of E is the charge density divided by ε₀. So here the space would be filled evenly with charge.
 
 ```remember
-**The rest of the integral is just the volume.**
+Constant divergence: **× volume**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20901,17 +21349,33 @@ $2+5+3 = 10$; volume 1. Option **(C)**.
 ', solution_md = '**Answer: (C) 10.**
 
 ### The idea
-Divergence constant: times the volume.
+The **divergence** asks: does more flow out of a tiny box than into it? Derive each component only by its **own** letter, and add. The result is a plain number, no vector.
 
-### This question
-$2+5+3 = 10$; volume 1. Option **(C)**.
+```formula
+$$\nabla\cdot\vec V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z}$$
+```
+
+Here all three derivatives are plain numbers. So the divergence is the same at each point. Then the integral over the volume is just a multiplication.
+
+### This question, step by step
+1. $\dfrac{\partial(2x)}{\partial x} + \dfrac{\partial(5y)}{\partial y} + \dfrac{\partial(3z)}{\partial z} = 2 + 5 + 3 = 10$.
+2. The cube has the volume 1.
+3. $10\times1 = $ **10**, option **(C)**.
+
+### Check
+Through the six faces of the cube: at $x = 1$ the flow out is 2, at $x = 0$ it is 0. At $y = 1$: 5. At $z = 1$: 3. Together 10 ✓. This is the divergence theorem.
 
 ### Why not the others
-- **(D)** halved. The great trap: as if one still had to integrate x.
-- **(A)**, **(B)** a part left out.
+- **(A) 3** counts only the number of dimensions, as for $\nabla\cdot\vec r$. This is a trap for those who learnt it by heart.
+- **(D) 5** takes only the largest part, or halves the result (as if x were integrated once more).
+- **(B) 8** loses the 2.
+
+What would change with a cube of the edge 2? The volume would be 8 and the answer 80. With a sphere of radius 1: $10\times\frac43\pi = 41.9$.
+
+In electricity the divergence of E is the charge density divided by ε₀. So here the space would be filled evenly with charge.
 
 ```remember
-**The rest of the integral is just the volume.**
+Constant divergence: **× volume**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20941,17 +21405,34 @@ $2+5+3 = 10$; volume 1. Option **(C)**.
 ', '**Answer: (A) 0.0.**
 
 ### The idea
-Closed surface: count the sources inside. $\sin y$ does not depend on x, and so on.
+The **divergence theorem**: everything that springs up inside a closed surface must come out through it. So the flow through the surface equals the sum of all sources inside.
 
-### This question
-Divergence 0: 0. Option **(A)**.
+```formula
+$$\oiint_S\vec F\cdot d\vec s = \iiint_V\nabla\cdot\vec F\,dV$$
+```
+
+A sphere and sines and cosines: the direct way would be very hard. But first look at the divergence.
+
+### This question, step by step
+1. $\sin(y)$ by **x**: 0. It contains no x.
+2. $\cos(x)$ by **y**: 0.
+3. 5 by **z**: 0.
+4. The divergence is zero everywhere. Nothing springs up inside.
+5. So the flow through the sphere is **0.0**, option **(A)**.
 
 ### Why not the others
-- **(D) 62.8** = 5·4π: the great trap: 5 flows in below and out above.
-- **(B)**, **(C)** no.
+- **(C) 20.9** is $5\times\frac43\pi$: 5 times the volume. This is the main trap. The 5 is the field, not the divergence.
+- **(D) 62.8** is $5\times4\pi$: 5 times the surface. But the constant field goes in at the bottom and out at the top. Both cancel.
+- **(B) 5.0** is only the number.
+
+A picture: hold a ball into an even wind. As much air would flow in at the front as flows out at the back. The sum is zero.
+
+If the third part were $5z$, the divergence would be 5, and then 20.9 would be right. This one letter makes the difference. So read exactly.
+
+For a magnetic field this is always so: $\nabla\cdot\vec B = 0$, no surface has a remaining flow.
 
 ```remember
-**Each part without its own letter: divergence 0.**
+Closed surface: **first the divergence**. Constant field: flux 0.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2026-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -20959,17 +21440,34 @@ Divergence 0: 0. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.0.**
 
 ### The idea
-Closed surface: count the sources inside. $\sin y$ does not depend on x, and so on.
+The **divergence theorem**: everything that springs up inside a closed surface must come out through it. So the flow through the surface equals the sum of all sources inside.
 
-### This question
-Divergence 0: 0. Option **(A)**.
+```formula
+$$\oiint_S\vec F\cdot d\vec s = \iiint_V\nabla\cdot\vec F\,dV$$
+```
+
+A sphere and sines and cosines: the direct way would be very hard. But first look at the divergence.
+
+### This question, step by step
+1. $\sin(y)$ by **x**: 0. It contains no x.
+2. $\cos(x)$ by **y**: 0.
+3. 5 by **z**: 0.
+4. The divergence is zero everywhere. Nothing springs up inside.
+5. So the flow through the sphere is **0.0**, option **(A)**.
 
 ### Why not the others
-- **(D) 62.8** = 5·4π: the great trap: 5 flows in below and out above.
-- **(B)**, **(C)** no.
+- **(C) 20.9** is $5\times\frac43\pi$: 5 times the volume. This is the main trap. The 5 is the field, not the divergence.
+- **(D) 62.8** is $5\times4\pi$: 5 times the surface. But the constant field goes in at the bottom and out at the top. Both cancel.
+- **(B) 5.0** is only the number.
+
+A picture: hold a ball into an even wind. As much air would flow in at the front as flows out at the back. The sum is zero.
+
+If the third part were $5z$, the divergence would be 5, and then 20.9 would be right. This one letter makes the difference. So read exactly.
+
+For a magnetic field this is always so: $\nabla\cdot\vec B = 0$, no surface has a remaining flow.
 
 ```remember
-**Each part without its own letter: divergence 0.**
+Closed surface: **first the divergence**. Constant field: flux 0.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -20999,17 +21497,30 @@ Divergence 0: 0. Option **(A)**.
 ', '**Answer: (B) $-\pi$.**
 
 ### The idea
-At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
+**Green''s theorem** turns the way around an area into an integral over the area. Going counterclockwise:
 
-### This question
-−π. Option **(B)**.
+```formula
+$$\oint(P\,dx + Q\,dy) = \iint\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$$
+```
+
+### This question, step by step
+1. The circle lies at $z = 1$. So $F = y\,\mathbf i$, and $\vec F\cdot d\vec r = y\,dx$.
+2. $P = y$, $Q = 0$: $\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y} = 0 - 1 = -1$.
+3. Times the area of the circle: $-1\times\pi\times1^2 = $ **−π**, option **(B)**.
+
+### Check
+Directly: $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$. $\displaystyle\int_0^{2\pi}-\sin^2t\,dt = -\pi$ ✓.
 
 ### Why not the others
-- **(C)** the sign. The great trap.
-- **(A)**, **(D)** no.
+- **(C) +π** is for the clockwise way. This is the main trap. Or one has learnt "$\oint y\,dx$ is the area" and forgets the minus.
+- **(A) −2π** and **(D) 2π** take the length of the circle instead of its area.
+
+A picture for the sign: on the upper half y is positive, and one goes to the **left** (counterclockwise), so dx is negative. On the lower half y is negative and one goes to the right. Both products are negative ✓.
+
+If the circle were at $z = 3$, the result would be −3π.
 
 ```remember
-**∮x dy = +area, ∮y dx = −area (counterclockwise).**
+$\oint x\,dy = +$area, $\oint y\,dx = $ **−area** (counterclockwise).
 ```
 
 *Official key: B.*
@@ -21019,17 +21530,30 @@ At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
 ', solution_md = '**Answer: (B) $-\pi$.**
 
 ### The idea
-At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
+**Green''s theorem** turns the way around an area into an integral over the area. Going counterclockwise:
 
-### This question
-−π. Option **(B)**.
+```formula
+$$\oint(P\,dx + Q\,dy) = \iint\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$$
+```
+
+### This question, step by step
+1. The circle lies at $z = 1$. So $F = y\,\mathbf i$, and $\vec F\cdot d\vec r = y\,dx$.
+2. $P = y$, $Q = 0$: $\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y} = 0 - 1 = -1$.
+3. Times the area of the circle: $-1\times\pi\times1^2 = $ **−π**, option **(B)**.
+
+### Check
+Directly: $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$. $\displaystyle\int_0^{2\pi}-\sin^2t\,dt = -\pi$ ✓.
 
 ### Why not the others
-- **(C)** the sign. The great trap.
-- **(A)**, **(D)** no.
+- **(C) +π** is for the clockwise way. This is the main trap. Or one has learnt "$\oint y\,dx$ is the area" and forgets the minus.
+- **(A) −2π** and **(D) 2π** take the length of the circle instead of its area.
+
+A picture for the sign: on the upper half y is positive, and one goes to the **left** (counterclockwise), so dx is negative. On the lower half y is negative and one goes to the right. Both products are negative ✓.
+
+If the circle were at $z = 3$, the result would be −3π.
 
 ```remember
-**∮x dy = +area, ∮y dx = −area (counterclockwise).**
+$\oint x\,dy = +$area, $\oint y\,dx = $ **−area** (counterclockwise).
 ```
 
 *Official key: B.*
@@ -21061,16 +21585,33 @@ At z = 1 only $\oint y\,dx$ is left. By Green that is minus the area.
 ', '**Answer: (C) $\oint_C y\,dx$.**
 
 ### The idea
-Counterclockwise $\oint y\,dx$ gives **minus** the area.
+**Green''s theorem** turns the way around an area into an integral over the area. Going counterclockwise:
 
-### This question
-"Does **not** represent": option **(C)**.
+```formula
+$$\oint(P\,dx + Q\,dy) = \iint\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$$
+```
+
+If the bracket is equal to 1, the result is just the area. So test each expression.
+
+### This question, step by step
+1. (A) $\iint dx\,dy$: the area by definition.
+2. (B) $\oint x\,dy$: $Q = x$, bracket $1 - 0 = 1$. The area.
+3. (C) $\oint y\,dx$: $P = y$, bracket $0 - 1 = -1$. **Minus** the area.
+4. (D) $\dfrac12\oint(x\,dy - y\,dx)$: bracket $1 + 1 = 2$, halved 1. The area.
+5. So **(C)** does not represent the area.
+
+### Check
+A unit square counterclockwise: $y\,dx$ is zero below (y = 0). Above y = 1 and one goes from right to left: −1. Together −1 ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** all give the area. The great trap: missing the "not", or that a minus sign matters.
+The main trap is the word "**not**". Three options are right expressions for the area. And who only remembers "one of x dy and y dx has a minus" may take (B).
+
+What are such formulas good for? A planimeter, an old instrument, measures the area of a field on a map by just going round its border. Computers also calculate the area of a polygon in this way, from the corners alone (D).
+
+Going clockwise, all signs would turn over.
 
 ```remember
-**½∮(x dy − y dx): area of any loop.**
+Area = $\oint x\,dy = -\oint y\,dx$. Counterclockwise.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -21078,16 +21619,33 @@ Counterclockwise $\oint y\,dx$ gives **minus** the area.
 ', solution_md = '**Answer: (C) $\oint_C y\,dx$.**
 
 ### The idea
-Counterclockwise $\oint y\,dx$ gives **minus** the area.
+**Green''s theorem** turns the way around an area into an integral over the area. Going counterclockwise:
 
-### This question
-"Does **not** represent": option **(C)**.
+```formula
+$$\oint(P\,dx + Q\,dy) = \iint\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$$
+```
+
+If the bracket is equal to 1, the result is just the area. So test each expression.
+
+### This question, step by step
+1. (A) $\iint dx\,dy$: the area by definition.
+2. (B) $\oint x\,dy$: $Q = x$, bracket $1 - 0 = 1$. The area.
+3. (C) $\oint y\,dx$: $P = y$, bracket $0 - 1 = -1$. **Minus** the area.
+4. (D) $\dfrac12\oint(x\,dy - y\,dx)$: bracket $1 + 1 = 2$, halved 1. The area.
+5. So **(C)** does not represent the area.
+
+### Check
+A unit square counterclockwise: $y\,dx$ is zero below (y = 0). Above y = 1 and one goes from right to left: −1. Together −1 ✓.
 
 ### Why not the others
-**(A)**, **(B)**, **(D)** all give the area. The great trap: missing the "not", or that a minus sign matters.
+The main trap is the word "**not**". Three options are right expressions for the area. And who only remembers "one of x dy and y dx has a minus" may take (B).
+
+What are such formulas good for? A planimeter, an old instrument, measures the area of a field on a map by just going round its border. Computers also calculate the area of a polygon in this way, from the corners alone (D).
+
+Going clockwise, all signs would turn over.
 
 ```remember
-**½∮(x dy − y dx): area of any loop.**
+Area = $\oint x\,dy = -\oint y\,dx$. Counterclockwise.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21124,17 +21682,30 @@ Counterclockwise $\oint y\,dx$ gives **minus** the area.
 ', '**Answer: (B) P-4 Q-1 R-3 S-2.**
 
 ### The idea
-Look at the shapes: curl ↔ loop (Stokes); divergence ↔ closed surface; charge (Gauss); complex loop = 0 (Cauchy).
+Do not learn these by heart as formulas. Look at their **shape**: what stands on the left, what on the right?
 
-### This question
-Option **(B)**.
+| Theorem | connects |
+|---|---|
+| **Stokes** | a surface with its **edge** (curl ↔ way around) |
+| **Divergence** | a volume with its **skin** (divergence ↔ flow out) |
+| **Gauss** (electric field) | flow of D out = **charge** inside |
+| **Cauchy** | loop in the complex plane = **0** |
+
+### This question, step by step
+1. P Stokes: with curl and a closed way: 4.
+2. Q Gauss: with charge Q: 1.
+3. R Divergence: volume and surface: 3.
+4. S Cauchy: $f(z)$, zero: 2.
+5. **P-4, Q-1, R-3, S-2**: option **(B)**.
 
 ### Why not the others
-- **(C)** Gauss and divergence swapped. The great trap: here "Gauss" is the law with charge Q.
-- **(A)**, **(D)** no.
+- **(C)** exchanges Q and R. This is the main trap, since the divergence theorem is also called "Gauss''s theorem" in many books. But here both names stand in the list. The one with the charge belongs to the law of Gauss in electrostatics.
+- **(A)** and **(D)** give Stokes something without a curl. Both fall with the first pair.
+
+A quick way: S-2 is quite certain (only it has z). Then P-4. This leaves (B) and (C).
 
 ```remember
-**Stokes: edge ↔ surface. Divergence: skin ↔ body.**
+Curl → **Stokes**. Triple integral → **divergence**. Charge → **Gauss**. f(z) → Cauchy.
 ```
 
 *Official key: B.*
@@ -21151,17 +21722,30 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) P-4 Q-1 R-3 S-2.**
 
 ### The idea
-Look at the shapes: curl ↔ loop (Stokes); divergence ↔ closed surface; charge (Gauss); complex loop = 0 (Cauchy).
+Do not learn these by heart as formulas. Look at their **shape**: what stands on the left, what on the right?
 
-### This question
-Option **(B)**.
+| Theorem | connects |
+|---|---|
+| **Stokes** | a surface with its **edge** (curl ↔ way around) |
+| **Divergence** | a volume with its **skin** (divergence ↔ flow out) |
+| **Gauss** (electric field) | flow of D out = **charge** inside |
+| **Cauchy** | loop in the complex plane = **0** |
+
+### This question, step by step
+1. P Stokes: with curl and a closed way: 4.
+2. Q Gauss: with charge Q: 1.
+3. R Divergence: volume and surface: 3.
+4. S Cauchy: $f(z)$, zero: 2.
+5. **P-4, Q-1, R-3, S-2**: option **(B)**.
 
 ### Why not the others
-- **(C)** Gauss and divergence swapped. The great trap: here "Gauss" is the law with charge Q.
-- **(A)**, **(D)** no.
+- **(C)** exchanges Q and R. This is the main trap, since the divergence theorem is also called "Gauss''s theorem" in many books. But here both names stand in the list. The one with the charge belongs to the law of Gauss in electrostatics.
+- **(A)** and **(D)** give Stokes something without a curl. Both fall with the first pair.
+
+A quick way: S-2 is quite certain (only it has z). Then P-4. This leaves (B) and (C).
 
 ```remember
-**Stokes: edge ↔ surface. Divergence: skin ↔ body.**
+Curl → **Stokes**. Triple integral → **divergence**. Charge → **Gauss**. f(z) → Cauchy.
 ```
 
 *Official key: B.*

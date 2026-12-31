@@ -30287,40 +30287,66 @@ First take off the drop, **then** multiply by D. The frequency does not change t
     VALUES (subj, tid, 'THEORY', 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and...', 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and B. The converter shown is a
 
 ![A dc source V_IN; throw A goes to its + side and throw B to its − side. The pole P feeds an inductor L in series with a resistor, across which V_OUT is taken.](fig:q-gate2010-23)
-', '**Answer: (A) step-down chopper.**
+', '**Answer: (A) step-down chopper (buck converter).**
 
 ### The idea
-The switch gives either the full voltage or nothing. The coil at the **output** lets only the mean through: less than the input.
+First ask: what is the voltage at the pole P? Then: what does the coil do with it?
 
-### This question
-Buck: option **(A)**.
+### This question, step by step
+1. P at A: the pole has $V_{IN}$. P at B: the pole has 0.
+2. So the pole voltage is a row of pulses. Its average is $D\,V_{IN}$.
+3. The coil lets only the average through to the resistor (its own average voltage is zero).
+4. The output is between 0 and $V_{IN}$: **lower** than the input. A step-down chopper, **buck**: option **(A)**.
 
 ### Why not the others
-- **(C) boost**: coil at the **input**. The great trap.
-- **(B)**, **(D)** rectifiers: there is no AC.
+- **(C)** boost is the main trap. It has the same three parts. But there the coil lies on the side of the **source**, before the switch. Look where the coil is.
+- **(B)** and **(D)**: a rectifier needs ac at the input. Here is a battery.
+
+In a real circuit the switch is made of two parts: throw A is the transistor, throw B the diode that carries on the current.
+
+One switch and one coil make all three basic converters. The coil is fixed at P, and the other end of it goes to:
+
+| Coil at | Converter |
+|---|---|
+| **output** | buck |
+| **input** | boost |
+| **ground** | buck-boost |
 
 ```remember
-**Coil after the switch: down. Before it: up.**
+Coil at the **output**: down. Coil at the **input**: up.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and...'), stem_md = 'The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and B. The converter shown is a
 
 ![A dc source V_IN; throw A goes to its + side and throw B to its − side. The pole P feeds an inductor L in series with a resistor, across which V_OUT is taken.](fig:q-gate2010-23)
-', solution_md = '**Answer: (A) step-down chopper.**
+', solution_md = '**Answer: (A) step-down chopper (buck converter).**
 
 ### The idea
-The switch gives either the full voltage or nothing. The coil at the **output** lets only the mean through: less than the input.
+First ask: what is the voltage at the pole P? Then: what does the coil do with it?
 
-### This question
-Buck: option **(A)**.
+### This question, step by step
+1. P at A: the pole has $V_{IN}$. P at B: the pole has 0.
+2. So the pole voltage is a row of pulses. Its average is $D\,V_{IN}$.
+3. The coil lets only the average through to the resistor (its own average voltage is zero).
+4. The output is between 0 and $V_{IN}$: **lower** than the input. A step-down chopper, **buck**: option **(A)**.
 
 ### Why not the others
-- **(C) boost**: coil at the **input**. The great trap.
-- **(B)**, **(D)** rectifiers: there is no AC.
+- **(C)** boost is the main trap. It has the same three parts. But there the coil lies on the side of the **source**, before the switch. Look where the coil is.
+- **(B)** and **(D)**: a rectifier needs ac at the input. Here is a battery.
+
+In a real circuit the switch is made of two parts: throw A is the transistor, throw B the diode that carries on the current.
+
+One switch and one coil make all three basic converters. The coil is fixed at P, and the other end of it goes to:
+
+| Coil at | Converter |
+|---|---|
+| **output** | buck |
+| **input** | boost |
+| **ground** | buck-boost |
 
 ```remember
-**Coil after the switch: down. Before it: up.**
+Coil at the **output**: down. Coil at the **input**: up.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30520,17 +30546,32 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
 ', '**Answer: (B) 1.**
 
 ### The idea
-The capacitor sits at D × input. The battery pushes back 5 V.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The chopper gives an average voltage. Behind it lies a battery with a resistor. The battery has its own voltage and pushes back. Only the **difference** drives the charging current.
+
+### This question, step by step
+1. Voltage at the capacitor: $0.4\times20 = 8$ V.
+2. Difference to the battery: $8 - 5 = 3$ V.
+3. Current: $\dfrac{3}{3} = $ **1 A**, option **(B)**.
 
 ### Why not the others
-- **(D) 2.67** forgets the battery. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 2.67** is $\dfrac83$. This is the main trap: the battery is forgotten.
+- **(C) 1.67** is $\dfrac53$: only the battery was used.
+- **(A) 0.5** has no clear base.
+
+Is the current really continuous? The question says so: "sufficiently large".
+
+What if the duty ratio were smaller than 0.25? Then the average would be below 5 V. The battery cannot send its current back, because the diode and the switch block. So the current would become zero, and the capacitor would stay at 5 V.
+
+The same way of thinking is used for a dc motor: there the back emf takes the place of the battery.
 
 ```remember
-**First the mean voltage, then a plain DC circuit.**
+Charging current = (D·V − **battery**) ÷ R.
 ```
 ', 'READY', 'NAT', 1, 1, 1, 'OFFICIAL_KEY', 'gate-2015-s1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30540,17 +30581,32 @@ $0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-The capacitor sits at D × input. The battery pushes back 5 V.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The chopper gives an average voltage. Behind it lies a battery with a resistor. The battery has its own voltage and pushes back. Only the **difference** drives the charging current.
+
+### This question, step by step
+1. Voltage at the capacitor: $0.4\times20 = 8$ V.
+2. Difference to the battery: $8 - 5 = 3$ V.
+3. Current: $\dfrac{3}{3} = $ **1 A**, option **(B)**.
 
 ### Why not the others
-- **(D) 2.67** forgets the battery. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 2.67** is $\dfrac83$. This is the main trap: the battery is forgotten.
+- **(C) 1.67** is $\dfrac53$: only the battery was used.
+- **(A) 0.5** has no clear base.
+
+Is the current really continuous? The question says so: "sufficiently large".
+
+What if the duty ratio were smaller than 0.25? Then the average would be below 5 V. The battery cannot send its current back, because the diode and the switch block. So the current would become zero, and the capacitor would stay at 5 V.
+
+The same way of thinking is used for a dc motor: there the back emf takes the place of the battery.
 
 ```remember
-**First the mean voltage, then a plain DC circuit.**
+Charging current = (D·V − **battery**) ÷ R.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30627,17 +30683,26 @@ $0.4\cdot20 = 8$ V; $\dfrac{8-5}{3} = 1$ A. Option **(B)**.
 ', '**Answer: (B) 7.**
 
 ### The idea
-The coil passes on the mean of what stands before it. Here it is never zero: either 10 or 5 V.
+The point before the coil is connected in turns with 10 V and with 5 V. The coil and the capacitor form an average of this. (The average voltage across the coil itself is zero.)
 
-### This question
-$\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
+### This question, step by step
+1. 0.2 ms at 10 V, 0.3 ms at 5 V. Together 0.5 ms, the whole period.
+2. Average: $\dfrac{10\times0.2 + 5\times0.3}{0.5} = \dfrac{2 + 1.5}{0.5} = $ **7 V**, option **(B)**.
+
+### Check
+As a mixture: 40% of the time 10 V, 60% of the time 5 V. The result must lie between 5 and 10, a bit nearer to 5 ✓.
 
 ### Why not the others
-- **(C) 7.5** plain mean. The great trap: the times differ.
-- **(A)**, **(D)** one source alone.
+- **(C) 7.5** is the plain average of 10 and 5. This is the main trap. The times are not equal.
+- **(D) 10** and **(A) 5** take only one source.
+- With the formula of the buck, $0.4\times10 = 4$ V, one would think that the point falls to zero in between. But here always one of the two switches is on.
+
+So this circuit is a buck converter whose lower level is 5 V instead of 0. With the ratio of the times each voltage between 5 and 10 V can be set.
+
+Why the diodes in series? They prevent a current from the 10 V source into the 5 V source at the moment of switching.
 
 ```remember
-**Weigh each voltage with its time.**
+Average = sum of **voltage × time**, divided by the period.
 ```
 ', 'READY', 'NAT', 7, 7, 2, 'OFFICIAL_KEY', 'gate-2015-s1-41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30647,17 +30712,26 @@ $\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
 ', solution_md = '**Answer: (B) 7.**
 
 ### The idea
-The coil passes on the mean of what stands before it. Here it is never zero: either 10 or 5 V.
+The point before the coil is connected in turns with 10 V and with 5 V. The coil and the capacitor form an average of this. (The average voltage across the coil itself is zero.)
 
-### This question
-$\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
+### This question, step by step
+1. 0.2 ms at 10 V, 0.3 ms at 5 V. Together 0.5 ms, the whole period.
+2. Average: $\dfrac{10\times0.2 + 5\times0.3}{0.5} = \dfrac{2 + 1.5}{0.5} = $ **7 V**, option **(B)**.
+
+### Check
+As a mixture: 40% of the time 10 V, 60% of the time 5 V. The result must lie between 5 and 10, a bit nearer to 5 ✓.
 
 ### Why not the others
-- **(C) 7.5** plain mean. The great trap: the times differ.
-- **(A)**, **(D)** one source alone.
+- **(C) 7.5** is the plain average of 10 and 5. This is the main trap. The times are not equal.
+- **(D) 10** and **(A) 5** take only one source.
+- With the formula of the buck, $0.4\times10 = 4$ V, one would think that the point falls to zero in between. But here always one of the two switches is on.
+
+So this circuit is a buck converter whose lower level is 5 V instead of 0. With the ratio of the times each voltage between 5 and 10 V can be set.
+
+Why the diodes in series? They prevent a current from the 10 V source into the 5 V source at the moment of switching.
 
 ```remember
-**Weigh each voltage with its time.**
+Average = sum of **voltage × time**, divided by the period.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30748,18 +30822,34 @@ $\dfrac{10\cdot0.2+5\cdot0.3}{0.5} = 7$ V. Option **(B)**.
 ', '**Answer: (B) 12.50.**
 
 ### The idea
-From the load backwards: output, load current, share, and then only the on-time.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+Two converters work side by side and share the load. They switch at different times, so their ripples partly cancel.
 
 ### This question, step by step
-1. 50 V, 50 A; each coil 25 A
-2. The switch carries it half of the time: 12.5 A. Option **(B)**.
+1. S1 is on for 0.5 ms of 1 ms: $D = 0.5$.
+2. Output: $0.5\times100 = 50$ V. Load current: $\dfrac{50}{1} = 50$ A.
+3. Equal shares: each coil has 25 A on average.
+4. The switch carries this current only while it is on: $0.5\times25 = $ **12.50 A**, option **(B)** (official range 11.50 to 13.50).
+
+### Check
+Power: source gives $100\times(12.5 + 12.5) = 2500$ W. Load: $50\times50 = 2500$ W ✓.
 
 ### Why not the others
-- **(C) 25** the coil. The great trap.
-- **(D)** the load. **(A)** no.
+- **(C) 25.00** is the current of the coil. This is the main trap.
+- **(D) 50.00** is the whole load current.
+- **(A) 6.25** halves once too often.
+
+The diode of each converter carries the other half, also 12.5 A.
+
+Why does one build two small ones instead of one large? The ripple at the capacitor is smaller and has twice the frequency. So the capacitor can be small. In every computer the processor is fed in this way, with 4 to 16 such phases.
 
 ```remember
-**Check: 100 V · 25 A (both) = 2500 W = 50 · 50 ✓.**
+Coil → **× D** → switch. Coil → × (1 − D) → diode.
 ```
 ', 'READY', 'NAT', 11.5, 13.5, 2, 'OFFICIAL_KEY', 'gate-2018-50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30769,18 +30859,34 @@ From the load backwards: output, load current, share, and then only the on-time.
 ', solution_md = '**Answer: (B) 12.50.**
 
 ### The idea
-From the load backwards: output, load current, share, and then only the on-time.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+Two converters work side by side and share the load. They switch at different times, so their ripples partly cancel.
 
 ### This question, step by step
-1. 50 V, 50 A; each coil 25 A
-2. The switch carries it half of the time: 12.5 A. Option **(B)**.
+1. S1 is on for 0.5 ms of 1 ms: $D = 0.5$.
+2. Output: $0.5\times100 = 50$ V. Load current: $\dfrac{50}{1} = 50$ A.
+3. Equal shares: each coil has 25 A on average.
+4. The switch carries this current only while it is on: $0.5\times25 = $ **12.50 A**, option **(B)** (official range 11.50 to 13.50).
+
+### Check
+Power: source gives $100\times(12.5 + 12.5) = 2500$ W. Load: $50\times50 = 2500$ W ✓.
 
 ### Why not the others
-- **(C) 25** the coil. The great trap.
-- **(D)** the load. **(A)** no.
+- **(C) 25.00** is the current of the coil. This is the main trap.
+- **(D) 50.00** is the whole load current.
+- **(A) 6.25** halves once too often.
+
+The diode of each converter carries the other half, also 12.5 A.
+
+Why does one build two small ones instead of one large? The ripple at the capacitor is smaller and has twice the frequency. So the capacitor can be small. In every computer the processor is fed in this way, with 4 to 16 such phases.
 
 ```remember
-**Check: 100 V · 25 A (both) = 2500 W = 50 · 50 ✓.**
+Coil → **× D** → switch. Coil → × (1 − D) → diode.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 11.5, nat_max = 13.5, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30884,17 +30990,31 @@ From the load backwards: output, load current, share, and then only the on-time.
 ', '**Answer: (C) 5.8 A.**
 
 ### The idea
-The load takes the steady 5 A, the capacitor the wobble. The coil, and in the on-time the switch, carries both.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The current of the coil splits: its average goes to the load, its ripple goes to the capacitor. (A capacitor takes only changes, the load wants a steady current.)
+
+### This question, step by step
+1. Ripple in the coil = ripple in the capacitor: 1.6 A from the lowest to the highest point.
+2. Average in the coil = load current: 5 A.
+3. The peak lies half of the ripple above the average: $5 + 0.8 = $ **5.8 A**.
+4. While S is on, it carries just the coil current. So its peak is the same: option **(C)**.
 
 ### Why not the others
-- **(A) 6.6** the whole ripple. The great trap.
-- **(D)** the lowest value. **(B)** the mean.
+- **(A) 6.6** adds the whole ripple. This is the main trap. "Peak-to-peak" is from the bottom to the top. From the middle it is only half.
+- **(D) 4.2** is the lowest point.
+- **(B) 5.0** is the average.
+
+The voltage 24 V, the frequency and the duty ratio are not needed.
+
+What else can be read? The average current in the switch: it conducts half of the time, so $0.5\times5 = 2.5$ A. The diode the same. For the choice of a transistor both are important: the peak (it must stand it) and the average (heat).
 
 ```remember
-**Peak = mean + half the ripple.**
+Peak = average **+ half** of the peak-to-peak ripple.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30904,17 +31024,31 @@ $5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 5.8 A.**
 
 ### The idea
-The load takes the steady 5 A, the capacitor the wobble. The coil, and in the on-time the switch, carries both.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The current of the coil splits: its average goes to the load, its ripple goes to the capacitor. (A capacitor takes only changes, the load wants a steady current.)
+
+### This question, step by step
+1. Ripple in the coil = ripple in the capacitor: 1.6 A from the lowest to the highest point.
+2. Average in the coil = load current: 5 A.
+3. The peak lies half of the ripple above the average: $5 + 0.8 = $ **5.8 A**.
+4. While S is on, it carries just the coil current. So its peak is the same: option **(C)**.
 
 ### Why not the others
-- **(A) 6.6** the whole ripple. The great trap.
-- **(D)** the lowest value. **(B)** the mean.
+- **(A) 6.6** adds the whole ripple. This is the main trap. "Peak-to-peak" is from the bottom to the top. From the middle it is only half.
+- **(D) 4.2** is the lowest point.
+- **(B) 5.0** is the average.
+
+The voltage 24 V, the frequency and the duty ratio are not needed.
+
+What else can be read? The average current in the switch: it conducts half of the time, so $0.5\times5 = 2.5$ A. The diode the same. For the choice of a transistor both are important: the peak (it must stand it) and the average (heat).
 
 ```remember
-**Peak = mean + half the ripple.**
+Peak = average **+ half** of the peak-to-peak ripple.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30991,17 +31125,34 @@ $5+\dfrac{1.6}{2} = 5.8$ A. Option **(C)**.
 ', '**Answer: (B) 2.5.**
 
 ### The idea
-While on, the coil has input minus output. That slope × time is the ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Option **(B)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The figure shows the voltage at the diode. When S is on, the diode has the full source voltage. When S is off, it conducts and has zero. So the duty ratio can be read from it.
+
+### This question, step by step
+1. On for 0.05 ms of 0.1 ms: $D = 0.5$.
+2. Output: $0.5\times100 = 50$ V.
+3. While S is on, the coil has $100 - 50 = 50$ V.
+4. $\Delta i = \dfrac{V\,t}{L} = \dfrac{50\times0.05\ \text{ms}}{1\ \text{mH}} = $ **2.5 A**, option **(B)** (official range 2.49 to 2.51).
+
+### Check
+From the other half: the coil has −50 V for 0.05 ms. Again 2.5 A, downwards ✓. In steady running it must be equal.
 
 ### Why not the others
-- **(C) 5** with 100 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 5** puts the full 100 V across the coil. This is the main trap. The right end of the coil is at 50 V, not at zero.
+- **(D) 10** also takes the whole period.
+- **(A) 1.25** is only half of the wave (amplitude).
+
+Volts × milliseconds ÷ millihenry gives ampere. So no powers of ten are needed.
+
+For a given coil the ripple is largest just at D = 0.5. So this is the worst case, and the coil is chosen for it.
 
 ```remember
-**ms ÷ mH: the thousands cancel.**
+Voltage **across** the coil = left end − right end. Then V·t/L.
 ```
 ', 'READY', 'NAT', 2.49, 2.51, 2, 'OFFICIAL_KEY', 'gate-2014-s1-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31011,17 +31162,34 @@ $D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Opt
 ', solution_md = '**Answer: (B) 2.5.**
 
 ### The idea
-While on, the coil has input minus output. That slope × time is the ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Option **(B)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The figure shows the voltage at the diode. When S is on, the diode has the full source voltage. When S is off, it conducts and has zero. So the duty ratio can be read from it.
+
+### This question, step by step
+1. On for 0.05 ms of 0.1 ms: $D = 0.5$.
+2. Output: $0.5\times100 = 50$ V.
+3. While S is on, the coil has $100 - 50 = 50$ V.
+4. $\Delta i = \dfrac{V\,t}{L} = \dfrac{50\times0.05\ \text{ms}}{1\ \text{mH}} = $ **2.5 A**, option **(B)** (official range 2.49 to 2.51).
+
+### Check
+From the other half: the coil has −50 V for 0.05 ms. Again 2.5 A, downwards ✓. In steady running it must be equal.
 
 ### Why not the others
-- **(C) 5** with 100 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 5** puts the full 100 V across the coil. This is the main trap. The right end of the coil is at 50 V, not at zero.
+- **(D) 10** also takes the whole period.
+- **(A) 1.25** is only half of the wave (amplitude).
+
+Volts × milliseconds ÷ millihenry gives ampere. So no powers of ten are needed.
+
+For a given coil the ripple is largest just at D = 0.5. So this is the worst case, and the coil is chosen for it.
 
 ```remember
-**ms ÷ mH: the thousands cancel.**
+Voltage **across** the coil = left end − right end. Then V·t/L.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.49, nat_max = 2.51, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31109,19 +31277,33 @@ $D = 0.5$: 50 V out; $\dfrac{50\cdot0.05\ \text{ms}}{1\ \text{mH}} = 2.5$ A. Opt
 ', '**Answer: (B) 1.8.**
 
 ### The idea
-The capacitor takes just the wobble of the coil''s current. So its ripple is the coil''s ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The capacitor current is shown. It is the coil current without its average. So the ripple is the same. And the times of rising and falling show the duty ratio.
 
 ### This question, step by step
-1. Up for 30 of 50 µs: $D = 0.6$: 18 V out
-2. Coil: 12 V for 30 µs, change 0.2 A
-3. $\dfrac{12\cdot30\ \mu}{0.2} = 1.8$ mH. Option **(B)**.
+1. Rising from 0 to 30 µs, falling from 30 to 50 µs. So $D = \dfrac{30}{50} = 0.6$.
+2. Output: $0.6\times30 = 18$ V.
+3. While rising the coil has $30 - 18 = 12$ V.
+4. The current changes from −0.1 to +0.1 A: $\Delta i = 0.2$ A.
+5. $L = \dfrac{12\times30\ \mu s}{0.2} = 1800\ \mu$H = **1.8 mH**, option **(B)**.
+
+### Check
+Falling: $\dfrac{18\times20\ \mu s}{0.2} = 1.8$ mH ✓.
 
 ### Why not the others
-- **(D) 3.6** with 0.1 A. The great trap: from −0.1 to +0.1 is 0.2.
-- **(A)**, **(C)** no.
+- **(D) 3.6** reads the ripple as 0.1 A. This is the main trap. From the bottom to the top it is 0.2.
+- **(C) 2.7** takes 18 V for the rising part.
+- **(A) 1.2** takes 12 V with the falling time.
+
+The curve crosses zero at 15 and 40 µs, just in the middle of each part. That is natural: the average of the capacitor current must be zero.
 
 ```remember
-**L = V · Δt ÷ Δi.**
+Capacitor current = coil current **minus average**: same ripple, same times.
 ```
 ', 'READY', 'NAT', 1.8, 1.8, 2, 'UNVERIFIED', 'gate-2025-60', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31131,19 +31313,33 @@ The capacitor takes just the wobble of the coil''s current. So its ripple is the
 ', solution_md = '**Answer: (B) 1.8.**
 
 ### The idea
-The capacitor takes just the wobble of the coil''s current. So its ripple is the coil''s ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The capacitor current is shown. It is the coil current without its average. So the ripple is the same. And the times of rising and falling show the duty ratio.
 
 ### This question, step by step
-1. Up for 30 of 50 µs: $D = 0.6$: 18 V out
-2. Coil: 12 V for 30 µs, change 0.2 A
-3. $\dfrac{12\cdot30\ \mu}{0.2} = 1.8$ mH. Option **(B)**.
+1. Rising from 0 to 30 µs, falling from 30 to 50 µs. So $D = \dfrac{30}{50} = 0.6$.
+2. Output: $0.6\times30 = 18$ V.
+3. While rising the coil has $30 - 18 = 12$ V.
+4. The current changes from −0.1 to +0.1 A: $\Delta i = 0.2$ A.
+5. $L = \dfrac{12\times30\ \mu s}{0.2} = 1800\ \mu$H = **1.8 mH**, option **(B)**.
+
+### Check
+Falling: $\dfrac{18\times20\ \mu s}{0.2} = 1.8$ mH ✓.
 
 ### Why not the others
-- **(D) 3.6** with 0.1 A. The great trap: from −0.1 to +0.1 is 0.2.
-- **(A)**, **(C)** no.
+- **(D) 3.6** reads the ripple as 0.1 A. This is the main trap. From the bottom to the top it is 0.2.
+- **(C) 2.7** takes 18 V for the rising part.
+- **(A) 1.2** takes 12 V with the falling time.
+
+The curve crosses zero at 15 and 40 µs, just in the middle of each part. That is natural: the average of the capacitor current must be zero.
 
 ```remember
-**L = V · Δt ÷ Δi.**
+Capacitor current = coil current **minus average**: same ripple, same times.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.8, nat_max = 1.8, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31191,18 +31387,31 @@ The capacitor takes just the wobble of the coil''s current. So its ripple is the
 ', '**Answer: (B) 2500.**
 
 ### The idea
-Just continuous: the current touches zero. Then the mean is half the ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+"Just continuous" means: the lowest point of the coil current touches zero. Then the average is exactly half of the ripple. A larger R would take less current, and there would be gaps.
 
 ### This question, step by step
-1. Ripple: $\dfrac{36\cdot4\ \mu\text{s}}{5\ \text{mH}} = 28.8$ mA; mean 14.4 mA
-2. $\dfrac{36}{0.0144} = 2500\ \Omega$. Option **(B)**.
+1. Period: 10 µs. Off time: $0.4\times10 = 4$ µs.
+2. Ripple: $\dfrac{V_o\,t_{off}}{L} = \dfrac{36\times4\ \mu s}{5\ \text{mH}} = 28.8$ mA.
+3. Average = half: 14.4 mA. This is the load current.
+4. $R = \dfrac{36}{0.0144} = $ **2500 Ω**, option **(B)** (official range 2480 to 2520).
 
 ### Why not the others
-- **(A) 1250** the whole ripple. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1250** sets the load current equal to the whole ripple. This is the main trap.
+- **(D) 5000** takes a quarter instead of a half.
+- **(C) 3600** has no clear base.
+
+By formula: $R = \dfrac{2L}{(1 - D)T} = \dfrac{2\times5\ \text{mH}}{4\ \mu s} = 2500$ ✓. The voltage drops out! It is not needed.
+
+A large R means light load. So the converter works continuously for all loads **below** 2500 Ω.
 
 ```remember
-**Smaller load current than this: discontinuous.** Border: $R = \dfrac{2L}{(1-D)T}$.
+Boundary: $R = \dfrac{2L}{t_{off}}$ for the buck.
 ```
 ', 'READY', 'NAT', 2480, 2520, 2, 'OFFICIAL_KEY', 'gate-2015-s2-41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31212,18 +31421,31 @@ Just continuous: the current touches zero. Then the mean is half the ripple.
 ', solution_md = '**Answer: (B) 2500.**
 
 ### The idea
-Just continuous: the current touches zero. Then the mean is half the ripple.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
+
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+"Just continuous" means: the lowest point of the coil current touches zero. Then the average is exactly half of the ripple. A larger R would take less current, and there would be gaps.
 
 ### This question, step by step
-1. Ripple: $\dfrac{36\cdot4\ \mu\text{s}}{5\ \text{mH}} = 28.8$ mA; mean 14.4 mA
-2. $\dfrac{36}{0.0144} = 2500\ \Omega$. Option **(B)**.
+1. Period: 10 µs. Off time: $0.4\times10 = 4$ µs.
+2. Ripple: $\dfrac{V_o\,t_{off}}{L} = \dfrac{36\times4\ \mu s}{5\ \text{mH}} = 28.8$ mA.
+3. Average = half: 14.4 mA. This is the load current.
+4. $R = \dfrac{36}{0.0144} = $ **2500 Ω**, option **(B)** (official range 2480 to 2520).
 
 ### Why not the others
-- **(A) 1250** the whole ripple. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1250** sets the load current equal to the whole ripple. This is the main trap.
+- **(D) 5000** takes a quarter instead of a half.
+- **(C) 3600** has no clear base.
+
+By formula: $R = \dfrac{2L}{(1 - D)T} = \dfrac{2\times5\ \text{mH}}{4\ \mu s} = 2500$ ✓. The voltage drops out! It is not needed.
+
+A large R means light load. So the converter works continuously for all loads **below** 2500 Ω.
 
 ```remember
-**Smaller load current than this: discontinuous.** Border: $R = \dfrac{2L}{(1-D)T}$.
+Boundary: $R = \dfrac{2L}{t_{off}}$ for the buck.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2480, nat_max = 2520, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31300,17 +31522,32 @@ Just continuous: the current touches zero. Then the mean is half the ripple.
 ', '**Answer: (C) $D = 1 - \dfrac{2L}{RT}$.**
 
 ### The idea
-At the border the coil''s current just touches zero: a triangle. Its mean is half its height.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{V_o}{R} = \dfrac{V_o(1-D)T}{2L}$: $1-D = \dfrac{2L}{RT}$. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The coil current goes up and down around its average, like a wave. If the load becomes small, the lowest point of the wave just touches zero. This is the **boundary**. At this moment the average is just half of the wave height.
+
+### This question, step by step
+1. Average current = load current: $\dfrac{V_o}{R}$. (The capacitor takes no average current.)
+2. Half of the ripple: $\dfrac12\times\dfrac{V_o(1 - D)T}{L}$.
+3. Set equal, $V_o$ cancels: $\dfrac1R = \dfrac{(1 - D)T}{2L}$.
+4. $1 - D = \dfrac{2L}{RT}$, so $D = 1 - \dfrac{2L}{RT}$, option **(C)**.
 
 ### Why not the others
-- **(B)** this is 1 − D. The great trap.
-- **(A)** negative. **(D)** no.
+- **(B)** $\dfrac{2L}{RT}$ is $1 - D$. This is the main trap, one stops one step too early.
+- **(A)** contains only voltages. But the boundary must depend on the load R and the coil L.
+- **(D)** $\dfrac{RT}{L}$ has no upper limit and can be above 1.
+
+### Check
+A very large coil: $\dfrac{2L}{RT} > 1$, D would be negative. That means: with such a coil the current is always continuous, for each D ✓.
+
+(Solved by us; there is no official key for 2002.)
 
 ```remember
-**Border: mean = half the ripple.** Holds for every converter.
+Boundary: **average = half of the ripple**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-2-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31320,17 +31557,32 @@ $\dfrac{V_o}{R} = \dfrac{V_o(1-D)T}{2L}$: $1-D = \dfrac{2L}{RT}$. Option **(C)**
 ', solution_md = '**Answer: (C) $D = 1 - \dfrac{2L}{RT}$.**
 
 ### The idea
-At the border the coil''s current just touches zero: a triangle. Its mean is half its height.
+In a **buck converter** the switch connects the coil to the source for a part D of the time. The rest of the time the coil keeps the current going through the diode. The output gets the average of the pulses.
 
-### This question
-$\dfrac{V_o}{R} = \dfrac{V_o(1-D)T}{2L}$: $1-D = \dfrac{2L}{RT}$. Option **(C)**.
+```formula
+$$V_o = D\,V_s,\qquad \Delta i_L = \frac{(V_s - V_o)\,D\,T}{L} = \frac{V_o(1 - D)T}{L}$$
+```
+
+The coil current goes up and down around its average, like a wave. If the load becomes small, the lowest point of the wave just touches zero. This is the **boundary**. At this moment the average is just half of the wave height.
+
+### This question, step by step
+1. Average current = load current: $\dfrac{V_o}{R}$. (The capacitor takes no average current.)
+2. Half of the ripple: $\dfrac12\times\dfrac{V_o(1 - D)T}{L}$.
+3. Set equal, $V_o$ cancels: $\dfrac1R = \dfrac{(1 - D)T}{2L}$.
+4. $1 - D = \dfrac{2L}{RT}$, so $D = 1 - \dfrac{2L}{RT}$, option **(C)**.
 
 ### Why not the others
-- **(B)** this is 1 − D. The great trap.
-- **(A)** negative. **(D)** no.
+- **(B)** $\dfrac{2L}{RT}$ is $1 - D$. This is the main trap, one stops one step too early.
+- **(A)** contains only voltages. But the boundary must depend on the load R and the coil L.
+- **(D)** $\dfrac{RT}{L}$ has no upper limit and can be above 1.
+
+### Check
+A very large coil: $\dfrac{2L}{RT} > 1$, D would be negative. That means: with such a coil the current is always continuous, for each D ✓.
+
+(Solved by us; there is no official key for 2002.)
 
 ```remember
-**Border: mean = half the ripple.** Holds for every converter.
+Boundary: **average = half of the ripple**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31784,17 +32036,37 @@ Buck $D$. Boost $\dfrac{1}{1-D}$. Buck-boost $\dfrac{D}{1-D}$ = buck × boost.
 ', '**Answer: (B) 31.25.**
 
 ### The idea
-In a step-up chopper: output ÷ input = whole period ÷ off-time.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$T = 20\cdot\dfrac{400}{250} = 32\ \mu$s: 31.25 kHz. Option **(B)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+$1 - D$ is just the share of the **off** time. So the formula can be written directly with times:
+
+```formula
+$$\frac{V_o}{V_s} = \frac{T}{T_{off}}$$
+```
+
+### This question, step by step
+1. $\dfrac{400}{250} = 1.6$.
+2. $T = 1.6\times20 = 32$ µs.
+3. $f = \dfrac{1}{32\ \mu s} = $ **31.25 kHz**, option **(B)** (official range 31.0 to 31.5).
+
+### Check
+On time: $32 - 20 = 12$ µs. Balance: $250\times12 = 3000$ and $(400 - 250)\times20 = 3000$ ✓.
 
 ### Why not the others
-- **(C) 50** takes 20 µs as the period. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 50** takes the 20 µs for the whole period. This is the main trap.
+- **(D) 62.5** is twice the right value.
+- **(A) 12.5** has no base here.
+
+The numbers 250 and 400 give $D = 0.375$. This is a small boost. Such converters are found in solar plants: the panels give a changing voltage, and the inverter wants a constant 400 V.
+
+If the voltage of the source falls, the controller makes the on time longer. The frequency stays the same.
 
 ```remember
-**The off-time is what counts in the boost.**
+Boost: the ratio of voltages = **T ÷ off time**.
 ```
 ', 'READY', 'NAT', 31.0, 31.5, 1, 'OFFICIAL_KEY', 'gate-2014-s2-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31802,17 +32074,37 @@ $T = 20\cdot\dfrac{400}{250} = 32\ \mu$s: 31.25 kHz. Option **(B)**.
 ', solution_md = '**Answer: (B) 31.25.**
 
 ### The idea
-In a step-up chopper: output ÷ input = whole period ÷ off-time.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$T = 20\cdot\dfrac{400}{250} = 32\ \mu$s: 31.25 kHz. Option **(B)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+$1 - D$ is just the share of the **off** time. So the formula can be written directly with times:
+
+```formula
+$$\frac{V_o}{V_s} = \frac{T}{T_{off}}$$
+```
+
+### This question, step by step
+1. $\dfrac{400}{250} = 1.6$.
+2. $T = 1.6\times20 = 32$ µs.
+3. $f = \dfrac{1}{32\ \mu s} = $ **31.25 kHz**, option **(B)** (official range 31.0 to 31.5).
+
+### Check
+On time: $32 - 20 = 12$ µs. Balance: $250\times12 = 3000$ and $(400 - 250)\times20 = 3000$ ✓.
 
 ### Why not the others
-- **(C) 50** takes 20 µs as the period. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 50** takes the 20 µs for the whole period. This is the main trap.
+- **(D) 62.5** is twice the right value.
+- **(A) 12.5** has no base here.
+
+The numbers 250 and 400 give $D = 0.375$. This is a small boost. Such converters are found in solar plants: the panels give a changing voltage, and the inverter wants a constant 400 V.
+
+If the voltage of the source falls, the controller makes the on time longer. The frequency stays the same.
 
 ```remember
-**The off-time is what counts in the boost.**
+Boost: the ratio of voltages = **T ÷ off time**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 31.0, nat_max = 31.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32090,17 +32382,32 @@ Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same 
 ', '**Answer: (C) 0.75.**
 
 ### The idea
-Volt-seconds up = volt-seconds down.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+### This question, step by step
+1. Switch on: +15 V for the part D.
+2. Switch off: −45 V for the part 1 − D.
+3. $15D = 45(1 - D)$, so $60D = 45$.
+4. $D = $ **0.75**, option **(C)**.
+
+### Check
+Source: 15 V. Output: $15 + 45 = 60$ V. Boost: $\dfrac{15}{1 - 0.75} = 60$ ✓.
 
 ### Why not the others
-- **(A) 0.25** is 1 − D. The great trap.
-- **(B)** $\dfrac{15}{45}$. **(D)** no.
+- **(A) 0.25** is $\dfrac{15}{60} = 1 - D$. This is the main trap. Quick test: the small voltage must have the **long** time. +15 V belongs to the on time. So D is large.
+- **(B) 0.33** is $\dfrac{15}{45}$, the ratio of the two voltages.
+- **(D) 0.8** has no base.
+
+How do you see that +15 V is the on time? A positive voltage at the coil makes its current grow. That happens when the switch connects it to the source.
+
+The output is 4 times the input. In theory a boost can go up without limit. In practice, at about 4 to 5 times the losses in the coil resistance become too large.
 
 ```remember
-**Small voltage up → long time up.**
+Small voltage, **long** time. $D = \dfrac{45}{15 + 45}$.
 ```
 ', 'READY', 'NAT', 0.75, 0.75, 2, 'OFFICIAL_KEY', 'gate-2015-s2-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32110,17 +32417,32 @@ $15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
 ', solution_md = '**Answer: (C) 0.75.**
 
 ### The idea
-Volt-seconds up = volt-seconds down.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+### This question, step by step
+1. Switch on: +15 V for the part D.
+2. Switch off: −45 V for the part 1 − D.
+3. $15D = 45(1 - D)$, so $60D = 45$.
+4. $D = $ **0.75**, option **(C)**.
+
+### Check
+Source: 15 V. Output: $15 + 45 = 60$ V. Boost: $\dfrac{15}{1 - 0.75} = 60$ ✓.
 
 ### Why not the others
-- **(A) 0.25** is 1 − D. The great trap.
-- **(B)** $\dfrac{15}{45}$. **(D)** no.
+- **(A) 0.25** is $\dfrac{15}{60} = 1 - D$. This is the main trap. Quick test: the small voltage must have the **long** time. +15 V belongs to the on time. So D is large.
+- **(B) 0.33** is $\dfrac{15}{45}$, the ratio of the two voltages.
+- **(D) 0.8** has no base.
+
+How do you see that +15 V is the on time? A positive voltage at the coil makes its current grow. That happens when the switch connects it to the source.
+
+The output is 4 times the input. In theory a boost can go up without limit. In practice, at about 4 to 5 times the losses in the coil resistance become too large.
 
 ```remember
-**Small voltage up → long time up.**
+Small voltage, **long** time. $D = \dfrac{45}{15 + 45}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.75, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32205,17 +32527,26 @@ $15D = 45(1-D)$: $D = 0.75$. Option **(C)**.
 ', '**Answer: (A) $V_L = 0$ and $V_C = \dfrac{1}{1 - \delta}V_{dc}$.**
 
 ### The idea
-A coil in steady state has no mean voltage, whatever the circuit. The capacitor holds the output of the boost.
+Two rules for steady running, true for each converter:
 
-### This question
-Option **(A)**.
+- The average voltage across a **coil** is zero. Otherwise its current would grow without end.
+- The average current in a **capacitor** is zero. Otherwise its voltage would grow without end.
+
+### This question, step by step
+1. So $V_L = $ **0**. This leaves (A) and (C).
+2. The coil lies at the source, the switch goes to ground: a boost. The capacitor has the output voltage $\dfrac{1}{1 - \delta}V_{dc}$.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C)** $\dfrac{\delta}{1-\delta}$: the buck-boost. The great trap.
-- **(B)**, **(D)** a mean on the coil: its current would grow for ever.
+- **(C)** has the formula of the buck-**boost**. This is the main trap. Test with δ = 0: the switch is never closed. Then the source feeds the load directly through coil and diode, $V_C = V_{dc}$. (A) gives this. (C) would give 0.
+- **(B)** and **(D)** have $\dfrac\delta2V_{dc}$ for the coil. But the coil is not a resistor. It cannot have an average voltage.
+
+"Self commutating" means only: the switch can be turned off by its control (transistor, IGBT, GTO), unlike a simple thyristor.
+
+In the exam test each formula at δ = 0 and δ → 1. This takes seconds and finds most mistakes.
 
 ```remember
-**Coil: mean voltage 0. Capacitor: mean current 0.**
+Coil: **0 volt** on average. Capacitor: **0 ampere** on average.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32225,17 +32556,26 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) $V_L = 0$ and $V_C = \dfrac{1}{1 - \delta}V_{dc}$.**
 
 ### The idea
-A coil in steady state has no mean voltage, whatever the circuit. The capacitor holds the output of the boost.
+Two rules for steady running, true for each converter:
 
-### This question
-Option **(A)**.
+- The average voltage across a **coil** is zero. Otherwise its current would grow without end.
+- The average current in a **capacitor** is zero. Otherwise its voltage would grow without end.
+
+### This question, step by step
+1. So $V_L = $ **0**. This leaves (A) and (C).
+2. The coil lies at the source, the switch goes to ground: a boost. The capacitor has the output voltage $\dfrac{1}{1 - \delta}V_{dc}$.
+3. Option **(A)**.
 
 ### Why not the others
-- **(C)** $\dfrac{\delta}{1-\delta}$: the buck-boost. The great trap.
-- **(B)**, **(D)** a mean on the coil: its current would grow for ever.
+- **(C)** has the formula of the buck-**boost**. This is the main trap. Test with δ = 0: the switch is never closed. Then the source feeds the load directly through coil and diode, $V_C = V_{dc}$. (A) gives this. (C) would give 0.
+- **(B)** and **(D)** have $\dfrac\delta2V_{dc}$ for the coil. But the coil is not a resistor. It cannot have an average voltage.
+
+"Self commutating" means only: the switch can be turned off by its control (transistor, IGBT, GTO), unlike a simple thyristor.
+
+In the exam test each formula at δ = 0 and δ → 1. This takes seconds and finds most mistakes.
 
 ```remember
-**Coil: mean voltage 0. Capacitor: mean current 0.**
+Coil: **0 volt** on average. Capacitor: **0 ampere** on average.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32315,17 +32655,33 @@ The average voltage across the load and the average current through the diode wi
 ', '**Answer: (C) 40 V, 2 A.**
 
 ### The idea
-Coil at the input: step-up. The diode carries the coil''s current only while the switch is **off**.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{20}{0.5} = 40$ V; $0.5\cdot4 = 2$ A. Option **(C)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+First see which converter it is. The coil lies on the side of the source, and the switch goes to ground: a boost.
+
+### This question, step by step
+1. $V_o = \dfrac{20}{1 - 0.5} = $ **40 V**.
+2. The coil has 4 A. The diode carries it only while the switch is off, half of the time.
+3. Average: $0.5\times4 = $ **2 A**.
+4. Option **(C)**.
+
+### Check
+Power: source $20\times4 = 80$ W. Load $40\times2 = 80$ W ✓. The average diode current is the load current, because the capacitor takes no average current.
 
 ### Why not the others
-- **(A) 10 V** a buck. The great trap.
-- **(D) 8 A** divided. **(B)** no.
+- **(A)** and **(B)** have 10 V. This is the main trap: calculated as a buck.
+- **(B)** and **(D)** have 8 A: divided by 0.5 instead of multiplied. A diode cannot carry more on average than the coil.
+
+With this check by power you can find the current without thinking about the diode: twice the voltage, half the current. It is like a transformer for dc.
+
+"Large capacitor": the output voltage stays constant. "Continuous": the formula may be used.
 
 ```remember
-**80 W in = 80 W out ✓.**
+Boost: voltage up, current **down**, by the same factor.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32337,17 +32693,33 @@ The average voltage across the load and the average current through the diode wi
 ', solution_md = '**Answer: (C) 40 V, 2 A.**
 
 ### The idea
-Coil at the input: step-up. The diode carries the coil''s current only while the switch is **off**.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{20}{0.5} = 40$ V; $0.5\cdot4 = 2$ A. Option **(C)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+First see which converter it is. The coil lies on the side of the source, and the switch goes to ground: a boost.
+
+### This question, step by step
+1. $V_o = \dfrac{20}{1 - 0.5} = $ **40 V**.
+2. The coil has 4 A. The diode carries it only while the switch is off, half of the time.
+3. Average: $0.5\times4 = $ **2 A**.
+4. Option **(C)**.
+
+### Check
+Power: source $20\times4 = 80$ W. Load $40\times2 = 80$ W ✓. The average diode current is the load current, because the capacitor takes no average current.
 
 ### Why not the others
-- **(A) 10 V** a buck. The great trap.
-- **(D) 8 A** divided. **(B)** no.
+- **(A)** and **(B)** have 10 V. This is the main trap: calculated as a buck.
+- **(B)** and **(D)** have 8 A: divided by 0.5 instead of multiplied. A diode cannot carry more on average than the coil.
+
+With this check by power you can find the current without thinking about the diode: twice the voltage, half the current. It is like a transformer for dc.
+
+"Large capacitor": the output voltage stays constant. "Continuous": the formula may be used.
 
 ```remember
-**80 W in = 80 W out ✓.**
+Boost: voltage up, current **down**, by the same factor.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32427,17 +32799,34 @@ The average source current in Amps in steady-state is
 ', '**Answer: (B) 5/3.**
 
 ### The idea
-Higher voltage out, so more current in. Power is the quickest way.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{12}{0.6} = 20$ V; $\dfrac{20^2}{20} = 20$ W; $\dfrac{20}{12} = \dfrac53$ A. Option **(B)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The source lies in series with the coil. So the source current **is** the coil current. It never stops.
+
+### This question, step by step
+1. $V_o = \dfrac{12}{1 - 0.4} = 20$ V.
+2. Load current: $\dfrac{20}{20} = 1$ A.
+3. Source current: $\dfrac{1}{0.6} = $ **5/3 A**, option **(B)**.
+
+### Check
+Power: $12\times\dfrac53 = 20$ W and $20\times1 = 20$ W ✓.
 
 ### Why not the others
-- **(C) 5/2** divides by D. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 5/2** divides by D = 0.4 instead of 0.6. This is the main trap.
+- **(A) 3/2** and **(D) 15/4** have no clear base. (D) is $\frac32\times\frac52$.
+
+The fastest way is over the power. All elements are ideal, so nothing is lost: output power 20 W, divided by 12 V gives $\frac53$ A. The formula with $1 - D$ is then not needed.
+
+The frequency, the coil and the capacitor are not needed for the average. They come in the second part of this question, for the ripple.
+
+A look at the size: the current at the input must be larger than at the output, because the voltage is smaller. So values below 1 A would be wrong at once.
 
 ```remember
-**Ideal: power in = power out.**
+Ideal converter: **P in = P out**. Then divide by the voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32449,17 +32838,34 @@ The average source current in Amps in steady-state is
 ', solution_md = '**Answer: (B) 5/3.**
 
 ### The idea
-Higher voltage out, so more current in. Power is the quickest way.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$\dfrac{12}{0.6} = 20$ V; $\dfrac{20^2}{20} = 20$ W; $\dfrac{20}{12} = \dfrac53$ A. Option **(B)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The source lies in series with the coil. So the source current **is** the coil current. It never stops.
+
+### This question, step by step
+1. $V_o = \dfrac{12}{1 - 0.4} = 20$ V.
+2. Load current: $\dfrac{20}{20} = 1$ A.
+3. Source current: $\dfrac{1}{0.6} = $ **5/3 A**, option **(B)**.
+
+### Check
+Power: $12\times\dfrac53 = 20$ W and $20\times1 = 20$ W ✓.
 
 ### Why not the others
-- **(C) 5/2** divides by D. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 5/2** divides by D = 0.4 instead of 0.6. This is the main trap.
+- **(A) 3/2** and **(D) 15/4** have no clear base. (D) is $\frac32\times\frac52$.
+
+The fastest way is over the power. All elements are ideal, so nothing is lost: output power 20 W, divided by 12 V gives $\frac53$ A. The formula with $1 - D$ is then not needed.
+
+The frequency, the coil and the capacitor are not needed for the average. They come in the second part of this question, for the ripple.
+
+A look at the size: the current at the input must be larger than at the output, because the voltage is smaller. So values below 1 A would be wrong at once.
 
 ```remember
-**Ideal: power in = power out.**
+Ideal converter: **P in = P out**. Then divide by the voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32531,17 +32937,31 @@ $\dfrac{12}{0.6} = 20$ V; $\dfrac{20^2}{20} = 20$ W; $\dfrac{20}{12} = \dfrac53$
 ', '**Answer: (A) 1.60.**
 
 ### The idea
-A converter works like a DC transformer: it changes resistance by the **square** of its ratio.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The source sees a certain voltage and a certain current. The ratio of them is a resistance. A converter changes the resistance of the load, just as a transformer does, with the **square** of the ratio.
+
+### This question, step by step
+1. The source has the voltage $V_s = (1 - D)V_o$ and the current $I_s = \dfrac{I_o}{1 - D}$.
+2. $R_{in} = \dfrac{V_s}{I_s} = (1 - D)^2\,\dfrac{V_o}{I_o} = (1 - D)^2R$.
+3. $0.4^2\times10 = $ **1.60 Ω**, option **(A)** (official range 1.55 to 1.65).
+
+### Check
+With numbers: $V_o = 37.5$ V, $I_o = 3.75$ A, 140.6 W. $I_s = 9.375$ A. $\dfrac{15}{9.375} = 1.6$ ✓.
 
 ### Why not the others
-- **(B) 4** only once. The great trap.
-- **(D) 62.5** divided. **(C)** no.
+- **(B) 4.00** uses the factor only once. This is the main trap.
+- **(D) 62.50** divides instead of multiplying: $\dfrac{10}{0.16}$. But for the source a boost looks like a **heavier** load, so a smaller resistance.
+- **(C) 6.00** is $0.6\times10$.
+
+This is used in solar plants. A panel gives its full power only at a certain resistance. The controller changes D until it is found (MPPT).
 
 ```remember
-**This is how a solar charger finds the best load for its panel.**
+Seen through a boost: **R(1 − D)²**. Through a buck: R/D².
 ```
 ', 'READY', 'NAT', 1.55, 1.65, 2, 'OFFICIAL_KEY', 'gate-2021-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32551,17 +32971,31 @@ $(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.60.**
 
 ### The idea
-A converter works like a DC transformer: it changes resistance by the **square** of its ratio.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
 
-### This question
-$(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The source sees a certain voltage and a certain current. The ratio of them is a resistance. A converter changes the resistance of the load, just as a transformer does, with the **square** of the ratio.
+
+### This question, step by step
+1. The source has the voltage $V_s = (1 - D)V_o$ and the current $I_s = \dfrac{I_o}{1 - D}$.
+2. $R_{in} = \dfrac{V_s}{I_s} = (1 - D)^2\,\dfrac{V_o}{I_o} = (1 - D)^2R$.
+3. $0.4^2\times10 = $ **1.60 Ω**, option **(A)** (official range 1.55 to 1.65).
+
+### Check
+With numbers: $V_o = 37.5$ V, $I_o = 3.75$ A, 140.6 W. $I_s = 9.375$ A. $\dfrac{15}{9.375} = 1.6$ ✓.
 
 ### Why not the others
-- **(B) 4** only once. The great trap.
-- **(D) 62.5** divided. **(C)** no.
+- **(B) 4.00** uses the factor only once. This is the main trap.
+- **(D) 62.50** divides instead of multiplying: $\dfrac{10}{0.16}$. But for the source a boost looks like a **heavier** load, so a smaller resistance.
+- **(C) 6.00** is $0.6\times10$.
+
+This is used in solar plants. A panel gives its full power only at a certain resistance. The controller changes D until it is found (MPPT).
 
 ```remember
-**This is how a solar charger finds the best load for its panel.**
+Seen through a boost: **R(1 − D)²**. Through a buck: R/D².
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.55, nat_max = 1.65, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32635,17 +33069,24 @@ $(1-D)^2R = 0.16\cdot10 = 1.6\ \Omega$. Option **(A)**.
 ', '**Answer: (B) 90.**
 
 ### The idea
-Switch on: the source is shorted: 0 V, no power. Switch off: its current goes into the battery: 15 V.
+A current source always sends its 10 A, whatever happens. The voltage at it adjusts itself. So ask in each part of the period: what voltage does the source see?
 
-### This question
-$0.6\cdot15\cdot10 = 90$ W. Option **(B)**.
+### This question, step by step
+1. MOSFET on (40% of the time): it is a short circuit. The current flows round through it. Voltage 0, power 0.
+2. MOSFET off (60%): the current goes through the diode into the battery. Voltage 15 V, power 150 W.
+3. Average: $0.6\times150 = $ **90 W**, option **(B)**.
 
 ### Why not the others
-- **(A) 60** with D. The great trap: here the **off**-time counts.
-- **(C)** always. **(D)** no.
+- **(A) 60** uses the 40%. This is the main trap. The energy flows when the switch is **open**.
+- **(C) 150** forgets the pauses.
+- **(D) 240** has no base; it adds 150 and 90.
+
+It is a boost converter in which source and coil are replaced by a current source. The battery takes the place of capacitor and load. In a boost the output always gets its energy during the off time.
+
+A solar panel behaves like a current source in good sun. A simple charge controller works just like this circuit: when the battery is full, the transistor short-circuits the panel. That does no harm to a panel.
 
 ```remember
-**A boost seen from the inside: the coil as a current source.**
+Boost idea: switch **off** = energy goes to the output. Share: 1 − D.
 ```
 ', 'READY', 'NAT', 90, 90, 2, 'UNVERIFIED', 'gate-2025-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32655,17 +33096,24 @@ $0.6\cdot15\cdot10 = 90$ W. Option **(B)**.
 ', solution_md = '**Answer: (B) 90.**
 
 ### The idea
-Switch on: the source is shorted: 0 V, no power. Switch off: its current goes into the battery: 15 V.
+A current source always sends its 10 A, whatever happens. The voltage at it adjusts itself. So ask in each part of the period: what voltage does the source see?
 
-### This question
-$0.6\cdot15\cdot10 = 90$ W. Option **(B)**.
+### This question, step by step
+1. MOSFET on (40% of the time): it is a short circuit. The current flows round through it. Voltage 0, power 0.
+2. MOSFET off (60%): the current goes through the diode into the battery. Voltage 15 V, power 150 W.
+3. Average: $0.6\times150 = $ **90 W**, option **(B)**.
 
 ### Why not the others
-- **(A) 60** with D. The great trap: here the **off**-time counts.
-- **(C)** always. **(D)** no.
+- **(A) 60** uses the 40%. This is the main trap. The energy flows when the switch is **open**.
+- **(C) 150** forgets the pauses.
+- **(D) 240** has no base; it adds 150 and 90.
+
+It is a boost converter in which source and coil are replaced by a current source. The battery takes the place of capacitor and load. In a boost the output always gets its energy during the off time.
+
+A solar panel behaves like a current source in good sun. A simple charge controller works just like this circuit: when the battery is full, the transistor short-circuits the panel. That does no harm to a panel.
 
 ```remember
-**A boost seen from the inside: the coil as a current source.**
+Boost idea: switch **off** = energy goes to the output. Share: 1 − D.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32736,17 +33184,35 @@ The PEAK-TO-PEAK source current ripple in Amps is
 ', '**Answer: (C) 0.192.**
 
 ### The idea
-While on, the coil has the full 12 V.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$T = 4\ \mu$s, on 1.6 µs: $\dfrac{12\cdot1.6}{100} = 0.192$ A. Option **(C)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+The source current is the coil current. While Q is on, the coil lies directly across the battery.
+
+### This question, step by step
+1. Period: $\dfrac{1}{250\ \text{kHz}} = 4$ µs. On time: $0.4\times4 = 1.6$ µs.
+2. Coil voltage: 12 V.
+3. $\Delta i = \dfrac{12\times1.6\ \mu s}{100\ \mu H} = $ **0.192 A**, option **(C)**.
+
+### Check
+Off time 2.4 µs, coil voltage $20 - 12 = 8$ V: $\dfrac{8\times2.4}{100} = 0.192$ ✓.
 
 ### Why not the others
-- **(D) 0.288** with the off-time and 12 V. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 0.288** uses the off time with 12 V: $\dfrac{12\times2.4}{100}$. This is the main trap.
+- **(A) 0.96** is five times too large; a slip in the period.
+- **(B) 0.144** has no clear base.
+
+"PEAK-TO-PEAK" is written in capitals in the question. It means from the lowest to the highest point. So do not halve.
+
+The current swings between $1.667 - 0.096$ and $1.667 + 0.096$ A. It is far from zero. So the converter really works continuously, and the formulas of the first part were allowed.
+
+Microseconds and microhenries cancel. So write $12\times1.6 / 100$ at once.
 
 ```remember
-**µs ÷ µH: the millionths cancel.**
+Boost, on time: the coil has the **full source voltage**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32758,17 +33224,35 @@ The PEAK-TO-PEAK source current ripple in Amps is
 ', solution_md = '**Answer: (C) 0.192.**
 
 ### The idea
-While on, the coil has the full 12 V.
+In steady running the coil current at the end of each period is the same as at its beginning. So what it gained during the on time, it must lose during the off time. The voltage across the coil times its time must balance (**volt-second balance**).
 
-### This question
-$T = 4\ \mu$s, on 1.6 µs: $\dfrac{12\cdot1.6}{100} = 0.192$ A. Option **(C)**.
+```formula
+$$V_{on}\,t_{on} = V_{off}\,t_{off}$$
+```
+
+The source current is the coil current. While Q is on, the coil lies directly across the battery.
+
+### This question, step by step
+1. Period: $\dfrac{1}{250\ \text{kHz}} = 4$ µs. On time: $0.4\times4 = 1.6$ µs.
+2. Coil voltage: 12 V.
+3. $\Delta i = \dfrac{12\times1.6\ \mu s}{100\ \mu H} = $ **0.192 A**, option **(C)**.
+
+### Check
+Off time 2.4 µs, coil voltage $20 - 12 = 8$ V: $\dfrac{8\times2.4}{100} = 0.192$ ✓.
 
 ### Why not the others
-- **(D) 0.288** with the off-time and 12 V. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 0.288** uses the off time with 12 V: $\dfrac{12\times2.4}{100}$. This is the main trap.
+- **(A) 0.96** is five times too large; a slip in the period.
+- **(B) 0.144** has no clear base.
+
+"PEAK-TO-PEAK" is written in capitals in the question. It means from the lowest to the highest point. So do not halve.
+
+The current swings between $1.667 - 0.096$ and $1.667 + 0.096$ A. It is far from zero. So the converter really works continuously, and the formulas of the first part were allowed.
+
+Microseconds and microhenries cancel. So write $12\times1.6 / 100$ at once.
 
 ```remember
-**µs ÷ µH: the millionths cancel.**
+Boost, on time: the coil has the **full source voltage**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32840,19 +33324,34 @@ $T = 4\ \mu$s, on 1.6 µs: $\dfrac{12\cdot1.6}{100} = 0.192$ A. Option **(C)**.
 ', '**Answer: (C) 13.**
 
 ### The idea
-Peak = mean + half the ripple, both of the coil.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The peak of the coil current is the average plus half of the ripple. So find both.
 
 ### This question, step by step
-1. $D = 0.5$, 1 ms on; load 4 A, coil $\dfrac{4}{0.5} = 8$ A
-2. Ripple $\dfrac{20\cdot1}{2} = 10$ A
-3. $8+5 = 13$. Option **(C)**.
+1. $\dfrac{40}{20} = 2$, so $D = 0.5$. Period 2 ms, on time 1 ms.
+2. Load: $\dfrac{40}{10} = 4$ A. Average coil current: $\dfrac{4}{0.5} = 8$ A.
+3. Ripple: $\dfrac{20\times1\ \text{ms}}{2\ \text{mH}} = 10$ A.
+4. Peak: $8 + 5 = $ **13 A**, option **(C)**.
+
+### Check
+Lowest point: $8 - 5 = 3$ A. Above zero, so continuous ✓.
 
 ### Why not the others
-- **(D) 18** the whole ripple. **(A) 8** the mean. The great traps.
-- **(B)** the ripple.
+- **(D) 18** adds the whole ripple. This is the main trap.
+- **(A) 8** is the average.
+- **(B) 10** is the ripple.
+
+The ripple here is larger than the average! That is a bad design: the frequency of 500 Hz is very low. With 50 kHz the ripple would be only 0.1 A. The switch must stand the 13 A, although only 4 A flow in the load.
+
+Three small steps, each easy. Most mistakes come from taking the load current (4 A) as the average of the coil.
 
 ```remember
-**Lowest value 3 A > 0: continuous ✓.**
+Boost: average of the coil is **I_o ÷ (1 − D)**, then + half ripple.
 ```
 ', 'READY', 'NAT', 13, 13, 2, 'UNVERIFIED', 'gate-2024-64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32862,19 +33361,34 @@ Peak = mean + half the ripple, both of the coil.
 ', solution_md = '**Answer: (C) 13.**
 
 ### The idea
-Peak = mean + half the ripple, both of the coil.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The peak of the coil current is the average plus half of the ripple. So find both.
 
 ### This question, step by step
-1. $D = 0.5$, 1 ms on; load 4 A, coil $\dfrac{4}{0.5} = 8$ A
-2. Ripple $\dfrac{20\cdot1}{2} = 10$ A
-3. $8+5 = 13$. Option **(C)**.
+1. $\dfrac{40}{20} = 2$, so $D = 0.5$. Period 2 ms, on time 1 ms.
+2. Load: $\dfrac{40}{10} = 4$ A. Average coil current: $\dfrac{4}{0.5} = 8$ A.
+3. Ripple: $\dfrac{20\times1\ \text{ms}}{2\ \text{mH}} = 10$ A.
+4. Peak: $8 + 5 = $ **13 A**, option **(C)**.
+
+### Check
+Lowest point: $8 - 5 = 3$ A. Above zero, so continuous ✓.
 
 ### Why not the others
-- **(D) 18** the whole ripple. **(A) 8** the mean. The great traps.
-- **(B)** the ripple.
+- **(D) 18** adds the whole ripple. This is the main trap.
+- **(A) 8** is the average.
+- **(B) 10** is the ripple.
+
+The ripple here is larger than the average! That is a bad design: the frequency of 500 Hz is very low. With 50 kHz the ripple would be only 0.1 A. The switch must stand the 13 A, although only 4 A flow in the load.
+
+Three small steps, each easy. Most mistakes come from taking the load current (4 A) as the average of the coil.
 
 ```remember
-**Lowest value 3 A > 0: continuous ✓.**
+Boost: average of the coil is **I_o ÷ (1 − D)**, then + half ripple.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 13, nat_max = 13, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -32949,19 +33463,34 @@ Peak = mean + half the ripple, both of the coil.
 ', '**Answer: (B) 24.**
 
 ### The idea
-At the border the ripple is twice the mean current.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+At the boundary the coil current just touches zero in each period. It is a row of triangles that begin at zero. So the peak is twice the average.
 
 ### This question, step by step
-1. $D = 0.5$, 10 µs on
-2. Input 5 A: ripple 10 A
-3. $L = \dfrac{24\cdot10\ \mu}{10} = 24\ \mu$H. Option **(B)**.
+1. $\dfrac{48}{24} = 2$, so $D = 0.5$.
+2. Period: $\dfrac{1}{50\ \text{kHz}} = 20$ µs, on time 10 µs.
+3. Average source current: $\dfrac{120\ \text{W}}{24\ \text{V}} = 5$ A.
+4. Peak = ripple = 10 A.
+5. $L = \dfrac{24\times10\ \mu s}{10\ \text{A}} = $ **24 µH**, option **(B)**.
 
 ### Why not the others
-- **(C) 48** ripple 5 A. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 48** takes the ripple as 5 A. This is the main trap.
+- **(D) 96** also takes the whole period.
+- **(A) 12** takes twice too much ripple.
+
+Watch the average: it must be the current of the **coil**, that is the source current, not the load current (2.5 A). With a buck it would be the load current.
+
+A larger coil would make the ripple smaller, and the converter would work continuously. So 24 µH is the **smallest** coil for continuous working at this load.
+
+With less load the average falls, and there would be gaps.
 
 ```remember
-**In the boost the coil''s mean is the INPUT current.**
+Boundary: ripple = **2 × average coil current**. Boost: that is the source current.
 ```
 ', 'READY', 'NAT', 24, 24, 2, 'OFFICIAL_KEY', 'gate-2019-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32969,19 +33498,34 @@ At the border the ripple is twice the mean current.
 ', solution_md = '**Answer: (B) 24.**
 
 ### The idea
-At the border the ripple is twice the mean current.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+At the boundary the coil current just touches zero in each period. It is a row of triangles that begin at zero. So the peak is twice the average.
 
 ### This question, step by step
-1. $D = 0.5$, 10 µs on
-2. Input 5 A: ripple 10 A
-3. $L = \dfrac{24\cdot10\ \mu}{10} = 24\ \mu$H. Option **(B)**.
+1. $\dfrac{48}{24} = 2$, so $D = 0.5$.
+2. Period: $\dfrac{1}{50\ \text{kHz}} = 20$ µs, on time 10 µs.
+3. Average source current: $\dfrac{120\ \text{W}}{24\ \text{V}} = 5$ A.
+4. Peak = ripple = 10 A.
+5. $L = \dfrac{24\times10\ \mu s}{10\ \text{A}} = $ **24 µH**, option **(B)**.
 
 ### Why not the others
-- **(C) 48** ripple 5 A. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 48** takes the ripple as 5 A. This is the main trap.
+- **(D) 96** also takes the whole period.
+- **(A) 12** takes twice too much ripple.
+
+Watch the average: it must be the current of the **coil**, that is the source current, not the load current (2.5 A). With a buck it would be the load current.
+
+A larger coil would make the ripple smaller, and the converter would work continuously. So 24 µH is the **smallest** coil for continuous working at this load.
+
+With less load the average falls, and there would be gaps.
 
 ```remember
-**In the boost the coil''s mean is the INPUT current.**
+Boundary: ripple = **2 × average coil current**. Boost: that is the source current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 24, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33013,18 +33557,33 @@ At the border the ripple is twice the mean current.
 ', '**Answer: (C) 7.5 V.**
 
 ### The idea
-Down-part of the triangle flows through the diode to the load. Its mean is the load current.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The coil current starts at zero and comes back to zero just at the end of the period. So this is the boundary, and the boost formula is still valid.
 
 ### This question, step by step
-1. $\tfrac12\cdot6\cdot\tfrac12 = 1.5$ A; · 10 = 15 V out
-2. $D = 0.5$: input half: 7.5 V. Option **(C)**.
+1. On 10 µs, period 20 µs: $D = 0.5$. So $V_o = 2V_{dc}$.
+2. Average coil current: triangle with the peak 6 A: 3 A.
+3. The diode carries it during the falling half: average 1.5 A. This is the load current.
+4. $V_o = 1.5\times10 = 15$ V.
+5. $V_{dc} = \dfrac{15}{2} = $ **7.5 V**, option **(C)**.
+
+### Check
+Power: $7.5\times3 = 22.5$ W and $15\times1.5 = 22.5$ W ✓.
 
 ### Why not the others
-- **(B) 15** the output. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 15.0** is the output voltage. This is the main trap, one stops one step too early.
+- **(A) 10.0** and **(D) 12.5** come from other averages.
+- If one takes 3 A as the load current, one gets $V_o = 30$ and $V_{dc} = 15$. This is the second way into option (B).
+
+What is L? $\dfrac{7.5\times10\ \mu s}{6} = 12.5$ µH.
 
 ```remember
-**From the coil''s current one can read everything.**
+Triangle from zero: average = **half the peak**. Diode: only the falling part.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33034,18 +33593,33 @@ Down-part of the triangle flows through the diode to the load. Its mean is the l
 ', solution_md = '**Answer: (C) 7.5 V.**
 
 ### The idea
-Down-part of the triangle flows through the diode to the load. Its mean is the load current.
+In a **boost converter** the switch first puts the coil directly across the source. The current grows, energy is stored. Then the switch opens. The coil pushes its current on through the diode, with its own voltage **added** to the source.
+
+```formula
+$$V_o = \frac{V_s}{1 - D},\qquad I_{coil} = I_{source} = \frac{I_o}{1 - D}$$
+```
+
+The coil current starts at zero and comes back to zero just at the end of the period. So this is the boundary, and the boost formula is still valid.
 
 ### This question, step by step
-1. $\tfrac12\cdot6\cdot\tfrac12 = 1.5$ A; · 10 = 15 V out
-2. $D = 0.5$: input half: 7.5 V. Option **(C)**.
+1. On 10 µs, period 20 µs: $D = 0.5$. So $V_o = 2V_{dc}$.
+2. Average coil current: triangle with the peak 6 A: 3 A.
+3. The diode carries it during the falling half: average 1.5 A. This is the load current.
+4. $V_o = 1.5\times10 = 15$ V.
+5. $V_{dc} = \dfrac{15}{2} = $ **7.5 V**, option **(C)**.
+
+### Check
+Power: $7.5\times3 = 22.5$ W and $15\times1.5 = 22.5$ W ✓.
 
 ### Why not the others
-- **(B) 15** the output. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 15.0** is the output voltage. This is the main trap, one stops one step too early.
+- **(A) 10.0** and **(D) 12.5** come from other averages.
+- If one takes 3 A as the load current, one gets $V_o = 30$ and $V_{dc} = 15$. This is the second way into option (B).
+
+What is L? $\dfrac{7.5\times10\ \mu s}{6} = 12.5$ µH.
 
 ```remember
-**From the coil''s current one can read everything.**
+Triangle from zero: average = **half the peak**. Diode: only the falling part.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33242,16 +33816,32 @@ In continuous running 50 V at $D = 0.4$ would give 83 V. But B2 holds 150: the c
 ', '**Answer: (A) $\dfrac25 \le D \le \dfrac35$.**
 
 ### The idea
-Out ÷ in = $\dfrac{D}{1-D}$. The lower the input, the longer it must be on.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-32 V: $\dfrac{48}{80} = \dfrac35$. 72 V: $\dfrac{48}{120} = \dfrac25$. Option **(A)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+The input changes, the output shall stay at 48 V. So the controller must change D. We need the two ends.
+
+### This question, step by step
+1. From the formula: $D = \dfrac{V_o}{V_o + V_s}$.
+2. Lowest input, 32 V: $\dfrac{48}{80} = \dfrac35$.
+3. Highest input, 72 V: $\dfrac{48}{120} = \dfrac25$.
+4. So $\dfrac25 \le D \le \dfrac35$, option **(A)**.
+
+### Check
+At $D = 0.5$ input and output are equal. 48 V lies between 32 and 72. So 0.5 must lie in the range ✓. And (A) lies symmetrically around it.
 
 ### Why not the others
-**(B)** the traps of a boost formula. **(D)**, **(C)** no.
+- **(B)** $\dfrac23$ to $\dfrac34$ does not contain ½. This is the main trap: it comes from $\dfrac{V_o}{V_{in}}$ in a wrong formula: $\dfrac{48}{72} = \dfrac23$.
+- **(D)** is a wider range, for 24 to 96 V.
+- **(C)** contains everything, but the question asks for the range that is needed.
+
+Only a converter that can do both, up and down, can solve this task. A buck would fail at 32 V, a boost at 72 V. Such ranges are found with batteries and in cars.
 
 ```remember
-$D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
+$D = \dfrac{\text{output}}{\text{output + input}}$. Low input, **large** D.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-1-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33261,16 +33851,32 @@ $D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
 ', solution_md = '**Answer: (A) $\dfrac25 \le D \le \dfrac35$.**
 
 ### The idea
-Out ÷ in = $\dfrac{D}{1-D}$. The lower the input, the longer it must be on.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-32 V: $\dfrac{48}{80} = \dfrac35$. 72 V: $\dfrac{48}{120} = \dfrac25$. Option **(A)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+The input changes, the output shall stay at 48 V. So the controller must change D. We need the two ends.
+
+### This question, step by step
+1. From the formula: $D = \dfrac{V_o}{V_o + V_s}$.
+2. Lowest input, 32 V: $\dfrac{48}{80} = \dfrac35$.
+3. Highest input, 72 V: $\dfrac{48}{120} = \dfrac25$.
+4. So $\dfrac25 \le D \le \dfrac35$, option **(A)**.
+
+### Check
+At $D = 0.5$ input and output are equal. 48 V lies between 32 and 72. So 0.5 must lie in the range ✓. And (A) lies symmetrically around it.
 
 ### Why not the others
-**(B)** the traps of a boost formula. **(D)**, **(C)** no.
+- **(B)** $\dfrac23$ to $\dfrac34$ does not contain ½. This is the main trap: it comes from $\dfrac{V_o}{V_{in}}$ in a wrong formula: $\dfrac{48}{72} = \dfrac23$.
+- **(D)** is a wider range, for 24 to 96 V.
+- **(C)** contains everything, but the question asks for the range that is needed.
+
+Only a converter that can do both, up and down, can solve this task. A buck would fail at 32 V, a boost at 72 V. Such ranges are found with batteries and in cars.
 
 ```remember
-$D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
+$D = \dfrac{\text{output}}{\text{output + input}}$. Low input, **large** D.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33340,17 +33946,31 @@ $D = \dfrac{V_o}{V_o+V_{in}}$. **Buck-boost in one line.**
 ', '**Answer: (C) 24.**
 
 ### The idea
-The load is fed only in the off-time, a quarter. So the coil must carry four times the load current.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-$60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+### This question, step by step
+1. $V_o = \dfrac{0.75}{0.25}\times20 = 60$ V.
+2. Load: $\dfrac{60}{10} = 6$ A.
+3. The load gets its current only through the diode, in the off time (25%). So the coil must have four times as much: $\dfrac{6}{0.25} = $ **24 A**, option **(C)**.
+
+### Check
+Source: $0.75\times24 = 18$ A. Power: $20\times18 = 360$ W and $60\times6 = 360$ W ✓.
 
 ### Why not the others
-- **(B) 18** the source. **(A) 6** the load. The great traps.
-- **(D)** no.
+- **(B) 18** is the source current. This is the main trap. In a boost source and coil have the same current, but not here.
+- **(A) 6** is the load current.
+- **(D) 32** divides by another factor.
+
+The three currents belong together: source 18 + load 6 = coil 24. The coil always gives to one or the other. So its average is the **sum** of both. A nice way to remember it, and a quick check.
+
+The coil has a hard job in this converter: 24 A for a load of 6 A. That is the price for turning up and down with one switch.
 
 ```remember
-**Coil = source + load: 18 + 6 ✓.**
+Buck-boost: coil = **source + load** current.
 ```
 ', 'READY', 'NAT', 24, 24, 2, 'OFFICIAL_KEY', 'gate-2021-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33360,17 +33980,31 @@ $60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 24.**
 
 ### The idea
-The load is fed only in the off-time, a quarter. So the coil must carry four times the load current.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
 
-### This question
-$60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+### This question, step by step
+1. $V_o = \dfrac{0.75}{0.25}\times20 = 60$ V.
+2. Load: $\dfrac{60}{10} = 6$ A.
+3. The load gets its current only through the diode, in the off time (25%). So the coil must have four times as much: $\dfrac{6}{0.25} = $ **24 A**, option **(C)**.
+
+### Check
+Source: $0.75\times24 = 18$ A. Power: $20\times18 = 360$ W and $60\times6 = 360$ W ✓.
 
 ### Why not the others
-- **(B) 18** the source. **(A) 6** the load. The great traps.
-- **(D)** no.
+- **(B) 18** is the source current. This is the main trap. In a boost source and coil have the same current, but not here.
+- **(A) 6** is the load current.
+- **(D) 32** divides by another factor.
+
+The three currents belong together: source 18 + load 6 = coil 24. The coil always gives to one or the other. So its average is the **sum** of both. A nice way to remember it, and a quick check.
+
+The coil has a hard job in this converter: 24 A for a load of 6 A. That is the price for turning up and down with one switch.
 
 ```remember
-**Coil = source + load: 18 + 6 ✓.**
+Buck-boost: coil = **source + load** current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 24, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33443,19 +34077,31 @@ $60$ V, 6 A; $\dfrac{6}{0.25} = 24$ A. Option **(C)**.
 ', '**Answer: (C) 40.0.**
 
 ### The idea
-The source gives the coil''s current while the switch is on: peak = mean of the coil + half ripple.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
+
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+The source is connected with the coil only while S is on. In this time the source current is the coil current. So the peak is the peak of the coil.
 
 ### This question, step by step
-1. Load 15 A; coil $\dfrac{15}{0.4} = 37.5$ A
-2. Ripple $\dfrac{50\cdot60\ \mu}{0.6\ \text{m}} = 5$ A
-3. 40 A. Option **(C)**.
+1. Load: $\dfrac{75}{5} = 15$ A. (Check: $\dfrac{0.6}{0.4}\times50 = 75$ V ✓.)
+2. Average coil current: $\dfrac{15}{0.4} = 37.5$ A.
+3. Ripple: on time 60 µs with 50 V: $\dfrac{50\times60\ \mu s}{600\ \mu H} = 5$ A.
+4. Peak: $37.5 + 2.5 = $ **40.0 A**, option **(C)** (official range 39 to 41).
 
 ### Why not the others
-- **(B) 37.5** the mean. **(D) 42.5** the whole ripple. The great traps.
-- **(A)** the lowest.
+- **(B) 37.5** is the average of the coil. This is the main trap.
+- **(D) 42.5** adds the whole ripple.
+- **(A) 35.0** is the lowest point of the coil current.
+
+So the coil current swings between 35 and 40 A.
+
+The **average** current of the source is another thing: $0.6\times37.5 = 22.5$ A. Power: $50\times22.5 = 1125$ W and $75\times15 = 1125$ W ✓. The source gives large pulses of 40 A with gaps in between. That is hard for a battery. So a filter capacitor is put at the input.
 
 ```remember
-**Buck-boost: coil = load ÷ (1 − D).**
+Buck-boost: coil current = **load ÷ (1 − D)**. Then + half ripple.
 ```
 ', 'READY', 'NAT', 39, 41, 2, 'OFFICIAL_KEY', 'gate-2017-2-50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33465,19 +34111,31 @@ The source gives the coil''s current while the switch is on: peak = mean of the 
 ', solution_md = '**Answer: (C) 40.0.**
 
 ### The idea
-The source gives the coil''s current while the switch is on: peak = mean of the coil + half ripple.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
+
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+The source is connected with the coil only while S is on. In this time the source current is the coil current. So the peak is the peak of the coil.
 
 ### This question, step by step
-1. Load 15 A; coil $\dfrac{15}{0.4} = 37.5$ A
-2. Ripple $\dfrac{50\cdot60\ \mu}{0.6\ \text{m}} = 5$ A
-3. 40 A. Option **(C)**.
+1. Load: $\dfrac{75}{5} = 15$ A. (Check: $\dfrac{0.6}{0.4}\times50 = 75$ V ✓.)
+2. Average coil current: $\dfrac{15}{0.4} = 37.5$ A.
+3. Ripple: on time 60 µs with 50 V: $\dfrac{50\times60\ \mu s}{600\ \mu H} = 5$ A.
+4. Peak: $37.5 + 2.5 = $ **40.0 A**, option **(C)** (official range 39 to 41).
 
 ### Why not the others
-- **(B) 37.5** the mean. **(D) 42.5** the whole ripple. The great traps.
-- **(A)** the lowest.
+- **(B) 37.5** is the average of the coil. This is the main trap.
+- **(D) 42.5** adds the whole ripple.
+- **(A) 35.0** is the lowest point of the coil current.
+
+So the coil current swings between 35 and 40 A.
+
+The **average** current of the source is another thing: $0.6\times37.5 = 22.5$ A. Power: $50\times22.5 = 1125$ W and $75\times15 = 1125$ W ✓. The source gives large pulses of 40 A with gaps in between. That is hard for a battery. So a filter capacitor is put at the input.
 
 ```remember
-**Buck-boost: coil = load ÷ (1 − D).**
+Buck-boost: coil current = **load ÷ (1 − D)**. Then + half ripple.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 39, nat_max = 41, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33551,18 +34209,35 @@ The source gives the coil''s current while the switch is on: peak = mean of the 
 ', '**Answer: (C) 168.**
 
 ### The idea
-While the switch is on, the coil is cut off from the load: the capacitor alone feeds it, and sinks.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
+
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+While the switch is on, the coil is busy with the source. The load is fed by the capacitor alone. So its voltage falls in a straight line.
+
+```formula
+$$\Delta V = \frac{I_o\,t_{on}}{C}$$
+```
 
 ### This question, step by step
-1. Coil mean 14 A, $D = 0.4$: load $0.6\cdot14 = 8.4$ A
-2. $C = \dfrac{8.4\cdot20\ \mu}{1} = 168\ \mu$F. Option **(C)**.
+1. Rising for 20 µs, falling for 30 µs: $D = \dfrac{20}{50} = 0.4$.
+2. Average coil current: $\dfrac{12 + 16}{2} = 14$ A.
+3. Load current: $(1 - 0.4)\times14 = 8.4$ A.
+4. $C = \dfrac{8.4\times20\ \mu s}{1\ \text{V}} = $ **168 µF**, option **(C)**.
 
 ### Why not the others
-- **(D) 280** with 14 A. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 280** takes the coil current of 14 A. This is the main trap.
+- **(A) 112** takes $0.4\times14 = 5.6$ A. That is the source current.
+- **(B) 140** has no clear base.
+
+So three options are three different currents: load, coil, source. The question is really: who empties the capacitor? The **load**, during the on time.
+
+The same formula holds for the boost converter. In a buck it is different: there the coil always feeds the output, and the ripple is much smaller.
 
 ```remember
-**C = load current × on-time ÷ ripple.**
+Boost and buck-boost: capacitor alone during **t_on**: C = I_o · t_on ÷ ΔV.
 ```
 ', 'READY', 'NAT', 168, 168, 2, 'UNVERIFIED', 'gate-2022-61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33572,18 +34247,35 @@ While the switch is on, the coil is cut off from the load: the capacitor alone f
 ', solution_md = '**Answer: (C) 168.**
 
 ### The idea
-While the switch is on, the coil is cut off from the load: the capacitor alone feeds it, and sinks.
+In a **buck-boost converter** the coil is never connected to source and load at the same time. First it is loaded from the source (part D), then it empties itself into the load (part 1 − D). So the output can be smaller or larger, and it is turned upside down.
+
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s,\qquad I_{coil} = \frac{I_o}{1 - D}$$
+```
+
+While the switch is on, the coil is busy with the source. The load is fed by the capacitor alone. So its voltage falls in a straight line.
+
+```formula
+$$\Delta V = \frac{I_o\,t_{on}}{C}$$
+```
 
 ### This question, step by step
-1. Coil mean 14 A, $D = 0.4$: load $0.6\cdot14 = 8.4$ A
-2. $C = \dfrac{8.4\cdot20\ \mu}{1} = 168\ \mu$F. Option **(C)**.
+1. Rising for 20 µs, falling for 30 µs: $D = \dfrac{20}{50} = 0.4$.
+2. Average coil current: $\dfrac{12 + 16}{2} = 14$ A.
+3. Load current: $(1 - 0.4)\times14 = 8.4$ A.
+4. $C = \dfrac{8.4\times20\ \mu s}{1\ \text{V}} = $ **168 µF**, option **(C)**.
 
 ### Why not the others
-- **(D) 280** with 14 A. The great trap.
-- **(A)**, **(B)** no.
+- **(D) 280** takes the coil current of 14 A. This is the main trap.
+- **(A) 112** takes $0.4\times14 = 5.6$ A. That is the source current.
+- **(B) 140** has no clear base.
+
+So three options are three different currents: load, coil, source. The question is really: who empties the capacitor? The **load**, during the on time.
+
+The same formula holds for the boost converter. In a buck it is different: there the coil always feeds the output, and the ripple is much smaller.
 
 ```remember
-**C = load current × on-time ÷ ripple.**
+Boost and buck-boost: capacitor alone during **t_on**: C = I_o · t_on ÷ ΔV.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 168, nat_max = 168, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33636,19 +34328,26 @@ While the switch is on, the coil is cut off from the load: the capacitor alone f
 ', '**Answer: (B) 5.00.**
 
 ### The idea
-Each cycle the current rises a bit more than it falls: it climbs step by step.
+Here nothing is in steady running yet. The coil starts with zero current. So follow it period by period.
+
+First look carefully at the second battery: which side is plus? In the figure plus is **below**. So it pulls the current down when Q is off.
 
 ### This question, step by step
-1. Up: 50 V, 60 µs: +0.3 A. Down: −50 V, 40 µs: −0.2 A
-2. After 10 cycles: 1 A
-3. $\tfrac12\cdot0.01\cdot1 = 5$ mJ. Option **(B)**.
+1. Period: 100 µs. On 60 µs, off 40 µs.
+2. On: +50 V at the coil. The current rises by $\dfrac{50\times60\ \mu s}{10\ \text{mH}} = 0.3$ A.
+3. Off: −50 V. It falls by $\dfrac{50\times40\ \mu s}{10\ \text{mH}} = 0.2$ A.
+4. Gain in each period: 0.1 A. After 10 periods: 1 A.
+5. Energy: $\dfrac12Li^2 = \dfrac12\times10\ \text{mH}\times1^2 = $ **5.00 mJ**, option **(B)** (official range 4.95 to 5.05).
 
 ### Why not the others
-- **(C) 45** only the rises: 3 A. The great trap.
-- **(A)**, **(D)** no.
+- **(D) 125.00** takes +50 V all the time: 5 A. This is the main trap, the battery was read upside down.
+- **(C) 45.00** counts only the on times: 3 A.
+- **(A) 1.25** takes 0.5 A.
+
+Each period the coil becomes a bit fuller. There will never be steady running, because $D = 0.6$ does not fit to two equal batteries. Only $D = 0.5$ would.
 
 ```remember
-**Not steady state: volt-seconds unequal, so it grows.**
+No steady state: **gain per period × number**.
 ```
 ', 'READY', 'NAT', 4.95, 5.05, 3, 'OFFICIAL_KEY', 'gate-2020-50', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33658,19 +34357,26 @@ Each cycle the current rises a bit more than it falls: it climbs step by step.
 ', solution_md = '**Answer: (B) 5.00.**
 
 ### The idea
-Each cycle the current rises a bit more than it falls: it climbs step by step.
+Here nothing is in steady running yet. The coil starts with zero current. So follow it period by period.
+
+First look carefully at the second battery: which side is plus? In the figure plus is **below**. So it pulls the current down when Q is off.
 
 ### This question, step by step
-1. Up: 50 V, 60 µs: +0.3 A. Down: −50 V, 40 µs: −0.2 A
-2. After 10 cycles: 1 A
-3. $\tfrac12\cdot0.01\cdot1 = 5$ mJ. Option **(B)**.
+1. Period: 100 µs. On 60 µs, off 40 µs.
+2. On: +50 V at the coil. The current rises by $\dfrac{50\times60\ \mu s}{10\ \text{mH}} = 0.3$ A.
+3. Off: −50 V. It falls by $\dfrac{50\times40\ \mu s}{10\ \text{mH}} = 0.2$ A.
+4. Gain in each period: 0.1 A. After 10 periods: 1 A.
+5. Energy: $\dfrac12Li^2 = \dfrac12\times10\ \text{mH}\times1^2 = $ **5.00 mJ**, option **(B)** (official range 4.95 to 5.05).
 
 ### Why not the others
-- **(C) 45** only the rises: 3 A. The great trap.
-- **(A)**, **(D)** no.
+- **(D) 125.00** takes +50 V all the time: 5 A. This is the main trap, the battery was read upside down.
+- **(C) 45.00** counts only the on times: 3 A.
+- **(A) 1.25** takes 0.5 A.
+
+Each period the coil becomes a bit fuller. There will never be steady running, because $D = 0.6$ does not fit to two equal batteries. Only $D = 0.5$ would.
 
 ```remember
-**Not steady state: volt-seconds unequal, so it grows.**
+No steady state: **gain per period × number**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.95, nat_max = 5.05, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33827,17 +34533,24 @@ Only type E reaches the third. Option **(B)**.
 ', '**Answer: (B) 6 V.**
 
 ### The idea
-The 5 A must flow **out** of the middle point. Only S₁ or the lower diode D₂ can bring them. S₂ would lead the wrong way: its pulse does nothing.
+A current can only take a way that fits its direction. The 5 A flow **out** of the middle point. They must come into it from somewhere: from the plus rail through $S_1$, or from the minus rail upwards through the diode $D_2$. $S_2$ can only carry current downwards. So it can never help.
 
-### This question
-20 V for 3 of 10 µs: 6 V. Option **(B)**.
+### This question, step by step
+1. 0 to 3 µs: $S_1$ is on. The middle point is at 20 V.
+2. 3 to 10 µs: $S_1$ is off. The current comes through $D_2$. The middle point is at 0 V. This is so whether $S_2$ is on or not.
+3. Average: $\dfrac{20\times3}{10} = $ **6 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 10** counts the gaps too. The great trap: in the pauses D₂ conducts: 0 V.
-- **(C)**, **(D)** no.
+- **(A) 10** counts the time until 5 µs, or thinks of 50%. This is the main trap: the gap between the pulses (3 to 5 µs) is taken as undecided.
+- **(C) 12** adds the 3 µs of $S_2$ to the good time.
+- **(D) 20** would be $S_1$ always on.
+
+If the current source pointed the other way (into the middle point), everything would change. Then $D_1$ and $S_2$ would work. The voltage would be 20 V except while $S_2$ is on: $20\times\dfrac{7}{10} = 14$ V.
+
+The small gap between both signals is needed in reality. It prevents both switches from being on at once.
 
 ```remember
-**The direction of the current decides who conducts, not the gate alone.**
+First the **direction of the current**. It decides which device can conduct.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33847,17 +34560,24 @@ The 5 A must flow **out** of the middle point. Only S₁ or the lower diode D₂
 ', solution_md = '**Answer: (B) 6 V.**
 
 ### The idea
-The 5 A must flow **out** of the middle point. Only S₁ or the lower diode D₂ can bring them. S₂ would lead the wrong way: its pulse does nothing.
+A current can only take a way that fits its direction. The 5 A flow **out** of the middle point. They must come into it from somewhere: from the plus rail through $S_1$, or from the minus rail upwards through the diode $D_2$. $S_2$ can only carry current downwards. So it can never help.
 
-### This question
-20 V for 3 of 10 µs: 6 V. Option **(B)**.
+### This question, step by step
+1. 0 to 3 µs: $S_1$ is on. The middle point is at 20 V.
+2. 3 to 10 µs: $S_1$ is off. The current comes through $D_2$. The middle point is at 0 V. This is so whether $S_2$ is on or not.
+3. Average: $\dfrac{20\times3}{10} = $ **6 V**, option **(B)**.
 
 ### Why not the others
-- **(A) 10** counts the gaps too. The great trap: in the pauses D₂ conducts: 0 V.
-- **(C)**, **(D)** no.
+- **(A) 10** counts the time until 5 µs, or thinks of 50%. This is the main trap: the gap between the pulses (3 to 5 µs) is taken as undecided.
+- **(C) 12** adds the 3 µs of $S_2$ to the good time.
+- **(D) 20** would be $S_1$ always on.
+
+If the current source pointed the other way (into the middle point), everything would change. Then $D_1$ and $S_2$ would work. The voltage would be 20 V except while $S_2$ is on: $20\times\dfrac{7}{10} = 14$ V.
+
+The small gap between both signals is needed in reality. It prevents both switches from being on at once.
 
 ```remember
-**The direction of the current decides who conducts, not the gate alone.**
+First the **direction of the current**. It decides which device can conduct.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33948,17 +34668,34 @@ Option **(B)**. It also works at high load current and does not hit the load wit
 ', '**Answer: (C) 50.**
 
 ### The idea
-The capacitor turns the thyristor''s voltage round. It lasts until the load current has emptied it.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. When $Th_A$ is fired, the capacitor lies across $Th_M$ with the reverse voltage of 50 V. $Th_M$ goes off at once.
+2. The constant 10 A now flow through the capacitor.
+3. It is empty after $\dfrac{CV}{I} = \dfrac{10\ \mu F\times50\ V}{10\ A} = $ **50 µs**, option **(C)**.
+4. For just this time $Th_M$ has reverse voltage.
 
 ### Why not the others
-- **(D) 100** until fully charged the other way. The great trap: then it is already forward.
-- **(A)**, **(B)** no.
+- **(D) 100** is the time until the capacitor is charged fully in the other direction, from +50 to −50 V. This is the main trap. But the reverse voltage at the thyristor ends already when the capacitor passes zero.
+- **(B) 25** and **(A) 5** are slips by 2 and 10.
+
+"Turn-off time **available**" is what the circuit gives. The thyristor itself **needs** a certain time $t_q$, perhaps 20 to 30 µs. The circuit must offer more than that. Here there is a good reserve.
+
+With a higher load current the time becomes shorter: at 20 A only 25 µs. So the greatest load is the dangerous case.
+
+The coil L does not matter here. It is only needed for turning the capacitor round.
 
 ```remember
-**Most load, least time.** Size C for the largest current.
+Available time = **C·V/I**, only to **zero** volts.
 ```
 ', 'READY', 'NAT', 50, 50, 2, 'UNVERIFIED', 'gate-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33968,17 +34705,34 @@ $t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
 ', solution_md = '**Answer: (C) 50.**
 
 ### The idea
-The capacitor turns the thyristor''s voltage round. It lasts until the load current has emptied it.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
 
-### This question
-$t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. When $Th_A$ is fired, the capacitor lies across $Th_M$ with the reverse voltage of 50 V. $Th_M$ goes off at once.
+2. The constant 10 A now flow through the capacitor.
+3. It is empty after $\dfrac{CV}{I} = \dfrac{10\ \mu F\times50\ V}{10\ A} = $ **50 µs**, option **(C)**.
+4. For just this time $Th_M$ has reverse voltage.
 
 ### Why not the others
-- **(D) 100** until fully charged the other way. The great trap: then it is already forward.
-- **(A)**, **(B)** no.
+- **(D) 100** is the time until the capacitor is charged fully in the other direction, from +50 to −50 V. This is the main trap. But the reverse voltage at the thyristor ends already when the capacitor passes zero.
+- **(B) 25** and **(A) 5** are slips by 2 and 10.
+
+"Turn-off time **available**" is what the circuit gives. The thyristor itself **needs** a certain time $t_q$, perhaps 20 to 30 µs. The circuit must offer more than that. Here there is a good reserve.
+
+With a higher load current the time becomes shorter: at 20 A only 25 µs. So the greatest load is the dangerous case.
+
+The coil L does not matter here. It is only needed for turning the capacitor round.
 
 ```remember
-**Most load, least time.** Size C for the largest current.
+Available time = **C·V/I**, only to **zero** volts.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34070,17 +34824,32 @@ $t = \dfrac{CV}{I} = \dfrac{10\cdot50}{10} = 50\ \mu$s. Option **(C)**.
 ', '**Answer: (A) 0.2 µF.**
 
 ### The idea
-After turn-off the constant load current charges the capacitor in a straight line. That slope is what the thyristor feels.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
+
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+After the main thyristor is off, the capacitor goes on charging in the other direction. So a forward voltage comes back to the thyristor. If it rises too fast, the thyristor switches on again by itself. That must not happen: at most 50 V in a microsecond.
 
 ### This question, step by step
-1. Load: $\dfrac{80}{8} = 10$ A
-2. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu\text{s}} = 0.2\ \mu$F. Option **(A)**.
+1. Load: $0.8\times100 = 80$ V at 8 Ω: 10 A.
+2. The capacitor carries these 10 A. Its voltage changes with $\dfrac{dv}{dt} = \dfrac{I}{C}$.
+3. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu s} = $ **0.2 µF**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** powers of ten: the great trap.
+- **(B) 0.02** and **(C) 2** are slips by a factor of ten. This is the main trap. Keep the units: ampere × microsecond ÷ volt = **microfarad**.
+- **(D) 20** is a hundred times too large.
+- If you use $\dfrac{100}{8} = 12.5$ A, you get 0.25 µF. The duty ratio must be used.
+
+A larger capacitor is always safe for the thyristor. So this is the smallest one. But it also makes the losses and the shortest on time larger.
 
 ```remember
-**A ÷ (V/µs) = µF. No powers of ten needed.**
+$\dfrac{dv}{dt} = \dfrac IC$. A · µs / V = **µF**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34090,17 +34859,32 @@ After turn-off the constant load current charges the capacitor in a straight lin
 ', solution_md = '**Answer: (A) 0.2 µF.**
 
 ### The idea
-After turn-off the constant load current charges the capacitor in a straight line. That slope is what the thyristor feels.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
+
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+After the main thyristor is off, the capacitor goes on charging in the other direction. So a forward voltage comes back to the thyristor. If it rises too fast, the thyristor switches on again by itself. That must not happen: at most 50 V in a microsecond.
 
 ### This question, step by step
-1. Load: $\dfrac{80}{8} = 10$ A
-2. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu\text{s}} = 0.2\ \mu$F. Option **(A)**.
+1. Load: $0.8\times100 = 80$ V at 8 Ω: 10 A.
+2. The capacitor carries these 10 A. Its voltage changes with $\dfrac{dv}{dt} = \dfrac{I}{C}$.
+3. $C = \dfrac{10\ \text{A}}{50\ \text{V}/\mu s} = $ **0.2 µF**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** powers of ten: the great trap.
+- **(B) 0.02** and **(C) 2** are slips by a factor of ten. This is the main trap. Keep the units: ampere × microsecond ÷ volt = **microfarad**.
+- **(D) 20** is a hundred times too large.
+- If you use $\dfrac{100}{8} = 12.5$ A, you get 0.25 µF. The duty ratio must be used.
+
+A larger capacitor is always safe for the thyristor. So this is the smallest one. But it also makes the losses and the shortest on time larger.
 
 ```remember
-**A ÷ (V/µs) = µF. No powers of ten needed.**
+$\dfrac{dv}{dt} = \dfrac IC$. A · µs / V = **µF**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34199,18 +34983,34 @@ If the maximum value of load current is 10 A, then the maximum current through t
 ', '**Answer: (A) $i_{M\max} = 12$ A and $i_{A\max} = 10$ A.**
 
 ### The idea
-When M turns on, it carries the load **and** the ring that turns the capacitor over. The auxiliary carries only the load, for a moment.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
+
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+So which thyristor carries what?
 
 ### This question, step by step
-1. Ring: $200\sqrt{\dfrac{0.1\ \mu}{1\ \text{m}}} = 2$ A
-2. M: 12 A. A: 10 A. Option **(A)**.
+1. Peak of the swing: $200\sqrt{\dfrac{0.1\times10^{-6}}{10^{-3}}} = 200\times0.01 = 2$ A.
+2. Main thyristor: when it is switched on, it carries the load current **and** the swing: $10 + 2 = $ **12 A**.
+3. Auxiliary thyristor: when it is switched on, the load current flows through it and the capacitor: **10 A**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** the ring in A. The great trap.
-- **(C)**, **(D)** M without the ring.
+- **(B)** gives the auxiliary thyristor only 2 A. This is the main trap. One thinks that the swing belongs to the auxiliary one. But it runs through M, the coil and its diode.
+- **(C)** and **(D)** forget the additional current in M.
+
+The auxiliary thyristor has the full 10 A, but only for a very short time. The capacitor needs $\dfrac{0.1\ \mu F\times400\ V}{10} = 4$ µs to charge from −200 to +200 V. So its **average** current is tiny, and it can be small and cheap. The main one must stand 12 A at each start and 10 A for a long time.
+
+The frequency of 500 Hz is not needed here.
 
 ```remember
-**Ring peak: V√(C/L).**
+Main: load **+ swing**. Auxiliary: **load** current only.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34222,18 +35022,34 @@ If the maximum value of load current is 10 A, then the maximum current through t
 ', solution_md = '**Answer: (A) $i_{M\max} = 12$ A and $i_{A\max} = 10$ A.**
 
 ### The idea
-When M turns on, it carries the load **and** the ring that turns the capacitor over. The auxiliary carries only the load, for a moment.
+A thyristor cannot be switched off by its gate. In a **voltage-commutated** chopper a charged capacitor does it. A small auxiliary thyristor puts the capacitor across the main one, with the reverse voltage. The main current stops at once, and the load current now flows through the capacitor.
+
+- The load current empties the capacitor in a straight line. Until it is empty, the main thyristor sees a reverse voltage. This is its time to recover:
+
+```formula
+$$t_c = \frac{C\,V}{I_o}$$
+```
+
+- Before that, the capacitor must be turned round. It swings through a coil and the main thyristor, with the peak current $I_p = V\sqrt{\dfrac CL}$ and in the time $\pi\sqrt{LC}$.
+
+So which thyristor carries what?
 
 ### This question, step by step
-1. Ring: $200\sqrt{\dfrac{0.1\ \mu}{1\ \text{m}}} = 2$ A
-2. M: 12 A. A: 10 A. Option **(A)**.
+1. Peak of the swing: $200\sqrt{\dfrac{0.1\times10^{-6}}{10^{-3}}} = 200\times0.01 = 2$ A.
+2. Main thyristor: when it is switched on, it carries the load current **and** the swing: $10 + 2 = $ **12 A**.
+3. Auxiliary thyristor: when it is switched on, the load current flows through it and the capacitor: **10 A**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** the ring in A. The great trap.
-- **(C)**, **(D)** M without the ring.
+- **(B)** gives the auxiliary thyristor only 2 A. This is the main trap. One thinks that the swing belongs to the auxiliary one. But it runs through M, the coil and its diode.
+- **(C)** and **(D)** forget the additional current in M.
+
+The auxiliary thyristor has the full 10 A, but only for a very short time. The capacitor needs $\dfrac{0.1\ \mu F\times400\ V}{10} = 4$ µs to charge from −200 to +200 V. So its **average** current is tiny, and it can be small and cheap. The main one must stand 12 A at each start and 10 A for a long time.
+
+The frequency of 500 Hz is not needed here.
 
 ```remember
-**Ring peak: V√(C/L).**
+Main: load **+ swing**. Auxiliary: **load** current only.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34682,17 +35498,31 @@ The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
 ', '**Answer: (C) 198.**
 
 ### The idea
-Full bridge: ±220 V square. Its fundamental has rms 0.9 of the DC.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$0.9\cdot220 = 198$ V. Option **(C)**. 400 Hz does not matter.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+### This question, step by step
+1. Full bridge: the load sees +220 V and −220 V. So V = 220.
+2. Fundamental, rms: $0.9\times220 = $ **198 V**, option **(C)** (official range 196 to 200).
 
 ### Why not the others
-- **(D) 220** the rms of the whole square. The great trap.
-- **(A) 99** half bridge. **(B)** no.
+- **(D) 220** is the rms value of the **whole** square wave. This is the main trap: read "of the fundamental".
+- **(A) 99** is half: a half bridge with $\pm110$ V.
+- **(B) 155.6** is $\dfrac{220}{\sqrt2}$, as if the square wave were a sine with a peak of 220.
+
+The frequency of 400 Hz is not needed. It changes the speed, not the size. (400 Hz is the usual frequency in aircraft: transformers become small and light.)
+
+Where does 0.9 come from? $\dfrac{4}{\pi\sqrt2} = 0.9003$.
+
+The peak of the fundamental is $1.273\times220 = 280$ V, larger than the dc voltage! It is not a mistake: the harmonics cut the top off.
+
+And how large is the rest? $\sqrt{220^2 - 198^2} = 95.9$ V. Divided by 198: 48.4%. This is the THD of each square wave. It is worth knowing.
 
 ```remember
-**Full 0.9, half 0.45.**
+Square wave: fundamental rms = **0.9 V**, THD = 48.4%.
 ```
 ', 'READY', 'NAT', 196, 200, 1, 'OFFICIAL_KEY', 'gate-2017-1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34704,17 +35534,31 @@ The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
 ', solution_md = '**Answer: (C) 198.**
 
 ### The idea
-Full bridge: ±220 V square. Its fundamental has rms 0.9 of the DC.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$0.9\cdot220 = 198$ V. Option **(C)**. 400 Hz does not matter.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+### This question, step by step
+1. Full bridge: the load sees +220 V and −220 V. So V = 220.
+2. Fundamental, rms: $0.9\times220 = $ **198 V**, option **(C)** (official range 196 to 200).
 
 ### Why not the others
-- **(D) 220** the rms of the whole square. The great trap.
-- **(A) 99** half bridge. **(B)** no.
+- **(D) 220** is the rms value of the **whole** square wave. This is the main trap: read "of the fundamental".
+- **(A) 99** is half: a half bridge with $\pm110$ V.
+- **(B) 155.6** is $\dfrac{220}{\sqrt2}$, as if the square wave were a sine with a peak of 220.
+
+The frequency of 400 Hz is not needed. It changes the speed, not the size. (400 Hz is the usual frequency in aircraft: transformers become small and light.)
+
+Where does 0.9 come from? $\dfrac{4}{\pi\sqrt2} = 0.9003$.
+
+The peak of the fundamental is $1.273\times220 = 280$ V, larger than the dc voltage! It is not a mistake: the harmonics cut the top off.
+
+And how large is the rest? $\sqrt{220^2 - 198^2} = 95.9$ V. Divided by 198: 48.4%. This is the THD of each square wave. It is worth knowing.
 
 ```remember
-**Full 0.9, half 0.45.**
+Square wave: fundamental rms = **0.9 V**, THD = 48.4%.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 196, nat_max = 200, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -34789,17 +35633,28 @@ In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts 
 ', '**Answer: (D) D3, D4.**
 
 ### The idea
-The voltage is already negative, but the coil still pushes its current forwards. Against the switches it cannot go: the **diodes** beside them take it.
+With a coil in the load the current cannot turn round at once. After the voltage has changed, the current still flows in the old direction for a while. The new switches cannot carry it (they lead only in one direction). So the **diodes** beside them do it.
 
-### This question
-Negative voltage: pair 3, 4. Current in the wrong direction for Q: so D₃, D₄. Option **(D)**.
+```formula
+voltage and current with the **same** sign: switches. **Opposite** signs: diodes.
+```
+
+### This question, step by step
+1. $v_o < 0$: the left end is at the lower rail, the right end at the upper rail. This is the job of the lower left and the upper right place: number 4 and number 3.
+2. $i_o > 0$: opposite sign to the voltage. So the diodes.
+3. **D3 and D4**, option **(D)**.
 
 ### Why not the others
-- **(B) Q3, Q4** gated, but they cannot carry it. The great trap.
-- **(A)**, **(C)** belong to the positive voltage.
+- **(B)** Q3, Q4 is the main trap. They are switched on, but the current flows the wrong way for them.
+- **(C)** D1, D2 would connect the load to +V. Then $v_o$ would be positive.
+- **(A)** Q1, Q2: also +V. That was the half period before.
+
+Follow the current: from the lower rail up through D4 to the left end, through the load to the right end, up through D3 to the upper rail. It flows **into** the plus side of the source. So the coil gives energy back. That is why these diodes are called feedback diodes.
+
+Without them the coil would make a large voltage and destroy the switches.
 
 ```remember
-**v and i same sign: transistors. Different: diodes (energy goes back).**
+First the **pair** from the voltage. Then switch or diode from the **sign of the current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -34812,17 +35667,28 @@ In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts 
 ', solution_md = '**Answer: (D) D3, D4.**
 
 ### The idea
-The voltage is already negative, but the coil still pushes its current forwards. Against the switches it cannot go: the **diodes** beside them take it.
+With a coil in the load the current cannot turn round at once. After the voltage has changed, the current still flows in the old direction for a while. The new switches cannot carry it (they lead only in one direction). So the **diodes** beside them do it.
 
-### This question
-Negative voltage: pair 3, 4. Current in the wrong direction for Q: so D₃, D₄. Option **(D)**.
+```formula
+voltage and current with the **same** sign: switches. **Opposite** signs: diodes.
+```
+
+### This question, step by step
+1. $v_o < 0$: the left end is at the lower rail, the right end at the upper rail. This is the job of the lower left and the upper right place: number 4 and number 3.
+2. $i_o > 0$: opposite sign to the voltage. So the diodes.
+3. **D3 and D4**, option **(D)**.
 
 ### Why not the others
-- **(B) Q3, Q4** gated, but they cannot carry it. The great trap.
-- **(A)**, **(C)** belong to the positive voltage.
+- **(B)** Q3, Q4 is the main trap. They are switched on, but the current flows the wrong way for them.
+- **(C)** D1, D2 would connect the load to +V. Then $v_o$ would be positive.
+- **(A)** Q1, Q2: also +V. That was the half period before.
+
+Follow the current: from the lower rail up through D4 to the left end, through the load to the right end, up through D3 to the upper rail. It flows **into** the plus side of the source. So the coil gives energy back. That is why these diodes are called feedback diodes.
+
+Without them the coil would make a large voltage and destroy the switches.
 
 ```remember
-**v and i same sign: transistors. Different: diodes (energy goes back).**
+First the **pair** from the voltage. Then switch or diode from the **sign of the current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35235,17 +36101,27 @@ The inverter is operated at 50 Hz in 180° square wave mode. Assume that the loa
 ', '**Answer: (B) 10 A.**
 
 ### The idea
-Square voltage on a pure coil: the current is a triangle. No DC: equally far up and down.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\dfrac{200\cdot10\ \text{ms}}{0.1} = 20$ A from bottom to top: peak 10 A. Option **(B)**.
+### This question, step by step
+1. Half a period at 50 Hz: 10 ms. During it +200 V lie at the coil.
+2. Rise: $\Delta i = \dfrac{200\times0.01}{0.1} = 20$ A.
+3. This rise goes from −peak to +peak. Without a dc part both are equal.
+4. Peak: $\dfrac{20}{2} = $ **10 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 20** peak to peak. The great trap.
-- **(A) 6.37** a sine formula. **(D)** no.
+- **(C) 20** is the whole rise, peak to peak. This is the main trap. It would be the peak only if the current started from zero, right after switching on.
+- **(A) 6.37** uses the sine formula: $\dfrac{V}{\omega L} = \dfrac{200}{31.4}$. But the voltage is no sine.
+- **(D) 40** is the doubled rise.
+
+"No dc component" is the key sentence. Without it the triangle could lie anywhere, for example between 0 and 20 A.
+
+As one formula: $I_{peak} = \dfrac{V}{4fL} = \dfrac{200}{4\times50\times0.1} = 10$ ✓.
+
+When is the current zero? In the middle of each half period, after 5 ms. So for 5 ms the current flows against the voltage: then the diodes carry it. After this the switches carry it.
 
 ```remember
-**Peak = V·T ÷ (4L).**
+Pure L, square wave: $I_{peak} = \dfrac{V}{4fL}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35257,17 +36133,27 @@ The inverter is operated at 50 Hz in 180° square wave mode. Assume that the loa
 ', solution_md = '**Answer: (B) 10 A.**
 
 ### The idea
-Square voltage on a pure coil: the current is a triangle. No DC: equally far up and down.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\dfrac{200\cdot10\ \text{ms}}{0.1} = 20$ A from bottom to top: peak 10 A. Option **(B)**.
+### This question, step by step
+1. Half a period at 50 Hz: 10 ms. During it +200 V lie at the coil.
+2. Rise: $\Delta i = \dfrac{200\times0.01}{0.1} = 20$ A.
+3. This rise goes from −peak to +peak. Without a dc part both are equal.
+4. Peak: $\dfrac{20}{2} = $ **10 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 20** peak to peak. The great trap.
-- **(A) 6.37** a sine formula. **(D)** no.
+- **(C) 20** is the whole rise, peak to peak. This is the main trap. It would be the peak only if the current started from zero, right after switching on.
+- **(A) 6.37** uses the sine formula: $\dfrac{V}{\omega L} = \dfrac{200}{31.4}$. But the voltage is no sine.
+- **(D) 40** is the doubled rise.
+
+"No dc component" is the key sentence. Without it the triangle could lie anywhere, for example between 0 and 20 A.
+
+As one formula: $I_{peak} = \dfrac{V}{4fL} = \dfrac{200}{4\times50\times0.1} = 10$ ✓.
+
+When is the current zero? In the middle of each half period, after 5 ms. So for 5 ms the current flows against the voltage: then the diodes carry it. After this the switches carry it.
 
 ```remember
-**Peak = V·T ÷ (4L).**
+Pure L, square wave: $I_{peak} = \dfrac{V}{4fL}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35367,17 +36253,33 @@ $\dfrac{200\cdot10\ \text{ms}}{0.1} = 20$ A from bottom to top: peak 10 A. Optio
 ', '**Answer: (B) 50.**
 
 ### The idea
-Straight ramp in the coil over half a period.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\dfrac{100\cdot10}{20} = 50$ A. Option **(B)**.
+### This question, step by step
+1. Half a period: 10 ms, with +100 V at the coil.
+2. $\Delta i = \dfrac{100\times0.01}{0.02} = 50$ A.
+3. This is the way from the lowest to the highest value: **peak to peak**, option **(B) 50**.
 
 ### Why not the others
-- **(A) 25** the peak. The great trap: asked is peak to peak.
-- **(C)** a whole period. **(D)** no.
+- **(A) 25** is the peak. This is the main trap, since the similar question of 2008 asked for the peak.
+- **(C) 100** takes the whole period of 20 ms.
+- **(D) 16** uses the sine formula: $\dfrac{100}{2\pi\times50\times0.02} = 15.9$.
+
+GATE asked this circuit in 2008 (peak), 2024 (peak to peak) and 2026 (rms in a switch). The triangle is always the same. Only the last step differs:
+
+| Asked | Value here |
+|---|---|
+| peak to peak | 50 A |
+| peak | 25 A |
+| rms of the triangle | $\dfrac{25}{\sqrt3} = 14.4$ A |
+| rms in one switch or its diode together | $\dfrac{25}{\sqrt6} = 10.2$ A |
+
+So underline first what is asked, then calculate.
+
+The source gives no power on average, because the load is a pure coil. The energy only goes to and fro, twice in each period.
 
 ```remember
-**V · ms ÷ mH = A.**
+Rise in half a period = **peak to peak**.
 ```
 ', 'READY', 'NAT', 50, 50, 1, 'UNVERIFIED', 'gate-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35385,17 +36287,33 @@ $\dfrac{100\cdot10}{20} = 50$ A. Option **(B)**.
 ', solution_md = '**Answer: (B) 50.**
 
 ### The idea
-Straight ramp in the coil over half a period.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\dfrac{100\cdot10}{20} = 50$ A. Option **(B)**.
+### This question, step by step
+1. Half a period: 10 ms, with +100 V at the coil.
+2. $\Delta i = \dfrac{100\times0.01}{0.02} = 50$ A.
+3. This is the way from the lowest to the highest value: **peak to peak**, option **(B) 50**.
 
 ### Why not the others
-- **(A) 25** the peak. The great trap: asked is peak to peak.
-- **(C)** a whole period. **(D)** no.
+- **(A) 25** is the peak. This is the main trap, since the similar question of 2008 asked for the peak.
+- **(C) 100** takes the whole period of 20 ms.
+- **(D) 16** uses the sine formula: $\dfrac{100}{2\pi\times50\times0.02} = 15.9$.
+
+GATE asked this circuit in 2008 (peak), 2024 (peak to peak) and 2026 (rms in a switch). The triangle is always the same. Only the last step differs:
+
+| Asked | Value here |
+|---|---|
+| peak to peak | 50 A |
+| peak | 25 A |
+| rms of the triangle | $\dfrac{25}{\sqrt3} = 14.4$ A |
+| rms in one switch or its diode together | $\dfrac{25}{\sqrt6} = 10.2$ A |
+
+So underline first what is asked, then calculate.
+
+The source gives no power on average, because the load is a pure coil. The energy only goes to and fro, twice in each period.
 
 ```remember
-**V · ms ÷ mH = A.**
+Rise in half a period = **peak to peak**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35429,17 +36347,36 @@ The rms value of the current through the switch $S_1$ is:
 ', '**Answer: (B) 2.04 A.**
 
 ### The idea
-A ramp from −5 to +5 has the mean square $\dfrac{25}{3}$. S₁ has it only half of the time.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\sqrt{\dfrac{25}{6}} = 2.04$ A. Option **(B)**.
+S1 is on for half of the time. During this time the whole current of the coil flows through it (also the negative part: a MOSFET leads in both directions when it is on). In the other half it has no current.
+
+Two facts for rms values:
+
+```formula
+ramp from −P to +P: rms $= \dfrac{P}{\sqrt3}$. Only on for the part D of the time: times $\sqrt D$
+```
+
+### This question, step by step
+1. During the on time: $\dfrac{5}{\sqrt3} = 2.887$ A.
+2. On for one half: $2.887\times\sqrt{0.5} = $ **2.04 A**, option **(B)**.
 
 ### Why not the others
-- **(A) 2.88** the coil itself. The great trap.
-- **(C)** a sine. **(D)** no.
+- **(A) 2.88** is the rms of the coil current. This is the main trap.
+- **(C) 3.54** is $\dfrac{5}{\sqrt2}$: the formula of a sine.
+- **(D) 2.50** is half of the peak.
+
+Together: $\dfrac{5}{\sqrt6} = 2.04$.
+
+Why $\sqrt D$ and not D? The rms value looks at the heat, $i^2$. Half the time, half the heat. The root of one half is 0.707.
+
+### Check
+All switches together: S1 and S2 are in series in one half, S3 and S4 in the other. $2.04^2 + 2.04^2 = 8.33 = 2.887^2$ ✓: the heats of S1 and S4 add up to that of the coil.
+
+The average current of S1 is **zero**, though it is hot: as much flows down as up.
 
 ```remember
-**Triangle: peak ÷ √3. Half the time: again ÷ √2.**
+Triangle: ÷ √3. On for half the time: × 0.707.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35451,17 +36388,36 @@ The rms value of the current through the switch $S_1$ is:
 ', solution_md = '**Answer: (B) 2.04 A.**
 
 ### The idea
-A ramp from −5 to +5 has the mean square $\dfrac{25}{3}$. S₁ has it only half of the time.
+A square wave across a pure inductor: the voltage is constant, so the current goes up in a **straight line**, $\Delta i = \dfrac{V\,\Delta t}{L}$, then down again. The current is a triangle around zero, from −peak to +peak.
 
-### This question
-$\sqrt{\dfrac{25}{6}} = 2.04$ A. Option **(B)**.
+S1 is on for half of the time. During this time the whole current of the coil flows through it (also the negative part: a MOSFET leads in both directions when it is on). In the other half it has no current.
+
+Two facts for rms values:
+
+```formula
+ramp from −P to +P: rms $= \dfrac{P}{\sqrt3}$. Only on for the part D of the time: times $\sqrt D$
+```
+
+### This question, step by step
+1. During the on time: $\dfrac{5}{\sqrt3} = 2.887$ A.
+2. On for one half: $2.887\times\sqrt{0.5} = $ **2.04 A**, option **(B)**.
 
 ### Why not the others
-- **(A) 2.88** the coil itself. The great trap.
-- **(C)** a sine. **(D)** no.
+- **(A) 2.88** is the rms of the coil current. This is the main trap.
+- **(C) 3.54** is $\dfrac{5}{\sqrt2}$: the formula of a sine.
+- **(D) 2.50** is half of the peak.
+
+Together: $\dfrac{5}{\sqrt6} = 2.04$.
+
+Why $\sqrt D$ and not D? The rms value looks at the heat, $i^2$. Half the time, half the heat. The root of one half is 0.707.
+
+### Check
+All switches together: S1 and S2 are in series in one half, S3 and S4 in the other. $2.04^2 + 2.04^2 = 8.33 = 2.887^2$ ✓: the heats of S1 and S4 add up to that of the coil.
+
+The average current of S1 is **zero**, though it is hot: as much flows down as up.
 
 ```remember
-**Triangle: peak ÷ √3. Half the time: again ÷ √2.**
+Triangle: ÷ √3. On for half the time: × 0.707.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35612,17 +36568,35 @@ $\sqrt{\dfrac{25}{6}} = 2.04$ A. Option **(B)**.
 ', '**Answer: (B) 3183.**
 
 ### The idea
-Only voltage and current of the **same frequency** give mean power. The current is a pure sine: so only the fundamental of the square counts.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$V_1 = \dfrac{4000}{\pi} = 1273$ V peak; $\dfrac{1273\cdot10}{2}\cos60° = 3183$ W. Option **(B)**.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+The current is a pure sine. Voltage and current of **different** frequencies give no average power. So only the fundamental of the voltage counts.
+
+### This question, step by step
+1. Peak of the fundamental: $\dfrac{4\times1000}{\pi} = 1273.2$ V.
+2. Angle between the two: $\dfrac\pi3 = 60^\circ$.
+3. $P = \dfrac12\times1273.2\times10\times\cos60^\circ = $ **3183 W**, option **(B)**.
 
 ### Why not the others
-- **(D) 6366** without the half. The great trap: both are peaks.
-- **(C)** sin for cos. **(A)** no.
+- **(D) 6366** forgets $\cos60^\circ$. This is the main trap.
+- **(C) 5513** uses $\sin60^\circ$: that is the reactive power.
+- **(A) 2500** takes 1000 V as the peak of the sine.
+
+The factor $\dfrac12$ comes from the two peak values: $\dfrac{1}{\sqrt2}\times\dfrac{1}{\sqrt2}$.
+
+### Check
+Directly: average of $1000\times i$ over the positive half: mean of $10\sin(\omega t - 60^\circ)$ from 0 to 180° is $\dfrac{10}{\pi}(\cos(-60^\circ) - \cos120^\circ) = \dfrac{10}{\pi}\times1 = 3.183$ A. Times 1000 V: 3183 W ✓. (The negative half gives the same.)
+
+This second way is short too, and needs no Fourier series.
+
+Average dc current from the source: 3.18 A.
 
 ```remember
-**Peaks: ½VI cos φ.**
+Sine current: only the **fundamental** of the voltage makes power.
 ```
 ', 'READY', 'NAT', 3180, 3186, 2, 'UNVERIFIED', 'gate-2022-58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35632,17 +36606,35 @@ $V_1 = \dfrac{4000}{\pi} = 1273$ V peak; $\dfrac{1273\cdot10}{2}\cos60° = 3183$
 ', solution_md = '**Answer: (B) 3183.**
 
 ### The idea
-Only voltage and current of the **same frequency** give mean power. The current is a pure sine: so only the fundamental of the square counts.
+A square wave of height V holds a sine wave of the wanted frequency and its odd harmonics:
 
-### This question
-$V_1 = \dfrac{4000}{\pi} = 1273$ V peak; $\dfrac{1273\cdot10}{2}\cos60° = 3183$ W. Option **(B)**.
+```formula
+fundamental: peak $\dfrac{4V}{\pi}$, rms $0.9V$. The n-th harmonic is $\dfrac1n$ of it (n = 3, 5, 7 …)
+```
+
+The current is a pure sine. Voltage and current of **different** frequencies give no average power. So only the fundamental of the voltage counts.
+
+### This question, step by step
+1. Peak of the fundamental: $\dfrac{4\times1000}{\pi} = 1273.2$ V.
+2. Angle between the two: $\dfrac\pi3 = 60^\circ$.
+3. $P = \dfrac12\times1273.2\times10\times\cos60^\circ = $ **3183 W**, option **(B)**.
 
 ### Why not the others
-- **(D) 6366** without the half. The great trap: both are peaks.
-- **(C)** sin for cos. **(A)** no.
+- **(D) 6366** forgets $\cos60^\circ$. This is the main trap.
+- **(C) 5513** uses $\sin60^\circ$: that is the reactive power.
+- **(A) 2500** takes 1000 V as the peak of the sine.
+
+The factor $\dfrac12$ comes from the two peak values: $\dfrac{1}{\sqrt2}\times\dfrac{1}{\sqrt2}$.
+
+### Check
+Directly: average of $1000\times i$ over the positive half: mean of $10\sin(\omega t - 60^\circ)$ from 0 to 180° is $\dfrac{10}{\pi}(\cos(-60^\circ) - \cos120^\circ) = \dfrac{10}{\pi}\times1 = 3.183$ A. Times 1000 V: 3183 W ✓. (The negative half gives the same.)
+
+This second way is short too, and needs no Fourier series.
+
+Average dc current from the source: 3.18 A.
 
 ```remember
-**Peaks: ½VI cos φ.**
+Sine current: only the **fundamental** of the voltage makes power.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3180, nat_max = 3186, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36019,19 +37011,30 @@ $\dfrac4\pi\cos\theta = 0.8$: $\cos\theta = 0.628$, 51.07°. Option **(B)**.
 ', '**Answer: (C) 31.83%.**
 
 ### The idea
-Total rms from the width; fundamental from the sine of half the width. The rest is distortion.
+A pulse of 150° instead of the full 180°. Two values are needed:
+
+```formula
+$$V_{rms} = V\sqrt{\frac{d}{180°}},\qquad V_1 = 0.9V\sin\frac d2$$
+```
+
+The THD says how much of the wave is "dirt" compared with the fundamental.
 
 ### This question, step by step
-1. $V_{rms}^2 = \dfrac{150}{180} = 0.833$
-2. $V_1^2 = (0.9\sin75°)^2 = 0.756$
-3. $\sqrt{\dfrac{0.833}{0.756}-1} \approx 0.32$: nearest **(C)**.
+1. $V_{rms}^2 = \dfrac{150}{180} = 0.8333$ (with V = 1).
+2. $V_1 = 0.9003\times\sin75^\circ = 0.8696$. $V_1^2 = 0.7562$.
+3. Dirt: $\sqrt{0.8333 - 0.7562} = 0.2776$.
+4. THD: $\dfrac{0.2776}{0.8696} = 0.319$: next to **31.83%**, option **(C)**.
 
 ### Why not the others
-- **(B) 48.42** the full square wave. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 48.42%** is the THD of the full square wave. This is the main trap.
+- **(D) 30.49%** and **(A) 65.65%** have no clear base. (D) lies near: with rough rounding one can land there. The difference $0.8333 - 0.7562$ is small, so keep four digits.
+
+A shorter form: $THD = \sqrt{\left(\dfrac{V_{rms}}{V_1}\right)^2 - 1} = \sqrt{\dfrac{0.8333}{0.7562} - 1} = \sqrt{0.102} = 0.319$ ✓.
+
+Is a narrower pulse always better? At 120° the third harmonic vanishes: THD 31%. The best lies near 135° (29%). Below that it rises again, because the fundamental becomes small.
 
 ```remember
-**Full square 48%, 120° pulse 31%.** Here 150° is in between, near the lowest.
+Keep **four digits** when two near numbers are subtracted.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-41', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36039,19 +37042,30 @@ Total rms from the width; fundamental from the sine of half the width. The rest 
 ', solution_md = '**Answer: (C) 31.83%.**
 
 ### The idea
-Total rms from the width; fundamental from the sine of half the width. The rest is distortion.
+A pulse of 150° instead of the full 180°. Two values are needed:
+
+```formula
+$$V_{rms} = V\sqrt{\frac{d}{180°}},\qquad V_1 = 0.9V\sin\frac d2$$
+```
+
+The THD says how much of the wave is "dirt" compared with the fundamental.
 
 ### This question, step by step
-1. $V_{rms}^2 = \dfrac{150}{180} = 0.833$
-2. $V_1^2 = (0.9\sin75°)^2 = 0.756$
-3. $\sqrt{\dfrac{0.833}{0.756}-1} \approx 0.32$: nearest **(C)**.
+1. $V_{rms}^2 = \dfrac{150}{180} = 0.8333$ (with V = 1).
+2. $V_1 = 0.9003\times\sin75^\circ = 0.8696$. $V_1^2 = 0.7562$.
+3. Dirt: $\sqrt{0.8333 - 0.7562} = 0.2776$.
+4. THD: $\dfrac{0.2776}{0.8696} = 0.319$: next to **31.83%**, option **(C)**.
 
 ### Why not the others
-- **(B) 48.42** the full square wave. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 48.42%** is the THD of the full square wave. This is the main trap.
+- **(D) 30.49%** and **(A) 65.65%** have no clear base. (D) lies near: with rough rounding one can land there. The difference $0.8333 - 0.7562$ is small, so keep four digits.
+
+A shorter form: $THD = \sqrt{\left(\dfrac{V_{rms}}{V_1}\right)^2 - 1} = \sqrt{\dfrac{0.8333}{0.7562} - 1} = \sqrt{0.102} = 0.319$ ✓.
+
+Is a narrower pulse always better? At 120° the third harmonic vanishes: THD 31%. The best lies near 135° (29%). Below that it rises again, because the fundamental becomes small.
 
 ```remember
-**Full square 48%, 120° pulse 31%.** Here 150° is in between, near the lowest.
+Keep **four digits** when two near numbers are subtracted.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36181,17 +37195,24 @@ $\dfrac{\cos150°/5}{\cos30°}$: size $\dfrac15 = 20\%$. Option **(C)**.
 ', '**Answer: (B) $V_s\sqrt{\dfrac{\varphi}{\pi}}$.**
 
 ### The idea
-Two square waves, one a little later. Their difference is not zero only where they disagree: two pulses of width φ.
+Each leg makes a simple wave between 0 and $V_s$. The load sees the **difference** of the two. When both are high or both are low, the load gets nothing. So the shift between the legs decides how wide the pulses are.
 
-### This question
-$V_s^2\cdot\dfrac{2\varphi}{2\pi}$, root: option **(B)**.
+### This question, step by step
+1. $v_{12} = v_{10} - v_{20}$.
+2. It is $+V_s$ for the angle $\varphi$ (leg 1 already high, leg 2 not yet), and $-V_s$ for the angle $\varphi$ half a period later. Else zero.
+3. rms: height × root of the part of the time: $V_s\sqrt{\dfrac{2\varphi}{2\pi}} = $ $V_s\sqrt{\dfrac\varphi\pi}$, option **(B)**.
 
 ### Why not the others
-- **(C)** only one pulse. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** $V_s\sqrt{\dfrac{\varphi}{2\pi}}$ counts only one of the two pulses. This is the main trap.
+- **(A)** has $\varphi$ without the root.
+- **(D)** does not contain $\varphi$ at all.
+
+Test the options with $\varphi = \pi$: the legs work exactly against each other, a full square wave. Its rms must be $V_s$. (B) gives $V_s$ ✓. (C) gives $0.707V_s$, (A) also $0.707V_s$, (D) $0.318V_s$. So only (B) is possible. A ten-second solution!
+
+This is the **phase-shift control**. Each switch is still on for half of the time, but the output voltage can be set from zero to full. Fundamental: $0.9V_s\sin\dfrac\varphi2$.
 
 ```remember
-**Phase shift control: φ = π gives full, φ = 0 nothing.**
+Test with **φ = π**: must give $V_s$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36201,17 +37222,24 @@ $V_s^2\cdot\dfrac{2\varphi}{2\pi}$, root: option **(B)**.
 ', solution_md = '**Answer: (B) $V_s\sqrt{\dfrac{\varphi}{\pi}}$.**
 
 ### The idea
-Two square waves, one a little later. Their difference is not zero only where they disagree: two pulses of width φ.
+Each leg makes a simple wave between 0 and $V_s$. The load sees the **difference** of the two. When both are high or both are low, the load gets nothing. So the shift between the legs decides how wide the pulses are.
 
-### This question
-$V_s^2\cdot\dfrac{2\varphi}{2\pi}$, root: option **(B)**.
+### This question, step by step
+1. $v_{12} = v_{10} - v_{20}$.
+2. It is $+V_s$ for the angle $\varphi$ (leg 1 already high, leg 2 not yet), and $-V_s$ for the angle $\varphi$ half a period later. Else zero.
+3. rms: height × root of the part of the time: $V_s\sqrt{\dfrac{2\varphi}{2\pi}} = $ $V_s\sqrt{\dfrac\varphi\pi}$, option **(B)**.
 
 ### Why not the others
-- **(C)** only one pulse. The great trap.
-- **(A)**, **(D)** no.
+- **(C)** $V_s\sqrt{\dfrac{\varphi}{2\pi}}$ counts only one of the two pulses. This is the main trap.
+- **(A)** has $\varphi$ without the root.
+- **(D)** does not contain $\varphi$ at all.
+
+Test the options with $\varphi = \pi$: the legs work exactly against each other, a full square wave. Its rms must be $V_s$. (B) gives $V_s$ ✓. (C) gives $0.707V_s$, (A) also $0.707V_s$, (D) $0.318V_s$. So only (B) is possible. A ten-second solution!
+
+This is the **phase-shift control**. Each switch is still on for half of the time, but the output voltage can be set from zero to full. Fundamental: $0.9V_s\sin\dfrac\varphi2$.
 
 ```remember
-**Phase shift control: φ = π gives full, φ = 0 nothing.**
+Test with **φ = π**: must give $V_s$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36529,18 +37557,29 @@ A is always tied to one rail: by a transistor or, when none is gated, by a diode
 ', '**Answer: (C) 77.2.**
 
 ### The idea
-A notch works against the fundamental. Take a quarter: plus up to α, then minus.
+The wave changes its sign inside the half period. These notches make the fundamental smaller. So one can set the voltage without changing the dc supply.
+
+The wave is symmetrical. So it is enough to look at the first quarter, and take it four times.
+
+```formula
+peak of the fundamental: $\dfrac{4}{\pi}\displaystyle\int_0^{\pi/2}v\sin\theta\,d\theta$
+```
 
 ### This question, step by step
-1. Peak: $\dfrac{400}{\pi}(1-2\cos\alpha)$
-2. $= 70.7$: $\cos\alpha = 0.222$
-3. $\alpha = 77.2°$. Option **(C)**.
+1. 0 to α: +100. α to 90°: −100.
+2. Integral of the sine: from 0 to α: $1 - \cos\alpha$. From α to 90°: $\cos\alpha$.
+3. Peak: $\dfrac{400}{\pi}(1 - 2\cos\alpha)$.
+4. Wanted: rms 50, so peak 70.7: $1 - 2\cos\alpha = \dfrac{70.7}{127.3} = 0.555$.
+5. $\cos\alpha = 0.222$, $\alpha = $ **77.2°**, option **(C)** (official range 76.5 to 78.0).
 
 ### Why not the others
-50 taken as the peak gives 72.3°: the great trap, not listed. **(A)**, **(B)**, **(D)** no.
+- With 50 as the peak one gets $\cos\alpha = 0.304$ and 72.3°. This is the usual main trap. **(B) 70.5** lies near it.
+- **(A) 64.3** and **(D) 83.6** have no clear base.
+
+Why the range from 60° to 90°? At α = 60° $\cos\alpha = \frac12$: the fundamental is zero. At 90° it is the full square wave (90 V rms). So 50 V lies somewhere between, a bit above the middle ✓.
 
 ```remember
-**rms given → first · √2.** At α = 60° it would be zero, so α > 60° ✓.
+rms given: first **× √2** for the peak.
 ```
 ', 'READY', 'NAT', 76.5, 78.0, 3, 'OFFICIAL_KEY', 'gate-2014-s1-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36550,18 +37589,29 @@ A notch works against the fundamental. Take a quarter: plus up to α, then minus
 ', solution_md = '**Answer: (C) 77.2.**
 
 ### The idea
-A notch works against the fundamental. Take a quarter: plus up to α, then minus.
+The wave changes its sign inside the half period. These notches make the fundamental smaller. So one can set the voltage without changing the dc supply.
+
+The wave is symmetrical. So it is enough to look at the first quarter, and take it four times.
+
+```formula
+peak of the fundamental: $\dfrac{4}{\pi}\displaystyle\int_0^{\pi/2}v\sin\theta\,d\theta$
+```
 
 ### This question, step by step
-1. Peak: $\dfrac{400}{\pi}(1-2\cos\alpha)$
-2. $= 70.7$: $\cos\alpha = 0.222$
-3. $\alpha = 77.2°$. Option **(C)**.
+1. 0 to α: +100. α to 90°: −100.
+2. Integral of the sine: from 0 to α: $1 - \cos\alpha$. From α to 90°: $\cos\alpha$.
+3. Peak: $\dfrac{400}{\pi}(1 - 2\cos\alpha)$.
+4. Wanted: rms 50, so peak 70.7: $1 - 2\cos\alpha = \dfrac{70.7}{127.3} = 0.555$.
+5. $\cos\alpha = 0.222$, $\alpha = $ **77.2°**, option **(C)** (official range 76.5 to 78.0).
 
 ### Why not the others
-50 taken as the peak gives 72.3°: the great trap, not listed. **(A)**, **(B)**, **(D)** no.
+- With 50 as the peak one gets $\cos\alpha = 0.304$ and 72.3°. This is the usual main trap. **(B) 70.5** lies near it.
+- **(A) 64.3** and **(D) 83.6** have no clear base.
+
+Why the range from 60° to 90°? At α = 60° $\cos\alpha = \frac12$: the fundamental is zero. At 90° it is the full square wave (90 V rms). So 50 V lies somewhere between, a bit above the middle ✓.
 
 ```remember
-**rms given → first · √2.** At α = 60° it would be zero, so α > 60° ✓.
+rms given: first **× √2** for the peak.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 76.5, nat_max = 78.0, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36614,18 +37664,35 @@ A notch works against the fundamental. Take a quarter: plus up to α, then minus
 ', '**Answer: (C) $500\sqrt2$.**
 
 ### The idea
-Backwards: power → current → voltage → DC. And look at the drawing: **each** source is $V_{DC}$.
+Go backwards from the load to the source: power → current → voltage → dc voltage.
+
+A half bridge switches one end of the load between the upper and the lower source. Here **each** source is $V_{DC}$. So the load sees $\pm V_{DC}$.
+
+```formula
+peak of the fundamental $= M\times V_{DC}$ (each source $V_{DC}$)
+```
 
 ### This question, step by step
-1. $\sqrt{\dfrac{1440}{40}} = 6$ A; · 50 Ω = 300 V rms, $300\sqrt2$ peak
-2. $\dfrac{300\sqrt2}{0.6} = 500\sqrt2$. Option **(C)**.
+1. $X = 100\pi\times\dfrac{0.3}{\pi} = 30$ Ω. $Z = \sqrt{40^2 + 30^2} = 50$ Ω.
+2. $I^2\times40 = 1440$, $I = 6$ A rms.
+3. $V_1 = 6\times50 = 300$ V rms, so peak $300\sqrt2$.
+4. $0.6\,V_{DC} = 300\sqrt2$, $V_{DC} = $ **$500\sqrt2$** V, option **(C)**.
 
 ### Why not the others
-- **(D)** with $V_{DC}/2$. **(B)** rms for peak. The great traps.
-- **(A)** no.
+- **(D) $1000\sqrt2$** takes $\pm\dfrac{V_{DC}}{2}$. This is the main trap. In many books the **whole** source is called $V_{DC}$. In this picture each half is.
+- **(B) 500** forgets the √2.
+- **(A) $300\sqrt2$** forgets the modulation index.
+
+So look at the picture first: where is $V_{DC}$ written?
+
+Why may one use only the fundamental? "At 50 Hz the load draws 1.44 kW" says it: the power at this frequency is meant.
+
+Pretty numbers (3-4-5) are a sign that you are on the right way.
+
+Power factor: $\dfrac{40}{50} = 0.8$.
 
 ```remember
-**SPWM peak = M × the swing from the middle.**
+Half bridge: check whether $V_{DC}$ is **one half or the whole**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-2-39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36635,18 +37702,35 @@ Backwards: power → current → voltage → DC. And look at the drawing: **each
 ', solution_md = '**Answer: (C) $500\sqrt2$.**
 
 ### The idea
-Backwards: power → current → voltage → DC. And look at the drawing: **each** source is $V_{DC}$.
+Go backwards from the load to the source: power → current → voltage → dc voltage.
+
+A half bridge switches one end of the load between the upper and the lower source. Here **each** source is $V_{DC}$. So the load sees $\pm V_{DC}$.
+
+```formula
+peak of the fundamental $= M\times V_{DC}$ (each source $V_{DC}$)
+```
 
 ### This question, step by step
-1. $\sqrt{\dfrac{1440}{40}} = 6$ A; · 50 Ω = 300 V rms, $300\sqrt2$ peak
-2. $\dfrac{300\sqrt2}{0.6} = 500\sqrt2$. Option **(C)**.
+1. $X = 100\pi\times\dfrac{0.3}{\pi} = 30$ Ω. $Z = \sqrt{40^2 + 30^2} = 50$ Ω.
+2. $I^2\times40 = 1440$, $I = 6$ A rms.
+3. $V_1 = 6\times50 = 300$ V rms, so peak $300\sqrt2$.
+4. $0.6\,V_{DC} = 300\sqrt2$, $V_{DC} = $ **$500\sqrt2$** V, option **(C)**.
 
 ### Why not the others
-- **(D)** with $V_{DC}/2$. **(B)** rms for peak. The great traps.
-- **(A)** no.
+- **(D) $1000\sqrt2$** takes $\pm\dfrac{V_{DC}}{2}$. This is the main trap. In many books the **whole** source is called $V_{DC}$. In this picture each half is.
+- **(B) 500** forgets the √2.
+- **(A) $300\sqrt2$** forgets the modulation index.
+
+So look at the picture first: where is $V_{DC}$ written?
+
+Why may one use only the fundamental? "At 50 Hz the load draws 1.44 kW" says it: the power at this frequency is meant.
+
+Pretty numbers (3-4-5) are a sign that you are on the right way.
+
+Power factor: $\dfrac{40}{50} = 0.8$.
 
 ```remember
-**SPWM peak = M × the swing from the middle.**
+Half bridge: check whether $V_{DC}$ is **one half or the whole**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -36710,18 +37794,30 @@ Backwards: power → current → voltage → DC. And look at the drawing: **each
 ', '**Answer: (B) 62.8.**
 
 ### The idea
-The bridge gives 70 V of 50 Hz. Then comes a voltage divider: L in front, C beside R.
+The bridge makes many fast pulses. Their slow part is the wanted 50 Hz sine. For PWM the size of this part is simple:
+
+```formula
+peak of the fundamental $= m\times V_{dc}$
+```
+
+Then comes a filter (L in series, C beside R). At 50 Hz it changes the voltage a little. So use the divider.
 
 ### This question, step by step
-1. $X_L = 3$, $X_C = 50\ \Omega$; R ∥ C ≈ $4.95-j0.5$
-2. $70\cdot\dfrac{4.975}{|4.95+j2.5|} = 62.8$ V. Option **(B)**.
+1. Bridge: $0.7\times100 = 70$ V peak.
+2. $X_L = 314.16\times9.55\times10^{-3} = 3$ Ω. $X_C = \dfrac{1}{314.16\times63.66\times10^{-6}} = 50$ Ω.
+3. Use admittances: $\dfrac{V_o}{V_{in}} = \dfrac{1}{1 + j3\left(\frac15 + \frac{j}{50}\right)} = \dfrac{1}{1 - 0.06 + j0.6} = \dfrac{1}{0.94 + j0.6}$.
+4. Size: $\sqrt{0.8836 + 0.36} = 1.115$.
+5. $V_o = \dfrac{70}{1.115} = $ **62.8 V**, option **(B)** (official range 60 to 64).
 
 ### Why not the others
-- **(C) 70** without the filter. The great trap.
-- **(A)** rms of 70. **(D)** no.
+- **(C) 70** forgets the filter. This is the main trap.
+- **(A) 49.5** is the rms value of 70.
+- **(D) 88.9** is $62.8\times\sqrt2$. "Amplitude" is already the peak.
+
+The switching frequency of 50 kHz is only needed to know that the filter removes the fast part: there $X_L$ is 3000 Ω and $X_C$ only 0.05 Ω.
 
 ```remember
-**The filter blocks 50 kHz, but it costs a little at 50 Hz too.**
+PWM full bridge: peak = **m · V_dc**. Then the filter at 50 Hz.
 ```
 ', 'READY', 'NAT', 60, 64, 3, 'OFFICIAL_KEY', 'gate-2015-s1-43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -36731,18 +37827,30 @@ The bridge gives 70 V of 50 Hz. Then comes a voltage divider: L in front, C besi
 ', solution_md = '**Answer: (B) 62.8.**
 
 ### The idea
-The bridge gives 70 V of 50 Hz. Then comes a voltage divider: L in front, C beside R.
+The bridge makes many fast pulses. Their slow part is the wanted 50 Hz sine. For PWM the size of this part is simple:
+
+```formula
+peak of the fundamental $= m\times V_{dc}$
+```
+
+Then comes a filter (L in series, C beside R). At 50 Hz it changes the voltage a little. So use the divider.
 
 ### This question, step by step
-1. $X_L = 3$, $X_C = 50\ \Omega$; R ∥ C ≈ $4.95-j0.5$
-2. $70\cdot\dfrac{4.975}{|4.95+j2.5|} = 62.8$ V. Option **(B)**.
+1. Bridge: $0.7\times100 = 70$ V peak.
+2. $X_L = 314.16\times9.55\times10^{-3} = 3$ Ω. $X_C = \dfrac{1}{314.16\times63.66\times10^{-6}} = 50$ Ω.
+3. Use admittances: $\dfrac{V_o}{V_{in}} = \dfrac{1}{1 + j3\left(\frac15 + \frac{j}{50}\right)} = \dfrac{1}{1 - 0.06 + j0.6} = \dfrac{1}{0.94 + j0.6}$.
+4. Size: $\sqrt{0.8836 + 0.36} = 1.115$.
+5. $V_o = \dfrac{70}{1.115} = $ **62.8 V**, option **(B)** (official range 60 to 64).
 
 ### Why not the others
-- **(C) 70** without the filter. The great trap.
-- **(A)** rms of 70. **(D)** no.
+- **(C) 70** forgets the filter. This is the main trap.
+- **(A) 49.5** is the rms value of 70.
+- **(D) 88.9** is $62.8\times\sqrt2$. "Amplitude" is already the peak.
+
+The switching frequency of 50 kHz is only needed to know that the filter removes the fast part: there $X_L$ is 3000 Ω and $X_C$ only 0.05 Ω.
 
 ```remember
-**The filter blocks 50 kHz, but it costs a little at 50 Hz too.**
+PWM full bridge: peak = **m · V_dc**. Then the filter at 50 Hz.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 60, nat_max = 64, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
