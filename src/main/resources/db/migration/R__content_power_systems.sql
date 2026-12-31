@@ -42418,17 +42418,26 @@ Option **(C)**.
 ', '**Answer: (C) $V_{F1}$ lags $I_{F1}$ and $V_{F2}$ leads $I_{F2}$.**
 
 ### The idea
-Fault current is inductive: it lags the voltage, seen **towards the fault**. Fault ahead: as usual. Fault behind: the current runs backwards through the meter: turned by 180°.
+Power lines are nearly pure coils. So a fault current is always **behind** the voltage, if one counts the current in the direction from the bus **into** the fault.
 
-### This question
-F2 ahead: V leads I. F1 behind: V lags I. Option **(C)**.
+The measuring direction is fixed here: from A to B.
+
+### This question, step by step
+1. Fault at F2 (in front, on the line): the current flows from A into the line, just in the measuring direction. It lags. **V leads I**.
+2. Fault at F1 (behind bus A): the current comes from B and flows through the line towards A. This is **against** the measuring direction. The measured current is turned by 180°. Lagging by 90° becomes leading by 90°. **V lags I**.
+3. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the direction. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** both lead is the main trap: one forgets the direction.
+- **(B)** has the two exchanged.
+- **(D)** both lag: impossible, since one of the faults lies in front.
+
+This is the principle of the **directional relay**. It compares the angle of voltage and current. So it knows on which side the fault is. It trips only for a fault in front (F2) and ignores F1, although the current may be just as large.
+
+Where is it needed? In rings and on double lines, where the current can come from two sides. In a simple radial line it can only come from one side.
 
 ```remember
-**This is how a directional relay tells front from back.**
+Fault in front: V leads. Fault behind: current **turned round**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42436,17 +42445,26 @@ F2 ahead: V leads I. F1 behind: V lags I. Option **(C)**.
 ', solution_md = '**Answer: (C) $V_{F1}$ lags $I_{F1}$ and $V_{F2}$ leads $I_{F2}$.**
 
 ### The idea
-Fault current is inductive: it lags the voltage, seen **towards the fault**. Fault ahead: as usual. Fault behind: the current runs backwards through the meter: turned by 180°.
+Power lines are nearly pure coils. So a fault current is always **behind** the voltage, if one counts the current in the direction from the bus **into** the fault.
 
-### This question
-F2 ahead: V leads I. F1 behind: V lags I. Option **(C)**.
+The measuring direction is fixed here: from A to B.
+
+### This question, step by step
+1. Fault at F2 (in front, on the line): the current flows from A into the line, just in the measuring direction. It lags. **V leads I**.
+2. Fault at F1 (behind bus A): the current comes from B and flows through the line towards A. This is **against** the measuring direction. The measured current is turned by 180°. Lagging by 90° becomes leading by 90°. **V lags I**.
+3. Option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the direction. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** both lead is the main trap: one forgets the direction.
+- **(B)** has the two exchanged.
+- **(D)** both lag: impossible, since one of the faults lies in front.
+
+This is the principle of the **directional relay**. It compares the angle of voltage and current. So it knows on which side the fault is. It trips only for a fault in front (F2) and ignores F1, although the current may be just as large.
+
+Where is it needed? In rings and on double lines, where the current can come from two sides. In a simple radial line it can only come from one side.
 
 ```remember
-**This is how a directional relay tells front from back.**
+Fault in front: V leads. Fault behind: current **turned round**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44616,17 +44634,24 @@ Fault resistance cheats $Z$, not $X$. **Reactance relay: earth faults and short 
 ', '**Answer: (D) 6.25.**
 
 ### The idea
-A fault just at the end of the guarded part gives the smallest current at which the relay must act.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-$0.8\cdot0.2 = 0.16$; $\dfrac1{0.16} = 6.25$. Option **(D)**.
+### This question, step by step
+1. The relay reaches 80% of 0.2 pu: 0.16 pu.
+2. A fault exactly at the end of its reach: $\dfrac{1}{0.16} = $ **6.25 pu**, option **(D)**.
+3. A nearer fault gives more current, a further one less. So 6.25 is the threshold.
 
 ### Why not the others
-- **(C) 5** fault at the far end (100%). The great trap.
-- **(A)**, **(B)** no.
+- **(C) 5.00** takes the whole line: $\dfrac{1}{0.2}$. This is the main trap. Such a fault lies at the far end. The relay should **not** trip in its first zone.
+- **(A) 1.00** is the rated current.
+- **(B) 3.61** has no clear base.
+
+"No generation at the load bus": so the fault is fed only from one side, and the simple division is right. The reactance of the generator is not needed, because the voltage at the relay is given as 1 pu.
+
+Why only 80%? Current and voltage transformers have errors of a few percent. If one set 100%, a fault just behind the next bus could also open this line. The last 20% are covered by the second zone, which waits 0.3 s.
 
 ```remember
-**Nearer fault, larger current: threshold at the edge of the zone.**
+Threshold = V ÷ **(0.8 X)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44634,17 +44659,24 @@ $0.8\cdot0.2 = 0.16$; $\dfrac1{0.16} = 6.25$. Option **(D)**.
 ', solution_md = '**Answer: (D) 6.25.**
 
 ### The idea
-A fault just at the end of the guarded part gives the smallest current at which the relay must act.
+A **distance relay** divides voltage by current. This gives the impedance up to the fault, so the distance. If it is smaller than the set value, the relay trips. It is usually set to about 80% of the line, so that it never trips for a fault in the next line.
 
-### This question
-$0.8\cdot0.2 = 0.16$; $\dfrac1{0.16} = 6.25$. Option **(D)**.
+### This question, step by step
+1. The relay reaches 80% of 0.2 pu: 0.16 pu.
+2. A fault exactly at the end of its reach: $\dfrac{1}{0.16} = $ **6.25 pu**, option **(D)**.
+3. A nearer fault gives more current, a further one less. So 6.25 is the threshold.
 
 ### Why not the others
-- **(C) 5** fault at the far end (100%). The great trap.
-- **(A)**, **(B)** no.
+- **(C) 5.00** takes the whole line: $\dfrac{1}{0.2}$. This is the main trap. Such a fault lies at the far end. The relay should **not** trip in its first zone.
+- **(A) 1.00** is the rated current.
+- **(B) 3.61** has no clear base.
+
+"No generation at the load bus": so the fault is fed only from one side, and the simple division is right. The reactance of the generator is not needed, because the voltage at the relay is given as 1 pu.
+
+Why only 80%? Current and voltage transformers have errors of a few percent. If one set 100%, a fault just behind the next bus could also open this line. The last 20% are covered by the second zone, which waits 0.3 s.
 
 ```remember
-**Nearer fault, larger current: threshold at the edge of the zone.**
+Threshold = V ÷ **(0.8 X)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45043,16 +45075,24 @@ Loss of excitation → draws VARs → $X$ goes negative → **offset mho**.
 ', '**Answer: (C) 0.375 A.**
 
 ### The idea
-What goes in must come out. The difference has leaked off, and that is what flows in the operating coil.
+**Differential protection**: what goes in must come out. If the currents at both ends of a winding differ, something leaks away inside. The operating coil gets just this difference.
 
-### This question
-$30\cdot\dfrac{5}{400} = 0.375$ A. Option **(C)**.
+### This question, step by step
+1. Difference: $250 - 220 = 30$ A.
+2. Through the current transformer: $30\times\dfrac{5}{400} = $ **0.375 A**, option **(C)**.
 
 ### Why not the others
-- **(B)**, **(A)** half, **(D)** no. The trap: the sum (5.875) flows in no operating coil.
+- **(D) 0.6** has no clear base. **(B) 0.3** divides by 100. **(A) 0.1875** is half. This is the main trap: one takes the mean or half of the difference; the half appears only in the **restraining** coil.
+- Adding both: 5.9 A. This would be the case if a current transformer is connected the wrong way round. Then the protection would trip at once in normal running.
+
+Or do it one by one: $250\times\dfrac{5}{400} = 3.125$ A, $220\times\dfrac{5}{400} = 2.75$ A. Difference 0.375 ✓.
+
+Would the relay trip? It depends on the setting. Usually 10 to 20% of 5 A, that is 0.5 to 1 A. So this small fault might not be seen! A high-resistance earth fault is hard to find for this protection. That is why there is an additional earth fault relay.
+
+A percentage differential relay also has a restraining coil, so that small errors at large currents do no harm.
 
 ```remember
-**Operating coil: difference. Restraining coil: mean.**
+Operating coil: **difference** ÷ CT ratio.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45060,16 +45100,24 @@ $30\cdot\dfrac{5}{400} = 0.375$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 0.375 A.**
 
 ### The idea
-What goes in must come out. The difference has leaked off, and that is what flows in the operating coil.
+**Differential protection**: what goes in must come out. If the currents at both ends of a winding differ, something leaks away inside. The operating coil gets just this difference.
 
-### This question
-$30\cdot\dfrac{5}{400} = 0.375$ A. Option **(C)**.
+### This question, step by step
+1. Difference: $250 - 220 = 30$ A.
+2. Through the current transformer: $30\times\dfrac{5}{400} = $ **0.375 A**, option **(C)**.
 
 ### Why not the others
-- **(B)**, **(A)** half, **(D)** no. The trap: the sum (5.875) flows in no operating coil.
+- **(D) 0.6** has no clear base. **(B) 0.3** divides by 100. **(A) 0.1875** is half. This is the main trap: one takes the mean or half of the difference; the half appears only in the **restraining** coil.
+- Adding both: 5.9 A. This would be the case if a current transformer is connected the wrong way round. Then the protection would trip at once in normal running.
+
+Or do it one by one: $250\times\dfrac{5}{400} = 3.125$ A, $220\times\dfrac{5}{400} = 2.75$ A. Difference 0.375 ✓.
+
+Would the relay trip? It depends on the setting. Usually 10 to 20% of 5 A, that is 0.5 to 1 A. So this small fault might not be seen! A high-resistance earth fault is hard to find for this protection. That is why there is an additional earth fault relay.
+
+A percentage differential relay also has a restraining coil, so that small errors at large currents do no harm.
 
 ```remember
-**Operating coil: difference. Restraining coil: mean.**
+Operating coil: **difference** ÷ CT ratio.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47989,20 +48037,28 @@ ends, top positive). For a power flow of 750 MW from System 1 to System 2, the v
 are given by: $V_1 = 500$ kV, $V_2 = 485$ kV and $I = 1.5$ kA. If the direction of power flow is to be reversed (that is,
 from System 2 to System 1) without changing the electrical connections, then which one of the following combinations is
 feasible?
-', '**Answer: (B) $V_1 = -485$ kV, $V_2 = -500$ kV, $I = 1.5$ kA.**
+', '**Answer: (B) $V_1 = -485$ kV, $V_2 = -500$ kV and $I = 1.5$ kA.**
 
 ### The idea
-Thyristors let current through in one direction only. So to turn the power round, turn **both voltages** round.
+A thyristor lets the current flow in one direction only. So in this kind of dc line the current can never be reversed. To send power the other way one turns round the **voltages** of both ends.
 
-### This question
-$I$ stays. System 2 now sends: larger in size: 500. And −485 is higher than −500: current still runs from 1 to 2 ✓. Option **(B)**.
+### This question, step by step
+1. I stays +1.5 kA. So (C) and (D) fall.
+2. The current flows from 1 to 2. So end 1 must have the higher voltage: $V_1 > V_2$.
+3. (A): −500 > −485? No. (B): $-485 > -500$ ✓. Option **(B)**.
 
 ### Why not the others
-- **(A)** −500 to −485: current would run backwards. The great trap.
-- **(C)**, **(D)** negative current: impossible.
+- **(A)** is the main trap: one simply puts a minus before both. But then the current would have to flow from 2 to 1.
+- **(C)** reverses the current: not possible with thyristors. It would be right for the newer converters with IGBTs. There the current is reversed and the voltage stays.
+
+Power now: end 2: $-500\times1.5$: it gives 750 MW. End 1 gets $485\times1.5 = 727.5$ MW. The difference of 22.5 MW is lost in the line, as before ✓ ($15$ kV × 1.5 kA).
+
+So the sending end always has the **larger size** of voltage. In the first case it was system 1 with 500, now it is system 2 with 500. This test alone leads to (B).
+
+In practice the firing angles are changed: the rectifier becomes the inverter and the other way round, in less than half a second.
 
 ```remember
-**Classic HVDC: reverse the voltage. VSC: reverse the current.**
+Thyristors: **turn V, keep I**. Sender has the larger |V|.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -48012,20 +48068,28 @@ ends, top positive). For a power flow of 750 MW from System 1 to System 2, the v
 are given by: $V_1 = 500$ kV, $V_2 = 485$ kV and $I = 1.5$ kA. If the direction of power flow is to be reversed (that is,
 from System 2 to System 1) without changing the electrical connections, then which one of the following combinations is
 feasible?
-', solution_md = '**Answer: (B) $V_1 = -485$ kV, $V_2 = -500$ kV, $I = 1.5$ kA.**
+', solution_md = '**Answer: (B) $V_1 = -485$ kV, $V_2 = -500$ kV and $I = 1.5$ kA.**
 
 ### The idea
-Thyristors let current through in one direction only. So to turn the power round, turn **both voltages** round.
+A thyristor lets the current flow in one direction only. So in this kind of dc line the current can never be reversed. To send power the other way one turns round the **voltages** of both ends.
 
-### This question
-$I$ stays. System 2 now sends: larger in size: 500. And −485 is higher than −500: current still runs from 1 to 2 ✓. Option **(B)**.
+### This question, step by step
+1. I stays +1.5 kA. So (C) and (D) fall.
+2. The current flows from 1 to 2. So end 1 must have the higher voltage: $V_1 > V_2$.
+3. (A): −500 > −485? No. (B): $-485 > -500$ ✓. Option **(B)**.
 
 ### Why not the others
-- **(A)** −500 to −485: current would run backwards. The great trap.
-- **(C)**, **(D)** negative current: impossible.
+- **(A)** is the main trap: one simply puts a minus before both. But then the current would have to flow from 2 to 1.
+- **(C)** reverses the current: not possible with thyristors. It would be right for the newer converters with IGBTs. There the current is reversed and the voltage stays.
+
+Power now: end 2: $-500\times1.5$: it gives 750 MW. End 1 gets $485\times1.5 = 727.5$ MW. The difference of 22.5 MW is lost in the line, as before ✓ ($15$ kV × 1.5 kA).
+
+So the sending end always has the **larger size** of voltage. In the first case it was system 1 with 500, now it is system 2 with 500. This test alone leads to (B).
+
+In practice the firing angles are changed: the rectifier becomes the inverter and the other way round, in less than half a second.
 
 ```remember
-**Classic HVDC: reverse the voltage. VSC: reverse the current.**
+Thyristors: **turn V, keep I**. Sender has the larger |V|.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

@@ -32417,17 +32417,30 @@ At least **double**. $2f_{max}$ = Nyquist **rate**. Too slow → aliasing, and n
 ', '**Answer: (C) 14.**
 
 ### The idea
-Only the fastest wave counts, and it must be caught at least twice per round.
+A film shows a wheel in single pictures. If the wheel turns fast and the pictures are few, it seems to turn slowly or backwards. For signals the same rule holds: one needs at least **two samples in each period** of the fastest part.
 
-### This question
-$14\pi = 2\pi\times7$: 7 Hz. Twice: 14 Hz. Option **(C)**.
+```formula
+minimum sampling rate $= 2\times$ highest frequency in the signal (in Hz: $f = \dfrac{\omega}{2\pi}$)
+```
+
+### This question, step by step
+1. The parts: $8\pi$, $12\pi$, $14\pi$ rad/s. In Hz: 4, 6, 7.
+2. Highest: 7 Hz.
+3. $2\times7 = $ **14 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 28** takes 14 as the frequency. The great trap.
-- **(A) 7** forgets the doubling. **(B)** the wave with the largest amplitude: size does not matter.
+- **(D) 28** takes 14 as the frequency: the 2π is forgotten. This is the main trap.
+- **(A) 7** is the highest frequency itself, without the 2.
+- **(B) 12** doubles the 6. The part with 6 Hz has the largest height, but the height does not matter. Only the frequency counts.
+
+A fast way: in $\sin(k\pi t)$ the frequency is $\dfrac k2$. Twice of it is k. So the wanted rate is simply the number before π: 14.
+
+Strictly a pure sine at exactly half the sampling rate is a limit case: with bad luck each sample falls on a zero. In practice one takes more, 2.5 to 10 times. A CD uses 44.1 kHz for tones up to 20 kHz.
+
+What if one samples with 10 Hz? The 7 Hz part would appear as $10 - 7 = 3$ Hz, a tone that never existed.
 
 ```remember
-**The number before πt is already the Nyquist rate.** 14π → 14 Hz. Quick!
+$\sin(k\pi t)$: rate = **k** Hz. Only the fastest part counts.
 ```
 ', 'READY', 'NAT', 14, 14, 1, 'UNVERIFIED', 'gate-2014-s3-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -32435,17 +32448,30 @@ $14\pi = 2\pi\times7$: 7 Hz. Twice: 14 Hz. Option **(C)**.
 ', solution_md = '**Answer: (C) 14.**
 
 ### The idea
-Only the fastest wave counts, and it must be caught at least twice per round.
+A film shows a wheel in single pictures. If the wheel turns fast and the pictures are few, it seems to turn slowly or backwards. For signals the same rule holds: one needs at least **two samples in each period** of the fastest part.
 
-### This question
-$14\pi = 2\pi\times7$: 7 Hz. Twice: 14 Hz. Option **(C)**.
+```formula
+minimum sampling rate $= 2\times$ highest frequency in the signal (in Hz: $f = \dfrac{\omega}{2\pi}$)
+```
+
+### This question, step by step
+1. The parts: $8\pi$, $12\pi$, $14\pi$ rad/s. In Hz: 4, 6, 7.
+2. Highest: 7 Hz.
+3. $2\times7 = $ **14 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 28** takes 14 as the frequency. The great trap.
-- **(A) 7** forgets the doubling. **(B)** the wave with the largest amplitude: size does not matter.
+- **(D) 28** takes 14 as the frequency: the 2π is forgotten. This is the main trap.
+- **(A) 7** is the highest frequency itself, without the 2.
+- **(B) 12** doubles the 6. The part with 6 Hz has the largest height, but the height does not matter. Only the frequency counts.
+
+A fast way: in $\sin(k\pi t)$ the frequency is $\dfrac k2$. Twice of it is k. So the wanted rate is simply the number before π: 14.
+
+Strictly a pure sine at exactly half the sampling rate is a limit case: with bad luck each sample falls on a zero. In practice one takes more, 2.5 to 10 times. A CD uses 44.1 kHz for tones up to 20 kHz.
+
+What if one samples with 10 Hz? The 7 Hz part would appear as $10 - 7 = 3$ Hz, a tone that never existed.
 
 ```remember
-**The number before πt is already the Nyquist rate.** 14π → 14 Hz. Quick!
+$\sin(k\pi t)$: rate = **k** Hz. Only the fastest part counts.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14, nat_max = 14, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33696,38 +33722,78 @@ Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...', 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
-', '**Answer: (C) $0.9 < |z| < 1/0.9$.**
+', '**Answer: (C).**
 
 ### The idea
-The signal dies away on **both** sides. The right half demands: outside 0.9. The left half: inside $\dfrac{1}{0.9}$. Both together: a ring.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Option **(C)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+$0.9^{|n|}$ falls on both sides from the middle. So split it.
+
+### This question, step by step
+1. Right side (n ≥ 0): $0.9^n$. Pole at 0.9. Region: $|z| > 0.9$.
+2. Left side (n < 0): $0.9^{-n} = \left(\dfrac{1}{0.9}\right)^n$. Pole at $\dfrac{1}{0.9} = 1.11$. Region: $|z| < 1.11$.
+3. Both together: **$0.9 < |z| < \dfrac{1}{0.9}$**, option **(C)**.
 
 ### Why not the others
-- **(A)** only the right half. The great trap.
-- **(D)** only the left one. **(B)** wrong side.
+- **(A)** only the right side. This is the main trap.
+- **(D)** only the left side.
+- **(B)** has the direction wrong.
+
+"Infinite-length" and "n is an integer" (also negative) say that both sides are meant.
+
+A sensible look: the signal dies out on both sides, so its Fourier transform exists. So the unit circle must lie in the region. In (B) it does not. In (A), (C) and (D) it does. And a two-sided signal needs a ring: (C).
+
+What would happen with $1.1^{|n|}$? Right: $|z| > 1.1$. Left: $|z| < 0.91$. No common part: no z-transform at all.
+
+The ring is symmetrical: 0.9 and 1/0.9. This is always so for signals with x[−n] = x[n].
 
 ```remember
-**Two-sided → ring.** With 1.1 instead of 0.9 there would be no ring at all: no transform. The unit circle lies inside ✓.
+Two-sided: **ring**. $a^{|n|}$: from a to 1/a.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is...'), stem_md = 'Consider the infinite-length, discrete-time sequence $x[n] = 0.9^{|n|}$, where $n$ is an integer. The region of convergence of its Z-transform $X(z)$ is given by
-', solution_md = '**Answer: (C) $0.9 < |z| < 1/0.9$.**
+', solution_md = '**Answer: (C).**
 
 ### The idea
-The signal dies away on **both** sides. The right half demands: outside 0.9. The left half: inside $\dfrac{1}{0.9}$. Both together: a ring.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Option **(C)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+$0.9^{|n|}$ falls on both sides from the middle. So split it.
+
+### This question, step by step
+1. Right side (n ≥ 0): $0.9^n$. Pole at 0.9. Region: $|z| > 0.9$.
+2. Left side (n < 0): $0.9^{-n} = \left(\dfrac{1}{0.9}\right)^n$. Pole at $\dfrac{1}{0.9} = 1.11$. Region: $|z| < 1.11$.
+3. Both together: **$0.9 < |z| < \dfrac{1}{0.9}$**, option **(C)**.
 
 ### Why not the others
-- **(A)** only the right half. The great trap.
-- **(D)** only the left one. **(B)** wrong side.
+- **(A)** only the right side. This is the main trap.
+- **(D)** only the left side.
+- **(B)** has the direction wrong.
+
+"Infinite-length" and "n is an integer" (also negative) say that both sides are meant.
+
+A sensible look: the signal dies out on both sides, so its Fourier transform exists. So the unit circle must lie in the region. In (B) it does not. In (A), (C) and (D) it does. And a two-sided signal needs a ring: (C).
+
+What would happen with $1.1^{|n|}$? Right: $|z| > 1.1$. Left: $|z| < 0.91$. No common part: no z-transform at all.
+
+The ring is symmetrical: 0.9 and 1/0.9. This is always so for signals with x[−n] = x[n].
 
 ```remember
-**Two-sided → ring.** With 1.1 instead of 0.9 there would be no ring at all: no transform. The unit circle lies inside ✓.
+Two-sided: **ring**. $a^{|n|}$: from a to 1/a.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33754,38 +33820,70 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...', 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
-', '**Answer: (B) The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$.**
+', '**Answer: (B).**
 
 ### The idea
-The Fourier transform is the $z$-transform walked along the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Is 1 between ⅔ and 3? Yes. Option **(B)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+The DTFT is the z-transform on the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
+
+### This question, step by step
+1. Poles: $\dfrac15$, $\dfrac23$, 3. They cut the plane into four parts.
+2. Which part contains 1? $\dfrac23 < 1 < 3$ ✓.
+3. Option **(B)**.
 
 ### Why not the others
-- **(A)** beyond 3: 1 is not in it. The great trap: *causal* sounds good.
-- **(C)** 1 is above ⅔. **(D)** wrong.
+- **(A)** $|z| > 3$: this is the causal signal. It grows like $3^n$. The unit circle is not inside. This is the main trap: one connects "outside" with "good".
+- **(C)** the ring $\frac15$ to $\frac23$ lies completely inside the unit circle, without touching it.
+- **(D)** is wrong, since (B) works.
+
+What kind of signal belongs to (B)? The poles $\dfrac15$ and $\dfrac23$ lie inside: they give parts to the right that die out. The pole 3 lies outside: it gives a part to the **left**, $3^n$ for negative n. This also dies out, going back in time. So the signal is two-sided, stable, but not causal.
+
+Rule: with a pole outside the unit circle a system can be causal **or** stable, never both.
 
 ```remember
-**Circle in the ROC = stable = DTFT exists.** Here: two-sided signal.
+DTFT exists ↔ **|z| = 1** in the region.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is...'), stem_md = 'The Z-transform of a discrete signal $x[n]$ is $X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$ with ROC = R. Which one of the following statements is true?
-', solution_md = '**Answer: (B) The DTFT of $x[n]$ converges if R is $\frac23 < |z| < 3$.**
+', solution_md = '**Answer: (B).**
 
 ### The idea
-The Fourier transform is the $z$-transform walked along the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Is 1 between ⅔ and 3? Yes. Option **(B)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+The DTFT is the z-transform on the **unit circle**. So it exists only if the circle $|z| = 1$ lies in the region.
+
+### This question, step by step
+1. Poles: $\dfrac15$, $\dfrac23$, 3. They cut the plane into four parts.
+2. Which part contains 1? $\dfrac23 < 1 < 3$ ✓.
+3. Option **(B)**.
 
 ### Why not the others
-- **(A)** beyond 3: 1 is not in it. The great trap: *causal* sounds good.
-- **(C)** 1 is above ⅔. **(D)** wrong.
+- **(A)** $|z| > 3$: this is the causal signal. It grows like $3^n$. The unit circle is not inside. This is the main trap: one connects "outside" with "good".
+- **(C)** the ring $\frac15$ to $\frac23$ lies completely inside the unit circle, without touching it.
+- **(D)** is wrong, since (B) works.
+
+What kind of signal belongs to (B)? The poles $\dfrac15$ and $\dfrac23$ lie inside: they give parts to the right that die out. The pole 3 lies outside: it gives a part to the **left**, $3^n$ for negative n. This also dies out, going back in time. So the signal is two-sided, stable, but not causal.
+
+Rule: with a pole outside the unit circle a system can be causal **or** stable, never both.
 
 ```remember
-**Circle in the ROC = stable = DTFT exists.** Here: two-sided signal.
+DTFT exists ↔ **|z| = 1** in the region.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33815,17 +33913,35 @@ Is 1 between ⅔ and 3? Yes. Option **(B)**.
 ', '**Answer: (A) $-\infty < \text{Re}(s) < \infty$.**
 
 ### The idea
-$e^{t^2}$ grows terribly, faster than any $e^{-st}$ can hold. But here it lives only from 1 to 10. A finite piece of finite height always has a finite area.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Converges for every $s$: option **(A)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+The same holds for Laplace. The question is always: is the integral $\int x(t)e^{-st}dt$ finite?
+
+### This question, step by step
+1. $u(t - 1) - u(t - 10)$ is a window: 1 between t = 1 and t = 10, otherwise 0.
+2. So the integral runs only from 1 to 10. In this piece everything is finite: $e^{t^2}$ is at most $e^{100}$. Huge, but finite.
+3. A finite function over a finite piece always has a finite integral, for each s.
+4. **The whole plane**: option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** take the times 1 and 10 as borders for $s$. The great trap.
-- **(C)** likewise.
+- The main trap is $e^{t^2}$: "it grows faster than each exponential, so it has no Laplace transform". This is right for the endless signal. But the window cuts it.
+- **(B)**, **(C)** and **(D)** play with the numbers 1 and 10. They are **times**, not values of s.
+
+So look first at the length of the signal, and only then at its shape.
+
+For sequences it is the same: a finite one has the whole z-plane as region. Only the points 0 or ∞ may be missing.
+
+A signal with a beginning and an end is always harmless. Real signals are like this. The regions are a question for theory, where signals never end.
 
 ```remember
-**Finite length → whole plane.** Without the cut: nowhere.
+**Finite length** → the whole plane.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -33833,17 +33949,35 @@ Converges for every $s$: option **(A)**.
 ', solution_md = '**Answer: (A) $-\infty < \text{Re}(s) < \infty$.**
 
 ### The idea
-$e^{t^2}$ grows terribly, faster than any $e^{-st}$ can hold. But here it lives only from 1 to 10. A finite piece of finite height always has a finite area.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Converges for every $s$: option **(A)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+The same holds for Laplace. The question is always: is the integral $\int x(t)e^{-st}dt$ finite?
+
+### This question, step by step
+1. $u(t - 1) - u(t - 10)$ is a window: 1 between t = 1 and t = 10, otherwise 0.
+2. So the integral runs only from 1 to 10. In this piece everything is finite: $e^{t^2}$ is at most $e^{100}$. Huge, but finite.
+3. A finite function over a finite piece always has a finite integral, for each s.
+4. **The whole plane**: option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** take the times 1 and 10 as borders for $s$. The great trap.
-- **(C)** likewise.
+- The main trap is $e^{t^2}$: "it grows faster than each exponential, so it has no Laplace transform". This is right for the endless signal. But the window cuts it.
+- **(B)**, **(C)** and **(D)** play with the numbers 1 and 10. They are **times**, not values of s.
+
+So look first at the length of the signal, and only then at its shape.
+
+For sequences it is the same: a finite one has the whole z-plane as region. Only the points 0 or ∞ may be missing.
+
+A signal with a beginning and an end is always harmless. Real signals are like this. The regions are a question for theory, where signals never end.
 
 ```remember
-**Finite length → whole plane.** Without the cut: nowhere.
+**Finite length** → the whole plane.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -33969,39 +34103,71 @@ For "greater than" take the **largest** number, for "less than" take the **small
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The z-transform of $x[n - k]$, $k 0$ is...', 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The
 z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with region of convergence being
-', '**Answer: (D) $|z| > 1/2$.**
+', '**Answer: (D).**
 
 ### The idea
-The region is decided by the poles and by whether the signal runs to the right. A delay changes neither: it brings only poles at $z = 0$, far inside.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Pole ½, right-sided: outside ½. Option **(D)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+### This question, step by step
+1. $\left(\dfrac12\right)^n$ from n = 0 on: a signal to the right. Pole at ½. Region: $|z| > \dfrac12$.
+2. A delay by k steps multiplies with $z^{-k}$. This makes new poles only at z = 0. And zero lies inside anyway.
+3. The region stays **$|z| > 1/2$**, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(A)** take 2: the great trap: writes $\frac12z^{-1}$ as pole 2.
-- **(C)** left-sided.
+- **(B)** $|z| > 2$ is the main trap: one takes $\dfrac{1}{1/2}$. The pole is where $1 - \dfrac12z^{-1} = 0$, so $z = \dfrac12$.
+- **(C)** $|z| < \dfrac12$ belongs to a signal to the **left** with the same formula.
+- **(A)** $|z| < 2$ is a mixture.
+
+Why does the delay change nothing? The region asks: how fast may the signal grow in the far future? The far future is the same, whether it begins today or tomorrow.
+
+A small exception: if one shifts to the left (k negative), then terms with $z^1, z^2$ appear. They become infinite at $z = \infty$. So this point is lost. Here k > 0, so it does not matter.
+
+The unit circle lies in the region: the signal is stable. True, it halves at each step.
 
 ```remember
-**Right-sided: outside the largest pole. Left-sided: inside the smallest.**
+A shift changes only **0 and ∞**, never the pole circle.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The z-transform of $x[n - k]$, $k 0$ is...'), stem_md = 'Consider a signal $x[n] = \left(\dfrac12\right)^n 1[n]$, where $1[n] = 0$ if $n < 0$, and $1[n] = 1$ if $n \ge 0$. The
 z-transform of $x[n - k]$, $k > 0$ is $\dfrac{z^{-k}}{1 - \frac12 z^{-1}}$ with region of convergence being
-', solution_md = '**Answer: (D) $|z| > 1/2$.**
+', solution_md = '**Answer: (D).**
 
 ### The idea
-The region is decided by the poles and by whether the signal runs to the right. A delay changes neither: it brings only poles at $z = 0$, far inside.
+The **region of convergence** says for which z the sum is finite.
 
-### This question
-Pole ½, right-sided: outside ½. Option **(D)**.
+- signal to the right (from some n on): **outside** the largest pole circle
+- signal to the left: **inside** the smallest pole circle
+- both: a **ring** between
+- finite length: everywhere
+
+The unit circle inside the region means: stable, and the Fourier transform exists.
+
+### This question, step by step
+1. $\left(\dfrac12\right)^n$ from n = 0 on: a signal to the right. Pole at ½. Region: $|z| > \dfrac12$.
+2. A delay by k steps multiplies with $z^{-k}$. This makes new poles only at z = 0. And zero lies inside anyway.
+3. The region stays **$|z| > 1/2$**, option **(D)**.
 
 ### Why not the others
-- **(B)**, **(A)** take 2: the great trap: writes $\frac12z^{-1}$ as pole 2.
-- **(C)** left-sided.
+- **(B)** $|z| > 2$ is the main trap: one takes $\dfrac{1}{1/2}$. The pole is where $1 - \dfrac12z^{-1} = 0$, so $z = \dfrac12$.
+- **(C)** $|z| < \dfrac12$ belongs to a signal to the **left** with the same formula.
+- **(A)** $|z| < 2$ is a mixture.
+
+Why does the delay change nothing? The region asks: how fast may the signal grow in the far future? The far future is the same, whether it begins today or tomorrow.
+
+A small exception: if one shifts to the left (k negative), then terms with $z^1, z^2$ appear. They become infinite at $z = \infty$. So this point is lost. Here k > 0, so it does not matter.
+
+The unit circle lies in the region: the signal is stable. True, it halves at each step.
 
 ```remember
-**Right-sided: outside the largest pole. Left-sided: inside the smallest.**
+A shift changes only **0 and ∞**, never the pole circle.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

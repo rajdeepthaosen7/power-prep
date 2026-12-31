@@ -21857,17 +21857,34 @@ Look for a shortcut before you compute: is the bracket the total change of somet
 ', '**Answer: (A) $e^{-\pi/2}$.**
 
 ### The idea
-$j = e^{j\pi/2}$. Raise it to the power j: j · j = −1.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-$e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+Write the **base** as an exponential. Then the power is easy.
+
+### This question, step by step
+1. $x = j = e^{j\pi/2}$.
+2. $x^x = \left(e^{j\pi/2}\right)^j = e^{j\cdot j\pi/2}$.
+3. $j\cdot j = -1$: **$e^{-\pi/2}$**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $e^{+\pi/2}$ loses the minus of $j^2$. This is the main trap.
+- **(C)** x and **(D)** 1 are only guesses.
+
+Is it not strange? An imaginary number to an imaginary power gives a plain real number: 0.208.
+
+Why? Multiplying by j turns by 90°. The exponent $j\pi/2$ means "a turn". Multiplied once more by j, the turn becomes a **stretching** (here: shrinking). In general: an imaginary exponent turns, a real exponent changes the length.
+
+Strictly there are more values: $j$ is also $e^{j(\pi/2 + 2\pi k)}$, so $e^{-\pi/2 - 2\pi k}$. All are real. The usual one is for k = 0.
+
+GATE asked the relatives too: $1^j$ (2014). The way is always: base as $e^{\ldots}$, then multiply the exponents.
 
 ```remember
-**First write the base as e to something.**
+$j^j$: base = $e^{j\pi/2}$, exponents **multiplied**.
 ```
 
 *Official key: A.*
@@ -21877,17 +21894,34 @@ $e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
 ', solution_md = '**Answer: (A) $e^{-\pi/2}$.**
 
 ### The idea
-$j = e^{j\pi/2}$. Raise it to the power j: j · j = −1.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-$e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+Write the **base** as an exponential. Then the power is easy.
+
+### This question, step by step
+1. $x = j = e^{j\pi/2}$.
+2. $x^x = \left(e^{j\pi/2}\right)^j = e^{j\cdot j\pi/2}$.
+3. $j\cdot j = -1$: **$e^{-\pi/2}$**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap.
-- **(C)**, **(D)** no.
+- **(B)** $e^{+\pi/2}$ loses the minus of $j^2$. This is the main trap.
+- **(C)** x and **(D)** 1 are only guesses.
+
+Is it not strange? An imaginary number to an imaginary power gives a plain real number: 0.208.
+
+Why? Multiplying by j turns by 90°. The exponent $j\pi/2$ means "a turn". Multiplied once more by j, the turn becomes a **stretching** (here: shrinking). In general: an imaginary exponent turns, a real exponent changes the length.
+
+Strictly there are more values: $j$ is also $e^{j(\pi/2 + 2\pi k)}$, so $e^{-\pi/2 - 2\pi k}$. All are real. The usual one is for k = 0.
+
+GATE asked the relatives too: $1^j$ (2014). The way is always: base as $e^{\ldots}$, then multiply the exponents.
 
 ```remember
-**First write the base as e to something.**
+$j^j$: base = $e^{j\pi/2}$, exponents **multiplied**.
 ```
 
 *Official key: A.*
@@ -21916,38 +21950,72 @@ $e^{-\pi/2} = 0.21$: a real number. Option **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Square roots of $-i$, where $i = \sqrt{-1}$, are', 'Square roots of $-i$, where $i = \sqrt{-1}$, are
-', '**Answer: (B) angles $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$.**
+', '**Answer: (B).**
 
 ### The idea
-Halve the angle; the second root stands opposite.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-−90° → −45°, and −45° + 180° = 135°. Option **(B)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+The square root is the power ½: root of the length, **half** of the angle. A second root lies exactly opposite (turned by 180°).
+
+### This question, step by step
+1. $-i$: length 1, angle −90°.
+2. First root: −45°: $\cos(-\frac\pi4) + i\sin(-\frac\pi4)$.
+3. Second: $-45^\circ + 180^\circ = 135^\circ = \frac{3\pi}{4}$.
+4. Option **(B)**.
 
 ### Why not the others
-- **(C)**, **(D)** cos and sin of different angles. The great trap.
-- **(A)** roots of −1.
+- **(C)** has mixed angles in cosine and sine: $\cos\frac\pi4 + i\sin\frac{3\pi}{4}$. This is the main trap: worked out it is $\dfrac{1 + i}{\sqrt2}$, angle 45°. Its square is +i.
+- **(D)** likewise.
+- **(A)** i and −i: their square is −1.
+
+Test by squaring: $\left(\dfrac{1 - i}{\sqrt2}\right)^2 = \dfrac{1 - 2i - 1}{2} = -i$ ✓.
+
+A look is enough: in $\cos A + i\sin B$ the two angles must be **the same**. Only (B) is written properly. So (C) and (D) are suspicious at once.
+
+For cube roots there would be three, each 120° from the next. For n-th roots n, evenly on a circle, like the poles of a Butterworth filter.
 
 ```remember
-**Two roots: always opposite.**
+Root: **half angle**, and the opposite point.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Square roots of $-i$, where $i = \sqrt{-1}$, are'), stem_md = 'Square roots of $-i$, where $i = \sqrt{-1}$, are
-', solution_md = '**Answer: (B) angles $-\frac{\pi}{4}$ and $\frac{3\pi}{4}$.**
+', solution_md = '**Answer: (B).**
 
 ### The idea
-Halve the angle; the second root stands opposite.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-−90° → −45°, and −45° + 180° = 135°. Option **(B)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+The square root is the power ½: root of the length, **half** of the angle. A second root lies exactly opposite (turned by 180°).
+
+### This question, step by step
+1. $-i$: length 1, angle −90°.
+2. First root: −45°: $\cos(-\frac\pi4) + i\sin(-\frac\pi4)$.
+3. Second: $-45^\circ + 180^\circ = 135^\circ = \frac{3\pi}{4}$.
+4. Option **(B)**.
 
 ### Why not the others
-- **(C)**, **(D)** cos and sin of different angles. The great trap.
-- **(A)** roots of −1.
+- **(C)** has mixed angles in cosine and sine: $\cos\frac\pi4 + i\sin\frac{3\pi}{4}$. This is the main trap: worked out it is $\dfrac{1 + i}{\sqrt2}$, angle 45°. Its square is +i.
+- **(D)** likewise.
+- **(A)** i and −i: their square is −1.
+
+Test by squaring: $\left(\dfrac{1 - i}{\sqrt2}\right)^2 = \dfrac{1 - 2i - 1}{2} = -i$ ✓.
+
+A look is enough: in $\cos A + i\sin B$ the two angles must be **the same**. Only (B) is written properly. So (C) and (D) are suspicious at once.
+
+For cube roots there would be three, each 120° from the next. For n-th roots n, evenly on a circle, like the poles of a Butterworth filter.
 
 ```remember
-**Two roots: always opposite.**
+Root: **half angle**, and the opposite point.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -21977,17 +22045,26 @@ Halve the angle; the second root stands opposite.
 ', '**Answer: (C) the point $(1, 0)$.**
 
 ### The idea
-A number times its mirror image = its length squared.
+$z\,z^*$ is a number times its mirror image. The angles cancel (+θ and −θ), the lengths multiply: $z\,z^* = |z|^2$. Always a real number, never negative.
 
-### This question
-On the circle: 1, for all. One point. Option **(C)**.
+### This question, step by step
+1. On the unit circle $|z| = 1$.
+2. $f(z) = 1^2 = 1$ for **each** point.
+3. So the whole circle falls on a single point: **(1, 0)**, option **(C)**.
 
 ### Why not the others
-- **(A)** the circle stays? No. The great trap.
-- **(B)** with |z| up to 1. **(D)** no.
+- **(A)** unit circle: this would be for $f = z^*$ or $f = z^2$. This is the main trap.
+- **(B)** the piece from 0 to 1: this would come if z were allowed to be anywhere **inside** the circle.
+- **(D)** the entire axis: no, since $|z|^2$ is never negative.
+
+With $z = x + jy$: $(x + jy)(x - jy) = x^2 + y^2$ ✓. On the circle this is 1.
+
+You know the product from circuits: the power is $S = V\,I^*$. With the conjugate the angle **between** the two comes out. For $V V^*$ the angle is zero, and one gets $|V|^2$.
+
+Also division uses it: to divide by $3 + j4$ one multiplies above and below by $3 - j4$. Below one gets 25.
 
 ```remember
-**z·z* = |z|².**
+$z\,z^* = |z|^2$: real, **no angle**.
 ```
 
 *Official key: C.*
@@ -21997,17 +22074,26 @@ On the circle: 1, for all. One point. Option **(C)**.
 ', solution_md = '**Answer: (C) the point $(1, 0)$.**
 
 ### The idea
-A number times its mirror image = its length squared.
+$z\,z^*$ is a number times its mirror image. The angles cancel (+θ and −θ), the lengths multiply: $z\,z^* = |z|^2$. Always a real number, never negative.
 
-### This question
-On the circle: 1, for all. One point. Option **(C)**.
+### This question, step by step
+1. On the unit circle $|z| = 1$.
+2. $f(z) = 1^2 = 1$ for **each** point.
+3. So the whole circle falls on a single point: **(1, 0)**, option **(C)**.
 
 ### Why not the others
-- **(A)** the circle stays? No. The great trap.
-- **(B)** with |z| up to 1. **(D)** no.
+- **(A)** unit circle: this would be for $f = z^*$ or $f = z^2$. This is the main trap.
+- **(B)** the piece from 0 to 1: this would come if z were allowed to be anywhere **inside** the circle.
+- **(D)** the entire axis: no, since $|z|^2$ is never negative.
+
+With $z = x + jy$: $(x + jy)(x - jy) = x^2 + y^2$ ✓. On the circle this is 1.
+
+You know the product from circuits: the power is $S = V\,I^*$. With the conjugate the angle **between** the two comes out. For $V V^*$ the angle is zero, and one gets $|V|^2$.
+
+Also division uses it: to divide by $3 + j4$ one multiplies above and below by $3 - j4$. Below one gets 25.
 
 ```remember
-**z·z* = |z|².**
+$z\,z^* = |z|^2$: real, **no angle**.
 ```
 
 *Official key: C.*
@@ -22039,17 +22125,33 @@ On the circle: 1, for all. One point. Option **(C)**.
 ', '**Answer: (B) real and non-negative.**
 
 ### The idea
-1 has many logs: $j2\pi k$. Times j: real.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-$e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+"All the values": the number 1 has the angle 0, but also 360°, 720° … One full turn more is the same point. For normal powers this does not matter. For an imaginary power it does.
+
+### This question, step by step
+1. $1 = e^{j2k\pi}$, $k = 0, \pm1, \pm2, \ldots$
+2. $1^j = e^{j\cdot j2k\pi} = e^{-2k\pi}$.
+3. Each value is a real, positive number: 1, 0.0019, 535 … Option **(B)**.
 
 ### Why not the others
-- **(C)** only for k = 0. The great trap: "all the values".
-- **(A)**, **(D)** no.
+- **(C)** on the unit circle is the main trap: only the value for k = 0 (that is 1) lies there.
+- **(A)** purely imaginary: no value.
+- **(D)** equal real and imaginary parts: no.
+
+"Non-negative" in the option also allows zero. The values are in fact always above zero, so the sentence is true.
+
+The same trick as for $j^j$: an imaginary exponent on a pure turn gives a pure stretching. Therefore no angle is left, and all values lie on the positive real axis.
+
+If the question only said "$1^i$ is", one would answer 1. The word "multi-valued" is the hint to think of the additional turns.
 
 ```remember
-**ln 1 = 0, but also ±j2π, ±j4π …**
+$1 = e^{j2k\pi}$. To the power j: **$e^{-2k\pi}$**, real.
 ```
 
 *Official key: B.*
@@ -22059,17 +22161,33 @@ $e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
 ', solution_md = '**Answer: (B) real and non-negative.**
 
 ### The idea
-1 has many logs: $j2\pi k$. Times j: real.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-$e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+"All the values": the number 1 has the angle 0, but also 360°, 720° … One full turn more is the same point. For normal powers this does not matter. For an imaginary power it does.
+
+### This question, step by step
+1. $1 = e^{j2k\pi}$, $k = 0, \pm1, \pm2, \ldots$
+2. $1^j = e^{j\cdot j2k\pi} = e^{-2k\pi}$.
+3. Each value is a real, positive number: 1, 0.0019, 535 … Option **(B)**.
 
 ### Why not the others
-- **(C)** only for k = 0. The great trap: "all the values".
-- **(A)**, **(D)** no.
+- **(C)** on the unit circle is the main trap: only the value for k = 0 (that is 1) lies there.
+- **(A)** purely imaginary: no value.
+- **(D)** equal real and imaginary parts: no.
+
+"Non-negative" in the option also allows zero. The values are in fact always above zero, so the sentence is true.
+
+The same trick as for $j^j$: an imaginary exponent on a pure turn gives a pure stretching. Therefore no angle is left, and all values lie on the positive real axis.
+
+If the question only said "$1^i$ is", one would answer 1. The word "multi-valued" is the hint to think of the additional turns.
 
 ```remember
-**ln 1 = 0, but also ±j2π, ±j4π …**
+$1 = e^{j2k\pi}$. To the power j: **$e^{-2k\pi}$**, real.
 ```
 
 *Official key: B.*
@@ -22102,20 +22220,37 @@ $e^{-2\pi k}$: 1, 0.0019, 535 …: all real, positive. Option **(B)**.
 ![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-', '**Answer: (D) Y outside the unit circle, in the fourth quadrant.**
+', '**Answer: (D).**
 
 ### The idea
-1/z: length turned over, angle turned over.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-Inside → outside. First quadrant → fourth. Option **(D)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+### This question, step by step
+1. $\dfrac1z$: length $\dfrac1r$, angle $-\theta$.
+2. z lies inside the unit circle: r < 1. So $\dfrac1r > 1$: **outside**.
+3. z lies in the first quadrant: θ between 0 and 90°. So −θ: **fourth** quadrant.
+4. Outside, fourth quadrant: option **(D)**.
 
 ### Why not the others
-- **(A)** right angle, but still inside. The great trap.
-- **(B)**, **(C)** wrong quadrant.
+- **(A)** inside, fourth quadrant: right angle, wrong length. This is the main trap: it is the conjugate $z^*$, mirrored at the horizontal axis.
+- **(B)** outside, third quadrant: right length, wrong angle.
+- **(C)** both wrong.
+
+Take a number to test: $z = 0.5\angle45^\circ$: $\dfrac1z = 2\angle-45^\circ$ ✓.
+
+A useful relation: $\dfrac1z = \dfrac{z^*}{|z|^2}$. So the reciprocal lies in the direction of the conjugate, only stretched.
+
+Electrical engineers use it each day: impedance and admittance. $Z = 3 + j4$ (inductive, first quadrant): $Y = \dfrac{1}{5\angle53^\circ} = 0.2\angle-53^\circ$: fourth quadrant.
+
+Points on the unit circle stay on it. The points 1 and −1 do not move at all.
 
 ```remember
-**As with impedance and admittance.**
+1/z: **length turned over, angle mirrored**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22124,20 +22259,37 @@ Inside → outside. First quadrant → fourth. Option **(D)**.
 ![The unit circle, with the point z inside it, in the first quadrant](fig:q-gate2011-14)
 
 The plot of the complex number $y = \dfrac{1}{z}$ is
-', solution_md = '**Answer: (D) Y outside the unit circle, in the fourth quadrant.**
+', solution_md = '**Answer: (D).**
 
 ### The idea
-1/z: length turned over, angle turned over.
+A complex number is an arrow: it has a **length** r and an **angle** θ. $z = r\,e^{j\theta}$.
 
-### This question
-Inside → outside. First quadrant → fourth. Option **(D)**.
+- multiply: lengths times each other, angles **added**
+- divide: lengths divided, angles **subtracted**
+- power n: length to the power n, angle times n
+- $e^{j\theta} = \cos\theta + j\sin\theta$. So $j = e^{j\pi/2}$, $-1 = e^{j\pi}$
+
+### This question, step by step
+1. $\dfrac1z$: length $\dfrac1r$, angle $-\theta$.
+2. z lies inside the unit circle: r < 1. So $\dfrac1r > 1$: **outside**.
+3. z lies in the first quadrant: θ between 0 and 90°. So −θ: **fourth** quadrant.
+4. Outside, fourth quadrant: option **(D)**.
 
 ### Why not the others
-- **(A)** right angle, but still inside. The great trap.
-- **(B)**, **(C)** wrong quadrant.
+- **(A)** inside, fourth quadrant: right angle, wrong length. This is the main trap: it is the conjugate $z^*$, mirrored at the horizontal axis.
+- **(B)** outside, third quadrant: right length, wrong angle.
+- **(C)** both wrong.
+
+Take a number to test: $z = 0.5\angle45^\circ$: $\dfrac1z = 2\angle-45^\circ$ ✓.
+
+A useful relation: $\dfrac1z = \dfrac{z^*}{|z|^2}$. So the reciprocal lies in the direction of the conjugate, only stretched.
+
+Electrical engineers use it each day: impedance and admittance. $Z = 3 + j4$ (inductive, first quadrant): $Y = \dfrac{1}{5\angle53^\circ} = 0.2\angle-53^\circ$: fourth quadrant.
+
+Points on the unit circle stay on it. The points 1 and −1 do not move at all.
 
 ```remember
-**As with impedance and admittance.**
+1/z: **length turned over, angle mirrored**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22219,17 +22371,26 @@ Inside → outside. First quadrant → fourth. Option **(D)**.
 ', '**Answer: (D) $2i$.**
 
 ### The idea
-0/0: a common factor hides in top and bottom. Group the bottom: $z^2(z-i)+2(z-i)$.
+Put z = i: above $i^2 + 1 = 0$. Below also 0. So $\dfrac00$: the factor $(z - i)$ is hidden in both. Take it out.
 
-### This question
-$\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
+### This question, step by step
+1. Above: $z^2 + 1 = (z - i)(z + i)$.
+2. Below: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
+3. Cancel: $\dfrac{z + i}{z^2 + 2}$.
+4. z = i: $\dfrac{2i}{-1 + 2} = $ **2i**, option **(D)**.
 
 ### Why not the others
-- **(A)** the sign: $i^2+2 = +1$. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** −2i comes from $i^2 = 1$ or a sign slip below. This is the main trap.
+- **(C)** i and **(B)** −i forget the 2.
+
+The rule of L''Hospital also works for complex functions, if both are analytic. Above: $2z = 2i$. Below: $3z^2 + 2 - 2iz = -3 + 2 + 2 = 1$. So $2i$ ✓. This is even faster, and needs no grouping.
+
+Remember: $i^2 = -1$, so $z^2 + 2 = 1$, and $-2i\cdot i = +2$.
+
+For limits in the complex plane z may come from each direction. For analytic functions this makes no difference.
 
 ```remember
-**0/0 at a: the factor (z − a) is in both.** Or take the slopes of both.
+$\dfrac00$: **differentiate** above and below (L''Hospital).
 ```
 
 *Official key: D.*
@@ -22239,17 +22400,26 @@ $\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
 ', solution_md = '**Answer: (D) $2i$.**
 
 ### The idea
-0/0: a common factor hides in top and bottom. Group the bottom: $z^2(z-i)+2(z-i)$.
+Put z = i: above $i^2 + 1 = 0$. Below also 0. So $\dfrac00$: the factor $(z - i)$ is hidden in both. Take it out.
 
-### This question
-$\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
+### This question, step by step
+1. Above: $z^2 + 1 = (z - i)(z + i)$.
+2. Below: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
+3. Cancel: $\dfrac{z + i}{z^2 + 2}$.
+4. z = i: $\dfrac{2i}{-1 + 2} = $ **2i**, option **(D)**.
 
 ### Why not the others
-- **(A)** the sign: $i^2+2 = +1$. The great trap.
-- **(B)**, **(C)** no.
+- **(A)** −2i comes from $i^2 = 1$ or a sign slip below. This is the main trap.
+- **(C)** i and **(B)** −i forget the 2.
+
+The rule of L''Hospital also works for complex functions, if both are analytic. Above: $2z = 2i$. Below: $3z^2 + 2 - 2iz = -3 + 2 + 2 = 1$. So $2i$ ✓. This is even faster, and needs no grouping.
+
+Remember: $i^2 = -1$, so $z^2 + 2 = 1$, and $-2i\cdot i = +2$.
+
+For limits in the complex plane z may come from each direction. For analytic functions this makes no difference.
 
 ```remember
-**0/0 at a: the factor (z − a) is in both.** Or take the slopes of both.
+$\dfrac00$: **differentiate** above and below (L''Hospital).
 ```
 
 *Official key: D.*
@@ -22281,17 +22451,33 @@ $\dfrac{(z-i)(z+i)}{(z-i)(z^2+2)}$: at i: $\dfrac{2i}{1} = 2i$. Option **(D)**.
 ', '**Answer: (B) $f(z)$ is continuous but not analytic.**
 
 ### The idea
-$z+z^* = 2x$: only the real part, twice. Smooth, but it contains $z^*$.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+### This question, step by step
+1. $z + z^* = (x + jy) + (x - jy) = 2x$.
+2. Continuous? 2x has no jumps ✓.
+3. Analytic? u = 2x, v = 0: $\dfrac{\partial u}{\partial x} = 2$, $\dfrac{\partial v}{\partial y} = 0$. Not equal ✗.
+4. **Continuous but not analytic**, option **(B)**.
 
 ### Why not the others
-- **(A)** the great trap: "smooth, so analytic".
-- **(C)** impossible: analytic is always continuous. **(D)** no.
+- **(A)** both is the main trap: 2x looks so harmless. As a function of the real variable x it is differentiable. As a function of z it is not.
+- **(C)** is impossible: analytic always includes continuous.
+- **(D)** nothing jumps, so it is continuous.
+
+Why is there no derivative? Walk from a point a small step to the right: f changes by 2 times the step. Walk upwards: f does not change. Two different slopes at the same point.
+
+The sign without calculation: $z^*$ appears, and does not cancel. Or: the values are always real.
+
+You know $z + z^* = 2\,\mathrm{Re}(z)$ from phasors: the real signal is half of the turning arrow plus its mirror image.
 
 ```remember
-**Always real and not constant: never analytic.**
+**z\*** in it: continuous yes, analytic **no**.
 ```
 
 *Official key: B.*
@@ -22301,17 +22487,33 @@ Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
 ', solution_md = '**Answer: (B) $f(z)$ is continuous but not analytic.**
 
 ### The idea
-$z+z^* = 2x$: only the real part, twice. Smooth, but it contains $z^*$.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+### This question, step by step
+1. $z + z^* = (x + jy) + (x - jy) = 2x$.
+2. Continuous? 2x has no jumps ✓.
+3. Analytic? u = 2x, v = 0: $\dfrac{\partial u}{\partial x} = 2$, $\dfrac{\partial v}{\partial y} = 0$. Not equal ✗.
+4. **Continuous but not analytic**, option **(B)**.
 
 ### Why not the others
-- **(A)** the great trap: "smooth, so analytic".
-- **(C)** impossible: analytic is always continuous. **(D)** no.
+- **(A)** both is the main trap: 2x looks so harmless. As a function of the real variable x it is differentiable. As a function of z it is not.
+- **(C)** is impossible: analytic always includes continuous.
+- **(D)** nothing jumps, so it is continuous.
+
+Why is there no derivative? Walk from a point a small step to the right: f changes by 2 times the step. Walk upwards: f does not change. Two different slopes at the same point.
+
+The sign without calculation: $z^*$ appears, and does not cancel. Or: the values are always real.
+
+You know $z + z^* = 2\,\mathrm{Re}(z)$ from phasors: the real signal is half of the turning arrow plus its mirror image.
 
 ```remember
-**Always real and not constant: never analytic.**
+**z\*** in it: continuous yes, analytic **no**.
 ```
 
 *Official key: B.*
@@ -22343,17 +22545,32 @@ Continuous ✓; $u_x = 2$, $v_y = 0$: Cauchy-Riemann fails. Option **(B)**.
 ', '**Answer: (B) If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.**
 
 ### The idea
-Two smooth parts give a smooth sum. But a smooth sum can hide two rough parts that cancel.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+Look for examples against each sentence. One is enough to throw it out.
+
+### This question, step by step
+1. (B) The sum of two differentiable functions is differentiable: $f'' = g'' + h''$. **True**.
 
 ### Why not the others
-- **(A)** $\bar z-\bar z = 0$: smooth sum, rough parts. The great trap.
-- **(C)** $\bar z$ is continuous only. **(D)** x alone is not analytic.
+- **(A)** the other way round: is each part good if the sum is good? No: $g = z^*$, $h = -z^*$. Each is bad, but the sum is 0, and that is good. This is the main trap: an "if … then" may not be turned round.
+- **(C)** continuous, so differentiable? No: $z^*$ is continuous (nothing jumps) but nowhere differentiable. Even for real functions: |x| has a corner.
+- **(D)** if f is differentiable, are its real and imaginary parts too? For $f = z$ the real part is x. As a function of z this is not differentiable: walking to the right it changes, walking upwards it does not.
+
+So option (B) is option (A) in the right direction.
+
+The strength of words: differentiable is **more** than continuous. From more follows less, not the reverse: each differentiable function is continuous.
+
+The counterexample $z^*$ solves nearly all questions of this kind.
 
 ```remember
-**From the parts to the sum: yes. Back: no.**
+Search for a counterexample with **z\***.
 ```
 
 *Official key: B.*
@@ -22363,17 +22580,32 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.**
 
 ### The idea
-Two smooth parts give a smooth sum. But a smooth sum can hide two rough parts that cancel.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+Look for examples against each sentence. One is enough to throw it out.
+
+### This question, step by step
+1. (B) The sum of two differentiable functions is differentiable: $f'' = g'' + h''$. **True**.
 
 ### Why not the others
-- **(A)** $\bar z-\bar z = 0$: smooth sum, rough parts. The great trap.
-- **(C)** $\bar z$ is continuous only. **(D)** x alone is not analytic.
+- **(A)** the other way round: is each part good if the sum is good? No: $g = z^*$, $h = -z^*$. Each is bad, but the sum is 0, and that is good. This is the main trap: an "if … then" may not be turned round.
+- **(C)** continuous, so differentiable? No: $z^*$ is continuous (nothing jumps) but nowhere differentiable. Even for real functions: |x| has a corner.
+- **(D)** if f is differentiable, are its real and imaginary parts too? For $f = z$ the real part is x. As a function of z this is not differentiable: walking to the right it changes, walking upwards it does not.
+
+So option (B) is option (A) in the right direction.
+
+The strength of words: differentiable is **more** than continuous. From more follows less, not the reverse: each differentiable function is continuous.
+
+The counterexample $z^*$ solves nearly all questions of this kind.
 
 ```remember
-**From the parts to the sum: yes. Back: no.**
+Search for a counterexample with **z\***.
 ```
 
 *Official key: B.*
@@ -22405,16 +22637,35 @@ Option **(B)**.
 ', '**Answer: (B) $\dfrac{z^2 - 1}{z + 2}$.**
 
 ### The idea
-A quotient breaks only where its bottom is 0. Is that point in the disc?
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-−2 lies outside. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+All four are fractions. They are analytic everywhere except where the lower part is zero. So where are the zeros below, inside the disc $|z| \le 1$ or outside?
+
+### This question, step by step
+1. (A) z = 0: inside ✗.
+2. (B) z = −2: distance 2, **outside** ✓.
+3. (C) z = 0.5: inside ✗.
+4. (D) z = −j0.5: distance 0.5, inside ✗.
+5. Option **(B)**.
 
 ### Why not the others
-**(A)** 0, **(C)** 0.5, **(D)** −0.5j: all inside. The great trap: look at size, not sign.
+- The main trap is to look at the zeros **above** ($z = \pm1$). They do no harm: there the function is simply zero.
+- In (D) the bad point lies on the imaginary axis. The distance from zero counts, not the place on the real axis.
+
+Would one of them be saved by a common factor? $z^2 - 1 = (z - 1)(z + 1)$. If the lower part were $(z - 1)$, it would cancel, and the function would be fine. Here nothing cancels.
+
+"In the region $|z| \le 1$" includes the edge. A zero below at exactly z = 1 (not cancelled) would also be a problem.
+
+For signals the same question is asked with the unit circle: where are the poles, inside or outside? It decides the stability.
 
 ```remember
-**Analytic = no pole in the region.**
+Only the zeros of the **denominator** count. Compare |z| with 1.
 ```
 
 *Official key: B.*
@@ -22424,16 +22675,35 @@ A quotient breaks only where its bottom is 0. Is that point in the disc?
 ', solution_md = '**Answer: (B) $\dfrac{z^2 - 1}{z + 2}$.**
 
 ### The idea
-A quotient breaks only where its bottom is 0. Is that point in the disc?
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-−2 lies outside. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+All four are fractions. They are analytic everywhere except where the lower part is zero. So where are the zeros below, inside the disc $|z| \le 1$ or outside?
+
+### This question, step by step
+1. (A) z = 0: inside ✗.
+2. (B) z = −2: distance 2, **outside** ✓.
+3. (C) z = 0.5: inside ✗.
+4. (D) z = −j0.5: distance 0.5, inside ✗.
+5. Option **(B)**.
 
 ### Why not the others
-**(A)** 0, **(C)** 0.5, **(D)** −0.5j: all inside. The great trap: look at size, not sign.
+- The main trap is to look at the zeros **above** ($z = \pm1$). They do no harm: there the function is simply zero.
+- In (D) the bad point lies on the imaginary axis. The distance from zero counts, not the place on the real axis.
+
+Would one of them be saved by a common factor? $z^2 - 1 = (z - 1)(z + 1)$. If the lower part were $(z - 1)$, it would cancel, and the function would be fine. Here nothing cancels.
+
+"In the region $|z| \le 1$" includes the edge. A zero below at exactly z = 1 (not cancelled) would also be a problem.
+
+For signals the same question is asked with the unit circle: where are the poles, inside or outside? It decides the stability.
 
 ```remember
-**Analytic = no pole in the region.**
+Only the zeros of the **denominator** count. Compare |z| with 1.
 ```
 
 *Official key: B.*
@@ -22465,16 +22735,35 @@ A quotient breaks only where its bottom is 0. Is that point in the disc?
 ', '**Answer: (D) $f(z) = z^2 - z$.**
 
 ### The idea
-Analytic functions know only z itself. Re, Im and |z| need the mirror image $\bar z$: not analytic.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Only a polynomial in z: option **(D)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+### This question, step by step
+1. (A) $j\,\mathrm{Re}(z)$: contains Re z ✗.
+2. (B) Im(z) ✗.
+3. (C) $e^{|z|}$: contains |z| ✗.
+4. (D) $z^2 - z$: only z itself ✓.
+5. Only **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** look smooth in x and y. The great trap: that is not enough.
+- (C) is the main trap: "the exponential function is analytic". $e^z$ is. But $e^{|z|}$ is a function of the length only.
+- "is/are": more than one could be right. So test all four.
+
+Test (A) with the equations: $f = jx$, so u = 0, v = x. $\dfrac{\partial u}{\partial y} = 0$, but $-\dfrac{\partial v}{\partial x} = -1$ ✗.
+
+A short rule: a function whose values are only real (or only imaginary) can never be analytic, except if it is constant. (B) and (C) are always real, (A) always imaginary. So they fall in one second.
+
+The reason: an analytic function turns and stretches a small piece of the plane. It cannot press the plane flat onto a line.
+
+Polynomials, $e^z$, $\sin z$, $\cos z$ are analytic in the whole plane.
 
 ```remember
-**Contains z̄ (also hidden): not analytic.**
+Values only **real**: not analytic (except constants).
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22482,16 +22771,35 @@ Only a polynomial in z: option **(D)**.
 ', solution_md = '**Answer: (D) $f(z) = z^2 - z$.**
 
 ### The idea
-Analytic functions know only z itself. Re, Im and |z| need the mirror image $\bar z$: not analytic.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-Only a polynomial in z: option **(D)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+### This question, step by step
+1. (A) $j\,\mathrm{Re}(z)$: contains Re z ✗.
+2. (B) Im(z) ✗.
+3. (C) $e^{|z|}$: contains |z| ✗.
+4. (D) $z^2 - z$: only z itself ✓.
+5. Only **(D)**.
 
 ### Why not the others
-**(A)**, **(B)**, **(C)** look smooth in x and y. The great trap: that is not enough.
+- (C) is the main trap: "the exponential function is analytic". $e^z$ is. But $e^{|z|}$ is a function of the length only.
+- "is/are": more than one could be right. So test all four.
+
+Test (A) with the equations: $f = jx$, so u = 0, v = x. $\dfrac{\partial u}{\partial y} = 0$, but $-\dfrac{\partial v}{\partial x} = -1$ ✗.
+
+A short rule: a function whose values are only real (or only imaginary) can never be analytic, except if it is constant. (B) and (C) are always real, (A) always imaginary. So they fall in one second.
+
+The reason: an analytic function turns and stretches a small piece of the plane. It cannot press the plane flat onto a line.
+
+Polynomials, $e^z$, $\sin z$, $\cos z$ are analytic in the whole plane.
 
 ```remember
-**Contains z̄ (also hidden): not analytic.**
+Values only **real**: not analytic (except constants).
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22529,16 +22837,32 @@ The value of $I$ is
 ', '**Answer: (B) $\dfrac23 i$.**
 
 ### The idea
-Not analytic: so walk the path. On the line y = x.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-$x^2(1+i)\cdot(1+i)dx = 2ix^2dx$: $\dfrac23i$. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+The function here contains x and y separately, not z. So it is not analytic, and the value depends on the path. Then one simply walks along the path: write everything with one variable.
+
+### This question, step by step
+1. On the line from 0 to 1 + i: y = x. So $z = (1 + i)x$, $dz = (1 + i)\,dx$.
+2. $x^2 + iy^2 = x^2(1 + i)$.
+3. $I = \displaystyle\int_0^1(1 + i)^2x^2\,dx = \dfrac{(1 + i)^2}{3}$.
+4. $(1 + i)^2 = 1 + 2i - 1 = 2i$. $I = $ **$\dfrac23i$**, option **(B)**.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the great trap: $(1+i)^2 = 2i$, not 2.
+- The main trap is the square: $(1 + i)^2$ is 2i, not 2.
+- **(A)** $\frac12i$, **(C)** $\frac34i$ and **(D)** $\frac45i$ have other fractions: from $\int x\,dx$ or slips. The factor $\dfrac13$ comes from $x^2$, and the 2 from $(1 + i)^2$.
+
+If one took the way first along the x-axis, then upwards: $\displaystyle\int_0^1x^2dx + \int_0^1(1 + iy^2)i\,dy = \dfrac13 + i - \dfrac13 = i$. Another value! This shows that the path matters.
+
+For an analytic function, such as $z^2$, both ways would give the same: $\dfrac{(1 + i)^3}{3}$.
 
 ```remember
-**dz = (1 + i) dx on this line.**
+Not analytic: put the **path** in, one variable.
 ```
 
 *Official key: B.*
@@ -22552,16 +22876,32 @@ The value of $I$ is
 ', solution_md = '**Answer: (B) $\dfrac23 i$.**
 
 ### The idea
-Not analytic: so walk the path. On the line y = x.
+A function of z is **analytic** if it has a proper derivative at each point, the same from all directions. The test (Cauchy-Riemann) for $f = u + jv$:
 
-### This question
-$x^2(1+i)\cdot(1+i)dx = 2ix^2dx$: $\dfrac23i$. Option **(B)**.
+```formula
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+```
+
+In practice: if f contains only **z** itself (powers, $e^z$, $\sin z$), it is analytic, except where one divides by zero. If $z^*$, |z|, Re z or Im z appears, it is not.
+
+The function here contains x and y separately, not z. So it is not analytic, and the value depends on the path. Then one simply walks along the path: write everything with one variable.
+
+### This question, step by step
+1. On the line from 0 to 1 + i: y = x. So $z = (1 + i)x$, $dz = (1 + i)\,dx$.
+2. $x^2 + iy^2 = x^2(1 + i)$.
+3. $I = \displaystyle\int_0^1(1 + i)^2x^2\,dx = \dfrac{(1 + i)^2}{3}$.
+4. $(1 + i)^2 = 1 + 2i - 1 = 2i$. $I = $ **$\dfrac23i$**, option **(B)**.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the great trap: $(1+i)^2 = 2i$, not 2.
+- The main trap is the square: $(1 + i)^2$ is 2i, not 2.
+- **(A)** $\frac12i$, **(C)** $\frac34i$ and **(D)** $\frac45i$ have other fractions: from $\int x\,dx$ or slips. The factor $\dfrac13$ comes from $x^2$, and the 2 from $(1 + i)^2$.
+
+If one took the way first along the x-axis, then upwards: $\displaystyle\int_0^1x^2dx + \int_0^1(1 + iy^2)i\,dy = \dfrac13 + i - \dfrac13 = i$. Another value! This shows that the path matters.
+
+For an analytic function, such as $z^2$, both ways would give the same: $\dfrac{(1 + i)^3}{3}$.
 
 ```remember
-**dz = (1 + i) dx on this line.**
+Not analytic: put the **path** in, one variable.
 ```
 
 *Official key: B.*
@@ -22606,17 +22946,37 @@ $x^2(1+i)\cdot(1+i)dx = 2ix^2dx$: $\dfrac23i$. Option **(B)**.
 ', '**Answer: (A) 0.**
 
 ### The idea
-A smooth function, no hole inside: the loop gives 0.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$jz$ is smooth everywhere. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $f(z) = jz$: a polynomial. No division, so no bad point anywhere.
+2. Nothing inside: the integral is **0**, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** 2π as for 1/z. The great trap. "Clockwise" does not matter for 0.
-- **(D)** no.
+- **(C) −6** is $-2\pi$ rounded: one thinks of $\dfrac1z$, clockwise. This is the main trap.
+- **(B) 6** the same anticlockwise.
+- **(D) 3** is about π.
+
+"Clockwise" would turn the sign. But minus zero is zero. The word is laid as a trap.
+
+Test by calculating: $z = e^{j\theta}$, $dz = je^{j\theta}d\theta$: $\displaystyle\oint jz\,dz = \int j\cdot j\,e^{2j\theta}d\theta = -\int e^{2j\theta}d\theta$. Over a full turn: 0 ✓.
+
+An image: a mountain walk. For an analytic function each point has a fixed height. If you come back to the start, you have gained nothing. A bad point is like a spiral staircase: once round, and you are one floor higher. This floor is $2\pi j$ times the residue.
+
+Such questions are worth full marks for five seconds, if one looks first for the poles.
 
 ```remember
-**No pole, no integral.**
+First ask: is there a **pole inside**? None: 0.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2025-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22624,17 +22984,37 @@ $jz$ is smooth everywhere. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-A smooth function, no hole inside: the loop gives 0.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$jz$ is smooth everywhere. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $f(z) = jz$: a polynomial. No division, so no bad point anywhere.
+2. Nothing inside: the integral is **0**, option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)** 2π as for 1/z. The great trap. "Clockwise" does not matter for 0.
-- **(D)** no.
+- **(C) −6** is $-2\pi$ rounded: one thinks of $\dfrac1z$, clockwise. This is the main trap.
+- **(B) 6** the same anticlockwise.
+- **(D) 3** is about π.
+
+"Clockwise" would turn the sign. But minus zero is zero. The word is laid as a trap.
+
+Test by calculating: $z = e^{j\theta}$, $dz = je^{j\theta}d\theta$: $\displaystyle\oint jz\,dz = \int j\cdot j\,e^{2j\theta}d\theta = -\int e^{2j\theta}d\theta$. Over a full turn: 0 ✓.
+
+An image: a mountain walk. For an analytic function each point has a fixed height. If you come back to the start, you have gained nothing. A bad point is like a spiral staircase: once round, and you are one floor higher. This floor is $2\pi j$ times the residue.
+
+Such questions are worth full marks for five seconds, if one looks first for the poles.
 
 ```remember
-**No pole, no integral.**
+First ask: is there a **pole inside**? None: 0.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22664,17 +23044,40 @@ $jz$ is smooth everywhere. Option **(A)**.
 ', '**Answer: (C) 1.**
 
 ### The idea
-Only −1 is inside; −3 is outside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-Its number above: 1. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+$|z + 1| = 1$ is a circle with the centre **−1** and the radius 1.
+
+### This question, step by step
+1. First part: $\dfrac{1}{z + 1}$: point −1, the centre: inside. Gives 1 (after dividing by $2\pi j$).
+2. Second part: $\dfrac{2}{z + 3}$: point −3, distance 2: outside. Gives 0.
+3. Result: **1**, option **(C)**.
 
 ### Why not the others
-- **(B) −1** both poles. The great trap.
-- **(A)**, **(D)** no.
+- **(B) −1** counts both: 1 − 2. This is the main trap: it would be right for a larger circle.
+- **(A) −2** takes only the second.
+- **(D) 2** has no base.
+
+The factor $\dfrac{1}{2\pi j}$ before the integral is there to remove the $2\pi j$. So the answer is just the sum of the residues inside. If one overlooks it, one looks for $2\pi j$ in the options and finds none.
+
+The circle passes through 0 and −2. −3 lies clearly outside.
+
+The function is already split into partial fractions. So the residues can be read directly: the numbers above: +1 and −2.
+
+Exactly this form is the inverse Laplace or z-transform: a path round the poles gives the signal.
 
 ```remember
-**In partial fractions the residue stands on top.**
+$|z + 1| = 1$: centre is **−1** (sign turned).
 ```
 
 *Official key: C.*
@@ -22684,17 +23087,40 @@ Its number above: 1. Option **(C)**.
 ', solution_md = '**Answer: (C) 1.**
 
 ### The idea
-Only −1 is inside; −3 is outside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-Its number above: 1. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+$|z + 1| = 1$ is a circle with the centre **−1** and the radius 1.
+
+### This question, step by step
+1. First part: $\dfrac{1}{z + 1}$: point −1, the centre: inside. Gives 1 (after dividing by $2\pi j$).
+2. Second part: $\dfrac{2}{z + 3}$: point −3, distance 2: outside. Gives 0.
+3. Result: **1**, option **(C)**.
 
 ### Why not the others
-- **(B) −1** both poles. The great trap.
-- **(A)**, **(D)** no.
+- **(B) −1** counts both: 1 − 2. This is the main trap: it would be right for a larger circle.
+- **(A) −2** takes only the second.
+- **(D) 2** has no base.
+
+The factor $\dfrac{1}{2\pi j}$ before the integral is there to remove the $2\pi j$. So the answer is just the sum of the residues inside. If one overlooks it, one looks for $2\pi j$ in the options and finds none.
+
+The circle passes through 0 and −2. −3 lies clearly outside.
+
+The function is already split into partial fractions. So the residues can be read directly: the numbers above: +1 and −2.
+
+Exactly this form is the inverse Laplace or z-transform: a path round the poles gives the signal.
 
 ```remember
-**In partial fractions the residue stands on top.**
+$|z + 1| = 1$: centre is **−1** (sign turned).
 ```
 
 *Official key: C.*
@@ -22726,17 +23152,36 @@ Its number above: 1. Option **(C)**.
 ', '**Answer: (B) $\pi$.**
 
 ### The idea
-Which pole is inside? Centre i/2, radius 1: i yes, −i no.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $1 + z^2 = (z - i)(z + i)$: points i and −i.
+2. Circle: centre $\dfrac i2$, radius 1. Distance to i: ½, inside ✓. Distance to −i: 1.5, outside.
+3. Cover $(z - i)$: rest $\dfrac{1}{z + i}$ at z = i: $\dfrac{1}{2i}$.
+4. $2\pi i\times\dfrac{1}{2i} = $ **π**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets to divide by 2i. The great trap.
-- **(C)**, **(D)** not even numbers.
+- **(A)** $2\pi i$ forgets the factor $\dfrac{1}{2i}$. This is the main trap.
+- **(C)** and **(D)** contain z and arctan: from the real integral $\int\dfrac{dx}{1 + x^2}$. But an integral round a closed path is a **number**. They fall at once.
+
+The circle reaches from −½i to +1½i on the imaginary axis. A small sketch shows at once which point lies inside.
+
+If both points were inside: $\dfrac{1}{2i} + \dfrac{1}{-2i} = 0$. The total would be 0.
+
+A nice relation: the real integral $\displaystyle\int_{-\infty}^{\infty}\dfrac{dx}{1 + x^2}$ is also π. It is no accident: one closes the real line with a large half circle, and the same point i lies inside.
 
 ```remember
-**Cover the bracket, put the pole into the rest.**
+Sketch the circle: **which** pole is inside?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-40', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22744,17 +23189,36 @@ $2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
 ', solution_md = '**Answer: (B) $\pi$.**
 
 ### The idea
-Which pole is inside? Centre i/2, radius 1: i yes, −i no.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $1 + z^2 = (z - i)(z + i)$: points i and −i.
+2. Circle: centre $\dfrac i2$, radius 1. Distance to i: ½, inside ✓. Distance to −i: 1.5, outside.
+3. Cover $(z - i)$: rest $\dfrac{1}{z + i}$ at z = i: $\dfrac{1}{2i}$.
+4. $2\pi i\times\dfrac{1}{2i} = $ **π**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets to divide by 2i. The great trap.
-- **(C)**, **(D)** not even numbers.
+- **(A)** $2\pi i$ forgets the factor $\dfrac{1}{2i}$. This is the main trap.
+- **(C)** and **(D)** contain z and arctan: from the real integral $\int\dfrac{dx}{1 + x^2}$. But an integral round a closed path is a **number**. They fall at once.
+
+The circle reaches from −½i to +1½i on the imaginary axis. A small sketch shows at once which point lies inside.
+
+If both points were inside: $\dfrac{1}{2i} + \dfrac{1}{-2i} = 0$. The total would be 0.
+
+A nice relation: the real integral $\displaystyle\int_{-\infty}^{\infty}\dfrac{dx}{1 + x^2}$ is also π. It is no accident: one closes the real line with a large half circle, and the same point i lies inside.
 
 ```remember
-**Cover the bracket, put the pole into the rest.**
+Sketch the circle: **which** pole is inside?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22784,17 +23248,36 @@ $2\pi i\cdot\dfrac{1}{2i} = \pi$. Option **(B)**.
 ', '**Answer: (A) $\dfrac{\pi i}{2}$.**
 
 ### The idea
-Only −2 is inside. Cover its bracket.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{-2+1}{-2-2} = \tfrac14$: $\dfrac{\pi i}{2}$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 4 = (z - 2)(z + 2)$. Points 2 and −2.
+2. The circle lies round −2 with radius 1. −2 is inside, 2 is four away.
+3. Cover $(z + 2)$: $\dfrac{z + 1}{z - 2}$ at −2: $\dfrac{-1}{-4} = \dfrac14$.
+4. $2\pi i\times\dfrac14 = $ **$\dfrac{\pi i}{2}$**, option **(A)**.
 
 ### Why not the others
-- **(C)** one sign lost. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** $-\dfrac{\pi i}{2}$: one minus lost. This is the main trap: $-2 + 1 = -1$ and $-2 - 2 = -4$, minus by minus is plus.
+- **(B)** and **(D)** $\pm2\pi i$ forget the rest of the function.
+
+With the other formula for a simple pole: $\dfrac{\text{numerator}}{\text{derivative of the denominator}} = \dfrac{z + 1}{2z}$ at −2: $\dfrac{-1}{-4}$ ✓. This is often faster, because one need not factor.
+
+The value at the other point 2: $\dfrac{3}{4}$. Both together: 1. So round a large circle: $2\pi i$. That is option (B): the answer if one takes both points in.
+
+Test for the sum: for large z the function is about $\dfrac1z$, so the sum of all residues must be 1 ✓.
 
 ```remember
-**Minus ÷ minus = plus.**
+Simple pole: $\dfrac{p}{q''}$. Mind **two minus signs**.
 ```
 
 *Official key: A.*
@@ -22804,17 +23287,36 @@ $\dfrac{-2+1}{-2-2} = \tfrac14$: $\dfrac{\pi i}{2}$. Option **(A)**.
 ', solution_md = '**Answer: (A) $\dfrac{\pi i}{2}$.**
 
 ### The idea
-Only −2 is inside. Cover its bracket.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{-2+1}{-2-2} = \tfrac14$: $\dfrac{\pi i}{2}$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 4 = (z - 2)(z + 2)$. Points 2 and −2.
+2. The circle lies round −2 with radius 1. −2 is inside, 2 is four away.
+3. Cover $(z + 2)$: $\dfrac{z + 1}{z - 2}$ at −2: $\dfrac{-1}{-4} = \dfrac14$.
+4. $2\pi i\times\dfrac14 = $ **$\dfrac{\pi i}{2}$**, option **(A)**.
 
 ### Why not the others
-- **(C)** one sign lost. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** $-\dfrac{\pi i}{2}$: one minus lost. This is the main trap: $-2 + 1 = -1$ and $-2 - 2 = -4$, minus by minus is plus.
+- **(B)** and **(D)** $\pm2\pi i$ forget the rest of the function.
+
+With the other formula for a simple pole: $\dfrac{\text{numerator}}{\text{derivative of the denominator}} = \dfrac{z + 1}{2z}$ at −2: $\dfrac{-1}{-4}$ ✓. This is often faster, because one need not factor.
+
+The value at the other point 2: $\dfrac{3}{4}$. Both together: 1. So round a large circle: $2\pi i$. That is option (B): the answer if one takes both points in.
+
+Test for the sum: for large z the function is about $\dfrac1z$, so the sum of all residues must be 1 ✓.
 
 ```remember
-**Minus ÷ minus = plus.**
+Simple pole: $\dfrac{p}{q''}$. Mind **two minus signs**.
 ```
 
 *Official key: A.*
@@ -22848,17 +23350,38 @@ $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
 ', '**Answer: (C) $-\pi i$.**
 
 ### The idea
-$z(z-2)$: only 0 is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{1}{-2}\cdot2\pi i = -\pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 2z = z(z - 2)$: points 0 and 2.
+2. Unit circle: only 0 inside.
+3. Cover z: $\dfrac{z^2 + 1}{z - 2}$ at 0: $-\dfrac12$.
+4. $2\pi i\times\left(-\dfrac12\right) = $ **$-\pi i$**, option **(C)**.
 
 ### Why not the others
-- **(D)** loses the minus. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $+\pi i$ loses the minus of $0 - 2$. This is the main trap.
+- **(A)** $8\pi i$ and **(B)** $-8\pi i$ come from other combinations, for example $2\pi i\times4$.
+
+With $\dfrac{p}{q''}$: $\dfrac{z^2 + 1}{2z - 2}$ at 0: $\dfrac{1}{-2}$ ✓.
+
+What if the circle had the radius 3? Then also the point 2: $\dfrac{5}{2}$. Sum: $-\frac12 + \frac52 = 2$, so $4\pi i$.
+
+Do you wonder why a function that is real for real z gives an imaginary value? The way goes through the complex plane, and $dz$ is complex. $2\pi i$ comes from one full turn: $\displaystyle\oint\frac{dz}{z} = \int_0^{2\pi}i\,d\theta$.
+
+"Unit circle centred at origin in the counterclockwise sense": all three pieces are the normal case.
 
 ```remember
-**First factor, then ask who is inside.**
+Factor below, cover the pole **inside**, keep the sign.
 ```
 
 *Official key: C.*
@@ -22870,17 +23393,38 @@ $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
 ', solution_md = '**Answer: (C) $-\pi i$.**
 
 ### The idea
-$z(z-2)$: only 0 is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{1}{-2}\cdot2\pi i = -\pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 2z = z(z - 2)$: points 0 and 2.
+2. Unit circle: only 0 inside.
+3. Cover z: $\dfrac{z^2 + 1}{z - 2}$ at 0: $-\dfrac12$.
+4. $2\pi i\times\left(-\dfrac12\right) = $ **$-\pi i$**, option **(C)**.
 
 ### Why not the others
-- **(D)** loses the minus. The great trap.
-- **(A)**, **(B)** no.
+- **(D)** $+\pi i$ loses the minus of $0 - 2$. This is the main trap.
+- **(A)** $8\pi i$ and **(B)** $-8\pi i$ come from other combinations, for example $2\pi i\times4$.
+
+With $\dfrac{p}{q''}$: $\dfrac{z^2 + 1}{2z - 2}$ at 0: $\dfrac{1}{-2}$ ✓.
+
+What if the circle had the radius 3? Then also the point 2: $\dfrac{5}{2}$. Sum: $-\frac12 + \frac52 = 2$, so $4\pi i$.
+
+Do you wonder why a function that is real for real z gives an imaginary value? The way goes through the complex plane, and $dz$ is complex. $2\pi i$ comes from one full turn: $\displaystyle\oint\frac{dz}{z} = \int_0^{2\pi}i\,d\theta$.
+
+"Unit circle centred at origin in the counterclockwise sense": all three pieces are the normal case.
 
 ```remember
-**First factor, then ask who is inside.**
+Factor below, cover the pole **inside**, keep the sign.
 ```
 
 *Official key: C.*
@@ -22916,17 +23460,36 @@ along the contour $|z| = 3$, taken counter-clockwise is
 ', '**Answer: (C) $14\pi i$.**
 
 ### The idea
-Put the pole into the top.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$8-4+3 = 7$: $14\pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Bad point: z = 2. Circle with radius 3 round zero: inside ✓.
+2. The upper part at z = 2: $8 - 4 + 3 = 7$.
+3. $2\pi i\times7 = $ **$14\pi i$**, option **(C)**.
 
 ### Why not the others
-- **(B)** if 2 were outside. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 0** would be right for a point outside, for example with $|z| = 1$. This is the main trap: one forgets to look at the radius.
+- **(A)** $-18\pi i$: −9. This would be z = −2 with a slip.
+- **(D)** $48\pi i$: 24, which is $z^3 - 2z + 3$ at z = 3: the radius put in instead of the point.
+
+So put in the **point**, never the radius.
+
+Another way to see it: divide the polynomials: $\dfrac{z^3 - 2z + 3}{z - 2} = z^2 + 2z + 2 + \dfrac{7}{z - 2}$. The polynomial gives 0 round a closed path. Only the rest $\dfrac{7}{z - 2}$ counts ✓. The rest of a division by $(z - 2)$ is always the value at 2.
+
+The form with i, π and a whole number is typical. If you find something with a fraction here, look again.
 
 ```remember
-**2πi · f(pole).**
+Value of the numerator **at the pole**, times $2\pi i$.
 ```
 
 *Official key: C.*
@@ -22940,17 +23503,36 @@ along the contour $|z| = 3$, taken counter-clockwise is
 ', solution_md = '**Answer: (C) $14\pi i$.**
 
 ### The idea
-Put the pole into the top.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$8-4+3 = 7$: $14\pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Bad point: z = 2. Circle with radius 3 round zero: inside ✓.
+2. The upper part at z = 2: $8 - 4 + 3 = 7$.
+3. $2\pi i\times7 = $ **$14\pi i$**, option **(C)**.
 
 ### Why not the others
-- **(B)** if 2 were outside. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 0** would be right for a point outside, for example with $|z| = 1$. This is the main trap: one forgets to look at the radius.
+- **(A)** $-18\pi i$: −9. This would be z = −2 with a slip.
+- **(D)** $48\pi i$: 24, which is $z^3 - 2z + 3$ at z = 3: the radius put in instead of the point.
+
+So put in the **point**, never the radius.
+
+Another way to see it: divide the polynomials: $\dfrac{z^3 - 2z + 3}{z - 2} = z^2 + 2z + 2 + \dfrac{7}{z - 2}$. The polynomial gives 0 round a closed path. Only the rest $\dfrac{7}{z - 2}$ counts ✓. The rest of a division by $(z - 2)$ is always the value at 2.
+
+The form with i, π and a whole number is typical. If you find something with a fraction here, look again.
 
 ```remember
-**2πi · f(pole).**
+Value of the numerator **at the pole**, times $2\pi i$.
 ```
 
 *Official key: C.*
@@ -22986,17 +23568,37 @@ evaluated counter-clockwise, is
 ', '**Answer: (A) $+8j\pi$.**
 
 ### The idea
-Put −2 into the top.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$-8+4+8 = 4$: $8\pi j$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Point z = −2, circle with radius 5: inside.
+2. Upper part at −2: $(-2)^3 + (-2)^2 + 8 = -8 + 4 + 8 = 4$.
+3. $2\pi j\times4 = $ **$8j\pi$**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap: $(-2)^3 = -8$, but $(-2)^2 = +4$.
-- **(C)**, **(D)** no.
+- **(B)** $-8j\pi$ would be clockwise. "Counter-clockwise" is the positive direction.
+- **(D)** $+4j\pi$ forgets the 2 in $2\pi j$. This is the main trap.
+- **(C)** both slips.
+- With $+8$ for $(-2)^3$: 20, so $40j\pi$. Not offered.
+
+The radius 5 is only needed to see that −2 lies inside. Each circle with a radius above 2 gives the same value. One can blow it up or shrink it, as long as it does not pass over a bad point.
+
+The same pattern was asked in 2017 with $z - 2$. So: see the point, look whether it is inside, put it in, times $2\pi j$. Half a minute.
+
+Do not forget: the sign in $z + 2$ is turned: the point is **−2**.
 
 ```remember
-**Pole −2: write it down with its sign.**
+Point from the denominator: **sign turned**. Then times $2\pi j$.
 ```
 
 *Official key: A.*
@@ -23010,17 +23612,37 @@ evaluated counter-clockwise, is
 ', solution_md = '**Answer: (A) $+8j\pi$.**
 
 ### The idea
-Put −2 into the top.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$-8+4+8 = 4$: $8\pi j$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Point z = −2, circle with radius 5: inside.
+2. Upper part at −2: $(-2)^3 + (-2)^2 + 8 = -8 + 4 + 8 = 4$.
+3. $2\pi j\times4 = $ **$8j\pi$**, option **(A)**.
 
 ### Why not the others
-- **(B)** the sign. The great trap: $(-2)^3 = -8$, but $(-2)^2 = +4$.
-- **(C)**, **(D)** no.
+- **(B)** $-8j\pi$ would be clockwise. "Counter-clockwise" is the positive direction.
+- **(D)** $+4j\pi$ forgets the 2 in $2\pi j$. This is the main trap.
+- **(C)** both slips.
+- With $+8$ for $(-2)^3$: 20, so $40j\pi$. Not offered.
+
+The radius 5 is only needed to see that −2 lies inside. Each circle with a radius above 2 gives the same value. One can blow it up or shrink it, as long as it does not pass over a bad point.
+
+The same pattern was asked in 2017 with $z - 2$. So: see the point, look whether it is inside, put it in, times $2\pi j$. Half a minute.
+
+Do not forget: the sign in $z + 2$ is turned: the point is **−2**.
 
 ```remember
-**Pole −2: write it down with its sign.**
+Point from the denominator: **sign turned**. Then times $2\pi j$.
 ```
 
 *Official key: A.*
@@ -23052,17 +23674,39 @@ $-8+4+8 = 4$: $8\pi j$. Option **(A)**.
 ', '**Answer: (C) $\pi i$.**
 
 ### The idea
-Only +1 is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 1 = 0$: points 1 and −1.
+2. Circle: centre 1, radius 1. 1 is the centre: inside. −1 is 2 away: outside.
+3. $\dfrac{z^2}{z + 1}$ at 1: $\dfrac12$.
+4. $2\pi i\times\dfrac12 = $ **πi**, option **(C)**.
 
 ### Why not the others
-- **(D)** forgets the ½. The great trap.
-- **(B)** both poles. **(A)** no.
+- **(B) 0** would be both points: $\dfrac12 + \left(-\dfrac12\right)$. This is the main trap for the wrong circle.
+- **(A)** $-\pi i$ is the value round −1 alone.
+- **(D)** $2\pi i$ forgets the factor $\dfrac{1}{z + 1}$.
+
+So each option is a certain choice of points. A sketch with the circle and two crosses decides everything.
+
+Here the numerator has the same degree as the denominator. That does not matter: $\dfrac{z^2}{z^2 - 1} = 1 + \dfrac{1}{z^2 - 1}$. The 1 gives zero.
+
+$|z - 1| = 1$: read it as "all points with the distance 1 from the point 1". The circle passes through 0 and 2.
+
+Compare with $|z| = 1$: then both points would lie exactly **on** the path. That is not allowed.
 
 ```remember
-**Distance to the centre < radius: inside.**
+$|z - a| = r$: centre **a**, radius r.
 ```
 
 *Official key: C.*
@@ -23072,17 +23716,39 @@ $\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
 ', solution_md = '**Answer: (C) $\pi i$.**
 
 ### The idea
-Only +1 is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 - 1 = 0$: points 1 and −1.
+2. Circle: centre 1, radius 1. 1 is the centre: inside. −1 is 2 away: outside.
+3. $\dfrac{z^2}{z + 1}$ at 1: $\dfrac12$.
+4. $2\pi i\times\dfrac12 = $ **πi**, option **(C)**.
 
 ### Why not the others
-- **(D)** forgets the ½. The great trap.
-- **(B)** both poles. **(A)** no.
+- **(B) 0** would be both points: $\dfrac12 + \left(-\dfrac12\right)$. This is the main trap for the wrong circle.
+- **(A)** $-\pi i$ is the value round −1 alone.
+- **(D)** $2\pi i$ forgets the factor $\dfrac{1}{z + 1}$.
+
+So each option is a certain choice of points. A sketch with the circle and two crosses decides everything.
+
+Here the numerator has the same degree as the denominator. That does not matter: $\dfrac{z^2}{z^2 - 1} = 1 + \dfrac{1}{z^2 - 1}$. The 1 gives zero.
+
+$|z - 1| = 1$: read it as "all points with the distance 1 from the point 1". The circle passes through 0 and 2.
+
+Compare with $|z| = 1$: then both points would lie exactly **on** the path. That is not allowed.
 
 ```remember
-**Distance to the centre < radius: inside.**
+$|z - a| = r$: centre **a**, radius r.
 ```
 
 *Official key: C.*
@@ -23114,17 +23780,39 @@ $\dfrac{1}{1+1}\cdot2\pi i = \pi i$. Option **(C)**.
 ', '**Answer: (A) $-4\pi$.**
 
 ### The idea
-Circle around i, radius 2: 2i is inside (distance 1), −2i not (3).
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{(2i)^2-4}{4i} = \dfrac{-8}{4i} = 2i$; $2\pi i\cdot2i = -4\pi$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 + 4 = 0$: points 2i and −2i.
+2. Circle: centre i, radius 2. Distance to 2i: 1, inside ✓. To −2i: 3, outside.
+3. $\dfrac{p}{q''} = \dfrac{z^2 - 4}{2z}$ at 2i: $\dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
+4. $2\pi i\times2i = -4\pi$: option **(A)**.
 
 ### Why not the others
-- **(B)** both poles: they cancel. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0** is right if both points lie inside: 2i and −2i cancel. This is the main trap.
+- **(C)** and **(D)** mix a real number with π or i in a strange way. $2\pi i$ times a residue cannot give $2 + \pi$.
+- A frequent slip: $\dfrac{-2}{i}$. Since $\dfrac1i = -i$, it is $+2i$.
+
+And $(2i)^2 = -4$, so above $-4 - 4 = -8$, not 0.
+
+The circle reaches from −i to 3i on the imaginary axis. The point −2i is not reached ✓.
+
+The result is real, though nobody expected it: i times i.
+
+First divide if you like: $\dfrac{z^2 - 4}{z^2 + 4} = 1 - \dfrac{8}{z^2 + 4}$. The 1 gives nothing. The rest: $-8\times\dfrac{1}{4i}$ ✓.
 
 ```remember
-**i · i = −1: a real answer is possible.**
+Distances from the **centre of the circle**, not from zero.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-36', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23132,17 +23820,39 @@ $\dfrac{(2i)^2-4}{4i} = \dfrac{-8}{4i} = 2i$; $2\pi i\cdot2i = -4\pi$. Option **
 ', solution_md = '**Answer: (A) $-4\pi$.**
 
 ### The idea
-Circle around i, radius 2: 2i is inside (distance 1), −2i not (3).
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{(2i)^2-4}{4i} = \dfrac{-8}{4i} = 2i$; $2\pi i\cdot2i = -4\pi$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. $z^2 + 4 = 0$: points 2i and −2i.
+2. Circle: centre i, radius 2. Distance to 2i: 1, inside ✓. To −2i: 3, outside.
+3. $\dfrac{p}{q''} = \dfrac{z^2 - 4}{2z}$ at 2i: $\dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
+4. $2\pi i\times2i = -4\pi$: option **(A)**.
 
 ### Why not the others
-- **(B)** both poles: they cancel. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0** is right if both points lie inside: 2i and −2i cancel. This is the main trap.
+- **(C)** and **(D)** mix a real number with π or i in a strange way. $2\pi i$ times a residue cannot give $2 + \pi$.
+- A frequent slip: $\dfrac{-2}{i}$. Since $\dfrac1i = -i$, it is $+2i$.
+
+And $(2i)^2 = -4$, so above $-4 - 4 = -8$, not 0.
+
+The circle reaches from −i to 3i on the imaginary axis. The point −2i is not reached ✓.
+
+The result is real, though nobody expected it: i times i.
+
+First divide if you like: $\dfrac{z^2 - 4}{z^2 + 4} = 1 - \dfrac{8}{z^2 + 4}$. The 1 gives nothing. The rest: $-8\times\dfrac{1}{4i}$ ✓.
 
 ```remember
-**i · i = −1: a real answer is possible.**
+Distances from the **centre of the circle**, not from zero.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23176,17 +23886,37 @@ over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
 ', '**Answer: (B) $\dfrac{48\pi i}{13}$.**
 
 ### The idea
-Poles: ½ and 2 ± i. Only ½ is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{6}{\tfrac14-2+5} = \dfrac{24}{13}$; · 2πi. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Points: $\dfrac12$, and the roots of $z^2 - 4z + 5$: $2 \pm i$. Their distance from zero: $\sqrt5 = 2.24$: outside the unit circle.
+2. Only ½ inside.
+3. Cover it: $\dfrac{2z + 5}{z^2 - 4z + 5}$ at ½: $\dfrac{6}{\frac14 - 2 + 5} = \dfrac{6}{13/4} = \dfrac{24}{13}$.
+4. $2\pi i\times\dfrac{24}{13} = $ **$\dfrac{48\pi i}{13}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** without the 2. The great trap.
-- **(C)**, **(D)** without i.
+- **(A)** $\dfrac{24\pi i}{13}$ forgets the 2 of $2\pi i$. This is the main trap.
+- **(C)** $\dfrac{24}{13}$ is the residue alone.
+- **(D)** $\dfrac{12}{13}$ is half of it.
+
+How to see fast that the quadratic has no root inside? The product of its roots is 5. Both have the same size (conjugate), so $\sqrt5$ each. Greater than 1 ✓. No need to solve it.
+
+Calculating the lower part: $\dfrac14 - \dfrac84 + \dfrac{20}{4} = \dfrac{13}{4}$ ✓.
+
+13 in all options shows that the residue is right for everyone. Only the factor in front decides. So write $2\pi i$ down at the very beginning.
 
 ```remember
-**6 ÷ 13/4 = 24/13.**
+Conjugate roots: size = **√(last number)**.
 ```
 
 *Official key: B.*
@@ -23200,17 +23930,37 @@ over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
 ', solution_md = '**Answer: (B) $\dfrac{48\pi i}{13}$.**
 
 ### The idea
-Poles: ½ and 2 ± i. Only ½ is inside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\dfrac{6}{\tfrac14-2+5} = \dfrac{24}{13}$; · 2πi. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Points: $\dfrac12$, and the roots of $z^2 - 4z + 5$: $2 \pm i$. Their distance from zero: $\sqrt5 = 2.24$: outside the unit circle.
+2. Only ½ inside.
+3. Cover it: $\dfrac{2z + 5}{z^2 - 4z + 5}$ at ½: $\dfrac{6}{\frac14 - 2 + 5} = \dfrac{6}{13/4} = \dfrac{24}{13}$.
+4. $2\pi i\times\dfrac{24}{13} = $ **$\dfrac{48\pi i}{13}$**, option **(B)**.
 
 ### Why not the others
-- **(A)** without the 2. The great trap.
-- **(C)**, **(D)** without i.
+- **(A)** $\dfrac{24\pi i}{13}$ forgets the 2 of $2\pi i$. This is the main trap.
+- **(C)** $\dfrac{24}{13}$ is the residue alone.
+- **(D)** $\dfrac{12}{13}$ is half of it.
+
+How to see fast that the quadratic has no root inside? The product of its roots is 5. Both have the same size (conjugate), so $\sqrt5$ each. Greater than 1 ✓. No need to solve it.
+
+Calculating the lower part: $\dfrac14 - \dfrac84 + \dfrac{20}{4} = \dfrac{13}{4}$ ✓.
+
+13 in all options shows that the residue is right for everyone. Only the factor in front decides. So write $2\pi i$ down at the very beginning.
 
 ```remember
-**6 ÷ 13/4 = 24/13.**
+Conjugate roots: size = **√(last number)**.
 ```
 
 *Official key: B.*
@@ -23242,16 +23992,37 @@ $\dfrac{6}{\tfrac14-2+5} = \dfrac{24}{13}$; · 2πi. Option **(B)**.
 ', '**Answer: (C) $-j\pi/8$.**
 
 ### The idea
-Only 0 is inside, but as a **double** pole: so take the slope of the rest.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\left(\dfrac{1}{z-4}\right)'' = \dfrac{-1}{(z-4)^2} = -\dfrac1{16}$; $2\pi j$: $-\dfrac{j\pi}{8}$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Rectangle: x from −1 to 3, y from −1 to 1.
+2. Point 0 (double): inside. Point 4: to the right of 3: outside.
+3. Double point: differentiate the rest: $\dfrac{d}{dz}\dfrac{1}{z - 4} = -\dfrac{1}{(z - 4)^2}$. At 0: $-\dfrac{1}{16}$.
+4. $2\pi j\times\left(-\dfrac{1}{16}\right) = $ **$-\dfrac{j\pi}{8}$**, option **(C)**.
 
 ### Why not the others
-$-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both poles. **(D)** sign and 2. **(A)** no.
+- **(D)** $\dfrac{j\pi}{16}$ has lost the 2 and the sign.
+- **(A)** $\dfrac{j\pi}{2}$: treats 0 as a simple point: $\dfrac{1}{-4}$, with a wrong sign. This is the main trap.
+- **(B) 0** would be right if 4 also lay inside (degree difference 3).
+
+This gives a test: the value at 4: $\dfrac{1}{16}$. Together with $-\dfrac{1}{16}$: 0 ✓. So one can also take the easy one (4) and turn the sign. No derivative needed!
+
+The shape of the path does not matter: rectangle, circle, potato. Only: which points are inside?
+
+In the Laplace world: $\dfrac{1}{s^2(s - 4)}$. The residue at the double pole is the constant in the partial fractions.
 
 ```remember
-**Single pole: value. Double pole: slope.**
+Double pole: **derivative** of the rest. Or: minus the other residues.
 ```
 
 *Official key: C.*
@@ -23261,16 +24032,37 @@ $-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both
 ', solution_md = '**Answer: (C) $-j\pi/8$.**
 
 ### The idea
-Only 0 is inside, but as a **double** pole: so take the slope of the rest.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$\left(\dfrac{1}{z-4}\right)'' = \dfrac{-1}{(z-4)^2} = -\dfrac1{16}$; $2\pi j$: $-\dfrac{j\pi}{8}$. Option **(C)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+### This question, step by step
+1. Rectangle: x from −1 to 3, y from −1 to 1.
+2. Point 0 (double): inside. Point 4: to the right of 3: outside.
+3. Double point: differentiate the rest: $\dfrac{d}{dz}\dfrac{1}{z - 4} = -\dfrac{1}{(z - 4)^2}$. At 0: $-\dfrac{1}{16}$.
+4. $2\pi j\times\left(-\dfrac{1}{16}\right) = $ **$-\dfrac{j\pi}{8}$**, option **(C)**.
 
 ### Why not the others
-$-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both poles. **(D)** sign and 2. **(A)** no.
+- **(D)** $\dfrac{j\pi}{16}$ has lost the 2 and the sign.
+- **(A)** $\dfrac{j\pi}{2}$: treats 0 as a simple point: $\dfrac{1}{-4}$, with a wrong sign. This is the main trap.
+- **(B) 0** would be right if 4 also lay inside (degree difference 3).
+
+This gives a test: the value at 4: $\dfrac{1}{16}$. Together with $-\dfrac{1}{16}$: 0 ✓. So one can also take the easy one (4) and turn the sign. No derivative needed!
+
+The shape of the path does not matter: rectangle, circle, potato. Only: which points are inside?
+
+In the Laplace world: $\dfrac{1}{s^2(s - 4)}$. The residue at the double pole is the constant in the partial fractions.
 
 ```remember
-**Single pole: value. Double pole: slope.**
+Double pole: **derivative** of the rest. Or: minus the other residues.
 ```
 
 *Official key: C.*
@@ -23302,16 +24094,38 @@ $-\tfrac{j\pi}2$ (without the slope) is the great trap, not listed. **(B)** both
 ', '**Answer: (B) 0.**
 
 ### The idea
-All poles are inside, and far away the function falls faster than 1/z: like 1/z². A huge circle then gives 0.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-Top 2, bottom 4: difference 2. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+There is a rule that saves all work here: if **all** bad points lie inside, and the degree below is at least **2** higher than above, the integral is 0. (Blow the circle up to infinity: the function falls so fast that nothing is left.)
+
+### This question, step by step
+1. $z^2 - 3z + 2 = (z - 1)(z - 2)$: double points at 1 and 2. Both inside $|z| = 4$.
+2. Degree above: 2. Below: 4. Difference 2 ✓.
+3. The integral is **0**, option **(B)**.
+
+### Check
+Point 1: derivative of $\dfrac{z^2}{(z - 2)^2}$: $\dfrac{-4z}{(z - 2)^3}$ at 1: +4. Point 2: derivative of $\dfrac{z^2}{(z - 1)^2}$: $\dfrac{-2z}{(z - 1)^3}$ at 2: −4. Sum 0 ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the great trap is to work out two double poles.
+- **(A) 1**, **(C) −1** and **(D) −2** have no 2πi. For such an integral a plain number other than 0 is very suspicious. This is the main hint.
+- A frequent slip: treating a double point like a simple one. Then one gets infinity.
+
+Without the rule: two derivatives of fractions, two minutes. With it: ten seconds. So always first compare the degrees, if all points are inside.
+
+If the difference is exactly 1, the integral is $2\pi i\times$ (ratio of the leading numbers).
 
 ```remember
-**All poles inside, degree difference ≥ 2: 0.**
+All inside, degree difference ≥ 2: **0**.
 ```
 
 *Official key: B.*
@@ -23321,16 +24135,38 @@ Top 2, bottom 4: difference 2. Option **(B)**.
 ', solution_md = '**Answer: (B) 0.**
 
 ### The idea
-All poles are inside, and far away the function falls faster than 1/z: like 1/z². A huge circle then gives 0.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-Top 2, bottom 4: difference 2. Option **(B)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+There is a rule that saves all work here: if **all** bad points lie inside, and the degree below is at least **2** higher than above, the integral is 0. (Blow the circle up to infinity: the function falls so fast that nothing is left.)
+
+### This question, step by step
+1. $z^2 - 3z + 2 = (z - 1)(z - 2)$: double points at 1 and 2. Both inside $|z| = 4$.
+2. Degree above: 2. Below: 4. Difference 2 ✓.
+3. The integral is **0**, option **(B)**.
+
+### Check
+Point 1: derivative of $\dfrac{z^2}{(z - 2)^2}$: $\dfrac{-4z}{(z - 2)^3}$ at 1: +4. Point 2: derivative of $\dfrac{z^2}{(z - 1)^2}$: $\dfrac{-2z}{(z - 1)^3}$ at 2: −4. Sum 0 ✓.
 
 ### Why not the others
-**(A)**, **(C)**, **(D)** the great trap is to work out two double poles.
+- **(A) 1**, **(C) −1** and **(D) −2** have no 2πi. For such an integral a plain number other than 0 is very suspicious. This is the main hint.
+- A frequent slip: treating a double point like a simple one. Then one gets infinity.
+
+Without the rule: two derivatives of fractions, two minutes. With it: ten seconds. So always first compare the degrees, if all points are inside.
+
+If the difference is exactly 1, the integral is $2\pi i\times$ (ratio of the leading numbers).
 
 ```remember
-**All poles inside, degree difference ≥ 2: 0.**
+All inside, degree difference ≥ 2: **0**.
 ```
 
 *Official key: B.*
@@ -23368,17 +24204,39 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
 ', '**Answer: (A) 25.29.**
 
 ### The idea
-Centre 2 + i, radius 1.5: the pole 2 is 1 away: inside. i is 2 away: outside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$2\pi\cdot\dfrac{9}{|2-i|} = \dfrac{56.55}{2.236} = 25.29$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+$|z - 2 - i| = \dfrac32$: centre $2 + i$, radius 1.5.
+
+### This question, step by step
+1. Point i: distance from $2 + i$: 2. Outside.
+2. Point 2: distance 1. Inside ✓.
+3. Cover $(z - 2)$: $\dfrac{(z + 1)^2}{z - i}$ at 2: $\dfrac{9}{2 - i}$.
+4. Only the **magnitude** is asked: $2\pi\times\dfrac{9}{|2 - i|} = \dfrac{56.55}{\sqrt5} = $ **25.29**, option **(A)**.
 
 ### Why not the others
-- **(C) 56.55** not divided. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 56.55** is $18\pi$: the division by $|2 - i|$ is forgotten. This is the main trap.
+- **(D) 0** if nothing were inside.
+- **(B) 11.31** divides by 5 instead of √5: $\dfrac{56.55}{5}$.
+
+"Magnitude" makes it easy: sizes may be multiplied and divided one by one. The size of $2\pi i$ is 2π. One need not multiply out $\dfrac{9}{2 - i}$.
+
+If the whole value were wanted: $2\pi i\times\dfrac{9(2 + i)}{5} = 11.31(-1 + 2i)$. Its size: $11.31\times\sqrt5 = 25.29$ ✓.
+
+A sketch: centre at (2, 1). The point 2 lies straight below it, i lies straight to the left.
 
 ```remember
-**Size of a quotient = quotient of the sizes.**
+Magnitude: sizes one by one. $|2 - i| = \sqrt5$.
 ```
 ', 'READY', 'NAT', 25.28, 25.3, 3, 'UNVERIFIED', 'gate-2026-62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23392,17 +24250,39 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
 ', solution_md = '**Answer: (A) 25.29.**
 
 ### The idea
-Centre 2 + i, radius 1.5: the pole 2 is 1 away: inside. i is 2 away: outside.
+Going once round a closed path (anticlockwise). Only the points **inside** where one divides by zero count.
 
-### This question
-$2\pi\cdot\dfrac{9}{|2-i|} = \dfrac{56.55}{2.236} = 25.29$. Option **(A)**.
+- nothing inside: the integral is **0**
+- one simple point a inside: cover the factor $(z - a)$, put $z = a$ in the rest:
+
+```formula
+$$\oint\frac{f(z)}{z - a}\,dz = 2\pi j\,f(a)$$
+```
+
+- several points: add their values (residues)
+- double point $(z - a)^2$: differentiate the rest once, then put $z = a$
+
+$|z - 2 - i| = \dfrac32$: centre $2 + i$, radius 1.5.
+
+### This question, step by step
+1. Point i: distance from $2 + i$: 2. Outside.
+2. Point 2: distance 1. Inside ✓.
+3. Cover $(z - 2)$: $\dfrac{(z + 1)^2}{z - i}$ at 2: $\dfrac{9}{2 - i}$.
+4. Only the **magnitude** is asked: $2\pi\times\dfrac{9}{|2 - i|} = \dfrac{56.55}{\sqrt5} = $ **25.29**, option **(A)**.
 
 ### Why not the others
-- **(C) 56.55** not divided. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 56.55** is $18\pi$: the division by $|2 - i|$ is forgotten. This is the main trap.
+- **(D) 0** if nothing were inside.
+- **(B) 11.31** divides by 5 instead of √5: $\dfrac{56.55}{5}$.
+
+"Magnitude" makes it easy: sizes may be multiplied and divided one by one. The size of $2\pi i$ is 2π. One need not multiply out $\dfrac{9}{2 - i}$.
+
+If the whole value were wanted: $2\pi i\times\dfrac{9(2 + i)}{5} = 11.31(-1 + 2i)$. Its size: $11.31\times\sqrt5 = 25.29$ ✓.
+
+A sketch: centre at (2, 1). The point 2 lies straight below it, i lies straight to the left.
 
 ```remember
-**Size of a quotient = quotient of the sizes.**
+Magnitude: sizes one by one. $|2 - i| = \sqrt5$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 25.28, nat_max = 25.3, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

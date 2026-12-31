@@ -22613,17 +22613,29 @@ One after the other = **both** must pass (overlap). Side by side = **either** ma
 ', '**Answer: (B) −0.7.**
 
 ### The idea
-The minus input stays at 0 V. The current has to go through the transistor to the output, collector to emitter. So the emitter is 0.7 V below its base (0 V).
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Output = emitter = −0.7 V. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The transistor lies in the feedback: collector at the minus input, emitter at the output, base at ground.
+
+### This question, step by step
+1. The minus input is at 0 V (virtual ground).
+2. The input source pushes a current into this point. It cannot go into the op-amp, so it goes into the collector of the transistor.
+3. For this the transistor must conduct: base-emitter 0.7 V. The base is at 0 V, so the emitter is at −0.7 V.
+4. The emitter is the output: **−0.7 V**, option **(B)**.
 
 ### Why not the others
-- **(A)** full swing. The great trap: the feedback works through Q.
-- **(C)** sign. **(D)** no.
+- **(C) +0.7** has the direction wrong. This is the main trap. In an npn the emitter lies **below** the base.
+- **(A) −15** and **(D) +15** would be saturation: without feedback. But here there is one.
+
+What is the use? The voltage at a junction grows with the logarithm of the current: $V_{BE} = V_T\ln\dfrac{I}{I_s}$. So the output is the **logarithm** of the input. Ten times the input changes the output by only 60 mV. With this one can measure light from starlight to sunshine on one scale. Two such circuits and an adder can even multiply.
 
 ```remember
-**Transistor in the feedback: logarithm amplifier.**
+Transistor in the feedback: output = **−V_BE**. It is a log amplifier.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22633,17 +22645,29 @@ Output = emitter = −0.7 V. Option **(B)**.
 ', solution_md = '**Answer: (B) −0.7.**
 
 ### The idea
-The minus input stays at 0 V. The current has to go through the transistor to the output, collector to emitter. So the emitter is 0.7 V below its base (0 V).
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-Output = emitter = −0.7 V. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The transistor lies in the feedback: collector at the minus input, emitter at the output, base at ground.
+
+### This question, step by step
+1. The minus input is at 0 V (virtual ground).
+2. The input source pushes a current into this point. It cannot go into the op-amp, so it goes into the collector of the transistor.
+3. For this the transistor must conduct: base-emitter 0.7 V. The base is at 0 V, so the emitter is at −0.7 V.
+4. The emitter is the output: **−0.7 V**, option **(B)**.
 
 ### Why not the others
-- **(A)** full swing. The great trap: the feedback works through Q.
-- **(C)** sign. **(D)** no.
+- **(C) +0.7** has the direction wrong. This is the main trap. In an npn the emitter lies **below** the base.
+- **(A) −15** and **(D) +15** would be saturation: without feedback. But here there is one.
+
+What is the use? The voltage at a junction grows with the logarithm of the current: $V_{BE} = V_T\ln\dfrac{I}{I_s}$. So the output is the **logarithm** of the input. Ten times the input changes the output by only 60 mV. With this one can measure light from starlight to sunshine on one scale. Two such circuits and an adder can even multiply.
 
 ```remember
-**Transistor in the feedback: logarithm amplifier.**
+Transistor in the feedback: output = **−V_BE**. It is a log amplifier.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22727,17 +22751,26 @@ Output = emitter = −0.7 V. Option **(B)**.
 ', '**Answer: (C) $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$, $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$.**
 
 ### The idea
-At one frequency the two RC parts turn the phase by nothing at all. Then only the sizes must fit.
+The **Wien bridge**: the output is brought back by two ways. One over R and C in series, then R and C in parallel (it decides the frequency). The other over two resistors (it decides the gain). At one single frequency both give the same voltage: balance.
 
-### This question
-Test with equal parts: $\dfrac{R_3}{R_4} = 1+1 = 2$: gain 3 ✓. Option **(C)**.
+### This question, step by step
+1. The part brought back by the RC way: $\dfrac{Z_p}{Z_s + Z_p} = \dfrac{1}{1 + \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1} + j(\ldots)}$.
+2. The j-part is zero at $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$.
+3. The resistor way: $\dfrac{R_4}{R_3 + R_4} = \dfrac{1}{1 + R_3/R_4}$.
+4. Equal: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the capacitors: would give 1. The great trap.
-- **(B)**, **(D)** no root: not even a frequency.
+- **(A)** forgets the capacitors. This is the main trap.
+- **(B)** and **(D)** have no root in the frequency. By units: RC is a time, $R_1C_1R_2C_2$ a time squared. So a root is needed. They fall at once.
+
+Test with equal parts: $\dfrac{R_3}{R_4} = 1 + 1 = 2$, so a gain of 3. This is the well-known value ✓. (A) would give 1, a gain of 2 ✗.
+
+So: units leave (A) and (C), the known case decides.
+
+The Wien bridge gives a clean sine from 10 Hz to 1 MHz. The first product of the firm Hewlett-Packard was such an oscillator, with a small lamp in the place of $R_4$ to hold the size.
 
 ```remember
-**Wien: gain 3, ω = 1/RC.**
+Equal R and C: $\omega = \dfrac{1}{RC}$, gain **3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22747,17 +22780,26 @@ Test with equal parts: $\dfrac{R_3}{R_4} = 1+1 = 2$: gain 3 ✓. Option **(C)**.
 ', solution_md = '**Answer: (C) $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$, $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$.**
 
 ### The idea
-At one frequency the two RC parts turn the phase by nothing at all. Then only the sizes must fit.
+The **Wien bridge**: the output is brought back by two ways. One over R and C in series, then R and C in parallel (it decides the frequency). The other over two resistors (it decides the gain). At one single frequency both give the same voltage: balance.
 
-### This question
-Test with equal parts: $\dfrac{R_3}{R_4} = 1+1 = 2$: gain 3 ✓. Option **(C)**.
+### This question, step by step
+1. The part brought back by the RC way: $\dfrac{Z_p}{Z_s + Z_p} = \dfrac{1}{1 + \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1} + j(\ldots)}$.
+2. The j-part is zero at $\omega = \dfrac{1}{\sqrt{R_1C_1R_2C_2}}$.
+3. The resistor way: $\dfrac{R_4}{R_3 + R_4} = \dfrac{1}{1 + R_3/R_4}$.
+4. Equal: $\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}$, option **(C)**.
 
 ### Why not the others
-- **(A)** forgets the capacitors: would give 1. The great trap.
-- **(B)**, **(D)** no root: not even a frequency.
+- **(A)** forgets the capacitors. This is the main trap.
+- **(B)** and **(D)** have no root in the frequency. By units: RC is a time, $R_1C_1R_2C_2$ a time squared. So a root is needed. They fall at once.
+
+Test with equal parts: $\dfrac{R_3}{R_4} = 1 + 1 = 2$, so a gain of 3. This is the well-known value ✓. (A) would give 1, a gain of 2 ✗.
+
+So: units leave (A) and (C), the known case decides.
+
+The Wien bridge gives a clean sine from 10 Hz to 1 MHz. The first product of the firm Hewlett-Packard was such an oscillator, with a small lamp in the place of $R_4$ to hold the size.
 
 ```remember
-**Wien: gain 3, ω = 1/RC.**
+Equal R and C: $\omega = \dfrac{1}{RC}$, gain **3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22790,16 +22832,31 @@ Test with equal parts: $\dfrac{R_3}{R_4} = 1+1 = 2$: gain 3 ✓. Option **(C)**.
 ', '**Answer: (D) $+V_{sat}$ or $-V_{sat}$.**
 
 ### The idea
-Look at the signs: the divider $R_2$, $R_1$ leads back to the **plus** input. That pushes further, it does not hold back.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-So the output lies at one end. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+So look at each op-amp and ask: to which input does **its own** feedback go?
+
+### This question, step by step
+1. First op-amp: $R_2$ and $R_1$ bring its output back to the **plus** input. Positive feedback: a Schmitt trigger. Its output can only be $+V_{sat}$ or $-V_{sat}$.
+2. Second op-amp: feedback to the minus input: a normal amplifier with the gain $1 + \dfrac RR = 2$.
+3. Twice $V_{sat}$ is not possible. So it also stays at its limit.
+4. Output: **$+V_{sat}$ or $-V_{sat}$**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(A)**, **(B)** formulas for feedback to the minus input. The great trap: they are the first thing one thinks of.
+- **(C)** $1 + \dfrac{R_2}{R_1}$ is the main trap. The resistors look exactly like the non-inverting amplifier. Only the signs of the inputs are exchanged.
+- **(A)** and **(B)** are formulas for an inverting amplifier.
+
+Why does positive feedback run to the limit? If the output rises by a little, the plus input rises, and the output rises more. Like a ball on the top of a hill.
+
+In each op-amp question look first at the small signs − and + in the triangle. The examiner draws them now above, now below.
 
 ```remember
-**First the signs + and −, then the formula.**
+Feedback to **+** only: output at the limit, no formula.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22809,16 +22866,31 @@ So the output lies at one end. Option **(D)**.
 ', solution_md = '**Answer: (D) $+V_{sat}$ or $-V_{sat}$.**
 
 ### The idea
-Look at the signs: the divider $R_2$, $R_1$ leads back to the **plus** input. That pushes further, it does not hold back.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-So the output lies at one end. Option **(D)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+So look at each op-amp and ask: to which input does **its own** feedback go?
+
+### This question, step by step
+1. First op-amp: $R_2$ and $R_1$ bring its output back to the **plus** input. Positive feedback: a Schmitt trigger. Its output can only be $+V_{sat}$ or $-V_{sat}$.
+2. Second op-amp: feedback to the minus input: a normal amplifier with the gain $1 + \dfrac RR = 2$.
+3. Twice $V_{sat}$ is not possible. So it also stays at its limit.
+4. Output: **$+V_{sat}$ or $-V_{sat}$**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(A)**, **(B)** formulas for feedback to the minus input. The great trap: they are the first thing one thinks of.
+- **(C)** $1 + \dfrac{R_2}{R_1}$ is the main trap. The resistors look exactly like the non-inverting amplifier. Only the signs of the inputs are exchanged.
+- **(A)** and **(B)** are formulas for an inverting amplifier.
+
+Why does positive feedback run to the limit? If the output rises by a little, the plus input rises, and the output rises more. Like a ball on the top of a hill.
+
+In each op-amp question look first at the small signs − and + in the triangle. The examiner draws them now above, now below.
 
 ```remember
-**First the signs + and −, then the formula.**
+Feedback to **+** only: output at the limit, no formula.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23007,17 +23079,34 @@ A good voltage amplifier: **input impedance high, output impedance low** (listen
 ', '**Answer: (B) 1.25.**
 
 ### The idea
-In the feedback a capacitor stands beside the resistor: at 2 kHz it takes some of the gain away.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-$\omega RC = 1.257$; gain $\dfrac{1}{\sqrt{1+1.58}} = 0.623$; · 2 = 1.25 V. Option **(B)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+In the feedback R and C lie side by side. For ac take the impedance of both together.
+
+### This question, step by step
+1. $X_C = \dfrac{1}{2\pi\times2000\times10^{-7}} = 796$ Ω.
+2. R and C in parallel: $\dfrac{1000\times796}{\sqrt{1000^2 + 796^2}} = 623$ Ω.
+3. Gain: $\dfrac{623}{1000} = 0.623$.
+4. Output: $2\times0.623 = $ **1.25 V**, option **(B)**.
 
 ### Why not the others
-- **(D) 2** without the capacitor. **(A)** the gain. The great traps.
-- **(C)** no.
+- **(A) 0.62** is the gain, not the voltage. This is the main trap for a hasty reader.
+- **(C) 1.59** uses $X_C$ alone: 2 × 0.796.
+- **(D) 2.00** forgets the capacitor.
+- Adding as in a dc circuit: $\dfrac{1000\times796}{1796} = 443$ Ω, 0.89 V. Not offered.
+
+Another way over the corner frequency: $f_c = \dfrac{1}{2\pi RC} = 1592$ Hz. Gain: $\dfrac{1}{\sqrt{1 + (2000/1592)^2}} = \dfrac{1}{1.606} = 0.623$ ✓.
+
+A sensible look: 2000 Hz lies a little above the corner. At the corner the gain is 0.707. So a bit less: 0.6 ✓.
+
+Input and feedback resistor are equal here (1 kΩ), so for slow signals the gain is 1.
 
 ```remember
-**Corner here: 1.59 kHz. A little above it: less than 0.707.**
+Parallel RC: $\dfrac{R\,X_C}{\sqrt{R^2 + X_C^2}}$.
 ```
 ', 'READY', 'NAT', 1.1, 1.4, 2, 'OFFICIAL_KEY', 'gate-2015-s2-21', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23027,17 +23116,34 @@ $\omega RC = 1.257$; gain $\dfrac{1}{\sqrt{1+1.58}} = 0.623$; · 2 = 1.25 V. Opt
 ', solution_md = '**Answer: (B) 1.25.**
 
 ### The idea
-In the feedback a capacitor stands beside the resistor: at 2 kHz it takes some of the gain away.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-$\omega RC = 1.257$; gain $\dfrac{1}{\sqrt{1+1.58}} = 0.623$; · 2 = 1.25 V. Option **(B)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+In the feedback R and C lie side by side. For ac take the impedance of both together.
+
+### This question, step by step
+1. $X_C = \dfrac{1}{2\pi\times2000\times10^{-7}} = 796$ Ω.
+2. R and C in parallel: $\dfrac{1000\times796}{\sqrt{1000^2 + 796^2}} = 623$ Ω.
+3. Gain: $\dfrac{623}{1000} = 0.623$.
+4. Output: $2\times0.623 = $ **1.25 V**, option **(B)**.
 
 ### Why not the others
-- **(D) 2** without the capacitor. **(A)** the gain. The great traps.
-- **(C)** no.
+- **(A) 0.62** is the gain, not the voltage. This is the main trap for a hasty reader.
+- **(C) 1.59** uses $X_C$ alone: 2 × 0.796.
+- **(D) 2.00** forgets the capacitor.
+- Adding as in a dc circuit: $\dfrac{1000\times796}{1796} = 443$ Ω, 0.89 V. Not offered.
+
+Another way over the corner frequency: $f_c = \dfrac{1}{2\pi RC} = 1592$ Hz. Gain: $\dfrac{1}{\sqrt{1 + (2000/1592)^2}} = \dfrac{1}{1.606} = 0.623$ ✓.
+
+A sensible look: 2000 Hz lies a little above the corner. At the corner the gain is 0.707. So a bit less: 0.6 ✓.
+
+Input and feedback resistor are equal here (1 kΩ), so for slow signals the gain is 1.
 
 ```remember
-**Corner here: 1.59 kHz. A little above it: less than 0.707.**
+Parallel RC: $\dfrac{R\,X_C}{\sqrt{R^2 + X_C^2}}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.1, nat_max = 1.4, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23070,17 +23176,33 @@ $\omega RC = 1.257$; gain $\dfrac{1}{\sqrt{1+1.58}} = 0.623$; · 2 = 1.25 V. Opt
 ', '**Answer: (B) $-Z\dfrac{R_2}{R_1}$.**
 
 ### The idea
-The output is **higher** than the input. So through Z the current flows back to the source: negative.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$v_o = v\left(1+\dfrac{R_1}{R_2}\right)$; $i = \dfrac{v-v_o}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac vZ$. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The input current has only one way: through Z to the output. So one needs the voltage at the output.
+
+### This question, step by step
+1. Both inputs are at $v_{in}$. The minus input hangs on a divider: $v_o = v_{in}\left(1 + \dfrac{R_1}{R_2}\right)$.
+2. $i_{in} = \dfrac{v_{in} - v_o}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac{v_{in}}{Z}$.
+3. $\dfrac{v_{in}}{i_{in}} = $ $-Z\dfrac{R_2}{R_1}$, option **(B)**.
 
 ### Why not the others
-- **(A)** upside down and no minus. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** has lost the minus and turned the ratio round. This is the main trap.
+- **(C)** Z would be right if the output stayed at 0 V.
+- **(D)** has the divider instead of the ratio.
+
+A **negative** resistance, what is that? If one applies +1 V, the current does not flow in, but comes **out**. The output is higher than the input, so it pushes the current back. The circuit feeds the source.
+
+It is called a negative impedance converter. With it one can cancel losses: a coil with a resistance, plus an equal negative resistance, becomes a perfect coil. With a capacitor for Z one gets a negative capacitance.
+
+Test: $R_1 = 0$: the output equals the input, no current, impedance infinite ✓.
 
 ```remember
-**Negative impedance converter: C behaves like a coil.**
+Output higher than the input: current flows back: **negative** impedance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2018-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23090,17 +23212,33 @@ $v_o = v\left(1+\dfrac{R_1}{R_2}\right)$; $i = \dfrac{v-v_o}{Z} = -\dfrac{R_1}{R
 ', solution_md = '**Answer: (B) $-Z\dfrac{R_2}{R_1}$.**
 
 ### The idea
-The output is **higher** than the input. So through Z the current flows back to the source: negative.
+Two rules solve nearly every circuit with an ideal op-amp that has feedback to its **minus** input:
 
-### This question
-$v_o = v\left(1+\dfrac{R_1}{R_2}\right)$; $i = \dfrac{v-v_o}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac vZ$. Option **(B)**.
+1. **No current** flows into the two inputs.
+2. The output moves until both inputs have the **same voltage**. If the plus input is at ground, the minus input is also at 0 V (virtual ground).
+
+Without feedback to the minus input rule 2 does not hold. Then the output sits at one of its limits.
+
+The input current has only one way: through Z to the output. So one needs the voltage at the output.
+
+### This question, step by step
+1. Both inputs are at $v_{in}$. The minus input hangs on a divider: $v_o = v_{in}\left(1 + \dfrac{R_1}{R_2}\right)$.
+2. $i_{in} = \dfrac{v_{in} - v_o}{Z} = -\dfrac{R_1}{R_2}\cdot\dfrac{v_{in}}{Z}$.
+3. $\dfrac{v_{in}}{i_{in}} = $ $-Z\dfrac{R_2}{R_1}$, option **(B)**.
 
 ### Why not the others
-- **(A)** upside down and no minus. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** has lost the minus and turned the ratio round. This is the main trap.
+- **(C)** Z would be right if the output stayed at 0 V.
+- **(D)** has the divider instead of the ratio.
+
+A **negative** resistance, what is that? If one applies +1 V, the current does not flow in, but comes **out**. The output is higher than the input, so it pushes the current back. The circuit feeds the source.
+
+It is called a negative impedance converter. With it one can cancel losses: a coil with a resistance, plus an equal negative resistance, becomes a perfect coil. With a capacitor for Z one gets a negative capacitance.
+
+Test: $R_1 = 0$: the output equals the input, no current, impedance infinite ✓.
 
 ```remember
-**Negative impedance converter: C behaves like a coil.**
+Output higher than the input: current flows back: **negative** impedance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23469,17 +23607,25 @@ Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its
 ', '**Answer: (C) amplitude increases linearly with frequency.**
 
 ### The idea
-A differentiator gives the slope. Twice as fast a sine is twice as steep.
+A differentiator gives the **speed of change** of the input. A fast wave changes quickly, so the output is large. A slow one gives little.
 
-### This question
-$|H| = \omega RC$. Option **(C)**.
+### This question, step by step
+1. $H = -sRC$. With $s = j\omega$: size $\omega RC$.
+2. The size grows in proportion to the frequency: **amplitude increases linearly**, option **(C)**.
 
 ### Why not the others
-- **(A)** the phase is always 90°. The great trap.
-- **(D)** the integrator. **(B)** no.
+- **(A)** the phase is constant: always 90° (with the minus sign −90°). This is the main trap: "linear" is right, but for the amplitude. A phase that grows with the frequency belongs to a **delay**.
+- **(B)** constant amplitude: an ordinary amplifier or an all-pass.
+- **(D)** decreases: closer to the integrator, whose amplitude falls like $\dfrac1\omega$.
+
+An example: input $\sin10t$: output $10\cos10t$. Input $\sin1000t$: output $1000\cos1000t$. A hundred times as large.
+
+That is why nobody likes pure differentiators: noise is fast. A tiny hiss of 1 mV with 1 MHz becomes larger than the signal. In practice one adds a small resistor in series with the capacitor, so that the gain stops growing at a certain frequency.
+
+In the Bode plot: a straight line rising with 20 dB per decade, through 0 dB at $\omega = \dfrac{1}{RC}$.
 
 ```remember
-**That is why it makes noise louder and is seldom used.**
+Differentiator: amplitude **∝ ω**, phase constant 90°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23487,17 +23633,25 @@ $|H| = \omega RC$. Option **(C)**.
 ', solution_md = '**Answer: (C) amplitude increases linearly with frequency.**
 
 ### The idea
-A differentiator gives the slope. Twice as fast a sine is twice as steep.
+A differentiator gives the **speed of change** of the input. A fast wave changes quickly, so the output is large. A slow one gives little.
 
-### This question
-$|H| = \omega RC$. Option **(C)**.
+### This question, step by step
+1. $H = -sRC$. With $s = j\omega$: size $\omega RC$.
+2. The size grows in proportion to the frequency: **amplitude increases linearly**, option **(C)**.
 
 ### Why not the others
-- **(A)** the phase is always 90°. The great trap.
-- **(D)** the integrator. **(B)** no.
+- **(A)** the phase is constant: always 90° (with the minus sign −90°). This is the main trap: "linear" is right, but for the amplitude. A phase that grows with the frequency belongs to a **delay**.
+- **(B)** constant amplitude: an ordinary amplifier or an all-pass.
+- **(D)** decreases: closer to the integrator, whose amplitude falls like $\dfrac1\omega$.
+
+An example: input $\sin10t$: output $10\cos10t$. Input $\sin1000t$: output $1000\cos1000t$. A hundred times as large.
+
+That is why nobody likes pure differentiators: noise is fast. A tiny hiss of 1 mV with 1 MHz becomes larger than the signal. In practice one adds a small resistor in series with the capacitor, so that the gain stops growing at a certain frequency.
+
+In the Bode plot: a straight line rising with 20 dB per decade, through 0 dB at $\omega = \dfrac{1}{RC}$.
 
 ```remember
-**That is why it makes noise louder and is seldom used.**
+Differentiator: amplitude **∝ ω**, phase constant 90°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23527,17 +23681,34 @@ $|H| = \omega RC$. Option **(C)**.
 ', '**Answer: (D) ±180°.**
 
 ### The idea
-An all-pass: the size stays, only the phase turns. At low frequency C is open: gain +1. At high it is a wire: gain −1.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-From 0° to 180°. Option **(D)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The same input goes to both sides of the op-amp. Superposition: the plus side with the gain 2, the minus side with −1.
+
+### This question, step by step
+1. Plus input: RC low-pass: $\dfrac{V_{in}}{1 + sRC}$.
+2. $V_{out} = 2\times\dfrac{V_{in}}{1 + sRC} - V_{in} = \dfrac{1 - sRC}{1 + sRC}V_{in}$.
+3. Size: above and below equal: always 1. An **all-pass**.
+4. Phase: $-2\tan^{-1}\omega RC$: from 0 to −180°.
+5. Largest: **±180°**, option **(D)**.
 
 ### Why not the others
-- **(B)** the RC alone. The great trap: at $\omega RC = 1$ it is −90°, but it goes on.
-- **(A)**, **(C)** no.
+- **(B) −90°** is the phase of a plain RC low-pass. This is the main trap. Here it comes twice: once from below, once from above.
+- **(A) 0°** is the value at low frequency.
+- **(C) +90°** has no base.
+
+Test with the ends: slow: capacitor open, plus input = $V_{in}$, output = $2 - 1 = +1$: phase 0. Fast: capacitor shorts the plus input to ground: only the inverting part is left: −1: 180° ✓. So no formula is needed.
+
+(+180° and −180° are the same turn.)
+
+Use: to shift the phase of a signal without changing its size, for example in the firing circuit of thyristors.
 
 ```remember
-**Look at both ends: +1 and −1.**
+All-pass of first order: from **+1 to −1**, so 180°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23545,17 +23716,34 @@ From 0° to 180°. Option **(D)**.
 ', solution_md = '**Answer: (D) ±180°.**
 
 ### The idea
-An all-pass: the size stays, only the phase turns. At low frequency C is open: gain +1. At high it is a wire: gain −1.
+The two basic circuits ($R_1$ from the minus input to the source or ground, $R_f$ from the output back):
 
-### This question
-From 0° to 180°. Option **(D)**.
+```formula
+inverting: $-\dfrac{R_f}{R_1}$. Non-inverting: $1 + \dfrac{R_f}{R_1}$
+```
+
+The same input goes to both sides of the op-amp. Superposition: the plus side with the gain 2, the minus side with −1.
+
+### This question, step by step
+1. Plus input: RC low-pass: $\dfrac{V_{in}}{1 + sRC}$.
+2. $V_{out} = 2\times\dfrac{V_{in}}{1 + sRC} - V_{in} = \dfrac{1 - sRC}{1 + sRC}V_{in}$.
+3. Size: above and below equal: always 1. An **all-pass**.
+4. Phase: $-2\tan^{-1}\omega RC$: from 0 to −180°.
+5. Largest: **±180°**, option **(D)**.
 
 ### Why not the others
-- **(B)** the RC alone. The great trap: at $\omega RC = 1$ it is −90°, but it goes on.
-- **(A)**, **(C)** no.
+- **(B) −90°** is the phase of a plain RC low-pass. This is the main trap. Here it comes twice: once from below, once from above.
+- **(A) 0°** is the value at low frequency.
+- **(C) +90°** has no base.
+
+Test with the ends: slow: capacitor open, plus input = $V_{in}$, output = $2 - 1 = +1$: phase 0. Fast: capacitor shorts the plus input to ground: only the inverting part is left: −1: 180° ✓. So no formula is needed.
+
+(+180° and −180° are the same turn.)
+
+Use: to shift the phase of a signal without changing its size, for example in the firing circuit of thyristors.
 
 ```remember
-**Look at both ends: +1 and −1.**
+All-pass of first order: from **+1 to −1**, so 180°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23839,17 +24027,29 @@ Turned twice: input up → output up. Option **(D)**.
 ', '**Answer: (B) Band-stop filter.**
 
 ### The idea
-One lets the low tones through, the other the high ones. Between $f_1$ and $f_2$ neither does.
+The op-amp only combines both outputs. So the whole circuit lets through what the low-pass lets through, **or** the high-pass.
 
-### This question
-A hole in the middle: option **(B)**.
+### This question, step by step
+1. Below $f_1$: the low-pass gives something ✓.
+2. Above $f_2$: the high-pass gives something ✓.
+3. Between $f_1$ and $f_2$: neither of them. Nothing.
+4. Passes, blocks, passes: **band-stop**, option **(B)**.
 
 ### Why not the others
-- **(A)** low-pass and high-pass **in series**, with $f_2 < f_1$. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** band-pass is the main trap. One gets it if the two filters lie **one behind the other** and overlap ($f_{high} < f_{low}$): then a signal must pass both.
+- **(C)** all-pass: if they overlapped in parallel ($f_1 > f_2$), nearly everything would get through.
+- **(D)** "high-Q" says nothing about the kind.
+
+Two doors help as a picture. Side by side: one goes through if at least one is open. One behind the other: only if both are open.
+
+The minus sign (one goes to the inverting input) does not matter: in each range only one of the two signals is there.
+
+Use of a band-stop: to remove the 50 Hz hum from a measurement, without losing the slow and the fast parts.
+
+The resistor R/2 only sets the gain.
 
 ```remember
-**Side by side: what one of them passes. In series: what both pass.**
+Side by side: **or**. One behind the other: **and**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23857,17 +24057,29 @@ A hole in the middle: option **(B)**.
 ', solution_md = '**Answer: (B) Band-stop filter.**
 
 ### The idea
-One lets the low tones through, the other the high ones. Between $f_1$ and $f_2$ neither does.
+The op-amp only combines both outputs. So the whole circuit lets through what the low-pass lets through, **or** the high-pass.
 
-### This question
-A hole in the middle: option **(B)**.
+### This question, step by step
+1. Below $f_1$: the low-pass gives something ✓.
+2. Above $f_2$: the high-pass gives something ✓.
+3. Between $f_1$ and $f_2$: neither of them. Nothing.
+4. Passes, blocks, passes: **band-stop**, option **(B)**.
 
 ### Why not the others
-- **(A)** low-pass and high-pass **in series**, with $f_2 < f_1$. The great trap.
-- **(C)**, **(D)** no.
+- **(A)** band-pass is the main trap. One gets it if the two filters lie **one behind the other** and overlap ($f_{high} < f_{low}$): then a signal must pass both.
+- **(C)** all-pass: if they overlapped in parallel ($f_1 > f_2$), nearly everything would get through.
+- **(D)** "high-Q" says nothing about the kind.
+
+Two doors help as a picture. Side by side: one goes through if at least one is open. One behind the other: only if both are open.
+
+The minus sign (one goes to the inverting input) does not matter: in each range only one of the two signals is there.
+
+Use of a band-stop: to remove the 50 Hz hum from a measurement, without losing the slow and the fast parts.
+
+The resistor R/2 only sets the gain.
 
 ```remember
-**Side by side: what one of them passes. In series: what both pass.**
+Side by side: **or**. One behind the other: **and**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
