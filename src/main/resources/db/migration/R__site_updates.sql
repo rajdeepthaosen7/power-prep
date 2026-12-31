@@ -1297,7 +1297,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-assam-ca-story', 3, 'lesson', 'Current affairs 2026: environment and wildlife', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-ca-environment'),
   ('2026-12-31-gs-assam-ca-story', 4, 'lesson', 'Current affairs 2026: culture, people, awards and sports', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-ca-culture'),
   ('2026-12-31-gs-assam-ca-story', 5, 'pr', 'Content PR #246', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/246'),
-  ('2026-12-31-gs-assam-ca-story', 6, 'pr', 'Content PR #999', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/999'),
+  ('2026-12-31-gs-assam-ca-story', 6, 'pr', 'Content PR #247', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/247'),
   ('2026-12-31-gs-assam-story', 1, 'lesson', 'Land, rivers, bridges and floods: one boat trip', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-land'),
   ('2026-12-31-gs-assam-story', 2, 'lesson', 'National parks, sanctuaries and wildlife', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-geography'),
   ('2026-12-31-gs-assam-story', 3, 'lesson', 'Assam''s economy: tea, oil, silk and power', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-economy'),
