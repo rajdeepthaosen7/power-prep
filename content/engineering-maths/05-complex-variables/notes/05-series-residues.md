@@ -31,6 +31,10 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::remember **Write out the series and look.**
 ```
 
+### Why only one number of the series counts
+
+Write $f$ near $a$ as a series in powers of $(z - a)$, negative ones too. Integrate round $a$, one term at a time. In the last lesson you saw: every power gives 0, only $\dfrac{1}{z - a}$ gives $2\pi i$. So of the whole endless series one single number is left over: its coefficient $b_1$. This is what the word **residue** says: "what is left".
+
 ## Working out residues
 
 ```formula
@@ -39,6 +43,16 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 - **Pole of order $m$:** $\quad \text{Res}(f, a) = \dfrac{1}{(m - 1)!}\displaystyle\lim_{z \to a} \frac{d^{m - 1}}{dz^{m - 1}}\Big[(z - a)^m f(z)\Big]$.
 - **Residue theorem:** $\displaystyle\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of $f$ at the singular points **inside** $C$), $C$ counter-clockwise.
 ```
+
+### Why the recipes work
+
+**Simple pole.** $f = \dfrac{b_1}{z - a} + c_0 + c_1(z - a) + \dots$ Multiply by $(z - a)$: $b_1 + c_0(z - a) + \dots$ Now put $z = a$: only $b_1$ is left. That is the cover-up.
+
+**The rule $p/q'$.** Near $a$ the bottom is $q(z)\approx q'(a)(z - a)$, since $q(a) = 0$. So $\dfrac pq\approx\dfrac{p(a)}{q'(a)}\cdot\dfrac1{z - a}$.
+
+**Double pole.** Multiply by $(z - a)^2$: $b_2 + b_1(z - a) + c_0(z - a)^2 + \dots$ Now $b_1$ stands in front of $(z - a)$. One derivative brings it to the front: $b_1 + 2c_0(z - a) + \dots$ Then put $z = a$. For a pole of order $m$ you need $m - 1$ derivatives, and they leave a factor $(m - 1)!$ that must be divided out.
+
+**The residue theorem.** Shrink the loop to small circles, one round each pole inside. Each gives $2\pi i\times$ its residue. Add.
 
 ```example Worked example 2: simple poles by cover-up
 Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
@@ -50,7 +64,7 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::remember **Simple pole: cover-up.**
 ```
 
-```example Worked example 3: the $p/q'$ rule
+```example Worked example 3: the p/q' rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q' = 2z$
 :::find $\dfrac{p(2i)}{q'(2i)}$

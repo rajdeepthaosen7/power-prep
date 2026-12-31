@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 210">
+<rect x="140.0" y="60.0" width="120.0" height="84.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<polyline points="140.0,60.0 170.0,36.0 290.0,36.0 260.0,60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,36.0 290.0,120.0 260.0,144.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="102.0" x2="128.0" y2="102.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="136.0,102.0 128.0,105.6 128.0,98.4" fill="#e5484d"/>
+<line x1="276.0" y1="96.0" x2="362.0" y2="96.0" stroke="#e5484d" stroke-width="3.4"/><polygon points="370.0,96.0 362.0,99.6 362.0,92.4" fill="#e5484d"/>
+<text x="92.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">F<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="330.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">F<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> + change</tspan></text>
+<text x="200.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δx</text>
+<text x="284.0" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δy</text>
+<text x="130.0" y="128.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Δz</text>
+<text x="210.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">surplus = change of F<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> along x × area of the face</tspan></text>
+</svg>

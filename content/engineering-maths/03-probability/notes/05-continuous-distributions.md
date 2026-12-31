@@ -1,5 +1,13 @@
 For continuous random variables, GATE EE keeps coming back to three shapes: the flat **uniform**, the falling **exponential** (and its two-sided form), and the bell-shaped **normal** (Gaussian). Most questions are "find the constant" or "find a probability", and both come down to finding an area.
 
+## Three shapes, three stories
+
+![Flat: no place is better. Falling: waiting. Bell: many small effects added](fig:pr-shapes)
+
+- **Uniform:** nothing is known but the limits. A bus comes every 20 minutes and you arrive at any moment.
+- **Exponential:** the waiting time for something that can come at any moment with the same chance. The time to the next call.
+- **Normal:** the sum of many small independent effects. The length of a bolt, the noise in a resistor. This is why the bell is seen everywhere.
+
 ## Uniform distribution
 
 ```formula
@@ -8,6 +16,10 @@ For continuous random variables, GATE EE keeps coming back to three shapes: the 
 - Mean $= \dfrac{a + b}{2}$, $\quad$ Variance $= \dfrac{(b - a)^2}{12}$, $\quad E[X^n] = \dfrac{1}{b - a}\displaystyle\int_a^b x^n dx$.
 - **Two independent uniforms:** $P(\max(X, Y) < t) = P(X < t)\,P(Y < t)$ and $P(\min(X, Y) > t) = P(X > t)\,P(Y > t)$.
 ```
+
+**Where $\frac{(b-a)^2}{12}$ comes from.** Move the interval so that it lies from $-\frac L2$ to $\frac L2$; the spread does not change. The mean is 0. Then the variance is $\frac1L\int_{-L/2}^{L/2}x^2dx = \frac1L\cdot\frac{2}{3}\left(\frac L2\right)^3 = \frac{L^2}{12}$. (This same 12 returns as the quantisation noise of an ADC.)
+
+**Max and min.** The larger of two is below $t$ only if **both** are below $t$. The smaller one is above $t$ only if both are above $t$. "Both" means multiply.
 
 ```example Worked example 1: a uniform probability
 $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
@@ -30,6 +42,23 @@ $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
 :::remember **Multiply.**
 ```
+
+```example Worked example: will they meet? (GATE 2012)
+Two friends each come at a random moment between 1 and 2 o'clock. Each waits 15 minutes and then goes. What is the chance that they meet?
+:::given two independent uniform times in 60 minutes, waiting time $\given{15}$ minutes
+:::find $P(\text{meet})$
+:::idea Two random times are one random **point** in a square of $60\times60$. They meet if the point lies near the diagonal. So the chance is an area.
+:::step They miss each other if the times differ by more than 15. These are two corner triangles with the sides 45.
+$2\times\tfrac12\times45^2 = 2025$
+:::step Share of the square.
+$2025/3600 = \tfrac{9}{16}$
+:::step The rest is "meet".
+$1 - \tfrac{9}{16}$
+:::answer $\ans{\tfrac{7}{16}}$
+:::remember **Two uniform numbers = one point in a square. Draw it.**
+```
+
+![They meet if the point falls into the band](fig:pr-meet)
 
 ```example Worked example 3: a pdf built from pieces
 $f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
@@ -54,6 +83,12 @@ $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 - **Useful integral:** $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$, $\quad \displaystyle\int_0^\infty x^n e^{-cx}dx = \dfrac{n!}{c^{n + 1}}$.
 - **Two-sided (Laplace) form:** $f(x) = a e^{-c|x|}$ has total area $\dfrac{2a}{c}$, so $a = \dfrac{c}{2}$.
 ```
+
+### Why the exponential looks like this
+
+If something breaks at the same small rate $\lambda$ at every moment, then of all pieces that still live, the share $\lambda\,dt$ breaks in the next $dt$. So the number $N$ of living pieces obeys $\frac{dN}{dt} = -\lambda N$. That is a capacitor that empties: $N = N_0e^{-\lambda t}$. So the chance to be still alive after $t$ is $e^{-\lambda t}$. The density is minus its slope: $\lambda e^{-\lambda t}$. And the mean $\frac1\lambda$ is just the time constant.
+
+**No memory.** A lamp of this kind that has lived 1000 hours is as good as new. That sounds odd, but it follows from "the same rate at every moment". (Real lamps do wear out. So this fits electronic parts better than bearings.)
 
 ```example Worked example 4: life of a component
 The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
@@ -87,6 +122,10 @@ $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 - $P(X < \mu) = P(X > \mu) = 0.5$.
 - Sum of independent normals is normal: means add, variances add.
 ```
+
+### Why we standardise
+
+There are endlessly many bells, wide and narrow, left and right. Nobody can make a table for each. But they all have **the same shape**. So measure every value in its own unit: "how many sigmas is it from the mean?" That number is $Z = \frac{X - \mu}{\sigma}$. Then one table is enough for all.
 
 ```example Worked example 6: using the 68 - 95 rule
 Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?

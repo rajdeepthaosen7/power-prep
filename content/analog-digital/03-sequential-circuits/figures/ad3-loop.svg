@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<path d="M60 37 L84 50 L60 63 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="88.0" cy="50.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="44.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="92.0" y1="50.0" x2="108.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M140 37 L164 50 L140 63 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="168.0" cy="50.0" r="4.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="124.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="172.0" y1="50.0" x2="188.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="108.0,50.0 124.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="188.0,50.0 200.0,50.0 200.0,100.0 30.0,100.0 30.0,50.0 44.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="34.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="112.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="196.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="115.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state 1: agrees with itself</text>
+<path d="M290 37 L314 50 L290 63 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="318.0" cy="50.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="274.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="322.0" y1="50.0" x2="338.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M370 37 L394 50 L370 63 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="398.0" cy="50.0" r="4.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="354.0" y1="50.0" x2="370.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="402.0" y1="50.0" x2="418.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="338.0,50.0 354.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="418.0,50.0 430.0,50.0 430.0,100.0 260.0,100.0 260.0,50.0 274.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="264.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="342.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="426.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="345.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state 0: agrees with itself</text>
+</svg>

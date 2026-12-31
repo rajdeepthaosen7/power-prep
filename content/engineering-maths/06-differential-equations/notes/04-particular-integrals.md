@@ -9,6 +9,18 @@ When the right side is not zero, the answer has two parts: the **complementary f
 - Use the starting values only **after** adding $y_c$ and $y_p$.
 ```
 
+### Why CF + PI
+
+Push a child on a swing, always with the same rhythm. In the end the swing moves in **your** rhythm: that is the PI, the answer that is forced by the right side. But at the start there was some movement of its own from before: that is the CF. It dies away with friction.
+
+In letters: let $y_p$ give $R$. Let $y$ be any other solution that also gives $R$. Then the difference $y - y_p$ gives $R - R = 0$, so it solves the equation with zero on the right: it is a CF. So **every** solution is $y_p$ plus some CF.
+
+**Why do we guess the PI in the shape of $R$?** For the same reason as before: derivatives of $e^{ax}$ are $e^{ax}$, of polynomials are polynomials, of sine are sine and cosine. The shape stays, only the numbers in front must be found. For $e^{ax}$: put in $Ae^{ax}$ and get $A\,f(a)\,e^{ax} = e^{ax}$, so $A = \dfrac1{f(a)}$.
+
+**And when $f(a) = 0$?** Then you push the swing in its own rhythm. Each push adds up and the swing goes higher and higher: **resonance**. The factor $x$ is this growth.
+
+![Forced answer plus own movement](fig:de-cfpi)
+
 | Right side $R(x)$ | Try for $y_p$ |
 |---|---|
 | a constant $k$ | a constant $A$; for $y'' + by' + cy = k$ with $c \ne 0$, $y_p = k/c$ |
@@ -99,6 +111,12 @@ $\int \cos x\sec x\,dx = x$.
 - If the coefficient of $y''$ is $a$, the jump in $y'$ is $\dfrac1a$. For $k\,\delta(t)$ it is $\dfrac{k}{a}$.
 - A step input $u(t)$ makes no jump in $y$ or $y'$; only $y''$ jumps.
 ```
+
+### Why $y'$ jumps and $y$ does not
+
+Think of a ball ($y$ is its place, $y'$ its speed). An impulse is a hit with a hammer: very strong, very short. The ball is still at the same place just after the hit, but its **speed** has changed at once.
+
+In letters: integrate the equation over a tiny time around 0. The impulse gives 1. $\int y''dt$ is the jump of $y'$. The terms with $y'$ and $y$ give nothing, because they are finite and the time is tiny. So the jump of $y'$ is 1. In a circuit: an impulse of voltage changes the current in a coil at once.
 
 ```example Worked example 7: the jump made by an impulse
 $y'' + 3y' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y'(0^-) = 0$. Find $y(0^+)$ and $y'(0^+)$.

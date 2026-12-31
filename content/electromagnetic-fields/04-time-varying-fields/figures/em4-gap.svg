@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<line x1="20.0" y1="110.0" x2="122.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/><polygon points="130.0,110.0 122.0,113.6 122.0,106.4" fill="currentColor"/>
+<text x="50.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text>
+<line x1="130.0" y1="110.0" x2="190.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="50.0" x2="270.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="110.0" x2="392.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/><polygon points="400.0,110.0 392.0,113.6 392.0,106.4" fill="currentColor"/>
+<text x="380.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text>
+<ellipse cx="120.0" cy="110.0" rx="14.0" ry="52.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.15" stroke-width="2.4"/>
+<text x="108.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">surface 1: I passes</text>
+<path d="M120 58 C 180 10 236 30 236 110 C 236 190 180 210 120 162" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.08" stroke-linejoin="round"/>
+<text x="240.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">surface 2: only a growing field</text>
+<line x1="194.0" y1="66.0" x2="258.0" y2="66.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,66.0 258.0,69.6 258.0,62.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="88.0" x2="258.0" y2="88.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,88.0 258.0,91.6 258.0,84.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="132.0" x2="258.0" y2="132.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,132.0 258.0,135.6 258.0,128.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="154.0" x2="258.0" y2="154.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,154.0 258.0,157.6 258.0,150.4" fill="#8e4ec6"/>
+<text x="230.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">D grows</text>
+<text x="186.0" y="62.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d">+</text>
+<text x="276.0" y="62.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−</text>
+</svg>

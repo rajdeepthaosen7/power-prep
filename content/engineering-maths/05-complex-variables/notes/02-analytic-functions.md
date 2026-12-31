@@ -17,7 +17,23 @@ A function of $z$ is **analytic** when it has a derivative at every point of a r
 - **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace's equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
 ```
 
-```example Worked example 1: $z^2$ passes the test
+### Why the Cauchy-Riemann equations
+
+On a line you can come to a point only from the left or the right. In the plane you can come from every side. For a derivative, all must give the same answer. Test just two ways.
+
+**Come along $x$:** $\Delta z = \Delta x$. The quotient is $u_x + i\,v_x$.
+
+**Come along $y$:** $\Delta z = i\,\Delta y$. The quotient is $\dfrac{u_y + i\,v_y}{i} = v_y - i\,u_y$ (since $\frac1i = -i$).
+
+Both must be equal. Real part: $u_x = v_y$. Imaginary part: $v_x = -u_y$. **These are the CR equations.** They say no more than: "the slope is the same from both sides".
+
+![Two ways to come to a point must give the same slope](fig:cv-cr)
+
+**What does it mean as a picture?** Near a point, an analytic function multiplies every small step by the same complex number $f'(z)$: it turns and stretches all steps alike. $\bar z$ does not do this: it leaves a step along $x$ as it is and turns a step along $y$ over. So it has no derivative anywhere.
+
+**Why harmonic?** Differentiate the first equation by $x$: $u_{xx} = v_{yx}$. The second by $y$: $u_{yy} = -v_{xy}$. Add: 0. So each half of an analytic function is a possible electric potential in empty space.
+
+```example Worked example 1: z² passes the test
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
@@ -28,7 +44,7 @@ $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
-```example Worked example 2: $\bar z$ fails
+```example Worked example 2: z̄ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$

@@ -12,6 +12,15 @@ A Cauchy-Euler equation has $x^2$ in front of $y''$ and $x$ in front of $y'$. He
 - **Indicial equation:** $m(m - 1) + a\,m + b = 0$, that is $m^2 + (a - 1)m + b = 0$.
 ```
 
+### Why $x^m$, and where the $\ln x$ comes from
+
+The same question as before: which function keeps its shape? Here each derivative is multiplied by its own power of $x$. If $y = x^m$, then $xy' = mx^m$ and $x^2y'' = m(m - 1)x^m$. The power that is lost by differentiating is given back by the factor. So $x^m$ keeps its shape.
+
+This is the constant-coefficient equation in disguise. Put $x = e^z$, that is $z = \ln x$. Then $x^m = e^{mz}$. So you can take over every answer from lesson 3: write $e^{mz} = x^m$ and $z = \ln x$.
+
+- Double root: $(C_1 + C_2z)e^{mz}$ becomes $(C_1 + C_2\ln x)\,x^m$.
+- Complex roots: $\cos\beta z$ becomes $\cos(\beta\ln x)$.
+
 | Roots of the indicial equation | General solution |
 |---|---|
 | real and different, $m_1 \ne m_2$ | $y = C_1x^{m_1} + C_2x^{m_2}$ |

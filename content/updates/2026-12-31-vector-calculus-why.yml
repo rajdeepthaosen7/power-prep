@@ -1,0 +1,7 @@
+title: "Vector calculus: now with the reason behind every formula, for GATE mock 4"
+lines:
+  - "Gradient from a small step on a hill, divergence from a small box, curl from a small wheel, and why Gauss, Green and Stokes are one idea. 8 pictures."
+  - "Three more GATE questions worked out (2016, 2018, 2024)."
+links:
+  - chapter: engineering-maths/vector-calculus
+prs: []

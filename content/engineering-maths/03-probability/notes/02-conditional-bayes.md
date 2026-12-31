@@ -15,6 +15,14 @@ Often we already know something about the result, for example "the first ball dr
 - For independent events: $P(A \cap B \cap C) = P(A)P(B)P(C)$ and $P(\text{none}) = (1 - P(A))(1 - P(B))\cdots$
 ```
 
+### Why we divide by $P(B)$
+
+Somebody tells you: "it is raining outside". From this moment all dry days are out. Your world has become smaller: only the rainy days are left. So ask: **of the rainy days, how many are also windy?** That is the share of $A\cap B$ in $B$, and that is exactly $\frac{P(A\cap B)}{P(B)}$. Conditional probability is not a new thing. It is the old counting in a smaller world.
+
+Multiply both sides by $P(B)$ and you have the multiplication rule: first $B$ must happen, and then, in the new world, $A$.
+
+**Independent** means that the news about $B$ does not help you with $A$. The share of windy days is the same among rainy days and among all days.
+
 ```example Worked example 1: drawing without putting back
 A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
 :::given first draw from 8 balls, second draw from the 7 that are left
@@ -71,6 +79,16 @@ $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 - **Bayes' theorem:** $P(B_i \mid A) = \dfrac{P(B_i)\,P(A \mid B_i)}{P(A)}$.
 - Use total probability for "what is the chance of $A$?". Use Bayes for "$A$ happened; which cause was it?".
 ```
+
+### Total probability and Bayes with plain numbers
+
+Two machines make bulbs. Machine 1 makes 60 % of them, 2 % of its bulbs are bad. Machine 2 makes 40 %, and 5 % are bad. A bulb is bad. Which machine made it?
+
+Imagine 1000 bulbs. Machine 1 made 600, and 12 of them are bad. Machine 2 made 400, and 20 of them are bad. So there are 32 bad bulbs in all. That was **total probability**: walk along each branch and add. Of these 32 bad ones, 20 come from machine 2. So the chance is $\frac{20}{32} = 0.625$. That was **Bayes**: the share of one branch in the total.
+
+![Follow each branch, multiply along it, add at the end](fig:pr-tree)
+
+You see why Bayes' formula looks as it does: the branch you ask for on top, the sum of all branches below. And you see what surprises people: machine 2 makes fewer bulbs, but it is the more likely culprit.
 
 ```example Worked example 5: a ball removed without looking
 A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.

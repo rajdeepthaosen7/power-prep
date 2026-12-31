@@ -15,6 +15,14 @@ A random variable turns each outcome into a number: the number of heads, the lif
 - To find an unknown constant in a pdf: set the total area equal to 1.
 ```
 
+### Why a density, and not a probability?
+
+What is the chance that a man is **exactly** 170.000000... cm tall? Zero. With endlessly many possible values, no single one can have a share. But "between 170 and 171 cm" has a good chance. So for continuous values we do not give a probability to a point but to a **piece**, and the density says how thickly the probability lies there. It is like the mass of a rod: a single point weighs nothing, but each centimetre does.
+
+![The probability is the area under the density; the CDF is the area so far](fig:pr-pdf)
+
+So: probability = density × width = **area**. And $F(x)$ is the area up to $x$. That is why $F' = f$, exactly as in the fundamental theorem of calculus.
+
 ## Mean, variance and rms
 
 ```formula
@@ -25,6 +33,20 @@ A random variable turns each outcome into a number: the number of heads, the lif
 - $E[aX + b] = aE[X] + b$, $\quad \operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$.
 - $E[X + Y] = E[X] + E[Y]$ always. $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ when $X$, $Y$ are independent.
 ```
+
+### What mean and variance really are
+
+**The mean is a balance point.** Put weights $p_i$ at the places $x_i$ on a light rod. The point where the rod balances is $\sum x_ip_i$. It is also the average of a very long row of tries.
+
+![The mean is where the rod balances](fig:pr-balance)
+
+**The variance says how far the values lie from it.** Why do we square? If you simply average the distances $X - \mu$, the plus and the minus cancel, and you always get 0. The square makes all of them positive, and it punishes the far ones more. At the end the root brings the unit back.
+
+**The short formula.** $E[(X - \mu)^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu^2 + \mu^2 = E[X^2] - \mu^2$.
+
+In electrical words: $E[X]$ is the DC part, $E[X^2]$ is the total power in 1 Ω, and the variance is the power of the **AC part**. "Total = DC + AC".
+
+**Why $a^2$ in $\operatorname{Var}(aX + b)$?** Moving everything by $b$ does not change the spread. Stretching by $a$ makes every distance $a$ times as large, and the square $a^2$ times.
 
 ```example Worked example 1: mean and variance of a die
 $X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
@@ -84,7 +106,9 @@ $E = \dfrac{0 + 10}{2}$
 - Short form: $f_Y(y) = f_X(x)\left|\dfrac{dx}{dy}\right|$ with $x = g^{-1}(y)$.
 ```
 
-```example Worked example 5: the pdf of $Y = \sqrt{X}$
+**Where the factor $\left|\frac{dx}{dy}\right|$ comes from.** The probability in a small piece does not change when you rename the values: $f_Y(y)\,dy = f_X(x)\,dx$. If the piece gets wider, the same probability lies thinner. It is like butter on a larger bread.
+
+```example Worked example 5: the pdf of Y = √X
 $X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
 :::given $F_X(x) = x$ on $(0, 1)$
 :::find $f_Y(y)$
@@ -119,6 +143,8 @@ $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
 :::remember **Divide by the row's sum.**
 ```
+
+**Where $\alpha = \frac{E[XY]}{E[Y^2]}$ comes from.** $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$. This is an upward parabola in $\alpha$. Its lowest point is where the slope is 0: $-2E[XY] + 2\alpha E[Y^2] = 0$. (GATE 2026: $E[XY] = 0.9$ and $E[Y^2] = 9$ give $\alpha = 0.1$. The other numbers in the question are not needed.)
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.

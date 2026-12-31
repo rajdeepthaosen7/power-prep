@@ -1,5 +1,15 @@
 A differential equation connects an unknown function with its derivatives. Before solving one, GATE often asks you only to **name** it: its order, whether it is linear, whether it is an ordinary or a partial equation. This lesson does that, then solves the two easiest kinds: direct integration and separable equations.
 
+## The idea: you know the change, find the thing
+
+Hot tea stands on a table. You don't know a formula for its temperature. But you know how it **changes**: the hotter it is, the faster it cools. This sentence, "how fast it changes depends on how much there is", is a differential equation. Solving it means: from the rule of change, find the whole story from start to end.
+
+Nearly all of electrical engineering speaks this way. A capacitor: $i = C\,\dfrac{dv}{dt}$. A coil: $v = L\,\dfrac{di}{dt}$. A machine shaft: torque = $J\,\dfrac{d\omega}{dt}$.
+
+![The equation gives a small slope at every point; a solution follows the slopes from its starting point](fig:de-slope)
+
+**Why are there constants in the answer?** The rule tells only the change. It doesn't tell where you began. Tea at 90° and tea at 60° obey the same rule. So a first-order equation needs one starting value. A second-order one tells the change of the change, so it needs two: where you are, and how fast you move.
+
 ## Words you must know
 
 ```definition
@@ -47,6 +57,10 @@ Which of these are linear? (a) $t\,y' + y = \sin t$ (b) $y\,y' = 1$ (c) $y' + \s
 - **When the integral has no neat answer**, find the number with a numerical rule such as Simpson's rule:
   $\displaystyle\int_a^b f \approx \frac{h}{3}\big[f_0 + 4f_1 + f_2\big]$ with $h = \dfrac{b - a}{2}$.
 ```
+
+### Why may we "separate" the letters?
+
+$\dfrac{dy}{dx} = f(x)\,g(y)$ says: for a small step $dx$, $y$ grows by $dy = f(x)\,g(y)\,dx$. Divide by $g(y)$: $\dfrac{dy}{g(y)} = f(x)\,dx$. Now the left side knows only $y$, the right side only $x$. This holds for every small step, so the sums of all steps are equal too. And a sum of small steps is an integral. That is all.
 
 ```example Worked example 3: direct integration
 Solve $\dfrac{dy}{dx} = e^{-2x}$.

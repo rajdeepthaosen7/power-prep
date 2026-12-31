@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 280">
+<line x1="130.0" y1="20.0" x2="250.0" y2="20.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="262.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">DD</tspan></text>
+<line x1="150.0" y1="20.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="20.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="48.0" stroke="currentColor" stroke-width="1.6"/><line x1="150.0" y1="48.0" x2="164.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><line x1="150.0" y1="72.0" x2="150.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><circle cx="150.0" cy="48.0" r="2.5" fill="#e5484d"/><circle cx="150.0" cy="72.0" r="2.5" fill="#e5484d"/><text x="176.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">A</text>
+<line x1="230.0" y1="40.0" x2="230.0" y2="48.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="48.0" x2="244.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><line x1="230.0" y1="72.0" x2="230.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><circle cx="230.0" cy="48.0" r="2.5" fill="#e5484d"/><circle cx="230.0" cy="72.0" r="2.5" fill="#e5484d"/><text x="256.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<line x1="150.0" y1="80.0" x2="150.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="80.0" x2="230.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="104.0" x2="230.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="104.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="116.0" x2="300.0" y2="116.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="190.0" cy="116.0" r="3.5" fill="currentColor"/>
+<text x="310.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<line x1="190.0" y1="130.0" x2="190.0" y2="138.0" stroke="currentColor" stroke-width="1.6"/><line x1="190.0" y1="138.0" x2="204.0" y2="160.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="190.0" y1="162.0" x2="190.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><circle cx="190.0" cy="138.0" r="2.5" fill="#2f6bff"/><circle cx="190.0" cy="162.0" r="2.5" fill="#2f6bff"/><text x="216.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="190.0" y1="170.0" x2="190.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/><line x1="190.0" y1="178.0" x2="204.0" y2="200.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="190.0" y1="202.0" x2="190.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/><circle cx="190.0" cy="178.0" r="2.5" fill="#2f6bff"/><circle cx="190.0" cy="202.0" r="2.5" fill="#2f6bff"/><text x="216.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<line x1="180.0" y1="214.0" x2="200.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/><line x1="184.0" y1="218.0" x2="196.0" y2="218.0" stroke="currentColor" stroke-width="1.6"/><line x1="188.0" y1="222.0" x2="192.0" y2="222.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="20.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">PMOS:</text>
+<text x="20.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">close at 0</text>
+<text x="20.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">side by side</text>
+<text x="20.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NMOS:</text>
+<text x="20.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">close at 1</text>
+<text x="20.0" y="194.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">in a row</text>
+<text x="190.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">only one of the two networks conducts</text>
+</svg>

@@ -1,5 +1,15 @@
 ## The whole chapter on one page
 
+### The chain of ideas
+
+1. $i$ is a quarter turn. Multiply: lengths times, angles plus.
+2. The slope must be the same from every side: **CR equations**.
+3. Green + CR: an analytic function gives **0** round a loop.
+4. Only $1/(z - a)$ survives, because $dz/z$ counts the angle: $2\pi i$.
+5. So: shrink the loop to the poles and add what is left: **residues**.
+
+![The chapter as one map](fig:cv-map)
+
 ### Formulas
 
 ```formula

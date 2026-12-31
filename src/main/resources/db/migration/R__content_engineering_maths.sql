@@ -2892,6 +2892,12 @@ Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes 
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), 1, 'Counting and basic probability', 'Probability is a number between 0 and 1 that says how likely something is. In GATE EE this chapter gives about 2 marks a paper, and most questions are short: dice, coins, balls in a box, or a random signal. This first lesson covers the words, the counting tools and the basic rules. Almost every later question uses them.
 
+## What does "probability one half" mean?
+
+Toss a coin once. Nobody can say what comes. Toss it 10 000 times, and everybody can say: about 5000 heads. That is the whole subject. **One result is a riddle, but many results together follow a rule.** Probability is the share that you would find in a very long row of tries.
+
+So when a question frightens you, imagine that the experiment is done 1000 times, and simply count. "A machine makes 2 % bad parts" means: of 1000 parts, about 20 are bad. With such numbers even Bayes'' theorem becomes easy.
+
 ## Words we use
 
 ```definition
@@ -2910,6 +2916,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Not equally likely:** $P(A)$ = sum of the probabilities of the outcomes in $A$. All outcome probabilities add up to 1.
 ```
 
+### Why these rules are true
+
+**Addition rule.** Draw $A$ and $B$ as two circles. If you add their areas, the part in the middle is counted **twice**. So take it away once.
+
+![Adding both circles counts the middle twice](fig:pr-venn)
+
+**Complement.** Either $A$ happens or it does not. The two shares make the whole, which is 1.
+
+**Why "at least one" goes by the complement.** "At least one six in 4 rolls" means one or two or three or four: many cases. Its opposite is only one case: no six at all. So find the easy one and take it from 1.
+
 ## Counting tools
 
 ```formula
@@ -2920,6 +2936,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Repetition allowed, order does not matter** ($r$ items from $n$ kinds): $\dbinom{n + r - 1}{r}$.
 - $n$ coin tosses: $2^n$ outcomes. Number with exactly $k$ heads: $\dbinom{n}{k}$.
 ```
+
+### Where $^nP_r$ and $^nC_r$ come from
+
+Five people, three chairs. For the first chair you have 5 choices, for the second only 4 are left, for the third 3. So $5\times4\times3 = 60$ ways. That is $^5P_3$. The formula $\frac{n!}{(n-r)!}$ only cuts off the tail: $\frac{5\cdot4\cdot3\cdot2\cdot1}{2\cdot1}$.
+
+Now you only want a **team** of three, no chairs. The same three people were counted in every order: A B C, A C B, and so on, $3! = 6$ times. So divide: $60/6 = 10$. **A combination is a permutation in which we forgive the order.** That is the $r!$ in $^nC_r = \frac{n!}{r!(n-r)!}$.
+
+**With repetition, order not important** (for example 3 pens from 4 colours): lay the pens in a row and put walls between the colours. With 4 colours you need 3 walls. So you have $3 + 3 = 6$ places, and you choose which of them are walls: $\binom63 = 20$. In general $\binom{n + r - 1}{r}$. (GATE 2016 asked this.)
 
 ```example Worked example 1: one die
 A fair die is rolled. Find the probability of getting a number greater than 4.
@@ -3016,6 +3040,18 @@ $P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
 
 **Answers:** 1. $\tfrac12$ 2. $\tfrac16$ 3. $\tfrac38$ 4. $\tfrac{4}{13}$ 5. $\tfrac13$ 6. 120 7. $\tfrac{36}{91}$ 8. $0.72$ 9. $\tfrac{31}{32}$ 10. $0.7$, $0.3$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics') AND cs.slug = 'main'), 'pr-venn', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 190">
+<rect x="10.0" y="10.0" width="340.0" height="170.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4"/>
+<circle cx="140.0" cy="90.0" r="62.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.18" stroke-width="2"/>
+<circle cx="215.0" cy="90.0" r="62.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.18" stroke-width="2"/>
+<text x="110.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<text x="246.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<text x="178.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both</text>
+<text x="178.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">2 ×</text>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="180.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A + B − both</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-conditional-bayes'), 1, 'Conditional probability, independence and Bayes', 'Often we already know something about the result, for example "the first ball drawn was white". Then the chances of the rest change. This is conditional probability. With it come three tools that GATE uses again and again: the multiplication rule, independence and Bayes'' theorem.
 
 ## Conditional probability and independence
@@ -3032,6 +3068,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Independence test:** $A$, $B$ independent $\iff P(A \cap B) = P(A)\,P(B)$.
 - For independent events: $P(A \cap B \cap C) = P(A)P(B)P(C)$ and $P(\text{none}) = (1 - P(A))(1 - P(B))\cdots$
 ```
+
+### Why we divide by $P(B)$
+
+Somebody tells you: "it is raining outside". From this moment all dry days are out. Your world has become smaller: only the rainy days are left. So ask: **of the rainy days, how many are also windy?** That is the share of $A\cap B$ in $B$, and that is exactly $\frac{P(A\cap B)}{P(B)}$. Conditional probability is not a new thing. It is the old counting in a smaller world.
+
+Multiply both sides by $P(B)$ and you have the multiplication rule: first $B$ must happen, and then, in the new world, $A$.
+
+**Independent** means that the news about $B$ does not help you with $A$. The share of windy days is the same among rainy days and among all days.
 
 ```example Worked example 1: drawing without putting back
 A bag has 5 red and 3 green balls. Two balls are drawn one after the other without putting back. Find the probability that both are red.
@@ -3090,6 +3134,16 @@ $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 - Use total probability for "what is the chance of $A$?". Use Bayes for "$A$ happened; which cause was it?".
 ```
 
+### Total probability and Bayes with plain numbers
+
+Two machines make bulbs. Machine 1 makes 60 % of them, 2 % of its bulbs are bad. Machine 2 makes 40 %, and 5 % are bad. A bulb is bad. Which machine made it?
+
+Imagine 1000 bulbs. Machine 1 made 600, and 12 of them are bad. Machine 2 made 400, and 20 of them are bad. So there are 32 bad bulbs in all. That was **total probability**: walk along each branch and add. Of these 32 bad ones, 20 come from machine 2. So the chance is $\frac{20}{32} = 0.625$. That was **Bayes**: the share of one branch in the total.
+
+![Follow each branch, multiply along it, add at the end](fig:pr-tree)
+
+You see why Bayes'' formula looks as it does: the branch you ask for on top, the sum of all branches below. And you see what surprises people: machine 2 makes fewer bulbs, but it is the more likely culprit.
+
 ```example Worked example 5: a ball removed without looking
 A box has 4 white and 6 black balls. One ball is taken out and thrown away without looking. Find the chance that the next ball is white.
 :::given the first ball is white with $\tfrac4{10}$, black with $\tfrac6{10}$
@@ -3142,6 +3196,36 @@ $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 
 **Answers:** 1. $0.4$; yes 2. $\tfrac{1}{221}$ 3. $\tfrac13$ 4. $\tfrac18$ 5. $0.99$ 6. $\tfrac{6}{11}$ 7. $\tfrac35$ 8. $\tfrac23$ 9. $0.16$ 10. yes
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-conditional-bayes') AND cs.slug = 'main'), 'pr-tree', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<circle cx="30.0" cy="120.0" r="5" fill="currentColor"/>
+<text x="30.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1000</text>
+<line x1="36.0" y1="118.0" x2="135.0" y2="63.8" stroke="#2f6bff" stroke-width="1.8"/><polygon points="142.0,60.0 136.7,67.0 133.3,60.7" fill="#2f6bff"/>
+<text x="80.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 %</text>
+<rect x="144.0" y="44.0" width="72.0" height="32.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">600</text>
+<text x="180.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">machine 1</text>
+<line x1="217.0" y1="60.0" x2="302.3" y2="38.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,36.0 303.2,41.5 301.4,34.5" fill="currentColor"/>
+<line x1="217.0" y1="60.0" x2="302.3" y2="82.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,84.0 301.4,85.5 303.2,78.5" fill="#e5484d"/>
+<text x="345.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">588 good</text>
+<text x="345.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">12 bad</text>
+<text x="262.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 %</text>
+<line x1="36.0" y1="122.0" x2="135.0" y2="176.2" stroke="#1f9d55" stroke-width="1.8"/><polygon points="142.0,180.0 133.3,179.3 136.7,173.0" fill="#1f9d55"/>
+<text x="80.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">40 %</text>
+<rect x="144.0" y="164.0" width="72.0" height="32.0" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">400</text>
+<text x="180.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">machine 2</text>
+<line x1="217.0" y1="180.0" x2="302.3" y2="158.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,156.0 303.2,161.5 301.4,154.5" fill="currentColor"/>
+<line x1="217.0" y1="180.0" x2="302.3" y2="202.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,204.0 301.4,205.5 303.2,198.5" fill="#e5484d"/>
+<text x="345.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">380 good</text>
+<text x="345.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">20 bad</text>
+<text x="262.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">5 %</text>
+<line x1="396.0" y1="76.0" x2="412.0" y2="76.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="396.0" y1="212.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="412.0" y1="76.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<text x="420.0" y="134.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">32</text>
+<text x="420.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">bad</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables'), 1, 'Random variables, mean and variance', 'A random variable turns each outcome into a number: the number of heads, the life of a bulb, the noise voltage at an instant. Once we have numbers we can talk about the average (mean) and the spread (variance). These two ideas are behind most GATE probability questions, and in EE they appear as the mean square and the rms value of a random signal.
 
 ## Discrete and continuous random variables
@@ -3159,6 +3243,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - To find an unknown constant in a pdf: set the total area equal to 1.
 ```
 
+### Why a density, and not a probability?
+
+What is the chance that a man is **exactly** 170.000000... cm tall? Zero. With endlessly many possible values, no single one can have a share. But "between 170 and 171 cm" has a good chance. So for continuous values we do not give a probability to a point but to a **piece**, and the density says how thickly the probability lies there. It is like the mass of a rod: a single point weighs nothing, but each centimetre does.
+
+![The probability is the area under the density; the CDF is the area so far](fig:pr-pdf)
+
+So: probability = density × width = **area**. And $F(x)$ is the area up to $x$. That is why $F'' = f$, exactly as in the fundamental theorem of calculus.
+
 ## Mean, variance and rms
 
 ```formula
@@ -3169,6 +3261,20 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $E[aX + b] = aE[X] + b$, $\quad \operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$.
 - $E[X + Y] = E[X] + E[Y]$ always. $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$ when $X$, $Y$ are independent.
 ```
+
+### What mean and variance really are
+
+**The mean is a balance point.** Put weights $p_i$ at the places $x_i$ on a light rod. The point where the rod balances is $\sum x_ip_i$. It is also the average of a very long row of tries.
+
+![The mean is where the rod balances](fig:pr-balance)
+
+**The variance says how far the values lie from it.** Why do we square? If you simply average the distances $X - \mu$, the plus and the minus cancel, and you always get 0. The square makes all of them positive, and it punishes the far ones more. At the end the root brings the unit back.
+
+**The short formula.** $E[(X - \mu)^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu^2 + \mu^2 = E[X^2] - \mu^2$.
+
+In electrical words: $E[X]$ is the DC part, $E[X^2]$ is the total power in 1 Ω, and the variance is the power of the **AC part**. "Total = DC + AC".
+
+**Why $a^2$ in $\operatorname{Var}(aX + b)$?** Moving everything by $b$ does not change the spread. Stretching by $a$ makes every distance $a$ times as large, and the square $a^2$ times.
 
 ```example Worked example 1: mean and variance of a die
 $X$ is the score on one fair die. Find $E[X]$ and $\operatorname{Var}(X)$.
@@ -3228,7 +3334,9 @@ $E = \dfrac{0 + 10}{2}$
 - Short form: $f_Y(y) = f_X(x)\left|\dfrac{dx}{dy}\right|$ with $x = g^{-1}(y)$.
 ```
 
-```example Worked example 5: the pdf of $Y = \sqrt{X}$
+**Where the factor $\left|\frac{dx}{dy}\right|$ comes from.** The probability in a small piece does not change when you rename the values: $f_Y(y)\,dy = f_X(x)\,dx$. If the piece gets wider, the same probability lies thinner. It is like butter on a larger bread.
+
+```example Worked example 5: the pdf of Y = √X
 $X$ is uniform on $(0, 1)$ and $Y = \sqrt{X}$. Find the pdf of $Y$.
 :::given $F_X(x) = x$ on $(0, 1)$
 :::find $f_Y(y)$
@@ -3263,6 +3371,8 @@ $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
 :::remember **Divide by the row''s sum.**
 ```
+
+**Where $\alpha = \frac{E[XY]}{E[Y^2]}$ comes from.** $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$. This is an upward parabola in $\alpha$. Its lowest point is where the slope is 0: $-2E[XY] + 2\alpha E[Y^2] = 0$. (GATE 2026: $E[XY] = 0.9$ and $E[Y^2] = 9$ give $\alpha = 0.1$. The other numbers in the question are not needed.)
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
@@ -3303,6 +3413,36 @@ $-4 + 8\alpha = 0$
 
 **Answers:** 1. $1.1$, $0.49$ 2. $\tfrac19$ 3. $\tfrac{19}{27}$ 4. $\tfrac{16}{3}$ 5. 3 mV 6. 7, 27 7. $\tfrac12$ on $(1, 3)$ 8. No: $P(0) = 0.2$, $P(1) = 0.4$, $P(4) = 0.4$ 9. $0.75$ 10. $0.25$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables') AND cs.slug = 'main'), 'pr-pdf', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 210">
+<line x1="20.0" y1="170.0" x2="208.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="215.0,170.0 208.0,173.2 208.0,166.8" fill="currentColor"/><line x1="20.0" y1="170.0" x2="20.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="20.0,20.0 23.1,27.0 16.9,27.0" fill="currentColor"/><text x="221.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="28.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f(x)</text>
+<polygon points="100.0,66.8 102.0,65.1 104.0,63.7 106.0,62.5 108.0,61.5 110.0,60.8 112.0,60.3 114.0,60.0 116.0,60.0 118.0,60.3 120.0,60.8 122.0,61.5 124.0,62.5 126.0,63.7 128.0,65.1 130.0,66.8 132.0,68.7 134.0,70.7 136.0,72.9 138.0,75.3 140.0,77.9 142.0,80.5 144.0,83.3 146.0,86.2 148.0,89.2 150.0,92.3 150.0,170.0 100.0,170.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="0" stroke-linejoin="round"/>
+<polyline points="20.0,161.5 22.4,160.3 24.8,159.1 27.1,157.7 29.5,156.1 31.9,154.5 34.2,152.7 36.6,150.7 39.0,148.6 41.4,146.3 43.8,143.9 46.1,141.3 48.5,138.6 50.9,135.7 53.2,132.7 55.6,129.5 58.0,126.2 60.4,122.8 62.8,119.3 65.1,115.7 67.5,112.0 69.9,108.2 72.2,104.5 74.6,100.7 77.0,96.9 79.4,93.2 81.8,89.6 84.1,86.0 86.5,82.6 88.9,79.3 91.2,76.3 93.6,73.4 96.0,70.7 98.4,68.3 100.8,66.2 103.1,64.3 105.5,62.8 107.9,61.6 110.2,60.7 112.6,60.2 115.0,60.0 117.4,60.2 119.8,60.7 122.1,61.6 124.5,62.8 126.9,64.3 129.2,66.2 131.6,68.3 134.0,70.7 136.4,73.4 138.8,76.3 141.1,79.3 143.5,82.6 145.9,86.0 148.2,89.6 150.6,93.2 153.0,96.9 155.4,100.7 157.8,104.5 160.1,108.2 162.5,112.0 164.9,115.7 167.2,119.3 169.6,122.8 172.0,126.2 174.4,129.5 176.8,132.7 179.1,135.7 181.5,138.6 183.9,141.3 186.2,143.9 188.6,146.3 191.0,148.6 193.4,150.7 195.8,152.7 198.1,154.5 200.5,156.1 202.9,157.7 205.2,159.1 207.6,160.3 210.0,161.5" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="100.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a</text>
+<text x="150.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b</text>
+<text x="124.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">P</text>
+<text x="110.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area = probability</text>
+<line x1="255.0" y1="170.0" x2="443.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="450.0,170.0 443.0,173.2 443.0,166.8" fill="currentColor"/><line x1="255.0" y1="170.0" x2="255.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="255.0,20.0 258.1,27.0 251.8,27.0" fill="currentColor"/><text x="456.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="263.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">F(x)</text>
+<polyline points="255.0,169.8 257.0,169.6 259.0,169.4 261.0,169.2 263.0,169.0 265.0,168.7 267.0,168.4 269.0,168.1 271.0,167.7 273.0,167.3 275.0,166.9 277.0,166.4 279.0,165.9 281.0,165.3 283.0,164.7 285.0,164.1 287.0,163.4 289.0,162.6 291.0,161.8 293.0,161.0 295.0,160.1 297.0,159.1 299.0,158.1 301.0,157.0 303.0,155.9 305.0,154.6 307.0,153.4 309.0,152.1 311.0,150.7 313.0,149.2 315.0,147.7 317.0,146.1 319.0,144.5 321.0,142.8 323.0,141.1 325.0,139.3 327.0,137.4 329.0,135.5 331.0,133.6 333.0,131.6 335.0,129.6 337.0,127.6 339.0,125.5 341.0,123.4 343.0,121.3 345.0,119.2 347.0,117.1 349.0,114.9 351.0,112.8 353.0,110.6 355.0,108.5 357.0,106.4 359.0,104.3 361.0,102.2 363.0,100.2 365.0,98.2 367.0,96.2 369.0,94.3 371.0,92.4 373.0,90.6 375.0,88.8 377.0,87.0 379.0,85.3 381.0,83.7 383.0,82.1 385.0,80.6 387.0,79.2 389.0,77.8 391.0,76.5 393.0,75.2 395.0,74.0 397.0,72.8 399.0,71.8 401.0,70.7 403.0,69.8 405.0,68.9 407.0,68.0 409.0,67.2 411.0,66.5 413.0,65.8 415.0,65.1 417.0,64.5 419.0,64.0 421.0,63.5 423.0,63.0 425.0,62.5 427.0,62.1 429.0,61.8 431.0,61.4 433.0,61.1 435.0,60.9 437.0,60.6 439.0,60.4 441.0,60.2 443.0,60.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="255.0" y1="60.0" x2="445.0" y2="60.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="244.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="350.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area so far, from 0 to 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-random-variables') AND cs.slug = 'main'), 'pr-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<line x1="40.0" y1="90.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<circle cx="70.0" cy="66.0" r="22.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="70.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.5</text>
+<circle cx="190.0" cy="71.0" r="17.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="190.0" y="71.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.3</text>
+<circle cx="340.0" cy="74.0" r="14.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.8"/>
+<text x="340.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0.2</text>
+<polygon points="160.0,93.0 146.0,120.0 174.0,120.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.3" stroke-width="2" stroke-linejoin="round"/>
+<text x="160.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">mean</text>
+<text x="70.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="200.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="340.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">3</tspan></text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), 1, 'Binomial, geometric and Poisson', 'Some random variables come up so often that they have names. This lesson covers three counting ones: the **binomial** (how many successes in $n$ tries), the **geometric** (how many tries until the first success) and the **Poisson** (how many rare events). For each one, learn the formula, the mean and the variance. GATE often asks only for the mean.
 
 ## Binomial distribution
@@ -3319,7 +3459,17 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - With $n$ tosses of a fair coin, heads $-$ tails $= 2(\text{heads}) - n$, so the difference always has the **same parity** (odd or even) as $n$.
 ```
 
-```example Worked example 1: exactly $k$ successes
+### Where the binomial formula comes from
+
+Toss 5 times. What is the chance of exactly 2 successes? Take **one** such row, for example S S F F F. Its chance is $p\,p\,q\,q\,q = p^2q^3$. But S F S F F also has 2 successes, and the same chance. How many such rows are there? As many as ways to choose the 2 places out of 5: $\binom52 = 10$. So
+
+$$P = \underbrace{\binom nk}_{\text{how many rows}}\times\underbrace{p^kq^{n-k}}_{\text{chance of each}}$$
+
+**Mean.** Each try gives on average $p$ successes. $n$ tries give $np$. No sum is needed.
+
+**Variance.** One try is 1 or 0. Then $X^2 = X$, so $E[X^2] = p$ and the variance is $p - p^2 = pq$. Independent tries: the variances add, $npq$. It is largest for $p = \frac12$, where we know the least.
+
+```example Worked example 1: exactly k successes
 A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
 :::find $P(X = 2)$
@@ -3365,6 +3515,12 @@ heads $= 4.5$, not a whole number
 - Fair coin, first head on an odd toss: $\dfrac{1/2}{1 - 1/4} = \dfrac23$.
 ```
 
+### Why the mean of the geometric is $\frac1p$
+
+A die shows a six in one of six rolls. So you wait 6 rolls on average. That is $\frac1p$, and it is what common sense says.
+
+The proof is short. Let the mean be $m$. You must make one try in any case. With chance $q$ it fails, and you stand where you were at the beginning, with again $m$ tries before you. So $m = 1 + qm$, and $m = \frac{1}{1 - q} = \frac1p$.
+
 ```example Worked example 4: expected number of tries
 A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
 :::given $p = 0.2$
@@ -3397,6 +3553,15 @@ $q^2p = 0.64 \times 0.2$
 - Mean $= \lambda$, $\quad$ Variance $= \lambda$ (mean and variance are equal).
 - $P(X \ge 1) = 1 - e^{-\lambda}$, $\quad P(X \ge 2) = 1 - e^{-\lambda}(1 + \lambda)$.
 ```
+
+### Where the Poisson formula comes from
+
+A telephone rings on average $\lambda = 3$ times an hour. Cut the hour into $n$ tiny pieces. In each piece it rings with the small chance $p = \frac\lambda n$, or not. That is a binomial. Now let $n$ grow without end.
+
+- No call: $\left(1 - \frac\lambda n\right)^n \to e^{-\lambda}$. (This limit is from the calculus chapter.)
+- $k$ calls: $\binom nk$ becomes $\frac{n^k}{k!}$ for large $n$, and $p^k = \frac{\lambda^k}{n^k}$. The $n^k$ cancels, and $\frac{\lambda^k}{k!}$ is left.
+
+Together: $\frac{e^{-\lambda}\lambda^k}{k!}$. So **the Poisson is a binomial with very many tries and a very small chance**. The variance $npq$ becomes $\lambda$, since $q \to 1$.
 
 ```example Worked example 6: Poisson in place of binomial
 1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
@@ -3438,6 +3603,14 @@ $P(0) = e^{-2} \approx 0.135$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions'), 1, 'Uniform, exponential and normal', 'For continuous random variables, GATE EE keeps coming back to three shapes: the flat **uniform**, the falling **exponential** (and its two-sided form), and the bell-shaped **normal** (Gaussian). Most questions are "find the constant" or "find a probability", and both come down to finding an area.
 
+## Three shapes, three stories
+
+![Flat: no place is better. Falling: waiting. Bell: many small effects added](fig:pr-shapes)
+
+- **Uniform:** nothing is known but the limits. A bus comes every 20 minutes and you arrive at any moment.
+- **Exponential:** the waiting time for something that can come at any moment with the same chance. The time to the next call.
+- **Normal:** the sum of many small independent effects. The length of a bolt, the noise in a resistor. This is why the bell is seen everywhere.
+
 ## Uniform distribution
 
 ```formula
@@ -3446,6 +3619,10 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Mean $= \dfrac{a + b}{2}$, $\quad$ Variance $= \dfrac{(b - a)^2}{12}$, $\quad E[X^n] = \dfrac{1}{b - a}\displaystyle\int_a^b x^n dx$.
 - **Two independent uniforms:** $P(\max(X, Y) < t) = P(X < t)\,P(Y < t)$ and $P(\min(X, Y) > t) = P(X > t)\,P(Y > t)$.
 ```
+
+**Where $\frac{(b-a)^2}{12}$ comes from.** Move the interval so that it lies from $-\frac L2$ to $\frac L2$; the spread does not change. The mean is 0. Then the variance is $\frac1L\int_{-L/2}^{L/2}x^2dx = \frac1L\cdot\frac{2}{3}\left(\frac L2\right)^3 = \frac{L^2}{12}$. (This same 12 returns as the quantisation noise of an ADC.)
+
+**Max and min.** The larger of two is below $t$ only if **both** are below $t$. The smaller one is above $t$ only if both are above $t$. "Both" means multiply.
 
 ```example Worked example 1: a uniform probability
 $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
@@ -3468,6 +3645,23 @@ $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
 :::remember **Multiply.**
 ```
+
+```example Worked example: will they meet? (GATE 2012)
+Two friends each come at a random moment between 1 and 2 o''clock. Each waits 15 minutes and then goes. What is the chance that they meet?
+:::given two independent uniform times in 60 minutes, waiting time $\given{15}$ minutes
+:::find $P(\text{meet})$
+:::idea Two random times are one random **point** in a square of $60\times60$. They meet if the point lies near the diagonal. So the chance is an area.
+:::step They miss each other if the times differ by more than 15. These are two corner triangles with the sides 45.
+$2\times\tfrac12\times45^2 = 2025$
+:::step Share of the square.
+$2025/3600 = \tfrac{9}{16}$
+:::step The rest is "meet".
+$1 - \tfrac{9}{16}$
+:::answer $\ans{\tfrac{7}{16}}$
+:::remember **Two uniform numbers = one point in a square. Draw it.**
+```
+
+![They meet if the point falls into the band](fig:pr-meet)
 
 ```example Worked example 3: a pdf built from pieces
 $f(x) = 0.3$ for $0 < x < 2$ and $0.1$ for $2 < x < 6$ (0 elsewhere). Check it is a pdf and find $P(1 < X < 4)$.
@@ -3492,6 +3686,12 @@ $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 - **Useful integral:** $\displaystyle\int_0^\infty e^{-cx}dx = \dfrac1c$, $\quad \displaystyle\int_0^\infty x^n e^{-cx}dx = \dfrac{n!}{c^{n + 1}}$.
 - **Two-sided (Laplace) form:** $f(x) = a e^{-c|x|}$ has total area $\dfrac{2a}{c}$, so $a = \dfrac{c}{2}$.
 ```
+
+### Why the exponential looks like this
+
+If something breaks at the same small rate $\lambda$ at every moment, then of all pieces that still live, the share $\lambda\,dt$ breaks in the next $dt$. So the number $N$ of living pieces obeys $\frac{dN}{dt} = -\lambda N$. That is a capacitor that empties: $N = N_0e^{-\lambda t}$. So the chance to be still alive after $t$ is $e^{-\lambda t}$. The density is minus its slope: $\lambda e^{-\lambda t}$. And the mean $\frac1\lambda$ is just the time constant.
+
+**No memory.** A lamp of this kind that has lived 1000 hours is as good as new. That sounds odd, but it follows from "the same rate at every moment". (Real lamps do wear out. So this fits electronic parts better than bearings.)
 
 ```example Worked example 4: life of a component
 The life (in years) of a fan motor is exponential with mean 4 years. Find the chance that it lasts more than 2 years.
@@ -3525,6 +3725,10 @@ $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 - $P(X < \mu) = P(X > \mu) = 0.5$.
 - Sum of independent normals is normal: means add, variances add.
 ```
+
+### Why we standardise
+
+There are endlessly many bells, wide and narrow, left and right. Nobody can make a table for each. But they all have **the same shape**. So measure every value in its own unit: "how many sigmas is it from the mean?" That number is $Z = \frac{X - \mu}{\sigma}$. Then one table is enough for all.
 
 ```example Worked example 6: using the 68 - 95 rule
 Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Omega$. About what fraction lies between 96 and 104 $\Omega$?
@@ -3564,6 +3768,43 @@ $z = \pm 2$
 
 **Answers:** 1. $0.4$, $\tfrac{25}{12}$ 2. $\tfrac15$ 3. $0.36$ 4. $0.16$ 5. $0.135$, $0.233$ 6. $0.632$ 7. $\tfrac12$, $\tfrac12$ 8. $\tfrac14$ 9. about $2.5\%$ 10. $0.5$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions') AND cs.slug = 'main'), 'pr-shapes', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 170">
+<line x1="15.0" y1="120.0" x2="142.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="150.0,120.0 142.0,123.6 142.0,116.4" fill="currentColor"/>
+<text x="80.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">uniform</text>
+<line x1="170.0" y1="120.0" x2="297.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="305.0,120.0 297.0,123.6 297.0,116.4" fill="currentColor"/>
+<text x="235.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">exponential</text>
+<line x1="325.0" y1="120.0" x2="452.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="460.0,120.0 452.0,123.6 452.0,116.4" fill="currentColor"/>
+<text x="390.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">normal</text>
+<polyline points="15.0,120.0 40.0,120.0 40.0,70.0 120.0,70.0 120.0,120.0 140.0,120.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="40.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="120.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="80.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1/(b − a)</text>
+<line x1="180.0" y1="120.0" x2="180.0" y2="30.0" stroke="#e5484d" stroke-width="2.4"/>
+<polyline points="180.0,30.0 181.5,34.1 182.9,37.9 184.4,41.6 185.9,45.2 187.4,48.5 188.8,51.7 190.3,54.8 191.8,57.8 193.3,60.6 194.8,63.2 196.2,65.8 197.7,68.2 199.2,70.6 200.7,72.8 202.1,74.9 203.6,77.0 205.1,78.9 206.6,80.7 208.0,82.5 209.5,84.2 211.0,85.8 212.4,87.4 213.9,88.8 215.4,90.2 216.9,91.6 218.3,92.9 219.8,94.1 221.3,95.2 222.8,96.4 224.2,97.4 225.7,98.4 227.2,99.4 228.7,100.3 230.2,101.2 231.6,102.1 233.1,102.9 234.6,103.6 236.1,104.4 237.5,105.1 239.0,105.8 240.5,106.4 241.9,107.0 243.4,107.6 244.9,108.2 246.4,108.7 247.8,109.2 249.3,109.7 250.8,110.2 252.3,110.6 253.8,111.0 255.2,111.4 256.7,111.8 258.2,112.2 259.6,112.5 261.1,112.9 262.6,113.2 264.1,113.5 265.6,113.8 267.0,114.1 268.5,114.3 270.0,114.6 271.4,114.8 272.9,115.1 274.4,115.3 275.9,115.5 277.4,115.7 278.8,115.9 280.3,116.1 281.8,116.3 283.2,116.4 284.7,116.6 286.2,116.7 287.7,116.9 289.1,117.0 290.6,117.2 292.1,117.3 293.6,117.4 295.1,117.5 296.5,117.6 298.0,117.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="222.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">λ e^(−λx)</text>
+<line x1="212.0" y1="120.0" x2="212.0" y2="87.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="212.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/λ</text>
+<polyline points="328.0,118.3 329.6,117.9 331.1,117.5 332.6,117.0 334.2,116.4 335.8,115.7 337.3,114.9 338.9,114.0 340.4,112.9 341.9,111.7 343.5,110.4 345.1,108.8 346.6,107.1 348.1,105.3 349.7,103.2 351.2,100.9 352.8,98.5 354.4,95.8 355.9,92.9 357.4,89.9 359.0,86.7 360.6,83.3 362.1,79.7 363.6,76.1 365.2,72.3 366.8,68.5 368.3,64.7 369.9,60.8 371.4,57.0 372.9,53.3 374.5,49.8 376.1,46.4 377.6,43.2 379.1,40.3 380.7,37.7 382.2,35.4 383.8,33.5 385.4,32.0 386.9,30.9 388.4,30.2 390.0,30.0 391.6,30.2 393.1,30.9 394.6,32.0 396.2,33.5 397.8,35.4 399.3,37.7 400.9,40.3 402.4,43.2 403.9,46.4 405.5,49.8 407.1,53.3 408.6,57.0 410.1,60.8 411.7,64.7 413.2,68.5 414.8,72.3 416.4,76.1 417.9,79.7 419.4,83.3 421.0,86.7 422.6,89.9 424.1,92.9 425.6,95.8 427.2,98.5 428.8,100.9 430.3,103.2 431.9,105.3 433.4,107.1 434.9,108.8 436.5,110.4 438.1,111.7 439.6,112.9 441.1,114.0 442.7,114.9 444.2,115.7 445.8,116.4 447.4,117.0 448.9,117.5 450.4,117.9 452.0,118.3" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="390.0" y1="120.0" x2="390.0" y2="30.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="390.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">μ</text>
+<line x1="401.0" y1="66.0" x2="396.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="390.0,66.0 396.0,63.3 396.0,68.7" fill="#1f9d55"/><line x1="401.0" y1="66.0" x2="406.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="412.0,66.0 406.0,68.7 406.0,63.3" fill="#1f9d55"/>
+<text x="420.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">σ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-continuous-distributions') AND cs.slug = 'main'), 'pr-meet', '<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 260">
+<polygon points="50.0,215.0 95.0,215.0 230.0,80.0 230.0,35.0 185.0,35.0 50.0,170.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.25" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="50.0" y="35.0" width="180.0" height="180.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="50.0" y1="215.0" x2="230.0" y2="35.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="140.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">meet</text>
+<text x="185.0" y="175.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">miss</text>
+<text x="89.6" y="74.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">miss</text>
+<text x="140.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time of A (60 min)</text>
+<text x="71.6" y="227.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<line x1="164.3" y1="227.6" x2="104.6" y2="227.6" stroke="currentColor" stroke-width="1.2"/><polygon points="98.6,227.6 104.6,224.9 104.6,230.3" fill="currentColor"/><line x1="164.3" y1="227.6" x2="224.0" y2="227.6" stroke="currentColor" stroke-width="1.2"/><polygon points="230.0,227.6 224.0,230.3 224.0,224.9" fill="currentColor"/>
+<text x="26.0" y="193.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<text x="26.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), 1, 'Statistics: averages, spread and estimates', 'Statistics works the other way round from probability: we have data and want to describe it or guess the true values behind it. The GATE EE syllabus lists mean, median, mode, standard deviation, and correlation and regression. Questions are few but quick, so these are easy marks.
 
 ## Mean, median and mode of data
@@ -3619,6 +3860,8 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::remember **σ_total = σ√n.**
 ```
 
+**Why independent variances add and copies give $n^2$.** Stack 10 different plates. One is a bit thick, the next a bit thin, so the errors partly cancel: the variance grows only 10 times, sigma only $\sqrt{10}$ times. But take **one** plate 10 times. If it is 1 mm too thick, the stack is 10 mm too thick; nothing cancels. So sigma grows 10 times and the variance 100 times.
+
 ## Estimating from a sample
 
 ```definition
@@ -3633,6 +3876,12 @@ mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 - **True mean not known** (we use $\bar x$): $s^2 = \dfrac{1}{n - 1}\sum (x_i - \bar x)^2$ is unbiased. Dividing by $n$ here gives a value slightly too small on average.
 - An unbiased estimate of $\sigma^2$ does **not** make its square root an unbiased estimate of $\sigma$.
 ```
+
+### Why $n - 1$?
+
+We want to know how far the values lie from the **true** mean. But we do not know it. So we use $\bar x$, the mean of the sample itself. Now $\bar x$ was made from these same values, so it always lies in their middle, nearer to them than the true mean does. Therefore the squares come out a little **too small**. Dividing by $n - 1$ and not by $n$ makes up for it exactly.
+
+Look at the smallest case: one single value. Then $\bar x$ is that value and the spread comes out as 0. But one value tells us nothing about the spread. $\frac00$ says this honestly, $\frac01$ does not. If the true mean is **known**, there is no such effect, and we divide by $n$. (GATE 2023 was about this: known mean zero.)
 
 ```example Worked example 4: which divisor?
 Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we compute $A = \dfrac{1}{100}\sum x_i^2$ and $B = \dfrac{1}{99}\sum x_i^2$. Which is unbiased?
@@ -3655,7 +3904,15 @@ $E\left[\sum x_i^2\right] = 100\sigma^2$
 - $r^2 = b_{yx}\,b_{xy}$, and $r$ has the same sign as both slopes. Both lines pass through $(\bar x, \bar y)$.
 ```
 
-```example Worked example 5: from the two slopes to $r$
+### What $r$ measures
+
+Cut the picture into four parts at the point $(\bar x, \bar y)$. For a point at the upper right, both $x - \bar x$ and $y - \bar y$ are positive, and the product is positive. At the lower left both are negative, and the product is positive again. In the other two parts it is negative. So the sum of the products tells whether the cloud of points **rises** or **falls**. Dividing by both sigmas only takes the units away, so that $r$ lies between $-1$ and 1.
+
+![Upper right and lower left count plus, the other two minus](fig:pr-corr)
+
+**Why are there two regression lines?** One is made to guess $y$ from $x$, and makes the vertical errors small. The other guesses $x$ from $y$, and makes the horizontal errors small. They are the same line only if all points lie exactly on it, $r = \pm1$. Multiply the two slopes: $r\frac{\sigma_y}{\sigma_x}\times r\frac{\sigma_x}{\sigma_y} = r^2$.
+
+```example Worked example 5: from the two slopes to r
 The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::given both slopes are positive
 :::find $r$
@@ -3694,6 +3951,31 @@ $r^2 = 0.36$
 
 **Answers:** 1. 4, 3 2. 5 3. 5 4. it is multiplied by 3 5. $20\ \Omega$, $0.4\ \Omega^2$ 6. 6 7. yes 8. $-0.4$ 9. 23 10. 46
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics') AND cs.slug = 'main'), 'pr-corr', '<svg xmlns="http://www.w3.org/2000/svg" width="330" viewBox="0 0 330 230">
+<rect x="30.0" y="20.0" width="270.0" height="180.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.2"/>
+<line x1="165.0" y1="20.0" x2="165.0" y2="200.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="30.0" y1="110.0" x2="300.0" y2="110.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="60.0" cy="170.0" r="4" fill="#2f6bff"/>
+<circle cx="80.0" cy="150.0" r="4" fill="#2f6bff"/>
+<circle cx="100.0" cy="160.0" r="4" fill="#2f6bff"/>
+<circle cx="120.0" cy="128.0" r="4" fill="#2f6bff"/>
+<circle cx="140.0" cy="136.0" r="4" fill="#2f6bff"/>
+<circle cx="150.0" cy="100.0" r="4" fill="#2f6bff"/>
+<circle cx="175.0" cy="118.0" r="4" fill="#2f6bff"/>
+<circle cx="190.0" cy="88.0" r="4" fill="#2f6bff"/>
+<circle cx="210.0" cy="96.0" r="4" fill="#2f6bff"/>
+<circle cx="230.0" cy="66.0" r="4" fill="#2f6bff"/>
+<circle cx="250.0" cy="78.0" r="4" fill="#2f6bff"/>
+<circle cx="275.0" cy="44.0" r="4" fill="#2f6bff"/>
+<circle cx="120.0" cy="90.0" r="4" fill="#2f6bff"/>
+<circle cx="205.0" cy="130.0" r="4" fill="#2f6bff"/>
+<text x="282.0" y="34.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">+</text>
+<text x="46.0" y="188.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">+</text>
+<text x="46.0" y="36.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<text x="284.0" y="188.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<text x="165.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mean of x</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-chapter-summary'), 1, 'Probability and statistics at a glance', '## The whole chapter on one page
 
 ### Formulas
@@ -3760,6 +4042,28 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $\nabla\phi$ is **normal (perpendicular)** to the surface $\phi(x, y, z) = c$. Unit normal: $\hat{\mathbf n} = \dfrac{\nabla\phi}{|\nabla\phi|}$.
 - $\nabla(\phi\psi) = \phi\nabla\psi + \psi\nabla\phi$, $\quad \nabla r = \dfrac{\mathbf r}{r}$ (the unit radial vector).
 ```
+
+### Why the gradient points straight uphill
+
+Stand on a hillside. The height is $\phi(x, y)$. Take a small step $d\mathbf r = (dx, dy)$. How much do you rise?
+
+The step has two parts. Going $dx$ to the east lifts you by (slope to the east) × $dx$. Going $dy$ to the north lifts you by (slope to the north) × $dy$. Together:
+
+$$d\phi = \frac{\partial\phi}{\partial x}dx + \frac{\partial\phi}{\partial y}dy$$
+
+Look at the right side. It is a **dot product** of the step with an arrow made of the two slopes. We give this arrow a name: the gradient. So
+
+$$d\phi = \nabla\phi\cdot d\mathbf r = |\nabla\phi|\,|d\mathbf r|\cos\theta$$
+
+![On a contour map the gradient stands at right angles to the lines and points uphill](fig:vec-grad)
+
+Everything in the box above can now be read from this one line.
+
+- **Largest rise:** $\cos\theta = 1$: walk along $\nabla\phi$. The rise for each metre is then $|\nabla\phi|$.
+- **No rise:** $\cos\theta = 0$: walk at right angles to $\nabla\phi$. But the way without rise is the **contour line** ($\phi = c$). So the gradient stands at right angles to the contour line, and in space to the surface $\phi = c$.
+- **Any other direction:** only the share $\cos\theta$ counts. This is the directional derivative in the next section. For it the direction must have length 1, because we ask for the rise for **one metre**.
+
+In electricity: $V$ is the height, a charge rolls downhill, so $\mathbf E = -\nabla V$, and $\mathbf E$ stands at right angles to the equipotential surfaces.
 
 ```example Worked example 1: a gradient at a point
 Find $\nabla\phi$ for $\phi = x^2y + yz^3$ at $(1, 2, 1)$.
@@ -3846,6 +4150,21 @@ $\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
 :::remember **n = ∇φ/|∇φ|.**
 ```
 
+```example Worked example 7: with logs, at a point (GATE 2024 style)
+Find the directional derivative of $f = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at $(1, 1, 1)$ along $2\mathbf i + \mathbf j + 2\mathbf k$.
+:::given $\given{f\ \text{with logs}},\ \given{\mathbf u = (2, 1, 2)}$
+:::find $\nabla f\cdot\hat{\mathbf u}$
+:::idea Split the logs first and collect.
+:::step Collect.
+$f = 5\ln x + 3\ln y + 4\ln z$
+:::step Gradient at $(1, 1, 1)$.
+$(5, 3, 4)$
+:::step Unit vector: length $\sqrt{4 + 1 + 4} = 3$.
+$\tfrac13(5\cdot2 + 3\cdot1 + 4\cdot2) = \tfrac{21}{3}$
+:::answer $\ans{7}$
+:::remember **Collect the logs, then it is three divisions.**
+```
+
 ```remember
 - Gradient = vector of first partial derivatives.
 - Directional derivative $= \nabla\phi \cdot$ (**unit** vector).
@@ -3874,6 +4193,21 @@ $\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
 
 **Answers:** 1. $-12\mathbf i - 9\mathbf j - 16\mathbf k$ 2. $\sqrt3$ 3. $\sqrt{21}$ 4. $4\mathbf i + 2\mathbf j + \mathbf k$ 5. $\tfrac13(2\mathbf i + \mathbf j - 2\mathbf k)$ 6. $2.8$ 7. $\dfrac{\mathbf r}{r}$ 8. along $\pm\tfrac{1}{\sqrt2}(\mathbf i + \mathbf j)$ 9. $\mathbf i + 2\mathbf j + 3\mathbf k$ 10. $\sqrt6$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-gradient') AND cs.slug = 'main'), 'vec-grad', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 250">
+<ellipse cx="170.0" cy="120.0" rx="37.5" ry="25.5" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<ellipse cx="170.0" cy="120.0" rx="72.5" ry="49.3" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<ellipse cx="170.0" cy="120.0" rx="107.5" ry="73.1" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<circle cx="170.0" cy="120.0" r="3" fill="#1f9d55"/>
+<text x="170.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">top</text>
+<line x1="264.9" y1="154.3" x2="227.1" y2="124.8" stroke="#e5484d" stroke-width="3"/><polygon points="220.8,119.8 229.3,121.9 224.9,127.6" fill="#e5484d"/>
+<line x1="299.4" y1="110.2" x2="230.4" y2="198.4" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="264.9" cy="154.3" r="3.5" fill="currentColor"/>
+<text x="247.4" y="119.7" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">∇φ</text>
+<text x="276.9" y="166.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">you</text>
+<text x="306.6" y="108.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">level way: no rise</text>
+<text x="170.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lines of equal height: the gradient crosses them at 90°</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-divergence-curl'), 1, 'Divergence and curl', 'The gradient turns a scalar field into a vector field. Now we go the other way and ask two questions about a vector field. How much does it spread out from a point? That is the **divergence**. How much does it swirl around a point? That is the **curl**. In EE, $\nabla\cdot\mathbf D = \rho$ and $\nabla\times\mathbf H = \mathbf J$ are exactly these two ideas.
 
 ## Divergence
@@ -3890,6 +4224,24 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Laplacian:** $\nabla^2\phi = \nabla\cdot(\nabla\phi) = \phi_{xx} + \phi_{yy} + \phi_{zz}$.
 - Each component is differentiated only with respect to its **own** variable: $F_1$ by $x$, $F_2$ by $y$, $F_3$ by $z$.
 ```
+
+### Why the divergence is this sum: count what leaves a small box
+
+Take a tiny box with sides $\Delta x, \Delta y, \Delta z$ in flowing water. How much more flows out than in?
+
+Look at the two faces that look along $x$. Through the left face $F_1$ comes in. Through the right face $F_1$ goes out, but there it is a little different, by $\dfrac{\partial F_1}{\partial x}\Delta x$. So the surplus of this pair is
+
+$$\frac{\partial F_1}{\partial x}\Delta x\times(\Delta y\,\Delta z)$$
+
+![A small box: what goes out minus what comes in](fig:vec-box)
+
+The parts $F_2, F_3$ only slide along these faces and don''t pass through. That is why $F_1$ is differentiated **only** by $x$. The other two pairs of faces give $\dfrac{\partial F_2}{\partial y}$ and $\dfrac{\partial F_3}{\partial z}$ in the same way. Add the three and divide by the volume:
+
+$$\nabla\cdot\mathbf F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}$$
+
+This is the surplus that flows out **for each unit of volume**.
+
+So a positive divergence means: there is a tap inside. And for the magnetic field it is always 0, because its lines have no beginning and no end.
 
 ```example Worked example 1: divergence at a point
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + xz^2\,\mathbf k$ at $(1, 1, 1)$.
@@ -3950,6 +4302,23 @@ Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + a
 - $\nabla\times(\phi\mathbf F) = \phi\,(\nabla\times\mathbf F) + \nabla\phi\times\mathbf F$.
 ```
 
+### Why the curl looks like this: put in a small paddle wheel
+
+Hold a tiny wheel in the water, its axis along $z$. Does it turn? Walk once round a small square with sides $\Delta x, \Delta y$, against the clock, and add up the push along the way.
+
+- Right side, up: $F_2$ there is larger by $\dfrac{\partial F_2}{\partial x}\Delta x$ than on the left side, where we walk down. The pair gives $\dfrac{\partial F_2}{\partial x}\Delta x\,\Delta y$.
+- Bottom, to the right, and top, to the left: at the top $F_1$ is larger by $\dfrac{\partial F_1}{\partial y}\Delta y$, and there we walk **against** it. The pair gives $-\dfrac{\partial F_1}{\partial y}\Delta y\,\Delta x$.
+
+![Walk round a small square: the sides that do not cancel make the curl](fig:vec-curl)
+
+Divide by the area: $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y}$. This is the $z$ part of the curl. The other two parts come from wheels with their axes along $x$ and $y$: just move the letters round, $x\to y\to z\to x$.
+
+**So curl is circulation for each unit of area**, and its arrow is the axis of the wheel.
+
+**Why is curl grad = 0?** A gradient is the slope of a hill. Walk round any closed path on a hill: you come back to the same height, so the total rise is 0. No circulation, no curl. (By letters: $\phi_{yx} - \phi_{xy} = 0$.)
+
+**Why is div curl = 0?** Cover a closed box with small loops. Each edge belongs to two faces and is walked in both directions. Everything cancels.
+
 ```example Worked example 5: a field that does not swirl
 Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy\,\mathbf k$. Find a potential if one exists.
 :::given $F_1 = yz$, $F_2 = zx$, $F_3 = xy$
@@ -4000,6 +4369,36 @@ $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y} = 1 - (-1) 
 
 **Answers:** 1. 80 2. $6\mathbf i - 5\mathbf k$ 3. Yes; $\phi = xy + yz + zx$ 4. 3 and $\mathbf 0$ 5. $-5$ 6. 6 7. both equal $x^2y + y^2z + z^2x$ (because $\nabla\cdot\mathbf v = 0$) 8. 0 9. 12 10. $-2y\,\mathbf k$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-divergence-curl') AND cs.slug = 'main'), 'vec-box', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 210">
+<rect x="140.0" y="60.0" width="120.0" height="84.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<polyline points="140.0,60.0 170.0,36.0 290.0,36.0 260.0,60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,36.0 290.0,120.0 260.0,144.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="102.0" x2="128.0" y2="102.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="136.0,102.0 128.0,105.6 128.0,98.4" fill="#e5484d"/>
+<line x1="276.0" y1="96.0" x2="362.0" y2="96.0" stroke="#e5484d" stroke-width="3.4"/><polygon points="370.0,96.0 362.0,99.6 362.0,92.4" fill="#e5484d"/>
+<text x="92.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">F<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="330.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">F<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> + change</tspan></text>
+<text x="200.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δx</text>
+<text x="284.0" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δy</text>
+<text x="130.0" y="128.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Δz</text>
+<text x="210.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">surplus = change of F<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> along x × area of the face</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-divergence-curl') AND cs.slug = 'main'), 'vec-curl', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<rect x="110.0" y="40.0" width="140.0" height="120.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="160.0" x2="242.0" y2="160.0" stroke="#2f6bff" stroke-width="2"/><polygon points="250.0,160.0 242.0,163.6 242.0,156.4" fill="#2f6bff"/>
+<line x1="250.0" y1="160.0" x2="250.0" y2="48.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="250.0,40.0 253.6,48.0 246.4,48.0" fill="#e5484d"/>
+<line x1="250.0" y1="40.0" x2="118.0" y2="40.0" stroke="#2f6bff" stroke-width="3"/><polygon points="110.0,40.0 118.0,36.4 118.0,43.6" fill="#2f6bff"/>
+<line x1="110.0" y1="40.0" x2="110.0" y2="152.0" stroke="#e5484d" stroke-width="2"/><polygon points="110.0,160.0 106.4,152.0 113.6,152.0" fill="#e5484d"/>
+<text x="262.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">F<tspan dy="4" font-size="78%">2</tspan><tspan dy="-4"> larger</tspan></text>
+<text x="98.0" y="100.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">F<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="180.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">F<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="180.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">F<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> larger, walked against</tspan></text>
+<text x="180.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Δx</text>
+<polyline points="199.9,83.3 197.7,81.0 195.3,79.0 192.6,77.3 189.7,75.9 186.7,74.9 183.6,74.3 180.5,74.0 177.3,74.1 174.2,74.7 171.1,75.6 168.2,76.8 165.5,78.4 162.9,80.4 160.7,82.6 158.7,85.1 157.0,87.8 155.7,90.7 154.8,93.7 154.2,96.8 154.0,100.0 154.2,103.2 154.8,106.3 155.7,109.3 157.0,112.2 158.7,114.9 160.7,117.4 162.9,119.6 165.5,121.6 168.2,123.2 171.1,124.4 174.2,125.3 177.3,125.9 180.5,126.0 183.6,125.7 186.7,125.1 189.7,124.1 192.6,122.7 195.3,121.0 197.7,119.0 199.9,116.7" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="2.2" stroke-linejoin="round"/><polygon points="199.9,116.7 197.8,124.1 193.0,120.1" fill="#8e4ec6"/>
+<text x="180.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">turns?</text>
+<text x="200.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">right minus left, bottom minus top</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), 1, 'Line integrals', 'A line integral adds up a vector field along a path. Think of pushing a trolley along a curved track while a wind blows: at each small step, only the part of the wind along the track helps or hurts. Adding all those small pieces gives the work done. Line integrals are the most asked vector calculus topic in GATE EE.
 
 ## The line integral of a vector field
@@ -4017,6 +4416,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Circle** of radius $a$ (counter-clockwise): $x = a\cos t$, $y = a\sin t$, $0 \le t \le 2\pi$.
 - **Along the $x$-axis:** $y = z = 0$ and $dy = dz = 0$, so only $\int F_1(x, 0, 0)\,dx$ is left.
 ```
+
+### Why we may put in $t$
+
+The integral is a sum of small pushes: (field at the place) · (small step). To add them, a computer would need a list of places in order. The parameter $t$ is this list: think of it as **time**. At time $t$ you are at $(x(t), y(t))$, and in the next moment $dt$ you make the step $dx = x''(t)\,dt$, $dy = y''(t)\,dt$. So all small pushes become a function of $t$ times $dt$, and that is an ordinary integral.
+
+The answer does not depend on how fast you walk: twice the speed gives twice the step in half the time.
+
+![Only the part of the field along the step counts](fig:vec-line)
 
 ```example Worked example 1: a straight segment
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
@@ -4072,6 +4479,20 @@ $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 - $\displaystyle\int_C \nabla f\cdot d\mathbf r = f(\text{end}) - f(\text{start})$, however many pieces the path has.
 ```
 
+### Why the path does not matter for a gradient
+
+From lesson 1: a small step raises the height by $d\phi = \nabla\phi\cdot d\mathbf r$. So the line integral of $\nabla\phi$ just adds up small rises. And the sum of all rises between two points is the difference of the heights, whichever way you climb:
+
+$$\int_A^B\nabla\phi\cdot d\mathbf r = \int_A^B d\phi = \phi(B) - \phi(A)$$
+
+![Three ways up a hill, one difference in height](fig:vec-path)
+
+Come back to where you started and the total is 0. For electricity this is **Kirchhoff''s voltage law**: once round a loop, the voltages add up to 0.
+
+**Why is $P_y = Q_x$ the test?** If $P = \phi_x$ and $Q = \phi_y$, then $P_y = \phi_{xy}$ and $Q_x = \phi_{yx}$. The order of differentiation does not matter, so they must be equal. If they are not, there is no hill behind the field.
+
+**How to find $\phi$:** integrate $P$ over $x$ (keep $y, z$ fixed). Then compare with $Q$ and $R$ and add what is still missing. For $(2xy + z,\ x^2,\ x)$: $\int P\,dx = x^2y + xz$. Its $y$ slope is $x^2$ ✓, its $z$ slope is $x$ ✓. Nothing is missing.
+
 ```example Worked example 5: find the potential
 Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
 :::given try $\phi = x^2y + xz$
@@ -4094,7 +4515,7 @@ $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::remember **∇f → f(B) − f(A).**
 ```
 
-```example Worked example 7: a curve given in $t$
+```example Worked example 7: a curve given in t
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$
@@ -4103,6 +4524,36 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
 :::remember **t²·t³ = t⁵.**
+```
+
+```example Worked example 8: not conservative, so walk (GATE 2016)
+Find $\int\mathbf F\cdot d\mathbf r$ for $\mathbf F = (5xz,\ 3x^2 + 2y,\ x^2z)$ along $(t, t^2, t)$ from $t = 0$ to $1$.
+:::given $\given{x = t,\ y = t^2,\ z = t}$, $dx = dt$, $dy = 2t\,dt$, $dz = dt$
+:::find the integral
+:::idea Test first: $P_y = 0$, $Q_x = 6x$. Not equal, so there is no short cut.
+:::step First part.
+$5t^2$
+:::step Second part, with $dy = 2t\,dt$.
+$(3t^2 + 2t^2)\,2t = 10t^3$
+:::step Third part.
+$t^3$
+:::step Integrate the sum.
+$\int_0^1(5t^2 + 11t^3)\,dt = \tfrac53 + \tfrac{11}4$
+:::answer $\ans{\tfrac{53}{12} = 4.42}$
+:::remember **Test, then choose: ends or path.**
+```
+
+```example Worked example 9: the arc that is not needed (GATE 2018)
+$C$ is the arc of $x^2 + y^2 = 9$ from $(3, 0)$ to $(0, 3)$. Find $\int(y^2 + 2xy)\,dx + (2xy + x^2)\,dy$.
+:::given $\given{P = y^2 + 2xy},\ \given{Q = 2xy + x^2}$
+:::find the integral
+:::idea Test: $P_y = 2y + 2x$ and $Q_x = 2y + 2x$. Equal: only the ends count.
+:::step Potential.
+$\phi = xy^2 + x^2y$
+:::step Ends: at each one coordinate is 0.
+$\phi(0, 3) - \phi(3, 0) = 0 - 0$
+:::answer $\ans{0}$
+:::remember **Never start with cos and sin before the test.**
 ```
 
 ```remember
@@ -4133,6 +4584,37 @@ $t^2 \cdot t^3\,dt = t^5\,dt$
 
 **Answers:** 1. 12.5 2. 0 3. $\tfrac23$ 4. 0 5. $-8\pi$ 6. 4 7. 6 8. 2 9. 4 10. $-4\pi$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals') AND cs.slug = 'main'), 'vec-line', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<path d="M40 160 C 80 110 120 84 190 84 S 290 120 350 60" stroke="currentColor" stroke-width="2.4" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<circle cx="40.0" cy="160.0" r="3.5" fill="currentColor"/>
+<circle cx="350.0" cy="60.0" r="3.5" fill="currentColor"/>
+<text x="28.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A</text>
+<text x="364.0" y="54.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B</text>
+<line x1="190.0" y1="84.0" x2="232.0" y2="86.5" stroke="#2f6bff" stroke-width="3"/><polygon points="240.0,87.0 231.8,90.1 232.2,82.9" fill="#2f6bff"/>
+<text x="236.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">dr</text>
+<line x1="190.0" y1="84.0" x2="227.0" y2="38.2" stroke="#e5484d" stroke-width="2.6"/><polygon points="232.0,32.0 229.8,40.5 224.2,36.0" fill="#e5484d"/>
+<text x="242.0" y="26.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">F</text>
+<line x1="232.0" y1="32.0" x2="232.0" y2="86.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="216.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="200.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">push along the way = F cos θ × step</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals') AND cs.slug = 'main'), 'vec-path', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 220">
+<path d="M20 180 C 120 176 150 40 230 40 S 340 176 400 180" stroke="#1f9d55" stroke-width="2.4" fill="#1f9d55" fill-opacity="0.08" stroke-linejoin="round"/>
+<path d="M90 158 C 130 150 160 80 230 40" stroke="#e5484d" stroke-width="2.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<path d="M90 158 C 200 190 260 120 230 40" stroke="#2f6bff" stroke-width="2.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<path d="M90 158 C 150 176 190 130 190 110 S 200 60 230 40" stroke="#8e4ec6" stroke-width="2.2" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<circle cx="90.0" cy="158.0" r="3.5" fill="currentColor"/>
+<circle cx="230.0" cy="40.0" r="3.5" fill="currentColor"/>
+<text x="78.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A</text>
+<text x="230.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B</text>
+<line x1="230.0" y1="40.0" x2="330.0" y2="40.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="90.0" y1="158.0" x2="330.0" y2="158.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="320.0" y1="99.0" x2="320.0" y2="46.0" stroke="currentColor" stroke-width="1.2"/><polygon points="320.0,40.0 322.7,46.0 317.3,46.0" fill="currentColor"/><line x1="320.0" y1="99.0" x2="320.0" y2="152.0" stroke="currentColor" stroke-width="1.2"/><polygon points="320.0,158.0 317.3,152.0 322.7,152.0" fill="currentColor"/>
+<text x="330.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">φ(B) − φ(A)</text>
+<text x="210.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every way climbs the same height</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-gauss-divergence'), 1, 'Flux and the divergence theorem', 'A surface integral measures how much of a vector field passes through a surface, like the amount of water flowing through a net held in a stream. This is called **flux**. When the surface is closed (a sphere, a cube, a cylinder with its lids), the **divergence theorem of Gauss** turns that flux into a much easier volume integral of the divergence.
 
 ## Flux through a surface
@@ -4153,6 +4635,18 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Volumes: sphere $\tfrac43\pi a^3$, cube of side $a$: $a^3$, cylinder $\pi a^2 h$.
 - In EE: Gauss''s law $\oiint \mathbf D\cdot d\mathbf S = Q$ is the same idea with $\nabla\cdot\mathbf D = \rho$.
 ```
+
+### Why the theorem is true: walls inside don''t count
+
+Cut the volume into many tiny boxes. For each box you know from lesson 2: flow out = $(\nabla\cdot\mathbf F)\times$ its volume. Now add all boxes.
+
+Look at a wall between two neighbours. What leaves the left box through it enters the right one: once plus, once minus. **All inner walls cancel.** Only the outer skin is left. So
+
+(sum over all boxes of divergence × volume) = (flow through the skin)
+
+![Inner walls cancel in pairs, only the skin is left](fig:vec-gauss)
+
+This is common sense: what comes out of a house through its doors is what the taps inside have delivered.
 
 ```example Worked example 1: the radial field through a sphere
 Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred at the origin.
@@ -4243,6 +4737,36 @@ Find the flux of $\mathbf F = x\,\mathbf i + y\,\mathbf j$ out of the closed cyl
 
 **Answers:** 1. $32\pi$ 2. 4 3. 0 4. 3 5. 3 6. $6\pi$ 7. $\tfrac43\pi a^3$ 8. 0
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-gauss-divergence') AND cs.slug = 'main'), 'vec-gauss', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 220">
+<rect x="110.0" y="40.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="110.0" y="106.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="176.0" y="40.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="176.0" y="106.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="242.0" y="40.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="242.0" y="106.0" width="66.0" height="66.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.2"/>
+<rect x="110.0" y="40.0" width="198.0" height="132.0" rx="0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="3"/>
+<line x1="174.0" y1="67.0" x2="188.0" y2="67.0" stroke="currentColor" stroke-width="1.6"/><polygon points="194.0,67.0 188.0,69.7 188.0,64.3" fill="currentColor"/>
+<line x1="178.0" y1="79.0" x2="164.0" y2="79.0" stroke="currentColor" stroke-width="1.6"/><polygon points="158.0,79.0 164.0,76.3 164.0,81.7" fill="currentColor"/>
+<line x1="174.0" y1="133.0" x2="188.0" y2="133.0" stroke="currentColor" stroke-width="1.6"/><polygon points="194.0,133.0 188.0,135.7 188.0,130.3" fill="currentColor"/>
+<line x1="178.0" y1="145.0" x2="164.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/><polygon points="158.0,145.0 164.0,142.3 164.0,147.7" fill="currentColor"/>
+<line x1="240.0" y1="67.0" x2="254.0" y2="67.0" stroke="currentColor" stroke-width="1.6"/><polygon points="260.0,67.0 254.0,69.7 254.0,64.3" fill="currentColor"/>
+<line x1="244.0" y1="79.0" x2="230.0" y2="79.0" stroke="currentColor" stroke-width="1.6"/><polygon points="224.0,79.0 230.0,76.3 230.0,81.7" fill="currentColor"/>
+<line x1="240.0" y1="133.0" x2="254.0" y2="133.0" stroke="currentColor" stroke-width="1.6"/><polygon points="260.0,133.0 254.0,135.7 254.0,130.3" fill="currentColor"/>
+<line x1="244.0" y1="145.0" x2="230.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/><polygon points="224.0,145.0 230.0,142.3 230.0,147.7" fill="currentColor"/>
+<line x1="308.0" y1="73.0" x2="336.0" y2="73.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="344.0,73.0 336.0,76.6 336.0,69.4" fill="#e5484d"/>
+<line x1="110.0" y1="73.0" x2="82.0" y2="73.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="74.0,73.0 82.0,69.4 82.0,76.6" fill="#e5484d"/>
+<line x1="308.0" y1="139.0" x2="336.0" y2="139.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="344.0,139.0 336.0,142.6 336.0,135.4" fill="#e5484d"/>
+<line x1="110.0" y1="139.0" x2="82.0" y2="139.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="74.0,139.0 82.0,135.4 82.0,142.6" fill="#e5484d"/>
+<line x1="143.0" y1="40.0" x2="143.0" y2="20.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="143.0,12.0 146.6,20.0 139.4,20.0" fill="#e5484d"/>
+<line x1="143.0" y1="172.0" x2="143.0" y2="190.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="143.0,198.0 139.4,190.0 146.6,190.0" fill="#e5484d"/>
+<line x1="209.0" y1="40.0" x2="209.0" y2="20.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="209.0,12.0 212.6,20.0 205.4,20.0" fill="#e5484d"/>
+<line x1="209.0" y1="172.0" x2="209.0" y2="190.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="209.0,198.0 205.4,190.0 212.6,190.0" fill="#e5484d"/>
+<line x1="275.0" y1="40.0" x2="275.0" y2="20.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="275.0,12.0 278.6,20.0 271.4,20.0" fill="#e5484d"/>
+<line x1="275.0" y1="172.0" x2="275.0" y2="190.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="275.0,198.0 271.4,190.0 278.6,190.0" fill="#e5484d"/>
+<text x="352.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">skin</text>
+<text x="352.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">is left</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-green-stokes'), 1, 'Green''s and Stokes'' theorems', 'Lesson 4 linked a closed surface to the volume inside it. This lesson links a closed **curve** to the surface it encloses. In the plane this is **Green''s theorem**; in space it is **Stokes'' theorem**. Both say the same thing: the total swirl inside a loop equals the circulation round the loop. GATE asks both for direct use and for matching the theorem names to their formulas.
 
 ## Green''s theorem in the plane
@@ -4253,6 +4777,14 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Area of $R$** $= \displaystyle\iint_R dx\,dy = \oint_C x\,dy = -\oint_C y\,dx = \frac12\oint_C (x\,dy - y\,dx)$.
 - Clockwise round the curve changes every sign above.
 ```
+
+### Why Green''s theorem is true: whirls inside don''t count
+
+The same trick, one dimension lower. Cut the region into tiny squares. For each one we know from lesson 2: circulation = $\left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)\times$ its area. Add all squares. Each inner edge is walked twice, in opposite directions, so it cancels. Only the outer boundary is left.
+
+![Inner edges are walked both ways and cancel; the boundary is left](fig:vec-green)
+
+**And the area formulas?** Choose $P$ and $Q$ so that $Q_x - P_y = 1$. Then the right side is just the area. With $Q = x, P = 0$ you get $\oint x\,dy$. With $P = -y, Q = 0$ you get $-\oint y\,dx$. Half of each gives the third form.
 
 ```example Worked example 1: twice the area
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
@@ -4294,6 +4826,19 @@ $1 - (-1) = 2$
 - The direction round $C$ and the normal of $S$ follow the right-hand rule: fingers along $C$, thumb along $\hat{\mathbf n}$. Counter-clockwise seen from above means $\hat{\mathbf n} = \mathbf k$.
 - If $\nabla\times\mathbf F = \mathbf 0$, the circulation round every closed loop is 0.
 - Green''s theorem is Stokes'' theorem for a flat region in the $xy$-plane.
+```
+
+### From Green to Stokes
+
+Bend the flat region into a bowl. Cover the bowl with tiny loops. Each has a circulation of (curl through it) × area. Inner edges cancel again, and the rim is left. The bowl may have **any** shape, as long as the rim is the same. This is a great help: choose the simplest surface, usually the flat disc.
+
+```remember
+One idea, four names. **The sum of the small changes inside = what you see at the edge.**
+
+- A line: $\int_a^b f''\,dx = f(b) - f(a)$
+- A path: $\int\nabla\phi\cdot d\mathbf r = \phi(B) - \phi(A)$
+- A surface: curl inside = circulation round the rim (Green, Stokes)
+- A volume: divergence inside = flux through the skin (Gauss)
 ```
 
 ```example Worked example 4: Stokes on a circle in a plane
@@ -4360,7 +4905,37 @@ Which theorem has a **curl** on one side and a **closed line integral** on the o
 
 **Answers:** 1. $8\pi$ 2. $2\pi$ 3. $\pi a^2$ 4. $-1$ 5. 0 6. $2\pi$ 7. Gauss''s divergence theorem 8. $-2$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-green-stokes') AND cs.slug = 'main'), 'vec-green', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 220">
+<rect x="110.0" y="30.0" width="198.0" height="132.0" rx="0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="3"/>
+<polyline points="160.3,53.0 158.9,50.8 157.1,48.9 155.2,47.1 153.0,45.7 150.7,44.5 148.2,43.7 145.6,43.2 143.0,43.0 140.4,43.2 137.8,43.7 135.3,44.5 133.0,45.7 130.8,47.1 128.9,48.9 127.1,50.8 125.7,53.0 124.5,55.3 123.7,57.8 123.2,60.4 123.0,63.0 123.2,65.6 123.7,68.2 124.5,70.7 125.7,73.0 127.1,75.2 128.9,77.1 130.8,78.9 133.0,80.3 135.3,81.5 137.8,82.3 140.4,82.8 143.0,83.0 145.6,82.8 148.2,82.3 150.7,81.5 153.0,80.3 155.2,78.9 157.1,77.1 158.9,75.2 160.3,73.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="160.3,73.0 159.5,80.6 154.1,77.5" fill="#2f6bff"/>
+<polyline points="160.3,119.0 158.9,116.8 157.1,114.9 155.2,113.1 153.0,111.7 150.7,110.5 148.2,109.7 145.6,109.2 143.0,109.0 140.4,109.2 137.8,109.7 135.3,110.5 133.0,111.7 130.8,113.1 128.9,114.9 127.1,116.8 125.7,119.0 124.5,121.3 123.7,123.8 123.2,126.4 123.0,129.0 123.2,131.6 123.7,134.2 124.5,136.7 125.7,139.0 127.1,141.2 128.9,143.1 130.8,144.9 133.0,146.3 135.3,147.5 137.8,148.3 140.4,148.8 143.0,149.0 145.6,148.8 148.2,148.3 150.7,147.5 153.0,146.3 155.2,144.9 157.1,143.1 158.9,141.2 160.3,139.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="160.3,139.0 159.5,146.6 154.1,143.5" fill="#2f6bff"/>
+<polyline points="226.3,53.0 224.9,50.8 223.1,48.9 221.2,47.1 219.0,45.7 216.7,44.5 214.2,43.7 211.6,43.2 209.0,43.0 206.4,43.2 203.8,43.7 201.3,44.5 199.0,45.7 196.8,47.1 194.9,48.9 193.1,50.8 191.7,53.0 190.5,55.3 189.7,57.8 189.2,60.4 189.0,63.0 189.2,65.6 189.7,68.2 190.5,70.7 191.7,73.0 193.1,75.2 194.9,77.1 196.8,78.9 199.0,80.3 201.3,81.5 203.8,82.3 206.4,82.8 209.0,83.0 211.6,82.8 214.2,82.3 216.7,81.5 219.0,80.3 221.2,78.9 223.1,77.1 224.9,75.2 226.3,73.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="226.3,73.0 225.5,80.6 220.1,77.5" fill="#2f6bff"/>
+<polyline points="226.3,119.0 224.9,116.8 223.1,114.9 221.2,113.1 219.0,111.7 216.7,110.5 214.2,109.7 211.6,109.2 209.0,109.0 206.4,109.2 203.8,109.7 201.3,110.5 199.0,111.7 196.8,113.1 194.9,114.9 193.1,116.8 191.7,119.0 190.5,121.3 189.7,123.8 189.2,126.4 189.0,129.0 189.2,131.6 189.7,134.2 190.5,136.7 191.7,139.0 193.1,141.2 194.9,143.1 196.8,144.9 199.0,146.3 201.3,147.5 203.8,148.3 206.4,148.8 209.0,149.0 211.6,148.8 214.2,148.3 216.7,147.5 219.0,146.3 221.2,144.9 223.1,143.1 224.9,141.2 226.3,139.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="226.3,139.0 225.5,146.6 220.1,143.5" fill="#2f6bff"/>
+<polyline points="292.3,53.0 290.9,50.8 289.1,48.9 287.2,47.1 285.0,45.7 282.7,44.5 280.2,43.7 277.6,43.2 275.0,43.0 272.4,43.2 269.8,43.7 267.3,44.5 265.0,45.7 262.8,47.1 260.9,48.9 259.1,50.8 257.7,53.0 256.5,55.3 255.7,57.8 255.2,60.4 255.0,63.0 255.2,65.6 255.7,68.2 256.5,70.7 257.7,73.0 259.1,75.2 260.9,77.1 262.8,78.9 265.0,80.3 267.3,81.5 269.8,82.3 272.4,82.8 275.0,83.0 277.6,82.8 280.2,82.3 282.7,81.5 285.0,80.3 287.2,78.9 289.1,77.1 290.9,75.2 292.3,73.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="292.3,73.0 291.5,80.6 286.1,77.5" fill="#2f6bff"/>
+<polyline points="292.3,119.0 290.9,116.8 289.1,114.9 287.2,113.1 285.0,111.7 282.7,110.5 280.2,109.7 277.6,109.2 275.0,109.0 272.4,109.2 269.8,109.7 267.3,110.5 265.0,111.7 262.8,113.1 260.9,114.9 259.1,116.8 257.7,119.0 256.5,121.3 255.7,123.8 255.2,126.4 255.0,129.0 255.2,131.6 255.7,134.2 256.5,136.7 257.7,139.0 259.1,141.2 260.9,143.1 262.8,144.9 265.0,146.3 267.3,147.5 269.8,148.3 272.4,148.8 275.0,149.0 277.6,148.8 280.2,148.3 282.7,147.5 285.0,146.3 287.2,144.9 289.1,143.1 290.9,141.2 292.3,139.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="292.3,139.0 291.5,146.6 286.1,143.5" fill="#2f6bff"/>
+<line x1="176.0" y1="30.0" x2="176.0" y2="162.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="242.0" y1="30.0" x2="242.0" y2="162.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="96.0" x2="308.0" y2="96.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="220.0,162.0 209.0,166.9 209.0,157.1" fill="#e5484d"/>
+<polygon points="308.0,90.0 312.9,101.0 303.1,101.0" fill="#e5484d"/>
+<polygon points="200.0,30.0 211.0,25.1 211.0,35.0" fill="#e5484d"/>
+<polygon points="110.0,104.0 105.0,93.0 115.0,93.0" fill="#e5484d"/>
+<text x="318.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">edge</text>
+<text x="318.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">is left</text>
+<text x="210.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neighbours walk their common edge</text>
+<text x="210.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in opposite directions</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-chapter-summary'), 1, 'Vector calculus at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A small step on a hill: $d\phi = \nabla\phi\cdot d\mathbf r$. So the **gradient** is the steepest way.
+2. A small box in a flow: out minus in = **divergence**.
+3. A small wheel in a flow: turning = **curl**.
+4. Put many small steps, wheels or boxes together. All inner parts cancel. What is left is the edge: end points, rim, skin.
+
+![The chapter as one map](fig:vec-map)
 
 ### Formulas
 
@@ -4404,7 +4979,37 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 Vector calculus has carried about 2 marks a paper in GATE EE from 2021 to 2026 (2022 alone had three 2-mark questions), and about 1.5 marks a paper before that. Line integrals and directional derivatives make up most of the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-chapter-summary') AND cs.slug = 'main'), 'vec-map', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 220">
+<rect x="10.0" y="38.0" width="110.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small step</text>
+<line x1="122.0" y1="58.0" x2="152.0" y2="58.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,58.0 152.0,61.6 152.0,54.4" fill="currentColor"/>
+<rect x="164.0" y="38.0" width="110.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gradient</text>
+<line x1="276.0" y1="58.0" x2="316.0" y2="58.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,58.0 316.0,61.6 316.0,54.4" fill="currentColor"/>
+<rect x="328.0" y="38.0" width="114.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">end points</text>
+<rect x="10.0" y="98.0" width="110.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small wheel</text>
+<line x1="122.0" y1="118.0" x2="152.0" y2="118.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,118.0 152.0,121.6 152.0,114.4" fill="currentColor"/>
+<rect x="164.0" y="98.0" width="110.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl</text>
+<line x1="276.0" y1="118.0" x2="316.0" y2="118.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,118.0 316.0,121.6 316.0,114.4" fill="currentColor"/>
+<rect x="328.0" y="98.0" width="114.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rim: Stokes</text>
+<rect x="10.0" y="158.0" width="110.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small box</text>
+<line x1="122.0" y1="178.0" x2="152.0" y2="178.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,178.0 152.0,181.6 152.0,174.4" fill="currentColor"/>
+<rect x="164.0" y="158.0" width="110.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">divergence</text>
+<line x1="276.0" y1="178.0" x2="316.0" y2="178.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,178.0 316.0,181.6 316.0,174.4" fill="currentColor"/>
+<rect x="328.0" y="158.0" width="114.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">skin: Gauss</text>
+<text x="219.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">for one point</text>
+<text x="385.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all added up</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-complex-numbers'), 1, 'Complex numbers and the complex plane', 'A complex number is a point in a plane: one step along the real axis and one step up the imaginary axis. Electrical engineers already use them as phasors, so most of this lesson will feel familiar. GATE asks about them as quick 1-mark questions: roots, powers like $i^i$, and where a point moves under $1/z$.
+
+## The idea: a number that can turn
+
+Multiply a number by $-1$: it jumps to the other side of zero. That is half a turn, 180°. Now ask: which number do I multiply by to make a **quarter** turn? If I do it twice, I must have half a turn, that is $-1$. So the number we look for has the square $-1$. We call it $i$.
+
+So $i$ is nothing mysterious: **multiplying by $i$ turns by 90°.** To have room for turning, the numbers need a plane, not only a line. That is all.
+
+![Multiplying by i is a quarter turn; doing it twice gives minus 1](fig:cv-turn)
+
+Now it is clear why engineers love them. An alternating voltage is an arrow that turns. A coil turns the phase by $+90°$ (times $j$), a capacitor by $-90°$ (divided by $j$).
 
 ## Forms of a complex number
 
@@ -4425,6 +5030,12 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $|z - a| = r$ is a circle of radius $r$ with centre at the point $a$.
 ```
 
+### Why $e^{i\theta} = \cos\theta + i\sin\theta$
+
+Let a point move so that its place is $z = e^{i\theta}$, with $\theta$ as time. Its velocity is the derivative: $\dfrac{dz}{d\theta} = i\,e^{i\theta} = i\,z$. So the velocity is always the place vector, **turned by 90°**. Something that always moves at right angles to its own radius, with speed 1, goes round the unit circle. It begins at $e^0 = 1$. After the time $\theta$ it has gone the arc $\theta$, so it stands at the angle $\theta$, and there the coordinates are $\cos\theta$ and $\sin\theta$.
+
+**From this comes the rule of multiplication:** $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}$. Multiply the lengths, **add the angles**. And $\dfrac1z$: one over the length, minus the angle.
+
 ```example Worked example 1: into polar form
 Write $z = 1 + i\sqrt3$ in polar form.
 :::given $x = 1$, $y = \sqrt3$
@@ -4436,7 +5047,7 @@ $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta 
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
-```example Worked example 2: where does $1/z$ go?
+```example Worked example 2: where does 1/z go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
@@ -4451,7 +5062,7 @@ $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r > 1$), and the reverse. A point in the first quadrant goes to the fourth, because the angle changes sign.
 ```
 
-```example Worked example 3: $z\bar z$ on a circle
+```example Worked example 3: zz̄ on a circle
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
@@ -4472,7 +5083,15 @@ $f(z) = |z|^2 = 4$
 - **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
 ```
 
-```example Worked example 4: square roots of $i$
+### Why there are exactly $n$ roots, spread evenly
+
+We look for $z$ with $z^n = w$. Raising to the power $n$ multiplies the angle by $n$. So the angle of $z$ must be $\phi/n$. But the angle $\phi$ of $w$ may just as well be called $\phi + 360°$: it is the same point. Then the root has the angle $\dfrac{\phi + 360°}n$, and that is a **different** point. Go on: each full turn of $w$ moves the root on by $\dfrac{360°}n$. After $n$ steps you are back at the first one.
+
+![The three cube roots of −8: same length, 120° apart](fig:cv-roots)
+
+The same idea explains why $\ln z$ and $i^i$ have many values: the angle has many names.
+
+```example Worked example 4: square roots of i
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
@@ -4483,7 +5102,7 @@ $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
-```example Worked example 5: cube roots of $-8$
+```example Worked example 5: cube roots of −8
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
@@ -4494,7 +5113,7 @@ $\pi/3$, $\pi$, $5\pi/3$
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
-```example Worked example 6: the value of $i^i$
+```example Worked example 6: i to the power i
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$
@@ -4542,6 +5161,36 @@ $\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
 
 **Answers:** 1. $\sqrt2$, $-3\pi/4$ 2. $i$ 3. $5\sqrt2$ 4. 16 5. $e^{-i\pi/4}$ and $e^{i3\pi/4}$ 6. $e^{i\pi/6}$, $e^{i5\pi/6}$, $e^{i3\pi/2} = -i$ 7. $i\pi$ 8. fourth quadrant, outside (modulus $\sqrt2$) 9. 4 10. $2i$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-complex-numbers') AND cs.slug = 'main'), 'cv-turn', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 240">
+<line x1="90.0" y1="125.0" x2="290.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><line x1="282.0" y1="125.0" x2="286.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="294.0,125.0 286.0,128.6 286.0,121.4" fill="currentColor"/><line x1="190.0" y1="225.0" x2="190.0" y2="25.0" stroke="currentColor" stroke-width="1.2"/><line x1="190.0" y1="33.0" x2="190.0" y2="29.0" stroke="currentColor" stroke-width="1.2"/><polygon points="190.0,21.0 193.6,29.0 186.4,29.0" fill="currentColor"/><text x="306.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text><text x="204.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="190.0" cy="125.0" r="76.0" stroke="#9aa0b0" fill="none" fill-opacity="1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="125.0" x2="258.0" y2="125.0" stroke="#2f6bff" stroke-width="3"/><polygon points="266.0,125.0 258.0,128.6 258.0,121.4" fill="#2f6bff"/>
+<line x1="190.0" y1="125.0" x2="190.0" y2="57.0" stroke="#e5484d" stroke-width="3"/><polygon points="190.0,49.0 193.6,57.0 186.4,57.0" fill="#e5484d"/>
+<line x1="190.0" y1="125.0" x2="122.0" y2="125.0" stroke="#1f9d55" stroke-width="3"/><polygon points="114.0,125.0 122.0,121.4 122.0,128.6" fill="#1f9d55"/>
+<polyline points="235.7,120.2 235.6,118.6 235.3,117.1 235.0,115.6 234.7,114.0 234.3,112.5 233.8,111.0 233.3,109.5 232.8,108.1 232.2,106.6 231.5,105.2 230.8,103.8 230.1,102.4 229.3,101.1 228.4,99.7 227.6,98.5 226.6,97.2 225.7,96.0 224.7,94.8 223.6,93.6 222.5,92.5 221.4,91.4 220.2,90.3 219.0,89.3 217.8,88.4 216.5,87.4 215.3,86.6 213.9,85.7 212.6,84.9 211.2,84.2 209.8,83.5 208.4,82.8 206.9,82.2 205.5,81.7 204.0,81.2 202.5,80.7 201.0,80.3 199.4,80.0 197.9,79.7 196.4,79.4 194.8,79.3" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="194.8,79.3 202.1,76.9 201.4,83.1" fill="#8e4ec6"/>
+<polyline points="185.2,79.3 183.6,79.4 182.1,79.7 180.6,80.0 179.0,80.3 177.5,80.7 176.0,81.2 174.5,81.7 173.1,82.2 171.6,82.8 170.2,83.5 168.8,84.2 167.4,84.9 166.1,85.7 164.7,86.6 163.5,87.4 162.2,88.4 161.0,89.3 159.8,90.3 158.6,91.4 157.5,92.5 156.4,93.6 155.3,94.8 154.3,96.0 153.4,97.2 152.4,98.5 151.6,99.7 150.7,101.1 149.9,102.4 149.2,103.8 148.5,105.2 147.8,106.6 147.2,108.1 146.7,109.5 146.2,111.0 145.7,112.5 145.3,114.0 145.0,115.6 144.7,117.1 144.4,118.6 144.3,120.2" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="144.3,120.2 141.9,112.9 148.1,113.6" fill="#8e4ec6"/>
+<text x="236.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">× i</text>
+<text x="144.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">× i</text>
+<text x="268.0" y="142.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<text x="204.0" y="46.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">i</text>
+<text x="110.0" y="142.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">−1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-complex-numbers') AND cs.slug = 'main'), 'cv-roots', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 240">
+<line x1="90.0" y1="125.0" x2="290.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><line x1="282.0" y1="125.0" x2="286.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="294.0,125.0 286.0,128.6 286.0,121.4" fill="currentColor"/><line x1="190.0" y1="225.0" x2="190.0" y2="25.0" stroke="currentColor" stroke-width="1.2"/><line x1="190.0" y1="33.0" x2="190.0" y2="29.0" stroke="currentColor" stroke-width="1.2"/><polygon points="190.0,21.0 193.6,29.0 186.4,29.0" fill="currentColor"/><text x="306.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text><text x="204.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="190.0" cy="125.0" r="76.0" stroke="#9aa0b0" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="125.0" x2="224.0" y2="66.1" stroke="#2f6bff" stroke-width="2.6"/><polygon points="228.0,59.2 227.1,67.9 220.9,64.3" fill="#2f6bff"/>
+<text x="239.0" y="40.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">60°</text>
+<line x1="190.0" y1="125.0" x2="122.0" y2="125.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="114.0,125.0 122.0,121.4 122.0,128.6" fill="#2f6bff"/>
+<text x="84.0" y="113.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">180°</text>
+<line x1="190.0" y1="125.0" x2="224.0" y2="183.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="228.0,190.8 220.9,185.7 227.1,182.1" fill="#2f6bff"/>
+<text x="239.0" y="209.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">300°</text>
+<polyline points="203.2,98.0 201.8,97.4 200.5,96.9 199.1,96.4 197.7,96.0 196.2,95.7 194.8,95.4 193.3,95.2 191.9,95.1 190.4,95.0 189.0,95.0 187.5,95.1 186.0,95.3 184.6,95.5 183.1,95.8 181.7,96.2 180.3,96.6 179.0,97.1 177.6,97.7 176.3,98.3 175.0,99.0 173.7,99.8 172.5,100.6 171.4,101.5 170.2,102.4 169.2,103.4 168.1,104.5 167.2,105.6 166.2,106.7 165.4,107.9 164.6,109.1 163.8,110.4 163.1,111.7 162.5,113.0 162.0,114.3 161.5,115.7 161.0,117.1 160.7,118.6 160.4,120.0 160.2,121.4 160.1,122.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="160.1,122.9 157.4,115.7 163.7,116.1" fill="#e5484d"/>
+<text x="150.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">120°</text>
+<text x="306.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all have</text>
+<text x="306.0" y="76.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length 2</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions'), 1, 'Analytic functions and the Cauchy-Riemann equations', 'A function of $z$ is **analytic** when it has a derivative at every point of a region, with the same value whichever way you approach the point. That one demand is strong: it gives the Cauchy-Riemann equations, and every theorem in the rest of this chapter rests on it. GATE asks "which of these is analytic?" almost every other year.
 
 ## Derivative and analytic functions
@@ -4561,7 +5210,23 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace''s equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
 ```
 
-```example Worked example 1: $z^2$ passes the test
+### Why the Cauchy-Riemann equations
+
+On a line you can come to a point only from the left or the right. In the plane you can come from every side. For a derivative, all must give the same answer. Test just two ways.
+
+**Come along $x$:** $\Delta z = \Delta x$. The quotient is $u_x + i\,v_x$.
+
+**Come along $y$:** $\Delta z = i\,\Delta y$. The quotient is $\dfrac{u_y + i\,v_y}{i} = v_y - i\,u_y$ (since $\frac1i = -i$).
+
+Both must be equal. Real part: $u_x = v_y$. Imaginary part: $v_x = -u_y$. **These are the CR equations.** They say no more than: "the slope is the same from both sides".
+
+![Two ways to come to a point must give the same slope](fig:cv-cr)
+
+**What does it mean as a picture?** Near a point, an analytic function multiplies every small step by the same complex number $f''(z)$: it turns and stretches all steps alike. $\bar z$ does not do this: it leaves a step along $x$ as it is and turns a step along $y$ over. So it has no derivative anywhere.
+
+**Why harmonic?** Differentiate the first equation by $x$: $u_{xx} = v_{yx}$. The second by $y$: $u_{yy} = -v_{xy}$. Add: 0. So each half of an analytic function is a possible electric potential in empty space.
+
+```example Worked example 1: z² passes the test
 Check the CR equations for $f(z) = z^2$.
 :::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
 :::find $u_x, v_y, u_y, v_x$
@@ -4572,7 +5237,7 @@ $u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
 :::remember **u_x = v_y, u_y = −v_x.**
 ```
 
-```example Worked example 2: $\bar z$ fails
+```example Worked example 2: z̄ fails
 Is $f(z) = \bar z$ analytic?
 :::given $\bar z = x - iy$, so $u = x$, $v = -y$
 :::find $u_x$ and $v_y$
@@ -4654,6 +5319,19 @@ Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
 
 **Answers:** 1. Yes, $f''(z) = e^z$ 2. No; only at $z = 0$ 3. No 4. $z = \pm 2i$ 5. $\dfrac{1}{z - 2}$ 6. $v = y^2 - x^2$ 7. $k = -3$ 8. $a = -b$, any $b$ (for example $a = -1$, $b = 1$) 9. No 10. True
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions') AND cs.slug = 'main'), 'cv-cr', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<circle cx="210.0" cy="100.0" r="5" fill="currentColor"/>
+<line x1="80.0" y1="100.0" x2="192.0" y2="100.0" stroke="#2f6bff" stroke-width="3"/><polygon points="200.0,100.0 192.0,103.6 192.0,96.4" fill="#2f6bff"/>
+<line x1="210.0" y1="184.0" x2="210.0" y2="120.0" stroke="#e5484d" stroke-width="3"/><polygon points="210.0,112.0 213.6,120.0 206.4,120.0" fill="#e5484d"/>
+<text x="224.0" y="86.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<text x="136.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">along x:</text>
+<text x="136.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">u<tspan dy="4" font-size="78%">x</tspan><tspan dy="-4"> + i v</tspan><tspan dy="4" font-size="78%">x</tspan></text>
+<text x="224.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">along y:</text>
+<text x="224.0" y="168.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">v<tspan dy="4" font-size="78%">y</tspan><tspan dy="-4"> − i u</tspan><tspan dy="4" font-size="78%">y</tspan></text>
+<text x="320.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">must be equal</text>
+<text x="320.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">= f′(z)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-cauchy-theorem'), 1, 'Contour integrals and Cauchy''s theorem', 'A contour integral adds up $f(z)\,dz$ along a path in the complex plane, in the same way as the line integrals of the last chapter. For an analytic function round a closed loop, the answer is simply zero. That fact, Cauchy''s theorem, is the reason the hard-looking GATE integrals usually take two lines.
 
 ## Integrating along a path
@@ -4682,7 +5360,7 @@ $\displaystyle\int_0^1 2t\,dt$
 :::remember **z = z(t), dz = z′dt.**
 ```
 
-```example Worked example 2: $x$ and $y$ in the integrand
+```example Worked example 2: x and y in the integrand
 Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1 + i$.
 :::given on the line $y = x$, so $z = x(1 + i)$, $dz = (1 + i)\,dx$, $0 \le x \le 1$
 :::find the integral in $x$
@@ -4713,6 +5391,29 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 - Only what lies **inside** the contour matters. A singular point outside it changes nothing.
 ```
 
+### Why the answer round a loop is zero
+
+Write the integral with real parts: $\oint(u\,dx - v\,dy) + i\oint(v\,dx + u\,dy)$. These are two ordinary line integrals, and for each you know Green''s theorem from the vector chapter:
+
+$$\oint(u\,dx - v\,dy) = \iint(-v_x - u_y)\,dA$$
+$$\oint(v\,dx + u\,dy) = \iint(u_x - v_y)\,dA$$
+
+By the CR equations both brackets are 0 at every point inside. So both integrals are 0. **Cauchy''s theorem is Green plus CR.**
+
+### Why $\dfrac1z$ is the exception
+
+Go round the circle $z = re^{it}$. Each small step is $dz = i\,re^{it}\,dt = i\,z\,dt$. So
+
+$$\frac{dz}z = i\,dt$$
+
+The integral of $dz/z$ just counts the angle that you have turned, times $i$. Once round: $2\pi i$. For $(z - a)^n$ with another $n$, each step has a factor $e^{i(n + 1)t}$: arrows that turn round and round and add up to nothing.
+
+### Why the size of the loop doesn''t matter
+
+Between a large loop and a small one round the same point the function is analytic. Go round the large one, cross over by a small bridge, go round the small one backwards, and return over the bridge. This is a closed path without a singular point inside, so it gives 0. The bridge is walked twice and cancels. So: large loop = small loop.
+
+![A loop can be shrunk to small circles round the singular points](fig:cv-shrink)
+
 ```example Worked example 4: an entire function
 Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::given $e^z + z^3$ is analytic everywhere
@@ -4732,7 +5433,7 @@ Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 
 :::remember **∮dz/(z − a) = 2πi inside, 0 outside.**
 ```
 
-```example Worked example 6: $\bar z$ round the unit circle
+```example Worked example 6: z̄ round the unit circle
 Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
 :::given on $|z| = 1$, $z\bar z = 1$, so $\bar z = \dfrac1z$
 :::find $\oint \dfrac{dz}{z}$
@@ -4778,6 +5479,24 @@ Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **c
 
 **Answers:** 1. $\tfrac{(2 + i)^2}{2} = \tfrac32 + 2i$ 2. $4 + 4i$ 3. 0 4. $2\pi i$ 5. 0 6. 0 7. $2\pi i$ 8. $-2\pi i$ 9. $\tfrac i2$ 10. $8\pi i$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-cauchy-theorem') AND cs.slug = 'main'), 'cv-shrink', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 210">
+<path d="M30 100 C 30 30 120 20 180 40 S 220 170 140 176 S 30 160 30 100" stroke="#2f6bff" stroke-width="2.6" fill="#2f6bff" fill-opacity="0.05" stroke-linejoin="round"/>
+<polygon points="112.0,27.0 123.0,22.1 123.0,31.9" fill="#2f6bff"/>
+<circle cx="90.0" cy="90.0" r="4" fill="#e5484d"/>
+<circle cx="150.0" cy="124.0" r="4" fill="#e5484d"/>
+<text x="90.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole</text>
+<text x="150.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole</text>
+<line x1="222.0" y1="105.0" x2="254.0" y2="105.0" stroke="currentColor" stroke-width="2.4"/><polygon points="262.0,105.0 254.0,108.6 254.0,101.4" fill="currentColor"/>
+<circle cx="310.0" cy="90.0" r="4" fill="#e5484d"/>
+<circle cx="310.0" cy="90.0" r="20.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<polygon points="308.0,70.0 318.0,65.5 318.0,74.5" fill="#2f6bff"/>
+<circle cx="370.0" cy="124.0" r="4" fill="#e5484d"/>
+<circle cx="370.0" cy="124.0" r="20.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4"/>
+<polygon points="368.0,104.0 378.0,99.5 378.0,108.5" fill="#2f6bff"/>
+<text x="110.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one large loop</text>
+<text x="340.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small circles, same result</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-integral-formula'), 1, 'Cauchy''s integral formula', 'Cauchy''s integral formula is the tool for the most common GATE question in this chapter: a closed contour integral with one factor $(z - a)$ in the bottom. If $a$ is inside the contour, the answer is $2\pi i$ times the rest of the function at $a$. If $a$ is outside, the answer is 0.
 
 ## The formula
@@ -4790,6 +5509,18 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - If two or more points are inside, split with partial fractions (or use residues, Lesson 5) and add.
 - $\dfrac{1}{2\pi i}\displaystyle\oint_C \frac{f(z)}{z - a}\,dz = f(a)$: the factor $\dfrac{1}{2\pi i}$ in front just removes the $2\pi i$.
 ```
+
+### Why the formula is true
+
+Shrink the loop to a tiny circle round $a$ (allowed, see the last lesson). On this tiny circle $f(z)$ is almost the same everywhere: it is $f(a)$. So take it out of the integral:
+
+$$\oint\frac{f(z)}{z - a}\,dz \approx f(a)\oint\frac{dz}{z - a} = f(a)\cdot2\pi i$$
+
+The smaller the circle, the more exact. And since the size doesn''t matter, it **is** exact.
+
+This is a remarkable thing: whoever knows an analytic function on the rim knows it everywhere inside.
+
+**The higher powers** come by differentiating both sides with respect to $a$. Each time the left side gets one more $(z - a)$ below and a factor 1, 2, 3 …, and the right side gets one more dash on $f$. That is where $\dfrac{f^{(n)}(a)}{n!}$ comes from.
 
 ```example Worked example 1: the simplest case
 Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
@@ -4912,6 +5643,10 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 :::remember **Write out the series and look.**
 ```
 
+### Why only one number of the series counts
+
+Write $f$ near $a$ as a series in powers of $(z - a)$, negative ones too. Integrate round $a$, one term at a time. In the last lesson you saw: every power gives 0, only $\dfrac{1}{z - a}$ gives $2\pi i$. So of the whole endless series one single number is left over: its coefficient $b_1$. This is what the word **residue** says: "what is left".
+
 ## Working out residues
 
 ```formula
@@ -4920,6 +5655,16 @@ $\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
 - **Pole of order $m$:** $\quad \text{Res}(f, a) = \dfrac{1}{(m - 1)!}\displaystyle\lim_{z \to a} \frac{d^{m - 1}}{dz^{m - 1}}\Big[(z - a)^m f(z)\Big]$.
 - **Residue theorem:** $\displaystyle\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of $f$ at the singular points **inside** $C$), $C$ counter-clockwise.
 ```
+
+### Why the recipes work
+
+**Simple pole.** $f = \dfrac{b_1}{z - a} + c_0 + c_1(z - a) + \dots$ Multiply by $(z - a)$: $b_1 + c_0(z - a) + \dots$ Now put $z = a$: only $b_1$ is left. That is the cover-up.
+
+**The rule $p/q''$.** Near $a$ the bottom is $q(z)\approx q''(a)(z - a)$, since $q(a) = 0$. So $\dfrac pq\approx\dfrac{p(a)}{q''(a)}\cdot\dfrac1{z - a}$.
+
+**Double pole.** Multiply by $(z - a)^2$: $b_2 + b_1(z - a) + c_0(z - a)^2 + \dots$ Now $b_1$ stands in front of $(z - a)$. One derivative brings it to the front: $b_1 + 2c_0(z - a) + \dots$ Then put $z = a$. For a pole of order $m$ you need $m - 1$ derivatives, and they leave a factor $(m - 1)!$ that must be divided out.
+
+**The residue theorem.** Shrink the loop to small circles, one round each pole inside. Each gives $2\pi i\times$ its residue. Add.
 
 ```example Worked example 2: simple poles by cover-up
 Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
@@ -4931,7 +5676,7 @@ Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
 :::remember **Simple pole: cover-up.**
 ```
 
-```example Worked example 3: the $p/q''$ rule
+```example Worked example 3: the p/q'' rule
 Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
 :::given $p = 1$, $q = z^2 + 4$, $q'' = 2z$
 :::find $\dfrac{p(2i)}{q''(2i)}$
@@ -5019,6 +5764,16 @@ Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-chapter-summary'), 1, 'Complex variables at a glance', '## The whole chapter on one page
 
+### The chain of ideas
+
+1. $i$ is a quarter turn. Multiply: lengths times, angles plus.
+2. The slope must be the same from every side: **CR equations**.
+3. Green + CR: an analytic function gives **0** round a loop.
+4. Only $1/(z - a)$ survives, because $dz/z$ counts the angle: $2\pi i$.
+5. So: shrink the loop to the poles and add what is left: **residues**.
+
+![The chapter as one map](fig:cv-map)
+
 ### Formulas
 
 ```formula
@@ -5060,7 +5815,31 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 Complex variables carried about 2 marks a paper in GATE EE from 2012 to 2021 (3 marks in 2013, 2018 and 2019), then 1 or 2 marks a paper from 2024 to 2026, with no question in 2022 or 2023. Contour integrals by residues or Cauchy''s formula make up more than half of all the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-chapter-summary') AND cs.slug = 'main'), 'cv-map', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 220">
+<rect x="10.0" y="12.0" width="130.0" height="44.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="75.0" y="25.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = quarter turn</text><text x="75.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">angles add</text>
+<line x1="142.0" y1="34.0" x2="154.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="162.0,34.0 154.0,37.6 154.0,30.4" fill="currentColor"/>
+<rect x="164.0" y="12.0" width="130.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="229.0" y="25.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same slope from</text><text x="229.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all sides: CR</text>
+<line x1="296.0" y1="34.0" x2="308.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="316.0,34.0 308.0,37.6 308.0,30.4" fill="currentColor"/>
+<rect x="318.0" y="12.0" width="124.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="380.0" y="25.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">loop gives 0</text><text x="380.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(Green + CR)</text>
+<line x1="380.0" y1="57.0" x2="380.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><polygon points="380.0,82.0 376.4,74.0 383.6,74.0" fill="currentColor"/>
+<rect x="250.0" y="84.0" width="192.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="346.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only 1/(z − a) survives:</text><text x="346.0" y="114.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2πi</text>
+<line x1="248.0" y1="106.0" x2="232.0" y2="106.0" stroke="currentColor" stroke-width="1.8"/><polygon points="224.0,106.0 232.0,102.4 232.0,109.6" fill="currentColor"/>
+<rect x="30.0" y="84.0" width="192.0" height="44.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="126.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shrink the loop</text><text x="126.0" y="114.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">to the poles inside</text>
+<line x1="126.0" y1="129.0" x2="126.0" y2="146.0" stroke="currentColor" stroke-width="1.8"/><polygon points="126.0,154.0 122.4,146.0 129.6,146.0" fill="currentColor"/>
+<rect x="30.0" y="156.0" width="412.0" height="40.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="236.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">answer = 2πi × sum of the residues inside</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics'), 1, 'What a differential equation is', 'A differential equation connects an unknown function with its derivatives. Before solving one, GATE often asks you only to **name** it: its order, whether it is linear, whether it is an ordinary or a partial equation. This lesson does that, then solves the two easiest kinds: direct integration and separable equations.
+
+## The idea: you know the change, find the thing
+
+Hot tea stands on a table. You don''t know a formula for its temperature. But you know how it **changes**: the hotter it is, the faster it cools. This sentence, "how fast it changes depends on how much there is", is a differential equation. Solving it means: from the rule of change, find the whole story from start to end.
+
+Nearly all of electrical engineering speaks this way. A capacitor: $i = C\,\dfrac{dv}{dt}$. A coil: $v = L\,\dfrac{di}{dt}$. A machine shaft: torque = $J\,\dfrac{d\omega}{dt}$.
+
+![The equation gives a small slope at every point; a solution follows the slopes from its starting point](fig:de-slope)
+
+**Why are there constants in the answer?** The rule tells only the change. It doesn''t tell where you began. Tea at 90° and tea at 60° obey the same rule. So a first-order equation needs one starting value. A second-order one tells the change of the change, so it needs two: where you are, and how fast you move.
 
 ## Words you must know
 
@@ -5109,6 +5888,10 @@ Which of these are linear? (a) $t\,y'' + y = \sin t$ (b) $y\,y'' = 1$ (c) $y'' +
 - **When the integral has no neat answer**, find the number with a numerical rule such as Simpson''s rule:
   $\displaystyle\int_a^b f \approx \frac{h}{3}\big[f_0 + 4f_1 + f_2\big]$ with $h = \dfrac{b - a}{2}$.
 ```
+
+### Why may we "separate" the letters?
+
+$\dfrac{dy}{dx} = f(x)\,g(y)$ says: for a small step $dx$, $y$ grows by $dy = f(x)\,g(y)\,dx$. Divide by $g(y)$: $\dfrac{dy}{g(y)} = f(x)\,dx$. Now the left side knows only $y$, the right side only $x$. This holds for every small step, so the sums of all steps are equal too. And a sum of small steps is an integral. That is all.
 
 ```example Worked example 3: direct integration
 Solve $\dfrac{dy}{dx} = e^{-2x}$.
@@ -5190,6 +5973,50 @@ $\dfrac{0.5}{3}\big[1 + 4(0.7788) + 0.3679\big] = \dfrac{4.4831}{6}$
 
 **Answers:** 1. order 3, degree 1 2. Yes 3. No 4. $y = \tfrac12\sin 2x + C$ 5. $y = x^3 + 1$ 6. $y = 5e^{-2x}$ 7. $y^2 = x^2 + 1$ 8. $y = x$ 9. 4 10. PDE, order 2
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics') AND cs.slug = 'main'), 'de-slope', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 245">
+<line x1="50.0" y1="195.0" x2="383.0" y2="195.0" stroke="currentColor" stroke-width="1.3"/><polygon points="390.0,195.0 383.0,198.2 383.0,191.8" fill="currentColor"/><line x1="50.0" y1="195.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,15.0 53.1,22.0 46.9,22.0" fill="currentColor"/><text x="396.0" y="195.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="58.0" y="17.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="76.8" y1="152.9" x2="96.8" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="78.8" y1="112.7" x2="94.8" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="80.4" y1="73.8" x2="93.2" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="81.6" y1="35.7" x2="92.0" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="113.6" y1="152.9" x2="133.6" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="115.6" y1="112.7" x2="131.6" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="117.2" y1="73.8" x2="130.0" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="118.4" y1="35.7" x2="128.8" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="150.4" y1="152.9" x2="170.4" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="152.4" y1="112.7" x2="168.4" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="154.0" y1="73.8" x2="166.8" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="155.2" y1="35.7" x2="165.6" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="187.2" y1="152.9" x2="207.2" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="189.2" y1="112.7" x2="205.2" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="190.8" y1="73.8" x2="203.6" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="192.0" y1="35.7" x2="202.4" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="224.0" y1="152.9" x2="244.0" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="226.0" y1="112.7" x2="242.0" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="227.6" y1="73.8" x2="240.4" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="228.8" y1="35.7" x2="239.2" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="260.8" y1="152.9" x2="280.8" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="262.8" y1="112.7" x2="278.8" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="264.4" y1="73.8" x2="277.2" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="265.6" y1="35.7" x2="276.0" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="297.6" y1="152.9" x2="317.6" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="299.6" y1="112.7" x2="315.6" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="301.2" y1="73.8" x2="314.0" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="302.4" y1="35.7" x2="312.8" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="334.4" y1="152.9" x2="354.4" y2="162.3" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="336.4" y1="112.7" x2="352.4" y2="127.7" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="338.0" y1="73.8" x2="350.8" y2="91.8" stroke="#8a90a6" stroke-width="1.5"/>
+<line x1="339.2" y1="35.7" x2="349.6" y2="55.1" stroke="#8a90a6" stroke-width="1.5"/>
+<polyline points="50.0,29.2 54.0,37.3 58.0,45.0 62.0,52.3 66.0,59.3 70.0,65.9 74.0,72.2 78.0,78.2 82.0,83.9 86.0,89.3 90.0,94.5 94.0,99.4 98.0,104.0 102.0,108.5 106.0,112.7 110.0,116.7 114.0,120.5 118.0,124.2 122.0,127.6 126.0,130.9 130.0,134.0 134.0,137.0 138.0,139.8 142.0,142.5 146.0,145.1 150.0,147.5 154.0,149.8 158.0,152.0 162.0,154.1 166.0,156.1 170.0,158.0 174.0,159.8 178.0,161.5 182.0,163.2 186.0,164.7 190.0,166.2 194.0,167.6 198.0,168.9 202.0,170.2 206.0,171.4 210.0,172.6 214.0,173.7 218.0,174.7 222.0,175.7 226.0,176.6 230.0,177.5 234.0,178.4 238.0,179.2 242.0,180.0 246.0,180.7 250.0,181.4 254.0,182.1 258.0,182.7 262.0,183.3 266.0,183.9 270.0,184.4 274.0,184.9 278.0,185.4 282.0,185.9 286.0,186.3 290.0,186.7 294.0,187.2 298.0,187.5 302.0,187.9 306.0,188.2 310.0,188.6 314.0,188.9 318.0,189.2 322.0,189.5 326.0,189.7 330.0,190.0 334.0,190.2 338.0,190.5 342.0,190.7 346.0,190.9 350.0,191.1 354.0,191.3 358.0,191.5 362.0,191.6 366.0,191.8 370.0,192.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="50.0" cy="29.2" r="4.5" fill="#e5484d"/>
+<polyline points="50.0,101.5 54.0,106.1 58.0,110.4 62.0,114.5 66.0,118.4 70.0,122.2 74.0,125.7 78.0,129.1 82.0,132.3 86.0,135.4 90.0,138.3 94.0,141.1 98.0,143.7 102.0,146.2 106.0,148.6 110.0,150.8 114.0,153.0 118.0,155.0 122.0,157.0 126.0,158.8 130.0,160.6 134.0,162.3 138.0,163.9 142.0,165.4 146.0,166.8 150.0,168.2 154.0,169.5 158.0,170.8 162.0,171.9 166.0,173.1 170.0,174.1 174.0,175.2 178.0,176.1 182.0,177.0 186.0,177.9 190.0,178.8 194.0,179.5 198.0,180.3 202.0,181.0 206.0,181.7 210.0,182.3 214.0,183.0 218.0,183.6 222.0,184.1 226.0,184.6 230.0,185.1 234.0,185.6 238.0,186.1 242.0,186.5 246.0,186.9 250.0,187.3 254.0,187.7 258.0,188.1 262.0,188.4 266.0,188.7 270.0,189.0 274.0,189.3 278.0,189.6 282.0,189.9 286.0,190.1 290.0,190.3 294.0,190.6 298.0,190.8 302.0,191.0 306.0,191.2 310.0,191.4 314.0,191.6 318.0,191.7 322.0,191.9 326.0,192.0 330.0,192.2 334.0,192.3 338.0,192.4 342.0,192.6 346.0,192.7 350.0,192.8 354.0,192.9 358.0,193.0 362.0,193.1 366.0,193.2 370.0,193.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="50.0" cy="101.5" r="4.5" fill="#2f6bff"/>
+<text x="42.0" y="29.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">start</text>
+<text x="42.0" y="101.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">start</text>
+<text x="215.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">rule: slope = −y</text>
+<text x="215.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">other start, other curve</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-first-order-linear'), 1, 'Linear first-order equations', 'A first-order linear equation can always be solved by one trick: multiply by the **integrating factor**, and the left side becomes the derivative of a product. GATE uses this for decaying currents and voltages, and for "find $y$ at this point" questions.
 
 ## The integrating factor
@@ -5205,6 +6032,25 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Growth and decay:** $\dfrac{dy}{dt} = ky$ gives $y(t) = y(t_0)\,e^{k(t - t_0)}$. It works backwards in time too.
 - **Constant input:** $\dfrac{dy}{dt} + ay = b$ gives $y = \dfrac{b}{a} + \left(y(0) - \dfrac{b}{a}\right)e^{-at}$.
 ```
+
+### Why the integrating factor works
+
+Look at the product rule: $\dfrac{d}{dx}(uy) = u\dfrac{dy}{dx} + u''y$. The left side of our equation, $\dfrac{dy}{dx} + Py$, is almost of this form. It only lacks a factor $u$. So multiply the equation by an unknown $u$:
+
+$$u\frac{dy}{dx} + uPy = uQ$$
+
+For the left side to be exactly $\dfrac{d}{dx}(uy)$ we need $u'' = uP$. That is a separable equation for $u$: $\dfrac{du}u = P\,dx$, so $\ln u = \int P\,dx$ and $u = e^{\int P\,dx}$. **This is where the strange factor comes from: it is chosen so that the left side closes up into one derivative.** Then integrate both sides.
+
+### Why the answer to a constant input looks like this
+
+$\dfrac{dy}{dt} + ay = b$. After a long time nothing changes any more: $\dfrac{dy}{dt} = 0$, so $y = \dfrac ba$. This is the **final value**. How does the distance $z = y - \dfrac ba$ from it behave? Put in: $\dfrac{dz}{dt} = -az$. So the distance dies away as $e^{-at}$. In words:
+
+```remember
+$$y = \text{final} + (\text{start} - \text{final})\,e^{-t/\tau}, \qquad \tau = \frac1a$$
+This is the formula of every RC and RL circuit.
+```
+
+![Start, final value, and an exponential between them](fig:de-first)
 
 ```example Worked example 1: constant input
 Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
@@ -5257,6 +6103,10 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 - Any smaller interval that still contains $x_0$ also works; an interval that crosses a break point does not.
 ```
 
+### Why a break point stops the solution
+
+$P$ says how strongly $y$ pulls on its own change. Where $P$ becomes infinite, the slope may become infinite, and the solution can run off to infinity there. Behind this wall the starting value has no more say: you could continue there with any constant. So the promise "exactly one solution" holds only up to the first wall on each side of the starting point.
+
 ```example Worked example 5: the interval for a unique solution
 On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?
 :::given divide by $x^2 - 4$: $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$
@@ -5294,6 +6144,20 @@ On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to hav
 
 **Answers:** 1. $2e^{-3x}$ 2. $2 - 2e^{-x}$ 3. $xe^{x}$ 4. $y = x + \tfrac2x$ 5. $x - 1 + e^{-x}$ 6. $4e \approx 10.87$ 7. $20e^{-0.5} \approx 12.13$ 8. $x^2$ 9. $y = \tfrac{x^2}{4} - \tfrac{1}{4x^2}$ 10. $t < 3$, that is $(-\infty, 3)$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-first-order-linear') AND cs.slug = 'main'), 'de-first', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 210">
+<line x1="60.0" y1="175.0" x2="373.0" y2="175.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,175.0 373.0,178.2 373.0,171.8" fill="currentColor"/><line x1="60.0" y1="175.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,15.0 63.1,22.0 56.9,22.0" fill="currentColor"/><text x="386.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text><text x="68.0" y="17.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="60.0" y1="45.0" x2="370.0" y2="45.0" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="5 4"/>
+<polyline points="60.0,149.0 63.9,142.7 67.8,136.8 71.6,131.2 75.5,126.0 79.4,121.1 83.2,116.5 87.1,112.1 91.0,108.1 94.9,104.3 98.8,100.7 102.6,97.3 106.5,94.1 110.4,91.1 114.2,88.4 118.1,85.7 122.0,83.3 125.9,80.9 129.8,78.8 133.6,76.7 137.5,74.8 141.4,73.0 145.2,71.3 149.1,69.7 153.0,68.2 156.9,66.8 160.8,65.5 164.6,64.2 168.5,63.1 172.4,62.0 176.2,60.9 180.1,60.0 184.0,59.1 187.9,58.2 191.8,57.4 195.6,56.7 199.5,56.0 203.4,55.3 207.2,54.7 211.1,54.1 215.0,53.5 218.9,53.0 222.8,52.5 226.6,52.1 230.5,51.6 234.4,51.2 238.2,50.9 242.1,50.5 246.0,50.2 249.9,49.9 253.8,49.6 257.6,49.3 261.5,49.0 265.4,48.8 269.2,48.6 273.1,48.3 277.0,48.1 280.9,48.0 284.8,47.8 288.6,47.6 292.5,47.4 296.4,47.3 300.2,47.2 304.1,47.0 308.0,46.9 311.9,46.8 315.8,46.7 319.6,46.6 323.5,46.5 327.4,46.4 331.2,46.3 335.1,46.2 339.0,46.2 342.9,46.1 346.8,46.0 350.6,46.0 354.5,45.9 358.4,45.8 362.2,45.8 366.1,45.7 370.0,45.7" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60.0" cy="149.0" r="4.5" fill="#e5484d"/>
+<text x="50.0" y="149.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">start</text>
+<text x="50.0" y="45.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">final</text>
+<line x1="122.0" y1="175.0" x2="122.0" y2="83.3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="122.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<line x1="122.0" y1="64.1" x2="122.0" y2="77.3" stroke="currentColor" stroke-width="1.2"/><polygon points="122.0,83.3 119.3,77.3 124.7,77.3" fill="currentColor"/><line x1="122.0" y1="64.1" x2="122.0" y2="51.0" stroke="currentColor" stroke-width="1.2"/><polygon points="122.0,45.0 124.7,51.0 119.3,51.0" fill="currentColor"/>
+<text x="114.0" y="60.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">37 % left</text>
+<text x="283.2" y="68.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">after 5τ: done</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-constant-coefficients'), 1, 'Linear equations with constant coefficients', 'Most GATE differential equations look like $y'''' + by'' + cy = 0$ with two starting values. They are solved by turning the equation into an ordinary quadratic, the **auxiliary equation**. Its roots tell you the shape of the answer at once.
 
 ## The auxiliary equation
@@ -5303,6 +6167,24 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Auxiliary (characteristic) equation:** put $y = e^{mx}$ to get $a m^2 + b m + c = 0$.
 - The general solution has two arbitrary constants $C_1, C_2$; two conditions fix them.
 ```
+
+### Why we try $e^{mx}$
+
+We look for a function that, added to its own first and second derivative (with some numbers), gives zero **for all** $x$. So the function and its derivatives must have the same shape, or they could not cancel. Which function keeps its shape when it is differentiated? The exponential: $(e^{mx})'' = me^{mx}$. Put it in:
+
+$$(am^2 + bm + c)\,e^{mx} = 0$$
+
+$e^{mx}$ is never zero, so the bracket must be. **The differential equation has become a quadratic.**
+
+**Why may we add two solutions?** The equation is linear and its right side is 0. If $y_1$ gives 0 and $y_2$ gives 0, then $C_1y_1 + C_2y_2$ gives $0 + 0$.
+
+**Why the extra $x$ for a double root?** One root gives only one function, but we need two constants. Imagine the two roots are not quite equal: $m$ and $m + h$. Then $\dfrac{e^{(m + h)x} - e^{mx}}{h}$ is also a solution. Let $h\to0$. This is the derivative of $e^{mx}$ with respect to $m$: $\;xe^{mx}$. So this is the second function.
+
+**Why cos and sin for complex roots?** By Euler, $e^{(\alpha\pm i\beta)x} = e^{\alpha x}(\cos\beta x\pm i\sin\beta x)$. Half the sum of the two is $e^{\alpha x}\cos\beta x$, half their difference over $i$ is $e^{\alpha x}\sin\beta x$. Both are real, and both are solutions.
+
+![Three kinds of roots, three kinds of movement](fig:de-roots)
+
+A door with a closer shows all three. Strong oil brake: it creeps shut (two real roots). Weak brake: it swings to and fro (complex roots). Just right: it shuts as fast as possible without swinging (double root). In a circuit this is **overdamped, underdamped, critically damped**.
 
 | Roots of $am^2 + bm + c = 0$ | General solution |
 |---|---|
@@ -5416,6 +6298,30 @@ Find the general solution of $y'''''' - y'' = 0$.
 
 **Answers:** 1. $e^{2x} - e^{x}$ 2. $3e^{-2x} - 2e^{-3x}$ 3. $xe^{3x}$ 4. $2(1 + x)e^{-x}$ 5. $\sin 3x$ 6. $e^{-x}(\cos x + \sin x)$ 7. $e^{-x/2}\big(C_1\cos\tfrac{\sqrt3}{2}x + C_2\sin\tfrac{\sqrt3}{2}x\big)$ 8. $(C_1 + C_2x + C_3x^2)e^{x}$ 9. $3e^{-2}$ 10. $e^2$
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-constant-coefficients') AND cs.slug = 'main'), 'de-roots', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 210">
+<line x1="20.0" y1="105.0" x2="142.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="105.0" x2="140.0" y2="105.0" stroke="currentColor" stroke-width="1.8"/><polygon points="148.0,105.0 140.0,108.6 140.0,101.4" fill="currentColor"/>
+<line x1="20.0" y1="160.0" x2="20.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="20.0" y1="30.0" x2="20.0" y2="26.0" stroke="currentColor" stroke-width="1.8"/><polygon points="20.0,18.0 23.6,26.0 16.4,26.0" fill="currentColor"/>
+<polyline points="20.0,35.0 21.5,35.2 22.9,35.9 24.4,36.9 25.9,38.1 27.4,39.6 28.8,41.1 30.3,42.8 31.8,44.5 33.3,46.3 34.7,48.1 36.2,49.9 37.7,51.7 39.1,53.5 40.6,55.3 42.1,57.0 43.6,58.7 45.0,60.4 46.5,62.0 48.0,63.5 49.5,65.1 50.9,66.5 52.4,67.9 53.9,69.3 55.3,70.6 56.8,71.9 58.3,73.2 59.8,74.4 61.2,75.5 62.7,76.6 64.2,77.7 65.6,78.7 67.1,79.7 68.6,80.7 70.1,81.6 71.5,82.5 73.0,83.3 74.5,84.2 76.0,84.9 77.4,85.7 78.9,86.4 80.4,87.1 81.8,87.8 83.3,88.5 84.8,89.1 86.3,89.7 87.7,90.3 89.2,90.8 90.7,91.4 92.2,91.9 93.6,92.4 95.1,92.9 96.6,93.3 98.0,93.8 99.5,94.2 101.0,94.6 102.5,95.0 103.9,95.4 105.4,95.8 106.9,96.1 108.4,96.4 109.8,96.8 111.3,97.1 112.8,97.4 114.2,97.7 115.7,98.0 117.2,98.2 118.7,98.5 120.1,98.7 121.6,99.0 123.1,99.2 124.5,99.4 126.0,99.6 127.5,99.8 129.0,100.0 130.4,100.2 131.9,100.4 133.4,100.6 134.9,100.7 136.3,100.9 137.8,101.1" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="82.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">two real roots</text>
+<text x="82.0" y="197.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">creeps</text>
+<line x1="166.0" y1="105.0" x2="288.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="282.0" y1="105.0" x2="286.0" y2="105.0" stroke="currentColor" stroke-width="1.8"/><polygon points="294.0,105.0 286.0,108.6 286.0,101.4" fill="currentColor"/>
+<line x1="166.0" y1="160.0" x2="166.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="166.0" y1="30.0" x2="166.0" y2="26.0" stroke="currentColor" stroke-width="1.8"/><polygon points="166.0,18.0 169.6,26.0 162.4,26.0" fill="currentColor"/>
+<polyline points="166.0,35.0 167.5,35.3 168.9,36.2 170.4,37.6 171.9,39.4 173.4,41.4 174.8,43.6 176.3,46.0 177.8,48.5 179.3,51.1 180.7,53.7 182.2,56.3 183.7,58.8 185.1,61.4 186.6,63.8 188.1,66.2 189.6,68.5 191.0,70.7 192.5,72.9 194.0,74.9 195.4,76.9 196.9,78.7 198.4,80.5 199.9,82.1 201.3,83.7 202.8,85.2 204.3,86.5 205.8,87.8 207.2,89.1 208.7,90.2 210.2,91.3 211.6,92.3 213.1,93.2 214.6,94.1 216.1,94.9 217.5,95.7 219.0,96.4 220.5,97.0 222.0,97.7 223.4,98.2 224.9,98.7 226.4,99.2 227.8,99.7 229.3,100.1 230.8,100.5 232.3,100.8 233.7,101.2 235.2,101.5 236.7,101.8 238.2,102.0 239.6,102.3 241.1,102.5 242.6,102.7 244.0,102.9 245.5,103.0 247.0,103.2 248.5,103.4 249.9,103.5 251.4,103.6 252.9,103.7 254.4,103.8 255.8,103.9 257.3,104.0 258.8,104.1 260.2,104.2 261.7,104.2 263.2,104.3 264.7,104.4 266.1,104.4 267.6,104.5 269.1,104.5 270.5,104.6 272.0,104.6 273.5,104.6 275.0,104.7 276.4,104.7 277.9,104.7 279.4,104.7 280.9,104.8 282.3,104.8 283.8,104.8" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="228.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">double root</text>
+<text x="228.0" y="197.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">just right</text>
+<line x1="312.0" y1="105.0" x2="434.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="428.0" y1="105.0" x2="432.0" y2="105.0" stroke="currentColor" stroke-width="1.8"/><polygon points="440.0,105.0 432.0,108.6 432.0,101.4" fill="currentColor"/>
+<line x1="312.0" y1="160.0" x2="312.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="312.0" y1="30.0" x2="312.0" y2="26.0" stroke="currentColor" stroke-width="1.8"/><polygon points="312.0,18.0 315.6,26.0 308.4,26.0" fill="currentColor"/>
+<polyline points="312.0,35.0 313.5,36.2 314.9,39.6 316.4,45.1 317.9,52.4 319.4,61.1 320.8,70.9 322.3,81.3 323.8,91.9 325.3,102.5 326.7,112.5 328.2,121.8 329.7,130.1 331.1,137.0 332.6,142.5 334.1,146.3 335.6,148.6 337.0,149.3 338.5,148.4 340.0,146.0 341.4,142.4 342.9,137.7 344.4,132.1 345.9,125.9 347.3,119.3 348.8,112.5 350.3,105.9 351.8,99.6 353.2,93.7 354.7,88.6 356.2,84.3 357.6,81.0 359.1,78.6 360.6,77.3 362.1,77.0 363.5,77.7 365.0,79.3 366.5,81.6 368.0,84.7 369.4,88.3 370.9,92.2 372.4,96.4 373.8,100.7 375.3,104.9 376.8,108.9 378.3,112.5 379.7,115.7 381.2,118.3 382.7,120.4 384.2,121.8 385.6,122.6 387.1,122.7 388.6,122.2 390.0,121.1 391.5,119.6 393.0,117.6 394.5,115.3 395.9,112.8 397.4,110.1 398.9,107.4 400.4,104.8 401.8,102.3 403.3,100.0 404.8,98.0 406.2,96.4 407.7,95.2 409.2,94.3 410.7,93.9 412.1,93.8 413.6,94.2 415.1,94.9 416.5,95.9 418.0,97.2 419.5,98.6 421.0,100.3 422.4,101.9 423.9,103.7 425.4,105.3 426.9,106.9 428.3,108.3 429.8,109.5" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="374.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">complex roots</text>
+<text x="374.0" y="197.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">swings</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-particular-integrals'), 1, 'Non-homogeneous equations and the particular integral', 'When the right side is not zero, the answer has two parts: the **complementary function** (the answer to the zero-right-side equation, from the last lesson) and one **particular integral** that produces the right side. This lesson shows how to guess that particular integral, and what an impulse on the right side does.
 
 ## Complete solution = CF + PI
@@ -5426,6 +6332,18 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - $y_p$, a **particular integral (PI)**, is any one function that gives $R(x)$. It has no constants.
 - Use the starting values only **after** adding $y_c$ and $y_p$.
 ```
+
+### Why CF + PI
+
+Push a child on a swing, always with the same rhythm. In the end the swing moves in **your** rhythm: that is the PI, the answer that is forced by the right side. But at the start there was some movement of its own from before: that is the CF. It dies away with friction.
+
+In letters: let $y_p$ give $R$. Let $y$ be any other solution that also gives $R$. Then the difference $y - y_p$ gives $R - R = 0$, so it solves the equation with zero on the right: it is a CF. So **every** solution is $y_p$ plus some CF.
+
+**Why do we guess the PI in the shape of $R$?** For the same reason as before: derivatives of $e^{ax}$ are $e^{ax}$, of polynomials are polynomials, of sine are sine and cosine. The shape stays, only the numbers in front must be found. For $e^{ax}$: put in $Ae^{ax}$ and get $A\,f(a)\,e^{ax} = e^{ax}$, so $A = \dfrac1{f(a)}$.
+
+**And when $f(a) = 0$?** Then you push the swing in its own rhythm. Each push adds up and the swing goes higher and higher: **resonance**. The factor $x$ is this growth.
+
+![Forced answer plus own movement](fig:de-cfpi)
 
 | Right side $R(x)$ | Try for $y_p$ |
 |---|---|
@@ -5518,6 +6436,12 @@ $\int \cos x\sec x\,dx = x$.
 - A step input $u(t)$ makes no jump in $y$ or $y''$; only $y''''$ jumps.
 ```
 
+### Why $y''$ jumps and $y$ does not
+
+Think of a ball ($y$ is its place, $y''$ its speed). An impulse is a hit with a hammer: very strong, very short. The ball is still at the same place just after the hit, but its **speed** has changed at once.
+
+In letters: integrate the equation over a tiny time around 0. The impulse gives 1. $\int y''''dt$ is the jump of $y''$. The terms with $y''$ and $y$ give nothing, because they are finite and the time is tiny. So the jump of $y''$ is 1. In a circuit: an impulse of voltage changes the current in a coil at once.
+
 ```example Worked example 7: the jump made by an impulse
 $y'''' + 3y'' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y''(0^-) = 0$. Find $y(0^+)$ and $y''(0^+)$.
 :::given integrate both sides from $0^-$ to $0^+$: only $y''''$ and $\delta$ give anything
@@ -5555,6 +6479,20 @@ $y'''' + 3y'' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y''(0^-) = 0$. Find $y(0^
 
 **Answers:** 1. 3 2. $\tfrac14 e^{x}$ 3. $xe^{2x}$ 4. $\tfrac15\cos 2x$ 5. $x^2 - 2$ 6. $\cosh x - 1$ 7. $2 - 2\cos 2x$ 8. $-\cos x\,\ln|\sec x + \tan x|$ 9. 0 10. 3
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-particular-integrals') AND cs.slug = 'main'), 'de-cfpi', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 230">
+<line x1="40.0" y1="40.0" x2="390.0" y2="40.0" stroke="#9aa0b0" stroke-width="1"/>
+<polyline points="40.0,40.0 42.2,37.2 44.3,34.5 46.5,32.0 48.6,29.5 50.8,27.3 53.0,25.4 55.1,23.8 57.3,22.5 59.4,21.5 61.6,21.0 63.8,20.8 65.9,21.0 68.1,21.7 70.2,22.7 72.4,24.0 74.6,25.7 76.7,27.7 78.9,30.0 81.0,32.4 83.2,35.0 85.4,37.7 87.5,40.5 89.7,43.3 91.8,45.9 94.0,48.5 96.2,50.9 98.3,53.0 100.5,54.9 102.6,56.5 104.8,57.7 107.0,58.6 109.1,59.1 111.3,59.2 113.4,58.9 115.6,58.2 117.8,57.1 119.9,55.7 122.1,53.9 124.2,51.9 126.4,49.6 128.6,47.1 130.7,44.5 132.9,41.7 135.0,39.0 137.2,36.2 139.4,33.6 141.5,31.1 143.7,28.7 145.8,26.6 148.0,24.8 150.2,23.2 152.3,22.1 154.5,21.3 156.6,20.9 158.8,20.8 161.0,21.2 163.1,22.0 165.3,23.1 167.4,24.6 169.6,26.4 171.8,28.5 173.9,30.8 176.1,33.4 178.2,36.0 180.4,38.8 182.6,41.5 184.7,44.3 186.9,46.9 189.0,49.4 191.2,51.7 193.4,53.8 195.5,55.5 197.7,57.0 199.8,58.1 202.0,58.8 204.2,59.2 206.3,59.1 208.5,58.7 210.6,57.8 212.8,56.6 215.0,55.1 217.1,53.2 219.3,51.1 221.4,48.7 223.6,46.2 225.8,43.5 227.9,40.7 230.1,38.0 232.2,35.3 234.4,32.6 236.6,30.2 238.7,27.9 240.9,25.9 243.0,24.2 245.2,22.8 247.4,21.7 249.5,21.1 251.7,20.8 253.8,20.9 256.0,21.5 258.2,22.4 260.3,23.6 262.5,25.3 264.6,27.2 266.8,29.4 269.0,31.8 271.1,34.3 273.3,37.0 275.4,39.8 277.6,42.5 279.8,45.2 281.9,47.8 284.1,50.3 286.2,52.5 288.4,54.5 290.6,56.1 292.7,57.4 294.9,58.4 297.0,59.0 299.2,59.2 301.4,59.0 303.5,58.4 305.7,57.4 307.8,56.1 310.0,54.4 312.2,52.5 314.3,50.2 316.5,47.8 318.6,45.2 320.8,42.5 323.0,39.7 325.1,37.0 327.3,34.3 329.4,31.7 331.6,29.3 333.8,27.1 335.9,25.2 338.1,23.6 340.2,22.3 342.4,21.4 344.6,20.9 346.7,20.8 348.9,21.1 351.0,21.7 353.2,22.8 355.4,24.2 357.5,25.9 359.7,27.9 361.8,30.2 364.0,32.7 366.2,35.3 368.3,38.0 370.5,40.8 372.6,43.5 374.8,46.2 377.0,48.7 379.1,51.1 381.3,53.2 383.4,55.1 385.6,56.6" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="40.0" y1="105.0" x2="390.0" y2="105.0" stroke="#9aa0b0" stroke-width="1"/>
+<polyline points="40.0,81.0 42.2,82.8 44.3,86.0 46.5,90.3 48.6,95.4 50.8,100.7 53.0,105.9 55.1,110.7 57.3,114.6 59.4,117.6 61.6,119.5 63.8,120.1 65.9,119.7 68.1,118.2 70.2,115.9 72.4,113.0 74.6,109.8 76.7,106.5 78.9,103.3 81.0,100.5 83.2,98.2 85.4,96.6 87.5,95.7 89.7,95.6 91.8,96.1 94.0,97.2 96.2,98.8 98.3,100.7 100.5,102.8 102.6,104.8 104.8,106.7 107.0,108.4 109.1,109.6 111.3,110.5 113.4,110.9 115.6,110.8 117.8,110.3 119.9,109.5 122.1,108.5 124.2,107.2 126.4,105.9 128.6,104.7 130.7,103.5 132.9,102.6 135.0,101.9 137.2,101.5 139.4,101.3 141.5,101.5 143.7,101.8 145.8,102.4 148.0,103.1 150.2,103.9 152.3,104.7 154.5,105.5 156.6,106.2 158.8,106.7 161.0,107.1 163.1,107.3 165.3,107.3 167.4,107.1 169.6,106.9 171.8,106.5 173.9,106.0 176.1,105.5 178.2,105.0 180.4,104.5 182.6,104.1 184.7,103.8 186.9,103.7 189.0,103.6 191.2,103.6 193.4,103.7 195.5,103.9 197.7,104.2 199.8,104.5 202.0,104.8 204.2,105.1 206.3,105.4 208.5,105.6 210.6,105.8 212.8,105.9 215.0,105.9 217.1,105.9 219.3,105.8 221.4,105.6 223.6,105.4 225.8,105.2 227.9,105.1 230.1,104.9 232.2,104.7 234.4,104.6 236.6,104.5 238.7,104.4 240.9,104.4 243.0,104.5 245.2,104.6 247.4,104.7 249.5,104.8 251.7,104.9 253.8,105.0 256.0,105.1 258.2,105.2 260.3,105.3 262.5,105.3 264.6,105.3 266.8,105.3 269.0,105.3 271.1,105.3 273.3,105.2 275.4,105.1 277.6,105.0 279.8,105.0 281.9,104.9 284.1,104.8 286.2,104.8 288.4,104.8 290.6,104.8 292.7,104.8 294.9,104.8 297.0,104.9 299.2,104.9 301.4,104.9 303.5,105.0 305.7,105.0 307.8,105.1 310.0,105.1 312.2,105.1 314.3,105.1 316.5,105.1 318.6,105.1 320.8,105.1 323.0,105.1 325.1,105.1 327.3,105.0 329.4,105.0 331.6,105.0 333.8,104.9 335.9,104.9 338.1,104.9 340.2,104.9 342.4,104.9 344.6,104.9 346.7,104.9 348.9,105.0 351.0,105.0 353.2,105.0 355.4,105.0 357.5,105.0 359.7,105.0 361.8,105.0 364.0,105.1 366.2,105.1 368.3,105.0 370.5,105.0 372.6,105.0 374.8,105.0 377.0,105.0 379.1,105.0 381.3,105.0 383.4,105.0 385.6,105.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="40.0" y1="178.0" x2="390.0" y2="178.0" stroke="#9aa0b0" stroke-width="1"/>
+<polyline points="40.0,154.0 42.2,153.0 44.3,153.6 46.5,155.3 48.6,157.9 50.8,161.0 53.0,164.3 55.1,167.4 57.3,170.1 59.4,172.1 61.6,173.4 63.8,173.9 65.9,173.7 68.1,172.9 70.2,171.6 72.4,170.1 74.6,168.5 76.7,167.2 78.9,166.3 81.0,165.9 83.2,166.3 85.4,167.4 87.5,169.2 89.7,171.8 91.8,175.0 94.0,178.7 96.2,182.7 98.3,186.7 100.5,190.7 102.6,194.3 104.8,197.5 107.0,200.0 109.1,201.7 111.3,202.7 113.4,202.8 115.6,202.0 117.8,200.4 119.9,198.2 122.1,195.4 124.2,192.1 126.4,188.5 128.6,184.8 130.7,181.0 132.9,177.3 135.0,173.9 137.2,170.7 139.4,167.9 141.5,165.5 143.7,163.5 145.8,162.0 148.0,160.9 150.2,160.2 152.3,159.8 154.5,159.8 156.6,160.0 158.8,160.5 161.0,161.3 163.1,162.3 165.3,163.4 167.4,164.8 169.6,166.3 171.8,168.0 173.9,169.8 176.1,171.9 178.2,174.0 180.4,176.3 182.6,178.7 184.7,181.1 186.9,183.5 189.0,186.0 191.2,188.3 193.4,190.5 195.5,192.5 197.7,194.2 199.8,195.6 202.0,196.6 204.2,197.3 206.3,197.5 208.5,197.3 210.6,196.6 212.8,195.5 215.0,194.0 217.1,192.1 219.3,189.8 221.4,187.3 223.6,184.6 225.8,181.7 227.9,178.8 230.1,175.8 232.2,173.0 234.4,170.2 236.6,167.7 238.7,165.3 240.9,163.3 243.0,161.6 245.2,160.3 247.4,159.4 249.5,158.8 251.7,158.7 253.8,158.9 256.0,159.6 258.2,160.6 260.3,161.9 262.5,163.6 264.6,165.5 266.8,167.7 269.0,170.1 271.1,172.6 273.3,175.2 275.4,177.9 277.6,180.6 279.8,183.2 281.9,185.7 284.1,188.1 286.2,190.3 288.4,192.2 290.6,193.9 292.7,195.2 294.9,196.2 297.0,196.9 299.2,197.1 301.4,196.9 303.5,196.4 305.7,195.5 307.8,194.2 310.0,192.5 312.2,190.6 314.3,188.4 316.5,185.9 318.6,183.3 320.8,180.6 323.0,177.8 325.1,175.0 327.3,172.3 329.4,169.7 331.6,167.3 333.8,165.1 335.9,163.1 338.1,161.5 340.2,160.3 342.4,159.4 344.6,158.9 346.7,158.7 348.9,159.0 351.0,159.7 353.2,160.8 355.4,162.2 357.5,163.9 359.7,166.0 361.8,168.3 364.0,170.7 366.2,173.4 368.3,176.1 370.5,178.8 372.6,181.6 374.8,184.2 377.0,186.8 379.1,189.1 381.3,191.2 383.4,193.1 385.6,194.6" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="215.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">PI: your rhythm, it stays</text>
+<text x="290.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CF: the own movement, it dies away</text>
+<text x="215.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">sum: the real answer</text>
+<text x="24.0" y="74.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="24.0" y="142.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">=</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-cauchy-euler'), 1, 'Cauchy-Euler equations', 'A Cauchy-Euler equation has $x^2$ in front of $y''''$ and $x$ in front of $y''$. Here $e^{mx}$ does not work, but $y = x^m$ does, and the problem again becomes a quadratic in $m$.
 
 ## Try $y = x^m$
@@ -5568,6 +6506,15 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Put $y = x^m$: $\;y'' = mx^{m - 1}$, $\;y'''' = m(m - 1)x^{m - 2}$. Every term then carries $x^m$.
 - **Indicial equation:** $m(m - 1) + a\,m + b = 0$, that is $m^2 + (a - 1)m + b = 0$.
 ```
+
+### Why $x^m$, and where the $\ln x$ comes from
+
+The same question as before: which function keeps its shape? Here each derivative is multiplied by its own power of $x$. If $y = x^m$, then $xy'' = mx^m$ and $x^2y'''' = m(m - 1)x^m$. The power that is lost by differentiating is given back by the factor. So $x^m$ keeps its shape.
+
+This is the constant-coefficient equation in disguise. Put $x = e^z$, that is $z = \ln x$. Then $x^m = e^{mz}$. So you can take over every answer from lesson 3: write $e^{mz} = x^m$ and $z = \ln x$.
+
+- Double root: $(C_1 + C_2z)e^{mz}$ becomes $(C_1 + C_2\ln x)\,x^m$.
+- Complex roots: $\cos\beta z$ becomes $\cos(\beta\ln x)$.
 
 | Roots of the indicial equation | General solution |
 |---|---|
@@ -5681,6 +6628,16 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Poisson''s equation:** $\nabla^2u = f(x, y)$, Laplace with a source term.
 ```
 
+### Where they come from
+
+**Heat.** Take a short piece of a rod. Heat flows from hot to cold, the more the steeper the temperature falls. The piece gets warmer if more flows in on one side than flows out on the other, that is, if the **slope differs** at its two ends. A difference of slopes is a curvature, $u_{xx}$. So: speed of warming $u_t$ = constant × curvature $u_{xx}$. In a valley of the temperature curve (curved up) it gets warmer, on a hill colder. Everything becomes flat.
+
+**Wave.** Take a short piece of a string. The tension pulls at both ends along the string. If the string is straight, the two pulls cancel. If it is curved, a force is left, proportional to the curvature. But force gives **acceleration**, $u_{tt}$, not speed. So $u_{tt} = c^2u_{xx}$. Because of the inertia the string shoots over the middle and comes back: it oscillates.
+
+**Laplace.** Wait until the heat has come to rest: $u_t = 0$. Then $\nabla^2u = 0$. The potential $V$ in a space without charge obeys the same equation. With charge it is Poisson: $\nabla^2V = -\rho/\varepsilon$.
+
+![Curvature decides: heat flows into the valley, a string is pulled back](fig:de-pde)
+
 ```formula
 - **Type of** $A\,u_{xx} + B\,u_{xy} + C\,u_{yy} + (\text{lower terms}) = 0$, from $B^2 - 4AC$:
   - $B^2 - 4AC < 0$: **elliptic** (Laplace, Poisson)
@@ -5699,7 +6656,7 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
-```example Worked example 2: classify by $B^2 - 4AC$
+```example Worked example 2: classify by B² − 4AC
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each
@@ -5727,6 +6684,12 @@ Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
 - **String** $u_{tt} = c^2u_{xx}$ with both ends fixed: $u = \displaystyle\sum \sin\frac{n\pi x}{L}\left(a_n\cos\frac{n\pi ct}{L} + b_n\sin\frac{n\pi ct}{L}\right)$.
 - **d''Alembert:** every solution of $u_{tt} = c^2u_{xx}$ has the form $f(x - ct) + g(x + ct)$.
 ```
+
+### Why both sides must be a constant, and why it is negative
+
+After dividing, the left side depends only on $t$ and the right side only on $x$. Change $t$ and hold $x$ fixed: the right side can''t change. So the left side can''t either. Both are the same constant.
+
+If this constant were positive, $T$ would grow for ever: a rod that heats itself up. And $X$ could not be 0 at both ends. So it is negative, written $-k^2$. Then $X$ is a sine, and the ends at 0 allow only those sines that fit into the rod: half a wave, two halves, three. That is why $k = n\pi/L$: the same as the tones of a guitar string.
 
 ```example Worked example 4: heat in a rod
 Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 0) = 3\sin x$. Find $u(\pi/2, 1)$.
@@ -5775,7 +6738,36 @@ Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ a
 
 **Answers:** 1. heat equation (2-D) 2. Poisson''s equation 3. parabolic 4. elliptic 5. hyperbolic 6. Yes 7. No ($\nabla^2u = 4$) 8. $u = e^{-8t}\sin 2x$ 9. $u = 2\sin 3x\cos 3t$ 10. Yes
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-pde') AND cs.slug = 'main'), 'de-pde', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<polyline points="30.0,54.0 32.0,54.1 34.0,54.4 36.0,55.0 38.0,55.8 40.0,56.7 42.0,57.9 44.0,59.3 46.0,60.9 48.0,62.6 50.0,64.5 52.0,66.6 54.0,68.8 56.0,71.2 58.0,73.7 60.0,76.2 62.0,78.9 64.0,81.6 66.0,84.4 68.0,87.2 70.0,90.0 72.0,92.8 74.0,95.6 76.0,98.4 78.0,101.1 80.0,103.8 82.0,106.3 84.0,108.8 86.0,111.2 88.0,113.4 90.0,115.5 92.0,117.4 94.0,119.1 96.0,120.7 98.0,122.1 100.0,123.3 102.0,124.2 104.0,125.0 106.0,125.6 108.0,125.9 110.0,126.0 112.0,125.9 114.0,125.6 116.0,125.0 118.0,124.2 120.0,123.3 122.0,122.1 124.0,120.7 126.0,119.1 128.0,117.4 130.0,115.5 132.0,113.4 134.0,111.2 136.0,108.8 138.0,106.3 140.0,103.8 142.0,101.1 144.0,98.4 146.0,95.6 148.0,92.8 150.0,90.0 152.0,87.2 154.0,84.4 156.0,81.6 158.0,78.9 160.0,76.2 162.0,73.7 164.0,71.2 166.0,68.8 168.0,66.6 170.0,64.5 172.0,62.6 174.0,60.9 176.0,59.3 178.0,57.9 180.0,56.7 182.0,55.8 184.0,55.0 186.0,54.4 188.0,54.1 190.0,54.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="250.0,90.0 252.0,87.3 254.0,84.7 256.0,82.1 258.0,79.5 260.0,77.0 262.0,74.6 264.0,72.2 266.0,70.0 268.0,67.9 270.0,66.0 272.0,64.1 274.0,62.5 276.0,61.0 278.0,59.7 280.0,58.6 282.0,57.7 284.0,56.9 286.0,56.4 288.0,56.1 290.0,56.0 292.0,56.1 294.0,56.4 296.0,56.9 298.0,57.7 300.0,58.6 302.0,59.7 304.0,61.0 306.0,62.5 308.0,64.1 310.0,66.0 312.0,67.9 314.0,70.0 316.0,72.2 318.0,74.6 320.0,77.0 322.0,79.5 324.0,82.1 326.0,84.7 328.0,87.3 330.0,90.0 332.0,92.7 334.0,95.3 336.0,97.9 338.0,100.5 340.0,103.0 342.0,105.4 344.0,107.8 346.0,110.0 348.0,112.1 350.0,114.0 352.0,115.9 354.0,117.5 356.0,119.0 358.0,120.3 360.0,121.4 362.0,122.3 364.0,123.1 366.0,123.6 368.0,123.9 370.0,124.0 372.0,123.9 374.0,123.6 376.0,123.1 378.0,122.3 380.0,121.4 382.0,120.3 384.0,119.0 386.0,117.5 388.0,115.9 390.0,114.0 392.0,112.1 394.0,110.0 396.0,107.8 398.0,105.4 400.0,103.0 402.0,100.5 404.0,97.9 406.0,95.3 408.0,92.7 410.0,90.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="48.0" y1="84.0" x2="75.8" y2="106.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="82.0,112.0 73.5,109.7 78.1,104.1" fill="#e5484d"/>
+<line x1="172.0" y1="84.0" x2="144.2" y2="106.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="138.0,112.0 141.9,104.1 146.5,109.7" fill="#e5484d"/>
+<text x="110.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">valley gets warmer</text>
+<text x="110.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">heat: u<tspan dy="4" font-size="78%">t</tspan><tspan dy="-4"> ~ curvature</tspan></text>
+<text x="110.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">goes flat</text>
+<line x1="290.0" y1="56.0" x2="290.0" y2="80.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="290.0,88.0 286.4,80.0 293.6,80.0" fill="#e5484d"/>
+<line x1="370.0" y1="124.0" x2="370.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="370.0,92.0 373.6,100.0 366.4,100.0" fill="#e5484d"/>
+<line x1="250.0" y1="90.0" x2="410.0" y2="90.0" stroke="#9aa0b0" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="250.0" cy="90.0" r="3.5" fill="currentColor"/>
+<circle cx="410.0" cy="90.0" r="3.5" fill="currentColor"/>
+<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">wave: u<tspan dy="4" font-size="78%">tt</tspan><tspan dy="-4"> ~ curvature</tspan></text>
+<text x="330.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">force back to the middle</text>
+<text x="330.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">overshoots, so it swings</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-chapter-summary'), 1, 'Differential equations at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A rule for the change, and a start: the whole story follows.
+2. First order: multiply so that the left side becomes one derivative. Answer: start, final, exponential.
+3. Second order: the exponential keeps its shape, so a quadratic is left. Three kinds of roots: creep, swing, just right.
+4. A right side forces its own shape (PI). The own movement (CF) is added.
+5. $x^2y'''' + axy'' + by$: the same with $z = \ln x$.
+6. Two variables: curvature drives heat and waves.
+
+![The chapter as one map](fig:de-map)
 
 ### Formulas
 
@@ -5820,6 +6812,22 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 Differential equations carried 1 to 3 marks a paper in most GATE EE papers from 2010 to 2026: 3 marks in 2012, in the second 2016 session and in 2026, 2 marks in each 2015 session, and 1 or 2 marks in the other years. No question was tagged to this chapter in 2007 to 2009, 2013, the second 2017 paper, 2018, 2021 or 2022 (equations solved with the Laplace transform are counted in Signals and Control). Second-order equations with constant coefficients make up more than a third of all the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-chapter-summary') AND cs.slug = 'main'), 'de-map', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 240">
+<rect x="120.0" y="8.0" width="210.0" height="34.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="225.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a rule for the change + a start</text>
+<line x1="180.0" y1="43.0" x2="107.7" y2="63.8" stroke="currentColor" stroke-width="1.8"/><polygon points="100.0,66.0 106.7,60.3 108.7,67.2" fill="currentColor"/>
+<line x1="270.0" y1="43.0" x2="332.4" y2="63.5" stroke="currentColor" stroke-width="1.8"/><polygon points="340.0,66.0 331.3,66.9 333.5,60.1" fill="currentColor"/>
+<rect x="10.0" y="68.0" width="190.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="105.0" y="79.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">first order</text><text x="105.0" y="96.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start, final, exponential</text>
+<rect x="240.0" y="68.0" width="200.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="340.0" y="79.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">second order</text><text x="340.0" y="96.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">try e^(mx): a quadratic</text>
+<rect x="140.0" y="138.0" width="98.0" height="32.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="189.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">real: creeps</text>
+<line x1="300.0" y1="109.0" x2="196.8" y2="134.1" stroke="currentColor" stroke-width="1.8"/><polygon points="189.0,136.0 195.9,130.6 197.6,137.6" fill="currentColor"/>
+<rect x="244.0" y="138.0" width="98.0" height="32.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="293.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">double: just right</text>
+<line x1="340.0" y1="109.0" x2="299.9" y2="132.0" stroke="currentColor" stroke-width="1.8"/><polygon points="293.0,136.0 298.1,128.9 301.7,135.1" fill="currentColor"/>
+<rect x="348.0" y="138.0" width="98.0" height="32.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="397.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">complex: swings</text>
+<line x1="380.0" y1="109.0" x2="392.7" y2="129.2" stroke="currentColor" stroke-width="1.8"/><polygon points="397.0,136.0 389.7,131.1 395.8,127.3" fill="currentColor"/>
+<line x1="240.0" y1="171.0" x2="240.0" y2="186.0" stroke="currentColor" stroke-width="1.8"/><polygon points="240.0,194.0 236.4,186.0 243.6,186.0" fill="currentColor"/>
+<rect x="120.0" y="196.0" width="240.0" height="34.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="240.0" y="213.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right side ≠ 0: add its own shape (PI)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'nm-roots-bisection'), 1, 'Roots of equations and the bisection method', 'Many equations, such as $x^3 - x - 1 = 0$ or $e^x = 3x$, have no neat formula for their roots. A **numerical method** finds the root step by step, getting closer each time, until it is as accurate as we need. This chapter is short, and GATE usually asks one plain question from it: one step of a method, or how many steps are needed.
 
 ## First, find where the root is

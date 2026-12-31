@@ -39,6 +39,9 @@ chapters:
     topics:
       - {slug: ad3-flip-flops, name: "Latches and flip-flops", note: 01-latches-flip-flops.md}
       - {slug: ad3-counters, name: "Counters, registers and sequence detectors", note: 02-counters-registers.md}
+      - {slug: ad3-state-machines, name: "State machines: designing a counter or a detector", note: 03-state-machines.md}
+      - {slug: ad3-timers, name: "Multivibrators and the 555 timer", note: 04-timers.md}
+      - {slug: ad3-chapter-summary, name: "Chapter 3 at a glance", note: 05-chapter-summary.md}
     name: Flip-flops, counters and timers
     sort: 3
     description: Latches and flip-flops, registers, counters and state diagrams, multivibrators and the 555 timer.
@@ -49,6 +52,7 @@ chapters:
     topics:
       - {slug: ad4-logic-families, name: "Logic families", note: 01-logic-families.md}
       - {slug: ad4-converters, name: "DAC and ADC", note: 02-adc-dac.md}
+      - {slug: ad4-chapter-summary, name: "Chapter 4 at a glance", note: 03-chapter-summary.md}
     name: Logic families and data converters
     sort: 4
     description: TTL, CMOS and open-collector gates, propagation delay, MOSFET switch logic; D/A and A/D converters.
@@ -58,8 +62,10 @@ chapters:
   - slug: diodes
     dir: 05-diodes
     topics:
+      - {slug: ad5-junction, name: "The p-n junction: how a diode works", note: 00-junction.md}
       - {slug: ad5-diode-circuits, name: "Diode models and circuits", note: 01-diode-circuits.md}
       - {slug: ad5-zener, name: "Zener regulator and special diodes", note: 02-zener-regulator.md}
+      - {slug: ad5-chapter-summary, name: "Chapter 5 at a glance", note: 03-chapter-summary.md}
     name: Diodes and their circuits
     sort: 5
     description: Semiconductor basics, diode models, clippers, clampers, rectifiers and peak inverse voltage, Zener regulators.
@@ -69,7 +75,10 @@ chapters:
     dir: 06-transistors-amplifiers
     topics:
       - {slug: ad6-bjt, name: "BJT regions, biasing and gain", note: 01-bjt.md}
+      - {slug: ad6-amplifiers, name: "How a transistor amplifies", note: 03-amplifiers.md}
       - {slug: ad6-mosfet-feedback, name: "MOSFET amplifiers and feedback", note: 02-mosfet-feedback.md}
+      - {slug: ad6-feedback, name: "Negative feedback", note: 04-feedback.md}
+      - {slug: ad6-chapter-summary, name: "Chapter 6 at a glance", note: 05-chapter-summary.md}
     name: Transistors and amplifiers
     sort: 6
     description: BJT and MOSFET biasing and regions, small-signal amplifiers, current mirrors, gain in dB, feedback amplifiers, power amplifiers.

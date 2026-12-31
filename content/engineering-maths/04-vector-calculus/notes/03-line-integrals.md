@@ -16,6 +16,14 @@ A line integral adds up a vector field along a path. Think of pushing a trolley 
 - **Along the $x$-axis:** $y = z = 0$ and $dy = dz = 0$, so only $\int F_1(x, 0, 0)\,dx$ is left.
 ```
 
+### Why we may put in $t$
+
+The integral is a sum of small pushes: (field at the place) · (small step). To add them, a computer would need a list of places in order. The parameter $t$ is this list: think of it as **time**. At time $t$ you are at $(x(t), y(t))$, and in the next moment $dt$ you make the step $dx = x'(t)\,dt$, $dy = y'(t)\,dt$. So all small pushes become a function of $t$ times $dt$, and that is an ordinary integral.
+
+The answer does not depend on how fast you walk: twice the speed gives twice the step in half the time.
+
+![Only the part of the field along the step counts](fig:vec-line)
+
 ```example Worked example 1: a straight segment
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = x\,\mathbf i + y\,\mathbf j$ along the straight line from $(0, 0)$ to $(1, 2)$.
 :::given $x = t$, $y = 2t$, $dx = dt$, $dy = 2\,dt$, $0 \le t \le 1$
@@ -70,6 +78,20 @@ $-\sin t(-\sin t) + \cos t\cos t = \sin^2 t + \cos^2 t = 1$
 - $\displaystyle\int_C \nabla f\cdot d\mathbf r = f(\text{end}) - f(\text{start})$, however many pieces the path has.
 ```
 
+### Why the path does not matter for a gradient
+
+From lesson 1: a small step raises the height by $d\phi = \nabla\phi\cdot d\mathbf r$. So the line integral of $\nabla\phi$ just adds up small rises. And the sum of all rises between two points is the difference of the heights, whichever way you climb:
+
+$$\int_A^B\nabla\phi\cdot d\mathbf r = \int_A^B d\phi = \phi(B) - \phi(A)$$
+
+![Three ways up a hill, one difference in height](fig:vec-path)
+
+Come back to where you started and the total is 0. For electricity this is **Kirchhoff's voltage law**: once round a loop, the voltages add up to 0.
+
+**Why is $P_y = Q_x$ the test?** If $P = \phi_x$ and $Q = \phi_y$, then $P_y = \phi_{xy}$ and $Q_x = \phi_{yx}$. The order of differentiation does not matter, so they must be equal. If they are not, there is no hill behind the field.
+
+**How to find $\phi$:** integrate $P$ over $x$ (keep $y, z$ fixed). Then compare with $Q$ and $R$ and add what is still missing. For $(2xy + z,\ x^2,\ x)$: $\int P\,dx = x^2y + xz$. Its $y$ slope is $x^2$ ✓, its $z$ slope is $x$ ✓. Nothing is missing.
+
 ```example Worked example 5: find the potential
 Evaluate $\displaystyle\int (2xy + z)\,dx + x^2\,dy + x\,dz$ from $(0, 0, 0)$ to $(1, 2, 3)$.
 :::given try $\phi = x^2y + xz$
@@ -92,7 +114,7 @@ $f(2, 1, 3) = 4 + 3 = 7$, $\quad f(1, 0, 0) = 1$
 :::remember **∇f → f(B) − f(A).**
 ```
 
-```example Worked example 7: a curve given in $t$
+```example Worked example 7: a curve given in t
 Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\mathbf r(t) = (t, t^2, t^3)$, $0 \le t \le 1$.
 :::given $x = t$, $y = t^2$, $z = t^3$, $dx = dt$
 :::find $\int yz\,dx$
@@ -101,6 +123,36 @@ Find $\int_C \mathbf F\cdot d\mathbf r$ for $\mathbf F = yz\,\mathbf i$ along $\
 $t^2 \cdot t^3\,dt = t^5\,dt$
 :::answer $\ans{\tfrac16}$
 :::remember **t²·t³ = t⁵.**
+```
+
+```example Worked example 8: not conservative, so walk (GATE 2016)
+Find $\int\mathbf F\cdot d\mathbf r$ for $\mathbf F = (5xz,\ 3x^2 + 2y,\ x^2z)$ along $(t, t^2, t)$ from $t = 0$ to $1$.
+:::given $\given{x = t,\ y = t^2,\ z = t}$, $dx = dt$, $dy = 2t\,dt$, $dz = dt$
+:::find the integral
+:::idea Test first: $P_y = 0$, $Q_x = 6x$. Not equal, so there is no short cut.
+:::step First part.
+$5t^2$
+:::step Second part, with $dy = 2t\,dt$.
+$(3t^2 + 2t^2)\,2t = 10t^3$
+:::step Third part.
+$t^3$
+:::step Integrate the sum.
+$\int_0^1(5t^2 + 11t^3)\,dt = \tfrac53 + \tfrac{11}4$
+:::answer $\ans{\tfrac{53}{12} = 4.42}$
+:::remember **Test, then choose: ends or path.**
+```
+
+```example Worked example 9: the arc that is not needed (GATE 2018)
+$C$ is the arc of $x^2 + y^2 = 9$ from $(3, 0)$ to $(0, 3)$. Find $\int(y^2 + 2xy)\,dx + (2xy + x^2)\,dy$.
+:::given $\given{P = y^2 + 2xy},\ \given{Q = 2xy + x^2}$
+:::find the integral
+:::idea Test: $P_y = 2y + 2x$ and $Q_x = 2y + 2x$. Equal: only the ends count.
+:::step Potential.
+$\phi = xy^2 + x^2y$
+:::step Ends: at each one coordinate is 0.
+$\phi(0, 3) - \phi(3, 0) = 0 - 0$
+:::answer $\ans{0}$
+:::remember **Never start with cos and sin before the test.**
 ```
 
 ```remember

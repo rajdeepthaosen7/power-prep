@@ -1,0 +1,7 @@
+title: "Transistors and amplifiers rewritten from the basics, for GATE mock 5"
+lines:
+  - "What happens inside a BJT and a MOSFET, step by step, and why the formulas look as they do. New lessons on how a transistor amplifies and on negative feedback."
+  - "10 pictures and 32 worked examples, most of them GATE questions of 2003 to 2025."
+links:
+  - chapter: analog-digital/transistors-amplifiers
+prs: []

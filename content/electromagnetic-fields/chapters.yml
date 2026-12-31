@@ -44,6 +44,8 @@ chapters:
       - {slug: ef3-biot-ampere, name: "Ampere's circuital law", note: 02-ampere.md}
       - {slug: ef3-b-field-boundaries, name: "Magnetic flux, div B and boundary conditions", note: 03-div-b-boundaries.md}
       - {slug: ef3-lorentz, name: "Magnetic force and the Lorentz force", note: 04-magnetic-force.md}
+      - {slug: ef3-inductance, name: "Inductance, energy and the vector potential", note: 05-inductance.md}
+      - {slug: ef3-chapter-summary, name: "Chapter 3 at a glance", note: 06-chapter-summary.md}
     name: Magnetostatics
     sort: 3
     description: Biot-Savart and Ampere's laws, curl of H and current density, divergence of B, magnetic vector potential, Lorentz force, magnetic boundary conditions, self and mutual inductance.
@@ -60,6 +62,7 @@ chapters:
       - {slug: ef4-faraday, name: "Faraday's law and induced emf", note: 01-faraday.md}
       - {slug: ef4-maxwell, name: "Displacement current and Maxwell's equations", note: 02-maxwell.md}
       - {slug: ef4-waves, name: "Electromagnetic waves and skin effect", note: 03-waves.md}
+      - {slug: ef4-chapter-summary, name: "Chapter 4 at a glance", note: 04-chapter-summary.md}
     name: Time-varying fields and Maxwell's equations
     sort: 4
     description: Faraday's law and induced emf, displacement current, Maxwell's equations in point and integral form, continuity equation.

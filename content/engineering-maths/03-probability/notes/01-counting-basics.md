@@ -1,5 +1,11 @@
 Probability is a number between 0 and 1 that says how likely something is. In GATE EE this chapter gives about 2 marks a paper, and most questions are short: dice, coins, balls in a box, or a random signal. This first lesson covers the words, the counting tools and the basic rules. Almost every later question uses them.
 
+## What does "probability one half" mean?
+
+Toss a coin once. Nobody can say what comes. Toss it 10 000 times, and everybody can say: about 5000 heads. That is the whole subject. **One result is a riddle, but many results together follow a rule.** Probability is the share that you would find in a very long row of tries.
+
+So when a question frightens you, imagine that the experiment is done 1000 times, and simply count. "A machine makes 2 % bad parts" means: of 1000 parts, about 20 are bad. With such numbers even Bayes' theorem becomes easy.
+
 ## Words we use
 
 ```definition
@@ -18,6 +24,16 @@ Probability is a number between 0 and 1 that says how likely something is. In GA
 - **Not equally likely:** $P(A)$ = sum of the probabilities of the outcomes in $A$. All outcome probabilities add up to 1.
 ```
 
+### Why these rules are true
+
+**Addition rule.** Draw $A$ and $B$ as two circles. If you add their areas, the part in the middle is counted **twice**. So take it away once.
+
+![Adding both circles counts the middle twice](fig:pr-venn)
+
+**Complement.** Either $A$ happens or it does not. The two shares make the whole, which is 1.
+
+**Why "at least one" goes by the complement.** "At least one six in 4 rolls" means one or two or three or four: many cases. Its opposite is only one case: no six at all. So find the easy one and take it from 1.
+
 ## Counting tools
 
 ```formula
@@ -28,6 +44,14 @@ Probability is a number between 0 and 1 that says how likely something is. In GA
 - **Repetition allowed, order does not matter** ($r$ items from $n$ kinds): $\dbinom{n + r - 1}{r}$.
 - $n$ coin tosses: $2^n$ outcomes. Number with exactly $k$ heads: $\dbinom{n}{k}$.
 ```
+
+### Where $^nP_r$ and $^nC_r$ come from
+
+Five people, three chairs. For the first chair you have 5 choices, for the second only 4 are left, for the third 3. So $5\times4\times3 = 60$ ways. That is $^5P_3$. The formula $\frac{n!}{(n-r)!}$ only cuts off the tail: $\frac{5\cdot4\cdot3\cdot2\cdot1}{2\cdot1}$.
+
+Now you only want a **team** of three, no chairs. The same three people were counted in every order: A B C, A C B, and so on, $3! = 6$ times. So divide: $60/6 = 10$. **A combination is a permutation in which we forgive the order.** That is the $r!$ in $^nC_r = \frac{n!}{r!(n-r)!}$.
+
+**With repetition, order not important** (for example 3 pens from 4 colours): lay the pens in a row and put walls between the colours. With 4 colours you need 3 walls. So you have $3 + 3 = 6$ places, and you choose which of them are walls: $\binom63 = 20$. In general $\binom{n + r - 1}{r}$. (GATE 2016 asked this.)
 
 ```example Worked example 1: one die
 A fair die is rolled. Find the probability of getting a number greater than 4.
