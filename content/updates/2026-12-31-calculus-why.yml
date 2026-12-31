@@ -1,0 +1,7 @@
+title: "Calculus: the reason behind every rule, for GATE mock 2"
+lines:
+  - "Limits, mean value theorem, maxima and minima, integrals, series and Taylor now show why each rule is true, with 10 pictures."
+  - "Two more GATE questions are worked: the integral with the power 2026 and the limits between two parabolas."
+links:
+  - chapter: engineering-maths/calculus
+prs: []

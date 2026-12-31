@@ -1,5 +1,11 @@
 The mean value theorems say that a smooth curve must, somewhere, have a slope equal to its **average** slope. They are short to learn, and GATE asks them as "at least at one point in this interval, $dy/dx$ is exactly ..." or "find $c$".
 
+## The idea: a toll road
+
+You enter a toll road at 2 o'clock and leave it at 3 o'clock, 100 km further. The police send you a fine for driving at 100 km/h where 80 is allowed. No camera saw you. How can they know? If your **average** was 100, you cannot have been below 100 all the time, nor above it all the time. So at some moment your speedometer showed exactly 100.
+
+That is the whole mean value theorem. The slope of the curve is the speed, the slope of the chord is the average.
+
 ## Rolle's theorem
 
 ```definition
@@ -29,6 +35,16 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}$$
 - For a **quadratic** $f(x) = px^2 + qx + r$, the point $c$ is always the **midpoint** $\dfrac{a + b}{2}$.
 - **Cauchy's MVT:** for two such functions $f$ and $g$ (with $g' \ne 0$), $\dfrac{f'(c)}{g'(c)} = \dfrac{f(b) - f(a)}{g(b) - g(a)}$.
 ```
+
+### Why it is true
+
+![Move the chord parallel to itself: at the last touch it is a tangent](fig:cal-mvt)
+
+**Rolle first.** The curve starts and ends at the same height. Either it is flat all the way, or it goes up (or down) and must come back. To come back it must turn, and at the turning point of a smooth curve the slope is 0.
+
+**Lagrange from Rolle.** Tilt the page until the chord is level. Now both ends have the same height, and Rolle gives a flat point. Turn the page back: there the curve is parallel to the chord.
+
+**Why the midpoint for a quadratic?** Let $f = px^2 + qx + r$. The chord slope is $\frac{p(b^2 - a^2) + q(b - a)}{b - a} = p(a + b) + q$. The slope of the curve is $2pc + q$. Make them equal: $c = \frac{a + b}{2}$.
 
 ```example Worked example 2: MVT for a cubic
 Find $c$ for $f(x) = x^3$ on $[0, 2]$.
