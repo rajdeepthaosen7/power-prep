@@ -1,0 +1,7 @@
+title: "Bridges: the proofs and the GATE problems added, for GATE mock 2"
+lines:
+  - "Kelvin, Hay, Schering and Wien bridges now show where each formula comes from."
+  - "Five worked GATE problems of 2008 to 2025: strain gauge bridge, sensitivity, best arm ratio and bridges without a name."
+links:
+  - chapter: measurements/bridges-potentiometers
+prs: []

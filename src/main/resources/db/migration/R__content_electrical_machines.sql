@@ -35644,18 +35644,38 @@ The **4-point** starter gives the magnet its **own way** across the supply, thro
 ', '**Answer: (B) 12.55.**
 
 ### The idea
-In SI units one and the same number $K$ serves twice: volts per rad/s and newton metres per ampere.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+So find $K\phi$ from the no-load run, where speed and voltage are known. Then use it for the torque.
 
 ### This question, step by step
-1. $\omega = 146.6$ rad/s, $K = \dfrac{230}{146.6} = 1.57$
-2. $T = 1.57\cdot8 = 12.55$ Nm. Option **(B)**.
+1. The drops are neglected, so $E = V = 230$ V.
+2. Speed in rad/s: $\omega = 1400\times\dfrac{2\pi}{60} = 146.6$.
+3. $K\phi = \dfrac{230}{146.6} = 1.569$.
+4. $T = 1.569\times8 = $ **12.55 N·m**, option **(B)**.
+
+### Check
+By power: $230\times8 = 1840$ W, and $1840/146.6 = 12.55$ ✓.
 
 ### Why not the others
-- 1.3 with rpm would be the great trap.
-- **(C)**, **(D)**, **(A)** no.
+- Using rpm instead of rad/s would give $\dfrac{230}{1400}\times8 = 1.3$, a tenth. That is the usual trap, though here no option shows it.
+- **(D) 25.1** is exactly twice the right value.
+- **(A) 10.0** and **(C) 15.7** would belong to another speed: about 1760 or 1120 rpm.
+
+The constant is the same in both laws only in SI units: volts per (rad/s) equals N·m per ampere.
 
 ```remember
-**Or by power:** $\dfrac{230\cdot8}{146.6}$. Same thing.
+$E$ and $T$ share the same **Kφ**, but only with ω in **rad/s**.
 ```
 ', 'READY', 'NAT', 12.4, 12.7, 2, 'UNVERIFIED', 'gate-2014-s3-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35663,18 +35683,38 @@ In SI units one and the same number $K$ serves twice: volts per rad/s and newton
 ', solution_md = '**Answer: (B) 12.55.**
 
 ### The idea
-In SI units one and the same number $K$ serves twice: volts per rad/s and newton metres per ampere.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+So find $K\phi$ from the no-load run, where speed and voltage are known. Then use it for the torque.
 
 ### This question, step by step
-1. $\omega = 146.6$ rad/s, $K = \dfrac{230}{146.6} = 1.57$
-2. $T = 1.57\cdot8 = 12.55$ Nm. Option **(B)**.
+1. The drops are neglected, so $E = V = 230$ V.
+2. Speed in rad/s: $\omega = 1400\times\dfrac{2\pi}{60} = 146.6$.
+3. $K\phi = \dfrac{230}{146.6} = 1.569$.
+4. $T = 1.569\times8 = $ **12.55 N·m**, option **(B)**.
+
+### Check
+By power: $230\times8 = 1840$ W, and $1840/146.6 = 12.55$ ✓.
 
 ### Why not the others
-- 1.3 with rpm would be the great trap.
-- **(C)**, **(D)**, **(A)** no.
+- Using rpm instead of rad/s would give $\dfrac{230}{1400}\times8 = 1.3$, a tenth. That is the usual trap, though here no option shows it.
+- **(D) 25.1** is exactly twice the right value.
+- **(A) 10.0** and **(C) 15.7** would belong to another speed: about 1760 or 1120 rpm.
+
+The constant is the same in both laws only in SI units: volts per (rad/s) equals N·m per ampere.
 
 ```remember
-**Or by power:** $\dfrac{230\cdot8}{146.6}$. Same thing.
+$E$ and $T$ share the same **Kφ**, but only with ω in **rad/s**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.4, nat_max = 12.7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35704,18 +35744,38 @@ In SI units one and the same number $K$ serves twice: volts per rad/s and newton
 ', '**Answer: (B) 600.**
 
 ### The idea
-At standstill there is no back EMF: only $R$ limits the current. That gives $K$. At no load there is no current: $E = V$.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The question gives two very different states. Each one makes one term vanish:
+
+- **Standstill**: $\omega = 0$, so $E = 0$. The whole voltage falls on the resistance.
+- **No load**: $T = 0$, so $I_a = 0$. The whole voltage is back emf.
 
 ### This question, step by step
-1. $I = \dfrac{100}{0.05} = 2000$ A, $K = \dfrac{500}{2000} = 0.25$
-2. $\omega = \dfrac{150}{0.25} = 600$. Option **(B)**.
+1. Standstill, 100 V: $I_a = \dfrac{100}{0.05} = 2000$ A.
+2. $K\phi = \dfrac TI = \dfrac{500}{2000} = 0.25$.
+3. No load, 150 V: $E = 150$ V.
+4. $\omega = \dfrac{150}{0.25} = $ **600 rad/s**, option **(B)**.
 
 ### Why not the others
-- **(A) 400** with 100 V. The great trap: the voltage changed.
-- **(C)**, **(D)** no.
+- **(A) 400** uses 100 V in the last step. This is the main trap: the voltage has changed to 150 V.
+- **(D) 3000** is $150/0.05$. That is a current, not a speed.
+- **(C) 750** would need $K\phi = 0.2$.
+
+2000 A at standstill! This shows why a dc motor must not be put on the full voltage from rest. It needs a starter.
 
 ```remember
-**Standstill gives torque per ampere, no load gives volts per speed: the same K.**
+Standstill gives **Kφ** from the torque. No load gives the **speed** from the voltage.
 ```
 ', 'READY', 'NAT', 599, 601, 2, 'UNVERIFIED', 'gate-2018-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35723,18 +35783,38 @@ At standstill there is no back EMF: only $R$ limits the current. That gives $K$.
 ', solution_md = '**Answer: (B) 600.**
 
 ### The idea
-At standstill there is no back EMF: only $R$ limits the current. That gives $K$. At no load there is no current: $E = V$.
+A dc machine has two simple laws. The same constant $K\phi$ stands in both:
+
+```formula
+$$E = K\phi\,\omega \qquad T = K\phi\,I_a$$
+```
+
+The speed makes the **back emf** $E$. The torque needs the **current**. And the supply must cover both the back emf and the drop in the armature:
+
+```formula
+motor: $V = E + I_aR_a$
+```
+
+The question gives two very different states. Each one makes one term vanish:
+
+- **Standstill**: $\omega = 0$, so $E = 0$. The whole voltage falls on the resistance.
+- **No load**: $T = 0$, so $I_a = 0$. The whole voltage is back emf.
 
 ### This question, step by step
-1. $I = \dfrac{100}{0.05} = 2000$ A, $K = \dfrac{500}{2000} = 0.25$
-2. $\omega = \dfrac{150}{0.25} = 600$. Option **(B)**.
+1. Standstill, 100 V: $I_a = \dfrac{100}{0.05} = 2000$ A.
+2. $K\phi = \dfrac TI = \dfrac{500}{2000} = 0.25$.
+3. No load, 150 V: $E = 150$ V.
+4. $\omega = \dfrac{150}{0.25} = $ **600 rad/s**, option **(B)**.
 
 ### Why not the others
-- **(A) 400** with 100 V. The great trap: the voltage changed.
-- **(C)**, **(D)** no.
+- **(A) 400** uses 100 V in the last step. This is the main trap: the voltage has changed to 150 V.
+- **(D) 3000** is $150/0.05$. That is a current, not a speed.
+- **(C) 750** would need $K\phi = 0.2$.
+
+2000 A at standstill! This shows why a dc motor must not be put on the full voltage from rest. It needs a starter.
 
 ```remember
-**Standstill gives torque per ampere, no load gives volts per speed: the same K.**
+Standstill gives **Kφ** from the torque. No load gives the **speed** from the voltage.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 599, nat_max = 601, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2018-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -35764,18 +35844,25 @@ At standstill there is no back EMF: only $R$ limits the current. That gives $K$.
 ', '**Answer: (B) 1343.**
 
 ### The idea
-Torque and field the same, so the **current** stays, and with it the drop. Speed goes with the back EMF, not with the supply.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The load needs the same torque at every speed. The field is unchanged. So the current stays at 15 A.
 
 ### This question, step by step
-1. Before: $400-18 = 382$. After: $360-18 = 342$
-2. $1500\cdot\dfrac{342}{382} = 1343$. Option **(B)**.
+1. At first: $E_1 = 400 - 15\times1.2 = 382$ V.
+2. The supply falls by 10%: 360 V.
+3. The current is still 15 A: $E_2 = 360 - 18 = 342$ V.
+4. $N_2 = 1500\times\dfrac{342}{382} = $ **1343 rpm**, option **(B)**.
 
 ### Why not the others
-- **(C) 1350** simply 10% less. The great trap, very near.
-- **(A)**, **(D)** no.
+- **(C) 1350** takes the speed 10% down with the supply. This is the main trap, and it lies very near. The drop of 18 V does not become smaller. So the back emf loses 40 V of 382, that is 10.5%, a bit more than 10%.
+- **(D) 1413** is $1500\times360/382$: the drop was forgotten in the second state.
+- **(A) 1200** would need 20% less.
+
+The examiner writes "round off to the nearest integer". That is a hint: 1343 and 1350 must be told apart.
 
 ```remember
-**The drop does not shrink with the voltage:** so the speed falls a bit more than 10%.
+Same torque, same field: **same current**. Then speed as $E$.
 ```
 ', 'READY', 'NAT', 1342, 1344, 2, 'UNVERIFIED', 'gate-2023-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -35783,18 +35870,25 @@ Torque and field the same, so the **current** stays, and with it the drop. Speed
 ', solution_md = '**Answer: (B) 1343.**
 
 ### The idea
-Torque and field the same, so the **current** stays, and with it the drop. Speed goes with the back EMF, not with the supply.
+With a constant field the speed follows the **back emf**, not the supply voltage: $N \propto E$. And the current follows the torque.
+
+The load needs the same torque at every speed. The field is unchanged. So the current stays at 15 A.
 
 ### This question, step by step
-1. Before: $400-18 = 382$. After: $360-18 = 342$
-2. $1500\cdot\dfrac{342}{382} = 1343$. Option **(B)**.
+1. At first: $E_1 = 400 - 15\times1.2 = 382$ V.
+2. The supply falls by 10%: 360 V.
+3. The current is still 15 A: $E_2 = 360 - 18 = 342$ V.
+4. $N_2 = 1500\times\dfrac{342}{382} = $ **1343 rpm**, option **(B)**.
 
 ### Why not the others
-- **(C) 1350** simply 10% less. The great trap, very near.
-- **(A)**, **(D)** no.
+- **(C) 1350** takes the speed 10% down with the supply. This is the main trap, and it lies very near. The drop of 18 V does not become smaller. So the back emf loses 40 V of 382, that is 10.5%, a bit more than 10%.
+- **(D) 1413** is $1500\times360/382$: the drop was forgotten in the second state.
+- **(A) 1200** would need 20% less.
+
+The examiner writes "round off to the nearest integer". That is a hint: 1343 and 1350 must be told apart.
 
 ```remember
-**The drop does not shrink with the voltage:** so the speed falls a bit more than 10%.
+Same torque, same field: **same current**. Then speed as $E$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1342, nat_max = 1344, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39355,18 +39449,24 @@ Transformer, coil: switch at the voltage **peak**. Capacitor: at voltage **zero*
 ', '**Answer: (C) 2.24 A.**
 
 ### The idea
-The load part is in step with the voltage, the magnetising part 90° behind. So Pythagoras.
+At no load a transformer still takes a small current. It has two jobs: to **magnetise** the iron (90° behind the voltage) and to cover the **iron loss** (in phase with the voltage).
+
+So the primary current has two parts: the part for the load, and the magnetising part. With a resistive load they stand at a **right angle**.
 
 ### This question, step by step
-1. Load: $1\cdot2 = 2$ A (1:2 raises the voltage, so the primary carries more)
-2. $\sqrt{4+1} = 2.24$ A. Option **(C)**.
+1. Turns 1 : 2. The primary has half of the turns, so it needs **twice** the current: $2\times1 = 2$ A, in phase with the voltage.
+2. Magnetising current: 1 A, 90° behind.
+3. $I_1 = \sqrt{2^2 + 1^2} = \sqrt5 = $ **2.24 A**, option **(C)**.
 
 ### Why not the others
-- **(D) 3** adds straight. The great trap.
-- **(B)** forgets the magnetising. **(A)** forgets the ratio.
+- **(D) 3 A** adds them like plain numbers. This is the main trap.
+- **(B) 2 A** forgets the magnetising current.
+- **(A) 1.41 A** is $\sqrt{1 + 1}$: the ratio of the turns was forgotten.
+
+(A magnetising current as large as this is unusual. In a real power transformer it is only a few percent. The numbers were chosen for a neat exercise.)
 
 ```remember
-**Load current resistive, magnetising current inductive: right angle.**
+Load part in phase, magnetising part at 90°: **root of the squares**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39374,18 +39474,24 @@ The load part is in step with the voltage, the magnetising part 90° behind. So 
 ', solution_md = '**Answer: (C) 2.24 A.**
 
 ### The idea
-The load part is in step with the voltage, the magnetising part 90° behind. So Pythagoras.
+At no load a transformer still takes a small current. It has two jobs: to **magnetise** the iron (90° behind the voltage) and to cover the **iron loss** (in phase with the voltage).
+
+So the primary current has two parts: the part for the load, and the magnetising part. With a resistive load they stand at a **right angle**.
 
 ### This question, step by step
-1. Load: $1\cdot2 = 2$ A (1:2 raises the voltage, so the primary carries more)
-2. $\sqrt{4+1} = 2.24$ A. Option **(C)**.
+1. Turns 1 : 2. The primary has half of the turns, so it needs **twice** the current: $2\times1 = 2$ A, in phase with the voltage.
+2. Magnetising current: 1 A, 90° behind.
+3. $I_1 = \sqrt{2^2 + 1^2} = \sqrt5 = $ **2.24 A**, option **(C)**.
 
 ### Why not the others
-- **(D) 3** adds straight. The great trap.
-- **(B)** forgets the magnetising. **(A)** forgets the ratio.
+- **(D) 3 A** adds them like plain numbers. This is the main trap.
+- **(B) 2 A** forgets the magnetising current.
+- **(A) 1.41 A** is $\sqrt{1 + 1}$: the ratio of the turns was forgotten.
+
+(A magnetising current as large as this is unusual. In a real power transformer it is only a few percent. The numbers were chosen for a neat exercise.)
 
 ```remember
-**Load current resistive, magnetising current inductive: right angle.**
+Load part in phase, magnetising part at 90°: **root of the squares**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39415,21 +39521,29 @@ The load part is in step with the voltage, the magnetising part 90° behind. So 
 ', '**Answer: (A) 416.**
 
 ### The idea
-A shorted secondary pushes back against the flux: the source sees **less** inductance.
+When the secondary is shorted, a current flows in it that works **against** the primary flux. So the primary coil has less flux for each ampere. From outside it looks like a **smaller** inductance.
 
 ```formula
-$$L_{eff} = L_1-\frac{M^2}{L_2}$$
+$$L_{eff} = L_1 - \frac{M^2}{L_2}$$
 ```
 
-### This question
-$800-\dfrac{480^2}{600} = 800-384 = 416$ mH. Option **(A)**.
+Where does it come from? In the shorted winding the voltage is zero: $L_2I_2 + MI_1 = 0$, so $I_2 = -\dfrac{M}{L_2}I_1$. Put this into $V_1 = j\omega(L_1I_1 + MI_2)$.
+
+### This question, step by step
+1. $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230\,400}{600} = 384$ mH.
+2. $L_{eff} = 800 - 384 = $ **416 mH**, option **(A)**.
+
+### Check
+The result must lie between 0 and 800 ✓. With perfect coupling it would be 0.
 
 ### Why not the others
-- **(D)** and all above 800 are impossible.
-- **(B)**, **(C)** simple differences ($800-600$). The trap.
+- **(B) 440** is $800 - 600\times0.6$ or a similar mix. It is near, so calculate exactly.
+- **(D) 920** and **(C) 200** come from adding or subtracting inductances directly: $800 + 600 - 480 = 920$ and $800 - 600 = 200$. This is the main trap: the short circuit is not a series connection.
+
+This is just what a **short-circuit test** measures: the leakage inductance.
 
 ```remember
-**Open: L₁. Shorted: L₁(1 − k²).** This is the leakage as seen by the short-circuit test.
+Shorted secondary: $L_1(1 - k^2)$. Good coupling, small inductance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39437,21 +39551,29 @@ $800-\dfrac{480^2}{600} = 800-384 = 416$ mH. Option **(A)**.
 ', solution_md = '**Answer: (A) 416.**
 
 ### The idea
-A shorted secondary pushes back against the flux: the source sees **less** inductance.
+When the secondary is shorted, a current flows in it that works **against** the primary flux. So the primary coil has less flux for each ampere. From outside it looks like a **smaller** inductance.
 
 ```formula
-$$L_{eff} = L_1-\frac{M^2}{L_2}$$
+$$L_{eff} = L_1 - \frac{M^2}{L_2}$$
 ```
 
-### This question
-$800-\dfrac{480^2}{600} = 800-384 = 416$ mH. Option **(A)**.
+Where does it come from? In the shorted winding the voltage is zero: $L_2I_2 + MI_1 = 0$, so $I_2 = -\dfrac{M}{L_2}I_1$. Put this into $V_1 = j\omega(L_1I_1 + MI_2)$.
+
+### This question, step by step
+1. $\dfrac{M^2}{L_2} = \dfrac{480^2}{600} = \dfrac{230\,400}{600} = 384$ mH.
+2. $L_{eff} = 800 - 384 = $ **416 mH**, option **(A)**.
+
+### Check
+The result must lie between 0 and 800 ✓. With perfect coupling it would be 0.
 
 ### Why not the others
-- **(D)** and all above 800 are impossible.
-- **(B)**, **(C)** simple differences ($800-600$). The trap.
+- **(B) 440** is $800 - 600\times0.6$ or a similar mix. It is near, so calculate exactly.
+- **(D) 920** and **(C) 200** come from adding or subtracting inductances directly: $800 + 600 - 480 = 920$ and $800 - 600 = 200$. This is the main trap: the short circuit is not a series connection.
+
+This is just what a **short-circuit test** measures: the leakage inductance.
 
 ```remember
-**Open: L₁. Shorted: L₁(1 − k²).** This is the leakage as seen by the short-circuit test.
+Shorted secondary: $L_1(1 - k^2)$. Good coupling, small inductance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39709,17 +39831,32 @@ The wattmeters used in the open-circuit test and the short-circuit test will res
 ', '**Answer: (C) possible at leading power factor load.**
 
 ### The idea
-With a leading load the drop over the reactance turns and **lifts** the voltage. At some angle it just makes up for the drop in the resistance: zero regulation.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-Option **(C)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+Can this sum become zero? With plus never. With minus yes: when both parts are equal.
+
+### This question, step by step
+1. Unity power factor: $\sin\phi = 0$. What is left is $R\%$: small, but not zero.
+2. Lagging: two positive parts. Never zero.
+3. Leading: $R\%\cos\phi - X\%\sin\phi = 0$ when $\tan\phi = \dfrac{R\%}{X\%}$. **Possible.** Option **(C)**.
+
+Why? A leading current (as from a capacitor) through a reactance **raises** the voltage. At one angle this rise just covers the loss on the resistance.
 
 ### Why not the others
-- **(D)** lagging: both drops add. The great trap.
-- **(B)** at unity the resistance part stays. **(A)** no.
+- **(B)** unity is the main trap: "the best power factor gives the best voltage". Good, but not perfect.
+- **(D)** lagging gives the largest drop.
+- **(A)** "not possible" forgets the leading loads.
+
+If the load leads even more, the regulation becomes **negative**: the voltage under load is higher than without.
 
 ```remember
-**Zero at $\tan\phi = \dfrac{\varepsilon_r}{\varepsilon_x}$, leading.** Beyond that the voltage even rises.
+Zero regulation: only **leading**, tan φ = R/X. Largest regulation: lagging, tan φ = X/R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39727,17 +39864,32 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) possible at leading power factor load.**
 
 ### The idea
-With a leading load the drop over the reactance turns and **lifts** the voltage. At some angle it just makes up for the drop in the resistance: zero regulation.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-Option **(C)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+Can this sum become zero? With plus never. With minus yes: when both parts are equal.
+
+### This question, step by step
+1. Unity power factor: $\sin\phi = 0$. What is left is $R\%$: small, but not zero.
+2. Lagging: two positive parts. Never zero.
+3. Leading: $R\%\cos\phi - X\%\sin\phi = 0$ when $\tan\phi = \dfrac{R\%}{X\%}$. **Possible.** Option **(C)**.
+
+Why? A leading current (as from a capacitor) through a reactance **raises** the voltage. At one angle this rise just covers the loss on the resistance.
 
 ### Why not the others
-- **(D)** lagging: both drops add. The great trap.
-- **(B)** at unity the resistance part stays. **(A)** no.
+- **(B)** unity is the main trap: "the best power factor gives the best voltage". Good, but not perfect.
+- **(D)** lagging gives the largest drop.
+- **(A)** "not possible" forgets the leading loads.
+
+If the load leads even more, the regulation becomes **negative**: the voltage under load is higher than without.
 
 ```remember
-**Zero at $\tan\phi = \dfrac{\varepsilon_r}{\varepsilon_x}$, leading.** Beyond that the voltage even rises.
+Zero regulation: only **leading**, tan φ = R/X. Largest regulation: lagging, tan φ = X/R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39767,16 +39919,29 @@ Option **(C)**.
 ', '**Answer: (A) 4.8.**
 
 ### The idea
-3 - 4 - 5: the whole 5%, resistance 3%, so reactance 4%. Each counts with its share of the angle.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-$3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+We are given the whole impedance, 5%, and the resistance, 3%. The two parts stand at a right angle, so the reactance comes from Pythagoras.
+
+### This question, step by step
+1. $X\% = \sqrt{5^2 - 3^2} = 4\%$. (The 3-4-5 triangle.)
+2. $\cos\phi = 0.8$, $\sin\phi = 0.6$, lagging: plus.
+3. Regulation: $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8%**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** are above 5%: impossible, for 5% is the largest there can be. The trap: taking x = 2 or 5.
+- **(B) 6.8**, **(C) 8.8** and **(D) 10.8** are all larger than 5%. That is impossible: the drop can never be more than the whole impedance. This is the quickest test, and it leaves only (A).
+- The usual slip is to take the 5% itself as the reactance: $2.4 + 3.0 = 5.4$. This is the main trap.
+
+The largest possible regulation is just 5%, at a power factor of $3/5 = 0.6$ lagging.
 
 ```remember
-**Regulation never exceeds the % impedance.** The largest at tan φ = x/r.
+Regulation ≤ **Z%**. Find X from Z and R with Pythagoras.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39784,16 +39949,29 @@ $3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
 ', solution_md = '**Answer: (A) 4.8.**
 
 ### The idea
-3 - 4 - 5: the whole 5%, resistance 3%, so reactance 4%. Each counts with its share of the angle.
+**Voltage regulation** says how much the voltage at the load falls when the load comes, in percent of the rated voltage. Two parts make it: the active current loses voltage on the resistance, the reactive current on the reactance.
 
-### This question
-$3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
+```formula
+$$\text{Reg}\% = R\%\cos\phi \pm X\%\sin\phi$$
+```
+
+Plus for a lagging load, minus for a leading one.
+
+We are given the whole impedance, 5%, and the resistance, 3%. The two parts stand at a right angle, so the reactance comes from Pythagoras.
+
+### This question, step by step
+1. $X\% = \sqrt{5^2 - 3^2} = 4\%$. (The 3-4-5 triangle.)
+2. $\cos\phi = 0.8$, $\sin\phi = 0.6$, lagging: plus.
+3. Regulation: $3\times0.8 + 4\times0.6 = 2.4 + 2.4 = $ **4.8%**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** are above 5%: impossible, for 5% is the largest there can be. The trap: taking x = 2 or 5.
+- **(B) 6.8**, **(C) 8.8** and **(D) 10.8** are all larger than 5%. That is impossible: the drop can never be more than the whole impedance. This is the quickest test, and it leaves only (A).
+- The usual slip is to take the 5% itself as the reactance: $2.4 + 3.0 = 5.4$. This is the main trap.
+
+The largest possible regulation is just 5%, at a power factor of $3/5 = 0.6$ lagging.
 
 ```remember
-**Regulation never exceeds the % impedance.** The largest at tan φ = x/r.
+Regulation ≤ **Z%**. Find X from Z and R with Pythagoras.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -39823,16 +40001,27 @@ $3\cdot0.8+4\cdot0.6 = 4.8\%$. Option **(A)**.
 ', '**Answer: (C) 5 %.**
 
 ### The idea
-How much does the voltage sink from no load to load, compared with the no-load value?
+**Regulation** compares two numbers: the voltage without load and the voltage with load. How much is lost, in percent?
 
-### This question
-$\dfrac{100-95}{100} = 5\%$. Option **(C)**.
+```formula
+$$\text{Reg} = \frac{V_{\text{no load}} - V_{\text{load}}}{V_{\text{rated}}}$$
+```
+
+### This question, step by step
+1. The transformer is 50 V / 100 V. So without load the secondary has 100 V.
+2. With load: 95 V.
+3. $\dfrac{100 - 95}{100} = $ **5%**, option **(C)**.
 
 ### Why not the others
-5.26 (divided by 95) would be the trap. **(A)**, **(B)**, **(D)** no.
+- Dividing by 95 gives 5.26%. This is the usual trap, though it is not offered here. Take the rated value as the base.
+- **(A) 4.5%**, **(B) 9%** and **(D) 1%** have no base. 9% would come close to comparing with the 50 V side: 5 V of 50 would be 10%.
+
+The 5 kVA and 50 Hz are not needed.
+
+For the user this means: a lamp made for 100 V gets only 95 V when everything is switched on. A good transformer has 2 to 5%.
 
 ```remember
-**The ratio 50/100 tells the no-load voltage: 100 V.**
+Regulation = (empty − loaded) ÷ **rated**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39840,16 +40029,27 @@ $\dfrac{100-95}{100} = 5\%$. Option **(C)**.
 ', solution_md = '**Answer: (C) 5 %.**
 
 ### The idea
-How much does the voltage sink from no load to load, compared with the no-load value?
+**Regulation** compares two numbers: the voltage without load and the voltage with load. How much is lost, in percent?
 
-### This question
-$\dfrac{100-95}{100} = 5\%$. Option **(C)**.
+```formula
+$$\text{Reg} = \frac{V_{\text{no load}} - V_{\text{load}}}{V_{\text{rated}}}$$
+```
+
+### This question, step by step
+1. The transformer is 50 V / 100 V. So without load the secondary has 100 V.
+2. With load: 95 V.
+3. $\dfrac{100 - 95}{100} = $ **5%**, option **(C)**.
 
 ### Why not the others
-5.26 (divided by 95) would be the trap. **(A)**, **(B)**, **(D)** no.
+- Dividing by 95 gives 5.26%. This is the usual trap, though it is not offered here. Take the rated value as the base.
+- **(A) 4.5%**, **(B) 9%** and **(D) 1%** have no base. 9% would come close to comparing with the 50 V side: 5 V of 50 would be 10%.
+
+The 5 kVA and 50 Hz are not needed.
+
+For the user this means: a lamp made for 100 V gets only 95 V when everything is switched on. A good transformer has 2 to 5%.
 
 ```remember
-**The ratio 50/100 tells the no-load voltage: 100 V.**
+Regulation = (empty − loaded) ÷ **rated**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40061,18 +40261,32 @@ Half load → **¼** of the copper loss. A third → 1/9. Double → 4 times. Ir
 ', '**Answer: (C) 80.0 % of the rated current.**
 
 ### The idea
-Best efficiency: copper loss = iron loss. But the 81 W were measured at 90% current, so first bring them to full load.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+But the short-circuit test was done with only 90% of the current. So the measured 81 W are not yet the full-load loss. Go up with the square.
 
 ### This question, step by step
-1. $\dfrac{81}{0.81} = 100$ W
-2. $\sqrt{\dfrac{64}{100}} = 0.8$. Option **(C)**.
+1. Iron loss (no-load test): 64 W.
+2. Copper loss at 90%: 81 W. At 100%: $\dfrac{81}{0.9^2} = \dfrac{81}{0.81} = 100$ W.
+3. $x = \sqrt{\dfrac{64}{100}} = 0.8$.
+4. Best at **80%** of the rated current, option **(C)**.
+
+### Check
+At 80%: copper loss $0.64\times100 = 64$ W = iron loss ✓.
 
 ### Why not the others
-- **(D) 88.8** uses 81 W directly. The great trap.
-- **(B) 64** forgets the root. **(A)** no.
+- **(D) 88.8%** is $\sqrt{64/81} = \dfrac89$. This is the main trap: 81 W was taken as the full-load loss.
+- **(B) 64.0%** is $\dfrac{64}{100}$ without the root.
+- **(A) 50.0%** has no base.
+
+The numbers 64, 81 and 100 are all squares. That is a sign that you are on the right way.
 
 ```remember
-**Copper loss ∝ current².** So always ask: at which current was it measured?
+Test at 90%: divide by **0.81** first. Then the root of iron ÷ copper.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40080,18 +40294,32 @@ Best efficiency: copper loss = iron loss. But the 81 W were measured at 90% curr
 ', solution_md = '**Answer: (C) 80.0 % of the rated current.**
 
 ### The idea
-Best efficiency: copper loss = iron loss. But the 81 W were measured at 90% current, so first bring them to full load.
+A transformer has two losses. The **iron loss** is always the same, day and night, because it depends on the voltage. The **copper loss** grows with the **square** of the current. The efficiency is best at the load where both are equal:
+
+```formula
+$$x = \sqrt{\frac{P_{iron}}{P_{copper,\,full}}}$$
+```
+
+But the short-circuit test was done with only 90% of the current. So the measured 81 W are not yet the full-load loss. Go up with the square.
 
 ### This question, step by step
-1. $\dfrac{81}{0.81} = 100$ W
-2. $\sqrt{\dfrac{64}{100}} = 0.8$. Option **(C)**.
+1. Iron loss (no-load test): 64 W.
+2. Copper loss at 90%: 81 W. At 100%: $\dfrac{81}{0.9^2} = \dfrac{81}{0.81} = 100$ W.
+3. $x = \sqrt{\dfrac{64}{100}} = 0.8$.
+4. Best at **80%** of the rated current, option **(C)**.
+
+### Check
+At 80%: copper loss $0.64\times100 = 64$ W = iron loss ✓.
 
 ### Why not the others
-- **(D) 88.8** uses 81 W directly. The great trap.
-- **(B) 64** forgets the root. **(A)** no.
+- **(D) 88.8%** is $\sqrt{64/81} = \dfrac89$. This is the main trap: 81 W was taken as the full-load loss.
+- **(B) 64.0%** is $\dfrac{64}{100}$ without the root.
+- **(A) 50.0%** has no base.
+
+The numbers 64, 81 and 100 are all squares. That is a sign that you are on the right way.
 
 ```remember
-**Copper loss ∝ current².** So always ask: at which current was it measured?
+Test at 90%: divide by **0.81** first. Then the root of iron ÷ copper.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -41121,16 +41349,26 @@ between A and B?
 ', '**Answer: (A) Star - Star ($\theta = 0°$).**
 
 ### The idea
-Four transformers in a ring. Going once round, one must come back to the same angle. Otherwise a voltage is left over and drives a huge ring current.
+Four transformers form a **ring**. If you walk once around and come back, you must arrive at the same voltage, in size and in angle. If the angles do not add up to zero, there is a voltage left over in the ring. It would drive an enormous current round and round.
 
-### This question
-$+30° - 30° + \theta + 0° = 0$: $\theta = 0$: star-star. Option **(A)**.
+```formula
+$$\text{sum of all phase shifts around the ring} = 0$$
+```
+
+### This question, step by step
+1. One way from 400 kV to 220 kV: the autotransformer, 0°.
+2. The other way: 400 kV → 15 kV → bus A → bus B. The two known transformers have shifts of 30° and −30°. They cancel.
+3. So the unknown one must have **0°**.
+4. **Star-star** gives 0°. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** leave ±30°: about 52% of the voltage would drive the ring current. The trap: continuing the pattern delta-star.
+- **(B)** and **(C)** have ±30°. This is the main trap: "the others have 30°, so this one must balance it". But the two already balance **each other**.
+- **(D)** star-zigzag also has a shift of 30°.
+
+What would happen with 30° left over? The voltage difference would be $2\sin15^\circ = 52\%$ of the full voltage, on a few percent of impedance: about like a short circuit.
 
 ```remember
-**Same rule for paralleling transformers: the same clock number.**
+Ring of transformers: the shifts must **add to zero**. Star-star and auto: 0°, star-delta: 30°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41149,16 +41387,26 @@ between A and B?
 ', solution_md = '**Answer: (A) Star - Star ($\theta = 0°$).**
 
 ### The idea
-Four transformers in a ring. Going once round, one must come back to the same angle. Otherwise a voltage is left over and drives a huge ring current.
+Four transformers form a **ring**. If you walk once around and come back, you must arrive at the same voltage, in size and in angle. If the angles do not add up to zero, there is a voltage left over in the ring. It would drive an enormous current round and round.
 
-### This question
-$+30° - 30° + \theta + 0° = 0$: $\theta = 0$: star-star. Option **(A)**.
+```formula
+$$\text{sum of all phase shifts around the ring} = 0$$
+```
+
+### This question, step by step
+1. One way from 400 kV to 220 kV: the autotransformer, 0°.
+2. The other way: 400 kV → 15 kV → bus A → bus B. The two known transformers have shifts of 30° and −30°. They cancel.
+3. So the unknown one must have **0°**.
+4. **Star-star** gives 0°. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(C)**, **(D)** leave ±30°: about 52% of the voltage would drive the ring current. The trap: continuing the pattern delta-star.
+- **(B)** and **(C)** have ±30°. This is the main trap: "the others have 30°, so this one must balance it". But the two already balance **each other**.
+- **(D)** star-zigzag also has a shift of 30°.
+
+What would happen with 30° left over? The voltage difference would be $2\sin15^\circ = 52\%$ of the full voltage, on a few percent of impedance: about like a short circuit.
 
 ```remember
-**Same rule for paralleling transformers: the same clock number.**
+Ring of transformers: the shifts must **add to zero**. Star-star and auto: 0°, star-delta: 30°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

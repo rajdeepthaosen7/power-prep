@@ -13,6 +13,14 @@ When a function has two or more inputs, like $f(x, y)$, we can change one input 
 - **Euler's theorem:** if $f$ is homogeneous of degree $n$ (every term has total power $n$), then $x f_x + y f_y = n f$.
 ```
 
+### What a partial derivative means
+
+Stand on the side of a hill. The height $f$ depends on how far east ($x$) and how far north ($y$) you are. Walk one step **east only**: how steep is it? That is $f_x$. One step **north only**: that is $f_y$.
+
+**Total differential.** Walk $dx$ east and then $dy$ north. The height gained is $f_xdx$ on the first piece plus $f_ydy$ on the second. For small steps you may add them: $df = f_xdx + f_ydy$. Divide by $dt$ and you have the chain rule.
+
+**Euler's theorem.** If every term has degree $n$, then making both inputs $t$ times as large makes $f$ exactly $t^n$ times as large: $f(tx, ty) = t^nf(x, y)$. Differentiate with $t$ and put $t = 1$: left side $xf_x + yf_y$, right side $nf$.
+
 ```example Worked example 1: first and second partial derivatives
 $f(x, y) = x^3y^2 + 4xy$. Find $f_x$, $f_y$ and $f_{xy}$.
 :::given $\given{f = x^3y^2 + 4xy}$
@@ -62,6 +70,16 @@ $2x^2 + 6xy + 2y^2 = 2f$
 - $rt - s^2 > 0$ and $r > 0$: **minimum**. $rt - s^2 > 0$ and $r < 0$: **maximum**. $rt - s^2 < 0$: **saddle point** (neither). $rt - s^2 = 0$: test fails.
 - If $f$ depends only on $u = x + y$, then $f$ has the same value all along each line $x + y = $ constant, so a minimum is reached on a **whole line** (infinitely many points).
 ```
+
+### Why the test is $rt - s^2$
+
+At a flat point the hill looks like $\frac12(r\,h^2 + 2s\,hk + t\,k^2)$ for a small step $(h, k)$. Is this always positive (a pit), always negative (a top), or sometimes one and sometimes the other (a saddle, like a mountain pass)? Complete the square:
+
+$$r\,h^2 + 2s\,hk + t\,k^2 = \frac1r\left[(rh + sk)^2 + (rt - s^2)k^2\right]$$
+
+If $rt - s^2 > 0$, the bracket is a sum of two squares and never negative. Then only the sign of $r$ decides: plus is a minimum, minus a maximum. If $rt - s^2 < 0$, the bracket can have both signs, so it goes up in one direction and down in another: a **saddle**.
+
+![Three kinds of flat point: a pit, a top and a pass](fig:cal-saddle)
 
 ```example Worked example 4: a minimum of two variables
 Find the minimum of $f(x, y) = x^2 + y^2 - 4x + 6y + 15$.

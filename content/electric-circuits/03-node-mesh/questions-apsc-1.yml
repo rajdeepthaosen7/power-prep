@@ -112,6 +112,8 @@
   stem: |
     The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
 
+    ![A 20 A source at a, a 10 A source at b, three resistors](fig:q-eiped2024-34)
+
     *(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
   options:
   - label: A

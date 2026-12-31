@@ -19,6 +19,16 @@ Maxima and minima is the most asked calculus topic in GATE EE: about one questio
 - **Derivative of an integral:** $\dfrac{d}{dx}\displaystyle\int_a^x g(t)\,dt = g(x)$.
 ```
 
+### Why these tests work
+
+![Slope + 0 −: a top. Slope − 0 +: a bottom](fig:cal-turning)
+
+- **Flat at the top.** Walk over a hill. First you go up (slope positive), then down (slope negative). Between them the slope must pass through 0. In a valley it is the other way.
+- **$f''$ tells the bending.** $f''$ is the change of the slope. If $f'' < 0$, the slope is falling: from plus to minus. That is a hill. If $f'' > 0$, the slope is rising: a valley. If $f'' = 0$, it does not tell, so look at the signs of $f'$ yourself.
+- **Why the ends count.** On a closed piece of road the highest place may simply be where the road stops, still going up. There the slope is not 0. So the ends must always be compared.
+- **$f'' > 0$ everywhere: at most one minimum.** The slope only grows. So it can pass through 0 only once, from minus to plus. It may never reach 0 at all, as with $e^x$, so even one minimum is not promised.
+- **Derivative of an integral.** $\int_a^xg\,dt$ is the area up to $x$. Move $x$ by a small $dx$, and a thin strip of height $g(x)$ is added. So the area grows at the rate $g(x)$.
+
 ```example Worked example 1: increasing and decreasing
 Where is $f(x) = x^3 - 3x^2 - 9x + 4$ decreasing?
 :::given $\given{f'(x) = 3x^2 - 6x - 9}$

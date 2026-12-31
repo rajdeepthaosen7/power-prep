@@ -11,6 +11,13 @@ A few GATE maths questions are plain algebra: the roots of a polynomial, a pair 
 - Factor by grouping: $x^3 + x^2 + x + 1 = x^2(x + 1) + (x + 1) = (x + 1)(x^2 + 1)$.
 ```
 
+### Why these facts are true
+
+- **Sum and product.** If the roots are $\alpha, \beta$, then $ax^2 + bx + c = a(x - \alpha)(x - \beta)$. Multiply out: $a[x^2 - (\alpha + \beta)x + \alpha\beta]$. Compare: $\alpha + \beta = -\frac ba$, $\alpha\beta = \frac ca$. The cubic goes in the same way.
+- **Conjugate pairs.** With real coefficients nothing in the equation tells $+j$ from $-j$. If $a + jb$ makes it zero, so must $a - jb$.
+- **Odd degree has a real root.** For large positive $x$ the highest power wins and the curve is far up; for large negative $x$ it is far down (or the reverse). In between it must cross the axis.
+- **Opposite signs mean a root between.** A joined curve cannot get from below the axis to above it without crossing. If it only rises, it crosses only once.
+
 ```example Worked example 1: factor by grouping
 Find the roots of $x^3 - 2x^2 + 4x - 8 = 0$.
 :::given four terms, try grouping in pairs
@@ -102,6 +109,8 @@ $y = 4$, $\sqrt x = 2$, $x = 4$
 - Two circles cut **orthogonally** (their tangents at a meeting point are at right angles) when $d^2 = r_1^2 + r_2^2$, where $d$ is the distance between the centres. Same thing: $2g_1g_2 + 2f_1f_2 = c_1 + c_2$.
 - Subtracting the equations of two meeting circles gives the straight line through their meeting points.
 ```
+
+**Why $d^2 = r_1^2 + r_2^2$?** At the meeting point the radius of each circle is square to its own tangent. If the tangents are at right angles, then so are the two radii. The two radii and the line between the centres form a right-angled triangle, and that is Pythagoras.
 
 ```example Worked example 7: orthogonal circles
 The circles $x^2 + y^2 = 4$ and $(x - 3)^2 + y^2 = r^2$ cut orthogonally. Find $r$.

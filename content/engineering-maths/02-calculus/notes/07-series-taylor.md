@@ -10,6 +10,20 @@ A **series** adds up infinitely many terms. Some sums have a finite value (they 
 - **Ratio test:** if $\left|\dfrac{a_{n+1}}{a_n}\right| \to L$, the series converges for $L < 1$ and diverges for $L > 1$.
 ```
 
+### Where these sums come from
+
+**Geometric series.** Call the sum $S = 1 + r + r^2 + \dots$ Multiply by $r$: $rS = r + r^2 + \dots$ That is the same list without the first 1. So $S - rS = 1$ and $S = \frac{1}{1 - r}$. A picture for $r = \frac12$: eat half a cake, then half of the rest, and so on. All pieces together make one cake: $\frac12 + \frac14 + \frac18 + \dots = 1$.
+
+![Half, a quarter, an eighth and so on fill exactly one square](fig:cal-geo)
+
+**Why $|r| < 1$?** Otherwise the pieces do not shrink, and the sum never settles.
+
+**$\sum nr^n$.** Differentiate $1 + r + r^2 + r^3 + \dots = \frac{1}{1 - r}$ on both sides: $1 + 2r + 3r^2 + \dots = \frac{1}{(1 - r)^2}$. Multiply by $r$.
+
+**Why does $\sum\frac1n$ diverge although its terms go to 0?** Put it in groups: $\frac13 + \frac14 > \frac12$, then $\frac15 + \dots + \frac18 > \frac12$, and the next eight again more than $\frac12$. There is no end to these halves.
+
+**Ratio test.** If each term is about $L$ times the one before, the series behaves like a geometric series with $r = L$.
+
 ```example Worked example 1: a geometric series
 Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \dots$
 :::given first term $a = 1$, ratio $r = \tfrac13$
@@ -56,6 +70,20 @@ $L = \tfrac13 < 1$
 - **Even** functions ($\cos x$, $e^{x^2}$) have only even powers; **odd** functions ($\sin x$, $\tan x$) only odd powers.
 - Replace $x$ by $2x$, $-x$, $x^2$ inside a known series to get a new one.
 ```
+
+### Where Taylor's formula comes from
+
+A computer can only add and multiply. How does it find $\sin0.3$? We look for a polynomial that **copies** the function near one point. Say $f(x) = c_0 + c_1x + c_2x^2 + c_3x^3 + \dots$ Which numbers $c$?
+
+- Put $x = 0$: all terms but the first vanish, so $c_0 = f(0)$.
+- Differentiate once and put $x = 0$: $c_1 = f'(0)$.
+- Differentiate twice: $2c_2 = f''(0)$. Three times: $3\cdot2\,c_3 = f^{(3)}(0)$.
+
+So $c_n = \frac{f^{(n)}(0)}{n!}$. The factorial is just what $n$ differentiations bring down from $x^n$. **In words: the polynomial has the same height, the same slope, the same bending and so on as the function.** Each new term keeps the copy good a little further.
+
+![Each new term copies sin x a little further](fig:cal-taylor)
+
+This is also why $\sin x \approx x$ for small angles: it is the first term, and the next one, $\frac{x^3}{6}$, is tiny.
 
 ```example Worked example 4: one coefficient
 Find the coefficient of $x^3$ in the Maclaurin series of $e^{2x}$.

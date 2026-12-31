@@ -11,6 +11,10 @@ $$\int_{x=a}^{b}\int_{y = y_1(x)}^{y_2(x)} f(x, y)\,dy\,dx$$
 - **Volume** under $z = f(x, y)$ over $R$: $\iint_R f\,dA$. **Area** of $R$: $\iint_R 1\,dA$.
 ```
 
+### What the two integrals do
+
+Cut a loaf of bread. First take one slice at a fixed $x$: its area is $\int f\,dy$. Then add all slices along $x$: $\int(\text{slice area})\,dx$. This is why the inner limits may depend on $x$ (the slices have different lengths), but the outer limits must be plain numbers (the loaf begins and ends somewhere).
+
 ```example Worked example 1: a rectangle
 Find $\displaystyle\int_0^1\int_0^2 xy^2\,dy\,dx$.
 :::given a rectangle and a product $x \cdot y^2$
@@ -52,6 +56,27 @@ $\tfrac13$
 
 ## Changing the order of integration
 
+You may also cut the same loaf the other way. The bread is the same, only the slices differ. **Never turn the limits round by rule. Draw the region, turn your knife, and read the new limits from the picture.**
+
+![The same region cut in two ways](fig:cal-order)
+
+Why would one change the order? Because sometimes only one way can be done by hand. $\int e^{y^2}dy$ has no simple answer. But if we first integrate over $x$, a factor $y$ appears, and $ye^{y^2}$ is easy.
+
+```example Worked example: the limits from two curves (GATE 2009)
+$f(x, y)$ is defined on the unit square. Write the volume under $f$ over the region where $x > y^2$ and $y > x^2$.
+:::given $\given{x > y^2},\ \given{y > x^2}$ inside the unit square
+:::find the limits
+:::idea Two parabolas that meet at $(0, 0)$ and $(1, 1)$. The region is the leaf between them.
+:::step Cut upwards at a fixed $x$. The lower edge is $y = x^2$.
+from $y = x^2$
+:::step The upper edge comes from $x = y^2$, that is $y = \sqrt x$.
+to $y = \sqrt x$
+:::step The leaf reaches from $x = 0$ to $x = 1$.
+outer limits 0 and 1
+:::answer $\ans{\displaystyle\int_0^1\int_{x^2}^{\sqrt x}f(x, y)\,dy\,dx}$
+:::remember **Options with letters in the outer limits can be crossed out at once.**
+```
+
 ```example Worked example 4: reversing the order
 Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
 :::given for each $x$ in $[0, 1]$, $y$ runs from $x$ to 1: the triangle above the line $y = x$
@@ -70,6 +95,14 @@ $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 - Polar: $x = r\cos\theta$, $y = r\sin\theta$, $\;dx\,dy = r\,dr\,d\theta$.
 - Change the **limits** too: find where the old boundaries go in the new variables.
 ```
+
+### Why the factor $|J|$, and why $r\,dr\,d\theta$
+
+In the new variables a small square $du\,dv$ is not a small square in the old picture. It is a small slanted patch. How large is it? In linear algebra we saw it: the determinant is the factor by which areas grow. So $dx\,dy = |J|\,du\,dv$.
+
+![The small patch in polar form has the sides dr and r dθ](fig:cal-polar)
+
+In polar form you see it at once. The patch has one side $dr$ and another side which is an arc: $r\,d\theta$. The further out, the longer the arc. So the area is $r\,dr\,d\theta$.
 
 ```example Worked example 5: change of variables
 Rewrite $\displaystyle\int_0^4\int_{y}^{y + 2} (x - y)\,dx\,dy$ using $u = x - y$, $v = y$.

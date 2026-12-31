@@ -15,6 +15,8 @@ sections:
   items:
   - text: 'Network elements: ideal voltage and current sources, dependent sources, R, L, C, M element'
     topics:
+    - ec9-mutual
+    - ec9-transformer
     - ec1-charge-current-voltage
     - ec1-power-energy
     - ec1-kinds-of-elements
@@ -30,6 +32,9 @@ sections:
     - ideal-transformer-impedance-matching-279
   - text: 'Network solution methods: KCL, KVL, Node and Mesh analysis'
     topics:
+    - ec3-graph
+    - ec3-nodal
+    - ec3-mesh
     - ec1-kcl-kvl-first-look
     - ec2-kirchhoffs-laws
     - ec2-series-parallel
@@ -42,16 +47,27 @@ sections:
     - network-graph-theory-91
   - text: 'Network theorems: Thevenin''s, Norton''s, Superposition and Maximum Power Transfer Theorem'
     topics:
+    - ec4-superposition
+    - ec4-source-transformation
+    - ec4-thevenin-norton
+    - ec4-dependent
+    - ec4-max-power
     - thevenin-norton-36
     - superposition-164
     - maximum-power-transfer-40
   - text: Transient response of DC and AC Networks
     topics:
+    - ec5-initial-final
+    - ec5-first-order
+    - ec5-second-order
+    - ec5-sinusoidal
     - transients-rc-ideal-elements-88
     - transients-rl-switching-dc-offset-315
     - state-equations-of-networks-190
   - text: Sinusoidal steady-state analysis
     topics:
+    - ec6-phasors
+    - ec6-power
     - ac-phasor-circuits-impedance-35
     - network-functions-driving-point-impedance-258
     - transfer-function-of-rlc-network-239
@@ -59,6 +75,8 @@ sections:
     - series-rlc-response-to-square-wave-harmonics-283
   - text: Resonance
     topics:
+    - ec7-series
+    - ec7-parallel-q
     - resonance-q-factor-337
     - q-factor-of-coils-246
     - ac-circuits-resonance-203
@@ -66,9 +84,13 @@ sections:
     - resonance-parallel-lc-impedance-vs-frequency-269
   - text: Two port networks
     topics:
+    - ec10-parameters
+    - ec10-conversions
     - two-port-parameters-37
   - text: Balance three phase circuits
     topics:
+    - ec11-balanced
+    - ec11-unbalanced
     - balanced-3-phase-circuits-41
     - three-phase-circuits-unbalanced-87
     - balanced-polyphase-currents-89
@@ -77,6 +99,8 @@ sections:
     - ec2-star-delta
   - text: Complex power and power factor in AC circuits
     topics:
+    - ec8-power
+    - ec6-power
     - ac-power-p-q-pf-complex-power-34
 - code: '2'
   subject: electromagnetic-fields
@@ -96,11 +120,18 @@ sections:
     - poisson-laplace-equations-47
   - text: Effect of dielectric medium, Capacitance of simple configurations
     topics:
+    - ef2-conductors
+    - ef2-dielectrics
+    - ef2-capacitance
+    - ef2-chapter-summary
     - dielectric-boundary-conditions-278
     - dielectric-insulating-materials-249
     - capacitance-stored-energy-breakdown-131
   - text: Bio-Savart's law, Ampere's law, Curl
     topics:
+    - ef3-biot-savart
+    - ef3-biot-ampere
+    - ef3-b-field-boundaries
     - biot-savart-ampere-s-law-49
     - curl-ampere-s-law-current-density-170
     - divergence-of-b-solenoidal-field-133
@@ -108,6 +139,10 @@ sections:
     - magnetic-boundary-conditions-288
   - text: Faraday's law, Lorentz force
     topics:
+    - ef4-faraday
+    - ef4-maxwell
+    - ef4-waves
+    - ef3-lorentz
     - faraday-s-law-induced-emf-267
     - faraday-s-law-induced-emf-371
     - lorentz-force-charge-in-e-and-b-fields-351
@@ -137,6 +172,10 @@ sections:
     - impulse-step-functions-and-response-137
   - text: Linear time invariant and causal systems
     topics:
+    - sg2-impulse-step
+    - sg2-convolution
+    - sg2-causality-stability
+    - sg2-eigen
     - sg1-system-properties
     - causality-and-stability-92
     - convolution-191
@@ -147,12 +186,21 @@ sections:
     - lti-filtering-of-sinusoids-341
   - text: Fourier series representation of Continuous and discrete time periodic signals
     topics:
+    - sg3-periodicity
+    - sg3-series
+    - sg3-symmetry
     - fourier-series-symmetry-periodicity-55
   - text: Sampling theorem
     topics:
+    - sg6-sampling
     - sampling-theorem-nyquist-rate-56
   - text: Applications of Fourier Transform for continuous and discrete time signals
     topics:
+    - sg4-transform
+    - sg4-properties
+    - sg4-filters
+    - sg6-dtft
+    - sg6-dft
     - fourier-transform-properties-51
     - frequency-response-dtft-93
     - distortionless-transmission-linear-phase-201
@@ -160,6 +208,13 @@ sections:
     - transfer-function-filter-type-313
   - text: Laplace Transform and Z transform
     topics:
+    - sg5-definition
+    - sg5-properties
+    - sg5-inverse
+    - sg5-laplace
+    - sg5-lti-response
+    - sg7-transform
+    - sg7-roc
     - laplace-transform-incl-final-value-theorem-58
     - lti-system-response-laplace-52
     - z-transform-53
@@ -170,6 +225,12 @@ sections:
   items:
   - text: 'Single phase transformer: equivalent circuit, phasor diagram, open circuit and short circuit tests, regulation and efficiency'
     topics:
+    - em3-principle
+    - em3-no-load
+    - em3-equivalent
+    - em3-tests
+    - em3-regulation
+    - em3-efficiency
     - em1-emf-equation
     - transformers-equivalent-circuit-262
     - transformers-equivalent-circuit-inductance-270
@@ -184,15 +245,20 @@ sections:
     - transformers-kva-loading-322
   - text: 'Three-phase transformers: connections, vector groups, parallel operation'
     topics:
+    - em4-connections
+    - em4-parallel
     - transformers-3-phase-connections-vector-groups-146
     - transformers-third-harmonics-connections-223
     - transformers-parallel-operation-140
     - transformers-three-winding-284
   - text: Auto-transformer
     topics:
+    - em4-auto
     - transformers-autotransformer-141
   - text: Electromechanical energy conversion principles
     topics:
+    - em5-energy
+    - em5-windings
     - em1-induced-emf
     - em1-force-energy
     - electromechanical-energy-conversion-138
@@ -200,6 +266,13 @@ sections:
     - machine-construction-damper-bars-skewing-compensating-winding-329
   - text: 'DC machines: separately excited, series and shunt, motoring and generating mode of operation and their characteristics, speed control of dc motors'
     topics:
+    - em2-construction
+    - em2-windings-emf
+    - em2-armature-reaction
+    - em2-generators
+    - em2-motor
+    - em2-motor-types
+    - em2-starting-control-braking
     - dc-machines-armature-reaction-61
     - dc-machines-armature-winding-96
     - dc-machines-braking-66
@@ -213,6 +286,11 @@ sections:
   - text: 'Three-phase induction machines: principle of operation, types, performance, torque-speed characteristics, no-load and blocked-rotor tests, equivalent circuit,
       starting and speed control'
     topics:
+    - em6-rotating-field
+    - em6-slip-power
+    - em6-equivalent-torque
+    - em7-starting
+    - em7-speed-control
     - induction-generator-255
     - induction-motor-air-gap-no-load-pf-143
     - induction-motor-crawling-cogging-142
@@ -230,11 +308,17 @@ sections:
     - induction-motor-v-f-speed-control-106
   - text: Operating principle of single-phase induction motors
     topics:
+    - em6-single-phase
+    - em7-stepper
     - single-phase-induction-motor-101
     - special-machines-stepper-motor-189
   - text: 'Synchronous machines: cylindrical and salient pole machines, performance and characteristics, regulation and parallel operation of generators, starting
       of synchronous motors'
     topics:
+    - em8-armature-reaction
+    - em8-regulation
+    - em9-power-angle
+    - em9-v-curves
     - synchronous-machines-armature-reaction-103
     - synchronous-machines-excitation-on-infinite-bus-145
     - synchronous-machines-hunting-damper-259
@@ -249,6 +333,8 @@ sections:
     - synchronous-machines-voltage-regulation-305
   - text: Types of losses and efficiency calculations of electric machines
     topics:
+    - em2-losses-efficiency
+    - em3-efficiency
     - em1-bh-hysteresis
     - em1-core-losses
     - dc-machines-losses-efficiency-361
@@ -363,6 +449,7 @@ sections:
     - transfer-function-basics-type-order-81
   - text: Feedback principle, transfer function
     topics:
+    - ct1-transfer-function
     - ct1-feedback-effects
     - feedback-tacho-derivative-feedback-233
     - transfer-function-basics-type-order-81
@@ -373,6 +460,11 @@ sections:
     - ct1-signal-flow-graphs
   - text: Transient and Steady-state analysis of linear time invariant systems
     topics:
+    - ct2-poles-response
+    - ct2-first-order
+    - ct2-second-order
+    - ct2-specs
+    - ct2-steady-state-error
     - first-order-system-time-constant-80
     - second-order-system-damping-overshoot-79
     - steady-state-error-196
@@ -383,6 +475,12 @@ sections:
     - frequency-response-sinusoidal-steady-state-121
   - text: Stability using Routh, Hurwitz and Nyquist criteria, plots
     topics:
+    - ct3-stability
+    - ct3-routh
+    - ct5-basics
+    - ct5-bode
+    - ct5-nyquist
+    - ct5-margins
     - routh-hurwitz-stability-119
     - nyquist-criterion-340
     - nyquist-plot-280
@@ -395,13 +493,20 @@ sections:
     note: The APSC text says "plots"; the GATE syllabus it copies says "Bode plots".
   - text: Root loci
     topics:
+    - ct4-concept
+    - ct4-rules
     - root-locus-77
   - text: Lag, lead and Lead-lag compensators; P, PI and PID controllers
     topics:
+    - ct6-lead-lag
+    - ct6-pid
     - lead-lag-compensators-83
     - p-pi-pd-pid-controllers-84
   - text: State space model, Solution of state equation of LTI systems
     topics:
+    - ct7-model
+    - ct7-solution
+    - ct7-discrete
     - state-space-82
   - text: R.M.S. value, average value calculation for any general periodic waveform
     subject: signals-systems
@@ -477,12 +582,16 @@ sections:
   items:
   - text: 'Simple diode circuits: clipping, clamping, rectifiers'
     topics:
+    - ad5-diode-circuits
+    - ad5-zener
     - diode-circuits-7
     - diode-rectifiers-peak-inverse-voltage-160
     - zener-regulator-162
     - semiconductor-devices-mos-capacitor-327
   - text: 'Amplifiers: biasing, equivalent circuit and frequency response'
     topics:
+    - ad6-bjt
+    - ad6-mosfet-feedback
     - bjt-biasing-region-of-operation-8
     - bjt-current-mirror-210
     - bjt-small-signal-amplifier-11
@@ -493,12 +602,19 @@ sections:
     - power-amplifiers-push-pull-efficiency-178
   - text: Oscillators and feedback amplifiers
     topics:
+    - ad7-filters-oscillators
+    - ad6-mosfet-feedback
+    - ad7-feedback
     - oscillators-257
     - oscillators-wien-bridge-250
     - feedback-amplifiers-impedance-240
     - op-amp-feedback-topologies-219
   - text: 'Operational amplifiers: characteristics and applications'
     topics:
+    - ad7-basics
+    - ad7-feedback
+    - ad7-circuits
+    - ad7-integrator
     - op-amp-basics-ideal-gbw-instrumentation-amp-10
     - op-amp-circuits-221
     - op-amp-circuits-precision-rectifier-301
@@ -508,13 +624,21 @@ sections:
     - op-amp-circuits-astable-multivibrator-281
   - text: Single stage active filters, Sallen Key, Butterworth
     topics:
+    - ad7-filters-oscillators
     - op-amp-active-filters-9
   - text: VCOs and timers
     topics:
+    - ad7-filters-oscillators
     - 555-timer-194
     - multivibrators-263
   - text: Combinatorial sequential logical circuits
     topics:
+    - ad2-adders
+    - ad2-comparator
+    - ad2-chapter-summary
+    - ad3-flip-flops
+    - ad3-counters
+    - ad4-logic-families
     - ad1-boolean-algebra
     - ad1-k-maps
     - combinational-logic-adders-13
@@ -529,15 +653,19 @@ sections:
     - logic-gates-propagation-delay-226
   - text: Multiplexers, demultiplexers
     topics:
+    - ad2-mux
     - multiplexer-14
   - text: Schmitt triggers
     topics:
+    - ad7-filters-oscillators
     - op-amp-comparator-schmitt-trigger-181
     - schmitt-trigger-oscillator-332
   - text: Sample and hold circuits
-    topics: []
+    topics:
+    - ad4-converters
   - text: A/D and D/A converters
     topics:
+    - ad4-converters
     - a-d-converter-flash-294
     - a-d-converter-quantization-output-code-349
     - a-d-converter-resolution-bits-287
@@ -548,6 +676,7 @@ sections:
   items:
   - text: Static V-I characteristics and firing/gating circuits for Thyristor, MOSFET, IGBT
     topics:
+    - pe1-exam-map
     - pe1-scr
     - pe1-commutation
     - pe1-transistors

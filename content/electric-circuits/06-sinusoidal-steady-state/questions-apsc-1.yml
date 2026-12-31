@@ -275,6 +275,8 @@
   stem: |
     In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
 
+    ![Four branches with currents at one node](fig:q-uto2025-12)
+
     *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
   options:
   - label: A
