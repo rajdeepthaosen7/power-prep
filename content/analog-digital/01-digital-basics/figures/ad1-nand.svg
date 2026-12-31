@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<path d="M60 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="104.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="44.0" y1="60.0" x2="60.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="44.0" y1="80.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="108.0" y1="70.0" x2="124.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="44.0,60.0 32.0,60.0 32.0,80.0 44.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="14.0,70.0 32.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="32.0" cy="70.0" r="3" fill="currentColor"/>
+<text x="8.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="134.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ā</text>
+<text x="70.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOT: 1 gate</text>
+<path d="M200 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="244.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="184.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="184.0" y1="80.0" x2="200.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="248.0" y1="70.0" x2="264.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M290 52 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="334.0" cy="70.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="274.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="274.0" y1="80.0" x2="290.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><line x1="338.0" y1="70.0" x2="354.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="264.0,70.0 266.0,70.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="274.0,60.0 266.0,60.0 266.0,80.0 274.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="266.0" cy="70.0" r="3" fill="currentColor"/>
+<text x="176.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="176.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="368.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AB</text>
+<text x="270.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">AND: 2 gates</text>
+<path d="M440 27 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="484.0" cy="45.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="424.0" y1="35.0" x2="440.0" y2="35.0" stroke="currentColor" stroke-width="1.6"/><line x1="424.0" y1="55.0" x2="440.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/><line x1="488.0" y1="45.0" x2="504.0" y2="45.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M440 107 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="484.0" cy="125.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="424.0" y1="115.0" x2="440.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/><line x1="424.0" y1="135.0" x2="440.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="488.0" y1="125.0" x2="504.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M550 67 h22 a18 18 0 0 1 0 36 h-22 z" stroke="currentColor" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="594.0" cy="85.0" r="4.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="534.0" y1="75.0" x2="550.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/><line x1="534.0" y1="95.0" x2="550.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><line x1="598.0" y1="85.0" x2="614.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="424.0,35.0 412.0,35.0 412.0,55.0 424.0,55.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.0,45.0 412.0,45.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="412.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="388.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<polyline points="424.0,115.0 412.0,115.0 412.0,135.0 424.0,135.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.0,125.0 412.0,125.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="412.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="388.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polyline points="504.0,45.0 520.0,45.0 520.0,75.0 534.0,75.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="504.0,125.0 520.0,125.0 520.0,95.0 534.0,95.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="512.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ā</text>
+<text x="512.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B̄</text>
+<text x="636.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A+B</text>
+<text x="500.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">OR: 3 gates</text>
+</svg>
