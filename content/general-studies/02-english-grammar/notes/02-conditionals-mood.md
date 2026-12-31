@@ -26,7 +26,7 @@ The way it found is beautiful. The past is far from now. So to show that somethi
 
 Yesterday he missed a call and lost the job. He wants to imagine a different **yesterday**. But the past form is already used up for dreams about today. So he takes **one more step back**:
 
-- *If I **had answered**, I **would have got** the job.* (I did not, and I did not.)
+- *If I **had answered**, I **would have got** the job.* (I did not answer, and I did not get it.)
 
 ![Each step away from the truth is one step back for both verbs](fig:gs2-ladder)
 

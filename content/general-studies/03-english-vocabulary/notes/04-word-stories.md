@@ -221,6 +221,8 @@ The new officer checks every bill twice (1), scolds nobody but never leaves a fa
 Three small pictures of one person.
 :::find
 The word that suits each picture.
+:::idea
+Think of the store officer with his tea, the clean record, and the referee. Who does what?
 :::step Picture 1: hard to satisfy about small things
 fastidious
 :::step Picture 2: not one fault in the work
@@ -229,6 +231,7 @@ impeccable
 impartiality
 :::answer
 **1 fastidious, 2 impeccable, 3 impartiality.** The opposite of picture 3 would have been *nepotism*.
+:::remember **Fussy, faultless, fair: three different good officers.**
 ```
 
 ```example On the road
@@ -237,6 +240,8 @@ Water has covered the road (1). A tree lies across it (2). By evening the rain g
 Four moments in one evening.
 :::find
 The word for each.
+:::idea
+Go back to flood night. What came over the road, what stood in front, what grew weaker, who could not wait?
 :::step 1: waves have come over the road
 inundated
 :::step 2: something stands in front
@@ -247,6 +252,7 @@ abated
 restive
 :::answer
 **1 inundated, 2 obstacle, 3 abated, 4 restive.**
+:::remember **Restive is restless, never restful.**
 ```
 
 ```example Between two friends
@@ -255,6 +261,8 @@ Rina copied Jyoti's poem (1). Jyoti was hurt, but took no revenge (2). Rina came
 One quarrel, start to end.
 :::find
 The word for each step.
+:::idea
+It is Mridul's first week once more: the copied work, no revenge, a small voice, and friends again.
 :::step 1: kidnapping an idea
 plagiarism
 :::step 2: seizing back
@@ -265,6 +273,7 @@ contrite
 amicable
 :::answer
 **1 plagiarism, 2 reprisal (there was none), 3 contrite, 4 amicable.**
+:::remember **Contrite is the voice, reprisal is the fist, amicable is the handshake.**
 ```
 
 ## In the exam hall: a word you have never seen

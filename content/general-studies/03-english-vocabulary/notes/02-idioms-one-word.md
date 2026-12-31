@@ -1,244 +1,222 @@
-## What this lesson covers
+Four kinds of question live here: **sayings**, **one word for many**, **names of groups** and **spelling**. In the three APSC papers of 2023 they were 24 questions. They are often called "memory questions", and people learn long lists for them at night.
 
-Four kinds of "memory" questions: **idioms and phrases**, **one-word substitution**, **collective nouns** and **spellings**. In the 2023 APSC GS papers they were 16 questions together. Pure memory is tiring, so each section gives you a **reason or a pattern** to hang the words on: the story behind an idiom, the root behind a one-word answer, the rule behind a spelling.
+Let us not do that. Each of the four has a reason inside, and we will use the reason.
 
-## Part 1: Idioms and phrases
+## Part 1: More sayings, at the same tea stall
 
-```definition
-An **idiom** is a group of words whose meaning is **different from the meanings of its single words**. *To burn one's fingers* has nothing to do with fire: it means to suffer because you meddled in something.
+The sayings that APSC has asked are in the lesson *Sayings (idioms) at the tea stall*. You know the habit from there: **see the picture, then ask what situation it is like.** Here are the other common ones, as the talk goes on.
+
+> "Ratan, the panchayat wants to buy a **white elephant**," says Mira. "A fountain! Water costs money, and it will stand dry."
+>
+> "The chairman **has an axe to grind**. His brother sells fountains. I **smelt a rat** when he smiled."
+>
+> "Somebody must speak in the meeting. But who will **bell the cat**?"
+>
+> "Bina will. She does not **beat about the bush**. Last year she **took the bull by the horns** and asked for the accounts. The clerk had to **face the music**, and he was in **hot water** for months."
+>
+> "And her husband? Will he not **throw cold water** on it?"
+>
+> "He **is all at sea** in such things. But his **Achilles' heel** is his wife. He never says no to her."
+
+- **A white elephant.** The kings of Siam gave a white elephant to a man they wanted to ruin. He could not refuse it, could not make it work, and had to feed it. A **costly, useless thing**.
+- **To have an axe to grind.** A stranger praises a boy so sweetly that the boy turns the grindstone for his axe the whole morning. The praise had a purpose. A **selfish motive**.
+- **To smell a rat.** The cat's nose moves; nothing can be seen yet. To **suspect** something.
+- **To bell the cat.** The mice have a fine plan: hang a bell on the cat. Only, who will do it? To **take the risk for all**.
+- **To beat about the bush.** Hunters' men beat round the bush to drive out the birds; they never go in. To **avoid the main point**.
+- **To take the bull by the horns.** To **face the difficulty** straight.
+- **To face the music.** To **accept the punishment** or the bad result.
+- **In hot water.** In **trouble**. **To throw cold water** on a plan: to **discourage** it. The fire of the plan goes out.
+- **All at sea.** No land on any side. **Confused**.
+- **Achilles' heel.** His mother dipped the baby Achilles in a magic river so that nothing could wound him. But she held him by the heel, and there he stayed soft. The **one weak point**.
+
+> "They say the engineer **left no stone unturned** to find a cheaper fountain," says Ratan.
+>
+> "A **wild goose chase**," says Mira. "And he came at the **eleventh hour**, just **in the nick of time** for the vote. If they fight now, it only **adds fuel to the fire**. I wish they would **bury the hatchet**."
+>
+> "Bina **hit the nail on the head** yesterday: *We cannot **make both ends meet**, and you want a fountain!*"
+>
+> "Ha! And who told the newspaper? You did not **spill the beans**?"
+>
+> "Don't **pull my leg**. I open my mouth **once in a blue moon**. The boy next door has **cried wolf** so often that nobody believes him either. **Keep your fingers crossed**, Ratan. If she wins, it will be a **red-letter day**. And whoever **shows the white feather** today, I will not serve him tea."
+
+- **To leave no stone unturned.** To **try every way**. Even under the last stone he looked.
+- **A wild goose chase.** You run, it flies. A **useless search**.
+- **At the eleventh hour.** In the Bible, a farmer still hires men at the eleventh hour of a twelve-hour day. At the **last moment**.
+- **In the nick of time.** A *nick* is a small cut that marks the exact point on a stick. **Just in time**.
+- **To add fuel to the fire.** To **make it worse**.
+- **To bury the hatchet.** Native Americans buried their axe when they made peace. To **end a quarrel**.
+- **To hit the nail on the head.** To say **exactly the right thing**.
+- **To make both ends meet.** The two ends of the year, or of a short rope, must touch. To **live within one's income**.
+- **To spill the beans.** To **let out a secret**.
+- **To pull someone's leg.** To **tease** him.
+- **Once in a blue moon.** **Very rarely**.
+- **To cry wolf.** The shepherd boy who shouted "Wolf!" for fun. To give a **false alarm**.
+- **To keep one's fingers crossed.** To **hope for luck**.
+- **A red-letter day.** Old calendars printed the feast days in red. A **happy, important day**.
+- **To show the white feather.** A fighting cock with a white feather was thought to be of bad blood. To **show fear**.
+
+## Part 2: One word for many
+
+**First** people said it in full: *a man who has gone out of his own country to live in another*. Clear, but nobody can say that ten times a day. **So** the blocks were put together again, and one word carried it all: *emigrant*.
+
+That is why the answer can often be **read** from its blocks. Go family by family.
+
+### The family of rule: who holds the stick?
+
+*-cracy* and *-archy* mean **rule**. Put in front the one who rules:
+
+*Demo*cracy: the people. *Auto*cracy: one man, by himself (**auto**, self, as in *automatic*). *Bureau*cracy: the office desk (*bureau* is a desk). *Theo*cracy: God's men. *Mon*archy: one, a king. *Olig*archy: a few. *An*archy: **nobody**, *an-* is "without".
+
+### The family of killing: who died?
+
+*-cide*: *homi*cide (a human), *sui*cide (oneself), *regi*cide (a king), *patri*cide (father), *matri*cide (mother), *fratri*cide (brother), *infanti*cide (a baby), *geno*cide (a whole people), *pesti*cide (pests).
+
+### The family of fear, and the family of study
+
+*-phobia*: *acro*phobia (heights; an **acro**bat works there), *hydro*phobia (water; **hydro**power), *claustro*phobia (closed rooms), *xeno*phobia (strangers).
+
+*-logy*: *ornitho*logy (birds), *entomo*logy (insects), *anthropo*logy (humans), *seismo*logy (earthquakes).
+
+### The family of "all"
+
+*Omni*: *omniscient* knows all (**sci**ence), *omnipresent* is present everywhere, *omnipotent* can do all (**pot**ential), *omnivorous* eats all (de**vour**).
+
+### The family of places
+
+*-ary, -ery*: *avi*ary (birds; **avi**ation), *api*ary (bees), *gran*ary (grain), *armo*ury (arms), *nurs*ery (young plants or children), *mortu*ary (the dead; **mort**al).
+
+### People in one place: ask what they are doing
+
+This was APDCL 2023: *people attending a public meeting*.
+
+- They **listen**: **audience** (*audio*).
+- They **look**: **spectators** (*spectacles*). A cricket match has spectators.
+- They **pray**: **congregation**.
+- They **break windows**: **mob**.
+
+At a meeting you mainly listen. So: **audience**.
+
+### People on the road: ask who moves, and which way
+
+- A whole crowd goes **out**: **exodus**, the road out. (APDCL 2023: *going out by a large number of people*.)
+- One leaves **his** country: **emigrant**, *e-* is *out*. The country that receives him calls him an **immigrant**, *im-* is *in*. It is the same man, seen from two doors.
+- Anybody or any bird moves from place to place: **migration**. The word does not tell the number.
+- He ran away from war or danger: **refugee**.
+
+```example Why not migration? (APDCL 2023)
+One word for: "Going out or leaving by a large number of people." (Exodus / Migration / Immigration / Emigration)
+:::given two facts in the phrase: *going out*, *a large number*
+:::find the word that holds both
+:::idea Take the phrase as a checklist. A right answer must tick every item on it.
+:::step *Immigration* comes in.
+✗ direction
+:::step *Emigration* goes out, but one person can do it. *Migration* tells neither.
+✗ number
+:::step *Exodus*: out, and in a crowd.
+✓ ✓
+:::answer **Exodus**
+:::remember **Every word of the phrase must be found in the answer.**
 ```
 
-Why idioms exist: most began as a real picture or event. Once you know the picture, the meaning follows. That is why the "story" column below matters.
+### Tricks with words
+
+This time from the mouth of a poet:
+
+- *Peter Piper picked a peck of pickled peppers.* The same sound at the **start**: **alliteration** (APDCL 2023). You can hear *letter* in al**liter**ation.
+- *Cat, hat.* The same sound at the **end**: **rhyme**.
+- *The bicycle cannot stand, it is **two-tired***. A joke on two meanings: **pun**.
+- *Bitter sweet. Deafening silence.* Two enemies side by side: **oxymoron**.
+- *Brave **like** a lion.* A comparison that says *like*: **simile**. *He **is** a lion.* It does not say it: **metaphor**.
+- *The wind **howled**.* A thing behaves like a living being: **personification**.
+- *I told you a **million** times.* Big talk: **hyperbole**.
+- *Buzz, hiss, bang.* The word makes the noise itself: **onomatopoeia**.
+- A fire station burns down. The opposite of what should be: **irony**.
+
+### A few people you may meet
+
+> In our lane lives a **philanthropist** who loves mankind and gives; next door a **misanthrope** who hates it and shuts his gate. One man is an **atheist**, he says there is no God. His wife is an **agnostic**, she says, "I do not know." Their son is a **somnambulist**, he walks in his sleep. A **glutton** eats too much, and a **gullible** man buys his empty tins. The new clerk is a **novice**. He had to give an **extempore** speech, without preparation. He wrote his own life, an **autobiography**; when somebody else writes it, it is a **biography**. He is **incorrigible**, nobody can correct him, but he is not **invincible**, for his mother defeats him daily. He signs no letter, so they are **anonymous**. For snake poison there is an **antidote** in the health centre. A list of books is a **catalogue**; at the end of a book it is a **bibliography**. And on one old tomb you can read an **epitaph**.
+
+*Philo* is love and *mis-* is hate; both stand before *anthropos*, man. *Somnus* is sleep, *ambulare* to walk (as in *ambulance*).
+
+```watchout
+**Look at the seat.** *Excessive love for money* is a **thing**, so the answer must be a thing: **avarice** (APDCL 2023). *Greedy* has the right meaning, but it describes a person. Try: "*Avarice* is a sin" ✓, "*Greedy* is a sin" ✗.
+```
+
+## Part 3: Names of groups
+
+A lot of sheep, a lot of soldiers, a lot of stars. *A lot* is easy, but it shows nothing. So people gave each group a name that shows **how it looks or behaves**. Take a walk and look.
+
+- **On the water:** fish swim together, turn together, like children in line: a **school** of fish (APGCL 2023). Ships: a **fleet**.
+- **In the air:** birds, and sheep on the ground, stay close and soft: a **flock**. Bees come like a brown cloud: a **swarm**.
+- **In the forest:** wolves hunt as a team: a **pack**. Lions walk as if they own the place: a **pride**. Owls sit in a row with serious faces, like old members: a **parliament**. Squirrels build a round nest called a *dray* or *drey*: a **dray** of squirrels. Crows: a **murder**, an old and dark joke.
+- **At home:** cattle: a **herd**. Puppies born together: a **litter**. Keys, grapes, flowers: a **bunch**.
+- **In town:** thieves: a **gang**. Sailors: a **crew**. Judges sit on one: a **bench**.
+- **Far away:** mountains: a **range**. Stars: a **galaxy**.
+
+AEGCL 2023 asked which one is wrong: *a flock of wolves, a pride of lions, a parliament of owls, a dray of squirrels*. See the picture: do wolves walk softly like sheep? **A flock of wolves** is wrong; they are a *pack*.
+
+**Troop or troupe?** French has one word for a band of people. English took it twice. The soldiers got the short, hard one: **troop**. The artists kept the longer, French-looking one: **troupe** of actors (APGCL 2023).
+
+## Part 4: Spelling
+
+**First** English was written as it sounded, everyone in his own way. **Then** it took thousands of words from French, Latin and Greek, and kept their old clothes. That is why spelling looks mad. But a word from a family still shows its **family face**. So:
+
+**Do not look at the four options first.** They are made to confuse your eye. Cover them. **Build the word from its blocks.** Write it. Then look for your own spelling.
+
+```example Hear it again (AEGCL 2023)
+Choose the correct spelling: Rihearsel / Riharsel / Rehearsel / Rehearsal
+:::given a word for practising before a show
+:::find the right spelling
+:::idea What do you do in it? You let them **hear** it **again**.
+:::step Again + hear.
+re + hear
+:::step The ending of a thing that is done, as in *arriv**al**, propos**al**, refus**al***.
+-sal
+:::answer **Rehearsal**
+:::remember ***re-hear-sal*: hear it again.**
+```
+
+| Asked | Build it |
+|---|---|
+| **Danseuse** (AEGCL) | French *danser* + *euse*, woman: like *masseuse* |
+| **Sanctimonious** (AEGCL) | *sanctimony*, y to i, + *ous*: like *harmonious* |
+| **Massacre** (AEGCL) | *mass* + *acre*: a **mass** of dead on one **acre** of land (only a memory picture, not its history) |
+| **Fahrenheit** (APDCL) | a man's name, German: *Fahr-en-heit*. *Fahren* is to travel, with its silent *h* |
+| **Tentative** (APDCL) | from *tent-*, to try, as in at**tempt**: *ten-ta-tive*, a first try |
+| **Benefitted** (APDCL) | see below |
+
+### Four rules, each with its reason
+
+**1. When to double.** Say *hoping* and *hopping*. The double letter keeps the vowel **short**. In a long word we double only if the **stress sits on that last part**, because only there the vowel needs protection: *re**FER** → refe**rr**ed, oc**CUR** → occu**rr**ed, be**GIN** → begi**nn**ing*. But ***VIS**it → visited, **TAR**get → targeted*.
+
+By this rule *BENefit* gives **benefited**. *Benefitted* is also used and accepted. APDCL 2023 offered *Benefeted, **Benefitted**, Benifited, Benifiited*: only one of them is a word at all. Take what is right **among the four**.
+
+**2. i before e, but not after c.** For the sound *ee*: *bel**ie**ve, f**ie**ld*; after c: *rec**ei**ve, c**ei**ling*. A few do as they like: *seize, weird, protein*.
+
+**3. The silent e goes** when a vowel comes, for its work is done: *hope → hoping, write → writing*. Before a consonant it stays: *hopeful*. (Naughty ones: *argument, truly*.)
+
+**4. y turns into i** after a consonant: *happy → happiness, carry → carried*. After a vowel it stays: *play → played*.
+
+### Words that trip everybody
+
+Do not learn them. Look at the one hard place and give it a picture.
+
+- **Accommodate** has room for two pairs: **cc** and **mm**. **Committee** has many members: **mm, tt, ee**.
+- **Embarrass**: two red cheeks **rr**, two **ss**. **Harass**: only one *r*.
+- **Necessary**: one **c**ollar, two **s**leeves. **Occurrence**: like *occurred*, two and two. **Millennium**: two *l*, two *n* (*mille*, thousand, + *annus*, year).
+- **Separate** has **a rat** in it. **Definitely** has **finite** in it. **Government** still **governs**. **Environment** has **iron**.
+- **Pronunciation** (not *pronoun-*). **Mischievous** (three parts, not four). **Maintenance** (not *maintain-*). **Privilege** (no *d*).
+- **Conscience** = *con* + **science**. **Rhythm** has no *a, e, i, o, u* at all. **Bureaucracy** begins with the French desk, *bureau*.
+- Also look once at: *questionnaire, recommend, surveillance, guarantee, foreign, liaison, entrepreneur, perseverance, independence, existence*.
+
+## Short summary for the exam
 
 ```remember
-**Method:** never translate word by word. Ask "what picture does this paint, and what situation is it like?" Then pick the option that describes the **situation**, not the literal action. In APSC papers, one option is usually the literal meaning (*To burn one's fingers → to get burnt on the hands*): that is the trap.
+- **Saying:** see the picture, strike out the literal option.
+- **One word:** the phrase is a checklist; every item must be ticked, and the seat must fit (*avarice*, not *greedy*).
+- *Audience* listens, *spectators* look, *congregation* prays, *mob* breaks. *Exodus* = out, in a crowd. *Emigrant* out, *immigrant* in. *Alliteration* = same start.
+- **Groups:** *school* of fish, *pack* of wolves, *pride* of lions, *parliament* of owls, *dray* of squirrels, *troupe* of actors, *troop* of soldiers.
+- **Spelling:** cover the options, build from blocks: *re-hear-sal, dans-euse, sanctimon-ious, Fahr-en-heit, ten-ta-tive, mass-acre*. Double only under stress.
 ```
 
-### Idioms asked by APSC (2023)
-
-| Idiom | Meaning | The picture behind it |
-|---|---|---|
-| **A square peg in a round hole** | a person **unsuitable** for his job or place | a square piece will not fit a round hole |
-| **To turn over a new leaf** | to **change one's behaviour for the better** | "leaf" = a page; start a clean page |
-| **To read between the lines** | to understand the **hidden meaning** | the real message is in the blank space, not the printed lines |
-| **Between the devil and the deep sea** | in a **dilemma**: both choices are bad | sailors' slang: the "devil" was a hard-to-reach seam on the ship's side near the water; caulking it left you between it and the sea |
-| **To burn one's fingers** | to **suffer as a result of meddling** | touching something hot that was not yours to touch |
-| **Hobson's choice** | **no real choice at all** | Thomas Hobson, a stable owner, let you take only the horse nearest the door, or none |
-| **To wear your heart on your sleeve** | to **show your feelings openly** | said to come from knights wearing their lady's colours on the sleeve for all to see |
-| **To save one's face** | to **avoid disgrace** or embarrassment | "face" = your reputation |
-| **To nail your colours to the mast** | to **refuse to give in**; to declare firmly what you stand for | a ship's flag nailed up cannot be lowered to surrender |
-| **A lady's man** (ladies' man) | a man who **enjoys the company of women** and tries to attract them | |
-
-```watchout
-*To nail your colours to the mast* is sometimes explained as "to announce your policy firmly". APDCL 2023's key took **to refuse to admit defeat**. Both come from the same picture (the flag cannot come down), so learn both, but in that question choose the "refuse to admit defeat" option.
-```
-
-### Other common idioms
-
-| Idiom | Meaning |
-|---|---|
-| A bolt from the blue | a sudden, unexpected shock |
-| To beat about the bush | to avoid the main point |
-| To bury the hatchet | to make peace |
-| To call a spade a spade | to speak plainly |
-| A white elephant | a costly but useless possession |
-| To cry wolf | to give a false alarm |
-| To leave no stone unturned | to try every possible way |
-| At the eleventh hour | at the last moment |
-| To pull someone's leg | to tease, joke |
-| To smell a rat | to suspect something wrong |
-| Once in a blue moon | very rarely |
-| To spill the beans | to reveal a secret |
-| To hit the nail on the head | to say exactly the right thing |
-| Achilles' heel | a weak point |
-| To bell the cat | to face a risk for the sake of others |
-| A red-letter day | a memorable, happy day |
-| To be in hot water | to be in trouble |
-| To keep one's fingers crossed | to hope for the best |
-| To face the music | to accept the punishment |
-| To take the bull by the horns | to face a difficulty boldly |
-| To let the cat out of the bag | to reveal a secret by mistake |
-| A wild goose chase | a useless search |
-| To add fuel to the fire | to make a bad situation worse |
-| To have an axe to grind | to have a selfish motive |
-| To be all at sea | to be confused |
-| To show the white feather | to show cowardice |
-| To throw cold water on | to discourage a plan |
-| To blow one's own trumpet | to praise oneself |
-| To make both ends meet | to live within one's income |
-| In the nick of time | just in time |
-
-## Part 2: One-word substitution
-
-You are given a description and asked for the one word that means it. Most answers are built from roots, so group them by the root and you learn them in families.
-
-### Families by root
-
-| Root / ending | Meaning | Words |
-|---|---|---|
-| **-cide** | killing of | *regicide* (king), *homicide* (a person), *suicide* (oneself), *patricide* (father), *matricide* (mother), *fratricide* (brother), *infanticide* (infant), *genocide* (a race), *pesticide* (pests) |
-| **-cracy / -archy** | rule by | *democracy* (the people), *autocracy* (one person, absolute), *bureaucracy* (officials), *theocracy* (religious leaders), *oligarchy* (a few), *monarchy* (a king or queen), *anarchy* (no rule) |
-| **-phobia** | fear of | *acrophobia* (heights), *hydrophobia* (water), *claustrophobia* (closed spaces), *xenophobia* (foreigners) |
-| **-logy** | study of | *ornithology* (birds), *entomology* (insects), *anthropology* (mankind), *seismology* (earthquakes) |
-| **omni-** | all | *omniscient* (knows all), *omnipresent* (everywhere), *omnipotent* (all-powerful), *omnivorous* (eats everything) |
-| **-ary / -ery** | place for | *apiary* (bees), *aviary* (birds), *granary* (grain), *armoury* (weapons), *nursery* (plants or young children) |
-| **a-, an-, in-, il-** | not, without | *atheist* (no belief in God), *anonymous* (no name), *illegible* (cannot be read), *incorrigible* (cannot be corrected), *invincible* (cannot be defeated) |
-
-### Words of groups of people (APDCL 2023)
-
-The difference is **what the people are doing**:
-
-| Word | People who … |
-|---|---|
-| **audience** | **listen** to a speech, a meeting or a concert (*audio* = hear) |
-| **spectators** | **watch** a match or a show (*spect* = look) |
-| **congregation** | gather in a **church** or place of worship for prayer |
-| **mob** | form a **disorderly, violent** crowd |
-| **crowd** | are simply many people in one place |
-| **rabble** | a noisy, disorderly crowd of common people |
-
-So *people attending a public meeting* = **audience**: at a meeting you mainly listen.
-
-### Words of people moving (APDCL 2023)
-
-| Word | Meaning |
-|---|---|
-| **exodus** | the **going out of a large number** of people together (*ex* = out + *hodos* = way; the Bible's book of the Israelites leaving Egypt) |
-| **migration** | moving from one place to another (people or birds), in general |
-| **emigration** | **leaving** your own country to live in another (*e* = out) |
-| **immigration** | **coming into** a new country to live there (*im* = in) |
-| **refugee** | a person forced to leave home by war or danger |
-
-### Figures of speech (APDCL 2023 asked alliteration)
-
-| Word | Meaning | Example |
-|---|---|---|
-| **alliteration** | **repetition of the same sound at the beginning** of words close together | *Peter Piper picked a peck of pickled peppers* |
-| **rhyme** | same sound at the **end** of words | *cat, hat* |
-| **pun** | a joke on two meanings of a word | *A bicycle can't stand on its own because it is two-tired.* |
-| **oxymoron** | two opposite words placed together | *bitter sweet, deafening silence* |
-| **simile** | a comparison using *like* or *as* | *brave as a lion* |
-| **metaphor** | a comparison without *like* or *as* | *He is a lion in battle.* |
-| **personification** | giving human qualities to a thing | *The wind howled.* |
-| **hyperbole** | deliberate exaggeration | *I have told you a million times.* |
-| **onomatopoeia** | a word that copies a sound | *buzz, hiss, bang* |
-| **irony** | saying the opposite of what you mean, or a result opposite to what was expected | |
-
-### Other one-word substitutions
-
-| Phrase | Word |
-|---|---|
-| Excessive love for money | **avarice** (APDCL 2023; *greedy* is an adjective, the phrase needs a noun) |
-| One who knows everything | omniscient |
-| A person who does not believe in God | atheist |
-| One who doubts the existence of God | agnostic |
-| Medicine to counter a poison | antidote |
-| One who walks in sleep | somnambulist |
-| A speech made without preparation | extempore |
-| A collection of wild animals | menagerie |
-| A person who loves mankind | philanthropist |
-| One who hates mankind | misanthrope |
-| Life history written by oneself | autobiography |
-| Life history written by someone else | biography |
-| A person who eats too much | glutton |
-| A person who is easily deceived | gullible |
-| A place where dead bodies are kept | mortuary |
-| A list of books | catalogue / bibliography |
-| Something that cannot be seen | invisible |
-| Words written on a tomb | epitaph |
-| One who is new to a job | novice |
-
-```watchout
-**Part of speech again:** *Excessive love for money* is a noun phrase, so the answer is a noun: **avarice**. *Greedy* is an adjective (a greedy person). Check that the answer could replace the phrase in a sentence.
-```
-
-## Part 3: Collective nouns
-
-```definition
-A **collective noun** is the name of a **group** of people, animals or things taken as one unit: *a **flock** of sheep, a **team** of players*.
-```
-
-Many collective nouns come from how the group behaves: a **swarm** of bees moves together, a **pride** of lions looks proud, a **school** of fish moves together like a class.
-
-| Group | Collective noun |
-|---|---|
-| fish | a **school** (or shoal) |
-| actors, dancers, performers | a **troupe** |
-| soldiers | a **troop**, a regiment |
-| wolves, dogs | a **pack** (*a flock of wolves* is wrong) |
-| lions | a **pride** |
-| owls | a **parliament** |
-| squirrels | a **dray** (or scurry) |
-| sheep, birds | a **flock** |
-| cattle | a **herd** |
-| bees | a **swarm** |
-| ships | a **fleet** |
-| stars | a **galaxy**, constellation |
-| grapes, keys, flowers | a **bunch** |
-| puppies, kittens | a **litter** |
-| crows | a **murder** |
-| thieves, robbers | a **gang** |
-| sailors | a **crew** |
-| judges | a **bench** |
-| mountains | a **range** |
-| books | a **library** |
-
-```watchout
-**Troupe vs troop** (APGCL 2023): a **troupe** (with *-pe*) is a group of **performers**; a **troop** is a group of **soldiers** (or scouts). Both come from the same French word for "a band of people", but English keeps the two spellings for the two meanings.
-```
-
-## Part 4: Spellings
-
-APSC asked seven spelling questions in 2023 (AEGCL 4, APDCL 3). The options differ by one or two letters, so you need the rule or the history of the word.
-
-### Rules that cover most words
-
-```formula
-1. **Doubling the last consonant** before -ed, -ing, -er: double it when the word ends in **one vowel + one consonant** and the **stress is on the last syllable**: *refer → referred, begin → beginning, occur → occurred*. If the stress is not on the last syllable, do not double: *benefit → benefited, visit → visited, target → targeted*.
-2. **i before e, except after c** (when the sound is "ee"): *believe, field, receive, ceiling*. Exceptions: *seize, weird, either, protein*.
-3. **Silent -e** drops before a vowel suffix: *hope → hoping, write → writing*; stays before a consonant suffix: *hopeful*. But *argue → argument*, *true → truly*.
-4. **-y after a consonant** turns into **i**: *happy → happiness, carry → carried*; after a vowel it stays: *play → played*.
-5. **-ous after "i" sound** is usually **-ious**: *harmonious, ceremonious, sanctimonious*.
-```
-
-```watchout
-**Benefited or benefitted?** By rule 1, the stress in *BEN-e-fit* is on the first syllable, so the standard spelling is **benefited**. *Benefitted* is also accepted in British English. In APDCL 2023 the options were *Benefeted, Benefitted, Benifited, Benifiited*, so the only correct form among them was **Benefitted**. Choose the one that is correct among the four given.
-```
-
-### Words APSC asked, with the reason
-
-| Word | Why it is spelled this way |
-|---|---|
-| **Danseuse** | French: *danseur* (male dancer), *danseuse* (female dancer): *dans-* + *-euse* |
-| **Rehearsal** | *re-hear-sal*: you "hear again" what you practise |
-| **Massacre** | ends in *-cre* like *acre, mediocre* (French spelling) |
-| **Sanctimonious** | *sanctimony* + *-ious* (rule 5): *sanc-ti-mo-ni-ous* |
-| **Fahrenheit** | named after the scientist **Daniel Fahrenheit**: *Fahr* (with *h*) + *en* + *heit* (with *ei*) |
-| **Tentative** | from *tent* (try, as in *attempt*) + *-ative*: *ten-ta-tive* |
-| **Benefitted / benefited** | see the box above |
-
-### More commonly misspelt words
-
-Learn them in groups by the hard part:
-
-- **Double letters:** accommodate (cc, mm), embarrass (rr, ss), occurrence (cc, rr), millennium (ll, nn), questionnaire (nn), committee (mm, tt, ee), harass (one r, ss), necessary (one c, ss), recommend (one c, mm).
-- **Silent or hidden letters:** rhythm, conscience, guarantee, miniature, surveillance, foreign, Wednesday, government.
-- **-ance / -ence:** maintenance, surveillance, existence, independence, occurrence, perseverance.
-- **Other:** bureaucracy, entrepreneur, liaison, privilege, forfeit, foreseen, separate, definitely, mischievous (not *mischievious*), pronunciation (not *pronounciation*).
-
-```remember
-Spelling trick: say the word slowly in parts (*re-hear-sal*, *mas-sa-cre*, *Fahr-en-heit*), and connect it to a word you already know (*rehearse*, *acre*, *attempt → tentative*).
-```
-
-## How the exam asks it
-
-```remember
-- **Idioms:** think of the picture; reject the literal meaning. Learn the 2023 set: square peg, new leaf, between the lines, devil and the deep sea, burn one's fingers, Hobson's choice, heart on sleeve, save face, nail colours to the mast, a lady's man.
-- **One word:** use roots (*-cide, -cracy, -phobia, omni-, -ary*); match the part of speech; audience (listen), spectators (watch), congregation (pray), mob (violent); exodus (mass going out), emigrate (leave a country), immigrate (enter one); alliteration (same first sound).
-- **Collective nouns:** school of fish, troupe of actors, troop of soldiers, pack of wolves, pride of lions, parliament of owls, dray of squirrels.
-- **Spellings:** doubling rule, i before e, -ious; Danseuse, Rehearsal, Massacre, Sanctimonious, Fahrenheit, Tentative.
-```
-
-**Typical APSC question:** "Hobson's choice" means (A) excellent choice (B) no choice at all (C) first choice (D) the lost choice. Answer: (B).
-
-**Probable question:** One word for "a person who leaves his own country to settle in another": (A) immigrant (B) emigrant (C) refugee (D) exodus. Answer: (B); *e-* = out of his own country.
+**Typical APSC question:** One word for "a person who leaves his own country to settle in another": (A) immigrant (B) emigrant (C) refugee (D) exodus. Answer: (B). *E-* is out, and it is one person.

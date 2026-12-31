@@ -95,6 +95,8 @@ Do not look them up. See the picture and choose the meaning: (1) to throw in the
 Four pictures.
 :::find
 The situation each picture is like.
+:::idea
+Draw each one in your head for two seconds. Then ask when a person could be in such a picture.
 :::step 1: a boxer's helper throws the towel into the ring: the fight is over
 to give up
 :::step 2: a storm, but only as big as a teacup
@@ -105,6 +107,7 @@ to share the same trouble
 to do things in the wrong order
 :::answer
 **1 give up, 2 fuss about nothing, 3 share the same trouble, 4 wrong order.** If you got even two from the picture alone, the method works for you.
+:::remember **Picture first, meaning second.**
 ```
 
 ## How the exam asks it
