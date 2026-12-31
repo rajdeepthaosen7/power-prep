@@ -19,6 +19,18 @@ A surface integral measures how much of a vector field passes through a surface,
 - In EE: Gauss's law $\oiint \mathbf D\cdot d\mathbf S = Q$ is the same idea with $\nabla\cdot\mathbf D = \rho$.
 ```
 
+### Why the theorem is true: walls inside don't count
+
+Cut the volume into many tiny boxes. For each box you know from lesson 2: flow out = $(\nabla\cdot\mathbf F)\times$ its volume. Now add all boxes.
+
+Look at a wall between two neighbours. What leaves the left box through it enters the right one: once plus, once minus. **All inner walls cancel.** Only the outer skin is left. So
+
+(sum over all boxes of divergence × volume) = (flow through the skin)
+
+![Inner walls cancel in pairs, only the skin is left](fig:vec-gauss)
+
+This is common sense: what comes out of a house through its doors is what the taps inside have delivered.
+
 ```example Worked example 1: the radial field through a sphere
 Find $\oiint_S \mathbf r\cdot d\mathbf S$ over the sphere of radius $a$ centred at the origin.
 :::given $\nabla\cdot\mathbf r = 3$

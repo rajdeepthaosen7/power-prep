@@ -1,5 +1,14 @@
 ## The whole chapter on one page
 
+### The chain of ideas
+
+1. A small step on a hill: $d\phi = \nabla\phi\cdot d\mathbf r$. So the **gradient** is the steepest way.
+2. A small box in a flow: out minus in = **divergence**.
+3. A small wheel in a flow: turning = **curl**.
+4. Put many small steps, wheels or boxes together. All inner parts cancel. What is left is the edge: end points, rim, skin.
+
+![The chapter as one map](fig:vec-map)
+
 ### Formulas
 
 ```formula

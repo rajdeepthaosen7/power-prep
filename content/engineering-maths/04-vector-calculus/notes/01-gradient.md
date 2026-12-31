@@ -19,6 +19,28 @@ Vector calculus studies quantities that change from point to point in space, lik
 - $\nabla(\phi\psi) = \phi\nabla\psi + \psi\nabla\phi$, $\quad \nabla r = \dfrac{\mathbf r}{r}$ (the unit radial vector).
 ```
 
+### Why the gradient points straight uphill
+
+Stand on a hillside. The height is $\phi(x, y)$. Take a small step $d\mathbf r = (dx, dy)$. How much do you rise?
+
+The step has two parts. Going $dx$ to the east lifts you by (slope to the east) × $dx$. Going $dy$ to the north lifts you by (slope to the north) × $dy$. Together:
+
+$$d\phi = \frac{\partial\phi}{\partial x}dx + \frac{\partial\phi}{\partial y}dy$$
+
+Look at the right side. It is a **dot product** of the step with an arrow made of the two slopes. We give this arrow a name: the gradient. So
+
+$$d\phi = \nabla\phi\cdot d\mathbf r = |\nabla\phi|\,|d\mathbf r|\cos\theta$$
+
+![On a contour map the gradient stands at right angles to the lines and points uphill](fig:vec-grad)
+
+Everything in the box above can now be read from this one line.
+
+- **Largest rise:** $\cos\theta = 1$: walk along $\nabla\phi$. The rise for each metre is then $|\nabla\phi|$.
+- **No rise:** $\cos\theta = 0$: walk at right angles to $\nabla\phi$. But the way without rise is the **contour line** ($\phi = c$). So the gradient stands at right angles to the contour line, and in space to the surface $\phi = c$.
+- **Any other direction:** only the share $\cos\theta$ counts. This is the directional derivative in the next section. For it the direction must have length 1, because we ask for the rise for **one metre**.
+
+In electricity: $V$ is the height, a charge rolls downhill, so $\mathbf E = -\nabla V$, and $\mathbf E$ stands at right angles to the equipotential surfaces.
+
 ```example Worked example 1: a gradient at a point
 Find $\nabla\phi$ for $\phi = x^2y + yz^3$ at $(1, 2, 1)$.
 :::given $\phi = x^2y + yz^3$
@@ -102,6 +124,21 @@ Find the unit normal to the sphere $x^2 + y^2 + z^2 = 9$ at $(1, 2, 2)$.
 $\nabla\phi = (2, 4, 4)$, $\quad |\nabla\phi| = \sqrt{4 + 16 + 16} = 6$
 :::answer $\ans{\hat{\mathbf n} = \tfrac13(\mathbf i + 2\mathbf j + 2\mathbf k)}$, which points straight out from the centre, as it should.
 :::remember **n = ∇φ/|∇φ|.**
+```
+
+```example Worked example 7: with logs, at a point (GATE 2024 style)
+Find the directional derivative of $f = 2\ln(xy) + \ln(yz) + 3\ln(xz)$ at $(1, 1, 1)$ along $2\mathbf i + \mathbf j + 2\mathbf k$.
+:::given $\given{f\ \text{with logs}},\ \given{\mathbf u = (2, 1, 2)}$
+:::find $\nabla f\cdot\hat{\mathbf u}$
+:::idea Split the logs first and collect.
+:::step Collect.
+$f = 5\ln x + 3\ln y + 4\ln z$
+:::step Gradient at $(1, 1, 1)$.
+$(5, 3, 4)$
+:::step Unit vector: length $\sqrt{4 + 1 + 4} = 3$.
+$\tfrac13(5\cdot2 + 3\cdot1 + 4\cdot2) = \tfrac{21}{3}$
+:::answer $\ans{7}$
+:::remember **Collect the logs, then it is three divisions.**
 ```
 
 ```remember

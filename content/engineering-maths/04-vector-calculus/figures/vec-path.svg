@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 220">
+<path d="M20 180 C 120 176 150 40 230 40 S 340 176 400 180" stroke="#1f9d55" stroke-width="2.4" fill="#1f9d55" fill-opacity="0.08" stroke-linejoin="round"/>
+<path d="M90 158 C 130 150 160 80 230 40" stroke="#e5484d" stroke-width="2.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<path d="M90 158 C 200 190 260 120 230 40" stroke="#2f6bff" stroke-width="2.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<path d="M90 158 C 150 176 190 130 190 110 S 200 60 230 40" stroke="#8e4ec6" stroke-width="2.2" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<circle cx="90.0" cy="158.0" r="3.5" fill="currentColor"/>
+<circle cx="230.0" cy="40.0" r="3.5" fill="currentColor"/>
+<text x="78.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A</text>
+<text x="230.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">B</text>
+<line x1="230.0" y1="40.0" x2="330.0" y2="40.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="90.0" y1="158.0" x2="330.0" y2="158.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="320.0" y1="99.0" x2="320.0" y2="46.0" stroke="currentColor" stroke-width="1.2"/><polygon points="320.0,40.0 322.7,46.0 317.3,46.0" fill="currentColor"/><line x1="320.0" y1="99.0" x2="320.0" y2="152.0" stroke="currentColor" stroke-width="1.2"/><polygon points="320.0,158.0 317.3,152.0 322.7,152.0" fill="currentColor"/>
+<text x="330.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">φ(B) − φ(A)</text>
+<text x="210.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every way climbs the same height</text>
+</svg>
