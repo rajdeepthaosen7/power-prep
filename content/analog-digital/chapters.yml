@@ -62,8 +62,10 @@ chapters:
   - slug: diodes
     dir: 05-diodes
     topics:
+      - {slug: ad5-junction, name: "The p-n junction: how a diode works", note: 00-junction.md}
       - {slug: ad5-diode-circuits, name: "Diode models and circuits", note: 01-diode-circuits.md}
       - {slug: ad5-zener, name: "Zener regulator and special diodes", note: 02-zener-regulator.md}
+      - {slug: ad5-chapter-summary, name: "Chapter 5 at a glance", note: 03-chapter-summary.md}
     name: Diodes and their circuits
     sort: 5
     description: Semiconductor basics, diode models, clippers, clampers, rectifiers and peak inverse voltage, Zener regulators.
