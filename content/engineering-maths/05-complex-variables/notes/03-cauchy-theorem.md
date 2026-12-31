@@ -57,6 +57,29 @@ Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
 - Only what lies **inside** the contour matters. A singular point outside it changes nothing.
 ```
 
+### Why the answer round a loop is zero
+
+Write the integral with real parts: $\oint(u\,dx - v\,dy) + i\oint(v\,dx + u\,dy)$. These are two ordinary line integrals, and for each you know Green's theorem from the vector chapter:
+
+$$\oint(u\,dx - v\,dy) = \iint(-v_x - u_y)\,dA$$
+$$\oint(v\,dx + u\,dy) = \iint(u_x - v_y)\,dA$$
+
+By the CR equations both brackets are 0 at every point inside. So both integrals are 0. **Cauchy's theorem is Green plus CR.**
+
+### Why $\dfrac1z$ is the exception
+
+Go round the circle $z = re^{it}$. Each small step is $dz = i\,re^{it}\,dt = i\,z\,dt$. So
+
+$$\frac{dz}z = i\,dt$$
+
+The integral of $dz/z$ just counts the angle that you have turned, times $i$. Once round: $2\pi i$. For $(z - a)^n$ with another $n$, each step has a factor $e^{i(n + 1)t}$: arrows that turn round and round and add up to nothing.
+
+### Why the size of the loop doesn't matter
+
+Between a large loop and a small one round the same point the function is analytic. Go round the large one, cross over by a small bridge, go round the small one backwards, and return over the bridge. This is a closed path without a singular point inside, so it gives 0. The bridge is walked twice and cancels. So: large loop = small loop.
+
+![A loop can be shrunk to small circles round the singular points](fig:cv-shrink)
+
 ```example Worked example 4: an entire function
 Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
 :::given $e^z + z^3$ is analytic everywhere

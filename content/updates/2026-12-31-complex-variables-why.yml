@@ -1,0 +1,6 @@
+title: "Complex variables: now with the reason behind every theorem, for GATE mock 6"
+lines:
+  - "i is a quarter turn. From there: Euler, roots, the Cauchy-Riemann equations, and why only the residue is left of a whole series. 5 pictures."
+links:
+  - chapter: engineering-maths/complex-variables
+prs: []

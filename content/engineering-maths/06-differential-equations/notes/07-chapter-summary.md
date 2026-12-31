@@ -1,5 +1,16 @@
 ## The whole chapter on one page
 
+### The chain of ideas
+
+1. A rule for the change, and a start: the whole story follows.
+2. First order: multiply so that the left side becomes one derivative. Answer: start, final, exponential.
+3. Second order: the exponential keeps its shape, so a quadratic is left. Three kinds of roots: creep, swing, just right.
+4. A right side forces its own shape (PI). The own movement (CF) is added.
+5. $x^2y'' + axy' + by$: the same with $z = \ln x$.
+6. Two variables: curvature drives heat and waves.
+
+![The chapter as one map](fig:de-map)
+
 ### Formulas
 
 ```formula

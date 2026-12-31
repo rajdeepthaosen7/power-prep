@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 240">
+<line x1="90.0" y1="125.0" x2="290.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><line x1="282.0" y1="125.0" x2="286.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="294.0,125.0 286.0,128.6 286.0,121.4" fill="currentColor"/><line x1="190.0" y1="225.0" x2="190.0" y2="25.0" stroke="currentColor" stroke-width="1.2"/><line x1="190.0" y1="33.0" x2="190.0" y2="29.0" stroke="currentColor" stroke-width="1.2"/><polygon points="190.0,21.0 193.6,29.0 186.4,29.0" fill="currentColor"/><text x="306.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text><text x="204.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<circle cx="190.0" cy="125.0" r="76.0" stroke="#9aa0b0" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="125.0" x2="224.0" y2="66.1" stroke="#2f6bff" stroke-width="2.6"/><polygon points="228.0,59.2 227.1,67.9 220.9,64.3" fill="#2f6bff"/>
+<text x="239.0" y="40.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">60°</text>
+<line x1="190.0" y1="125.0" x2="122.0" y2="125.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="114.0,125.0 122.0,121.4 122.0,128.6" fill="#2f6bff"/>
+<text x="84.0" y="113.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">180°</text>
+<line x1="190.0" y1="125.0" x2="224.0" y2="183.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="228.0,190.8 220.9,185.7 227.1,182.1" fill="#2f6bff"/>
+<text x="239.0" y="209.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">300°</text>
+<polyline points="203.2,98.0 201.8,97.4 200.5,96.9 199.1,96.4 197.7,96.0 196.2,95.7 194.8,95.4 193.3,95.2 191.9,95.1 190.4,95.0 189.0,95.0 187.5,95.1 186.0,95.3 184.6,95.5 183.1,95.8 181.7,96.2 180.3,96.6 179.0,97.1 177.6,97.7 176.3,98.3 175.0,99.0 173.7,99.8 172.5,100.6 171.4,101.5 170.2,102.4 169.2,103.4 168.1,104.5 167.2,105.6 166.2,106.7 165.4,107.9 164.6,109.1 163.8,110.4 163.1,111.7 162.5,113.0 162.0,114.3 161.5,115.7 161.0,117.1 160.7,118.6 160.4,120.0 160.2,121.4 160.1,122.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/><polygon points="160.1,122.9 157.4,115.7 163.7,116.1" fill="#e5484d"/>
+<text x="150.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">120°</text>
+<text x="306.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all have</text>
+<text x="306.0" y="76.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length 2</text>
+</svg>

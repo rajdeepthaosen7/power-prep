@@ -1,5 +1,15 @@
 A complex number is a point in a plane: one step along the real axis and one step up the imaginary axis. Electrical engineers already use them as phasors, so most of this lesson will feel familiar. GATE asks about them as quick 1-mark questions: roots, powers like $i^i$, and where a point moves under $1/z$.
 
+## The idea: a number that can turn
+
+Multiply a number by $-1$: it jumps to the other side of zero. That is half a turn, 180°. Now ask: which number do I multiply by to make a **quarter** turn? If I do it twice, I must have half a turn, that is $-1$. So the number we look for has the square $-1$. We call it $i$.
+
+So $i$ is nothing mysterious: **multiplying by $i$ turns by 90°.** To have room for turning, the numbers need a plane, not only a line. That is all.
+
+![Multiplying by i is a quarter turn; doing it twice gives minus 1](fig:cv-turn)
+
+Now it is clear why engineers love them. An alternating voltage is an arrow that turns. A coil turns the phase by $+90°$ (times $j$), a capacitor by $-90°$ (divided by $j$).
+
 ## Forms of a complex number
 
 ```definition
@@ -18,6 +28,12 @@ A complex number is a point in a plane: one step along the real axis and one ste
 - $i = e^{i\pi/2}$, $\quad -1 = e^{i\pi}$, $\quad -i = e^{-i\pi/2}$, $\quad 1 = e^{i\cdot 0} = e^{i2k\pi}$.
 - $|z - a| = r$ is a circle of radius $r$ with centre at the point $a$.
 ```
+
+### Why $e^{i\theta} = \cos\theta + i\sin\theta$
+
+Let a point move so that its place is $z = e^{i\theta}$, with $\theta$ as time. Its velocity is the derivative: $\dfrac{dz}{d\theta} = i\,e^{i\theta} = i\,z$. So the velocity is always the place vector, **turned by 90°**. Something that always moves at right angles to its own radius, with speed 1, goes round the unit circle. It begins at $e^0 = 1$. After the time $\theta$ it has gone the arc $\theta$, so it stands at the angle $\theta$, and there the coordinates are $\cos\theta$ and $\sin\theta$.
+
+**From this comes the rule of multiplication:** $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}$. Multiply the lengths, **add the angles**. And $\dfrac1z$: one over the length, minus the angle.
 
 ```example Worked example 1: into polar form
 Write $z = 1 + i\sqrt3$ in polar form.
@@ -65,6 +81,14 @@ $f(z) = |z|^2 = 4$
 - **Logarithm:** $\ln z = \ln r + i(\theta + 2k\pi)$. It has many values; $k = 0$ with the principal argument gives the principal value.
 - **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
 ```
+
+### Why there are exactly $n$ roots, spread evenly
+
+We look for $z$ with $z^n = w$. Raising to the power $n$ multiplies the angle by $n$. So the angle of $z$ must be $\phi/n$. But the angle $\phi$ of $w$ may just as well be called $\phi + 360°$: it is the same point. Then the root has the angle $\dfrac{\phi + 360°}n$, and that is a **different** point. Go on: each full turn of $w$ moves the root on by $\dfrac{360°}n$. After $n$ steps you are back at the first one.
+
+![The three cube roots of −8: same length, 120° apart](fig:cv-roots)
+
+The same idea explains why $\ln z$ and $i^i$ have many values: the angle has many names.
 
 ```example Worked example 4: square roots of i
 Find both square roots of $i$.
