@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<line x1="80.0" y1="200.0" x2="80.0" y2="20.0" stroke="currentColor" stroke-width="3"/>
+<line x1="310.0" y1="200.0" x2="310.0" y2="20.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">sender</text>
+<text x="310.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">receiver</text>
+<rect x="83.0" y="20.0" width="224.0" height="36.0" rx="0" stroke="currentColor" fill="#e5484d" fill-opacity="0.08" stroke-width="0"/>
+<rect x="83.0" y="176.0" width="224.0" height="24.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.1" stroke-width="0"/>
+<line x1="72.0" y1="56.0" x2="88.0" y2="56.0" stroke="#e5484d" stroke-width="3"/>
+<text x="66.0" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">OH</tspan></text>
+<line x1="88.0" y1="56.0" x2="302.0" y2="56.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="72.0" y1="176.0" x2="88.0" y2="176.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="66.0" y="176.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">OL</tspan></text>
+<line x1="88.0" y1="176.0" x2="302.0" y2="176.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="302.0" y1="80.0" x2="318.0" y2="80.0" stroke="#e5484d" stroke-width="3"/>
+<text x="324.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">IH</tspan></text>
+<line x1="88.0" y1="80.0" x2="302.0" y2="80.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="302.0" y1="152.0" x2="318.0" y2="152.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="324.0" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">IL</tspan></text>
+<line x1="88.0" y1="152.0" x2="302.0" y2="152.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="195.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">room for noise, NM<tspan dy="4" font-size="78%">H</tspan></text>
+<text x="195.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">room for noise, NM<tspan dy="4" font-size="78%">L</tspan></text>
+<text x="195.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a sure 1</text>
+<text x="195.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a sure 0</text>
+<text x="195.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">forbidden zone</text>
+</svg>

@@ -69,6 +69,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'Logic families', 'ad4-logic-families', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'DAC and ADC', 'ad4-converters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'Chapter 4 at a glance', 'ad4-chapter-summary', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('logic-families-ttl-open-collector-94', 'logic-gates-mosfet-switch-logic-369', 'logic-gates-propagation-delay-226', 'a-d-converter-sar-16', 'a-d-converter-flash-294', 'a-d-converter-resolution-bits-287', 'a-d-converter-quantization-output-code-349');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Diode models and circuits', 'ad5-diode-circuits', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Zener regulator and special diodes', 'ad5-zener', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -3628,153 +3629,680 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="335.0" y1="225.0" x2="297.4" y2="240.9" stroke="currentColor" stroke-width="1.8"/><polygon points="290.0,244.0 296.0,237.6 298.8,244.2" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', 'A logic gate on paper is just a truth table, but on a chip it is built from transistors, and the way it is built decides how fast it is, how much power it eats and how much noise it can shrug off. TTL and CMOS are the two families the exam keeps asking about, mostly by comparing their numbers.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', '## The idea: a gate is two hands on a rope
+
+On paper a gate is a small table. On a chip it is made of transistors, and a transistor here is only a **switch**. How can switches make a gate?
+
+Think of the output wire as a rope with two hands. One hand pulls it **up** to the supply. The other pulls it **down** to ground. If the upper hand wins, the output is 1. If the lower one wins, it is 0. Every logic family in this lesson is the same rope. Only the hands are different: a resistor, a transistor, or two transistors that take turns.
+
+And one rule decides which gate you get:
+
+```remember
+Look at the switches **towards ground**.
+- **Side by side:** any one can pull down. Output is 0 if A **or** B is on: **NOR**.
+- **One behind the other:** all must be on to pull down. Output is 0 only if A **and** B: **NAND**.
+```
+
+![Switches side by side give NOR, one behind the other give NAND](fig:ad4-pull)
+
+With this rule you can read almost every such circuit in GATE.
+
+```example Worked example 1: two transistors with one resistor (GATE 2017)
+Two npn transistors have grounded emitters and joined collectors. A 1 kΩ resistor pulls the collectors up to 5 V. $V_1$ and $V_2$ drive the bases. Which gate is it?
+:::given two transistors side by side, one pull-up resistor
+:::find the gate
+:::idea Who can pull the output down? Each of the two, alone.
+:::step $V_1$ or $V_2$ high: the output goes to 0.
+0
+:::step Both low: nobody pulls down, the resistor pulls up.
+1
+:::answer $\ans{\text{NOR}}$
+:::remember **Side by side to ground: NOR.**
+```
+
+```example Worked example 2: a chain of NMOS stages (GATE 2005)
+$X_1$ drives a first transistor with a load. Its output drives a second transistor. This one and a third one, driven by $X_2$, are side by side from $Q$ to ground. Find $Q$.
+:::given stage 1: one switch; stage 2: two switches side by side
+:::find $Q$
+:::idea Work stage by stage.
+:::step One switch to ground: an inverter.
+$\bar X_1$
+:::step Two side by side: NOR of $\bar X_1$ and $X_2$.
+$Q = \overline{\bar X_1 + X_2} = X_1\bar X_2$
+:::answer $\ans{Q = X_1\bar X_2}$
+:::remember **Don''t overlook the inverter in front.**
+```
+
+```example Worked example 3: logic and power (GATE 2026)
+From OUT two switches A and B go to ground one behind the other. A third switch also joins OUT to ground. It is driven by a node with a 10 kΩ pull-up and a switch C to ground. OUT has a 5 kΩ pull-up. The supply is 5 V. Find OUT and the largest power.
+:::given $\given{5\ \text{k}\Omega,\ 10\ \text{k}\Omega,\ 5\ \text{V}}$
+:::find OUT, $P_{max}$
+:::idea First the small stage: it inverts C. Then list the ways from OUT to ground.
+:::step Ways to ground: A and B together, or the third switch.
+$\text{OUT} = \overline{AB + \bar C} = \overline{AB}\cdot C$
+:::step Power flows in a branch only when its lower end is pulled down. Both are for A = B = C = 1.
+$25/5 + 25/10 = 5 + 2.5$ mW
+:::answer $\ans{\text{OUT} = \overline{AB}\,C,\quad P_{max} = 7.5\ \text{mW}}$
+:::remember **A resistor pull-up eats power whenever the output is 0.** This is the fault that CMOS cures.
+```
+
+```example Worked example 4: a diode as a hand (GATE 2013)
+A transistor with input $X$ pulls $Z$ down. A diode with its anode at $Z$ and its cathode at $Y$ is also there. A resistor pulls $Z$ up. Find $Z$.
+:::given transistor from $Z$ to ground, diode from $Z$ to $Y$
+:::find $Z$
+:::idea The diode can pull $Z$ down as well: when $Y$ is at 0 V.
+:::step $Z$ is 1 only if nobody pulls: $X = 0$ and $Y = 1$.
+$Z = \bar XY$
+:::answer $\ans{Z = \bar XY}$
+:::remember **Diode pointing to the input: a low input pulls.**
+```
 
 ## Logic families
 
-A logic family is a type of circuit technology used to build gates. They differ in speed, power and noise immunity.
+What do we want from a gate? Four things, and they fight each other.
 
 ```definition
-- **Fan-out:** the number of gate inputs one output can drive.
-- **Propagation delay $t_{pd}$:** time from an input change to the output change.
-- **Power dissipation** per gate; **speed–power product** = $t_{pd}\times P$ (energy per switching, lower is better).
-- **Noise margin:** how much noise an input can take without being misread: $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$.
+- **Speed:** short **propagation delay** $t_{pd}$ from input to output.
+- **Low power** for each gate. Delay × power is the **speed-power product** (energy for one switching). Small is good.
+- **Fan-out:** how many inputs one output can drive.
+- **Noise margin:** how much disturbance an input can bear before it misreads.
 ```
 
-| Family | Basic gate | Speed | Power | Notes |
-|---|---|---|---|---|
-| RTL, DTL | NOR, NAND | slow | — | historical |
-| **TTL** (74xx) | NAND | medium (≈10 ns) | ≈10 mW | 5 V; fan-out 10 |
-| **ECL** | OR/NOR | **fastest** (non-saturating) | **highest** | negative supply, small swing, small noise margin |
-| **CMOS** (4000, 74HC) | NAND/NOR/NOT | medium–fast | **lowest** (static power ≈ 0) | wide supply 3–15 V, best noise margin, huge fan-out |
+**Noise margin with a picture.** The sender promises: "my 1 is at least $V_{OH}$". The receiver says: "I accept everything above $V_{IH}$ as a 1". The gap between the promise and the demand is the room for noise. The same for 0.
+
+![The sender promises more than the receiver needs; the gap is the room for noise](fig:ad4-noise)
+
+```formula
+$$NM_H = V_{OH} - V_{IH}$$
+$$NM_L = V_{IL} - V_{OL}$$
+$$\text{fan-out} = \min\left(\frac{I_{OH}}{I_{IH}},\ \frac{I_{OL}}{I_{IL}}\right)$$
+```
+
+```example Worked example 5: TTL numbers
+$V_{OH} = 2.4$, $V_{IH} = 2.0$, $V_{IL} = 0.8$, $V_{OL} = 0.4$ V. $I_{OL} = 16$ mA, $I_{IL} = 1.6$ mA, $I_{OH} = 400$ µA, $I_{IH} = 40$ µA. Find the margins and the fan-out.
+:::given the data sheet above
+:::find $NM_H$, $NM_L$, fan-out
+:::idea Promise minus demand; and current that can be given over current that is needed.
+:::step High and low margin.
+$2.4 - 2.0 = 0.4$ V and $0.8 - 0.4 = 0.4$ V
+:::step Low and high fan-out.
+$16/1.6 = 10$ and $400/40 = 10$
+:::answer $\ans{0.4\ \text{V both},\ \text{fan-out } 10}$
+:::remember **Take the smaller of the two fan-outs.**
+```
+
+### The families, one after the other
+
+1. **RTL, DTL:** a resistor pulls up, transistors pull down. Simple, but slow: the resistor is a weak hand and needs time to lift the wire (it must charge the stray capacitance).
+2. **TTL:** the resistor is replaced by a second transistor, so both hands are strong. Faster. But in the "on" state the transistors are **saturated**: they are flooded with charge, and this must be swept out before they can turn off. That costs time.
+3. **ECL:** never let a transistor saturate. The current is only steered from one side to the other. The fastest of all. But the current flows **always**, so it eats the most power.
+4. **CMOS:** the two hands are a PMOS and an NMOS, and only one of them is on at a time. In rest no current flows at all. The least power.
+
+```remember
+| Family | Speed | Power | Note |
+|---|---|---|---|
+| **TTL** | about 10 ns | about 10 mW | 5 V, fan-out 10, basic gate NAND |
+| **ECL** | **fastest** (never saturates) | **highest** | small swing, small noise margin, OR/NOR |
+| **CMOS** | good | **lowest** at rest | best noise margin, very large fan-out, wide supply |
+```
+
+**Schottky TTL** is a clever middle way: a Schottky diode from base to collector takes the surplus current away, so the transistor does not go deep into saturation.
 
 ## TTL output stages
 
 ```remember
-- **Totem-pole output:** active pull-up and pull-down → low output impedance in both states → **fast switching** (less delay). Two totem-pole outputs must **not** be tied together.
-- **Open-collector output:** needs an external **pull-up resistor**; outputs can be tied together to form **wired-AND** logic (and to drive loads at other voltages).
-- **Tri-state output:** high, low, or high-impedance (disconnected) → used on shared buses.
-- An open (floating) TTL input behaves as logic **1**.
+- **Totem-pole:** a transistor pulls up and another pulls down. Fast in both directions. **Never join two such outputs:** if one pulls up and the other down, a large current flows straight through.
+- **Open-collector:** only the lower hand exists. You add a resistor outside. Many outputs may share one resistor. The wire is 1 only if **all** let go: **wired-AND**.
+- **Tri-state:** a third state in which both hands let go. So many chips can share one bus, and one speaks at a time.
+- An input of TTL left open counts as **1**.
 ```
 
-```example Wired-AND of open-collector NAND gates
-:::given
-Two open-collector NAND gates (inputs P, Q and R, S) share one pull-up resistor.
-:::find
-Output.
-:::idea One resistor pulls up, any gate can pull down. So the line is high only if all let go.
-:::step Wired-AND of the two outputs
+```example Worked example 6: wired-AND
+Two open-collector NAND gates, with inputs P, Q and R, S, share one pull-up resistor. Find the output.
+:::given $\given{\overline{PQ}},\ \given{\overline{RS}}$, outputs joined
+:::find $Y$
+:::idea The wire is high only if both gates let go.
+:::step AND of the two outputs.
 $Y = \overline{PQ}\cdot\overline{RS}$
-:::step De Morgan
+:::step De Morgan.
 $Y = \overline{PQ + RS}$
-:::answer
-**$Y = \overline{PQ + RS}$** (an AND-OR-INVERT function).
-:::remember **Wired AND of the outputs.**
+:::answer $\ans{Y = \overline{PQ + RS}}$
+:::remember **Join the outputs = AND of the outputs.**
+```
+
+```example Worked example 7: inside a TTL inverter (GATE 2006)
+$Q_1$ has its emitter at the input $V_i = 3$ V, its base through 4 kΩ at +5 V, its collector at the base of $Q_2$. $Q_2$ has its emitter grounded. In which states are they?
+:::given $\given{V_i = 3\ \text{V}},\ V_{BE} = 0.7$ V
+:::find state of $Q_1$ and $Q_2$
+:::idea A transistor has two diodes that begin at the base. Which of them opens first? The one with the lower end.
+:::step Way over the collector of $Q_1$ and the base of $Q_2$ to ground needs
+$0.7 + 0.7 = 1.4$ V
+:::step Way over the emitter needs $3 + 0.7 = 3.7$ V. It stays shut.
+base of $Q_1$ at 1.4 V
+:::step So in $Q_1$ the base-collector diode conducts and the base-emitter diode blocks: turned round. $Q_2$ gets a strong base current.
+$Q_1$ reverse active, $Q_2$ saturated
+:::answer $\ans{Q_1\ \text{reverse active},\ Q_2\ \text{saturated}}$
+:::remember **Input high: Q₁ works backwards and turns Q₂ on.**
 ```
 
 ## CMOS
 
-A CMOS inverter is a PMOS (pull-up) and an NMOS (pull-down) in series; only one is on in steady state, so static current is nearly zero. Power is used mainly while switching: $P = CV_{DD}^2f$.
+An NMOS switch closes when its gate is **high**. A PMOS switch closes when its gate is **low**. Put the PMOS on top and the NMOS below, and join both gates. Input 1: the lower one closes, output 0. Input 0: the upper one closes, output 1. It is an inverter, and **never** are both closed, so no current runs from the supply to ground.
+
+For a NAND: below, two NMOS one behind the other. Above, the opposite arrangement: two PMOS side by side. **What is in series below is parallel above.** So exactly one of the two networks conducts.
+
+![A CMOS NAND: series below, parallel above](fig:ad4-cmos)
+
+**Where does the power go?** At each switching the load capacitance $C$ is charged to $V_{DD}$ and emptied again. From the supply comes $QV = CV_{DD}^2$ for each full cycle. So
+
+```formula
+$$P = CV_{DD}^2f$$
+```
+
+This is why a processor gets hot when it runs fast, and why the supply voltage has gone down from 5 V to about 1 V over the years: half the voltage is a quarter of the power.
+
+```example Worked example 8: lower the voltage
+A CMOS chip takes 10 W at 5 V and 100 MHz. What does it take at 3.3 V and 150 MHz?
+:::given $\given{P_1 = 10\ \text{W}},\ \given{5 \to 3.3\ \text{V}},\ \given{100 \to 150\ \text{MHz}}$
+:::find $P_2$
+:::idea Only ratios: voltage squared, frequency once.
+:::step Ratios.
+$(3.3/5)^2 = 0.436$ and $1.5$
+:::step Multiply.
+$10\times0.436\times1.5$
+:::answer $\ans{P_2 = 6.5\ \text{W}}$
+:::remember **P ∝ V²f.**
+```
+
+## The reason behind each result
+
+```remember
+- **Parallel to ground NOR, series NAND:** who can pull the wire down?
+- **ECL fastest:** no saturation, no stored charge. **Most power:** its current never stops.
+- **CMOS no power at rest:** one of the two networks is always open.
+- **$CV^2f$:** fill and empty a capacitor in each cycle.
+- **No joined totem-poles:** two strong hands would pull against each other.
+```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- CMOS: lowest static power, high noise margin, high fan-out; power rises with frequency.
-- ECL: fastest (transistors never saturate), highest power.
-- TTL: totem-pole output; open-collector outputs can be wired-ANDed with a pull-up.
-- Noise margin = $V_{OH} - V_{IH}$ (high) and $V_{IL} - V_{OL}$ (low).
+- Fastest: ECL. Lowest power: CMOS. TTL basic gate: NAND.
+- Fan-out, noise margin, propagation delay: the definitions.
+- Open collector: wired-AND. Open TTL input: 1.
+```
+
+### What GATE asks
+
+```remember
+- The Boolean function of a transistor, NMOS or diode circuit.
+- States of the transistors in a TTL inverter.
+- Power with resistor pull-ups.
 ```
 
 **Typical GATE-style question:** The fastest logic family, because its transistors never go into saturation, is (A) TTL (B) CMOS (C) ECL (D) RTL. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters'), 1, 'DAC and ADC', 'The real world is analog and a processor is digital, so every measuring system has a converter at its door. A DAC turns a number into a voltage; an ADC turns a voltage into a number. The exam mostly checks two ideas: the size of one step (resolution) and how fast each type of converter works.
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families') AND cs.slug = 'main'), 'ad4-pull', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 240">
+<line x1="80.0" y1="20.0" x2="120.0" y2="20.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="126.0" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<polyline points="100.0,24.0 94.0,28.2 106.0,32.3 94.0,36.5 106.0,40.7 94.0,44.8 106.0,49.0 94.0,53.2 106.0,57.3 94.0,61.5 106.0,65.7 94.0,69.8 100.0,74.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="100.0" y1="20.0" x2="100.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="100.0" y1="74.0" x2="100.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="100.0" y1="86.0" x2="160.0" y2="86.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100.0" cy="86.0" r="3.5" fill="currentColor"/>
+<text x="168.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<text x="86.0" y="50.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pulls up</text>
+<line x1="70.0" y1="100.0" x2="130.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="100.0" x2="70.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/><line x1="70.0" y1="108.0" x2="84.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="70.0" y1="132.0" x2="70.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><circle cx="70.0" cy="108.0" r="2.5" fill="#2f6bff"/><circle cx="70.0" cy="132.0" r="2.5" fill="#2f6bff"/><text x="96.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="130.0" y1="100.0" x2="130.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/><line x1="130.0" y1="108.0" x2="144.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="130.0" y1="132.0" x2="130.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><circle cx="130.0" cy="108.0" r="2.5" fill="#2f6bff"/><circle cx="130.0" cy="132.0" r="2.5" fill="#2f6bff"/><text x="156.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<line x1="70.0" y1="140.0" x2="130.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="170.0" x2="110.0" y2="170.0" stroke="currentColor" stroke-width="2.2"/><line x1="94.0" y1="174.0" x2="106.0" y2="174.0" stroke="currentColor" stroke-width="1.6"/><line x1="98.0" y1="178.0" x2="102.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="100.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">side by side</text>
+<text x="100.0" y="226.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NOR</text>
+<line x1="280.0" y1="20.0" x2="320.0" y2="20.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="326.0" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<polyline points="300.0,24.0 294.0,28.2 306.0,32.3 294.0,36.5 306.0,40.7 294.0,44.8 306.0,49.0 294.0,53.2 306.0,57.3 294.0,61.5 306.0,65.7 294.0,69.8 300.0,74.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300.0" y1="20.0" x2="300.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="74.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="86.0" x2="360.0" y2="86.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="300.0" cy="86.0" r="3.5" fill="currentColor"/>
+<text x="368.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<text x="286.0" y="50.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pulls up</text>
+<line x1="300.0" y1="94.0" x2="300.0" y2="102.0" stroke="currentColor" stroke-width="1.6"/><line x1="300.0" y1="102.0" x2="314.0" y2="124.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="300.0" y1="126.0" x2="300.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/><circle cx="300.0" cy="102.0" r="2.5" fill="#2f6bff"/><circle cx="300.0" cy="126.0" r="2.5" fill="#2f6bff"/><text x="326.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="300.0" y1="132.0" x2="300.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="300.0" y1="140.0" x2="314.0" y2="162.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="300.0" y1="164.0" x2="300.0" y2="172.0" stroke="currentColor" stroke-width="1.6"/><circle cx="300.0" cy="140.0" r="2.5" fill="#2f6bff"/><circle cx="300.0" cy="164.0" r="2.5" fill="#2f6bff"/><text x="326.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<line x1="290.0" y1="172.0" x2="310.0" y2="172.0" stroke="currentColor" stroke-width="2.2"/><line x1="294.0" y1="176.0" x2="306.0" y2="176.0" stroke="currentColor" stroke-width="1.6"/><line x1="298.0" y1="180.0" x2="302.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="300.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one behind the other</text>
+<text x="300.0" y="226.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NAND</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families') AND cs.slug = 'main'), 'ad4-noise', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
+<line x1="80.0" y1="200.0" x2="80.0" y2="20.0" stroke="currentColor" stroke-width="3"/>
+<line x1="310.0" y1="200.0" x2="310.0" y2="20.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">sender</text>
+<text x="310.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">receiver</text>
+<rect x="83.0" y="20.0" width="224.0" height="36.0" rx="0" stroke="currentColor" fill="#e5484d" fill-opacity="0.08" stroke-width="0"/>
+<rect x="83.0" y="176.0" width="224.0" height="24.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.1" stroke-width="0"/>
+<line x1="72.0" y1="56.0" x2="88.0" y2="56.0" stroke="#e5484d" stroke-width="3"/>
+<text x="66.0" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">OH</tspan></text>
+<line x1="88.0" y1="56.0" x2="302.0" y2="56.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="72.0" y1="176.0" x2="88.0" y2="176.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="66.0" y="176.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">OL</tspan></text>
+<line x1="88.0" y1="176.0" x2="302.0" y2="176.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="302.0" y1="80.0" x2="318.0" y2="80.0" stroke="#e5484d" stroke-width="3"/>
+<text x="324.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V<tspan dy="4" font-size="78%">IH</tspan></text>
+<line x1="88.0" y1="80.0" x2="302.0" y2="80.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="302.0" y1="152.0" x2="318.0" y2="152.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="324.0" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">IL</tspan></text>
+<line x1="88.0" y1="152.0" x2="302.0" y2="152.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="195.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">room for noise, NM<tspan dy="4" font-size="78%">H</tspan></text>
+<text x="195.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">room for noise, NM<tspan dy="4" font-size="78%">L</tspan></text>
+<text x="195.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a sure 1</text>
+<text x="195.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a sure 0</text>
+<text x="195.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">forbidden zone</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families') AND cs.slug = 'main'), 'ad4-cmos', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 280">
+<line x1="130.0" y1="20.0" x2="250.0" y2="20.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="262.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">DD</tspan></text>
+<line x1="150.0" y1="20.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="20.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="48.0" stroke="currentColor" stroke-width="1.6"/><line x1="150.0" y1="48.0" x2="164.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><line x1="150.0" y1="72.0" x2="150.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><circle cx="150.0" cy="48.0" r="2.5" fill="#e5484d"/><circle cx="150.0" cy="72.0" r="2.5" fill="#e5484d"/><text x="176.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">A</text>
+<line x1="230.0" y1="40.0" x2="230.0" y2="48.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="48.0" x2="244.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/><line x1="230.0" y1="72.0" x2="230.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><circle cx="230.0" cy="48.0" r="2.5" fill="#e5484d"/><circle cx="230.0" cy="72.0" r="2.5" fill="#e5484d"/><text x="256.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">B</text>
+<line x1="150.0" y1="80.0" x2="150.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="80.0" x2="230.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="104.0" x2="230.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="104.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="116.0" x2="300.0" y2="116.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="190.0" cy="116.0" r="3.5" fill="currentColor"/>
+<text x="310.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Y</text>
+<line x1="190.0" y1="130.0" x2="190.0" y2="138.0" stroke="currentColor" stroke-width="1.6"/><line x1="190.0" y1="138.0" x2="204.0" y2="160.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="190.0" y1="162.0" x2="190.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><circle cx="190.0" cy="138.0" r="2.5" fill="#2f6bff"/><circle cx="190.0" cy="162.0" r="2.5" fill="#2f6bff"/><text x="216.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<line x1="190.0" y1="170.0" x2="190.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/><line x1="190.0" y1="178.0" x2="204.0" y2="200.0" stroke="#2f6bff" stroke-width="2.6"/><line x1="190.0" y1="202.0" x2="190.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/><circle cx="190.0" cy="178.0" r="2.5" fill="#2f6bff"/><circle cx="190.0" cy="202.0" r="2.5" fill="#2f6bff"/><text x="216.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<line x1="180.0" y1="214.0" x2="200.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/><line x1="184.0" y1="218.0" x2="196.0" y2="218.0" stroke="currentColor" stroke-width="1.6"/><line x1="188.0" y1="222.0" x2="192.0" y2="222.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="20.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">PMOS:</text>
+<text x="20.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">close at 0</text>
+<text x="20.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">side by side</text>
+<text x="20.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="700">NMOS:</text>
+<text x="20.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">close at 1</text>
+<text x="20.0" y="194.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">in a row</text>
+<text x="190.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">only one of the two networks conducts</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters'), 1, 'DAC and ADC', '## The idea: a staircase and a ruler
+
+The world is smooth. A temperature can be 20.13 or 20.1374 degrees. A computer knows only numbers with a fixed count of bits. So at the door between the two we need a translator.
+
+- A **DAC** makes a voltage from a number. It is a **staircase**: number 5 means step 5.
+- An **ADC** makes a number from a voltage. It is a **ruler**: which mark is nearest?
+
+A staircase with more steps is finer. With $n$ bits there are $2^n$ steps. That is all the theory. The rest is how to build it, and how fast it is.
 
 ## Digital-to-analog converter (DAC)
 
+![A 3-bit DAC is a staircase with 8 levels](fig:ad4-stairs)
+
+**How high is one step?** Two ways of speaking are used, so read the question.
+
+- Reference $V_{ref}$: the staircase would reach $V_{ref}$ at the number $2^n$, which does not exist. So one step is $V_{ref}/2^n$.
+- Full scale $V_{FS}$: this is the voltage of the **highest** number, $2^n - 1$. There are $2^n - 1$ steps up to it. So one step is $V_{FS}/(2^n - 1)$.
+
 ```formula
-n-bit DAC with reference $V_{ref}$:
-$$\text{Resolution (step)} = \frac{V_{ref}}{2^n}\ \ (\text{or } \frac{V_{FS}}{2^n - 1}), \qquad V_o = \text{step}\times(\text{decimal value of input})$$
-Percentage resolution $= \dfrac{1}{2^n - 1}\times100\%$.
+$$V_o = \text{step}\times\text{number}$$
+$$\text{step} = \frac{V_{ref}}{2^n} = \frac{V_{FS}}{2^n - 1}$$
+Resolution in per cent: $\dfrac{100}{2^n - 1}$.
 ```
 
-```remember
-- **Weighted-resistor DAC:** resistors $R, 2R, 4R, \ldots$ — needs a wide range of precise values (impractical for many bits).
-- **R–2R ladder DAC:** only two values (R and 2R) → easy to make accurately; most common.
-```
+### Weighted resistors, and why they were given up
 
-```example DAC output
-:::given
-4-bit DAC, step 0.5 V; input 1011.
-:::find
-Output.
-:::idea The bits say how many steps.
-:::step Decimal value of 1011
-$11$
-:::step $V_o = 11\times0.5$
-$5.5$ V
-:::answer
-**5.5 V.**
+An op-amp can add currents. Give the highest bit a resistor $R$, the next $2R$ (half the current), then $4R$, $8R$. The sum of the currents is just the number. It is simple, but for 12 bits the last resistor is $2048R$, and it must be exact. Nobody can make such different resistors with the same precision on one chip.
+
+### The R-2R ladder
+
+The cure is a ladder with only two values. Look at it from the far end. The last leg $2R$ is parallel to another $2R$: together $R$. Add the $R$ of the rail: $2R$. This is again parallel to the next leg $2R$. And so on. **From every node, looking back, you always see $2R$.** So at each node the current divides into two equal halves. Half, quarter, eighth: exactly the weights of the bits.
+
+![R-2R ladder: at every node the current is halved](fig:ad4-ladder)
+
+```example Worked example 1: output of a DAC
+A 4-bit DAC has a step of 0.5 V. The input is 1011. Find the output.
+:::given $\given{\text{step} = 0.5\ \text{V}},\ \given{1011}$
+:::find $V_o$
+:::idea The number says how many steps.
+:::step The number.
+$8 + 2 + 1 = 11$
+:::step Times the step.
+$11\times0.5$
+:::answer $\ans{V_o = 5.5\ \text{V}}$
 :::remember **V = number × step.**
+```
+
+```example Worked example 2: how many bits? (GATE 2005)
+A DAC has a full scale of 3.5 V and a resolution of about 14 mV. How many bits?
+:::given $\given{V_{FS} = 3.5\ \text{V}},\ \given{\text{step} = 14\ \text{mV}}$
+:::find $n$
+:::idea How many steps fit? Then the next power of 2.
+:::step Number of steps.
+$3.5/0.014 = 250$
+:::step Nearest $2^n - 1$.
+$255 = 2^8 - 1$
+:::answer $\ans{n = 8}$
+:::remember **Range ÷ step, then up to the next power of 2.** GATE 2016: $-40$ to $55$ °C in steps of 0.1: 950 steps, so 10 bits.
+```
+
+```example Worked example 3: a wrong staircase (GATE 2006)
+A 3-bit down counter feeds a DAC. Expected: 7, 6, 5, 4, 3, 2, 1, 0. Seen: 7, 3, 5, 1, 6, 2, 4, 0. What is wrong?
+:::given the two lists
+:::find the fault
+:::idea Write both in bits, one below the other.
+:::step Expected 6 = 110, seen 3 = 011. Expected 4 = 100, seen 1 = 001.
+the bits are in reverse order
+:::step 7, 5, 2, 0 look the same from both sides, so they are right.
+fits
+:::answer $\ans{\text{highest and lowest wire are swapped}}$
+:::remember **All values appear, only in another order: wires are swapped. A value is missing: a bit is stuck.**
 ```
 
 ## Analog-to-digital converters (ADC)
 
-| Type | How | Speed | Conversion time |
-|---|---|---|---|
-| **Flash (parallel)** | $2^n - 1$ comparators at once | **fastest** | 1 clock |
-| **Successive approximation (SAR)** | binary search, one bit per clock with a DAC | fast | **n clocks, fixed** |
-| **Counter (single-slope/ramp)** | count until the ramp passes the input | slow | **∝ input** (up to $2^n$ clocks) |
-| **Dual-slope (integrating)** | integrate input for fixed time, de-integrate with reference | slowest | ∝ input; rejects noise |
+There are four ways to measure with a staircase or a ruler. Think of guessing a person''s weight.
 
-```example SAR conversion step by step
-:::given
-8-bit SAR, $V_{ref} = 5$ V, input 3.5 V.
-:::find
-Register after 3 clock pulses.
-:::idea Like weighing with halves: put the largest weight on; too heavy, take it off; then the next half.
-:::step Clock 1: try MSB (2.5 V); 2.5 ≤ 3.5
-keep: 1
-:::step Clock 2: try 2.5 + 1.25 = 3.75 V; 3.75 > 3.5
-clear: 0
-:::step Clock 3: try 2.5 + 0.625 = 3.125 V; ≤ 3.5
-keep: 1
-:::answer
-**1010 0000** after the 3rd clock (5 more clocks to finish).
-:::remember **SAR: one bit per clock, MSB first.**
+### 1. Flash: ask everybody at once
+
+Put up $2^n - 1$ marks and a comparator at each. All compare at the same moment. The input lies above the first few marks and below the rest, so the outputs look like a thermometer: 1, 1, 1, 0, 0. A priority encoder makes a number of it.
+
+It is the **fastest**. But each further bit doubles the comparators: 8 bits need 255. So it is used for few bits and high speed.
+
+```example Worked example 4: the encoder of a flash ADC (GATE 2016)
+A 2-bit flash ADC has comparators $X_2, X_1, X_0$ ($X_0$ the lowest mark). Find the lowest output bit $B_0$.
+:::given thermometer code: 000, 001, 011, 111
+:::find $B_0$
+:::idea Count the ones and write the count in binary.
+:::step Counts 0, 1, 2, 3 have the last bit
+$0, 1, 0, 1$
+:::step So $B_0 = 1$ for 001 and 111: $X_0 = 1$, and $X_2$ and $X_1$ are equal.
+$B_0 = X_0(\overline{X_2\oplus X_1})$
+:::answer $\ans{B_0 = X_0\,\overline{X_2\oplus X_1}}$
+:::remember **Other patterns, like 010, cannot come: a higher mark is never passed before a lower one.**
 ```
 
-```example Effect of input on conversion time
-:::given
-8-bit single-slope ADC takes $T_A$ and an 8-bit SAR takes $T_B$ for a 5 V input. Input reduced to 2.5 V.
-:::find
-New times.
-:::idea The slope climbs until it meets the input, so a small input is quick. The SAR asks all 8 questions always.
-:::step Single-slope: time ∝ input
-$T_A/2$
-:::step SAR: always 8 clocks
-$T_B$
-:::answer
-**$T_A/2$ and $T_B$.**
-:::remember **Slope: time ∝ input. SAR: n clocks. Flash: 1.**
+### 2. Counter type: climb step by step
+
+A counter drives a DAC, and its staircase climbs until it passes the input. Then the counter stops and holds the number. Simple, but slow: up to $2^n$ clocks. **The time depends on the input:** a small voltage is found quickly.
+
+### 3. Successive approximation: weigh with halves
+
+A shopkeeper with weights of 8, 4, 2, 1 kg does not try all from 1 upwards. He puts on the **largest**. Too heavy? Take it off. Not too heavy? Leave it. Then the next half. After four tries he knows the weight. The **SAR** does the same, from the highest bit down: one bit for each clock. So it needs **$n$ clocks, always**, whatever the input.
+
+![SAR: try the largest weight first, keep it if it is not too heavy](fig:ad4-sar)
+
+```example Worked example 5: SAR step by step (GATE 2015)
+An 8-bit SAR has $V_{ref} = 5$ V and an input of 3.5 V. What is in the register after 3 clocks?
+:::given $\given{V_{ref} = 5\ \text{V}},\ \given{V_{in} = 3.5\ \text{V}}$
+:::find the register after 3 clocks
+:::idea The weights are 2.5, 1.25, 0.625 V and so on. Keep a weight if the sum is not above the input.
+:::step Try 2.5.
+below 3.5: keep, 1
+:::step Try $2.5 + 1.25 = 3.75$.
+above 3.5: off, 0
+:::step Try $2.5 + 0.625 = 3.125$.
+below 3.5: keep, 1
+:::answer $\ans{1010\,0000}$
+:::remember **One bit for each clock, highest first.**
+```
+
+### 4. Dual slope: the patient one
+
+It lets a capacitor do the work, in two parts.
+
+1. For a **fixed time** $T_1$ (a full count, $2^n$ clocks) it integrates the **input**. The higher the input, the higher the capacitor climbs: up to $V_{in}T_1/RC$.
+2. Then it switches to the **reference** with the opposite sign and counts until the capacitor is back at 0. The slope is now fixed, $V_{ref}/RC$, and so the time $T_2$ depends on the height.
+
+$$\frac{V_{in}T_1}{RC} = \frac{V_{ref}T_2}{RC} \quad\Rightarrow\quad V_{in} = V_{ref}\frac{T_2}{T_1}$$
+
+![Dual slope: up for a fixed time, down with a fixed slope](fig:ad4-dual)
+
+**$R$ and $C$ have cancelled.** They may be cheap and change with temperature; it does not matter. And there is a second gift: if $T_1$ is one full period of the mains (20 ms), the 50 Hz hum averages to zero. So it is slow but exact. It sits in every hand multimeter.
+
+```example Worked example 6: how fast may the signal be? (GATE 2003)
+A 10-bit dual slope ADC has a 1 MHz clock. What is the highest signal frequency that can be converted?
+:::given $\given{n = 10},\ \given{f_{clk} = 1\ \text{MHz}}$
+:::find $f_{max}$
+:::idea First the time for one conversion in the worst case. Then Nyquist: at least two samples in each cycle.
+:::step Up and down, each at most a full count.
+$2\times1024\ \mu\text{s} = 2.05$ ms
+:::step Conversions in one second.
+$1/2.05\ \text{ms} = 488$
+:::step Half of it.
+$244$ Hz
+:::answer $\ans{\approx 250\ \text{Hz}}$
+:::remember **Dual slope: up to $2\times2^n$ clocks. Then divide by 2 for Nyquist.**
 ```
 
 ```remember
-- Comparators in an n-bit flash ADC: $2^n - 1$ (4-bit → 15).
-- Quantisation error: ±½ LSB.
-- Sample-and-hold circuit keeps the input steady during conversion.
+| Type | Clocks | Depends on the input? |
+|---|---|---|
+| **Flash** | 1 | no |
+| **SAR** | $n$ | **no** |
+| **Counter, single slope** | up to $2^n$ | **yes** |
+| **Dual slope** | up to $2\times2^n$ | yes, in the second part |
+```
+
+```example Worked example 7: half the input (GATE 2008)
+For a 5 V input an 8-bit single-slope ADC needs $T_A$ and an 8-bit SAR $T_B$. The input falls to 2.5 V. Find the new times.
+:::given $\given{5 \to 2.5\ \text{V}}$
+:::find new times
+:::idea One climbs until it meets the input. The other always asks 8 questions.
+:::step Slope: half the height, half the time.
+$T_A/2$
+:::step SAR.
+$T_B$
+:::answer $\ans{T_A/2\ \text{and}\ T_B}$
+:::remember **Slope: time follows the input. SAR: fixed.**
+```
+
+## Error and noise of a converter
+
+The ruler has marks only every step. A value between two marks is moved to the nearer one. So the error is at most **half a step**, $\pm\frac12$ LSB.
+
+**How much noise is this?** The error can be anything between $-\frac q2$ and $\frac q2$ with equal chance: a uniform distribution. Its mean square is $\frac{q^2}{12}$ (from the probability chapter). A full sine has the peak $2^n\frac q2$ and so the mean square $\frac{(2^nq)^2}{8}$. Divide them: $\frac{12}{8}\,2^{2n} = 1.5\times4^n$. In decibels:
+
+```formula
+$$\text{SNR} = 6.02n + 1.76\ \text{dB}$$
+Each further bit gives 6 dB.
+```
+
+```example Worked example 8: ADC with a filter (GATE 2006)
+An 8-bit ADC takes a full-scale sine. Before it stands a first-order RC filter. Find the SNR, and how many decades above the corner the filter attenuates as much.
+:::given $\given{n = 8}$, first-order filter: 20 dB per decade
+:::find SNR, decades
+:::idea Bits to decibels, decibels to decades.
+:::step SNR.
+$6.02\times8 + 1.76 = 50$ dB
+:::step Decades.
+$50/20 = 2.5$
+:::answer $\ans{50\ \text{dB},\ 2.5\ \text{decades}}$
+:::remember **6 dB for each bit.**
+```
+
+A signal that changes during the conversion would confuse the converter. So a **sample-and-hold** circuit (a switch and a capacitor) takes a snapshot and keeps it still.
+
+## The reason behind each result
+
+```remember
+- **$2^n - 1$ comparators:** that many marks make $2^n$ parts.
+- **Ladder halves the current:** from each node you see $2R$ on both ways.
+- **SAR needs $n$ clocks:** one question for each bit.
+- **Dual slope is exact:** $R$ and $C$ cancel, hum averages out.
+- **6 dB per bit:** each bit halves the step.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Resolution (step size) of an n-bit DAC = $V_{FS}/(2^n - 1)$ (or $V_{ref}/2^n$, as the question defines).
-- R-2R ladder needs only two resistor values.
-- Flash ADC: fastest, needs $2^n - 1$ comparators. Successive approximation: n clock cycles. Dual slope: slow, accurate, rejects noise.
-- Counter-type ADC: up to $2^n$ clock cycles.
+- Fastest ADC: flash. $n$-bit flash: $2^n - 1$ comparators.
+- R-2R ladder: only two resistor values.
+- Resolution of an $n$-bit converter.
+```
+
+### What GATE asks
+
+```remember
+- Register of a SAR after $k$ clocks.
+- Conversion time and how it depends on the input.
+- Number of bits for a range and a resolution.
+- Faults: swapped or stuck wires.
 ```
 
 **Typical GATE-style question:** The number of comparators needed in an 8-bit flash ADC is (A) 8 (B) 255 (C) 256 (D) 16. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters') AND cs.slug = 'main'), 'ad4-stairs', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 230">
+<line x1="50.0" y1="195.0" x2="373.0" y2="195.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,195.0 373.0,198.2 373.0,191.8" fill="currentColor"/><line x1="50.0" y1="195.0" x2="50.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 53.1,27.0 46.9,27.0" fill="currentColor"/><text x="386.0" y="195.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">number</text><text x="58.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="79.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">000</text>
+<text x="117.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">001</text>
+<text x="155.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">010</text>
+<text x="193.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">011</text>
+<text x="231.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="269.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">101</text>
+<text x="307.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">110</text>
+<text x="345.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">111</text>
+<polyline points="60.0,195.0 98.0,195.0 98.0,174.0 136.0,174.0 136.0,153.0 174.0,153.0 174.0,132.0 212.0,132.0 212.0,111.0 250.0,111.0 250.0,90.0 288.0,90.0 288.0,69.0 326.0,69.0 326.0,48.0 364.0,48.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="180.0" y1="121.5" x2="180.0" y2="126.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="180.0,132.0 177.3,126.0 182.7,126.0" fill="#1f9d55"/><line x1="180.0" y1="121.5" x2="180.0" y2="117.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="180.0,111.0 182.7,117.0 177.3,117.0" fill="#1f9d55"/>
+<text x="172.0" y="122.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">1 step</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters') AND cs.slug = 'main'), 'ad4-ladder', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 210">
+<text x="24.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">ref</tspan></text>
+<line x1="16.0" y1="60.0" x2="80.0" y2="60.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="88.0,60.0 80.0,63.6 80.0,56.4" fill="#e5484d"/>
+<text x="50.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<circle cx="90.0" cy="60.0" r="3.5" fill="currentColor"/>
+<polyline points="90.0,74.0 84.0,78.7 96.0,83.3 84.0,88.0 96.0,92.7 84.0,97.3 96.0,102.0 84.0,106.7 96.0,111.3 84.0,116.0 96.0,120.7 84.0,125.3 90.0,130.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="90.0" y1="60.0" x2="90.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="130.0" x2="90.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="150.0" x2="90.0" y2="164.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="90.0,172.0 86.4,164.0 93.6,164.0" fill="#e5484d"/>
+<text x="104.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2R</text>
+<text x="90.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">I/2</text>
+<polyline points="112.0,60.0 116.7,66.0 121.3,54.0 126.0,66.0 130.7,54.0 135.3,66.0 140.0,54.0 144.7,66.0 149.3,54.0 154.0,66.0 158.7,54.0 163.3,66.0 168.0,60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="90.0" y1="60.0" x2="112.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="168.0" y1="60.0" x2="190.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="140.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<circle cx="190.0" cy="60.0" r="3.5" fill="currentColor"/>
+<polyline points="190.0,74.0 184.0,78.7 196.0,83.3 184.0,88.0 196.0,92.7 184.0,97.3 196.0,102.0 184.0,106.7 196.0,111.3 184.0,116.0 196.0,120.7 184.0,125.3 190.0,130.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="190.0" y1="60.0" x2="190.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="130.0" x2="190.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="150.0" x2="190.0" y2="164.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="190.0,172.0 186.4,164.0 193.6,164.0" fill="#e5484d"/>
+<text x="204.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2R</text>
+<text x="190.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">I/4</text>
+<polyline points="212.0,60.0 216.7,66.0 221.3,54.0 226.0,66.0 230.7,54.0 235.3,66.0 240.0,54.0 244.7,66.0 249.3,54.0 254.0,66.0 258.7,54.0 263.3,66.0 268.0,60.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="190.0" y1="60.0" x2="212.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="268.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="240.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<circle cx="290.0" cy="60.0" r="3.5" fill="currentColor"/>
+<polyline points="290.0,74.0 284.0,78.7 296.0,83.3 284.0,88.0 296.0,92.7 284.0,97.3 296.0,102.0 284.0,106.7 296.0,111.3 284.0,116.0 296.0,120.7 284.0,125.3 290.0,130.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="290.0" y1="60.0" x2="290.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="150.0" x2="290.0" y2="164.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="290.0,172.0 286.4,164.0 293.6,164.0" fill="#e5484d"/>
+<text x="304.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2R</text>
+<text x="290.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">I/8</text>
+<line x1="290.0" y1="60.0" x2="390.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="390.0,74.0 384.0,78.7 396.0,83.3 384.0,88.0 396.0,92.7 384.0,97.3 396.0,102.0 384.0,106.7 396.0,111.3 384.0,116.0 396.0,120.7 384.0,125.3 390.0,130.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="390.0" y1="60.0" x2="390.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="380.0" y1="134.0" x2="400.0" y2="134.0" stroke="currentColor" stroke-width="2.2"/><line x1="384.0" y1="138.0" x2="396.0" y2="138.0" stroke="currentColor" stroke-width="1.6"/><line x1="388.0" y1="142.0" x2="392.0" y2="142.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="404.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2R</text>
+<line x1="202.0" y1="34.0" x2="254.0" y2="34.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="262.0,34.0 254.0,37.6 254.0,30.4" fill="#1f9d55"/>
+<text x="270.0" y="34.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">looking on from any node: 2R</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters') AND cs.slug = 'main'), 'ad4-sar', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 240">
+<line x1="50.0" y1="200.0" x2="393.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,200.0 393.0,203.2 393.0,196.8" fill="currentColor"/><line x1="50.0" y1="200.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,15.0 53.1,22.0 46.9,22.0" fill="currentColor"/><text x="406.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">clock</text><text x="58.0" y="17.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="50.0" y1="81.0" x2="390.0" y2="81.0" stroke="#e5484d" stroke-width="2"/>
+<text x="386.0" y="97.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">input 3.5 V</text>
+<text x="92.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="92.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2.5</text>
+<text x="92.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">keep: 1</text>
+<text x="156.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="156.0" y="61.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3.75</text>
+<text x="156.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">off: 0</text>
+<text x="220.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="220.0" y="108.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3.12</text>
+<text x="220.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">keep: 1</text>
+<text x="284.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="284.0" y="98.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3.44</text>
+<text x="284.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">keep: 1</text>
+<text x="348.0" y="216.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="348.0" y="66.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3.59</text>
+<text x="348.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">off: 0</text>
+<polyline points="60.0,115.0 124.0,115.0 124.0,72.5 188.0,72.5 188.0,93.8 252.0,93.8 252.0,83.1 316.0,83.1 316.0,77.8 380.0,77.8" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-converters') AND cs.slug = 'main'), 'ad4-dual', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 220">
+<line x1="50.0" y1="180.0" x2="373.0" y2="180.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,180.0 373.0,183.2 373.0,176.8" fill="currentColor"/><line x1="50.0" y1="180.0" x2="50.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 53.1,27.0 46.9,27.0" fill="currentColor"/><text x="386.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text><text x="58.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">capacitor</text>
+<polyline points="50.0,180.0 200.0,60.0 330.0,180.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,180.0 200.0,120.0 265.0,180.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="200.0" y1="40.0" x2="200.0" y2="188.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="125.0" y1="196.0" x2="56.0" y2="196.0" stroke="currentColor" stroke-width="1.2"/><polygon points="50.0,196.0 56.0,193.3 56.0,198.7" fill="currentColor"/><line x1="125.0" y1="196.0" x2="194.0" y2="196.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,196.0 194.0,198.7 194.0,193.3" fill="currentColor"/>
+<text x="125.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> fixed: input</tspan></text>
+<line x1="265.0" y1="196.0" x2="206.0" y2="196.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,196.0 206.0,193.3 206.0,198.7" fill="currentColor"/><line x1="265.0" y1="196.0" x2="324.0" y2="196.0" stroke="currentColor" stroke-width="1.2"/><polygon points="330.0,196.0 324.0,198.7 324.0,193.3" fill="currentColor"/>
+<text x="268.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan dy="4" font-size="78%">2</tspan><tspan dy="-4">: reference</tspan></text>
+<text x="120.0" y="96.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">large input</text>
+<text x="150.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">small</text>
+<text x="286.0" y="118.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">same slope</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-chapter-summary'), 1, 'Chapter 4 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A gate output is a rope with two hands. Switches **side by side** to ground: NOR. **One behind the other**: NAND.
+2. A resistor as the upper hand is slow and wastes power. **TTL** uses a transistor. **ECL** never saturates. **CMOS** uses two networks of which only one conducts.
+3. A **DAC** is a staircase, an **ADC** a ruler with $2^n$ parts.
+4. Four ways to measure: ask all at once (**flash**), climb (**counter**), weigh with halves (**SAR**), fill and empty a capacitor (**dual slope**).
+
+![The chapter as one map](fig:ad4-map)
+
+### Formulas
+
+```formula
+- $NM_H = V_{OH} - V_{IH}$, $NM_L = V_{IL} - V_{OL}$; fan-out = smaller of the two current ratios.
+- CMOS: $P = CV_{DD}^2f$.
+- Step $= \dfrac{V_{ref}}{2^n} = \dfrac{V_{FS}}{2^n - 1}$; $V_o$ = number × step.
+- Flash: $2^n - 1$ comparators. SAR: $n$ clocks. Counter: up to $2^n$. Dual slope: up to $2\times2^n$, $V_{in} = V_{ref}T_2/T_1$.
+- Error $\pm\tfrac12$ LSB; SNR $= 6.02n + 1.76$ dB.
+```
+
+### Traps
+
+```watchout
+- $V_{ref}/2^n$ or $V_{FS}/(2^n - 1)$: read which voltage is given.
+- An open TTL input is 1.
+- Joined outputs are allowed only for open-collector and tri-state.
+- Count all inverters in a chain of stages.
+- SAR time does not depend on the input. Slope time does.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-chapter-summary') AND cs.slug = 'main'), 'ad4-map', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 230">
+<rect x="10.0" y="10.0" width="210.0" height="36.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="115.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two hands on the output</text>
+<line x1="115.0" y1="47.0" x2="115.0" y2="62.0" stroke="currentColor" stroke-width="1.8"/><polygon points="115.0,70.0 111.4,62.0 118.6,62.0" fill="currentColor"/>
+<rect x="10.0" y="72.0" width="100.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="60.0" y="83.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TTL</text><text x="60.0" y="100.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">strong hands</text>
+<rect x="120.0" y="72.0" width="100.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="170.0" y="83.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ECL: fast</text><text x="170.0" y="100.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CMOS: cool</text>
+<rect x="240.0" y="10.0" width="210.0" height="36.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="345.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2ⁿ steps</text>
+<line x1="345.0" y1="47.0" x2="345.0" y2="62.0" stroke="currentColor" stroke-width="1.8"/><polygon points="345.0,70.0 341.4,62.0 348.6,62.0" fill="currentColor"/>
+<rect x="240.0" y="72.0" width="100.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="290.0" y="83.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DAC</text><text x="290.0" y="100.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R-2R ladder</text>
+<rect x="350.0" y="72.0" width="100.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="400.0" y="83.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ADC</text><text x="400.0" y="100.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a ruler</text>
+<line x1="400.0" y1="113.0" x2="400.0" y2="142.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="68.0" y1="142.0" x2="400.0" y2="142.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="20.0" y="162.0" width="96.0" height="44.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="68.0" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flash</text><text x="68.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 clock</text>
+<line x1="68.0" y1="142.0" x2="68.0" y2="152.0" stroke="currentColor" stroke-width="1.8"/><polygon points="68.0,160.0 64.4,152.0 71.6,152.0" fill="currentColor"/>
+<rect x="130.0" y="162.0" width="96.0" height="44.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="178.0" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SAR</text><text x="178.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n clocks</text>
+<line x1="178.0" y1="142.0" x2="178.0" y2="152.0" stroke="currentColor" stroke-width="1.8"/><polygon points="178.0,160.0 174.4,152.0 181.6,152.0" fill="currentColor"/>
+<rect x="240.0" y="162.0" width="96.0" height="44.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="288.0" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">counter</text><text x="288.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">to 2ⁿ</text>
+<line x1="288.0" y1="142.0" x2="288.0" y2="152.0" stroke="currentColor" stroke-width="1.8"/><polygon points="288.0,160.0 284.4,152.0 291.6,152.0" fill="currentColor"/>
+<rect x="350.0" y="162.0" width="96.0" height="44.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="398.0" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dual slope</text><text x="398.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">exact</text>
+<line x1="398.0" y1="142.0" x2="398.0" y2="152.0" stroke="currentColor" stroke-width="1.8"/><polygon points="398.0,160.0 394.4,152.0 401.6,152.0" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad5-diode-circuits'), 1, 'Diode models and circuits', 'A diode is a one-way door for current. Almost every diode question becomes easy if you first guess which diodes are on, replace each one by its model (a short, or a 0.7 V drop), solve the circuit, and then check that your guess was right. Clippers and clampers are just clever ways of using that one-way door to cut or shift a waveform.
 
 ## The p-n junction diode

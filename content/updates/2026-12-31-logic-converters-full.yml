@@ -1,0 +1,7 @@
+title: "Logic families and converters rewritten from the basics, for GATE mock 4"
+lines:
+  - "A gate output is a rope with two hands: with this one picture you can read TTL, NMOS and CMOS circuits. 8 pictures and 16 worked examples."
+  - "ADC and DAC as a staircase and a ruler: flash, SAR, counter and dual slope, with GATE questions of 2003 to 2026."
+links:
+  - chapter: analog-digital/logic-families-converters
+prs: []
