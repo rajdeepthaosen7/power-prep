@@ -72663,15 +72663,81 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these States does not share a border with Assam?', 'Which of these States does **not** share a border with Assam?
-', '**Idea:** Go round Assam like a clock: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal. That is seven. Sikkim lies beyond West Bengal, so it never touches Assam.
+', '**Answer: (B) Sikkim.**
 
-**Also remember:** Seven States and two countries, **Bhutan** and **Bangladesh**, touch Assam.
+### The idea
+Walk around Assam like the hand of a clock and say each neighbour as you pass it. A State that you never pass is the answer.
+
+### This question, step by step
+1. North: **Arunachal Pradesh** (and the country Bhutan).
+2. East: **Nagaland**, then **Manipur**.
+3. South: **Mizoram**, **Tripura**, then **Meghalaya**.
+4. West: **West Bengal**.
+5. That makes **seven**. Sikkim did not come up at all.
+
+So the answer is **Sikkim**, option **(B)**.
+
+### Why not the others
+- **(A) Tripura**: touches the Barak valley in the south, near Sribhumi.
+- **(C) West Bengal**: the west side, near Kokrajhar and Dhubri. Many people tick this one, because they think only of the North-East.
+- **(D) Mizoram**: touches Cachar and Hailakandi.
+
+### Why Sikkim is the trap
+Sikkim is counted in the North-East (it is a member of the North Eastern Council), so the ear accepts it. But on the map the northern part of West Bengal stands between Sikkim and Assam.
+
+### The two countries
+| Country | Side |
+|---|---|
+| **Bhutan** | north |
+| **Bangladesh** | south-west |
+
+China and Myanmar do not touch Assam either.
+
+### Why West Bengal matters most
+The **Siliguri corridor**, the "Chicken''s Neck", lies there. It is the only land link between the North-East and the rest of India.
+
+```remember
+**7 States + 2 countries.** Sikkim, China and Myanmar do not touch Assam.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these States does not share a border with Assam?'), stem_md = 'Which of these States does **not** share a border with Assam?
-', solution_md = '**Idea:** Go round Assam like a clock: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal. That is seven. Sikkim lies beyond West Bengal, so it never touches Assam.
+', solution_md = '**Answer: (B) Sikkim.**
 
-**Also remember:** Seven States and two countries, **Bhutan** and **Bangladesh**, touch Assam.
+### The idea
+Walk around Assam like the hand of a clock and say each neighbour as you pass it. A State that you never pass is the answer.
+
+### This question, step by step
+1. North: **Arunachal Pradesh** (and the country Bhutan).
+2. East: **Nagaland**, then **Manipur**.
+3. South: **Mizoram**, **Tripura**, then **Meghalaya**.
+4. West: **West Bengal**.
+5. That makes **seven**. Sikkim did not come up at all.
+
+So the answer is **Sikkim**, option **(B)**.
+
+### Why not the others
+- **(A) Tripura**: touches the Barak valley in the south, near Sribhumi.
+- **(C) West Bengal**: the west side, near Kokrajhar and Dhubri. Many people tick this one, because they think only of the North-East.
+- **(D) Mizoram**: touches Cachar and Hailakandi.
+
+### Why Sikkim is the trap
+Sikkim is counted in the North-East (it is a member of the North Eastern Council), so the ear accepts it. But on the map the northern part of West Bengal stands between Sikkim and Assam.
+
+### The two countries
+| Country | Side |
+|---|---|
+| **Bhutan** | north |
+| **Bangladesh** | south-west |
+
+China and Myanmar do not touch Assam either.
+
+### Why West Bengal matters most
+The **Siliguri corridor**, the "Chicken''s Neck", lies there. It is the only land link between the North-East and the rest of India.
+
+```remember
+**7 States + 2 countries.** Sikkim, China and Myanmar do not touch Assam.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72697,15 +72763,79 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by', 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by
-', '**Idea:** Near Sadiya three rivers come together: the Siang from the north, and the Dibang and the Lohit from the east. Only below this meeting do we use the name Brahmaputra. The Subansiri and the Manas join much later, further west.
+', '**Answer: (B) the Dibang and the Lohit.**
 
-**Also remember:** Tsangpo in Tibet, Siang in Arunachal, Brahmaputra in Assam, Jamuna in Bangladesh.
+### The idea
+A big river gets its name where its parts meet. Near Sadiya three rivers come in and only one goes out. That one is the Brahmaputra.
+
+### This question, step by step
+1. From Tibet, through Arunachal, comes the **Siang** (also called Dihang).
+2. From the north-east comes the **Dibang**.
+3. From the east comes the **Lohit**.
+4. Below this meeting place the name changes to **Brahmaputra**.
+
+So the answer is **the Dibang and the Lohit**, option **(B)**.
+
+### Why not the others
+- **(A) Subansiri and Manas**: both join from the north bank, but much later. Subansiri joins near Majuli and Manas near Goalpara. By then the river has had its name for a long time.
+- **(C) Dhansiri and Kopili**: south bank rivers of the middle part.
+- **(D) Barak and Kushiyara**: they belong to the other valley. Kushiyara is a branch of the Barak itself.
+
+### One river, many names
+| Where | Name |
+|---|---|
+| Tibet | **Yarlung Tsangpo** |
+| Arunachal Pradesh | **Siang** or Dihang |
+| Assam | **Brahmaputra** (also Luit) |
+| Bangladesh | **Jamuna** |
+
+It is like one person with a pet name at home and a full name at school.
+
+```watchout
+Dihang and Dibang look almost the same. **Dihang** is the Siang itself. **Dibang** is the one that joins it.
+```
+
+```remember
+**Siang + Dibang + Lohit = Brahmaputra.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by'), stem_md = 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by
-', solution_md = '**Idea:** Near Sadiya three rivers come together: the Siang from the north, and the Dibang and the Lohit from the east. Only below this meeting do we use the name Brahmaputra. The Subansiri and the Manas join much later, further west.
+', solution_md = '**Answer: (B) the Dibang and the Lohit.**
 
-**Also remember:** Tsangpo in Tibet, Siang in Arunachal, Brahmaputra in Assam, Jamuna in Bangladesh.
+### The idea
+A big river gets its name where its parts meet. Near Sadiya three rivers come in and only one goes out. That one is the Brahmaputra.
+
+### This question, step by step
+1. From Tibet, through Arunachal, comes the **Siang** (also called Dihang).
+2. From the north-east comes the **Dibang**.
+3. From the east comes the **Lohit**.
+4. Below this meeting place the name changes to **Brahmaputra**.
+
+So the answer is **the Dibang and the Lohit**, option **(B)**.
+
+### Why not the others
+- **(A) Subansiri and Manas**: both join from the north bank, but much later. Subansiri joins near Majuli and Manas near Goalpara. By then the river has had its name for a long time.
+- **(C) Dhansiri and Kopili**: south bank rivers of the middle part.
+- **(D) Barak and Kushiyara**: they belong to the other valley. Kushiyara is a branch of the Barak itself.
+
+### One river, many names
+| Where | Name |
+|---|---|
+| Tibet | **Yarlung Tsangpo** |
+| Arunachal Pradesh | **Siang** or Dihang |
+| Assam | **Brahmaputra** (also Luit) |
+| Bangladesh | **Jamuna** |
+
+It is like one person with a pet name at home and a full name at school.
+
+```watchout
+Dihang and Dibang look almost the same. **Dihang** is the Siang itself. **Dibang** is the one that joins it.
+```
+
+```remember
+**Siang + Dibang + Lohit = Brahmaputra.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72731,15 +72861,75 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first bridge built across the Brahmaputra in Assam is', 'The first bridge built across the Brahmaputra in Assam is
-', '**Idea:** Before 1962 trains stopped at the river and people crossed by ferry between Amingaon and Pandu. The Saraighat Bridge of **1962** ended that. Kolia Bhomora came in 1987, Naranarayan in 1998 and Bogibeel in 2018.
+', '**Answer: (A) the Saraighat Bridge.**
 
-**Also remember:** It carries both rail and road.
+### The idea
+Each bridge has a year, and the years go with a story: first the end of the ferry at Guwahati, then the other towns got their turn.
+
+### This question, step by step
+1. Before 1962 the train stopped at **Amingaon** on the north bank. People crossed by ferry to **Pandu** and took another train.
+2. In **1962** the bridge at Guwahati ended this. It carries both rail and road.
+3. No bridge over the Brahmaputra in Assam is older.
+
+So the answer is **the Saraighat Bridge**, option **(A)**.
+
+### Why not the others
+- **(B) Kolia Bhomora Setu**: 1987, Tezpur to Kaliabor, the second one.
+- **(C) Naranarayan Setu**: 1998, Jogighopa to Pancharatna.
+- **(D) Bogibeel**: 2018, near Dibrugarh. It is famous for another record: India''s longest rail-cum-road bridge.
+
+### The bridges by year
+| Year | Bridge |
+|---|---|
+| **1962** | Saraighat |
+| 1987 | Kolia Bhomora |
+| 1998 | Naranarayan |
+| 2017 | second Saraighat (road only) |
+| 2018 | Bogibeel |
+| 2026 | Kumar Bhaskar Varma Setu, Guwahati (road only) |
+
+### Why the name
+The battle of **Saraighat** (1671), where Lachit Borphukan stopped the Mughals, was fought on this same water.
+
+```remember
+First = **Saraighat, 1962**. Longest rail-cum-road = **Bogibeel**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first bridge built across the Brahmaputra in Assam is'), stem_md = 'The first bridge built across the Brahmaputra in Assam is
-', solution_md = '**Idea:** Before 1962 trains stopped at the river and people crossed by ferry between Amingaon and Pandu. The Saraighat Bridge of **1962** ended that. Kolia Bhomora came in 1987, Naranarayan in 1998 and Bogibeel in 2018.
+', solution_md = '**Answer: (A) the Saraighat Bridge.**
 
-**Also remember:** It carries both rail and road.
+### The idea
+Each bridge has a year, and the years go with a story: first the end of the ferry at Guwahati, then the other towns got their turn.
+
+### This question, step by step
+1. Before 1962 the train stopped at **Amingaon** on the north bank. People crossed by ferry to **Pandu** and took another train.
+2. In **1962** the bridge at Guwahati ended this. It carries both rail and road.
+3. No bridge over the Brahmaputra in Assam is older.
+
+So the answer is **the Saraighat Bridge**, option **(A)**.
+
+### Why not the others
+- **(B) Kolia Bhomora Setu**: 1987, Tezpur to Kaliabor, the second one.
+- **(C) Naranarayan Setu**: 1998, Jogighopa to Pancharatna.
+- **(D) Bogibeel**: 2018, near Dibrugarh. It is famous for another record: India''s longest rail-cum-road bridge.
+
+### The bridges by year
+| Year | Bridge |
+|---|---|
+| **1962** | Saraighat |
+| 1987 | Kolia Bhomora |
+| 1998 | Naranarayan |
+| 2017 | second Saraighat (road only) |
+| 2018 | Bogibeel |
+| 2026 | Kumar Bhaskar Varma Setu, Guwahati (road only) |
+
+### Why the name
+The battle of **Saraighat** (1671), where Lachit Borphukan stopped the Mughals, was fought on this same water.
+
+```remember
+First = **Saraighat, 1962**. Longest rail-cum-road = **Bogibeel**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72765,15 +72955,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?', 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?
-', '**Idea:** It stands at the eastern corner of Assam, on the Lohit, and has no railway. The longest bridge with both rail and road is Bogibeel (4.94 km). Tezpur and Kaliabor are joined by the Kolia Bhomora Setu.
+', '**Answer: (D) It is a road bridge over the Lohit, about 9.15 km long.**
 
-**Also remember:** Longest road bridge of these: Dhola–Sadiya. Longest rail-cum-road: Bogibeel.
+### The idea
+Dhola–Sadiya holds one record and Bogibeel another. The question mixes the two. So ask two things about each bridge: how long is it, and does a train run on it?
+
+### This question, step by step
+1. The Dhola–Sadiya bridge stands in the far east of Assam, over the **Lohit**.
+2. It is about **9.15 km** long.
+3. Only cars, trucks and even army tanks use it. There is **no railway**.
+
+So option **(D)** is correct.
+
+### Why not the others
+- **(A)** India''s longest **rail-cum-road** bridge is **Bogibeel**, 4.94 km. Dhola–Sadiya is longer, but it has no train. This is the main trap.
+- **(B)** Tezpur and Kaliabor are joined by the **Kolia Bhomora Setu**.
+- **(C)** The first bridge over the Brahmaputra is **Saraighat**, 1962.
+
+### Side by side
+| | Dhola–Sadiya | Bogibeel |
+|---|---|---|
+| Opened | 2017 | 2018 |
+| River | Lohit | Brahmaputra |
+| Length | 9.15 km | 4.94 km |
+| Carries | road | rail and road |
+
+### Why it was built
+Eastern Arunachal could be reached from here only by ferry. In flood time nobody could cross, and the army had the same trouble near the border.
+
+### The name
+It is called after **Bhupen Hazarika**, who was born at Sadiya.
+
+```remember
+Longest **road** bridge here: Dhola–Sadiya. Longest **with a train**: Bogibeel.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?'), stem_md = 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?
-', solution_md = '**Idea:** It stands at the eastern corner of Assam, on the Lohit, and has no railway. The longest bridge with both rail and road is Bogibeel (4.94 km). Tezpur and Kaliabor are joined by the Kolia Bhomora Setu.
+', solution_md = '**Answer: (D) It is a road bridge over the Lohit, about 9.15 km long.**
 
-**Also remember:** Longest road bridge of these: Dhola–Sadiya. Longest rail-cum-road: Bogibeel.
+### The idea
+Dhola–Sadiya holds one record and Bogibeel another. The question mixes the two. So ask two things about each bridge: how long is it, and does a train run on it?
+
+### This question, step by step
+1. The Dhola–Sadiya bridge stands in the far east of Assam, over the **Lohit**.
+2. It is about **9.15 km** long.
+3. Only cars, trucks and even army tanks use it. There is **no railway**.
+
+So option **(D)** is correct.
+
+### Why not the others
+- **(A)** India''s longest **rail-cum-road** bridge is **Bogibeel**, 4.94 km. Dhola–Sadiya is longer, but it has no train. This is the main trap.
+- **(B)** Tezpur and Kaliabor are joined by the **Kolia Bhomora Setu**.
+- **(C)** The first bridge over the Brahmaputra is **Saraighat**, 1962.
+
+### Side by side
+| | Dhola–Sadiya | Bogibeel |
+|---|---|---|
+| Opened | 2017 | 2018 |
+| River | Lohit | Brahmaputra |
+| Length | 9.15 km | 4.94 km |
+| Carries | road | rail and road |
+
+### Why it was built
+Eastern Arunachal could be reached from here only by ferry. In flood time nobody could cross, and the army had the same trouble near the border.
+
+### The name
+It is called after **Bhupen Hazarika**, who was born at Sadiya.
+
+```remember
+Longest **road** bridge here: Dhola–Sadiya. Longest **with a train**: Bogibeel.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72799,15 +73051,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?', 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?
-', '**Idea:** Put a town with each bridge: Bogibeel is at Dibrugarh, Kolia Bhomora at Tezpur, Saraighat at Guwahati, Naranarayan at Jogighopa. From east to west the towns come in just this order.
+', '**Answer: (C) Bogibeel, Kolia Bhomora, Saraighat, Naranarayan.**
 
-**Also remember:** The river flows from **east to west** in Assam.
+### The idea
+Do not try to remember the order of the bridges. Remember the **towns**, because you know from any map which town is east and which is west.
+
+### This question, step by step
+1. The boat goes from Sadiya to Dhubri, so from **east to west**.
+2. Give each bridge its town:
+   - Bogibeel: **Dibrugarh**
+   - Kolia Bhomora: **Tezpur**
+   - Saraighat: **Guwahati**
+   - Naranarayan: **Jogighopa**
+3. East to west: Dibrugarh, Tezpur, Guwahati, Jogighopa.
+
+So the order is **Bogibeel, Kolia Bhomora, Saraighat, Naranarayan**, option **(C)**.
+
+### Why not the others
+- **(A)** begins with Guwahati, but that is more than halfway down the trip.
+- **(B)** puts Tezpur before Dibrugarh.
+- **(D)** has Saraighat before Kolia Bhomora. Guwahati is west of Tezpur, so the boat meets Tezpur first. This is the closest trap.
+
+### A faster way in the exam
+Look at the **ends** first. Bogibeel must be first, so only (C) and (D) stay. Now one check is enough: Tezpur or Guwahati first? Tezpur. Done.
+
+### The full trip with the new ones
+Dhola–Sadiya (on the Lohit) → Bogibeel → Kolia Bhomora → Kumar Bhaskar Varma Setu and Saraighat (both Guwahati) → Naranarayan.
+
+```watchout
+This is the order by **place**. The order by **year** is different: Saraighat 1962, Kolia Bhomora 1987, Naranarayan 1998, Bogibeel 2018.
+```
+
+```remember
+Dibrugarh → Tezpur → Guwahati → Jogighopa.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?'), stem_md = 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?
-', solution_md = '**Idea:** Put a town with each bridge: Bogibeel is at Dibrugarh, Kolia Bhomora at Tezpur, Saraighat at Guwahati, Naranarayan at Jogighopa. From east to west the towns come in just this order.
+', solution_md = '**Answer: (C) Bogibeel, Kolia Bhomora, Saraighat, Naranarayan.**
 
-**Also remember:** The river flows from **east to west** in Assam.
+### The idea
+Do not try to remember the order of the bridges. Remember the **towns**, because you know from any map which town is east and which is west.
+
+### This question, step by step
+1. The boat goes from Sadiya to Dhubri, so from **east to west**.
+2. Give each bridge its town:
+   - Bogibeel: **Dibrugarh**
+   - Kolia Bhomora: **Tezpur**
+   - Saraighat: **Guwahati**
+   - Naranarayan: **Jogighopa**
+3. East to west: Dibrugarh, Tezpur, Guwahati, Jogighopa.
+
+So the order is **Bogibeel, Kolia Bhomora, Saraighat, Naranarayan**, option **(C)**.
+
+### Why not the others
+- **(A)** begins with Guwahati, but that is more than halfway down the trip.
+- **(B)** puts Tezpur before Dibrugarh.
+- **(D)** has Saraighat before Kolia Bhomora. Guwahati is west of Tezpur, so the boat meets Tezpur first. This is the closest trap.
+
+### A faster way in the exam
+Look at the **ends** first. Bogibeel must be first, so only (C) and (D) stay. Now one check is enough: Tezpur or Guwahati first? Tezpur. Done.
+
+### The full trip with the new ones
+Dhola–Sadiya (on the Lohit) → Bogibeel → Kolia Bhomora → Kumar Bhaskar Varma Setu and Saraighat (both Guwahati) → Naranarayan.
+
+```watchout
+This is the order by **place**. The order by **year** is different: Saraighat 1962, Kolia Bhomora 1987, Naranarayan 1998, Bogibeel 2018.
+```
+
+```remember
+Dibrugarh → Tezpur → Guwahati → Jogighopa.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72833,15 +73147,69 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The largest tributary of the Brahmaputra is', 'The largest tributary of the Brahmaputra is
-', '**Idea:** The Subansiri comes from the high Himalaya on the north side and brings far more water than the south bank rivers. Kopili, Burhi Dihing and Dikhow all come from the lower hills in the south.
+', '**Answer: (C) the Subansiri.**
 
-**Also remember:** The 2,000 MW Subansiri Lower project is at **Gerukamukh**.
+### The idea
+A tributary is a river that gives its water to a bigger one. The one that comes from the highest and widest mountains, with snow and heavy rain, brings the most.
+
+### This question, step by step
+1. The north bank rivers come from the **Himalaya**. The south bank rivers come from lower hills.
+2. In the list only the **Subansiri** is a north bank river.
+3. It starts in Tibet, crosses Arunachal and joins near Majuli.
+
+So the answer is **the Subansiri**, option **(C)**.
+
+### Why not the others
+- **(A) Kopili**: the biggest name of the south bank in middle Assam, known for electricity. But its water is much less.
+- **(B) Burhi Dihing**: a south bank river of upper Assam, from the Patkai hills.
+- **(D) Dikhow**: a small one, on the Sivasagar side, from the Naga hills.
+
+### Hook for the name
+*Subarna* means gold. People once washed gold dust from its sand. Today it gives another kind of gold, electricity.
+
+### Why your exam likes this river
+The **Subansiri Lower** project at **Gerukamukh** has 8 units of 250 MW:
+
+$8 \times 250 = 2000 \text{ MW}$
+
+It belongs to **NHPC**, not to APGCL. APGCL''s own hydro stations are Karbi Langpi (100 MW) and Lower Kopili (120 MW).
+
+```remember
+Largest tributary = **Subansiri**, north bank, 2,000 MW at Gerukamukh.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The largest tributary of the Brahmaputra is'), stem_md = 'The largest tributary of the Brahmaputra is
-', solution_md = '**Idea:** The Subansiri comes from the high Himalaya on the north side and brings far more water than the south bank rivers. Kopili, Burhi Dihing and Dikhow all come from the lower hills in the south.
+', solution_md = '**Answer: (C) the Subansiri.**
 
-**Also remember:** The 2,000 MW Subansiri Lower project is at **Gerukamukh**.
+### The idea
+A tributary is a river that gives its water to a bigger one. The one that comes from the highest and widest mountains, with snow and heavy rain, brings the most.
+
+### This question, step by step
+1. The north bank rivers come from the **Himalaya**. The south bank rivers come from lower hills.
+2. In the list only the **Subansiri** is a north bank river.
+3. It starts in Tibet, crosses Arunachal and joins near Majuli.
+
+So the answer is **the Subansiri**, option **(C)**.
+
+### Why not the others
+- **(A) Kopili**: the biggest name of the south bank in middle Assam, known for electricity. But its water is much less.
+- **(B) Burhi Dihing**: a south bank river of upper Assam, from the Patkai hills.
+- **(D) Dikhow**: a small one, on the Sivasagar side, from the Naga hills.
+
+### Hook for the name
+*Subarna* means gold. People once washed gold dust from its sand. Today it gives another kind of gold, electricity.
+
+### Why your exam likes this river
+The **Subansiri Lower** project at **Gerukamukh** has 8 units of 250 MW:
+
+$8 \times 250 = 2000 \text{ MW}$
+
+It belongs to **NHPC**, not to APGCL. APGCL''s own hydro stations are Karbi Langpi (100 MW) and Lower Kopili (120 MW).
+
+```remember
+Largest tributary = **Subansiri**, north bank, 2,000 MW at Gerukamukh.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72867,15 +73235,85 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these rivers joins the Brahmaputra from the south bank?', 'Which of these rivers joins the Brahmaputra from the **south** bank?
-', '**Idea:** The south bank rivers come from the Naga, Karbi and Meghalaya hills. The Kopili comes from the Meghalaya and Dima Hasao side. Subansiri, Manas and Jia Bharali all fall from the Himalaya, so they come from the north.
+', '**Answer: (D) Kopili.**
 
-**Also remember:** South: Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+### The idea
+Ask where the river is born. Himalaya means **north bank**. Naga, Karbi or Meghalaya hills mean **south bank**.
+
+### This question, step by step
+1. The **Kopili** comes from the hills of Meghalaya and Dima Hasao. These hills lie south of the valley.
+2. So it must join from the south.
+3. The other three all come down from the Himalaya.
+
+The answer is **Kopili**, option **(D)**.
+
+### Why not the others
+- **(A) Subansiri**: from Tibet through Arunachal, north bank.
+- **(B) Manas**: from Bhutan, north bank.
+- **(C) Jia Bharali**: called Kameng in Arunachal, runs past Nameri National Park, north bank.
+
+### Two groups
+| North bank | South bank |
+|---|---|
+| Subansiri | Burhi Dihing |
+| Jia Bharali | Disang, Dikhow |
+| Manas | Dhansiri |
+| Sankosh | **Kopili** |
+
+### Why they behave differently
+North bank rivers fall steeply, so they carry stones and sand, become wide and change their path. South bank rivers come from lower and softer hills. They are slower, deeper and full of mud.
+
+### Hook
+The Kopili is the electric river of the south: NEEPCO''s old Kopili project and APGCL''s new **Lower Kopili, 120 MW**.
+
+```watchout
+"Right bank" means right when you look **down** the river. Here the river runs west, so right = north and left = south.
+```
+
+```remember
+Himalaya → north bank. Hills of the south → south bank.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these rivers joins the Brahmaputra from the south bank?'), stem_md = 'Which of these rivers joins the Brahmaputra from the **south** bank?
-', solution_md = '**Idea:** The south bank rivers come from the Naga, Karbi and Meghalaya hills. The Kopili comes from the Meghalaya and Dima Hasao side. Subansiri, Manas and Jia Bharali all fall from the Himalaya, so they come from the north.
+', solution_md = '**Answer: (D) Kopili.**
 
-**Also remember:** South: Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+### The idea
+Ask where the river is born. Himalaya means **north bank**. Naga, Karbi or Meghalaya hills mean **south bank**.
+
+### This question, step by step
+1. The **Kopili** comes from the hills of Meghalaya and Dima Hasao. These hills lie south of the valley.
+2. So it must join from the south.
+3. The other three all come down from the Himalaya.
+
+The answer is **Kopili**, option **(D)**.
+
+### Why not the others
+- **(A) Subansiri**: from Tibet through Arunachal, north bank.
+- **(B) Manas**: from Bhutan, north bank.
+- **(C) Jia Bharali**: called Kameng in Arunachal, runs past Nameri National Park, north bank.
+
+### Two groups
+| North bank | South bank |
+|---|---|
+| Subansiri | Burhi Dihing |
+| Jia Bharali | Disang, Dikhow |
+| Manas | Dhansiri |
+| Sankosh | **Kopili** |
+
+### Why they behave differently
+North bank rivers fall steeply, so they carry stones and sand, become wide and change their path. South bank rivers come from lower and softer hills. They are slower, deeper and full of mud.
+
+### Hook
+The Kopili is the electric river of the south: NEEPCO''s old Kopili project and APGCL''s new **Lower Kopili, 120 MW**.
+
+```watchout
+"Right bank" means right when you look **down** the river. Here the river runs west, so right = north and left = south.
+```
+
+```remember
+Himalaya → north bank. Hills of the south → south bank.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72901,15 +73339,63 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 2016 Majuli became', 'In 2016 Majuli became
-', '**Idea:** Majuli is a large island in the Brahmaputra and the centre of the satras. In 2016 the island was made a district by itself, the first of its kind in India. It has been proposed to UNESCO, but it is not on the World Heritage list.
+', '**Answer: (D) India''s first river-island district.**
 
-**Also remember:** Umananda, near Guwahati, is the smallest inhabited river island.
+### The idea
+Majuli has two well-known facts: it is a very big river island, and in 2016 it became a district. Join them and you have the answer.
+
+### This question, step by step
+1. Majuli was a part of **Jorhat** district.
+2. People had to cross the river even for a small office paper.
+3. In **2016** the island got its own district office. No river island in India had been a district before.
+
+So the answer is **India''s first river-island district**, option **(D)**.
+
+### Why not the others
+- **(B) UNESCO World Heritage Site**: this is the strongest trap. Majuli has been **proposed**, but it is not on the list. Assam''s three sites are Kaziranga, Manas (both 1985) and the Moidams of Charaideo (2024).
+- **(A) Wildlife sanctuary**: many birds come here, but people live on the island, with villages, fields and satras.
+- **(C) Capital of a hill council**: Majuli is as flat as a plate. Hill councils are at Diphu and Haflong.
+
+### How the island was born
+Around **1750** a great flood pushed the river into a new path to the south. The land in between had water on all sides.
+
+### Why it is famous
+- Sankardeva met Madhavdeva here, so it is the centre of the **satras**.
+- Erosion eats it: about 1,250 sq km in the early 1900s, far smaller now.
+
+```remember
+Majuli: biggest river island, district since **2016**. Umananda: smallest inhabited one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2016 Majuli became'), stem_md = 'In 2016 Majuli became
-', solution_md = '**Idea:** Majuli is a large island in the Brahmaputra and the centre of the satras. In 2016 the island was made a district by itself, the first of its kind in India. It has been proposed to UNESCO, but it is not on the World Heritage list.
+', solution_md = '**Answer: (D) India''s first river-island district.**
 
-**Also remember:** Umananda, near Guwahati, is the smallest inhabited river island.
+### The idea
+Majuli has two well-known facts: it is a very big river island, and in 2016 it became a district. Join them and you have the answer.
+
+### This question, step by step
+1. Majuli was a part of **Jorhat** district.
+2. People had to cross the river even for a small office paper.
+3. In **2016** the island got its own district office. No river island in India had been a district before.
+
+So the answer is **India''s first river-island district**, option **(D)**.
+
+### Why not the others
+- **(B) UNESCO World Heritage Site**: this is the strongest trap. Majuli has been **proposed**, but it is not on the list. Assam''s three sites are Kaziranga, Manas (both 1985) and the Moidams of Charaideo (2024).
+- **(A) Wildlife sanctuary**: many birds come here, but people live on the island, with villages, fields and satras.
+- **(C) Capital of a hill council**: Majuli is as flat as a plate. Hill councils are at Diphu and Haflong.
+
+### How the island was born
+Around **1750** a great flood pushed the river into a new path to the south. The land in between had water on all sides.
+
+### Why it is famous
+- Sankardeva met Madhavdeva here, so it is the centre of the **satras**.
+- Erosion eats it: about 1,250 sq km in the early 1900s, far smaller now.
+
+```remember
+Majuli: biggest river island, district since **2016**. Umananda: smallest inhabited one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72935,15 +73421,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to the Water Resources Department of Assam, about what part of the State is flood prone?', 'According to the Water Resources Department of Assam, about what part of the State is flood prone?
-', '**Idea:** The figure is **39.58%**. The all-India figure is about 10%, so Assam''s share is close to four times the national one. The valley is flat and narrow with steep hills on both sides, and that is the reason.
+', '**Answer: (A) About 40%.**
 
-**Also remember:** Forty in Assam, ten in India.
+### The idea
+You don''t need the exact figure. Keep two round numbers: **forty in Assam, ten in India**.
+
+### This question, step by step
+1. The Water Resources Department of Assam gives **39.58%**.
+2. The nearest option is **about 40%**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) About 10%**: this is the figure for **all India**. It is put here to catch you.
+- **(C) About 20%**: half of the real figure.
+- **(D) About 65%**: in a very bad flood the news can make it feel like this, but it is not the official share.
+
+### Compare
+$39.58 \div 10 \approx 4$
+
+Assam''s share is close to **four times** the national one. The question is often asked in this form too.
+
+### Why so much?
+Pour tea into a flat plate and it spreads at once. The valley is such a plate:
+
+1. The rain is heavy, and the hills are close and steep, so the water arrives fast.
+2. The valley is flat and only about 80 km wide.
+3. Silt fills the river bed, so there is less room for water.
+
+### The deeper wound
+A flood goes home after a week. Eroded land never comes back. Since 1950 about **4.27 lakh hectares** are gone, more than 7% of the State. That is about 8,000 hectares every year.
+
+```remember
+Flood prone: Assam **about 40%**, India **about 10%**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Water Resources Department of Assam, about what part of the State is flood prone?'), stem_md = 'According to the Water Resources Department of Assam, about what part of the State is flood prone?
-', solution_md = '**Idea:** The figure is **39.58%**. The all-India figure is about 10%, so Assam''s share is close to four times the national one. The valley is flat and narrow with steep hills on both sides, and that is the reason.
+', solution_md = '**Answer: (A) About 40%.**
 
-**Also remember:** Forty in Assam, ten in India.
+### The idea
+You don''t need the exact figure. Keep two round numbers: **forty in Assam, ten in India**.
+
+### This question, step by step
+1. The Water Resources Department of Assam gives **39.58%**.
+2. The nearest option is **about 40%**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) About 10%**: this is the figure for **all India**. It is put here to catch you.
+- **(C) About 20%**: half of the real figure.
+- **(D) About 65%**: in a very bad flood the news can make it feel like this, but it is not the official share.
+
+### Compare
+$39.58 \div 10 \approx 4$
+
+Assam''s share is close to **four times** the national one. The question is often asked in this form too.
+
+### Why so much?
+Pour tea into a flat plate and it spreads at once. The valley is such a plate:
+
+1. The rain is heavy, and the hills are close and steep, so the water arrives fast.
+2. The valley is flat and only about 80 km wide.
+3. Silt fills the river bed, so there is less room for water.
+
+### The deeper wound
+A flood goes home after a week. Eroded land never comes back. Since 1950 about **4.27 lakh hectares** are gone, more than 7% of the State. That is about 8,000 hectares every year.
+
+```remember
+Flood prone: Assam **about 40%**, India **about 10%**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -72969,15 +73517,73 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Embankments alone do not solve the flood problem of Assam mainly because', 'Embankments alone do not solve the flood problem of Assam mainly because
-', '**Idea:** A wall keeps the silt in along with the water. Year by year the bed becomes higher, so the same wall protects less. When it breaks, water falls on the fields from a height.
+', '**Answer: (C) the river bed inside them keeps rising with silt.**
 
-**Also remember:** The earthquake of **1950** sent huge amounts of soil into the rivers.
+### The idea
+Think of a bathtub with sand in it. You make the walls higher, but the sand also rises every year. In the end the water stands higher than your floor.
+
+### This question, step by step
+1. An embankment is a wall of earth along the river.
+2. Without a wall the river spreads its silt over a wide area.
+3. With a wall the silt stays **inside**, so the river bed rises.
+4. The same wall now protects less. When it breaks, the water falls on the fields from a height.
+
+So the answer is option **(C)**.
+
+### Why not the others
+- **(A)** The monsoon rain is very heavy here, not little.
+- **(B)** Walls do cut off some beels where fish breed. That is a real loss, but it is not the reason why floods continue.
+- **(D)** The Brahmaputra has dozens of tributaries, and that is a part of the problem.
+
+### How the bed became so high
+The earthquake of **15 August 1950** shook whole hillsides into the rivers. The bed near Dibrugarh rose, and floods and erosion have been worse since then.
+
+### What else can be done
+- store water higher up the river
+- bring **beels** (wetlands) back to life, because they drink the extra water
+- warn people early
+- build houses on stilts, the *chang ghar* of the Mising people
+
+Each idea works on a different part of the problem. None is enough alone.
+
+```remember
+A wall stops the water **and** the silt. The silt lifts the bed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Embankments alone do not solve the flood problem of Assam mainly because'), stem_md = 'Embankments alone do not solve the flood problem of Assam mainly because
-', solution_md = '**Idea:** A wall keeps the silt in along with the water. Year by year the bed becomes higher, so the same wall protects less. When it breaks, water falls on the fields from a height.
+', solution_md = '**Answer: (C) the river bed inside them keeps rising with silt.**
 
-**Also remember:** The earthquake of **1950** sent huge amounts of soil into the rivers.
+### The idea
+Think of a bathtub with sand in it. You make the walls higher, but the sand also rises every year. In the end the water stands higher than your floor.
+
+### This question, step by step
+1. An embankment is a wall of earth along the river.
+2. Without a wall the river spreads its silt over a wide area.
+3. With a wall the silt stays **inside**, so the river bed rises.
+4. The same wall now protects less. When it breaks, the water falls on the fields from a height.
+
+So the answer is option **(C)**.
+
+### Why not the others
+- **(A)** The monsoon rain is very heavy here, not little.
+- **(B)** Walls do cut off some beels where fish breed. That is a real loss, but it is not the reason why floods continue.
+- **(D)** The Brahmaputra has dozens of tributaries, and that is a part of the problem.
+
+### How the bed became so high
+The earthquake of **15 August 1950** shook whole hillsides into the rivers. The bed near Dibrugarh rose, and floods and erosion have been worse since then.
+
+### What else can be done
+- store water higher up the river
+- bring **beels** (wetlands) back to life, because they drink the extra water
+- warn people early
+- build houses on stilts, the *chang ghar* of the Mising people
+
+Each idea works on a different part of the problem. None is enough alone.
+
+```remember
+A wall stops the water **and** the silt. The silt lifts the bed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73003,15 +73609,73 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Makum field of Assam is known for', 'The Makum field of Assam is known for
-', '**Idea:** Makum, around Margherita and Ledo in Tinsukia district, is Assam''s coalfield. The coal burns well but has much sulphur. Limestone comes from Dima Hasao and Karbi Anglong.
+', '**Answer: (B) coal.**
 
-**Also remember:** The first railways of upper Assam were laid for coal and tea.
+### The idea
+A "field" in this chapter means a place where something is dug out. Tie each mineral of Assam to its town, and the town will answer.
+
+### This question, step by step
+1. Makum is in **Tinsukia** district, around **Margherita** and **Ledo**.
+2. These are the old **coal** towns of Assam.
+
+So the answer is **coal**, option **(B)**.
+
+### Why not the others
+- **(C) Natural gas**: this is the closest trap, because gas is also found in upper Assam. But its places are Naharkatia, Moran and the Sivasagar side.
+- **(A) Limestone**: in the hills, Dima Hasao and Karbi Anglong. That is why cement factories stand there.
+- **(D) Iron ore**: not an important mineral of Assam. Think of Odisha and Jharkhand.
+
+### Minerals of Assam
+| Mineral | Place |
+|---|---|
+| **Coal** | Makum (Margherita, Ledo) |
+| Oil and gas | Digboi, Naharkatia, Moran |
+| Limestone | Dima Hasao, Karbi Anglong |
+
+### Good and bad side of this coal
+It burns well and leaves little ash. But it has a lot of **sulphur**. Sulphur makes acid when it burns, so the coal is a problem for power stations and for the air.
+
+### A bit of story
+The first railway of upper Assam was laid in the 1880s to bring out **coal and tea**. While it was being built, oil was noticed at Digboi.
+
+```remember
+**Makum = coal**, high sulphur, Tinsukia.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Makum field of Assam is known for'), stem_md = 'The Makum field of Assam is known for
-', solution_md = '**Idea:** Makum, around Margherita and Ledo in Tinsukia district, is Assam''s coalfield. The coal burns well but has much sulphur. Limestone comes from Dima Hasao and Karbi Anglong.
+', solution_md = '**Answer: (B) coal.**
 
-**Also remember:** The first railways of upper Assam were laid for coal and tea.
+### The idea
+A "field" in this chapter means a place where something is dug out. Tie each mineral of Assam to its town, and the town will answer.
+
+### This question, step by step
+1. Makum is in **Tinsukia** district, around **Margherita** and **Ledo**.
+2. These are the old **coal** towns of Assam.
+
+So the answer is **coal**, option **(B)**.
+
+### Why not the others
+- **(C) Natural gas**: this is the closest trap, because gas is also found in upper Assam. But its places are Naharkatia, Moran and the Sivasagar side.
+- **(A) Limestone**: in the hills, Dima Hasao and Karbi Anglong. That is why cement factories stand there.
+- **(D) Iron ore**: not an important mineral of Assam. Think of Odisha and Jharkhand.
+
+### Minerals of Assam
+| Mineral | Place |
+|---|---|
+| **Coal** | Makum (Margherita, Ledo) |
+| Oil and gas | Digboi, Naharkatia, Moran |
+| Limestone | Dima Hasao, Karbi Anglong |
+
+### Good and bad side of this coal
+It burns well and leaves little ash. But it has a lot of **sulphur**. Sulphur makes acid when it burns, so the coal is a problem for power stations and for the air.
+
+### A bit of story
+The first railway of upper Assam was laid in the 1880s to bring out **coal and tea**. While it was being built, oil was noticed at Digboi.
+
+```remember
+**Makum = coal**, high sulphur, Tinsukia.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73037,15 +73701,79 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Barak river, near the border of Bangladesh, divides into', 'The Barak river, near the border of Bangladesh, divides into
-', '**Idea:** The Barak comes from the hills of Manipur, passes Silchar and splits at the Bangladesh border into the Surma and the Kushiyara. The Dibang and the Lohit belong to the Brahmaputra, in the far east.
+', '**Answer: (A) the Surma and the Kushiyara.**
 
-**Also remember:** Barak valley districts: Cachar, Sribhumi and Hailakandi.
+### The idea
+Assam has two valleys with two rivers. The Barak belongs to the southern one. So throw out every river of the Brahmaputra side first.
+
+### This question, step by step
+1. The Barak starts in the hills of **Manipur**.
+2. It enters Assam and passes **Silchar**.
+3. At the Bangladesh border it splits into two: the **Surma** in the north and the **Kushiyara** in the south.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Padma and Meghna**: both are in Bangladesh, so they look right. But Padma is the name of the **Ganga** there. The Meghna is formed later, when the Surma and the Kushiyara join again. This is the main trap.
+- **(C) Dibang and Lohit**: they join the Siang near Sadiya, at the other end of the State.
+- **(D) Teesta and Torsa**: rivers of Sikkim, Bhutan and north Bengal.
+
+### The whole trip
+Manipur hills → Silchar → **Surma + Kushiyara** → they meet again → **Meghna** → Bay of Bengal
+
+### The Barak valley
+| | |
+|---|---|
+| Districts | **Cachar, Sribhumi, Hailakandi** |
+| Main town | Silchar |
+| Language | mostly Bengali |
+
+Sribhumi is the new name of Karimganj, since November 2024.
+
+### Why two valleys?
+The hills of Karbi Anglong and Dima Hasao, with the Barail range, stand between them. Water on one side runs to the Brahmaputra, on the other side to the Barak.
+
+```remember
+**Barak splits, Surma and Kushiyara.** They join again as the Meghna.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Barak river, near the border of Bangladesh, divides into'), stem_md = 'The Barak river, near the border of Bangladesh, divides into
-', solution_md = '**Idea:** The Barak comes from the hills of Manipur, passes Silchar and splits at the Bangladesh border into the Surma and the Kushiyara. The Dibang and the Lohit belong to the Brahmaputra, in the far east.
+', solution_md = '**Answer: (A) the Surma and the Kushiyara.**
 
-**Also remember:** Barak valley districts: Cachar, Sribhumi and Hailakandi.
+### The idea
+Assam has two valleys with two rivers. The Barak belongs to the southern one. So throw out every river of the Brahmaputra side first.
+
+### This question, step by step
+1. The Barak starts in the hills of **Manipur**.
+2. It enters Assam and passes **Silchar**.
+3. At the Bangladesh border it splits into two: the **Surma** in the north and the **Kushiyara** in the south.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Padma and Meghna**: both are in Bangladesh, so they look right. But Padma is the name of the **Ganga** there. The Meghna is formed later, when the Surma and the Kushiyara join again. This is the main trap.
+- **(C) Dibang and Lohit**: they join the Siang near Sadiya, at the other end of the State.
+- **(D) Teesta and Torsa**: rivers of Sikkim, Bhutan and north Bengal.
+
+### The whole trip
+Manipur hills → Silchar → **Surma + Kushiyara** → they meet again → **Meghna** → Bay of Bengal
+
+### The Barak valley
+| | |
+|---|---|
+| Districts | **Cachar, Sribhumi, Hailakandi** |
+| Main town | Silchar |
+| Language | mostly Bengali |
+
+Sribhumi is the new name of Karimganj, since November 2024.
+
+### Why two valleys?
+The hills of Karbi Anglong and Dima Hasao, with the Barail range, stand between them. Water on one side runs to the Brahmaputra, on the other side to the Barak.
+
+```remember
+**Barak splits, Surma and Kushiyara.** They join again as the Meghna.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73071,15 +73799,85 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?', 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?
-', '**Idea:** There were five for a long time. Raimona and Dehing Patkai came in June 2021 and made it seven. Sikhna Jwhwlao in 2025 is the eighth.
+', '**Answer: (B) Eight.**
 
-**Also remember:** Older books say five or seven, so check the year of the book.
+### The idea
+Do not learn one number. Learn the **steps**: five, then two more, then one more. Then an old book can''t confuse you.
+
+### This question, step by step
+1. For many years there were **5**: Kaziranga, Manas, Orang, Nameri, Dibru-Saikhowa.
+2. June **2021**: Raimona and Dehing Patkai. $5 + 2 = 7$.
+3. **2025**: Sikhna Jwhwlao. $7 + 1 = 8$.
+
+So the answer is **eight**, option **(B)**.
+
+### Why not the others
+- **(D) Seven**: right from 2021 to 2025. The question says "after Sikhna Jwhwlao", so it is one more. Main trap.
+- **(A) Five**: right before June 2021.
+- **(C) Six**: was never right for long. The two parks of 2021 came within a few days.
+
+### The eight on a walk
+| Side | Parks |
+|---|---|
+| South bank | **Kaziranga** |
+| North bank, west to east | **Raimona, Sikhna Jwhwlao, Manas, Orang, Nameri** |
+| Far east | **Dibru-Saikhowa, Dehing Patkai** |
+
+$1 + 5 + 2 = 8$. If you can take this walk, you never have to remember the number.
+
+### Other counts that get mixed up
+- Tiger reserves: **4**
+- World Heritage Sites: **3** (two natural, one cultural)
+- Ramsar sites: **1**
+
+```watchout
+Look at the year in the question. The same question had the answer seven a short time ago.
+```
+
+```remember
+**5 → 7 (2021) → 8 (2025).**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?'), stem_md = 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?
-', solution_md = '**Idea:** There were five for a long time. Raimona and Dehing Patkai came in June 2021 and made it seven. Sikhna Jwhwlao in 2025 is the eighth.
+', solution_md = '**Answer: (B) Eight.**
 
-**Also remember:** Older books say five or seven, so check the year of the book.
+### The idea
+Do not learn one number. Learn the **steps**: five, then two more, then one more. Then an old book can''t confuse you.
+
+### This question, step by step
+1. For many years there were **5**: Kaziranga, Manas, Orang, Nameri, Dibru-Saikhowa.
+2. June **2021**: Raimona and Dehing Patkai. $5 + 2 = 7$.
+3. **2025**: Sikhna Jwhwlao. $7 + 1 = 8$.
+
+So the answer is **eight**, option **(B)**.
+
+### Why not the others
+- **(D) Seven**: right from 2021 to 2025. The question says "after Sikhna Jwhwlao", so it is one more. Main trap.
+- **(A) Five**: right before June 2021.
+- **(C) Six**: was never right for long. The two parks of 2021 came within a few days.
+
+### The eight on a walk
+| Side | Parks |
+|---|---|
+| South bank | **Kaziranga** |
+| North bank, west to east | **Raimona, Sikhna Jwhwlao, Manas, Orang, Nameri** |
+| Far east | **Dibru-Saikhowa, Dehing Patkai** |
+
+$1 + 5 + 2 = 8$. If you can take this walk, you never have to remember the number.
+
+### Other counts that get mixed up
+- Tiger reserves: **4**
+- World Heritage Sites: **3** (two natural, one cultural)
+- Ramsar sites: **1**
+
+```watchout
+Look at the year in the question. The same question had the answer seven a short time ago.
+```
+
+```remember
+**5 → 7 (2021) → 8 (2025).**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73105,15 +73903,75 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sikhna Jwhwlao National Park is important for animals mainly because it', 'Sikhna Jwhwlao National Park is important for animals mainly because it
-', '**Idea:** It is the Chirang-Ripu forest, which lies between Raimona and Manas. With all three protected, a golden langur can move from one end to the other without leaving the forest.
+', '**Answer: (A) joins the forests of Raimona and Manas.**
 
-**Also remember:** Districts: Chirang and Kokrajhar.
+### The idea
+Two forests with a gap between them are like two islands. An animal on one can''t find food or a mate on the other. A park in the gap is a **bridge**.
+
+### This question, step by step
+1. In the west is **Raimona**. Further east is **Manas**.
+2. The forest between them was called **Chirang-Ripu**.
+3. In 2025 this forest became Sikhna Jwhwlao National Park.
+4. Now the three stand side by side, and a golden langur can go from one end to the other.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Largest wetland**: it is a forest at the foot of the Bhutan hills. The large wetland of the Barak valley is Son Beel.
+- **(C) Most rhinos**: that is **Kaziranga**.
+- **(D) Bank of the Lohit**: the Lohit is in the far east. This park is in the west. Dibru-Saikhowa is the one near the Lohit.
+
+### The park in short
+| | |
+|---|---|
+| Year | 2025 |
+| Number | the **eighth** and newest |
+| Districts | **Chirang** and Kokrajhar |
+| Star | **golden langur** |
+| Name | after a Bodo hero |
+
+### Why a corridor matters
+Small, cut-off groups marry inside the family, become weak and die out. This holds for langurs, elephants and tigers. The word for such a passage is **wildlife corridor**.
+
+```remember
+Raimona – **Sikhna Jwhwlao** – Manas: the middle one joins the two.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sikhna Jwhwlao National Park is important for animals mainly because it'), stem_md = 'Sikhna Jwhwlao National Park is important for animals mainly because it
-', solution_md = '**Idea:** It is the Chirang-Ripu forest, which lies between Raimona and Manas. With all three protected, a golden langur can move from one end to the other without leaving the forest.
+', solution_md = '**Answer: (A) joins the forests of Raimona and Manas.**
 
-**Also remember:** Districts: Chirang and Kokrajhar.
+### The idea
+Two forests with a gap between them are like two islands. An animal on one can''t find food or a mate on the other. A park in the gap is a **bridge**.
+
+### This question, step by step
+1. In the west is **Raimona**. Further east is **Manas**.
+2. The forest between them was called **Chirang-Ripu**.
+3. In 2025 this forest became Sikhna Jwhwlao National Park.
+4. Now the three stand side by side, and a golden langur can go from one end to the other.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Largest wetland**: it is a forest at the foot of the Bhutan hills. The large wetland of the Barak valley is Son Beel.
+- **(C) Most rhinos**: that is **Kaziranga**.
+- **(D) Bank of the Lohit**: the Lohit is in the far east. This park is in the west. Dibru-Saikhowa is the one near the Lohit.
+
+### The park in short
+| | |
+|---|---|
+| Year | 2025 |
+| Number | the **eighth** and newest |
+| Districts | **Chirang** and Kokrajhar |
+| Star | **golden langur** |
+| Name | after a Bodo hero |
+
+### Why a corridor matters
+Small, cut-off groups marry inside the family, become weak and die out. This holds for langurs, elephants and tigers. The word for such a passage is **wildlife corridor**.
+
+```remember
+Raimona – **Sikhna Jwhwlao** – Manas: the middle one joins the two.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73139,15 +73997,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The highest density of one-horned rhinos is found in', 'The highest density of one-horned rhinos is found in
-', '**Idea:** Density means how many in each square kilometre. Kaziranga has the largest **number** of rhinos, but it is a big place. Pobitora is very small and full of rhinos, so it is the most crowded.
+', '**Answer: (D) Pobitora Wildlife Sanctuary.**
 
-**Also remember:** Pobitora is in **Morigaon** district.
+### The idea
+**Number** and **density** are different things. Twenty people in a tea stall are more crowded than two thousand in a stadium.
+
+### This question, step by step
+1. Density = animals ÷ area.
+2. Kaziranga has about 2,600 rhinos, but the park is very large.
+3. **Pobitora** has only about a hundred, but in a very small grassland.
+4. So for each square kilometre, Pobitora has more.
+
+The answer is **Pobitora Wildlife Sanctuary**, option **(D)**.
+
+### Why not the others
+- **(A) Kaziranga**: has the highest **number** in the world. If the question said "most rhinos", this would be right. This is the trap that catches most people.
+- **(B) Orang**: called *mini Kaziranga*. It has rhinos too, but they are less crowded than at Pobitora.
+- **(C) Manas**: lost its rhinos in the years of trouble around 1990. They were brought back, some of them **from Pobitora**.
+
+### A small sum to feel it
+Two fields: 100 rhinos in 1,000 parts of land, and 10 rhinos in 20 parts.
+
+$\frac{100}{1000} = 0.1 \qquad \frac{10}{20} = 0.5$
+
+The second has fewer animals and five times the density.
+
+### Pobitora in short
+**Morigaon** district, close to Guwahati, a **sanctuary** and not a national park. Because it is so full, animals walk out into the fields, and grass is short. So moving some to Manas helped both places.
+
+```remember
+Most rhinos: **Kaziranga**. Most crowded: **Pobitora** (Morigaon).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The highest density of one-horned rhinos is found in'), stem_md = 'The highest density of one-horned rhinos is found in
-', solution_md = '**Idea:** Density means how many in each square kilometre. Kaziranga has the largest **number** of rhinos, but it is a big place. Pobitora is very small and full of rhinos, so it is the most crowded.
+', solution_md = '**Answer: (D) Pobitora Wildlife Sanctuary.**
 
-**Also remember:** Pobitora is in **Morigaon** district.
+### The idea
+**Number** and **density** are different things. Twenty people in a tea stall are more crowded than two thousand in a stadium.
+
+### This question, step by step
+1. Density = animals ÷ area.
+2. Kaziranga has about 2,600 rhinos, but the park is very large.
+3. **Pobitora** has only about a hundred, but in a very small grassland.
+4. So for each square kilometre, Pobitora has more.
+
+The answer is **Pobitora Wildlife Sanctuary**, option **(D)**.
+
+### Why not the others
+- **(A) Kaziranga**: has the highest **number** in the world. If the question said "most rhinos", this would be right. This is the trap that catches most people.
+- **(B) Orang**: called *mini Kaziranga*. It has rhinos too, but they are less crowded than at Pobitora.
+- **(C) Manas**: lost its rhinos in the years of trouble around 1990. They were brought back, some of them **from Pobitora**.
+
+### A small sum to feel it
+Two fields: 100 rhinos in 1,000 parts of land, and 10 rhinos in 20 parts.
+
+$\frac{100}{1000} = 0.1 \qquad \frac{10}{20} = 0.5$
+
+The second has fewer animals and five times the density.
+
+### Pobitora in short
+**Morigaon** district, close to Guwahati, a **sanctuary** and not a national park. Because it is so full, animals walk out into the fields, and grass is short. So moving some to Manas helped both places.
+
+```remember
+Most rhinos: **Kaziranga**. Most crowded: **Pobitora** (Morigaon).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73173,15 +74087,75 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in', 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in
-', '**Idea:** It is the Hollongapar Gibbon sanctuary, a small forest with tea gardens on all sides. Jorhat is the tea city, and that is the hook.
+', '**Answer: (C) Jorhat.**
 
-**Also remember:** A monkey has a tail, an ape has none.
+### The idea
+The name tells you the forest, and the tea tells you the district. The sanctuary is a small patch of trees with tea gardens on all sides, and the tea city is Jorhat.
+
+### This question, step by step
+1. The full name is **Hollongapar Gibbon Sanctuary**: *hollong* trees and the *gibbon*.
+2. It lies near Mariani, in **Jorhat** district.
+
+So the answer is **Jorhat**, option **(C)**.
+
+### Why not the others
+- **(A) Nagaon**: has the **Laokhowa** sanctuary.
+- **(B) Sivasagar**: has **Pani-Dihing**, a bird sanctuary. It is the neighbour of Jorhat, so it is the closest trap.
+- **(D) Sonitpur**: has **Nameri** National Park and Sonai Rupai.
+
+### Ape or monkey?
+| | Monkey | Ape |
+|---|---|---|
+| Tail | yes | **no** |
+| Example | golden langur | **hoolock gibbon** |
+
+The hoolock gibbon is the **only ape of India**. It sings in the morning, swings from branch to branch and hardly ever comes to the ground.
+
+### Its trouble
+A railway line cuts the forest into two. An animal that does not walk on the ground can''t cross a gap in the trees. So the two groups were separated.
+
+### Where this was asked
+In the matching question of AEGCL 2023 the pair Gibbon–Jorhat was enough to find the whole answer.
+
+```remember
+**Gibbon = Jorhat**, the only ape of India.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in'), stem_md = 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in
-', solution_md = '**Idea:** It is the Hollongapar Gibbon sanctuary, a small forest with tea gardens on all sides. Jorhat is the tea city, and that is the hook.
+', solution_md = '**Answer: (C) Jorhat.**
 
-**Also remember:** A monkey has a tail, an ape has none.
+### The idea
+The name tells you the forest, and the tea tells you the district. The sanctuary is a small patch of trees with tea gardens on all sides, and the tea city is Jorhat.
+
+### This question, step by step
+1. The full name is **Hollongapar Gibbon Sanctuary**: *hollong* trees and the *gibbon*.
+2. It lies near Mariani, in **Jorhat** district.
+
+So the answer is **Jorhat**, option **(C)**.
+
+### Why not the others
+- **(A) Nagaon**: has the **Laokhowa** sanctuary.
+- **(B) Sivasagar**: has **Pani-Dihing**, a bird sanctuary. It is the neighbour of Jorhat, so it is the closest trap.
+- **(D) Sonitpur**: has **Nameri** National Park and Sonai Rupai.
+
+### Ape or monkey?
+| | Monkey | Ape |
+|---|---|---|
+| Tail | yes | **no** |
+| Example | golden langur | **hoolock gibbon** |
+
+The hoolock gibbon is the **only ape of India**. It sings in the morning, swings from branch to branch and hardly ever comes to the ground.
+
+### Its trouble
+A railway line cuts the forest into two. An animal that does not walk on the ground can''t cross a gap in the trees. So the two groups were separated.
+
+### Where this was asked
+In the matching question of AEGCL 2023 the pair Gibbon–Jorhat was enough to find the whole answer.
+
+```remember
+**Gibbon = Jorhat**, the only ape of India.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73207,15 +74181,89 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Laokhowa Wildlife Sanctuary is in the district of', 'Laokhowa Wildlife Sanctuary is in the district of
-', '**Idea:** Laokhowa lies on the south bank near Kaziranga, with the same kind of grassland. That side is Nagaon. Kokrajhar and Baksa are in the west, below Bhutan, and Tinsukia is in the far east.
+', '**Answer: (C) Nagaon.**
 
-**Also remember:** It was asked in the matching question of AEGCL 2023.
+### The idea
+Find the neighbour. Laokhowa lies next to Kaziranga on the south bank, so its district must be one that Kaziranga also touches.
+
+### This question, step by step
+1. Kaziranga lies in Golaghat, **Nagaon** and Sonitpur.
+2. Laokhowa is on the west side of it, with the same flood and the same grass.
+3. That side is **Nagaon**.
+
+So the answer is option **(C)**.
+
+### Why not the others
+- **(A) Kokrajhar**: the far west, with Raimona National Park.
+- **(B) Tinsukia**: the far east, with Dibru-Saikhowa and Dehing Patkai.
+- **(D) Baksa**: below Bhutan, with Manas.
+
+See how each wrong district has a park of its own. The examiner took the districts from the same table.
+
+### Hook for the name
+*Lao* is the Assamese word for gourd, and *khowa* means eating.
+
+### A sad story and a new start
+Rhinos lived here. In **1983**, a year of great trouble in Assam, the guards could not protect the forest, and poachers killed them. Now the grassland is being brought back, so that rhinos from Kaziranga can use it again.
+
+### Districts of the small sanctuaries
+| Sanctuary | District |
+|---|---|
+| **Laokhowa** | **Nagaon** |
+| Pobitora | Morigaon |
+| Gibbon | Jorhat |
+| Pani-Dihing | Sivasagar |
+
+```watchout
+Morigaon was once a part of Nagaon, so **Pobitora** and **Laokhowa** are easily mixed up.
+```
+
+```remember
+**Laokhowa = Nagaon**, beside Kaziranga.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Laokhowa Wildlife Sanctuary is in the district of'), stem_md = 'Laokhowa Wildlife Sanctuary is in the district of
-', solution_md = '**Idea:** Laokhowa lies on the south bank near Kaziranga, with the same kind of grassland. That side is Nagaon. Kokrajhar and Baksa are in the west, below Bhutan, and Tinsukia is in the far east.
+', solution_md = '**Answer: (C) Nagaon.**
 
-**Also remember:** It was asked in the matching question of AEGCL 2023.
+### The idea
+Find the neighbour. Laokhowa lies next to Kaziranga on the south bank, so its district must be one that Kaziranga also touches.
+
+### This question, step by step
+1. Kaziranga lies in Golaghat, **Nagaon** and Sonitpur.
+2. Laokhowa is on the west side of it, with the same flood and the same grass.
+3. That side is **Nagaon**.
+
+So the answer is option **(C)**.
+
+### Why not the others
+- **(A) Kokrajhar**: the far west, with Raimona National Park.
+- **(B) Tinsukia**: the far east, with Dibru-Saikhowa and Dehing Patkai.
+- **(D) Baksa**: below Bhutan, with Manas.
+
+See how each wrong district has a park of its own. The examiner took the districts from the same table.
+
+### Hook for the name
+*Lao* is the Assamese word for gourd, and *khowa* means eating.
+
+### A sad story and a new start
+Rhinos lived here. In **1983**, a year of great trouble in Assam, the guards could not protect the forest, and poachers killed them. Now the grassland is being brought back, so that rhinos from Kaziranga can use it again.
+
+### Districts of the small sanctuaries
+| Sanctuary | District |
+|---|---|
+| **Laokhowa** | **Nagaon** |
+| Pobitora | Morigaon |
+| Gibbon | Jorhat |
+| Pani-Dihing | Sivasagar |
+
+```watchout
+Morigaon was once a part of Nagaon, so **Pobitora** and **Laokhowa** are easily mixed up.
+```
+
+```remember
+**Laokhowa = Nagaon**, beside Kaziranga.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73241,15 +74289,65 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog', 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog
-', '**Idea:** Start with the pair nobody can mix up: horses that became wild live in Dibru-Saikhowa, so (i)-q. Raimona is the western gate, kept for the golden langur, so (iii)-p. The pygmy hog is left for Manas.
+', '**Answer: (D) (i)-q, (ii)-r, (iii)-p.**
 
-**Also remember:** Golden langurs also live in Manas, so do the sure pairs first.
+### The idea
+In a matching question don''t solve all the pairs. Begin with the one you are most sure of, and let it kill the wrong options.
+
+### This question, step by step
+1. **Dibru-Saikhowa** = feral horses. Nobody else has them. So (i)-q. Options (A) and (B) are out.
+2. **Raimona** = golden langur, the western gate. So (iii)-p. Option (C) is out.
+3. The **pygmy hog** is left for **Manas**: (ii)-r. This fits too.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(C)** is the real trap. It has the horses right and gives the golden langur to **Manas**. Golden langurs do live in Manas. But then Raimona would get the pygmy hog, and its star is the langur. The pairs must work **together**.
+- **(A)** and **(B)** have the horses in the wrong park.
+
+### Why each animal is there
+| Park | Animal | Reason |
+|---|---|---|
+| Dibru-Saikhowa | **feral horse** | left behind by the army in the Second World War, as people tell |
+| Raimona | **golden langur** | lives only in western Assam and Bhutan |
+| Manas | **pygmy hog** | the smallest wild pig, needs tall grass |
+
+*Feral* means a tame animal that has become wild. So a feral horse is not a true wild horse.
+
+```remember
+Do the sure pair first: **horses = Dibru-Saikhowa**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog'), stem_md = 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog
-', solution_md = '**Idea:** Start with the pair nobody can mix up: horses that became wild live in Dibru-Saikhowa, so (i)-q. Raimona is the western gate, kept for the golden langur, so (iii)-p. The pygmy hog is left for Manas.
+', solution_md = '**Answer: (D) (i)-q, (ii)-r, (iii)-p.**
 
-**Also remember:** Golden langurs also live in Manas, so do the sure pairs first.
+### The idea
+In a matching question don''t solve all the pairs. Begin with the one you are most sure of, and let it kill the wrong options.
+
+### This question, step by step
+1. **Dibru-Saikhowa** = feral horses. Nobody else has them. So (i)-q. Options (A) and (B) are out.
+2. **Raimona** = golden langur, the western gate. So (iii)-p. Option (C) is out.
+3. The **pygmy hog** is left for **Manas**: (ii)-r. This fits too.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(C)** is the real trap. It has the horses right and gives the golden langur to **Manas**. Golden langurs do live in Manas. But then Raimona would get the pygmy hog, and its star is the langur. The pairs must work **together**.
+- **(A)** and **(B)** have the horses in the wrong park.
+
+### Why each animal is there
+| Park | Animal | Reason |
+|---|---|---|
+| Dibru-Saikhowa | **feral horse** | left behind by the army in the Second World War, as people tell |
+| Raimona | **golden langur** | lives only in western Assam and Bhutan |
+| Manas | **pygmy hog** | the smallest wild pig, needs tall grass |
+
+*Feral* means a tame animal that has become wild. So a feral horse is not a true wild horse.
+
+```remember
+Do the sure pair first: **horses = Dibru-Saikhowa**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73275,15 +74373,83 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which group has only tiger reserves of Assam?', 'Which group has only tiger reserves of Assam?
-', '**Idea:** Assam has four tiger reserves, and all four are national parks too: Manas (in the first list of 1973), Nameri, Kaziranga and Orang. Pobitora and Laokhowa are sanctuaries, and the others are parks without this badge.
+', '**Answer: (D) Manas, Kaziranga, Nameri, Orang.**
 
-**Also remember:** A tiger reserve is a second badge on the same forest.
+### The idea
+A tiger reserve is not another place. It is a **second badge** on a forest that is already protected. In Assam four parks wear it.
+
+### This question, step by step
+1. The four are **Manas, Kaziranga, Nameri and Orang**.
+2. One wrong name is enough to throw an option out.
+3. Only option (D) has no wrong name.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A)** Pobitora is a small **sanctuary** for rhinos, and Raimona has no tiger badge.
+- **(B)** begins well with Kaziranga and Orang, then adds Dehing Patkai (a park without the badge) and Laokhowa (a sanctuary). Trap: the good start.
+- **(C)** Nameri and Manas are right, Dibru-Saikhowa and Raimona are not.
+
+### How to remember them
+Say **M-O-N-K**: **M**anas, **O**rang, **N**ameri, **K**aziranga.
+
+### What the badge means
+| | National park | Tiger reserve |
+|---|---|---|
+| Who declares | the State | the State, on the advice of the **NTCA** (National Tiger Conservation Authority) |
+| For | the whole forest | the tiger, with central money |
+| Parts | one | **core** (no disturbance) and **buffer** (people may live there) |
+
+### The start
+**Project Tiger** began in **1973** with nine reserves. Manas was one of them.
+
+```watchout
+Four tiger reserves, but **eight** national parks. Read which one is asked.
+```
+
+```remember
+**MONK**: Manas, Orang, Nameri, Kaziranga.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which group has only tiger reserves of Assam?'), stem_md = 'Which group has only tiger reserves of Assam?
-', solution_md = '**Idea:** Assam has four tiger reserves, and all four are national parks too: Manas (in the first list of 1973), Nameri, Kaziranga and Orang. Pobitora and Laokhowa are sanctuaries, and the others are parks without this badge.
+', solution_md = '**Answer: (D) Manas, Kaziranga, Nameri, Orang.**
 
-**Also remember:** A tiger reserve is a second badge on the same forest.
+### The idea
+A tiger reserve is not another place. It is a **second badge** on a forest that is already protected. In Assam four parks wear it.
+
+### This question, step by step
+1. The four are **Manas, Kaziranga, Nameri and Orang**.
+2. One wrong name is enough to throw an option out.
+3. Only option (D) has no wrong name.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A)** Pobitora is a small **sanctuary** for rhinos, and Raimona has no tiger badge.
+- **(B)** begins well with Kaziranga and Orang, then adds Dehing Patkai (a park without the badge) and Laokhowa (a sanctuary). Trap: the good start.
+- **(C)** Nameri and Manas are right, Dibru-Saikhowa and Raimona are not.
+
+### How to remember them
+Say **M-O-N-K**: **M**anas, **O**rang, **N**ameri, **K**aziranga.
+
+### What the badge means
+| | National park | Tiger reserve |
+|---|---|---|
+| Who declares | the State | the State, on the advice of the **NTCA** (National Tiger Conservation Authority) |
+| For | the whole forest | the tiger, with central money |
+| Parts | one | **core** (no disturbance) and **buffer** (people may live there) |
+
+### The start
+**Project Tiger** began in **1973** with nine reserves. Manas was one of them.
+
+```watchout
+Four tiger reserves, but **eight** national parks. Read which one is asked.
+```
+
+```remember
+**MONK**: Manas, Orang, Nameri, Kaziranga.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73309,15 +74475,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The State bird of Assam is', 'The State bird of Assam is
-', '**Idea:** It is the Deo Hanh, the spirit duck, which hides in quiet forest pools and is hardly ever seen. The great hornbill is the bird of Arunachal Pradesh and Kerala, and the sarus crane of Uttar Pradesh.
+', '**Answer: (A) the white-winged wood duck.**
 
-**Also remember:** Animal: rhino. Tree: hollong. Flower: foxtail orchid (Kopou phool).
+### The idea
+State symbols are easier if you know the forest where each one lives. The bird of Assam is one that you hear but never see.
+
+### This question, step by step
+1. In Assamese it is **Deo Hanh**, the *spirit duck*.
+2. It lives on still pools deep in the forest, in Nameri and Dehing Patkai. It calls at dusk like a ghost.
+3. Its English name is the **white-winged wood duck**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Great hornbill**: lives in our forests too, but it is the State bird of **Arunachal Pradesh** and **Kerala**. This is the usual trap.
+- **(C) Bengal florican**: a rare bird of the grassland, found in Kaziranga, Manas and Orang. Rare, but not the State bird.
+- **(D) Sarus crane**: the State bird of **Uttar Pradesh**, the tallest flying bird.
+
+### The four symbols of Assam
+| Symbol | Name | Where to meet it |
+|---|---|---|
+| Animal | **one-horned rhino** | Kaziranga |
+| Bird | **white-winged wood duck** | Nameri |
+| Tree | **hollong** | Dehing Patkai |
+| Flower | **foxtail orchid** (*Kopou phool*) | in the hair at Bohag Bihu |
+
+### Why it is in danger
+It needs two things together: old trees with holes for the nest, and a quiet pool. When the forest is cut, both go.
+
+```remember
+**Deo Hanh** = spirit duck = State bird. Hornbill = Arunachal and Kerala.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The State bird of Assam is'), stem_md = 'The State bird of Assam is
-', solution_md = '**Idea:** It is the Deo Hanh, the spirit duck, which hides in quiet forest pools and is hardly ever seen. The great hornbill is the bird of Arunachal Pradesh and Kerala, and the sarus crane of Uttar Pradesh.
+', solution_md = '**Answer: (A) the white-winged wood duck.**
 
-**Also remember:** Animal: rhino. Tree: hollong. Flower: foxtail orchid (Kopou phool).
+### The idea
+State symbols are easier if you know the forest where each one lives. The bird of Assam is one that you hear but never see.
+
+### This question, step by step
+1. In Assamese it is **Deo Hanh**, the *spirit duck*.
+2. It lives on still pools deep in the forest, in Nameri and Dehing Patkai. It calls at dusk like a ghost.
+3. Its English name is the **white-winged wood duck**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Great hornbill**: lives in our forests too, but it is the State bird of **Arunachal Pradesh** and **Kerala**. This is the usual trap.
+- **(C) Bengal florican**: a rare bird of the grassland, found in Kaziranga, Manas and Orang. Rare, but not the State bird.
+- **(D) Sarus crane**: the State bird of **Uttar Pradesh**, the tallest flying bird.
+
+### The four symbols of Assam
+| Symbol | Name | Where to meet it |
+|---|---|---|
+| Animal | **one-horned rhino** | Kaziranga |
+| Bird | **white-winged wood duck** | Nameri |
+| Tree | **hollong** | Dehing Patkai |
+| Flower | **foxtail orchid** (*Kopou phool*) | in the hair at Bohag Bihu |
+
+### Why it is in danger
+It needs two things together: old trees with holes for the nest, and a quiet pool. When the forest is cut, both go.
+
+```remember
+**Deo Hanh** = spirit duck = State bird. Hornbill = Arunachal and Kerala.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73343,15 +74565,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The yearly flood is useful to Kaziranga because it', 'The yearly flood is useful to Kaziranga because it
-', '**Idea:** The flood leaves new soil and kills old weeds, so tall grass comes up again. Rhinos eat grass. The danger is that animals must walk south to the Karbi hills when the water is high, and the highway is in the way.
+', '**Answer: (C) renews the grassland on which the rhino feeds.**
 
-**Also remember:** No flood, no grass. No grass, no rhino.
+### The idea
+We think of a flood as harm. For Kaziranga it is a yearly spring cleaning. Follow the chain from water to rhino.
+
+### This question, step by step
+1. The Brahmaputra covers most of the park in the monsoon.
+2. It leaves **new soil** and washes away old weeds and water hyacinth.
+3. Fresh, tall **grass** comes up.
+4. The rhino eats grass.
+
+So the flood **renews the grassland**, option **(C)**.
+
+### Why not the others
+- **(A)** The park is closed in the rainy months, that is true. But that is a result, not the use of the flood for nature.
+- **(B)** The animals live in the park all year. In the flood they walk **south** to the Karbi hills, not down from the Himalaya.
+- **(D)** Without floods, bushes and trees would slowly take the grassland. So the flood does the **opposite** of making a forest.
+
+### The other side
+The same flood is dangerous. To reach the Karbi hills the animals must cross a highway. Many are hit by trucks. So:
+
+- speed limits in the flood season
+- raised earth mounds inside the park as resting places
+- an **elevated road**: cars above, animals below
+
+### The lesson behind it
+In nature a thing can be both useful and harmful. A year without flood is also bad for Kaziranga, because the grass becomes old and the beels dry up.
+
+```remember
+**No flood, no grass. No grass, no rhino.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The yearly flood is useful to Kaziranga because it'), stem_md = 'The yearly flood is useful to Kaziranga because it
-', solution_md = '**Idea:** The flood leaves new soil and kills old weeds, so tall grass comes up again. Rhinos eat grass. The danger is that animals must walk south to the Karbi hills when the water is high, and the highway is in the way.
+', solution_md = '**Answer: (C) renews the grassland on which the rhino feeds.**
 
-**Also remember:** No flood, no grass. No grass, no rhino.
+### The idea
+We think of a flood as harm. For Kaziranga it is a yearly spring cleaning. Follow the chain from water to rhino.
+
+### This question, step by step
+1. The Brahmaputra covers most of the park in the monsoon.
+2. It leaves **new soil** and washes away old weeds and water hyacinth.
+3. Fresh, tall **grass** comes up.
+4. The rhino eats grass.
+
+So the flood **renews the grassland**, option **(C)**.
+
+### Why not the others
+- **(A)** The park is closed in the rainy months, that is true. But that is a result, not the use of the flood for nature.
+- **(B)** The animals live in the park all year. In the flood they walk **south** to the Karbi hills, not down from the Himalaya.
+- **(D)** Without floods, bushes and trees would slowly take the grassland. So the flood does the **opposite** of making a forest.
+
+### The other side
+The same flood is dangerous. To reach the Karbi hills the animals must cross a highway. Many are hit by trucks. So:
+
+- speed limits in the flood season
+- raised earth mounds inside the park as resting places
+- an **elevated road**: cars above, animals below
+
+### The lesson behind it
+In nature a thing can be both useful and harmful. A year without flood is also bad for Kaziranga, because the grass becomes old and the beels dry up.
+
+```remember
+**No flood, no grass. No grass, no rhino.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73377,15 +74655,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The only Ramsar site of Assam is', 'The only Ramsar site of Assam is
-', '**Idea:** Ramsar sites are wetlands of world importance, named after the town in Iran where the agreement was signed. In Assam only Deepor Beel, on the edge of Guwahati, is on the list so far.
+', '**Answer: (B) Deepor Beel.**
 
-**Also remember:** *Beel* means a large natural pond or lake.
+### The idea
+"Ramsar site" is a badge for **wetlands** of world importance. All four options are lakes of Assam, so knowing that it is a lake does not help. You need the one with the badge.
+
+### This question, step by step
+1. Ramsar is a town in **Iran**. In **1971** countries signed an agreement there to protect wetlands.
+2. In Assam one lake got the badge, in **2002**.
+3. It is **Deepor Beel**, at the edge of Guwahati.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Son Beel**: a very large wetland in the Barak valley, in Sribhumi district. Because of its size many people choose it. Size does not give the badge.
+- **(C) Maguri Beel**: near Dibru-Saikhowa in Tinsukia, a place for bird lovers. It was in the news for the Baghjan gas fire of 2020.
+- **(D) Chandubi Lake**: made by the great earthquake of **1897**, when the ground sank.
+
+### Deepor Beel and its trouble
+| | |
+|---|---|
+| Use | takes the rain water of Guwahati, birds in winter |
+| Danger | city garbage, a railway line, new buildings |
+| Animals | elephants come from the Rani forest to drink |
+
+### Words to know
+- *beel*: a large natural pond or lake
+- **World Wetlands Day**: 2 February, the day of the agreement
+
+```remember
+Only Ramsar site of Assam: **Deepor Beel**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The only Ramsar site of Assam is'), stem_md = 'The only Ramsar site of Assam is
-', solution_md = '**Idea:** Ramsar sites are wetlands of world importance, named after the town in Iran where the agreement was signed. In Assam only Deepor Beel, on the edge of Guwahati, is on the list so far.
+', solution_md = '**Answer: (B) Deepor Beel.**
 
-**Also remember:** *Beel* means a large natural pond or lake.
+### The idea
+"Ramsar site" is a badge for **wetlands** of world importance. All four options are lakes of Assam, so knowing that it is a lake does not help. You need the one with the badge.
+
+### This question, step by step
+1. Ramsar is a town in **Iran**. In **1971** countries signed an agreement there to protect wetlands.
+2. In Assam one lake got the badge, in **2002**.
+3. It is **Deepor Beel**, at the edge of Guwahati.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Son Beel**: a very large wetland in the Barak valley, in Sribhumi district. Because of its size many people choose it. Size does not give the badge.
+- **(C) Maguri Beel**: near Dibru-Saikhowa in Tinsukia, a place for bird lovers. It was in the news for the Baghjan gas fire of 2020.
+- **(D) Chandubi Lake**: made by the great earthquake of **1897**, when the ground sank.
+
+### Deepor Beel and its trouble
+| | |
+|---|---|
+| Use | takes the rain water of Guwahati, birds in winter |
+| Danger | city garbage, a railway line, new buildings |
+| Animals | elephants come from the Rani forest to drink |
+
+### Words to know
+- *beel*: a large natural pond or lake
+- **World Wetlands Day**: 2 February, the day of the agreement
+
+```remember
+Only Ramsar site of Assam: **Deepor Beel**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73411,15 +74745,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The total value added by everybody inside a State in one year is called its', 'The total value added by everybody inside a State in one year is called its
-', '**Idea:** Each worker adds a little value: the farmer, the factory, the truck driver, the teacher. Add all of it for one year and you get the GSDP. Divide the income by the number of people, and it becomes per capita income.
+', '**Answer: (D) Gross State Domestic Product.**
 
-**Also remember:** For the whole country it is GDP.
+### The idea
+Everybody who works adds a little value. Add up all these small pieces in one State for one year, and you get one big number. Its name says it: **State**, **domestic** (inside), **product**.
+
+### This question, step by step
+1. A farmer sells green tea leaf for ₹25. He added 25.
+2. The factory makes it ready and adds 60.
+3. Truck and shop add 40.
+4. Total value added: $25 + 60 + 40 = 125$.
+
+Do this for all work in the State in a year: that is the **Gross State Domestic Product**, option **(D)**.
+
+### Why not the others
+- **(B) Per capita income**: this comes one step later. The income is **divided** by the number of people. This is the nearest trap.
+- **(A) Fiscal deficit**: belongs to the government''s budget, the money it must borrow.
+- **(C) Capital receipt**: also a budget word, for example a loan taken.
+
+### Why only the "added" value?
+The factory''s price already has the farmer''s 25 inside it. If you add full prices, you count the leaf twice, or three times.
+
+### Assam in numbers
+For 2025-26 (first estimate): about **₹7.45 lakh crore**, near 2% of India''s income, with about 2.6% of India''s people.
+
+### Three words side by side
+| Word | Meaning |
+|---|---|
+| **GSDP** | for a State |
+| GDP | for the country |
+| Per capita | for one person |
+
+```remember
+GSDP = all **value added** in the State in one year.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The total value added by everybody inside a State in one year is called its'), stem_md = 'The total value added by everybody inside a State in one year is called its
-', solution_md = '**Idea:** Each worker adds a little value: the farmer, the factory, the truck driver, the teacher. Add all of it for one year and you get the GSDP. Divide the income by the number of people, and it becomes per capita income.
+', solution_md = '**Answer: (D) Gross State Domestic Product.**
 
-**Also remember:** For the whole country it is GDP.
+### The idea
+Everybody who works adds a little value. Add up all these small pieces in one State for one year, and you get one big number. Its name says it: **State**, **domestic** (inside), **product**.
+
+### This question, step by step
+1. A farmer sells green tea leaf for ₹25. He added 25.
+2. The factory makes it ready and adds 60.
+3. Truck and shop add 40.
+4. Total value added: $25 + 60 + 40 = 125$.
+
+Do this for all work in the State in a year: that is the **Gross State Domestic Product**, option **(D)**.
+
+### Why not the others
+- **(B) Per capita income**: this comes one step later. The income is **divided** by the number of people. This is the nearest trap.
+- **(A) Fiscal deficit**: belongs to the government''s budget, the money it must borrow.
+- **(C) Capital receipt**: also a budget word, for example a loan taken.
+
+### Why only the "added" value?
+The factory''s price already has the farmer''s 25 inside it. If you add full prices, you count the leaf twice, or three times.
+
+### Assam in numbers
+For 2025-26 (first estimate): about **₹7.45 lakh crore**, near 2% of India''s income, with about 2.6% of India''s people.
+
+### Three words side by side
+| Word | Meaning |
+|---|---|
+| **GSDP** | for a State |
+| GDP | for the country |
+| Per capita | for one person |
+
+```remember
+GSDP = all **value added** in the State in one year.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73445,15 +74841,75 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To see how much production really increased, we use figures at', 'To see how much production really increased, we use figures at
-', '**Idea:** Current prices mix two things, more goods and higher prices. At constant prices the price is frozen at one base year, so any rise is a rise in goods. That is real growth.
+', '**Answer: (C) constant prices.**
 
-**Also remember:** Constant = real. Current = nominal.
+### The idea
+If the price of tea doubles and you sell the same tea, you have more money but not more tea. To count only the tea, **freeze the price**.
+
+### This question, step by step
+1. Take one old year as the **base year**.
+2. Value this year''s goods at that year''s prices.
+3. The price is the same in both years, so any rise is a rise in goods.
+
+These are **constant prices**, option **(C)**.
+
+### Why not the others
+- **(A) Current prices**: this year''s goods at this year''s prices. Two things are mixed: more goods and higher prices. This is the main trap.
+- **(B) Retail prices**: used to measure **inflation** (the Consumer Price Index), not production.
+- **(D) Export prices**: only for goods that are sold abroad.
+
+### See it in numbers
+| | Last year | This year |
+|---|---|---|
+| Tea | 1,000 kg | 1,000 kg |
+| Price | ₹20 | ₹25 |
+| At current prices | 20,000 | **25,000** (+25%) |
+| At constant prices (₹20) | 20,000 | **20,000** (0%) |
+
+The first line says "we grew by 25%". The second tells the truth: not one leaf more.
+
+### In Assam
+2025-26: about **16%** at current prices, about **10%** at constant prices. The gap of 6 is mostly price rise. The base year of these figures is 2011-12.
+
+```remember
+**Constant = real. Current = nominal** (real + price rise).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To see how much production really increased, we use figures at'), stem_md = 'To see how much production really increased, we use figures at
-', solution_md = '**Idea:** Current prices mix two things, more goods and higher prices. At constant prices the price is frozen at one base year, so any rise is a rise in goods. That is real growth.
+', solution_md = '**Answer: (C) constant prices.**
 
-**Also remember:** Constant = real. Current = nominal.
+### The idea
+If the price of tea doubles and you sell the same tea, you have more money but not more tea. To count only the tea, **freeze the price**.
+
+### This question, step by step
+1. Take one old year as the **base year**.
+2. Value this year''s goods at that year''s prices.
+3. The price is the same in both years, so any rise is a rise in goods.
+
+These are **constant prices**, option **(C)**.
+
+### Why not the others
+- **(A) Current prices**: this year''s goods at this year''s prices. Two things are mixed: more goods and higher prices. This is the main trap.
+- **(B) Retail prices**: used to measure **inflation** (the Consumer Price Index), not production.
+- **(D) Export prices**: only for goods that are sold abroad.
+
+### See it in numbers
+| | Last year | This year |
+|---|---|---|
+| Tea | 1,000 kg | 1,000 kg |
+| Price | ₹20 | ₹25 |
+| At current prices | 20,000 | **25,000** (+25%) |
+| At constant prices (₹20) | 20,000 | **20,000** (0%) |
+
+The first line says "we grew by 25%". The second tells the truth: not one leaf more.
+
+### In Assam
+2025-26: about **16%** at current prices, about **10%** at constant prices. The gap of 6 is mostly price rise. The base year of these figures is 2011-12.
+
+```remember
+**Constant = real. Current = nominal** (real + price rise).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73479,15 +74935,75 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 2025-26, which sector had the largest share in Assam''s economy?', 'In 2025-26, which sector had the largest share in Assam''s economy?
-', '**Idea:** Services give about 44 of every 100 rupees, industry about 35 and farming about 20. The trap is that most village **people** live by farming, but it does not give most of the **money**.
+', '**Answer: (C) Services.**
 
-**Also remember:** Most people share the smallest slice.
+### The idea
+Two different questions are easily mixed: where do the **people** work, and where does the **money** come from? This one asks about money.
+
+### This question, step by step
+Out of every ₹100 made in Assam in 2025-26:
+
+| Sector | Rupees |
+|---|---|
+| **Services** | about **44** |
+| Industry | about 35 |
+| Farming | about 20 |
+
+The largest is **services**, option **(C)**.
+
+### Why not the others
+- **(A) Agriculture**: about 70% of village people live mainly by farming. So everybody feels that farming must be the largest. For people yes, for money no. This is the trap of the question.
+- **(B) Industry**: second, with oil, refineries, power and building work.
+- **(D) Mining**: only a small part. In some tables it is counted with industry.
+
+### What are services?
+Work where nothing is made that you can put in a bag: shops, transport, banks, schools, hospitals, government offices, phone companies.
+
+### What the table tells us
+Most of the people share the **smallest** slice. That is why villages can feel poor in a year when the State grows fast.
+
+### Why farming gives so little here
+Flood every year → the farmer fears to spend → mostly one crop → little to sell → no money for a pump → again one crop.
+
+```remember
+Money: **services > industry > farming**. People: farming first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2025-26, which sector had the largest share in Assam''s economy?'), stem_md = 'In 2025-26, which sector had the largest share in Assam''s economy?
-', solution_md = '**Idea:** Services give about 44 of every 100 rupees, industry about 35 and farming about 20. The trap is that most village **people** live by farming, but it does not give most of the **money**.
+', solution_md = '**Answer: (C) Services.**
 
-**Also remember:** Most people share the smallest slice.
+### The idea
+Two different questions are easily mixed: where do the **people** work, and where does the **money** come from? This one asks about money.
+
+### This question, step by step
+Out of every ₹100 made in Assam in 2025-26:
+
+| Sector | Rupees |
+|---|---|
+| **Services** | about **44** |
+| Industry | about 35 |
+| Farming | about 20 |
+
+The largest is **services**, option **(C)**.
+
+### Why not the others
+- **(A) Agriculture**: about 70% of village people live mainly by farming. So everybody feels that farming must be the largest. For people yes, for money no. This is the trap of the question.
+- **(B) Industry**: second, with oil, refineries, power and building work.
+- **(D) Mining**: only a small part. In some tables it is counted with industry.
+
+### What are services?
+Work where nothing is made that you can put in a bag: shops, transport, banks, schools, hospitals, government offices, phone companies.
+
+### What the table tells us
+Most of the people share the **smallest** slice. That is why villages can feel poor in a year when the State grows fast.
+
+### Why farming gives so little here
+Flood every year → the farmer fears to spend → mostly one crop → little to sell → no money for a pump → again one crop.
+
+```remember
+Money: **services > industry > farming**. People: farming first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73513,15 +75029,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The rice of Assam that is harvested in November and December and covers the largest area is', 'The rice of Assam that is harvested in November and December and covers the largest area is
-', '**Idea:** Sali is planted in the rains and cut in early winter. Boro is the summer crop with the highest yield, and Ahu the autumn crop with the smallest area. Tasar is a silk, not a rice.
+', '**Answer: (D) Sali.**
 
-**Also remember:** Magh Bihu comes after the Sali harvest.
+### The idea
+Assam''s rice has three names, and they are three **seasons**. Find the season in the question: November and December means winter.
+
+### This question, step by step
+1. Planted in the rains, around July.
+2. Cut in **November and December**.
+3. Covers the largest area of the State.
+
+This is **Sali**, the winter rice, option **(D)**.
+
+### Why not the others
+- **(B) Boro**: summer rice, planted in winter and cut around May. It gives the most rice for each hectare, but its area is smaller. This is the closest trap: *highest yield* is not *largest area*.
+- **(A) Ahu**: autumn rice, sown in spring. It is safe from the worst flood, but gives little, so few people grow it now.
+- **(C) Tasar**: not a rice at all. It is a silk, from Jharkhand and Chhattisgarh.
+
+### All three
+| Rice | Cut in | Good side | Limit |
+|---|---|---|---|
+| **Sali** | winter | rain gives the water | stands in the field in flood time |
+| Boro | summer | highest yield | needs a pump |
+| Ahu | autumn | before the big flood | low yield |
+
+### Bihu helps you remember
+- **Kati Bihu** (October): Sali is still green and the granary is empty. A quiet Bihu with a lamp in the field.
+- **Magh Bihu** (January): Sali is cut and the granary is full. A Bihu of eating.
+
+```remember
+**Sali = winter = largest area.** Boro = highest yield.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The rice of Assam that is harvested in November and December and covers the largest area is'), stem_md = 'The rice of Assam that is harvested in November and December and covers the largest area is
-', solution_md = '**Idea:** Sali is planted in the rains and cut in early winter. Boro is the summer crop with the highest yield, and Ahu the autumn crop with the smallest area. Tasar is a silk, not a rice.
+', solution_md = '**Answer: (D) Sali.**
 
-**Also remember:** Magh Bihu comes after the Sali harvest.
+### The idea
+Assam''s rice has three names, and they are three **seasons**. Find the season in the question: November and December means winter.
+
+### This question, step by step
+1. Planted in the rains, around July.
+2. Cut in **November and December**.
+3. Covers the largest area of the State.
+
+This is **Sali**, the winter rice, option **(D)**.
+
+### Why not the others
+- **(B) Boro**: summer rice, planted in winter and cut around May. It gives the most rice for each hectare, but its area is smaller. This is the closest trap: *highest yield* is not *largest area*.
+- **(A) Ahu**: autumn rice, sown in spring. It is safe from the worst flood, but gives little, so few people grow it now.
+- **(C) Tasar**: not a rice at all. It is a silk, from Jharkhand and Chhattisgarh.
+
+### All three
+| Rice | Cut in | Good side | Limit |
+|---|---|---|---|
+| **Sali** | winter | rain gives the water | stands in the field in flood time |
+| Boro | summer | highest yield | needs a pump |
+| Ahu | autumn | before the big flood | low yield |
+
+### Bihu helps you remember
+- **Kati Bihu** (October): Sali is still green and the granary is empty. A quiet Bihu with a lamp in the field.
+- **Magh Bihu** (January): Sali is cut and the granary is full. A Bihu of eating.
+
+```remember
+**Sali = winter = largest area.** Boro = highest yield.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73547,15 +75119,79 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Boro rice gives a high yield in Assam, but its main need is', 'Boro rice gives a high yield in Assam, but its main need is
-', '**Idea:** Boro grows from winter to early summer, when there is no flood and also hardly any rain. So the farmer has to bring water with a pump. That is why it cannot spread everywhere.
+', '**Answer: (D) irrigation.**
 
-**Also remember:** Sali has rain but fears the flood. Boro has no flood but needs a pump.
+### The idea
+Ask when the crop stands in the field. Boro stands there in the **dry** months. So what is missing? Water.
+
+### This question, step by step
+1. Boro is planted in winter, around December and January.
+2. It is cut around May, before the big floods.
+3. In these months there is hardly any rain.
+4. The farmer must bring water with a pump or canal.
+
+So its main need is **irrigation**, option **(D)**.
+
+### Why not the others
+- **(B) Flood water**: Boro gives much rice just because there is **no** flood in its season. Main trap, since we connect Assam''s rice with flood.
+- **(A) Shade**: rice wants full sun. The sunny days of spring are one reason for its high yield. Shade is for tea.
+- **(C) Cold storage**: for potatoes and vegetables. Dry rice keeps in a granary.
+
+### Why does Boro give more?
+- more sunshine, few clouds
+- no flood that washes away the fertiliser, so the farmer dares to spend
+- water in the right amount, because he controls it
+
+### The two rices are mirror images
+| | Sali | Boro |
+|---|---|---|
+| Rain | has it | **lacks it** |
+| Flood | fears it | free of it |
+
+### Where power comes in
+A pump needs diesel or electricity. So a cheap and steady power line to the field is also a question of rice. That is a good sentence for an interview.
+
+```remember
+**Boro: no flood, no rain, so a pump.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Boro rice gives a high yield in Assam, but its main need is'), stem_md = 'Boro rice gives a high yield in Assam, but its main need is
-', solution_md = '**Idea:** Boro grows from winter to early summer, when there is no flood and also hardly any rain. So the farmer has to bring water with a pump. That is why it cannot spread everywhere.
+', solution_md = '**Answer: (D) irrigation.**
 
-**Also remember:** Sali has rain but fears the flood. Boro has no flood but needs a pump.
+### The idea
+Ask when the crop stands in the field. Boro stands there in the **dry** months. So what is missing? Water.
+
+### This question, step by step
+1. Boro is planted in winter, around December and January.
+2. It is cut around May, before the big floods.
+3. In these months there is hardly any rain.
+4. The farmer must bring water with a pump or canal.
+
+So its main need is **irrigation**, option **(D)**.
+
+### Why not the others
+- **(B) Flood water**: Boro gives much rice just because there is **no** flood in its season. Main trap, since we connect Assam''s rice with flood.
+- **(A) Shade**: rice wants full sun. The sunny days of spring are one reason for its high yield. Shade is for tea.
+- **(C) Cold storage**: for potatoes and vegetables. Dry rice keeps in a granary.
+
+### Why does Boro give more?
+- more sunshine, few clouds
+- no flood that washes away the fertiliser, so the farmer dares to spend
+- water in the right amount, because he controls it
+
+### The two rices are mirror images
+| | Sali | Boro |
+|---|---|---|
+| Rain | has it | **lacks it** |
+| Flood | fears it | free of it |
+
+### Where power comes in
+A pump needs diesel or electricity. So a cheap and steady power line to the field is also a question of rice. That is a good sentence for an interview.
+
+```remember
+**Boro: no flood, no rain, so a pump.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73581,15 +75217,81 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Assam Company, the first tea company of Assam, was formed in', 'The Assam Company, the first tea company of Assam, was formed in
-', '**Idea:** Follow the story: in 1823 Robert Bruce learned of the plant from the Singpho chief, in 1838 the first tea was sent to London, and when it sold well the company was formed in 1839. 1901 is the year of the Digboi refinery.
+', '**Answer: (A) 1839.**
 
-**Also remember:** CCE has used **1835** as the wrong year.
+### The idea
+Do not learn 1839 alone. Tea has a short story with four steps, and the company can only come **after** the tea was sold well.
+
+### This question, step by step
+1. **1823**: Robert Bruce hears of the plant from the Singpho chief Bisa Gam.
+2. **1838**: the first Assam tea is sent to London.
+3. **January 1839**: it is sold there, at a very good price.
+4. **1839**: businessmen see the profit and form the **Assam Company**.
+
+So the answer is **1839**, option **(A)**.
+
+### Why not the others
+- **(B) 1823**: the year when the plant became known to the British. Nobody forms a company for a plant that is not tested.
+- **(C) 1835**: the time of the first government test garden. CCE has used this year as a wrong option. It is close, so it is the main trap.
+- **(D) 1901**: the year of the **Digboi refinery**. That is oil, not tea.
+
+### The years of tea
+| Year | Event |
+|---|---|
+| 1823 | Robert Bruce and Bisa Gam |
+| 1838 | first tea to London |
+| **1839** | **Assam Company** |
+| 1911 | Tocklai research station, Jorhat |
+| 1970 | Guwahati Tea Auction Centre |
+
+### Why the British were in a hurry
+All their tea came from **China**, and they had to pay in silver. A tea of their own was a dream.
+
+### The Assamese name in the story
+**Maniram Dewan** became the first Assamese tea planter. He was hanged in 1858.
+
+```remember
+Sold in London in January 1839, so the company came in **1839**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Assam Company, the first tea company of Assam, was formed in'), stem_md = 'The Assam Company, the first tea company of Assam, was formed in
-', solution_md = '**Idea:** Follow the story: in 1823 Robert Bruce learned of the plant from the Singpho chief, in 1838 the first tea was sent to London, and when it sold well the company was formed in 1839. 1901 is the year of the Digboi refinery.
+', solution_md = '**Answer: (A) 1839.**
 
-**Also remember:** CCE has used **1835** as the wrong year.
+### The idea
+Do not learn 1839 alone. Tea has a short story with four steps, and the company can only come **after** the tea was sold well.
+
+### This question, step by step
+1. **1823**: Robert Bruce hears of the plant from the Singpho chief Bisa Gam.
+2. **1838**: the first Assam tea is sent to London.
+3. **January 1839**: it is sold there, at a very good price.
+4. **1839**: businessmen see the profit and form the **Assam Company**.
+
+So the answer is **1839**, option **(A)**.
+
+### Why not the others
+- **(B) 1823**: the year when the plant became known to the British. Nobody forms a company for a plant that is not tested.
+- **(C) 1835**: the time of the first government test garden. CCE has used this year as a wrong option. It is close, so it is the main trap.
+- **(D) 1901**: the year of the **Digboi refinery**. That is oil, not tea.
+
+### The years of tea
+| Year | Event |
+|---|---|
+| 1823 | Robert Bruce and Bisa Gam |
+| 1838 | first tea to London |
+| **1839** | **Assam Company** |
+| 1911 | Tocklai research station, Jorhat |
+| 1970 | Guwahati Tea Auction Centre |
+
+### Why the British were in a hurry
+All their tea came from **China**, and they had to pay in silver. A tea of their own was a dream.
+
+### The Assamese name in the story
+**Maniram Dewan** became the first Assamese tea planter. He was hanged in 1858.
+
+```remember
+Sold in London in January 1839, so the company came in **1839**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73615,15 +75317,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Assam a small tea grower is one who has land up to about', 'In Assam a small tea grower is one who has land up to about
-', '**Idea:** The limit is 10.12 hectares, which is 25 acres. Small growers now give about half of the tea made in Assam. They have no factory, so they sell green leaf to bought-leaf factories.
+', '**Answer: (C) 10.12 hectares.**
 
-**Also remember:** 25 acres = 10.12 hectares.
+### The idea
+The strange number 10.12 has a simple reason. The rule was first thought of in **acres**: 25 acres. In hectares that becomes 10.12.
+
+### This question, step by step
+1. 1 acre = 0.4047 hectare.
+2. $25 \times 0.4047 = 10.12$ hectares.
+
+So the answer is **10.12 hectares**, option **(C)**.
+
+### Why not the others
+- **(B) 2 hectares**: this is the limit for a **small farmer** in general (as in many farm schemes). Many tea growers really have only this much, so it is the main trap. But the rule for tea goes up to 10.12.
+- **(A) 1 hectare**: the limit for a *marginal* farmer.
+- **(D) 50 hectares**: already an estate.
+
+### Why does the rule matter?
+Below the limit you are a small grower and get other help and rules than a big garden. You don''t need houses, a school and a hospital for workers as an estate does.
+
+### Old idea, new idea
+| Estate | Small grower |
+|---|---|
+| hundreds of hectares | a garden behind the house |
+| own factory | **no factory** |
+| since the 1840s | since the late 1970s |
+
+Small growers now give about **half** of Assam''s tea.
+
+### Their weak point
+Plucked leaf dies by the evening. So they must sell on the same day to a **bought-leaf factory**, at the price it offers. That is why a fair price for green leaf is always in the news.
+
+```remember
+**25 acres = 10.12 ha.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Assam a small tea grower is one who has land up to about'), stem_md = 'In Assam a small tea grower is one who has land up to about
-', solution_md = '**Idea:** The limit is 10.12 hectares, which is 25 acres. Small growers now give about half of the tea made in Assam. They have no factory, so they sell green leaf to bought-leaf factories.
+', solution_md = '**Answer: (C) 10.12 hectares.**
 
-**Also remember:** 25 acres = 10.12 hectares.
+### The idea
+The strange number 10.12 has a simple reason. The rule was first thought of in **acres**: 25 acres. In hectares that becomes 10.12.
+
+### This question, step by step
+1. 1 acre = 0.4047 hectare.
+2. $25 \times 0.4047 = 10.12$ hectares.
+
+So the answer is **10.12 hectares**, option **(C)**.
+
+### Why not the others
+- **(B) 2 hectares**: this is the limit for a **small farmer** in general (as in many farm schemes). Many tea growers really have only this much, so it is the main trap. But the rule for tea goes up to 10.12.
+- **(A) 1 hectare**: the limit for a *marginal* farmer.
+- **(D) 50 hectares**: already an estate.
+
+### Why does the rule matter?
+Below the limit you are a small grower and get other help and rules than a big garden. You don''t need houses, a school and a hospital for workers as an estate does.
+
+### Old idea, new idea
+| Estate | Small grower |
+|---|---|
+| hundreds of hectares | a garden behind the house |
+| own factory | **no factory** |
+| since the 1840s | since the late 1970s |
+
+Small growers now give about **half** of Assam''s tea.
+
+### Their weak point
+Plucked leaf dies by the evening. So they must sell on the same day to a **bought-leaf factory**, at the price it offers. That is why a fair price for green leaf is always in the news.
+
+```remember
+**25 acres = 10.12 ha.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73649,15 +75413,85 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'India''s first oil refinery was opened in 1901 at', 'India''s first oil refinery was opened in 1901 at
-', '**Idea:** Drilling at Digboi began in 1889, and the refinery followed in 1901. Noonmati (Guwahati) came in 1962 and Numaligarh in 1999. Barauni is in Bihar.
+', '**Answer: (B) Digboi.**
 
-**Also remember:** "Dig, boy, dig!" is the story behind the name.
+### The idea
+A refinery comes where oil is found first. In India that was in the jungle of upper Assam, at the end of the 1800s.
+
+### This question, step by step
+1. The railway for coal and tea was being built in the far east.
+2. Oil was seen there. Drilling began in **1889**.
+3. The refinery opened in **1901** at **Digboi**.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Noonmati**: Guwahati''s refinery, **1962**. It is also a "first": the first of the **public sector**. This is the main trap.
+- **(C) Numaligarh**: 1999, promised in the Assam Accord.
+- **(D) Barauni**: in **Bihar**, 1960s. Assam''s crude was to be sent there, and people protested.
+
+### The four refineries, each with its reason
+| Refinery | Year | Why |
+|---|---|---|
+| **Digboi** | **1901** | oil was found there |
+| Guwahati | 1962 | the refinery movement |
+| Bongaigaon | 1979 | demand of lower Assam |
+| Numaligarh | 1999 | Assam Accord |
+
+### The story of the name
+An elephant came back with black, oily feet. The engineer called to his digger, "Dig, boy, dig!" It may be only a story, but it keeps the place in your head.
+
+### Today
+The refinery still works, and it is one of the oldest in the world that does. The town has an oil museum.
+
+```watchout
+First in **India** = Digboi. First of the **public sector** = Guwahati.
+```
+
+```remember
+**Digboi: drilled 1889, refinery 1901.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s first oil refinery was opened in 1901 at'), stem_md = 'India''s first oil refinery was opened in 1901 at
-', solution_md = '**Idea:** Drilling at Digboi began in 1889, and the refinery followed in 1901. Noonmati (Guwahati) came in 1962 and Numaligarh in 1999. Barauni is in Bihar.
+', solution_md = '**Answer: (B) Digboi.**
 
-**Also remember:** "Dig, boy, dig!" is the story behind the name.
+### The idea
+A refinery comes where oil is found first. In India that was in the jungle of upper Assam, at the end of the 1800s.
+
+### This question, step by step
+1. The railway for coal and tea was being built in the far east.
+2. Oil was seen there. Drilling began in **1889**.
+3. The refinery opened in **1901** at **Digboi**.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Noonmati**: Guwahati''s refinery, **1962**. It is also a "first": the first of the **public sector**. This is the main trap.
+- **(C) Numaligarh**: 1999, promised in the Assam Accord.
+- **(D) Barauni**: in **Bihar**, 1960s. Assam''s crude was to be sent there, and people protested.
+
+### The four refineries, each with its reason
+| Refinery | Year | Why |
+|---|---|---|
+| **Digboi** | **1901** | oil was found there |
+| Guwahati | 1962 | the refinery movement |
+| Bongaigaon | 1979 | demand of lower Assam |
+| Numaligarh | 1999 | Assam Accord |
+
+### The story of the name
+An elephant came back with black, oily feet. The engineer called to his digger, "Dig, boy, dig!" It may be only a story, but it keeps the place in your head.
+
+### Today
+The refinery still works, and it is one of the oldest in the world that does. The town has an oil museum.
+
+```watchout
+First in **India** = Digboi. First of the **public sector** = Guwahati.
+```
+
+```remember
+**Digboi: drilled 1889, refinery 1901.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73683,15 +75517,81 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which refinery was set up as a promise of the Assam Accord of 1985?', 'Which refinery was set up as a promise of the Assam Accord of 1985?
-', '**Idea:** Digboi was there since 1901, Guwahati came after the refinery movement of the 1950s, and Bongaigaon was working by 1979. Only Numaligarh, opened in 1999, came after 1985.
+', '**Answer: (A) Numaligarh.**
 
-**Also remember:** It is being expanded from 3 to 9 million tonnes a year.
+### The idea
+A promise of 1985 can only be kept **after** 1985. So look for the refinery that was opened later than that year.
+
+### This question, step by step
+1. Digboi: 1901. Too early.
+2. Guwahati: 1962. Too early.
+3. Bongaigaon: 1979. Too early.
+4. **Numaligarh**: opened in **1999**. The only one that fits.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(C) Guwahati**: also came from a movement, the **refinery movement** of 1956-57. So it feels right. But that was another movement, thirty years earlier. Main trap.
+- **(D) Bongaigaon**: people of lower Assam asked for it, but it was working before the Accord.
+- **(B) Digboi**: built by a British company because oil was found there.
+
+### The Accord in one breath
+| | |
+|---|---|
+| Date | **15 August 1985** |
+| Between | the Centre, Assam, AASU and the Gana Sangram Parishad |
+| Main point | foreigners who came after **24 March 1971** |
+| Promises for growth | an oil refinery, an **IIT**, reopening of closed mills |
+
+So **IIT Guwahati** (1994) is a child of the same Accord.
+
+### Numaligarh today
+- in **Golaghat** district
+- being made three times bigger: **3 → 9 million tonnes** a year
+- the extra crude comes by pipe from **Paradip** in Odisha
+
+```remember
+**Accord 1985 → Numaligarh 1999.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which refinery was set up as a promise of the Assam Accord of 1985?'), stem_md = 'Which refinery was set up as a promise of the Assam Accord of 1985?
-', solution_md = '**Idea:** Digboi was there since 1901, Guwahati came after the refinery movement of the 1950s, and Bongaigaon was working by 1979. Only Numaligarh, opened in 1999, came after 1985.
+', solution_md = '**Answer: (A) Numaligarh.**
 
-**Also remember:** It is being expanded from 3 to 9 million tonnes a year.
+### The idea
+A promise of 1985 can only be kept **after** 1985. So look for the refinery that was opened later than that year.
+
+### This question, step by step
+1. Digboi: 1901. Too early.
+2. Guwahati: 1962. Too early.
+3. Bongaigaon: 1979. Too early.
+4. **Numaligarh**: opened in **1999**. The only one that fits.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(C) Guwahati**: also came from a movement, the **refinery movement** of 1956-57. So it feels right. But that was another movement, thirty years earlier. Main trap.
+- **(D) Bongaigaon**: people of lower Assam asked for it, but it was working before the Accord.
+- **(B) Digboi**: built by a British company because oil was found there.
+
+### The Accord in one breath
+| | |
+|---|---|
+| Date | **15 August 1985** |
+| Between | the Centre, Assam, AASU and the Gana Sangram Parishad |
+| Main point | foreigners who came after **24 March 1971** |
+| Promises for growth | an oil refinery, an **IIT**, reopening of closed mills |
+
+So **IIT Guwahati** (1994) is a child of the same Accord.
+
+### Numaligarh today
+- in **Golaghat** district
+- being made three times bigger: **3 → 9 million tonnes** a year
+- the extra crude comes by pipe from **Paradip** in Odisha
+
+```remember
+**Accord 1985 → Numaligarh 1999.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73717,15 +75617,81 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these silks is not a traditional silk of Assam?', 'Which of these silks is **not** a traditional silk of Assam?
-', '**Idea:** Assam''s three are Muga (golden), Eri (warm, from castor leaves) and Pat (white, from mulberry leaves). Tasar comes mainly from Jharkhand and Chhattisgarh.
+', '**Answer: (B) Tasar.**
 
-**Also remember:** Eri is called peace silk, because the moth flies out first.
+### The idea
+Assam''s three silks go with three leaves that grow here. A silk whose worm eats another forest''s leaves belongs to another State.
+
+### This question, step by step
+1. **Muga**: golden, the worm lives on the *som* tree.
+2. **Eri**: warm like wool, the worm eats castor leaves.
+3. **Pat**: white and shining, the worm eats mulberry leaves.
+4. **Tasar** is left. It comes mainly from **Jharkhand** and **Chhattisgarh**.
+
+So the answer is **Tasar**, option **(B)**.
+
+### Why not the others
+- **(A) Muga**: more Assamese than any other. About 90% of India''s muga is made here, and it has a **GI tag**.
+- **(C) Eri**: called **peace silk**, because the moth flies out before the thread is taken.
+- **(D) Pat (mulberry)**: mulberry silk is also made in Karnataka and Bengal. So some people think it is not from Assam. But Pat is the silk of the Assamese wedding. This is the trap.
+
+### Keep them by colour and leaf
+| Silk | Colour | Leaf |
+|---|---|---|
+| **Muga** | golden | som |
+| **Eri** | cream | castor (*era*) |
+| **Pat** | white | mulberry |
+| Tasar | copper brown | arjun, asan |
+
+### Where it is woven
+**Sualkuchi**, near Guwahati, the *Manchester of Assam*.
+
+```watchout
+All four kinds of silk are made in **India**. The question asks about **Assam**.
+```
+
+```remember
+Assam: **Muga, Eri, Pat.** Tasar: Jharkhand.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these silks is not a traditional silk of Assam?'), stem_md = 'Which of these silks is **not** a traditional silk of Assam?
-', solution_md = '**Idea:** Assam''s three are Muga (golden), Eri (warm, from castor leaves) and Pat (white, from mulberry leaves). Tasar comes mainly from Jharkhand and Chhattisgarh.
+', solution_md = '**Answer: (B) Tasar.**
 
-**Also remember:** Eri is called peace silk, because the moth flies out first.
+### The idea
+Assam''s three silks go with three leaves that grow here. A silk whose worm eats another forest''s leaves belongs to another State.
+
+### This question, step by step
+1. **Muga**: golden, the worm lives on the *som* tree.
+2. **Eri**: warm like wool, the worm eats castor leaves.
+3. **Pat**: white and shining, the worm eats mulberry leaves.
+4. **Tasar** is left. It comes mainly from **Jharkhand** and **Chhattisgarh**.
+
+So the answer is **Tasar**, option **(B)**.
+
+### Why not the others
+- **(A) Muga**: more Assamese than any other. About 90% of India''s muga is made here, and it has a **GI tag**.
+- **(C) Eri**: called **peace silk**, because the moth flies out before the thread is taken.
+- **(D) Pat (mulberry)**: mulberry silk is also made in Karnataka and Bengal. So some people think it is not from Assam. But Pat is the silk of the Assamese wedding. This is the trap.
+
+### Keep them by colour and leaf
+| Silk | Colour | Leaf |
+|---|---|---|
+| **Muga** | golden | som |
+| **Eri** | cream | castor (*era*) |
+| **Pat** | white | mulberry |
+| Tasar | copper brown | arjun, asan |
+
+### Where it is woven
+**Sualkuchi**, near Guwahati, the *Manchester of Assam*.
+
+```watchout
+All four kinds of silk are made in **India**. The question asks about **Assam**.
+```
+
+```remember
+Assam: **Muga, Eri, Pat.** Tasar: Jharkhand.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73751,15 +75717,73 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is', 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is
-', '**Idea:** The G in AEGCL is for **Grid**. APGCL generates power and APDCL distributes it and sends the bill. NEEPCO is a central company, not a part of the old board.
+', '**Answer: (B) AEGCL.**
 
-**Also remember:** Make, carry, sell: APGCL, AEGCL, APDCL.
+### The idea
+Follow one unit of electricity from the machine to your fan: somebody **makes** it, somebody **carries** it, somebody **sells** it. The word "carries" gives the company.
+
+### This question, step by step
+1. High-voltage lines are the grid.
+2. A**EG**CL = Assam **E**lectricity **G**rid Corporation Limited.
+
+So the answer is **AEGCL**, option **(B)**.
+
+### Why not the others
+- **(A) APGCL**: here the G is for **Generation**. Because both names have a G, this is the trap. Look at the word before it: *Power Generation*, *Electricity Grid*.
+- **(C) APDCL**: D for **Distribution**. It brings power to the house and sends the bill.
+- **(D) NEEPCO**: a **central** company (North Eastern Electric Power Corporation). It was never a part of the old State board.
+
+### Why was the board divided?
+In the old ASEB one purse paid for everything. When money was lost, nobody could say where: in the station, on the line or in the unpaid bills. The **Electricity Act 2003** asked for separate companies, so that each one has its own account.
+
+### The three
+| Company | Work | Voltage |
+|---|---|---|
+| APGCL | makes | about 11 kV at the machine |
+| **AEGCL** | **carries** | **132, 220, 400 kV** |
+| APDCL | sells | 33 kV, 11 kV and down to 230 V |
+
+### Why high voltage for carrying?
+$P = VI$. With a higher $V$ the current is smaller, and the loss $I^2R$ falls quickly.
+
+```remember
+**Make, carry, sell: APGCL, AEGCL, APDCL** (December 2004).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is'), stem_md = 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is
-', solution_md = '**Idea:** The G in AEGCL is for **Grid**. APGCL generates power and APDCL distributes it and sends the bill. NEEPCO is a central company, not a part of the old board.
+', solution_md = '**Answer: (B) AEGCL.**
 
-**Also remember:** Make, carry, sell: APGCL, AEGCL, APDCL.
+### The idea
+Follow one unit of electricity from the machine to your fan: somebody **makes** it, somebody **carries** it, somebody **sells** it. The word "carries" gives the company.
+
+### This question, step by step
+1. High-voltage lines are the grid.
+2. A**EG**CL = Assam **E**lectricity **G**rid Corporation Limited.
+
+So the answer is **AEGCL**, option **(B)**.
+
+### Why not the others
+- **(A) APGCL**: here the G is for **Generation**. Because both names have a G, this is the trap. Look at the word before it: *Power Generation*, *Electricity Grid*.
+- **(C) APDCL**: D for **Distribution**. It brings power to the house and sends the bill.
+- **(D) NEEPCO**: a **central** company (North Eastern Electric Power Corporation). It was never a part of the old State board.
+
+### Why was the board divided?
+In the old ASEB one purse paid for everything. When money was lost, nobody could say where: in the station, on the line or in the unpaid bills. The **Electricity Act 2003** asked for separate companies, so that each one has its own account.
+
+### The three
+| Company | Work | Voltage |
+|---|---|---|
+| APGCL | makes | about 11 kV at the machine |
+| **AEGCL** | **carries** | **132, 220, 400 kV** |
+| APDCL | sells | 33 kV, 11 kV and down to 230 V |
+
+### Why high voltage for carrying?
+$P = VI$. With a higher $V$ the current is smaller, and the loss $I^2R$ falls quickly.
+
+```remember
+**Make, carry, sell: APGCL, AEGCL, APDCL** (December 2004).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73785,15 +75809,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Lower Kopili hydro project, opened in March 2026, has a capacity of', 'The Lower Kopili hydro project, opened in March 2026, has a capacity of
-', '**Idea:** Lower Kopili is APGCL''s 120 MW station in Dima Hasao. The older Karbi Langpi station has 100 MW. The 2,000 MW project is Subansiri Lower, and it belongs to NHPC.
+', '**Answer: (A) 120 MW.**
 
-**Also remember:** Karbi Langpi 100, Lower Kopili 120.
+### The idea
+This is about APGCL''s own newest station, so it''s worth a clear picture. Put each MW figure with its project, and the options sort themselves.
+
+### This question, step by step
+1. Lower Kopili is a hydro station of **APGCL** in **Dima Hasao**.
+2. It was opened on **13 March 2026**.
+3. Its capacity is **120 MW**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) 12 MW**: a zero is missing. Small hydro in India means up to 25 MW, and this station is bigger than that.
+- **(C) 600 MW**: far more than any station of APGCL. Kameng in Arunachal (NEEPCO) has this figure.
+- **(D) 2,000 MW**: **Subansiri Lower**, of NHPC.
+
+### APGCL''s stations
+| Station | Kind | Where |
+|---|---|---|
+| Namrup | gas | Dibrugarh side |
+| Lakwa | gas | Charaideo side |
+| **Karbi Langpi** | hydro, **100 MW** | Karbi Anglong |
+| **Lower Kopili** | hydro, **120 MW** | Dima Hasao |
+
+### Don''t mix the two Kopilis
+The old **Kopili** project higher up the river belongs to **NEEPCO**. The **Lower** one uses the same water again further down and belongs to APGCL.
+
+### Why it was needed
+Assam''s demand crossed 3,000 MW for the first time in August 2026. APGCL''s own stations make only a few hundred, so most power is bought from outside.
+
+```remember
+Karbi Langpi **100**, Lower Kopili **120**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Lower Kopili hydro project, opened in March 2026, has a capacity of'), stem_md = 'The Lower Kopili hydro project, opened in March 2026, has a capacity of
-', solution_md = '**Idea:** Lower Kopili is APGCL''s 120 MW station in Dima Hasao. The older Karbi Langpi station has 100 MW. The 2,000 MW project is Subansiri Lower, and it belongs to NHPC.
+', solution_md = '**Answer: (A) 120 MW.**
 
-**Also remember:** Karbi Langpi 100, Lower Kopili 120.
+### The idea
+This is about APGCL''s own newest station, so it''s worth a clear picture. Put each MW figure with its project, and the options sort themselves.
+
+### This question, step by step
+1. Lower Kopili is a hydro station of **APGCL** in **Dima Hasao**.
+2. It was opened on **13 March 2026**.
+3. Its capacity is **120 MW**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) 12 MW**: a zero is missing. Small hydro in India means up to 25 MW, and this station is bigger than that.
+- **(C) 600 MW**: far more than any station of APGCL. Kameng in Arunachal (NEEPCO) has this figure.
+- **(D) 2,000 MW**: **Subansiri Lower**, of NHPC.
+
+### APGCL''s stations
+| Station | Kind | Where |
+|---|---|---|
+| Namrup | gas | Dibrugarh side |
+| Lakwa | gas | Charaideo side |
+| **Karbi Langpi** | hydro, **100 MW** | Karbi Anglong |
+| **Lower Kopili** | hydro, **120 MW** | Dima Hasao |
+
+### Don''t mix the two Kopilis
+The old **Kopili** project higher up the river belongs to **NEEPCO**. The **Lower** one uses the same water again further down and belongs to APGCL.
+
+### Why it was needed
+Assam''s demand crossed 3,000 MW for the first time in August 2026. APGCL''s own stations make only a few hundred, so most power is bought from outside.
+
+```remember
+Karbi Langpi **100**, Lower Kopili **120**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73819,15 +75905,91 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to the Census of 2011, which district of Assam has the lowest density of population?', 'According to the Census of 2011, which district of Assam has the lowest density of population?
-', '**Idea:** Dima Hasao is hills and forest, so only 44 people live in each square kilometre. Kamrup Metropolitan is Guwahati city, so it is the most crowded.
+', '**Answer: (D) Dima Hasao.**
 
-**Also remember:** For the whole State the density is 398.
+### The idea
+Density means people per square kilometre. Hills and forest have much land and few people, so the density is low. A city is the opposite.
+
+### This question, step by step
+1. Which district is all hills and forest? **Dima Hasao**.
+2. In the Census of 2011 it had only **44** people in each sq km.
+3. The State average was **398**.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A) Kamrup Metropolitan**: Guwahati city, the **highest** density. This is the opposite end.
+- **(C) Dhubri**: flat land by the river, very crowded.
+- **(B) Majuli**: few people and much sand, so it looks possible. But Majuli became a district only in **2016**. In 2011 it was counted in Jorhat. This is a fine trap: always check whether the district existed.
+
+### Compare
+$398 \div 44 \approx 9$
+
+For each person in Dima Hasao there are nine in the same space in the average of Assam.
+
+### Census 2011 in short
+| | Assam |
+|---|---|
+| People | 3.12 crore |
+| Women per 1,000 men | **958** |
+| Literacy | **72.19%** |
+| Density | **398** |
+| In villages | about 86% |
+
+### Why still 2011?
+The census of 2021 was delayed. So exam papers go on using 2011, and the year is always written in the question.
+
+```watchout
+Lowest **density** and lowest **population** are different questions.
+```
+
+```remember
+Emptiest: **Dima Hasao, 44**. Most crowded: **Kamrup Metro**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Census of 2011, which district of Assam has the lowest density of population?'), stem_md = 'According to the Census of 2011, which district of Assam has the lowest density of population?
-', solution_md = '**Idea:** Dima Hasao is hills and forest, so only 44 people live in each square kilometre. Kamrup Metropolitan is Guwahati city, so it is the most crowded.
+', solution_md = '**Answer: (D) Dima Hasao.**
 
-**Also remember:** For the whole State the density is 398.
+### The idea
+Density means people per square kilometre. Hills and forest have much land and few people, so the density is low. A city is the opposite.
+
+### This question, step by step
+1. Which district is all hills and forest? **Dima Hasao**.
+2. In the Census of 2011 it had only **44** people in each sq km.
+3. The State average was **398**.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A) Kamrup Metropolitan**: Guwahati city, the **highest** density. This is the opposite end.
+- **(C) Dhubri**: flat land by the river, very crowded.
+- **(B) Majuli**: few people and much sand, so it looks possible. But Majuli became a district only in **2016**. In 2011 it was counted in Jorhat. This is a fine trap: always check whether the district existed.
+
+### Compare
+$398 \div 44 \approx 9$
+
+For each person in Dima Hasao there are nine in the same space in the average of Assam.
+
+### Census 2011 in short
+| | Assam |
+|---|---|
+| People | 3.12 crore |
+| Women per 1,000 men | **958** |
+| Literacy | **72.19%** |
+| Density | **398** |
+| In villages | about 86% |
+
+### Why still 2011?
+The census of 2021 was delayed. So exam papers go on using 2011, and the year is always written in the question.
+
+```watchout
+Lowest **density** and lowest **population** are different questions.
+```
+
+```remember
+Emptiest: **Dima Hasao, 44**. Most crowded: **Kamrup Metro**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73853,15 +76015,81 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these is a capital expenditure of the State government?', 'Which of these is a **capital** expenditure of the State government?
-', '**Idea:** Ask what is standing there after the money is gone. A bridge stands for many years. Pension, interest and aid are used up, so they are revenue expenditure, even if they are very useful.
+', '**Answer: (B) Building a bridge.**
 
-**Also remember:** Useful and capital are not the same word.
+### The idea
+Ask one thing: when the money is gone, **is something standing there** that belongs to the State? If yes, it is capital. If no, it is revenue.
+
+### This question, step by step
+1. Pension: spent on food and medicine next month. Nothing stands.
+2. **Bridge**: stands for a hundred years. ✔
+3. Interest: paid for an old loan. Nothing new stands.
+4. Orunodoi: helps the family, but the State owns nothing new.
+
+So the answer is **building a bridge**, option **(B)**.
+
+### Why not the others
+- **(D) Orunodoi** is the main trap. It is a good and useful scheme, and we feel that good spending must be "capital". But *useful* and *capital* are different words.
+- **(C) Interest**: be careful here. Paying **interest** is revenue. Paying back the **loan itself** is capital, because the debt becomes smaller.
+- **(A) Pensions**: the cleanest example of revenue spending.
+
+### In a family
+| Revenue | Capital |
+|---|---|
+| rice, bills, school fees | a new room, a tractor |
+
+### In a State
+| Revenue | Capital |
+|---|---|
+| salary, pension, interest, subsidy | road, bridge, hospital building |
+
+### Why people watch it
+A bridge brings trade and later more tax. So a loan for capital can pay for itself. A loan for salaries can''t.
+
+A doctor''s salary is revenue, and the hospital building is capital. Both are needed.
+
+```remember
+After the money is gone, is something **standing**? Then it is capital.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is a capital expenditure of the State government?'), stem_md = 'Which of these is a **capital** expenditure of the State government?
-', solution_md = '**Idea:** Ask what is standing there after the money is gone. A bridge stands for many years. Pension, interest and aid are used up, so they are revenue expenditure, even if they are very useful.
+', solution_md = '**Answer: (B) Building a bridge.**
 
-**Also remember:** Useful and capital are not the same word.
+### The idea
+Ask one thing: when the money is gone, **is something standing there** that belongs to the State? If yes, it is capital. If no, it is revenue.
+
+### This question, step by step
+1. Pension: spent on food and medicine next month. Nothing stands.
+2. **Bridge**: stands for a hundred years. ✔
+3. Interest: paid for an old loan. Nothing new stands.
+4. Orunodoi: helps the family, but the State owns nothing new.
+
+So the answer is **building a bridge**, option **(B)**.
+
+### Why not the others
+- **(D) Orunodoi** is the main trap. It is a good and useful scheme, and we feel that good spending must be "capital". But *useful* and *capital* are different words.
+- **(C) Interest**: be careful here. Paying **interest** is revenue. Paying back the **loan itself** is capital, because the debt becomes smaller.
+- **(A) Pensions**: the cleanest example of revenue spending.
+
+### In a family
+| Revenue | Capital |
+|---|---|
+| rice, bills, school fees | a new room, a tractor |
+
+### In a State
+| Revenue | Capital |
+|---|---|
+| salary, pension, interest, subsidy | road, bridge, hospital building |
+
+### Why people watch it
+A bridge brings trade and later more tax. So a loan for capital can pay for itself. A loan for salaries can''t.
+
+A doctor''s salary is revenue, and the hospital building is capital. Both are needed.
+
+```remember
+After the money is gone, is something **standing**? Then it is capital.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73887,15 +76115,83 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Total borrowing that a government needs in one year is shown by its', 'Total borrowing that a government needs in one year is shown by its
-', '**Idea:** Fiscal deficit is all spending minus all income except loans. The gap can be filled only by borrowing, so it is the new loan of the year. Revenue deficit covers only daily running costs.
+', '**Answer: (A) fiscal deficit.**
 
-**Also remember:** The usual safe line for a State is about 3% of its GSDP.
+### The idea
+A government has one gap between everything it spends and everything it earns. The gap can be closed only with a loan. So **gap = loan**.
+
+### This question, step by step
+1. Add **all** spending: daily costs and new buildings.
+2. Subtract all income **except loans**.
+3. What is missing must be borrowed. This is the **fiscal deficit**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Revenue deficit**: only the gap in the **daily** costs. The new bridge is not counted, so it does not show the whole loan. This is the main trap.
+- **(D) Primary deficit**: the fiscal deficit **minus interest**. It is smaller than the loan needed.
+- **(C) Trade deficit**: a country buys more from abroad than it sells. That has nothing to do with the government''s budget.
+
+### With numbers
+Income 100, daily spending 105, new buildings 25.
+
+$(105 + 25) - 100 = 30$
+
+The State must borrow **30**. The revenue deficit is only $105 - 100 = 5$.
+
+### Is it always bad?
+No. A loan for a bridge can be good. That is why there is a line and not a ban: about **3% of GSDP** for a State.
+
+### Assam
+| Year | Fiscal deficit |
+|---|---|
+| 2025-26, plan | 3.7% |
+| 2025-26, corrected | 6.7% |
+| **2026-27, plan** | **3.0%** |
+
+```remember
+**Fiscal deficit = new loan of this year.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Total borrowing that a government needs in one year is shown by its'), stem_md = 'Total borrowing that a government needs in one year is shown by its
-', solution_md = '**Idea:** Fiscal deficit is all spending minus all income except loans. The gap can be filled only by borrowing, so it is the new loan of the year. Revenue deficit covers only daily running costs.
+', solution_md = '**Answer: (A) fiscal deficit.**
 
-**Also remember:** The usual safe line for a State is about 3% of its GSDP.
+### The idea
+A government has one gap between everything it spends and everything it earns. The gap can be closed only with a loan. So **gap = loan**.
+
+### This question, step by step
+1. Add **all** spending: daily costs and new buildings.
+2. Subtract all income **except loans**.
+3. What is missing must be borrowed. This is the **fiscal deficit**.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) Revenue deficit**: only the gap in the **daily** costs. The new bridge is not counted, so it does not show the whole loan. This is the main trap.
+- **(D) Primary deficit**: the fiscal deficit **minus interest**. It is smaller than the loan needed.
+- **(C) Trade deficit**: a country buys more from abroad than it sells. That has nothing to do with the government''s budget.
+
+### With numbers
+Income 100, daily spending 105, new buildings 25.
+
+$(105 + 25) - 100 = 30$
+
+The State must borrow **30**. The revenue deficit is only $105 - 100 = 5$.
+
+### Is it always bad?
+No. A loan for a bridge can be good. That is why there is a line and not a ban: about **3% of GSDP** for a State.
+
+### Assam
+| Year | Fiscal deficit |
+|---|---|
+| 2025-26, plan | 3.7% |
+| 2025-26, corrected | 6.7% |
+| **2026-27, plan** | **3.0%** |
+
+```remember
+**Fiscal deficit = new loan of this year.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73921,15 +76217,87 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is', 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is
-', '**Idea:** Primary deficit asks how much this year alone is short, without the burden of old loans. So take the interest out: 30 − 12 = **18**.
+', '**Answer: (B) ₹18 crore.**
 
-**Also remember:** If the answer is zero, all new loans go only to pay old interest.
+### The idea
+A family is short of ₹30, but ₹12 of that is only the interest on the grandfather''s loan. How much is *this year''s* family short by itself? Take the interest out.
+
+### This question, step by step
+
+```formula
+Primary deficit = Fiscal deficit − Interest
+```
+
+1. Fiscal deficit = ₹30 crore
+2. Interest = ₹12 crore
+3. $30 - 12 = 18$
+
+So the primary deficit is **₹18 crore**, option **(B)**.
+
+### Why not the others
+- **(A) ₹42 crore**: that is $30 + 12$. The interest was added. But it is already **inside** the 30, because the fiscal deficit counts all spending. This is the main trap.
+- **(C) ₹12 crore**: only the interest itself.
+- **(D) ₹2.5 crore**: that is $30 \div 12$. Dividing has no meaning here.
+
+### Check
+Go back: $18 + 12 = 30$ ✔
+
+### What does 18 tell us?
+Even if there were no old loans, this year''s spending would still be 18 more than its income. So the State is not only paying for the past. It is also living above its means today.
+
+### Two special cases
+| Primary deficit | Meaning |
+|---|---|
+| **0** | the whole new loan goes to pay old interest |
+| negative | the State earns enough for today and even for a part of the interest |
+
+The primary deficit can never be larger than the fiscal deficit. So 42 could be thrown out at once.
+
+```remember
+**Primary = fiscal − interest.** Always minus.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is'), stem_md = 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is
-', solution_md = '**Idea:** Primary deficit asks how much this year alone is short, without the burden of old loans. So take the interest out: 30 − 12 = **18**.
+', solution_md = '**Answer: (B) ₹18 crore.**
 
-**Also remember:** If the answer is zero, all new loans go only to pay old interest.
+### The idea
+A family is short of ₹30, but ₹12 of that is only the interest on the grandfather''s loan. How much is *this year''s* family short by itself? Take the interest out.
+
+### This question, step by step
+
+```formula
+Primary deficit = Fiscal deficit − Interest
+```
+
+1. Fiscal deficit = ₹30 crore
+2. Interest = ₹12 crore
+3. $30 - 12 = 18$
+
+So the primary deficit is **₹18 crore**, option **(B)**.
+
+### Why not the others
+- **(A) ₹42 crore**: that is $30 + 12$. The interest was added. But it is already **inside** the 30, because the fiscal deficit counts all spending. This is the main trap.
+- **(C) ₹12 crore**: only the interest itself.
+- **(D) ₹2.5 crore**: that is $30 \div 12$. Dividing has no meaning here.
+
+### Check
+Go back: $18 + 12 = 30$ ✔
+
+### What does 18 tell us?
+Even if there were no old loans, this year''s spending would still be 18 more than its income. So the State is not only paying for the past. It is also living above its means today.
+
+### Two special cases
+| Primary deficit | Meaning |
+|---|---|
+| **0** | the whole new loan goes to pay old interest |
+| negative | the State earns enough for today and even for a part of the interest |
+
+The primary deficit can never be larger than the fiscal deficit. So 42 could be thrown out at once.
+
+```remember
+**Primary = fiscal − interest.** Always minus.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73955,15 +76323,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A revenue deficit is a worry because it means the government is', 'A revenue deficit is a worry because it means the government is
-', '**Idea:** Revenue deficit means regular income is less than regular spending. The gap is filled with a loan, but nothing is built with it. It is like a family that takes a loan to buy rice.
+', '**Answer: (B) borrowing for its daily running costs.**
 
-**Also remember:** A loan for a new room at least leaves a room.
+### The idea
+A loan for a new room at least leaves a room. A loan for rice leaves only the debt. Revenue deficit is the loan for rice.
+
+### This question, step by step
+1. Revenue receipts: the regular income (taxes, share from the Centre, grants).
+2. Revenue spending: the regular costs (salaries, pensions, interest, schemes).
+3. If the second is larger, the government must **borrow for daily costs**.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Too many roads**: roads are **capital** spending. They do not enter the revenue deficit at all. This is the trap for people who mix it with the fiscal deficit.
+- **(C) Too much tax**: more tax would make the deficit **smaller**.
+- **(D) Lending to other States**: States do not normally do this, and a loan given is a capital item.
+
+### Why this is the worst of the three deficits
+Next year the same salaries come again, plus interest on the new loan. So the gap grows by itself:
+
+deficit → loan → interest → bigger deficit
+
+### An example
+Income 100, daily costs 105. The gap is 5. At 8% interest, next year''s costs are 105.4 even if nothing else changes.
+
+### Assam in 2026-27
+Receipts and revenue spending are both planned at **₹1,18,562 crore**. So the revenue deficit is planned at **zero**. That is a balance, not a surplus, and a plan is not a result.
+
+```remember
+Revenue deficit = a **loan to buy rice**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A revenue deficit is a worry because it means the government is'), stem_md = 'A revenue deficit is a worry because it means the government is
-', solution_md = '**Idea:** Revenue deficit means regular income is less than regular spending. The gap is filled with a loan, but nothing is built with it. It is like a family that takes a loan to buy rice.
+', solution_md = '**Answer: (B) borrowing for its daily running costs.**
 
-**Also remember:** A loan for a new room at least leaves a room.
+### The idea
+A loan for a new room at least leaves a room. A loan for rice leaves only the debt. Revenue deficit is the loan for rice.
+
+### This question, step by step
+1. Revenue receipts: the regular income (taxes, share from the Centre, grants).
+2. Revenue spending: the regular costs (salaries, pensions, interest, schemes).
+3. If the second is larger, the government must **borrow for daily costs**.
+
+So the answer is option **(B)**.
+
+### Why not the others
+- **(A) Too many roads**: roads are **capital** spending. They do not enter the revenue deficit at all. This is the trap for people who mix it with the fiscal deficit.
+- **(C) Too much tax**: more tax would make the deficit **smaller**.
+- **(D) Lending to other States**: States do not normally do this, and a loan given is a capital item.
+
+### Why this is the worst of the three deficits
+Next year the same salaries come again, plus interest on the new loan. So the gap grows by itself:
+
+deficit → loan → interest → bigger deficit
+
+### An example
+Income 100, daily costs 105. The gap is 5. At 8% interest, next year''s costs are 105.4 even if nothing else changes.
+
+### Assam in 2026-27
+Receipts and revenue spending are both planned at **₹1,18,562 crore**. So the revenue deficit is planned at **zero**. That is a balance, not a surplus, and a plan is not a result.
+
+```remember
+Revenue deficit = a **loan to buy rice**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -73989,15 +76413,79 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The share of the States in the central taxes is recommended by the', 'The share of the States in the central taxes is recommended by the
-', '**Idea:** The President appoints a Finance Commission every five years under **Article 280** to divide the taxes between the Centre and the States, and then among the States. NITI Aayog only gives advice.
+', '**Answer: (A) Finance Commission.**
 
-**Also remember:** The 16th Commission covers 2026-27 to 2030-31.
+### The idea
+In a large family with one rich son, a respected uncle comes from time to time and decides how much he sends home and how much each brother gets. In India this uncle is the **Finance Commission**.
+
+### This question, step by step
+1. The Centre collects income tax, company tax and a part of the GST.
+2. The States need a share of it.
+3. Under **Article 280** the President appoints a **Finance Commission** every five years to recommend the shares.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) NITI Aayog**: gives ideas and advice. Its older form, the **Planning Commission**, did give money to States for plans. So many people choose it. Main trap.
+- **(C) Reserve Bank of India**: looks after money, banks and interest rates. It pays its profit to the Centre, not a share to the States.
+- **(D) Election Commission**: Article **324**, for elections.
+
+### It answers two questions
+1. How much goes to **all** States together? Now **41%**.
+2. How is that divided **among** them? Assam gets **3.26%** of it.
+
+### The 16th Commission
+| | |
+|---|---|
+| Chairman | **Arvind Panagariya** |
+| Years | **2026-27 to 2030-31** |
+| States'' share | 41%, as before |
+
+```watchout
+**Cess** and **surcharge** are not shared with the States. The **GST Council** (Article 279A) fixes GST rates, not this share.
+```
+
+```remember
+Article **280**, every **5** years.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The share of the States in the central taxes is recommended by the'), stem_md = 'The share of the States in the central taxes is recommended by the
-', solution_md = '**Idea:** The President appoints a Finance Commission every five years under **Article 280** to divide the taxes between the Centre and the States, and then among the States. NITI Aayog only gives advice.
+', solution_md = '**Answer: (A) Finance Commission.**
 
-**Also remember:** The 16th Commission covers 2026-27 to 2030-31.
+### The idea
+In a large family with one rich son, a respected uncle comes from time to time and decides how much he sends home and how much each brother gets. In India this uncle is the **Finance Commission**.
+
+### This question, step by step
+1. The Centre collects income tax, company tax and a part of the GST.
+2. The States need a share of it.
+3. Under **Article 280** the President appoints a **Finance Commission** every five years to recommend the shares.
+
+So the answer is option **(A)**.
+
+### Why not the others
+- **(B) NITI Aayog**: gives ideas and advice. Its older form, the **Planning Commission**, did give money to States for plans. So many people choose it. Main trap.
+- **(C) Reserve Bank of India**: looks after money, banks and interest rates. It pays its profit to the Centre, not a share to the States.
+- **(D) Election Commission**: Article **324**, for elections.
+
+### It answers two questions
+1. How much goes to **all** States together? Now **41%**.
+2. How is that divided **among** them? Assam gets **3.26%** of it.
+
+### The 16th Commission
+| | |
+|---|---|
+| Chairman | **Arvind Panagariya** |
+| Years | **2026-27 to 2030-31** |
+| States'' share | 41%, as before |
+
+```watchout
+**Cess** and **surcharge** are not shared with the States. The **GST Council** (Article 279A) fixes GST rates, not this share.
+```
+
+```remember
+Article **280**, every **5** years.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -74023,15 +76511,71 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is', 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is
-', '**Idea:** Assam went up from 3.13% to **3.26%**. The figure 41% is something else: it is the part of the shared taxes that goes to **all** States together, and it did not change.
+', '**Answer: (D) 3.26%, more than before.**
 
-**Also remember:** Two questions: how much for all (41%), how much for Assam (3.26%).
+### The idea
+Two percentages live side by side here. One is for **all** States together, the other only for **Assam**. Check first which one is asked, then whether it went up or down.
+
+### This question, step by step
+1. All States together get **41%** of the shared central taxes.
+2. Out of this part, Assam had **3.13%** under the 15th Commission.
+3. Under the 16th it has **3.26%**.
+4. $3.26 > 3.13$, so it is **more** than before.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A) 3.26%, less than before**: the right number with the wrong direction. Read options to the end. This is the main trap.
+- **(B) 41%**: the share of **all** States. If Assam alone had 41%, nothing would be left for the others.
+- **(C) 1.26%**: a changed first digit.
+
+### What does it mean in rupees?
+Suppose the shared taxes are ₹100 lakh crore, only for the idea.
+
+$100 \times 41\% \times 3.26\% \approx 1.34$
+
+So Assam would get about ₹1.34 lakh crore. With the old share it would be about 1.28. The small step from 3.13 to 3.26 is worth thousands of crores.
+
+### Why should a State get more?
+The Commission looks at people, area, forest and above all at how **poor** the State is compared with the richest ones.
+
+```remember
+All States **41%** (same). Assam **3.13 → 3.26%** (up).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is'), stem_md = 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is
-', solution_md = '**Idea:** Assam went up from 3.13% to **3.26%**. The figure 41% is something else: it is the part of the shared taxes that goes to **all** States together, and it did not change.
+', solution_md = '**Answer: (D) 3.26%, more than before.**
 
-**Also remember:** Two questions: how much for all (41%), how much for Assam (3.26%).
+### The idea
+Two percentages live side by side here. One is for **all** States together, the other only for **Assam**. Check first which one is asked, then whether it went up or down.
+
+### This question, step by step
+1. All States together get **41%** of the shared central taxes.
+2. Out of this part, Assam had **3.13%** under the 15th Commission.
+3. Under the 16th it has **3.26%**.
+4. $3.26 > 3.13$, so it is **more** than before.
+
+So the answer is option **(D)**.
+
+### Why not the others
+- **(A) 3.26%, less than before**: the right number with the wrong direction. Read options to the end. This is the main trap.
+- **(B) 41%**: the share of **all** States. If Assam alone had 41%, nothing would be left for the others.
+- **(C) 1.26%**: a changed first digit.
+
+### What does it mean in rupees?
+Suppose the shared taxes are ₹100 lakh crore, only for the idea.
+
+$100 \times 41\% \times 3.26\% \approx 1.34$
+
+So Assam would get about ₹1.34 lakh crore. With the old share it would be about 1.28. The small step from 3.13 to 3.26 is worth thousands of crores.
+
+### Why should a State get more?
+The Commission looks at people, area, forest and above all at how **poor** the State is compared with the richest ones.
+
+```remember
+All States **41%** (same). Assam **3.13 → 3.26%** (up).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -74057,15 +76601,79 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?', 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?
-', '**Idea:** About 40 of every 100 rupees come as the share in central taxes and about 24 as grants, together **64**. Assam''s own taxes and other income give the other 36.
+', '**Answer: (C) 64%.**
 
-**Also remember:** 36 is the trap: it is the State''s **own** part.
+### The idea
+Think of a young man whose family still sends him two-thirds of his money. Assam''s budget looks like that. Two-thirds is about 66, and the nearest option is 64.
+
+### This question, step by step
+Out of every ₹100 of revenue receipts:
+
+| From the Centre | |
+|---|---|
+| share in central taxes | about 40 |
+| grants | about 24 |
+| **together** | **about 64** |
+
+So the answer is **64%**, option **(C)**.
+
+### Why not the others
+- **(B) 36%**: this is the State''s **own** part: $100 - 64 = 36$. A student who knows the numbers but reads too fast ticks this one. Main trap.
+- **(A) 16%**: too low. That would fit a rich State with large taxes of its own, not Assam.
+- **(D) 90%**: this figure belongs to another fact. In centrally sponsored **schemes** the Centre pays 90 and a north-eastern State pays 10.
+
+### The State''s own 36
+- own taxes: State GST, tax on petrol, excise on liquor
+- own other income: above all **royalty on crude oil**
+
+### Why is this a weak point?
+If the Centre is late with its money or changes a grant, Assam''s plans must wait. And about **63** of every 100 go to salaries, pensions and interest. So the State''s own income does not even cover these fixed costs.
+
+```watchout
+Loans are not in this 100. They are capital receipts.
+```
+
+```remember
+From the Centre **64**, own **36**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?'), stem_md = 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?
-', solution_md = '**Idea:** About 40 of every 100 rupees come as the share in central taxes and about 24 as grants, together **64**. Assam''s own taxes and other income give the other 36.
+', solution_md = '**Answer: (C) 64%.**
 
-**Also remember:** 36 is the trap: it is the State''s **own** part.
+### The idea
+Think of a young man whose family still sends him two-thirds of his money. Assam''s budget looks like that. Two-thirds is about 66, and the nearest option is 64.
+
+### This question, step by step
+Out of every ₹100 of revenue receipts:
+
+| From the Centre | |
+|---|---|
+| share in central taxes | about 40 |
+| grants | about 24 |
+| **together** | **about 64** |
+
+So the answer is **64%**, option **(C)**.
+
+### Why not the others
+- **(B) 36%**: this is the State''s **own** part: $100 - 64 = 36$. A student who knows the numbers but reads too fast ticks this one. Main trap.
+- **(A) 16%**: too low. That would fit a rich State with large taxes of its own, not Assam.
+- **(D) 90%**: this figure belongs to another fact. In centrally sponsored **schemes** the Centre pays 90 and a north-eastern State pays 10.
+
+### The State''s own 36
+- own taxes: State GST, tax on petrol, excise on liquor
+- own other income: above all **royalty on crude oil**
+
+### Why is this a weak point?
+If the Centre is late with its money or changes a grant, Assam''s plans must wait. And about **63** of every 100 go to salaries, pensions and interest. So the State''s own income does not even cover these fixed costs.
+
+```watchout
+Loans are not in this 100. They are capital receipts.
+```
+
+```remember
+From the Centre **64**, own **36**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -74091,15 +76699,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a budget paper, "RE" next to a figure means', 'In a budget paper, "RE" next to a figure means
-', '**Idea:** BE is the plan made at the start of the year. RE is the corrected guess made while the year is going on. The actual figure comes later, when the accounts are closed.
+', '**Answer: (C) revised estimate.**
 
-**Also remember:** For 2025-26 Assam''s fiscal deficit was 3.7% in BE and 6.7% in RE.
+### The idea
+The same year appears in three budgets, each time with better knowledge. First a plan, then a correction, then the truth.
+
+### This question, step by step
+1. Before the year starts the government makes a plan: **BE**, budget estimate.
+2. During the year it sees what really happens and corrects the plan: **RE**, **revised estimate**.
+3. When the accounts are closed, there is the **Actual**.
+
+So RE means **revised estimate**, option **(C)**.
+
+### Why not the others
+- **(D) Reserve estimate**: sounds almost the same, but no such word is used in a budget. Main trap.
+- **(A) Real expenditure**: the money really spent is called *Actual*.
+- **(B) Revenue earned**: income is written as *receipts*.
+
+### An example you can feel
+You plan ₹20,000 for a trip (BE). On the third day the hotel is dearer, and you now think it will be ₹27,000 (RE). At home you add up the bills: ₹26,400 (Actual).
+
+### Assam, fiscal deficit of 2025-26
+| | % of GSDP |
+|---|---|
+| **BE** | 3.7 |
+| **RE** | **6.7** |
+
+The gap is large. So a good plan on paper does not yet mean a good result.
+
+### Use in the exam
+If a question gives a budget figure, look for these two letters first. Two books can give different numbers for the same year and both be right.
+
+```remember
+**BE** = plan, **RE** = corrected guess, **Actual** = result.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a budget paper, "RE" next to a figure means'), stem_md = 'In a budget paper, "RE" next to a figure means
-', solution_md = '**Idea:** BE is the plan made at the start of the year. RE is the corrected guess made while the year is going on. The actual figure comes later, when the accounts are closed.
+', solution_md = '**Answer: (C) revised estimate.**
 
-**Also remember:** For 2025-26 Assam''s fiscal deficit was 3.7% in BE and 6.7% in RE.
+### The idea
+The same year appears in three budgets, each time with better knowledge. First a plan, then a correction, then the truth.
+
+### This question, step by step
+1. Before the year starts the government makes a plan: **BE**, budget estimate.
+2. During the year it sees what really happens and corrects the plan: **RE**, **revised estimate**.
+3. When the accounts are closed, there is the **Actual**.
+
+So RE means **revised estimate**, option **(C)**.
+
+### Why not the others
+- **(D) Reserve estimate**: sounds almost the same, but no such word is used in a budget. Main trap.
+- **(A) Real expenditure**: the money really spent is called *Actual*.
+- **(B) Revenue earned**: income is written as *receipts*.
+
+### An example you can feel
+You plan ₹20,000 for a trip (BE). On the third day the hotel is dearer, and you now think it will be ₹27,000 (RE). At home you add up the bills: ₹26,400 (Actual).
+
+### Assam, fiscal deficit of 2025-26
+| | % of GSDP |
+|---|---|
+| **BE** | 3.7 |
+| **RE** | **6.7** |
+
+The gap is large. So a good plan on paper does not yet mean a good result.
+
+### Use in the exam
+If a question gives a budget figure, look for these two letters first. Two books can give different numbers for the same year and both be right.
+
+```remember
+**BE** = plan, **RE** = corrected guess, **Actual** = result.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -74125,15 +76795,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Salaries, pensions and interest together are called', 'Salaries, pensions and interest together are called
-', '**Idea:** They must be paid before anything else, like an EMI. In Assam''s Budget for 2026-27 they take about **63%** of the revenue receipts, so little is free for new work.
+', '**Answer: (D) committed expenditure.**
 
-**Also remember:** Capital outlay is money for roads, buildings and other assets.
+### The idea
+You get your salary, and on the same day the EMI, the rent and the school fee go out. You can''t say "not this month". For a government these are salaries, pensions and interest. The money is already **committed**, that is, promised.
+
+### This question, step by step
+1. Salaries: the people already work for the State.
+2. Pensions: a right of those who have retired.
+3. Interest: the loan was taken long ago.
+4. None can be stopped, so together they are **committed expenditure**.
+
+The answer is option **(D)**.
+
+### Why not the others
+- **(A) Capital outlay**: money for roads, bridges and buildings. It is the part that suffers when the committed part grows. Opposite side of the budget.
+- **(B) Grants-in-aid**: money **given** to somebody, for example by the Centre to the State. Main trap, because salaries of some aided schools are paid this way.
+- **(C) Plan holiday**: a term from history. The years **1966 to 1969** had no Five-Year Plan.
+
+### Assam in 2026-27
+Out of every ₹100 of regular income:
+
+| | |
+|---|---|
+| committed | **63** |
+| free for everything else | **37** |
+
+$100 - 63 = 37$. From these 37 must come medicines, books, Orunodoi, repairs and new ideas.
+
+### Why it matters
+A State with a high figure has little room in a bad year. The only ways out are more income of its own, or slower growth of these costs.
+
+```remember
+Salary + pension + interest = **committed**, the State''s EMI.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Salaries, pensions and interest together are called'), stem_md = 'Salaries, pensions and interest together are called
-', solution_md = '**Idea:** They must be paid before anything else, like an EMI. In Assam''s Budget for 2026-27 they take about **63%** of the revenue receipts, so little is free for new work.
+', solution_md = '**Answer: (D) committed expenditure.**
 
-**Also remember:** Capital outlay is money for roads, buildings and other assets.
+### The idea
+You get your salary, and on the same day the EMI, the rent and the school fee go out. You can''t say "not this month". For a government these are salaries, pensions and interest. The money is already **committed**, that is, promised.
+
+### This question, step by step
+1. Salaries: the people already work for the State.
+2. Pensions: a right of those who have retired.
+3. Interest: the loan was taken long ago.
+4. None can be stopped, so together they are **committed expenditure**.
+
+The answer is option **(D)**.
+
+### Why not the others
+- **(A) Capital outlay**: money for roads, bridges and buildings. It is the part that suffers when the committed part grows. Opposite side of the budget.
+- **(B) Grants-in-aid**: money **given** to somebody, for example by the Centre to the State. Main trap, because salaries of some aided schools are paid this way.
+- **(C) Plan holiday**: a term from history. The years **1966 to 1969** had no Five-Year Plan.
+
+### Assam in 2026-27
+Out of every ₹100 of regular income:
+
+| | |
+|---|---|
+| committed | **63** |
+| free for everything else | **37** |
+
+$100 - 63 = 37$. From these 37 must come medicines, books, Orunodoi, repairs and new ideas.
+
+### Why it matters
+A State with a high figure has little room in a bad year. The only ways out are more income of its own, or slower growth of these costs.
+
+```remember
+Salary + pension + interest = **committed**, the State''s EMI.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -74159,15 +76891,77 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Royalty on crude oil is, for the State of Assam,', 'Royalty on crude oil is, for the State of Assam,
-', '**Idea:** It is not a tax. It is a price paid for taking oil out of Assam''s ground, like rent for a shop. So it is the State''s own income of the non-tax kind.
+', '**Answer: (D) own non-tax revenue.**
 
-**Also remember:** State GST and excise on liquor are own **tax** revenue.
+### The idea
+Put two questions one after the other. Is it the State''s **own** income or from the Centre? And is it a **tax**, or a price for something?
+
+### This question, step by step
+1. The oil lies under Assam''s ground. The company takes it out and pays the **State** for it. So it is *own* income.
+2. A tax is paid without getting anything directly in return. Here the company gets **oil**. So it is a price, not a tax.
+3. Own + not a tax = **own non-tax revenue**.
+
+The answer is option **(D)**.
+
+### Why not the others
+- **(B) Own tax revenue**: the first half is right, the second wrong. We hear *royalty* and think of a tax. Main trap.
+- **(C) A grant from the Centre**: a grant is a gift for a purpose. Royalty is a right of the State.
+- **(A) A loan**: a loan must be returned. Royalty stays with the State.
+
+### The four pockets of revenue
+| Pocket | Example |
+|---|---|
+| own tax | State GST, excise on liquor, stamp duty |
+| **own non-tax** | **oil royalty**, forest fees, fines |
+| share in central taxes | income tax share |
+| grants | for a named scheme |
+
+### In a family
+Salary is like own tax. **Rent from your shop** is like royalty: somebody uses what is yours, and pays.
+
+### Its weak side
+Royalty goes with the oil price and with the amount produced. When the world price falls, Assam''s budget feels it at once.
+
+```remember
+Royalty = **rent for oil**: own, and not a tax.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Royalty on crude oil is, for the State of Assam,'), stem_md = 'Royalty on crude oil is, for the State of Assam,
-', solution_md = '**Idea:** It is not a tax. It is a price paid for taking oil out of Assam''s ground, like rent for a shop. So it is the State''s own income of the non-tax kind.
+', solution_md = '**Answer: (D) own non-tax revenue.**
 
-**Also remember:** State GST and excise on liquor are own **tax** revenue.
+### The idea
+Put two questions one after the other. Is it the State''s **own** income or from the Centre? And is it a **tax**, or a price for something?
+
+### This question, step by step
+1. The oil lies under Assam''s ground. The company takes it out and pays the **State** for it. So it is *own* income.
+2. A tax is paid without getting anything directly in return. Here the company gets **oil**. So it is a price, not a tax.
+3. Own + not a tax = **own non-tax revenue**.
+
+The answer is option **(D)**.
+
+### Why not the others
+- **(B) Own tax revenue**: the first half is right, the second wrong. We hear *royalty* and think of a tax. Main trap.
+- **(C) A grant from the Centre**: a grant is a gift for a purpose. Royalty is a right of the State.
+- **(A) A loan**: a loan must be returned. Royalty stays with the State.
+
+### The four pockets of revenue
+| Pocket | Example |
+|---|---|
+| own tax | State GST, excise on liquor, stamp duty |
+| **own non-tax** | **oil royalty**, forest fees, fines |
+| share in central taxes | income tax share |
+| grants | for a named scheme |
+
+### In a family
+Salary is like own tax. **Rent from your shop** is like royalty: somebody uses what is yours, and pays.
+
+### Its weak side
+Royalty goes with the oil price and with the amount produced. When the world price falls, Assam''s budget feels it at once.
+
+```remember
+Royalty = **rent for oil**: own, and not a tax.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
