@@ -50235,86 +50235,6 @@ $I = \dfrac{20}{5+5} = 2$ A. Option **(D)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-max-power';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-12';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '12')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A source $Vs(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a pure resistive load connected to this source has to extract the...', 'A source $V_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a pure resistive load connected to this source has to extract the maximum power out of the source, its value in $\Omega$ should be
-', '**Answer: (C) 5.**
-
-### The idea
-Usually we may choose the full load $R + jX$. Then we cancel the source''s $j3$ with $-j3$, and take $R = 4$. But here the load is **only a resistor**. It cannot cancel anything. The $j3$ stays in the circuit and also holds back the current. So the resistor must match the **size** of the whole source impedance.
-
-```formula
-Load free to choose: $Z_L = Z_s^*$. Load a pure resistor: $\;R_L = |Z_s| = \sqrt{R_s^2 + X_s^2}$
-```
-
-### This question, step by step
-$R_L = \sqrt{4^2 + 3^2} = 5\ \Omega$. Option **(C)**.
-
-**Proof by numbers** (take $V = 10$): $P = \dfrac{100R}{(4+R)^2+9}$.
-- $R = 4$: $400/73 = 5.48$ W
-- $R = 5$: $500/90 = 5.56$ W ← highest
-- $R = 7$: $700/130 = 5.38$ W
-
-### Why not the others
-- **(B) 4** is the trap. It is right only when the load may also have $-j3$.
-- **(A) 3** takes only the reactance. **(D) 7** adds $4+3$, but R and X add at a right angle.
-
-```remember
-Pure resistor load: match the **magnitude**. Full freedom: match the **conjugate**.
-```
-
-**Asked before (APSC):** Forest 2025 Q12.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-12', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A source $Vs(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a pure resistive load connected to this source has to extract the...'), stem_md = 'A source $V_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a pure resistive load connected to this source has to extract the maximum power out of the source, its value in $\Omega$ should be
-', solution_md = '**Answer: (C) 5.**
-
-### The idea
-Usually we may choose the full load $R + jX$. Then we cancel the source''s $j3$ with $-j3$, and take $R = 4$. But here the load is **only a resistor**. It cannot cancel anything. The $j3$ stays in the circuit and also holds back the current. So the resistor must match the **size** of the whole source impedance.
-
-```formula
-Load free to choose: $Z_L = Z_s^*$. Load a pure resistor: $\;R_L = |Z_s| = \sqrt{R_s^2 + X_s^2}$
-```
-
-### This question, step by step
-$R_L = \sqrt{4^2 + 3^2} = 5\ \Omega$. Option **(C)**.
-
-**Proof by numbers** (take $V = 10$): $P = \dfrac{100R}{(4+R)^2+9}$.
-- $R = 4$: $400/73 = 5.48$ W
-- $R = 5$: $500/90 = 5.56$ W ← highest
-- $R = 7$: $700/130 = 5.38$ W
-
-### Why not the others
-- **(B) 4** is the trap. It is right only when the load may also have $-j3$.
-- **(A) 3** takes only the reactance. **(D) 7** adds $4+3$, but R and X add at a right angle.
-
-```remember
-Pure resistor load: match the **magnitude**. Full freedom: match the **conjugate**.
-```
-
-**Asked before (APSC):** Forest 2025 Q12.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
-  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-thevenin-norton';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-33';
   IF qid IS NULL THEN
@@ -50652,7 +50572,7 @@ $R = 0$ shorts the 6 Ω. The load gets the full 10 V: 33 W. Option **(A)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2013', '7')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '7'), ('FOREST-2025', '12')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -50691,6 +50611,8 @@ The 3-4-5 triangle: no calculator needed.
 ```remember
 Load free: $4 - j3$. Load only a resistor: $|4 + j3| = 5$. Underline the words "purely resistive".
 ```
+
+**Asked before (APSC):** Forest 2025 Q12.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A source $vs(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the...'), stem_md = 'A source $v_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a purely resistive load connected to this source has to extract the maximum power out of the source, its value in Ω should be
@@ -50726,10 +50648,13 @@ The 3-4-5 triangle: no calculator needed.
 ```remember
 Load free: $4 - j3$. Load only a resistor: $|4 + j3| = 5$. Underline the words "purely resistive".
 ```
+
+**Asked before (APSC):** Forest 2025 Q12.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '12', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7', '12');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

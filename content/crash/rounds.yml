@@ -52,8 +52,8 @@
     - gate-2018-23
     - gate-2026-24
     - aegcl-2023-44
-    - aegcl-2023-9
-    - forest-2025-64
+    - eiped-2024-89
+    - gate1996-q1.3
     - apdcl-2023-98
     - gate-2017-s2-11
     - apdcl-2023-69
@@ -838,7 +838,7 @@
     - gate2002-q1.16
     - gate2006-q16
     - gate1993-q6.11
-    - gate2006-q8
+    - aephe-2024-72
     - gate2006-q12
     - gate1996-q1.29
     - gate2003-q12
@@ -1333,7 +1333,7 @@
     - gate2000-q2.24
     - forest-2025-65
     - eiped-2024-100
-    - forest-2025-64
+    - gate1996-q1.3
     - gate-2018-25
     - apgcl-2023-56
     - aegcl-2023-49
@@ -1386,7 +1386,7 @@
     - gate-2012-18
     - aegcl-2023-68
     - aegcl-2023-70
-    - jmapgcl-2023-75
+    - forest-2025-82
     - aegcl-2023-63
     - gate2001-q1.22
     - gate-2011-11
@@ -1394,7 +1394,7 @@
     title: "8085: past questions to revise"
     description: Registers, clock, instructions, flags and interrupts.
     questions:
-    - forest-2025-94
+    - gate-1997-1-12
     - forest-2025-96
     - jephe-2025-96
     - jephe-2025-99
@@ -1402,7 +1402,7 @@
     - forest-2025-95
     - forest-2025-97
     - gate-2009-25
-    - forest-2025-99
+    - gate-2000-1-4
   - code: crash-week-protection
     title: "Protection: past questions to revise"
     description: Relay settings, distance and differential relays, transformer and generator protection.

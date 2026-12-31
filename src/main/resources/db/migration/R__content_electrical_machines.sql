@@ -40888,7 +40888,7 @@ Whole rings → ac. Split ring → dc. With many coils and many segments the dc 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '72')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '72'), ('GATE-2006', '8')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -40919,6 +40919,8 @@ Both are in **series** with the armature. The troubles grow with armature curren
 ```remember
 Pole **face** → compensating winding → armature reaction. **Between** the poles → interpole → commutation. Interpoles also cancel armature reaction, but only in their own narrow zone.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q72. The same question came in GATE 2006.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a DC machine, which of the following statements is true?'), stem_md = 'In a DC machine, which of the following statements is true?
@@ -40946,10 +40948,13 @@ Both are in **series** with the armature. The troubles grow with armature curren
 ```remember
 Pole **face** → compensating winding → armature reaction. **Between** the poles → interpole → commutation. Interpoles also cancel armature reaction, but only in their own narrow zone.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q72. The same question came in GATE 2006.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '8', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72', '8');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Compensating winding is used for neutralizing armature reaction while inter-pole winding is used for producing residual flux.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Compensating winding is used for neutralizing armature reaction while inter-pole winding is used for improving commutation.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -42811,7 +42816,7 @@ As the shunt current is small, both behave nearly the same.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '89')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '89'), ('AEGCL-2023', '9')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -42847,7 +42852,7 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
 **Subtract first**, then divide. ÷ 0.5 = × 2. Large current at the start because $E_b = 0$.
 ```
 
-**Asked before (APSC):** Electrical Inspector 2024 Q89.
+**Asked before (APSC):** AEGCL 2023 Q9, Electrical Inspector 2024 Q89.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-89', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current drawn by a 220 V DC motor of armature resistance 0.5 Ω and back e.m.f. 200 V is'), stem_md = 'The current drawn by a 220 V DC motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
@@ -42880,11 +42885,12 @@ Input: 220 × 40 = 8800 W. Heat in the armature: 40² × 0.5 = 800 W. Turned int
 **Subtract first**, then divide. ÷ 0.5 = × 2. Large current at the start because $E_b = 0$.
 ```
 
-**Asked before (APSC):** Electrical Inspector 2024 Q89.
+**Asked before (APSC):** AEGCL 2023 Q9, Electrical Inspector 2024 Q89.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '9', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89', '9');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '44 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -43771,78 +43777,6 @@ Total per pole $= \dfrac{ZI_c}{2P}$ = demagnetizing + cross. **Electrical degree
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor';
-  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-9';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '9')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is', 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
-', '**Answer: (A) 40 A.**
-
-### The idea
-A turning motor is also a generator. It makes a voltage **against** the supply, the back emf. So the supply does not push with 220 V. Only the difference is left to push current through the armature.
-
-```formula
-$$I_a = \frac{V-E_b}{R_a}$$
-```
-
-### This question, step by step
-$\dfrac{220-200}{0.5} = \dfrac{20}{0.5} = 40$ A. Option **(A)**.
-
-### Why not the others
-- **(D) 440 A** is $\dfrac{220}{0.5}$: no back emf. This is the current when the motor stands still. The great trap, and the reason for the **starter**.
-- **(C) 400 A** is $\dfrac{200}{0.5}$.
-- **(B) 44 A** is $\dfrac{220}{5}$, a slip of the point.
-
-```remember
-Motor: $V = E_b+I_aR_a$. Generator: $E = V+I_aR_a$. Useful power $= E_bI_a = 8$ kW, armature loss $I_a^2R_a = 0.8$ kW.
-```
-
-**Asked before (APSC):** AEGCL 2023 Q9. JM AEGCL 2023 Q34 is the same with 250 V, 225 V and 2 Ω: 12.5 A.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-9', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is'), stem_md = 'The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
-', solution_md = '**Answer: (A) 40 A.**
-
-### The idea
-A turning motor is also a generator. It makes a voltage **against** the supply, the back emf. So the supply does not push with 220 V. Only the difference is left to push current through the armature.
-
-```formula
-$$I_a = \frac{V-E_b}{R_a}$$
-```
-
-### This question, step by step
-$\dfrac{220-200}{0.5} = \dfrac{20}{0.5} = 40$ A. Option **(A)**.
-
-### Why not the others
-- **(D) 440 A** is $\dfrac{220}{0.5}$: no back emf. This is the current when the motor stands still. The great trap, and the reason for the **starter**.
-- **(C) 400 A** is $\dfrac{200}{0.5}$.
-- **(B) 44 A** is $\dfrac{220}{5}$, a slip of the point.
-
-```remember
-Motor: $V = E_b+I_aR_a$. Generator: $E = V+I_aR_a$. Useful power $= E_bI_a = 8$ kW, armature loss $I_a^2R_a = 0.8$ kW.
-```
-
-**Asked before (APSC):** AEGCL 2023 Q9. JM AEGCL 2023 Q34 is the same with 250 V, 225 V and 2 Ω: 12.5 A.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '9', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '40 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '44 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '400 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '440 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-motor');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-12';
@@ -46098,139 +46032,6 @@ Iron: sine voltage → sine **flux** → **peaky current**. The other way: sine 
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-no-load');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-efficiency';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-28';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '28'), ('UTO-2025', '24')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...', 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', '**Answer: (B) 70.7%.**
-
-### The idea
-A transformer has two losses:
-- **Iron loss $P_i$** (in the core): it depends on the voltage, so it is the **same at every load**, even at no load.
-- **Copper loss** (in the windings): it depends on the square of the current. At a fraction $x$ of full load it is $x^2P_{cu}$, where $P_{cu}$ is the full-load copper loss.
-
-At light load, the fixed iron loss is a big share of the small output, so the efficiency is poor. At heavy load, the copper loss grows fast. Somewhere in between, the efficiency is the best.
-
-### Where the condition comes from
-Loss for each unit of output is
-
-$$\frac{P_i + x^2P_{cu}}{x} = \frac{P_i}{x} + xP_{cu}$$
-
-The first part **falls** as the load rises and the second part **grows**. Their product, $P_i \times P_{cu}$, does not depend on $x$. When two quantities have a fixed product, their sum is smallest when they are **equal**. So
-
-$$\frac{P_i}{x} = xP_{cu} \quad\Rightarrow\quad x^2P_{cu} = P_i$$
-
-```formula
-Maximum efficiency: **copper loss = iron loss**
-$$x = \sqrt{\frac{P_i}{P_{cu}}}$$
-```
-
-![The two losses cross at 70.7 percent of full load, and there the efficiency is highest](fig:sol-forest-2025-28)
-
-### This question, step by step
-1. $P_i = 300$ W, $P_{cu} = 600$ W.
-2. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5} = 0.707$.
-3. So 70.7% of full load. Option **(B)**.
-
-**Check:** copper loss at this load $= 0.5 \times 600 = 300$ W, equal to the iron loss ✓
-
-The rating, 500 kVA, is not needed for the *percentage*. If the question asked for the kVA, it would be $0.707 \times 500 = 353.5$ kVA.
-
-### Why not the others
-- **(C) 141.1%** is $\sqrt{600/300}$: the ratio upside down.
-- **(A) 50%** is $300/600$ without the square root.
-- **(D) 200%** is $600/300$, with both mistakes.
-
-```remember
-$x = \sqrt{\text{iron}/\text{copper}}$. Iron on top. If the copper loss at full load is bigger than the iron loss, the best point is **below** full load.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-28', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...'), stem_md = 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', solution_md = '**Answer: (B) 70.7%.**
-
-### The idea
-A transformer has two losses:
-- **Iron loss $P_i$** (in the core): it depends on the voltage, so it is the **same at every load**, even at no load.
-- **Copper loss** (in the windings): it depends on the square of the current. At a fraction $x$ of full load it is $x^2P_{cu}$, where $P_{cu}$ is the full-load copper loss.
-
-At light load, the fixed iron loss is a big share of the small output, so the efficiency is poor. At heavy load, the copper loss grows fast. Somewhere in between, the efficiency is the best.
-
-### Where the condition comes from
-Loss for each unit of output is
-
-$$\frac{P_i + x^2P_{cu}}{x} = \frac{P_i}{x} + xP_{cu}$$
-
-The first part **falls** as the load rises and the second part **grows**. Their product, $P_i \times P_{cu}$, does not depend on $x$. When two quantities have a fixed product, their sum is smallest when they are **equal**. So
-
-$$\frac{P_i}{x} = xP_{cu} \quad\Rightarrow\quad x^2P_{cu} = P_i$$
-
-```formula
-Maximum efficiency: **copper loss = iron loss**
-$$x = \sqrt{\frac{P_i}{P_{cu}}}$$
-```
-
-![The two losses cross at 70.7 percent of full load, and there the efficiency is highest](fig:sol-forest-2025-28)
-
-### This question, step by step
-1. $P_i = 300$ W, $P_{cu} = 600$ W.
-2. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5} = 0.707$.
-3. So 70.7% of full load. Option **(B)**.
-
-**Check:** copper loss at this load $= 0.5 \times 600 = 300$ W, equal to the iron loss ✓
-
-The rating, 500 kVA, is not needed for the *percentage*. If the question asked for the kVA, it would be $0.707 \times 500 = 353.5$ kVA.
-
-### Why not the others
-- **(C) 141.1%** is $\sqrt{600/300}$: the ratio upside down.
-- **(A) 50%** is $300/600$ without the square root.
-- **(D) 200%** is $600/300$, with both mistakes.
-
-```remember
-$x = \sqrt{\text{iron}/\text{copper}}$. Iron on top. If the copper loss at full load is bigger than the iron loss, the best point is **below** full load.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '24', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28', '24');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50.0%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70.7%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '141.1%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200.0%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-28', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 220">
-<line x1="50.0" y1="175.0" x2="360.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="362.0,175.0 356.0,172.0 356.0,178.0" fill="currentColor"/>
-<line x1="50.0" y1="175.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
-<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">loss (W)</text>
-<polyline points="50.0,175.0 52.4,175.0 54.8,175.0 57.2,174.9 59.6,174.8 62.0,174.8 64.4,174.7 66.8,174.5 69.2,174.4 71.6,174.2 74.0,174.0 76.4,173.8 78.8,173.6 81.2,173.4 83.6,173.1 86.0,172.8 88.4,172.5 90.8,172.2 93.2,171.9 95.6,171.5 98.0,171.1 100.4,170.7 102.8,170.3 105.2,169.9 107.6,169.4 110.0,169.0 112.4,168.5 114.8,168.0 117.2,167.4 119.6,166.9 122.0,166.3 124.4,165.7 126.8,165.1 129.2,164.5 131.6,163.8 134.0,163.2 136.4,162.5 138.8,161.8 141.2,161.0 143.6,160.3 146.0,159.5 148.4,158.8 150.8,157.9 153.2,157.1 155.6,156.3 158.0,155.4 160.4,154.5 162.8,153.6 165.2,152.7 167.6,151.8 170.0,150.8 172.4,149.9 174.8,148.9 177.2,147.8 179.6,146.8 182.0,145.8 184.4,144.7 186.8,143.6 189.2,142.5 191.6,141.4 194.0,140.2 196.4,139.0 198.8,137.8 201.2,136.6 203.6,135.4 206.0,134.2 208.4,132.9 210.8,131.6 213.2,130.3 215.6,129.0 218.0,127.6 220.4,126.3 222.8,124.9 225.2,123.5 227.6,122.1 230.0,120.6 232.4,119.2 234.8,117.7 237.2,116.2 239.6,114.7 242.0,113.1 244.4,111.6 246.8,110.0 249.2,108.4 251.6,106.8 254.0,105.2 256.4,103.5 258.8,101.8 261.2,100.1 263.6,98.4 266.0,96.7 268.4,95.0 270.8,93.2 273.2,91.4 275.6,89.6 278.0,87.8 280.4,85.9 282.8,84.0 285.2,82.2 287.6,80.3 290.0,78.3 292.4,76.4 294.8,74.4 297.2,72.4 299.6,70.4 302.0,68.4 304.4,66.4 306.8,64.3 309.2,62.2 311.6,60.2 314.0,58.0 316.4,55.9 318.8,53.7 321.2,51.6 323.6,49.4 326.0,47.2 328.4,44.9 330.8,42.7 333.2,40.4 335.6,38.1 338.0,35.8" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
-<text x="342.0" y="36.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">copper 600x²</text>
-<line x1="50.0" y1="126.7" x2="338.0" y2="126.7" stroke="#2f6bff" stroke-width="2.4"/>
-<text x="342.0" y="126.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">iron 300</text>
-<line x1="219.7" y1="126.7" x2="219.7" y2="175.0" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="4 3"/>
-<circle cx="219.7" cy="126.7" r="5" fill="#1f9d55"/>
-<text x="213.2" y="105.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">equal: best efficiency</text>
-<line x1="219.7" y1="172.0" x2="219.7" y2="178.0" stroke="#1f9d55" stroke-width="1.2"/><text x="219.7" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.707</text>
-<line x1="290.0" y1="172.0" x2="290.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.0</text>
-<text x="44.0" y="126.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">300</text>
-<text x="44.0" y="78.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">600</text>
-<text x="200.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = load as a fraction of full load</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em3-tests';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-31';
@@ -50959,131 +50760,6 @@ s = 1 standing, 0 to 1 **motor**, below 0 **generator**, 1 to 2 **brake**. Faste
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-slip-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-rotating-field';
-  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-27';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '27')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$....', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
-', '**Answer: (C) $A$-$C$-$B$.**
-
-### The idea
-The three windings of the stator are placed 120° apart around the machine. The three currents reach their peaks **one after another**, a third of a cycle apart. When phase A is at its peak, the field points along winding A. A moment later B is at its peak, so the field points along winding B, then C, then A again. So the field **walks round the machine in the order in which the phases peak**. The rotor follows the field.
-
-So the direction of rotation is decided by the **phase sequence** and by nothing else.
-
-### Which sequences are the same?
-Write the letters on a circle and read them again and again:
-- $A$-$B$-$C$: A B C A B C A B C ...
-- $B$-$C$-$A$: B C A B C A ... This is the same endless row, we only started reading at B.
-- $C$-$A$-$B$: C A B C A B ... The same row again, started at C.
-
-So these three are **one** sequence. Now the other way:
-- $A$-$C$-$B$: A C B A C B ... Here C comes after A, not B. This is the reverse order.
-
-![Going round the circle one way gives ABC, BCA and CAB. Going the other way gives ACB, CBA and BAC.](fig:sol-uto-2025-27)
-
-### This question, step by step
-1. $A$-$B$-$C$ gives clockwise rotation.
-2. We need the reverse sequence for counterclockwise.
-3. Among the options only $A$-$C$-$B$ is reversed. Option **(C)**.
-
-### How it is done in practice
-Swap **any two** of the three supply wires. Swapping B and C turns $A$-$B$-$C$ into $A$-$C$-$B$. If you shift all three wires by one place, nothing changes, because $B$-$C$-$A$ is the same sequence. (Swapping two wires while the motor runs is also a way to brake it, called **plugging**.)
-
-### Why not the others
-- **(A), (B)** look different but are the same cyclic order, so the motor still turns clockwise.
-- **(D)** is the original sequence.
-
-```remember
-Swap two wires: reversed. Move all three: no change.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-27', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$....'), stem_md = 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
-', solution_md = '**Answer: (C) $A$-$C$-$B$.**
-
-### The idea
-The three windings of the stator are placed 120° apart around the machine. The three currents reach their peaks **one after another**, a third of a cycle apart. When phase A is at its peak, the field points along winding A. A moment later B is at its peak, so the field points along winding B, then C, then A again. So the field **walks round the machine in the order in which the phases peak**. The rotor follows the field.
-
-So the direction of rotation is decided by the **phase sequence** and by nothing else.
-
-### Which sequences are the same?
-Write the letters on a circle and read them again and again:
-- $A$-$B$-$C$: A B C A B C A B C ...
-- $B$-$C$-$A$: B C A B C A ... This is the same endless row, we only started reading at B.
-- $C$-$A$-$B$: C A B C A B ... The same row again, started at C.
-
-So these three are **one** sequence. Now the other way:
-- $A$-$C$-$B$: A C B A C B ... Here C comes after A, not B. This is the reverse order.
-
-![Going round the circle one way gives ABC, BCA and CAB. Going the other way gives ACB, CBA and BAC.](fig:sol-uto-2025-27)
-
-### This question, step by step
-1. $A$-$B$-$C$ gives clockwise rotation.
-2. We need the reverse sequence for counterclockwise.
-3. Among the options only $A$-$C$-$B$ is reversed. Option **(C)**.
-
-### How it is done in practice
-Swap **any two** of the three supply wires. Swapping B and C turns $A$-$B$-$C$ into $A$-$C$-$B$. If you shift all three wires by one place, nothing changes, because $B$-$C$-$A$ is the same sequence. (Swapping two wires while the motor runs is also a way to brake it, called **plugging**.)
-
-### Why not the others
-- **(A), (B)** look different but are the same cyclic order, so the motor still turns clockwise.
-- **(D)** is the original sequence.
-
-```remember
-Swap two wires: reversed. Move all three: no change.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$B$-$C$-$A$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$C$-$A$-$B$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$A$-$C$-$B$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$A$-$B$-$C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-27', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
-<text x="110.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">clockwise</text>
-<polyline points="129.5,51.1 132.2,52.5 134.9,53.9 137.4,55.6 139.8,57.4 142.1,59.3 144.3,61.4 146.3,63.6 148.2,66.0 150.0,68.4 151.6,71.0 153.0,73.7 154.2,76.4 155.3,79.2 156.2,82.1 157.0,85.0 157.5,88.0 157.8,91.0 158.0,94.0 158.0,97.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<line x1="158.0" y1="97.0" x2="158.4" y2="91.0" stroke="#2f6bff" stroke-width="2"/><polygon points="157.7,100.0 154.4,90.7 162.4,91.3" fill="#2f6bff"/>
-<polyline points="138.2,133.8 135.7,135.5 133.1,137.1 130.4,138.4 127.7,139.6 124.8,140.7 121.9,141.5 119.0,142.1 116.0,142.6 113.0,142.9 110.0,143.0 107.0,142.9 104.0,142.6 101.0,142.1 98.1,141.5 95.2,140.7 92.3,139.6 89.6,138.4 86.9,137.1 84.3,135.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<line x1="84.3" y1="135.5" x2="89.2" y2="138.9" stroke="#2f6bff" stroke-width="2"/><polygon points="81.8,133.8 91.5,135.5 87.0,142.2" fill="#2f6bff"/>
-<polyline points="62.3,100.0 62.0,97.0 62.0,94.0 62.2,91.0 62.5,88.0 63.0,85.0 63.8,82.1 64.7,79.2 65.8,76.4 67.0,73.7 68.4,71.0 70.0,68.4 71.8,66.0 73.7,63.6 75.7,61.4 77.9,59.3 80.2,57.4 82.6,55.6 85.1,53.9 87.8,52.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
-<line x1="87.8" y1="52.5" x2="82.4" y2="55.1" stroke="#2f6bff" stroke-width="2"/><polygon points="90.5,51.1 84.1,58.7 80.6,51.4" fill="#2f6bff"/>
-<circle cx="110.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="110.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
-<circle cx="151.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="151.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
-<circle cx="68.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="68.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
-<text x="110.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ABC = BCA = CAB</text>
-<text x="320.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">counterclockwise</text>
-<polyline points="367.7,100.0 368.0,97.0 368.0,94.0 367.8,91.0 367.5,88.0 367.0,85.0 366.2,82.1 365.3,79.2 364.2,76.4 363.0,73.7 361.6,71.0 360.0,68.4 358.2,66.0 356.3,63.6 354.3,61.4 352.1,59.3 349.8,57.4 347.4,55.6 344.9,53.9 342.2,52.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
-<line x1="342.2" y1="52.5" x2="347.6" y2="55.1" stroke="#e5484d" stroke-width="2"/><polygon points="339.5,51.1 349.4,51.4 345.9,58.7" fill="#e5484d"/>
-<polyline points="291.8,133.8 294.3,135.5 296.9,137.1 299.6,138.4 302.3,139.6 305.2,140.7 308.1,141.5 311.0,142.1 314.0,142.6 317.0,142.9 320.0,143.0 323.0,142.9 326.0,142.6 329.0,142.1 331.9,141.5 334.8,140.7 337.7,139.6 340.4,138.4 343.1,137.1 345.7,135.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
-<line x1="345.7" y1="135.5" x2="340.8" y2="138.9" stroke="#e5484d" stroke-width="2"/><polygon points="348.2,133.8 343.0,142.2 338.5,135.5" fill="#e5484d"/>
-<polyline points="300.5,51.1 297.8,52.5 295.1,53.9 292.6,55.6 290.2,57.4 287.9,59.3 285.7,61.4 283.7,63.6 281.8,66.0 280.0,68.4 278.4,71.0 277.0,73.7 275.8,76.4 274.7,79.2 273.8,82.1 273.0,85.0 272.5,88.0 272.2,91.0 272.0,94.0 272.0,97.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
-<line x1="272.0" y1="97.0" x2="271.6" y2="91.0" stroke="#e5484d" stroke-width="2"/><polygon points="272.3,100.0 267.6,91.3 275.6,90.7" fill="#e5484d"/>
-<circle cx="320.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="320.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
-<circle cx="361.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="361.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
-<circle cx="278.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
-<text x="278.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
-<text x="320.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ACB = CBA = BAC</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em6-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-59';
   IF qid IS NULL THEN
@@ -54190,7 +53866,7 @@ A transformer changes the current too: $x^2$ and $x^2$. A series coil or resisto
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2004', '9')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2004', '9'), ('UTO-2025', '27')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -54255,7 +53931,8 @@ Only two orders exist: **ABC = BCA = CAB** and **ACB = CBA = BAC**. Two wires ex
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '27', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9', '27');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'B-C-A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'C-A-B', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -55725,68 +55402,6 @@ Option **(A)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em9-v-curves';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-49';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '49')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In a synchronous motor, with field under-excited, the power factor will be', 'In a synchronous motor, with field under-excited, the power factor will be
-', '**Answer: (B) lagging.**
-
-### The idea
-A weak field gives too little flux. The motor gets the rest from the mains, as an induction motor does. This is magnetising current, and it comes 90° late. So the whole current is late: **lagging**.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) leading**: that is the **over**-excited motor. The great trap.
-- **(C) unity**: just the right field.
-
-```remember
-**V-curve:** armature current against field current. Left arm: under-excited, lagging. Bottom: power factor 1, least current. Right arm: over-excited, leading. (Said of the **motor**. For a generator under-excited means leading.)
-```
-
-**Asked before (APSC):** JM AEGCL 2023 Q49. Q47 of the same paper asks the same as reactive power.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-49', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a synchronous motor, with field under-excited, the power factor will be'), stem_md = 'In a synchronous motor, with field under-excited, the power factor will be
-', solution_md = '**Answer: (B) lagging.**
-
-### The idea
-A weak field gives too little flux. The motor gets the rest from the mains, as an induction motor does. This is magnetising current, and it comes 90° late. So the whole current is late: **lagging**.
-
-### This question
-Option **(B)**.
-
-### Why not the others
-- **(A) leading**: that is the **over**-excited motor. The great trap.
-- **(C) unity**: just the right field.
-
-```remember
-**V-curve:** armature current against field current. Left arm: under-excited, lagging. Bottom: power factor 1, least current. Right arm: over-excited, leading. (Said of the **motor**. For a generator under-excited means leading.)
-```
-
-**Asked before (APSC):** JM AEGCL 2023 Q49. Q47 of the same paper asks the same as reactive power.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'leading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'lagging', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
-  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em9-power-angle';
   SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-55';
   IF qid IS NULL THEN
@@ -56477,7 +56092,7 @@ Start: field **shorted**. Near speed: **dc on**. It is the same as with a CT: ma
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '75')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '75'), ('JMAEGCL-2023', '49')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -56515,7 +56130,7 @@ For the machine itself it is the same: over-excited, it **gives** reactive power
 Motor: **under = lag, over = lead**. Over-excited = gives Q, like a capacitor. Then it is called a synchronous condenser.
 ```
 
-**Asked before (APSC):** UTO 2025 Q75.
+**Asked before (APSC):** JM AEGCL 2023 Q49, UTO 2025 Q75.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a synchronous motor is under-excited, the power factor will be'), stem_md = 'If a synchronous motor is under-excited, the power factor will be
@@ -56550,11 +56165,12 @@ For the machine itself it is the same: over-excited, it **gives** reactive power
 Motor: **under = lag, over = lead**. Over-excited = gives Q, like a capacitor. Then it is called a synchronous condenser.
 ```
 
-**Asked before (APSC):** UTO 2025 Q75.
+**Asked before (APSC):** JM AEGCL 2023 Q49, UTO 2025 Q75.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '49', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('75', '49');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'lagging', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'leading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

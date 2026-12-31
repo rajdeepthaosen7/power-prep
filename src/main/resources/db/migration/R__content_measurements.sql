@@ -20202,72 +20202,6 @@ The word ***basically*** asks for the heart of the thing. Option **(A)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-q31';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '31')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The bridge method commonly used for finding mutual inductance is', 'The bridge method commonly used for finding mutual inductance is
-', '**Answer: (A) Heaviside-Campbell bridge.**
-
-### The idea
-**Mutual** inductance is what two coils do to each other. For it there is a special bridge: Heaviside made it, Campbell improved it. It compares the unknown $M$ with a known self-inductance.
-
-### This question
-Option **(A)**. The other three all hold only **capacitors** and resistors.
-
-### Why not the others
-- **(B) Schering** and **(C) De Sauty**: capacitance.
-- **(D) Wien**: frequency.
-
-So even if you have never heard of Heaviside: three options have no coil inside, and only one is left.
-
-```remember
-$M$: **Heaviside, Campbell, Carey-Foster**. $L$: Maxwell, Hay, Anderson, Owen. $C$: Schering, De Sauty. $f$: Wien. $M$ also without a bridge: $\dfrac{L_{aiding}-L_{opposing}}{4}$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q31.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-q31', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge method commonly used for finding mutual inductance is'), stem_md = 'The bridge method commonly used for finding mutual inductance is
-', solution_md = '**Answer: (A) Heaviside-Campbell bridge.**
-
-### The idea
-**Mutual** inductance is what two coils do to each other. For it there is a special bridge: Heaviside made it, Campbell improved it. It compares the unknown $M$ with a known self-inductance.
-
-### This question
-Option **(A)**. The other three all hold only **capacitors** and resistors.
-
-### Why not the others
-- **(B) Schering** and **(C) De Sauty**: capacitance.
-- **(D) Wien**: frequency.
-
-So even if you have never heard of Heaviside: three options have no coil inside, and only one is left.
-
-```remember
-$M$: **Heaviside, Campbell, Carey-Foster**. $L$: Maxwell, Hay, Anderson, Owen. $C$: Schering, De Sauty. $f$: Wien. $M$ also without a bridge: $\dfrac{L_{aiding}-L_{opposing}}{4}$.
-```
-
-**Asked before (APSC):** AE PHE 2024 Q31.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-q31', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Heaviside-Campbell bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Schering bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'De Sauty bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wien bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
   SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-40';
   IF qid IS NULL THEN
@@ -20868,7 +20802,7 @@ High Q: **Hay''s bridge**. Option **(A)**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '13')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '13'), ('AEPHE-2024', '31')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -20915,6 +20849,8 @@ Heaviside designed such a bridge. Campbell improved it, so that the balance is e
 ```remember
 Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell**.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q31.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge method commonly used for finding mutual inductance is'), stem_md = 'The bridge method commonly used for finding mutual inductance is
@@ -20958,10 +20894,13 @@ Heaviside designed such a bridge. Campbell improved it, so that the balance is e
 ```remember
 Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell**.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q31.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '31', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13', '31');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Heaviside Campbell bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Schering bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -21866,83 +21805,6 @@ At balance the products of the **opposite** arms are equal. $Z$ stands opposite 
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
-  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-3';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '3'), ('AEGCL-2023', '59')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is', 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is
-', '**Answer: (A) 200 W.**
-
-### The idea
-The disc counts energy: 1200 turns are one unit. Five turns are a small piece of a unit. We know the time for it. Energy ÷ time = power.
-
-```formula
-$$P = \frac{\text{turns}}{K}\times\frac{3600}{\text{seconds}}\ \text{kW}$$
-```
-
-### This question, step by step
-$P = \dfrac{5}{1200}\times\dfrac{3600}{75} = \dfrac{5}{1200}\times48 = 0.2$ kW $= 200$ W. Option **(A)**.
-
-### Why not the others
-(B) 100 W would turn the disc half as fast, (C) and (D) 2.5 and 5 times as fast. Slips in the 3600 lead there.
-
-```watchout
-AEGCL 2023 Q59 is the same question with the options in another order. Its provisional key gives (A) 500 W. That does not fit the numbers: the right answer is still 200 W, option (B) there.
-```
-
-```remember
-This is a fine way to test any device at home: switch off all else, count the turns (or the blinks of the red lamp) and use the formula.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q3 and AEGCL 2023 Q59.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-3', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is'), stem_md = 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is
-', solution_md = '**Answer: (A) 200 W.**
-
-### The idea
-The disc counts energy: 1200 turns are one unit. Five turns are a small piece of a unit. We know the time for it. Energy ÷ time = power.
-
-```formula
-$$P = \frac{\text{turns}}{K}\times\frac{3600}{\text{seconds}}\ \text{kW}$$
-```
-
-### This question, step by step
-$P = \dfrac{5}{1200}\times\dfrac{3600}{75} = \dfrac{5}{1200}\times48 = 0.2$ kW $= 200$ W. Option **(A)**.
-
-### Why not the others
-(B) 100 W would turn the disc half as fast, (C) and (D) 2.5 and 5 times as fast. Slips in the 3600 lead there.
-
-```watchout
-AEGCL 2023 Q59 is the same question with the options in another order. Its provisional key gives (A) 500 W. That does not fit the numbers: the right answer is still 200 W, option (B) there.
-```
-
-```remember
-This is a fine way to test any device at home: switch off all else, count the turns (or the blinks of the red lamp) and use the formula.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q3 and AEGCL 2023 Q59.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3', '59');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '500 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1000 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-60';
@@ -24698,7 +24560,7 @@ Equal and same sign → **1**. 2 : 1 → 0.866. One zero → 0.5. Equal and oppo
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '23')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '23'), ('APDCL-2023', '3'), ('AEGCL-2023', '59')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -24737,7 +24599,7 @@ $$P\,(\text{kW}) = \frac{\text{turns per hour}}{\text{turns per kWh}}$$
 Turn everything into "per hour" first. Seconds in an hour: 3600. Then divide by the meter constant to get kW.
 ```
 
-**Asked before (APSC):** Forest Ranger 2025 Q23.
+**Asked before (APSC):** APDCL 2023 Q3, AEGCL 2023 Q59, Forest Ranger 2025 Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is'), stem_md = 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
@@ -24773,11 +24635,13 @@ $$P\,(\text{kW}) = \frac{\text{turns per hour}}{\text{turns per kWh}}$$
 Turn everything into "per hour" first. Seconds in an hour: 3600. Then divide by the meter constant to get kW.
 ```
 
-**Asked before (APSC):** Forest Ranger 2025 Q23.
+**Asked before (APSC):** APDCL 2023 Q3, AEGCL 2023 Q59, Forest Ranger 2025 Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23', '3', '59');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1000 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '500 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

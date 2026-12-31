@@ -1323,7 +1323,7 @@ HLT: 1 byte, code 76H. Waits with floating buses until RESET or an interrupt. TR
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.12')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.12'), ('JEPHE-2025', '100'), ('FOREST-2025', '94')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -1357,6 +1357,8 @@ PC = address of the **next** instruction (16 bits in the 8085, so it can reach $
 ```remember
 PC: next instruction. SP: top of the stack. HL: address of data. After RESET the PC becomes 0000H, so the 8085 starts from there.
 ```
+
+**Asked before (APSC):** Forest 2025 Q94, JE PHE 2025 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed, is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed, is stored in
@@ -1387,10 +1389,14 @@ PC = address of the **next** instruction (16 bits in the 8085, so it can reach $
 ```remember
 PC: next instruction. SP: top of the stack. HL: address of data. After RESET the PC becomes 0000H, so the 8085 starts from there.
 ```
+
+**Asked before (APSC):** Forest 2025 Q94, JE PHE 2025 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.12');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '100', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '94', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.12', '100', '94');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stack pointer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'address latch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -1677,7 +1683,7 @@ Tape < CD < DRAM < cache < **registers**.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.18')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.18'), ('FOREST-2025', '100')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -1716,6 +1722,8 @@ CMP and CPI *look* like arithmetic, so many people think that A gets the differe
 ```remember
 **Compare** (CMP, CPI): flags only. **AND, OR, XOR, ADD, SUB**: result goes into A. Two well-known tricks: ORA A keeps A and clears the carry. XRA A makes A zero.
 ```
+
+**Asked before (APSC):** Forest 2025 Q100.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction'), stem_md = 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction
@@ -1751,10 +1759,13 @@ CMP and CPI *look* like arithmetic, so many people think that A gets the differe
 ```remember
 **Compare** (CMP, CPI): flags only. **AND, OR, XOR, ADD, SUB**: result goes into A. Two well-known tricks: ORA A keeps A and clears the carry. XRA A makes A zero.
 ```
+
+**Asked before (APSC):** Forest 2025 Q100.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.18');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '100', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.18', '100');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'CMP C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'CPI 3A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -3756,7 +3767,7 @@ TRAP cannot be switched off (non-maskable). It is kept for emergencies like a po
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.4')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '1.4'), ('FOREST-2025', '99')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -3766,91 +3777,133 @@ TRAP cannot be switched off (non-maskable). It is kept for emergencies like a po
 ', '**Answer: (B) INTR.**
 
 ### The idea
-An interrupt is a doorbell for the processor. It stops its work and runs a small programme for the visitor. But **where** in the memory is that programme? There are two ways:
+An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
 
-- **Vectored:** the address is fixed in the chip. Each bell has its own door. The processor jumps there by itself.
-- **Not vectored:** the bell only says "somebody is here". The visitor must himself tell the address.
+But where is the service program? The processor must know an **address** to go to. There are two ways:
+
+- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
+- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
+
+![Four bells know the address, one must ask](fig:sol-forest-2025-99)
+
+### The addresses
+| Interrupt | Address |
+|---|---|
+| TRAP | 0024H |
+| RST 5.5 | 002CH |
+| RST 6.5 | 0034H |
+| RST 7.5 | 003CH |
+| **INTR** | none, the device must send it |
 
 ```formula
-Fixed address of RST $n$ = $8 \times n$ (then write it in hex)
+RST $n$ goes to the address $8 \times n$ (then change it to hex).
+
+RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
 ```
 
-![TRAP, RST 7.5 and RST 3 have fixed addresses; INTR has to be told where to go](fig:sol-gate-2000-1-4)
+When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
 
-### This question, step by step
-- **TRAP** = "RST 4.5": $8 \times 4.5 = 36$ = 0024H. Fixed ✓
-- **RST 7.5**: $8 \times 7.5 = 60$ = 003CH. Fixed ✓
-- **RST 3**: $8 \times 3 = 24$ = 0018H. Fixed ✓
-- **INTR**: nothing fixed. The 8085 answers with $\overline{\text{INTA}}$, and the device then puts an instruction on the data bus.
-
-So **(B)**.
+### This question
+- TRAP, RST 7.5: fixed addresses in the chip.
+- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
+- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
 
 ### Why not the others
-- **(A) TRAP** is the main trap. It is special in another way: it is **non-maskable**, it cannot be switched off. That is a different property.
-- **(D) RST 3** is a software interrupt, an instruction in the programme. But its address is fixed too.
+- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
+- **(D) RST 3** is software, but it is vectored.
 
 ```remember
-INTR is last in everything: lowest priority, not vectored, can be switched off.
+**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
 ```
+
+**Asked before (APSC):** Forest 2025 Q99.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not a vectored interrupt?'), stem_md = 'Which one of the following is not a vectored interrupt?
 ', solution_md = '**Answer: (B) INTR.**
 
 ### The idea
-An interrupt is a doorbell for the processor. It stops its work and runs a small programme for the visitor. But **where** in the memory is that programme? There are two ways:
+An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
 
-- **Vectored:** the address is fixed in the chip. Each bell has its own door. The processor jumps there by itself.
-- **Not vectored:** the bell only says "somebody is here". The visitor must himself tell the address.
+But where is the service program? The processor must know an **address** to go to. There are two ways:
+
+- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
+- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
+
+![Four bells know the address, one must ask](fig:sol-forest-2025-99)
+
+### The addresses
+| Interrupt | Address |
+|---|---|
+| TRAP | 0024H |
+| RST 5.5 | 002CH |
+| RST 6.5 | 0034H |
+| RST 7.5 | 003CH |
+| **INTR** | none, the device must send it |
 
 ```formula
-Fixed address of RST $n$ = $8 \times n$ (then write it in hex)
+RST $n$ goes to the address $8 \times n$ (then change it to hex).
+
+RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
 ```
 
-![TRAP, RST 7.5 and RST 3 have fixed addresses; INTR has to be told where to go](fig:sol-gate-2000-1-4)
+When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
 
-### This question, step by step
-- **TRAP** = "RST 4.5": $8 \times 4.5 = 36$ = 0024H. Fixed ✓
-- **RST 7.5**: $8 \times 7.5 = 60$ = 003CH. Fixed ✓
-- **RST 3**: $8 \times 3 = 24$ = 0018H. Fixed ✓
-- **INTR**: nothing fixed. The 8085 answers with $\overline{\text{INTA}}$, and the device then puts an instruction on the data bus.
-
-So **(B)**.
+### This question
+- TRAP, RST 7.5: fixed addresses in the chip.
+- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
+- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
 
 ### Why not the others
-- **(A) TRAP** is the main trap. It is special in another way: it is **non-maskable**, it cannot be switched off. That is a different property.
-- **(D) RST 3** is a software interrupt, an instruction in the programme. But its address is fixed too.
+- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
+- **(D) RST 3** is software, but it is vectored.
 
 ```remember
-INTR is last in everything: lowest priority, not vectored, can be switched off.
+**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
 ```
+
+**Asked before (APSC):** Forest 2025 Q99.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '99', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4', '99');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRAP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'INTR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'RST7.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'RST3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2000-1-4', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 165">
-<rect x="30.0" y="8.0" width="95.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
-<text x="77.5" y="23.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TRAP</text>
-<line x1="130.0" y1="23.0" x2="186.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="195.0,23.0 186.0,27.1 186.0,18.9" fill="#e5484d"/>
-<text x="205.0" y="23.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0024H</text>
-<rect x="30.0" y="46.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="77.5" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 7.5</text>
-<line x1="130.0" y1="61.0" x2="186.0" y2="61.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,61.0 186.0,65.0 186.0,57.0" fill="#2f6bff"/>
-<text x="205.0" y="61.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">003CH</text>
-<rect x="30.0" y="84.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
-<text x="77.5" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 3</text>
-<line x1="130.0" y1="99.0" x2="186.0" y2="99.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,99.0 186.0,103.0 186.0,95.0" fill="#2f6bff"/>
-<text x="205.0" y="99.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0018H</text>
-<rect x="30.0" y="122.0" width="95.0" height="30.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
-<text x="77.5" y="137.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">INTR</text>
-<line x1="130.0" y1="137.0" x2="186.0" y2="137.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="195.0,137.0 186.0,141.1 186.0,132.9" fill="#d9822b"/>
-<text x="205.0" y="137.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">?  the device must tell</text>
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-99', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<rect x="40.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">TRAP</text>
+<line x1="136.0" y1="29.0" x2="201.0" y2="29.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,29.0 201.0,33.0 201.0,24.9" fill="#1f9d55"/>
+<rect x="216.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0024H</text>
+<rect x="40.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 7.5</text>
+<line x1="136.0" y1="63.0" x2="201.0" y2="63.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,63.0 201.0,67.0 201.0,59.0" fill="#1f9d55"/>
+<rect x="216.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">003CH</text>
+<rect x="40.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 6.5</text>
+<line x1="136.0" y1="97.0" x2="201.0" y2="97.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,97.0 201.0,101.0 201.0,93.0" fill="#1f9d55"/>
+<rect x="216.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0034H</text>
+<rect x="40.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 5.5</text>
+<line x1="136.0" y1="131.0" x2="201.0" y2="131.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,131.0 201.0,135.1 201.0,127.0" fill="#1f9d55"/>
+<rect x="216.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">002CH</text>
+<rect x="40.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="85.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">INTR</text>
+<line x1="136.0" y1="165.0" x2="201.0" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,165.0 201.0,169.1 201.0,160.9" fill="#e5484d"/>
+<rect x="216.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="261.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">?</text>
+<text x="318.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the way is fixed</text>
+<text x="318.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">must ask</text>
+<text x="318.0" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the device</text>
+<text x="170.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">highest priority on top, lowest at the bottom</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -4761,195 +4814,6 @@ Accumulator: **what** is the result. Flags: **what kind** of result. Five flags:
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'mp1-architecture';
-  SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-100';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JEPHE-2025', '100')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In a microprocessor, the address of the next instruction to be executed is stored in', 'In a microprocessor, the address of the next instruction to be executed is stored in
-', '**Answer: (C) program counter.**
-
-### The idea
-A program is a long row of instructions in memory, like the numbered lines of a recipe. The cook must keep one **finger** on the page: *which line is next?* In a microprocessor this finger is a register, the **program counter (PC)**. It holds no instruction. It holds only the **address** of the next one.
-
-When the processor fetches a byte, the PC moves on by one by itself. If a jump comes, the new address is put into the PC, and the finger goes to another page.
-
-### This question, step by step
-1. *Address of the **next instruction*** → the finger → **program counter**.
-2. Option **(C)**.
-3. In the 8085 the PC has **16 bits**, because its addresses have 16 bits ($2^{16} = 65\,536$ places). After a reset it is 0000H, so the program begins there.
-
-### Why not the others
-- **(A) stack pointer** is the trap. It also holds an address, of 16 bits. But it points to the **top of the stack**, the place where data is kept for a short time.
-- **(B) address latch** only **holds** the lower half of the address (A0 to A7) for a moment, because in the 8085 the same pins carry data afterwards. It does not know what comes next.
-- **(D) general-purpose register** (B, C, D, E, H, L) is for the data of the programmer.
-
-### Both together in a CALL
-On CALL the address in the PC is **saved on the stack** by the SP, and the PC takes the address of the subroutine. On RET it comes back.
-
-```remember
-**PC = next instruction. SP = top of the stack.** Both are 16 bits in the 8085. Instruction register = the instruction being done **now**.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q100.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-100', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed is stored in
-', solution_md = '**Answer: (C) program counter.**
-
-### The idea
-A program is a long row of instructions in memory, like the numbered lines of a recipe. The cook must keep one **finger** on the page: *which line is next?* In a microprocessor this finger is a register, the **program counter (PC)**. It holds no instruction. It holds only the **address** of the next one.
-
-When the processor fetches a byte, the PC moves on by one by itself. If a jump comes, the new address is put into the PC, and the finger goes to another page.
-
-### This question, step by step
-1. *Address of the **next instruction*** → the finger → **program counter**.
-2. Option **(C)**.
-3. In the 8085 the PC has **16 bits**, because its addresses have 16 bits ($2^{16} = 65\,536$ places). After a reset it is 0000H, so the program begins there.
-
-### Why not the others
-- **(A) stack pointer** is the trap. It also holds an address, of 16 bits. But it points to the **top of the stack**, the place where data is kept for a short time.
-- **(B) address latch** only **holds** the lower half of the address (A0 to A7) for a moment, because in the 8085 the same pins carry data afterwards. It does not know what comes next.
-- **(D) general-purpose register** (B, C, D, E, H, L) is for the data of the programmer.
-
-### Both together in a CALL
-On CALL the address in the PC is **saved on the stack** by the SP, and the PC takes the address of the subroutine. On RET it comes back.
-
-```remember
-**PC = next instruction. SP = top of the stack.** Both are 16 bits in the 8085. Instruction register = the instruction being done **now**.
-```
-
-**Asked before (APSC):** JE PHE 2025 Q100.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stack pointer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'address latch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'program counter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general-purpose register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
-  SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'mp1-architecture';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-94';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '94')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In a microprocessor, the address of the next instruction to be executed is stored in', 'In a microprocessor, the address of the next instruction to be executed is stored in
-', '**Answer: (C) program counter.**
-
-### The idea
-A program is a list of instructions lying in memory, one after another. Each place in memory has a number, its **address**. The processor takes one instruction, does it, then takes the next.
-
-But how does it know where it is in the list? When you read a book, you keep a finger on the line. The processor also keeps a finger on the list. This finger is a register called the **program counter** (PC). It holds the **address of the next byte to be fetched**.
-
-![The program counter points to the next instruction](fig:sol-forest-2025-94)
-
-### How it works
-1. The processor sends the number in the PC to the memory.
-2. The memory gives back the byte stored there.
-3. The PC goes up by 1 **at once**, before the instruction is carried out. So during the work it already points to the next one.
-
-A **jump** is nothing but writing a new address into the PC. After a **reset** the PC of the 8085 becomes 0000H, so the program starts there.
-
-```formula
-8085: the PC has **16 bits**, so it can point to $2^{16} = 65\,536$ places (64 KB).
-```
-
-### Why not the others
-- **(A) stack pointer:** also a 16-bit register that holds an address, so it is the trap. But it points to the **top of the stack**, the place where data was last put away.
-- **(B) address latch:** it only holds the low address byte for a moment, while the shared lines $AD_0$ to $AD_7$ carry data.
-- **(D) general-purpose register** (B, C, D, E, H, L): holds data for the programmer.
-
-(Do not mix it with the **instruction register** either. That one holds the instruction itself, the one being done now.)
-
-```remember
-**PC**: where is the next instruction? **SP**: where is the top of the stack? **IR**: which instruction now?
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-94', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed is stored in
-', solution_md = '**Answer: (C) program counter.**
-
-### The idea
-A program is a list of instructions lying in memory, one after another. Each place in memory has a number, its **address**. The processor takes one instruction, does it, then takes the next.
-
-But how does it know where it is in the list? When you read a book, you keep a finger on the line. The processor also keeps a finger on the list. This finger is a register called the **program counter** (PC). It holds the **address of the next byte to be fetched**.
-
-![The program counter points to the next instruction](fig:sol-forest-2025-94)
-
-### How it works
-1. The processor sends the number in the PC to the memory.
-2. The memory gives back the byte stored there.
-3. The PC goes up by 1 **at once**, before the instruction is carried out. So during the work it already points to the next one.
-
-A **jump** is nothing but writing a new address into the PC. After a **reset** the PC of the 8085 becomes 0000H, so the program starts there.
-
-```formula
-8085: the PC has **16 bits**, so it can point to $2^{16} = 65\,536$ places (64 KB).
-```
-
-### Why not the others
-- **(A) stack pointer:** also a 16-bit register that holds an address, so it is the trap. But it points to the **top of the stack**, the place where data was last put away.
-- **(B) address latch:** it only holds the low address byte for a moment, while the shared lines $AD_0$ to $AD_7$ carry data.
-- **(D) general-purpose register** (B, C, D, E, H, L): holds data for the programmer.
-
-(Do not mix it with the **instruction register** either. That one holds the instruction itself, the one being done now.)
-
-```remember
-**PC**: where is the next instruction? **SP**: where is the top of the stack? **IR**: which instruction now?
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('94');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stack pointer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'address latch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'program counter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general-purpose register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-94', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
-<text x="300.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">memory</text>
-<text x="240.0" y="41.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2000H</text>
-<rect x="250.0" y="26.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
-<text x="300.0" y="42.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">MVI A</text>
-<text x="240.0" y="73.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2001H</text>
-<rect x="250.0" y="58.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
-<text x="300.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">05H</text>
-<text x="240.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2002H</text>
-<rect x="250.0" y="90.0" width="100.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
-<text x="300.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ADD B</text>
-<text x="240.0" y="137.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2003H</text>
-<rect x="250.0" y="122.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
-<text x="300.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">HLT</text>
-<text x="85.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">program counter</text>
-<rect x="40.0" y="82.0" width="90.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
-<text x="85.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2002H</text>
-<line x1="134.0" y1="101.0" x2="175.0" y2="104.3" stroke="#2f6bff" stroke-width="2.4"/><polygon points="184.0,105.0 174.7,108.3 175.4,100.2" fill="#2f6bff"/>
-<text x="362.0" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">done</text>
-<text x="362.0" y="105.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">next</text>
-<text x="220.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">it moves on by 1 after every byte</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
-  SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'mp1-instructions';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-95';
   IF qid IS NULL THEN
@@ -5361,220 +5225,6 @@ INR changes S, Z, AC, P, but **not the carry**. (That is asked often.) `INX B` a
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'FFH', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '00H', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '27H', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
-  SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'mp1-interfacing';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-99';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '99')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which one of the following is not a vectored interrupt?', 'Which one of the following is **not** a vectored interrupt?
-', '**Answer: (B) INTR.**
-
-### The idea
-An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
-
-But where is the service program? The processor must know an **address** to go to. There are two ways:
-
-- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
-- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
-
-![Four bells know the address, one must ask](fig:sol-forest-2025-99)
-
-### The addresses
-| Interrupt | Address |
-|---|---|
-| TRAP | 0024H |
-| RST 5.5 | 002CH |
-| RST 6.5 | 0034H |
-| RST 7.5 | 003CH |
-| **INTR** | none, the device must send it |
-
-```formula
-RST $n$ goes to the address $8 \times n$ (then change it to hex).
-
-RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
-```
-
-When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
-
-### This question
-- TRAP, RST 7.5: fixed addresses in the chip.
-- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
-- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
-
-### Why not the others
-- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
-- **(D) RST 3** is software, but it is vectored.
-
-```remember
-**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-99', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not a vectored interrupt?'), stem_md = 'Which one of the following is **not** a vectored interrupt?
-', solution_md = '**Answer: (B) INTR.**
-
-### The idea
-An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
-
-But where is the service program? The processor must know an **address** to go to. There are two ways:
-
-- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
-- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
-
-![Four bells know the address, one must ask](fig:sol-forest-2025-99)
-
-### The addresses
-| Interrupt | Address |
-|---|---|
-| TRAP | 0024H |
-| RST 5.5 | 002CH |
-| RST 6.5 | 0034H |
-| RST 7.5 | 003CH |
-| **INTR** | none, the device must send it |
-
-```formula
-RST $n$ goes to the address $8 \times n$ (then change it to hex).
-
-RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
-```
-
-When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
-
-### This question
-- TRAP, RST 7.5: fixed addresses in the chip.
-- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
-- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
-
-### Why not the others
-- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
-- **(D) RST 3** is software, but it is vectored.
-
-```remember
-**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('99');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRAP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'INTR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'RST 7.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'RST 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-99', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
-<rect x="40.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
-<text x="85.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">TRAP</text>
-<line x1="136.0" y1="29.0" x2="201.0" y2="29.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,29.0 201.0,33.0 201.0,24.9" fill="#1f9d55"/>
-<rect x="216.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
-<text x="261.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0024H</text>
-<rect x="40.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
-<text x="85.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 7.5</text>
-<line x1="136.0" y1="63.0" x2="201.0" y2="63.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,63.0 201.0,67.0 201.0,59.0" fill="#1f9d55"/>
-<rect x="216.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
-<text x="261.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">003CH</text>
-<rect x="40.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
-<text x="85.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 6.5</text>
-<line x1="136.0" y1="97.0" x2="201.0" y2="97.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,97.0 201.0,101.0 201.0,93.0" fill="#1f9d55"/>
-<rect x="216.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
-<text x="261.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0034H</text>
-<rect x="40.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
-<text x="85.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 5.5</text>
-<line x1="136.0" y1="131.0" x2="201.0" y2="131.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,131.0 201.0,135.1 201.0,127.0" fill="#1f9d55"/>
-<rect x="216.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
-<text x="261.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">002CH</text>
-<rect x="40.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
-<text x="85.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">INTR</text>
-<line x1="136.0" y1="165.0" x2="201.0" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,165.0 201.0,169.1 201.0,160.9" fill="#e5484d"/>
-<rect x="216.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
-<text x="261.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">?</text>
-<text x="318.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the way is fixed</text>
-<text x="318.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">must ask</text>
-<text x="318.0" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the device</text>
-<text x="170.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">highest priority on top, lowest at the bottom</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-interfacing');
-  SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'mp1-instructions';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-100';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '100')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction', 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction
-', '**Answer: (C) ANI 5C.**
-
-### The idea
-Which instruction writes something **new** into A?
-- `CMP C`, `CPI 3A`: *compare*. The 8085 subtracts in secret, sets the flags, and throws the result away. A stays.
-- `ORA A`: A OR A. Every bit with itself: 0 stays 0, 1 stays 1. A stays.
-- `ANI 5C`: A AND 5CH. Where 5C has a zero, A gets a zero. A **changes**.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)** and **(B)** are the trap for one who knows that comparing is a subtraction. In `SUB` the result goes to A, in `CMP` not.
-- **(D)** is used only to set the flags.
-
-(If A is by chance 5C or less in just these bits, ANI too leaves it as it is. But it is the only one that **can** change A.)
-
-```remember
-**CMP, CPI: flags only.** AND keeps chosen bits (mask), OR sets bits, XOR turns bits round. `ANA A` and `ORA A` leave A alone, `XRA A` makes it zero.
-```
-
-**Asked before (APSC):** Forest 2025 Q100.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-100', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction'), stem_md = 'The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction
-', solution_md = '**Answer: (C) ANI 5C.**
-
-### The idea
-Which instruction writes something **new** into A?
-- `CMP C`, `CPI 3A`: *compare*. The 8085 subtracts in secret, sets the flags, and throws the result away. A stays.
-- `ORA A`: A OR A. Every bit with itself: 0 stays 0, 1 stays 1. A stays.
-- `ANI 5C`: A AND 5CH. Where 5C has a zero, A gets a zero. A **changes**.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A)** and **(B)** are the trap for one who knows that comparing is a subtraction. In `SUB` the result goes to A, in `CMP` not.
-- **(D)** is used only to set the flags.
-
-(If A is by chance 5C or less in just these bits, ANI too leaves it as it is. But it is the only one that **can** change A.)
-
-```remember
-**CMP, CPI: flags only.** AND keeps chosen bits (mask), OR sets bits, XOR turns bits round. `ANA A` and `ORA A` leave A alone, `XRA A` makes it zero.
-```
-
-**Asked before (APSC):** Forest 2025 Q100.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'CMP C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'CPI 3A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ANI 5C', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ORA A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');

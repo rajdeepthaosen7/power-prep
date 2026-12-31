@@ -65,10 +65,8 @@
 - key: gate-2004-9
   topic: em7-starting
   sources:
-  - code: GATE-2004
-    q: '9'
-    marks: 1
-    primary: true
+    - {code: GATE-2004, q: "9", marks: 1, primary: true}
+    - {code: UTO-2025, q: "27", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

@@ -157,26 +157,6 @@ questions:
       3. The capacitor is for starting torque, not pf (A is wrong).
 
       **Answer: (B).**
-  - n: "8"
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: em2-armature-reaction
-    status: REVIEWED
-    stem: |
-      In a DC machine, which of the following statements is true?
-    options:
-      - {label: A, md: 'Compensating winding is used for neutralizing armature reaction while interpole winding is used for producing residual flux'}
-      - {label: B, md: 'Compensating winding is used for neutralizing armature reaction while interpole winding is used for improving commutation', correct: true}
-      - {label: C, md: 'Compensating winding is used for improving commutation while interpole winding is used for neutralizing armature reaction'}
-      - {label: D, md: 'Compensating winding is used for improving commutation while interpole winding is used for producing residual flux'}
-    solution: |
-      **Idea used:** the two windings do different jobs.
-
-      1. Compensating winding (in the pole faces): cancels the armature reaction under the poles.
-      2. Interpoles (between the main poles): cancel the reactance voltage in the coils being commutated, so commutation is sparkless.
-
-      **Answer: (B).**
   - n: "9"
     marks: 1
     type: MCQ

@@ -32,7 +32,10 @@
 
 - key: gate-1997-1-12
   topic: mp1-architecture
-  sources: [{code: GATE-1997, q: "1.12", marks: 1}]
+  sources:
+    - {code: GATE-1997, q: "1.12", marks: 1, primary: true}
+    - {code: JEPHE-2025, q: "100", marks: 1}
+    - {code: FOREST-2025, q: "94", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -105,7 +108,9 @@
 
 - key: gate-1994-1-18
   topic: mp1-instructions
-  sources: [{code: GATE-1994, q: "1.18", marks: 1}]
+  sources:
+    - {code: GATE-1994, q: "1.18", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "100", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -673,7 +678,9 @@
 
 - key: gate-2000-1-4
   topic: mp1-interfacing
-  sources: [{code: GATE-2000, q: "1.4", marks: 1}]
+  sources:
+    - {code: GATE-2000, q: "1.4", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "99", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

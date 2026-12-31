@@ -51,31 +51,6 @@
     md: None of the above
   solution: |
     **Idea:** when the field is too weak to make all the flux the motor needs, it draws the rest as lagging (magnetising) current from the supply: it absorbs reactive power **(A)**. Over-excited, it gives reactive power out and acts as a capacitor.
-- key: jmaegcl-2023-49
-  topic: em9-v-curves
-  sources:
-  - code: JMAEGCL-2023
-    q: '49'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    In a synchronous motor, with field under-excited, the power factor will be
-  options:
-  - label: A
-    md: leading
-  - label: B
-    md: lagging
-    correct: true
-  - label: C
-    md: unity
-  - label: D
-    md: None of the above
-  solution: |
-    **Idea:** under-excited, the motor draws magnetising (lagging) current from the supply, so the power factor is **lagging (B)**. Over-excited it is leading; at normal excitation it is unity.
 - key: jmaegcl-2023-55
   topic: em9-power-angle
   sources:
@@ -236,10 +211,8 @@
 - key: uto-2025-75
   topic: em9-v-curves
   sources:
-  - code: UTO-2025
-    q: '75'
-    marks: 1
-    primary: true
+    - {code: UTO-2025, q: "75", marks: 1, primary: true}
+    - {code: JMAEGCL-2023, q: "49", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

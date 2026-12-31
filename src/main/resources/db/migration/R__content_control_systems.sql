@@ -27329,7 +27329,7 @@ K ↔ **1/C**: stiff spring = small C.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2008', '68'), ('APGCL-2023', '54')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '68'), ('APGCL-2023', '54'), ('EIPED-2024', '57')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -27373,7 +27373,7 @@ Is the bottom a perfect square? $s^2 + 20s + 100 = (s + 10)^2$. Yes: two **equal
 Look at $b^2 - 4ac$ of the bottom: **< 0** under, **= 0** critical, **> 0** over. Here 400 − 400 = 0.
 ```
 
-**Asked before (APSC):** APGCL 2023 Q54.
+**Asked before (APSC):** APGCL 2023 Q54, Electrical Inspector 2024 Q57.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is given as $$\frac{100}{s^2 + 20s + 100}$$ The system is'), stem_md = 'The transfer function of a system is given as
@@ -27414,12 +27414,13 @@ Is the bottom a perfect square? $s^2 + 20s + 100 = (s + 10)^2$. Yes: two **equal
 Look at $b^2 - 4ac$ of the bottom: **< 0** under, **= 0** critical, **> 0** over. Here 400 − 400 = 0.
 ```
 
-**Asked before (APSC):** APGCL 2023 Q54.
+**Asked before (APSC):** APGCL 2023 Q54, Electrical Inspector 2024 Q57.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '68', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '54', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68', '54');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '57', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('68', '54', '57');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an overdamped system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an underdamped system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -27871,72 +27872,6 @@ Root locus of $\frac{K}{s(s+1)}$: from 0 and −1 the poles run to each other, m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\pm j0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0 and −1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0.5 \pm j0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-57';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '57')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is', 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
-', '**Answer: (C) a critical damped system.**
-
-### The idea
-Look at the bottom: $s^2+20s+100$. Do you see a perfect square? $(s+10)^2$. Two **equal** real poles. That is just the border between swinging and creeping: **critical** damping, the quickest way to the goal without going past it.
-
-### This question, step by step
-1. $\omega_n = \sqrt{100} = 10$
-2. $\zeta = \dfrac{20}{2\times10} = 1$. Option **(C)**.
-
-### Why not the others
-- **(A) over**: middle number above 20. **(B) under**: below 20.
-- **(D) unstable**: poles at −10, on the left. No.
-- The trap: this **is** already the closed transfer function. Do not add the numerator again (that would give $s^2+20s+200$, underdamped).
-
-```remember
-**Perfect square = critical.** $s^2+2ks+k^2$. The meter''s needle is best a bit below critical (0.6 to 0.8): quick, with a small swing that shows that it does not stick.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q57.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-57', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is'), stem_md = 'A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
-', solution_md = '**Answer: (C) a critical damped system.**
-
-### The idea
-Look at the bottom: $s^2+20s+100$. Do you see a perfect square? $(s+10)^2$. Two **equal** real poles. That is just the border between swinging and creeping: **critical** damping, the quickest way to the goal without going past it.
-
-### This question, step by step
-1. $\omega_n = \sqrt{100} = 10$
-2. $\zeta = \dfrac{20}{2\times10} = 1$. Option **(C)**.
-
-### Why not the others
-- **(A) over**: middle number above 20. **(B) under**: below 20.
-- **(D) unstable**: poles at −10, on the left. No.
-- The trap: this **is** already the closed transfer function. Do not add the numerator again (that would give $s^2+20s+200$, underdamped).
-
-```remember
-**Perfect square = critical.** $s^2+2ks+k^2$. The meter''s needle is best a bit below critical (0.6 to 0.8): quick, with a small swing that shows that it does not stick.
-```
-
-**Asked before (APSC):** EI / PED 2024 Q57.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '57', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('57');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an overdamped system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an underdamped system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a critical damped system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an unstable system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
@@ -29453,142 +29388,6 @@ Before you use the overshoot formula, check $\zeta$. $\zeta \ge 1$ → overshoot
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
-  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-steady-state-error';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-64';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '64')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If a ramp input is applied to a Type-2 system, the steady-state error is', 'If a ramp input is applied to a Type-2 system, the steady-state error is
-', '**Answer: (C) zero.**
-
-### The idea
-A **ramp** input is a target that moves at a steady speed, like a car on a highway that a camera must follow. **Steady-state error** is the gap that is left after a long time.
-
-The **type** of a system is the number of pure integrators $\left(\dfrac1s\right)$ in its open loop.
-
-**What do integrators do?** An integrator can hold its output even when its input is zero. Think of a water tank: close the tap and the level stays.
-
-- **One** integrator: to keep the output moving at a steady speed, the integrator needs a steady input. That input comes from the error. So a fixed **error must stay**.
-- **Two** integrators: the first one holds the steady speed all by itself, with zero input. The second one turns the speed into a moving position. So the error can go to **zero**.
-
-### The same by formula
-```formula
-$$e_{ss}\ (\text{unit ramp}) = \frac{1}{K_v},$$
-
-$$K_v = \lim_{s \to 0} s\,G(s)$$
-```
-
-### This question, step by step
-1. A type 2 system: $G(s) = \dfrac{K(\dots)}{s^2(\dots)}$.
-2. $K_v = \lim_{s\to0} s \times \dfrac{K}{s^2} = \lim_{s\to0}\dfrac Ks = \infty$.
-3. $e_{ss} = \dfrac{1}{\infty} = 0$. Option **(C)**.
-
-![Type 1 follows with a fixed gap, type 2 closes the gap](fig:sol-forest-2025-64)
-
-### The full table
-| Input | Type 0 | Type 1 | Type 2 |
-|---|---|---|---|
-| Step (fixed target) | constant | 0 | 0 |
-| Ramp (steady speed) | $\infty$ | constant | **0** |
-| Parabola (steady acceleration) | $\infty$ | $\infty$ | constant |
-
-You need not learn it by heart. The "constant" stands on the diagonal: the type equals the "difficulty" of the input (0, 1, 2). Left of it the system is too weak ($\infty$), right of it the system is strong enough (0).
-
-### Why not the others
-- **(A) a positive constant** is right for **type 1**. This is the trap.
-- **(B) a negative constant** does not come for a normal positive gain.
-- **(D) infinity** is right for type 0.
-
-```remember
-Type **equal** to the input''s order → constant error. Type **more** → zero. Type **less** → infinite. (Step 0, ramp 1, parabola 2.)
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-64', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a ramp input is applied to a Type-2 system, the steady-state error is'), stem_md = 'If a ramp input is applied to a Type-2 system, the steady-state error is
-', solution_md = '**Answer: (C) zero.**
-
-### The idea
-A **ramp** input is a target that moves at a steady speed, like a car on a highway that a camera must follow. **Steady-state error** is the gap that is left after a long time.
-
-The **type** of a system is the number of pure integrators $\left(\dfrac1s\right)$ in its open loop.
-
-**What do integrators do?** An integrator can hold its output even when its input is zero. Think of a water tank: close the tap and the level stays.
-
-- **One** integrator: to keep the output moving at a steady speed, the integrator needs a steady input. That input comes from the error. So a fixed **error must stay**.
-- **Two** integrators: the first one holds the steady speed all by itself, with zero input. The second one turns the speed into a moving position. So the error can go to **zero**.
-
-### The same by formula
-```formula
-$$e_{ss}\ (\text{unit ramp}) = \frac{1}{K_v},$$
-
-$$K_v = \lim_{s \to 0} s\,G(s)$$
-```
-
-### This question, step by step
-1. A type 2 system: $G(s) = \dfrac{K(\dots)}{s^2(\dots)}$.
-2. $K_v = \lim_{s\to0} s \times \dfrac{K}{s^2} = \lim_{s\to0}\dfrac Ks = \infty$.
-3. $e_{ss} = \dfrac{1}{\infty} = 0$. Option **(C)**.
-
-![Type 1 follows with a fixed gap, type 2 closes the gap](fig:sol-forest-2025-64)
-
-### The full table
-| Input | Type 0 | Type 1 | Type 2 |
-|---|---|---|---|
-| Step (fixed target) | constant | 0 | 0 |
-| Ramp (steady speed) | $\infty$ | constant | **0** |
-| Parabola (steady acceleration) | $\infty$ | $\infty$ | constant |
-
-You need not learn it by heart. The "constant" stands on the diagonal: the type equals the "difficulty" of the input (0, 1, 2). Left of it the system is too weak ($\infty$), right of it the system is strong enough (0).
-
-### Why not the others
-- **(A) a positive constant** is right for **type 1**. This is the trap.
-- **(B) a negative constant** does not come for a normal positive gain.
-- **(D) infinity** is right for type 0.
-
-```remember
-Type **equal** to the input''s order → constant error. Type **more** → zero. Type **less** → infinite. (Step 0, ramp 1, parabola 2.)
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a positive constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a negative constant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'positive infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-64', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
-<line x1="25.0" y1="160.0" x2="200.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="202.0,160.0 196.0,157.0 196.0,163.0" fill="currentColor"/>
-<line x1="25.0" y1="160.0" x2="25.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="25.0,30.0 22.0,36.0 28.0,36.0" fill="currentColor"/>
-<text x="105.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 1</text>
-<line x1="25.0" y1="160.0" x2="190.0" y2="40.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
-<polyline points="25.0,160.0 26.4,160.0 27.8,160.0 29.1,160.0 30.5,160.0 31.9,159.9 33.2,159.9 34.6,159.8 36.0,159.7 37.4,159.6 38.8,159.5 40.1,159.3 41.5,159.1 42.9,158.9 44.2,158.7 45.6,158.4 47.0,158.2 48.4,157.9 49.8,157.5 51.1,157.2 52.5,156.8 53.9,156.4 55.2,156.0 56.6,155.6 58.0,155.1 59.4,154.6 60.8,154.1 62.1,153.6 63.5,153.0 64.9,152.5 66.2,151.9 67.6,151.3 69.0,150.7 70.4,150.0 71.8,149.4 73.1,148.7 74.5,148.0 75.9,147.3 77.2,146.6 78.6,145.9 80.0,145.1 81.4,144.4 82.8,143.6 84.1,142.8 85.5,142.1 86.9,141.3 88.2,140.5 89.6,139.6 91.0,138.8 92.4,138.0 93.8,137.1 95.1,136.3 96.5,135.4 97.9,134.6 99.2,133.7 100.6,132.8 102.0,131.9 103.4,131.1 104.8,130.2 106.1,129.3 107.5,128.4 108.9,127.4 110.3,126.5 111.6,125.6 113.0,124.7 114.4,123.8 115.8,122.8 117.1,121.9 118.5,120.9 119.9,120.0 121.2,119.1 122.6,118.1 124.0,117.2 125.4,116.2 126.8,115.3 128.1,114.3 129.5,113.3 130.9,112.4 132.2,111.4 133.6,110.4 135.0,109.5 136.4,108.5 137.8,107.5 139.1,106.6 140.5,105.6 141.9,104.6 143.2,103.6 144.6,102.6 146.0,101.7 147.4,100.7 148.8,99.7 150.1,98.7 151.5,97.7 152.9,96.8 154.2,95.8 155.6,94.8 157.0,93.8 158.4,92.8 159.8,91.8 161.1,90.8 162.5,89.8 163.9,88.8 165.2,87.9 166.6,86.9 168.0,85.9 169.4,84.9 170.8,83.9 172.1,82.9 173.5,81.9 174.9,80.9 176.2,79.9 177.6,78.9 179.0,77.9 180.4,76.9 181.8,75.9 183.1,74.9 184.5,73.9 185.9,72.9 187.2,71.9 188.6,70.9 190.0,69.9" fill="none" stroke="#d9822b" stroke-width="2.8" stroke-linejoin="round"/>
-<text x="110.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">the gap stays</text>
-<text x="198.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
-<line x1="245.0" y1="160.0" x2="420.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="422.0,160.0 416.0,157.0 416.0,163.0" fill="currentColor"/>
-<line x1="245.0" y1="160.0" x2="245.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="245.0,30.0 242.0,36.0 248.0,36.0" fill="currentColor"/>
-<text x="325.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 2</text>
-<line x1="245.0" y1="160.0" x2="410.0" y2="40.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
-<polyline points="245.0,160.0 246.4,159.9 247.8,159.8 249.1,159.5 250.5,159.1 251.9,158.6 253.2,158.0 254.6,157.4 256.0,156.7 257.4,155.9 258.8,155.1 260.1,154.3 261.5,153.4 262.9,152.5 264.2,151.5 265.6,150.5 267.0,149.5 268.4,148.5 269.8,147.4 271.1,146.4 272.5,145.3 273.9,144.2 275.2,143.1 276.6,142.0 278.0,140.8 279.4,139.7 280.8,138.6 282.1,137.5 283.5,136.3 284.9,135.2 286.2,134.1 287.6,132.9 289.0,131.8 290.4,130.7 291.8,129.5 293.1,128.4 294.5,127.3 295.9,126.1 297.2,125.0 298.6,123.9 300.0,122.8 301.4,121.7 302.8,120.6 304.1,119.4 305.5,118.3 306.9,117.2 308.2,116.1 309.6,115.0 311.0,114.0 312.4,112.9 313.8,111.8 315.1,110.7 316.5,109.6 317.9,108.5 319.2,107.5 320.6,106.4 322.0,105.3 323.4,104.3 324.8,103.2 326.1,102.2 327.5,101.1 328.9,100.0 330.2,99.0 331.6,97.9 333.0,96.9 334.4,95.9 335.8,94.8 337.1,93.8 338.5,92.7 339.9,91.7 341.2,90.7 342.6,89.6 344.0,88.6 345.4,87.6 346.8,86.5 348.1,85.5 349.5,84.5 350.9,83.5 352.2,82.4 353.6,81.4 355.0,80.4 356.4,79.4 357.8,78.3 359.1,77.3 360.5,76.3 361.9,75.3 363.2,74.3 364.6,73.3 366.0,72.2 367.4,71.2 368.8,70.2 370.1,69.2 371.5,68.2 372.9,67.2 374.2,66.2 375.6,65.2 377.0,64.2 378.4,63.2 379.8,62.1 381.1,61.1 382.5,60.1 383.9,59.1 385.2,58.1 386.6,57.1 388.0,56.1 389.4,55.1 390.8,54.1 392.1,53.1 393.5,52.1 394.9,51.1 396.2,50.1 397.6,49.1 399.0,48.1 400.4,47.1 401.8,46.1 403.1,45.1 404.5,44.1 405.9,43.0 407.2,42.0 408.6,41.0 410.0,40.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
-<text x="330.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">the gap closes</text>
-<text x="418.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
-<text x="220.0" y="203.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">dashed: the target, a steady ramp</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-specs';
   SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-65';
