@@ -4879,6 +4879,7 @@ $10\times0.436\times1.5$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Fastest: ECL. Lowest power: CMOS. TTL basic gate: NAND.
@@ -5359,6 +5360,7 @@ A signal that changes during the conversion would confuse the converter. So a **
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Fastest ADC: flash. $n$-bit flash: $2^n - 1$ comparators.

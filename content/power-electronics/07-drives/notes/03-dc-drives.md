@@ -388,6 +388,7 @@ $180° - 51.1° = 128.9°$
 :::remember **V_a = −(E − IR), α > 90°.**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 8: braking at half speed
 :::given
 A single-phase full-controlled bridge on 240 V, 50 Hz is used for regenerative braking of a separately excited motor rated 210 V, 10 A, 1200 rpm, $R_a = 1$ Ω, with constant field. The motor runs at 600 rpm and its armature terminals are reversed for regenerative braking. The armature current is to stay at its rated value.

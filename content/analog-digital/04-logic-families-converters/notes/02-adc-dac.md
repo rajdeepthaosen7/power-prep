@@ -375,6 +375,7 @@ A signal that changes during the conversion would confuse the converter. So a **
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Fastest ADC: flash. $n$-bit flash: $2^n - 1$ comparators.

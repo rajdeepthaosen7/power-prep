@@ -367,6 +367,7 @@ So for any $\alpha \le \phi$ the output either stays the full sine (no control) 
 - Pure resistor: $\phi = 0$, range $0$ to $\pi$. Pure inductor: $\phi = 90°$, range $90°$ to $180°$.
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 7: the minimum firing angle
 :::given
 A single-phase TRIAC-based ac voltage controller feeds a series R-L load from 230 V, 50 Hz. $R = 10$ Ω and $L = 18.37$ mH.

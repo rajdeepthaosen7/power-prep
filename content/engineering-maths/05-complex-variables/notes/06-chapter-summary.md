@@ -27,7 +27,7 @@
 ### Facts that GATE asks again and again
 
 ```remember
-- A closed contour integral of a rational function round a circle, often off-centre: find which poles are inside, then use cover-up (asked in 2007, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2021 and 2026).
+- A closed contour integral of a rational function round a circle, often off-centre: find which poles are inside, then use cover-up (2007, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2026).
 - A big circle that encloses every pole of $p/q$ with $\deg q \ge \deg p + 2$ gives 0 (2018).
 - Which function is analytic: anything real-valued ($\text{Re}\,z$, $\text{Im}\,z$, $e^{|z|}$) or built on $\bar z$ is not; polynomials are; a quotient is analytic where its bottom is not zero.
 - $z + \bar z$ is continuous but not analytic (2016).
@@ -48,5 +48,6 @@
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Complex variables carried about 2 marks a paper in GATE EE from 2012 to 2021 (3 marks in 2013, 2018 and 2019), then 1 or 2 marks a paper from 2024 to 2026, with no question in 2022 or 2023. Contour integrals by residues or Cauchy's formula make up more than half of all the questions.
