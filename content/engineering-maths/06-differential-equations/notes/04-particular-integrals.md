@@ -189,6 +189,7 @@ So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 ```
 
 ## Variation of parameters
+<!-- gate: skip -->
 
 ```formula
 - For $y'' + p\,y' + q\,y = R(x)$ with CF $C_1y_1 + C_2y_2$, find the **Wronskian** $W = y_1y_2' - y_2y_1'$.

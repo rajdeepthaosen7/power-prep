@@ -258,6 +258,7 @@ $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 ```
 
 ## Short-circuit ratio
+<!-- gate: skip -->
 
 Machine designers describe the size of $X_s$ with one handy number read straight off the two test curves.
 
@@ -383,6 +384,7 @@ $\sqrt{2.4625} = 1.569$ pu
 **Why the EMF method is pessimistic (gives too high a regulation).** Its $Z_s$ was measured on short circuit, where the flux is tiny and the iron is **unsaturated**. There, every ampere of armature mmf costs a lot of emf. On real load near rated voltage, the iron is **saturated**: the same armature mmf costs much less emf (the OCC is flat there). The method uses the big, unsaturated reactance at a saturated working point, so it **overestimates** the drop and the field needed.
 
 ### The MMF (ampere-turn) method
+<!-- gate: skip -->
 
 This method works with **field currents** instead of voltages, and reads the final answer off the OCC, so saturation enters at the end.
 
@@ -607,6 +609,7 @@ For a **motor** (next chapter) the drops change sign: $\mathbf E' = \mathbf V - 
 ```
 
 ### The slip test: measuring $X_d$ and $X_q$
+<!-- gate: skip -->
 
 ![Slip-test oscillograms: the terminal voltage swings a little and the armature current swings a lot, slowly, as the poles slide past the stator field. When the d-axis lines up, V is maximum and I is minimum; when the q-axis lines up, V is minimum and I is maximum.](fig:em8-slip-test)
 

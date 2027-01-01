@@ -294,6 +294,7 @@ $\dfrac{0.5\times10^6}{62.8}$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Ideal values: gain ∞, input resistance ∞, output resistance 0, CMRR ∞.

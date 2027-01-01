@@ -9208,6 +9208,7 @@ $\dfrac{0.5\times10^6}{62.8}$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Ideal values: gain ∞, input resistance ∞, output resistance 0, CMRR ∞.
@@ -9465,6 +9466,7 @@ voltage
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Advantages of negative feedback. $A_f = A/(1 + A\beta)$.
@@ -9919,6 +9921,7 @@ $V_{out} = V_2 + (V_2 - 2V_1)$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Gain of inverting and non-inverting amplifiers, follower, adder.
@@ -10227,6 +10230,7 @@ Top and bottom are mirror images: the same length, opposite angles. So the lengt
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Output wave of an integrator or differentiator.
@@ -10478,6 +10482,7 @@ $1/(2\pi\times10^{-4}) = 1592$ Hz
 ```
 
 ## Other oscillators
+<!-- gate: skip -->
 
 **RC phase shift.** An inverting amplifier already turns by 180°. Three RC sections must turn by the other 180°. The calculation gives $\omega = \dfrac1{\sqrt6RC}$, and there only $\dfrac1{29}$ gets through, so the gain must be 29. (Each section loads the one before, which is why it is not simply 60° and $\left(\frac12\right)^3$.)
 
@@ -10509,6 +10514,7 @@ Square and triangle waves are made in another way: with a comparator. See the ne
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Barkhausen criterion. Frequency of Wien and phase shift oscillators.
@@ -10889,6 +10895,7 @@ $+5$ V
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Use of a Schmitt trigger: sine to square, without flicker.

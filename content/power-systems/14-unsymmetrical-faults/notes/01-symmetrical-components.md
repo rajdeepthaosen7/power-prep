@@ -130,6 +130,7 @@ $\frac13\angle60^\circ$ pu
 
 Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^\circ = 0.667 + 0.333 = 1$ ✓. A motor fed from such a supply sees a large negative-sequence voltage, which drives a backward-turning field and overheats the rotor. That is why motors have negative-sequence (phase-loss) protection.
 
+<!-- paper: 2026 -->
 ```example Zero sequence of a rotated balanced set
 A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged. Find the zero-sequence component before and after.
 :::given a balanced set, all three turned by the same $\Delta\theta$

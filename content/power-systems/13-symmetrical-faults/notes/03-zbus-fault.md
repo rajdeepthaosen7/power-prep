@@ -36,6 +36,7 @@ $$V_k = \frac{Z_f}{Z_{kk} + Z_f} \qquad\text{(at the faulted bus itself)}$$
 
 So a fault at bus $k$ needs only **column $k$** of $Z_{bus}$: the diagonal gives the current, and the rest of the column gives every other bus voltage.
 
+<!-- paper: 2025 -->
 ```example Fault through an impedance
 A 3-bus network has $Z_{bus}$ (pu, all $j$) with rows $\given{(0.059,\ 0.061,\ 0.038)}$, $\given{(0.061,\ 0.093,\ 0.066)}$ and $\given{(0.038,\ 0.066,\ 0.110)}$. A fault occurs at bus 2 through $\given{j0.007\ \text{pu}}$. Find the fault current and the voltages at buses 1, 2 and 3.
 :::given column 2 of $Z_{bus}$: $j0.061$, $j0.093$, $j0.066$; $Z_f = j0.007$

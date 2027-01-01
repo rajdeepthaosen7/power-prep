@@ -203,6 +203,7 @@ Top and bottom are mirror images: the same length, opposite angles. So the lengt
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Output wave of an integrator or differentiator.

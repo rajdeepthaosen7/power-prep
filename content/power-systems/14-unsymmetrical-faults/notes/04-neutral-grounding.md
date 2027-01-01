@@ -63,6 +63,7 @@ The choice is a trade-off. A direct connection keeps voltages lowest (cheaper in
 Why solid at EHV? At 220 kV or 400 kV, insulation is the costliest part of the line. Solid grounding means insulators sized for $V_{ph}$, not $\sqrt3V_{ph}$, and the large fault current is cleared fast by relays and breakers anyway.
 
 ## The Peterson coil
+<!-- gate: skip -->
 
 **The idea.** In an ungrounded system the earth-fault current is purely capacitive, and that is what keeps the arc restriking. Put an inductor in the neutral. On an earth fault, the inductor sees the neutral's shift of one phase voltage and passes a **lagging** current through the fault. The line capacitance passes a **leading** current through the same fault. Size the inductor so the two are equal and opposite, and the fault current is almost zero: the arc has nothing to feed on and goes out by itself.
 

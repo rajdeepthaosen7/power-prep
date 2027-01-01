@@ -390,6 +390,7 @@ $$V_{ph1,peak} = m_a\frac{V_{dc}}{2} \qquad V_{ph1,rms} = \frac{m_aV_{dc}}{2\sqr
 - To change speed of a motor, change the reference frequency and $m_a$ together (constant $V/f$).
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 9: phase voltage of an SPWM motor drive
 :::given
 Three-phase sinusoidal PWM with references $0.8\sin(\omega t)$, $0.8\sin(\omega t - 2\pi/3)$, $0.8\sin(\omega t + 2\pi/3)$ V, $\omega = 2\pi \times 40$ rad/s, compared with a 10 kHz triangle between +1 and −1. The VSI has a 600 V dc link and feeds a star-connected motor.
@@ -424,6 +425,7 @@ $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change th
 :::remember **V_ph,rms = m·V/(2√2).**
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 10: modulation index from the power
 :::given
 A three-phase grid-connected VSC with a 1000 V dc link uses sinusoidal PWM. The grid phase current is 10 A and the three-phase complex power of the converter is $(-4000 - j3000)$ VA.

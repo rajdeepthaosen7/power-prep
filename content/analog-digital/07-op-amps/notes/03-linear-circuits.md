@@ -418,6 +418,7 @@ $V_{out} = V_2 + (V_2 - 2V_1)$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Gain of inverting and non-inverting amplifiers, follower, adder.

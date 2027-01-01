@@ -221,6 +221,7 @@ voltage
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Advantages of negative feedback. $A_f = A/(1 + A\beta)$.

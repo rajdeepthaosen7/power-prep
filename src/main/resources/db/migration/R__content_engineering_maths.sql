@@ -10130,6 +10130,7 @@ So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 ```
 
 ## Variation of parameters
+<!-- gate: skip -->
 
 ```formula
 - For $y'''' + p\,y'' + q\,y = R(x)$ with CF $C_1y_1 + C_2y_2$, find the **Wronskian** $W = y_1y_2'' - y_2y_1''$.
@@ -10609,6 +10610,7 @@ Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
 ```
 
 ## Separation of variables
+<!-- gate: skip -->
 
 ```formula
 - Try $u(x, t) = X(x)\,T(t)$ and divide by $XT$. One side depends on $x$ only, the other on $t$ only, so both equal the same constant, written $-k^2$.
@@ -10759,10 +10761,10 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### Facts that GATE asks again and again
 
 ```remember
-- Second-order, constant coefficients, two starting values, pick the solution: asked in 2010, 2014, 2015, 2016 (three times) and 2026. Check $y(0)$ and $y''(0)$ against each option.
+- Second-order, constant coefficients, two starting values, pick the solution: check $y(0)$ and $y''(0)$ against each option (2010, 2014, 2015, 2016, 2026).
 - The repeated root $(C_1 + C_2t)e^{mt}$ appears most of all (2016, three questions).
 - First-order linear equation with a starting value, then a number: 2012, 2015, 2020.
-- Linear or nonlinear, time-varying or not: 2024 and 2026.
+- Linear or nonlinear, time-varying or not (2024, 2026).
 - Name the PDE: the wave equation (2019).
 - Interval where a unique solution is sure to exist (2017).
 - An impulse makes $y''$ jump by 1 (2012).
@@ -10782,6 +10784,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Differential equations carried 1 to 3 marks a paper in most GATE EE papers from 2010 to 2026: 3 marks in 2012, in the second 2016 session and in 2026, 2 marks in each 2015 session, and 1 or 2 marks in the other years. No question was tagged to this chapter in 2007 to 2009, 2013, the second 2017 paper, 2018, 2021 or 2022 (equations solved with the Laplace transform are counted in Signals and Control). Second-order equations with constant coefficients make up more than a third of all the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;

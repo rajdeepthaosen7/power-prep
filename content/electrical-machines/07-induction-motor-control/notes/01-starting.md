@@ -314,6 +314,7 @@ $1.47$
 ```
 
 ## 4. Stator resistance or reactance starter
+<!-- gate: skip -->
 
 Resistors or reactors (iron-cored coils) are put in series with each stator line. They drop part of the voltage at start, and are shorted out as the motor speeds up.
 
@@ -451,6 +452,7 @@ As the motor speeds up, the resistance is cut out **step by step**. Each step mo
 ```
 
 ## 6. Soft starters (and starting with a drive)
+<!-- gate: skip -->
 
 A **soft starter** is a reduced-voltage starter built from power electronics. In each line sit **two thyristors back to back** (a thyristor is a switch that conducts in one direction from the moment it is "fired" until its current falls to zero). One handles the positive half-cycles, the other the negative ones.
 

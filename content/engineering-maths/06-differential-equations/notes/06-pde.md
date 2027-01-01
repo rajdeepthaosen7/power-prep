@@ -116,6 +116,7 @@ Does $u = e^{x}\cos y$ satisfy Laplace's equation?
 ```
 
 ## Separation of variables
+<!-- gate: skip -->
 
 ```formula
 - Try $u(x, t) = X(x)\,T(t)$ and divide by $XT$. One side depends on $x$ only, the other on $t$ only, so both equal the same constant, written $-k^2$.
