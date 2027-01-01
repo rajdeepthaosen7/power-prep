@@ -1,9 +1,10 @@
 -- The GATE papers kept unseen, and their days (first made in V28; change a day here). GATE 2022 is the whole paper of 26 January
 -- (owner, 31 Dec 2026: "GATE 2023 was tough ... can you keep GATE 2022 instead"). It is kept only from 4 January: before that, its
--- questions are part of the practice for APGCL. The days of the papers are in src/gatePlan.ts of power-prep-web.
+-- questions are part of the practice for APGCL. GATE 2024 is the whole paper of 30 January and is kept from 4 January too (owner, 2 Jan 2027:
+-- "Yes, keep it out"). The days of the papers are in src/gatePlan.ts of power-prep-web.
 ALTER TABLE sealed_paper ADD COLUMN IF NOT EXISTS sealed_from DATE NOT NULL DEFAULT '2026-12-28';   -- first day (India) it is kept unseen
 INSERT INTO sealed_paper(year, sealed_from, opens_on) VALUES
-    (2022, '2027-01-04', '2027-01-27'), (2025, '2026-12-28', '2027-02-04'), (2026, '2026-12-28', '2027-02-06')
+    (2022, '2027-01-04', '2027-01-27'), (2024, '2027-01-04', '2027-01-31'), (2025, '2026-12-28', '2027-02-04'), (2026, '2026-12-28', '2027-02-06')
 ON CONFLICT (year) DO UPDATE SET sealed_from = excluded.sealed_from, opens_on = excluded.opens_on;
 
 -- A question that an APSC paper asked too is not sealed: it is past APSC material.
