@@ -501,6 +501,7 @@ $\rho_v = -10\times8.85\times10^{-12}$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Inside a conductor at rest $E = 0$; the whole body is at one potential; charge is only on the surface.

@@ -172,6 +172,7 @@ $4\times1 = 4$ s
 :::remember **2 % band: 4τ.**
 ```
 
+<!-- paper: 2026 -->
 ```example Rise time, settling time and time constant
 :::given The step response transform is $\given{Y(s) = \dfrac{100}{s(s+100)}}$
 :::find Rise time (10–90 %), 2 % settling time, time constant
@@ -204,6 +205,7 @@ $4\times0.01 = 0.04$ s
 
 In a laboratory you often have a few measured points and must find $\tau$.
 
+<!-- paper: 2025 -->
 ```example Fit a time constant
 :::given Step response: $\given{0.6\ \text{s} \to 0.78}$; $\given{1.6\ \text{s} \to 1.65}$; $\given{2.6\ \text{s} \to 2.18}$; $\given{10\ \text{s} \to 2.98}$; final value $\given{3}$
 :::find $\find{\tau}$
@@ -391,6 +393,7 @@ A system with more than one pole often behaves almost like a first-order system.
 - When you drop it, **keep the DC gain the same**: replace the fast factor $\dfrac{s+a}{s+b}$ by its value at $s = 0$, i.e. $a/b$. (Otherwise the final value would come out wrong.)
 ```
 
+<!-- paper: 2024 -->
 ```example Drop the fast part
 :::given $\given{\dfrac{1}{s+1}\cdot\dfrac{s+40}{s+20}}$
 :::find A first-order, pole-only approximation with the same steady-state value

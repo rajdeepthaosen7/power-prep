@@ -1,0 +1,10 @@
+title: GATE mode on the 11 chapters of GATE mock 2
+lines:
+  - "Press GATE on a chapter page to see its marks in GATE, the ideas that come again and again, and only the GATE questions."
+  - "Steady state error, second order response, choppers and DC machines are in this set."
+links:
+  - page: /study/control-systems/c/time-response
+    label: Time response
+  - page: /study/engineering-maths/c/calculus
+    label: Calculus
+web_prs: [125]

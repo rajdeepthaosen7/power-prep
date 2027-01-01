@@ -117,6 +117,7 @@ Now how do we get more bits? Ask more questions at once. For 2 bits we must tell
 ```
 
 ## Parity generator and checker
+<!-- gate: skip -->
 
 A message of bits travels along a noisy line. One bit flips. How can the receiver notice? The idea: add one more bit, so that the number of ones is always **even**. If the receiver counts an odd number, something went wrong.
 
@@ -212,6 +213,7 @@ $1, 0, 1, 1$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - 1-bit: $A\bar B$, $\bar AB$, XNOR.

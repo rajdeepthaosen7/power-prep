@@ -4178,6 +4178,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes almost every year; definite integrals and continuity or differentiability come most years; double integrals, series and roots of polynomials come now and then.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;

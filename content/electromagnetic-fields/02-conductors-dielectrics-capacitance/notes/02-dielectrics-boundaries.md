@@ -325,6 +325,7 @@ $11.5 > 3$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Dielectric strength depends on thickness, temperature, moisture, frequency. Unit: kV/mm.

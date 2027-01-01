@@ -108,6 +108,7 @@ A wave winding needs only **two brushes**, whatever the number of poles (more ca
 ![Lap and wave windings drawn as parallel paths of emfs: same 12 conductors, different grouping](fig:em2-paths)
 
 ### The commutator pitch, and why some wave windings need a dummy coil
+<!-- gate: skip -->
 
 The **commutator pitch** $y_c$ is how many segments the winding moves forward from the start of one coil to the start of the next.
 

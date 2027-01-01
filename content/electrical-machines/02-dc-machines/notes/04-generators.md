@@ -236,6 +236,7 @@ Now raise the field resistance. The line gets **steeper**. At one particular val
 ```
 
 ### Critical speed, derived
+<!-- gate: skip -->
 
 At a fixed field current, $E$ is proportional to speed (topic 2, $E$ goes with $\phi N$). So if we run the machine slower, every point of the OCC shrinks in the same ratio, and so does its starting slope.
 
@@ -312,6 +313,7 @@ $1.64 \times 150 = 245.5$ V
 ```
 
 ### Why a shunt generator fails to build up
+<!-- gate: skip -->
 
 ```remember
 1. **No residual magnetism** (a new machine, or one that has lost it). Cure: **flash the field**, i.e. connect it to a battery for a moment.
@@ -405,6 +407,7 @@ $20 \div 220 = 0.0909$
 ```
 
 ## Generators in parallel (a short note)
+<!-- gate: skip -->
 
 Two DC generators can share a load when connected in parallel. Shunt generators share load well, because their falling curves make them stable: if one takes more load, its voltage drops, so it hands load back to the other.
 

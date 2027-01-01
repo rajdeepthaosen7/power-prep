@@ -8135,6 +8135,7 @@ About **3.51 A**. (11.1 A is the inductor current, 1.11 A the switch average.)
 :::remember **I_rms = I_s√D.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 11: a current source switched into a battery
 :::given
 A constant current source $I = 10$ A. A power MOSFET across it is on for a duty cycle 0.4; when it is off, the current flows through a diode into a battery $V = 15$ V.
@@ -8217,6 +8218,7 @@ $\Delta I = 12 \times 1.6\times10^{-6}/(100\times10^{-6})$
 :::remember **ΔI = V_s·DT/L.**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 13: peak inductor current
 :::given
 A boost from 20 V with $L = 2$ mH at 500 Hz, continuous current, ripple-free output of 40 V across a 10 Ω load.
@@ -8300,6 +8302,7 @@ $L = 24$ **µH**.
 :::remember **ΔI = 2I_L, L = V_sDT/ΔI.**
 ```
 
+<!-- paper: 2026 -->
 ```example Worked example 15: input voltage from a boundary waveform
 :::given
 A boost: the inductor current rises from 0 to 6 A in the first 10 µs and falls to 0 in the next 10 µs of each cycle. $R = 10$ Ω, $C = 500$ µF, output ripple negligible.
@@ -9286,6 +9289,7 @@ $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter
 :::remember **t_c = CV/I.**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 3: a capacitor charged to 50 V
 :::given
 A forced-commutated thyristor step-down chopper from 50 V. The 10 µF capacitor is initially charged to 50 V with the polarity that reverse biases $Th_M$ when $Th_A$ is fired. The load current is constant at 10 A.

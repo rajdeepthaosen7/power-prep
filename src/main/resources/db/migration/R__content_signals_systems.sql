@@ -5436,6 +5436,7 @@ Discrete time: $h[n]$ is the output when the input is $\delta[n]$, again startin
 
 ![An impulse goes in, the impulse response h(t) comes out: one kick, one ring](fig:ss2-impulse-response)
 
+<!-- paper: 2025 -->
 ```example A three-sample system
 :::given
 A discrete system gives this output when the input is $\delta[n]$: $\given{h[0] = 1,\ h[1] = 1,\ h[2] = 1}$, and $h[n] = 0$ for every other $n$.
@@ -5505,6 +5506,7 @@ $$y[n] = \sum_{m} h[m]\,x[n - m] = h[0]\,x[n] + h[1]\,x[n - 1] + h[2]\,x[n - 2] 
 
 Read it aloud: **the output now is the present input times $h[0]$, plus the input one sample ago times $h[1]$, plus the input two samples ago times $h[2]$, and so on.** The impulse response is a list of **weights** on the present and past inputs.
 
+<!-- paper: 2025 -->
 ```example The three-sample system, finished
 :::given
 $h[0] = h[1] = h[2] = 1$, zero elsewhere.
