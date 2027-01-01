@@ -231,6 +231,7 @@ It need not be a wire. Put a solid piece of iron into a changing field, and the 
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $e = -N\,d\phi/dt$. Lenz: opposes the change.

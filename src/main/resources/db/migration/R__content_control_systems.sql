@@ -18721,6 +18721,7 @@ $\ans{-1.5 < K < 1.5}$. In the triangle picture: $a_0 = 0.5$ is a horizontal lin
 ```
 
 ### Test 3: the bilinear transform, so that Routh can be used
+<!-- gate: skip -->
 
 The Routh array (Chapter 3) counts roots in the **left half** of a plane. It knows nothing about circles. So we change variables so that the inside of the circle becomes a left half:
 
@@ -18785,6 +18786,7 @@ $\ans{2.5w^2 + w + 0.5}$: all coefficients positive, so both roots in the left h
 ```
 
 ## Sampling can make a stable loop unstable
+<!-- gate: skip -->
 
 Here is the result that surprises everyone. The continuous loop with $G(s) = \dfrac{K}{s(s + 1)}$ and unity feedback has the characteristic equation $s^2 + s + K = 0$: all coefficients positive, so it is stable for **every** $K > 0$. Now put a computer in the loop, sampling every $T = 1$ s with a hold. Working out the sampled loop (a step we do not need here) gives the characteristic equation
 

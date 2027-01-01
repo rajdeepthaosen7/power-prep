@@ -268,6 +268,7 @@ An unwanted oscillation is a fault. A wanted one is a signal generator. You will
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $A_f = A/(1 + A\beta)$ with numbers.

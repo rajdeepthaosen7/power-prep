@@ -268,6 +268,7 @@ $22.6 \times 1.15 = 26.0$ ✓
 Plant 2 runs at an IC of only 22.6 while plant 1 runs at 26. Without the penalty, plant 2 would look cheaper and be pushed harder, but much of its extra output would be lost on the way.
 
 ## Unit commitment: which units to switch on
+<!-- gate: skip -->
 
 ELD shares the load among units that are **already running**. A step before it decides **which** units to run in each hour: **unit commitment**. Why not just keep every unit on? Because each running unit burns its no-load cost $c_i$ even at low output. At night, when the load is low, it is cheaper to switch some units off. But a unit cannot be switched on and off freely: starting a cold boiler costs fuel and hours, and units have minimum up and down times.
 

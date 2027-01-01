@@ -19424,6 +19424,7 @@ So the autotransformer is better than the resistor: current falls with the squar
 ```
 
 ## Double-cage and deep-bar rotors
+<!-- gate: skip -->
 
 A cage motor has a dilemma. It wants **high rotor resistance at start** (more starting torque, less starting current) but **low resistance when running** (small slip, little rotor loss, good efficiency). A cage rotor has no slip rings, so we cannot add and remove resistance. The double cage solves this with physics alone: it uses the fact that the rotor frequency is 50 Hz at start but only 1 to 2 Hz when running.
 
@@ -19447,6 +19448,7 @@ A **deep-bar** rotor does the same job with one tall, narrow bar. Picture the ba
 ![Deep-bar rotor: at start the current crowds to the top of the bar, when running it spreads evenly](fig:em6-deep-bar)
 
 ## The circle diagram, in brief
+<!-- gate: skip -->
 
 One more way to see the whole motor at a glance. In the approximate circuit the rotor current is $I_2'' = V/(R + jX)$, where $X = X_1 + X_2''$ is fixed and $R = R_1 + R_2''/s$ changes with slip. If $\phi$ is the angle by which $I_2''$ lags $V$, then $\sin\phi = X/\sqrt{R^2 + X^2}$, so
 

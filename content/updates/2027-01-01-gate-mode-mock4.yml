@@ -1,0 +1,10 @@
+title: GATE mode on the 13 chapters of GATE mock 4
+lines:
+  - "Press GATE on a chapter page to see its marks in GATE, the ideas that come again and again, and only the GATE questions."
+  - "Resonance, Fourier transform, root locus, induction motor and controlled rectifiers are in this set."
+links:
+  - page: /study/electrical-machines/c/induction-motor
+    label: Induction motor
+  - page: /study/power-electronics/c/controlled-rectifiers
+    label: Controlled rectifiers
+web_prs: [127]

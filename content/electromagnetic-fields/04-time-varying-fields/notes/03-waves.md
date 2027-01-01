@@ -115,6 +115,7 @@ $$\vec P = \vec E\times\vec H\ \ (\text{W/m}^2), \qquad P_{avg} = \frac{E_0^2}{2
 It points where the energy goes. A surprise: even in a simple DC circuit the energy travels in the space **round** the wires, not inside them. The wire only leads it.
 
 ## Waves in conductors: skin effect
+<!-- gate: skip -->
 
 Let a wave meet metal. It drives currents, the currents make heat, and so the wave dies away quickly. In a good conductor $\vec J = \sigma\vec E$ is far larger than the displacement current, and the law becomes $\dfrac{\partial^2E}{\partial x^2} = j\omega\mu\sigma E$. The solution is $e^{-\gamma x}$ with $\gamma = \sqrt{j\omega\mu\sigma} = (1 + j)\sqrt{\pi f\mu\sigma}$, because $\sqrt j = \dfrac{1 + j}{\sqrt2}$. The real part makes it die away. After the depth $\delta$ it is down to $1/e = 37$ %:
 
@@ -167,6 +168,7 @@ $1/107$
 ```
 
 ## A wave that meets a wall
+<!-- gate: skip -->
 
 A sea wave runs at a slant against a harbour wall. Look only at the wall: where is the crest now, and where the next one? The distance **along the wall** is longer than the true distance between the crests, because you measure at a slant.
 
@@ -187,6 +189,7 @@ If the angle between the ray and the normal of the wall is $\theta$, then $\lamb
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $c = 1/\sqrt{\mu_0\varepsilon_0} = 3\times10^8$ m/s; $\eta_0 = 377\ \Omega$.
