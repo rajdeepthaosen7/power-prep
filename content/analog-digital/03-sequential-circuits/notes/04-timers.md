@@ -177,6 +177,7 @@ duty $= T_1/(T_1 + T_2)$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Bistable = flip-flop, monostable = one pulse, astable = clock.

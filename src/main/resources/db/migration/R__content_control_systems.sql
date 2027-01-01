@@ -7744,6 +7744,7 @@ the **characteristic equation**. These closed-loop poles, and nothing else, deci
 - **Zeros and the input do not decide stability.** Zeros only change how much of each term appears, not whether a term grows.
 - **Feedback can make an unstable plant stable, and a stable plant unstable.** The open-loop poles are not the closed-loop poles.
 
+<!-- paper: 2022 -->
 ```example Feedback rescues an unstable plant
 Unity feedback, $G(s) = \dfrac{k}{s^2 + 4s - 5}$. Find the range of $k$ for a stable closed loop.
 :::given $\given{G(s) = \dfrac{k}{s^2 + 4s - 5}}$, $\given{H(s) = 1}$
@@ -7993,6 +7994,7 @@ Now swap the order (lower half of the picture): zero first, then $\dfrac{1}{s - 
 ```
 
 ## All-pass systems
+<!-- gate: skip -->
 
 An **all-pass system** lets every frequency through at the same size; it only shifts the phase. The simplest one is
 

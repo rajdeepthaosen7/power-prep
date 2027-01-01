@@ -215,6 +215,7 @@ half
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.

@@ -172,6 +172,7 @@ $ABCD = 1000$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Moore: output from the state only. Mealy: from state and input.

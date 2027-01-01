@@ -231,6 +231,7 @@ $B_{2x} = 10/5 = 2$ mT
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\oint\mathbf B\cdot d\mathbf S = 0$, $\nabla\cdot\mathbf B = 0$: no single poles, solenoidal field.

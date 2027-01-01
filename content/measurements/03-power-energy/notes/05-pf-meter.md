@@ -1,6 +1,7 @@
 So far we have needed a wattmeter to find power and some arithmetic to find the power factor. Two practical wishes are left. Can a pointer show the **power factor directly**? And if there is no wattmeter in the store, can we find the power with **three plain voltmeters**? Both answers are short, and both are nice pieces of thinking. The APSC syllabus names power factor measurement.
 
 ## The power factor meter
+<!-- gate: skip -->
 
 You could read a wattmeter, a voltmeter and an ammeter, and divide: $\cos\phi = \dfrac{W}{VI}$. But if the voltage changes while you read, the answer is wrong. A switchboard operator wants one needle that shows the pf and **nothing else**, whether the current is 10 A or 100 A.
 
@@ -84,6 +85,7 @@ The weak point shows in this example. The answer comes from the small difference
 The **three-ammeter method** is the same idea turned sideways: a known $R$ in **parallel** with the load, and $P = \dfrac{R}{2}\left(I_1^2 - I_2^2 - I_3^2\right)$, with $I_1$ the total, $I_2$ in $R$ and $I_3$ in the load.
 
 ## Measuring frequency
+<!-- gate: skip -->
 
 The pointer meter on a switchboard that shows 49.8 or 50.2 Hz often has no pointer at all.
 

@@ -110,6 +110,7 @@ $\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 690
 ```
 
 ## Reason 2: less copper for the same job
+<!-- gate: skip -->
 
 Suppose we must send a power $P$ over a distance, at the same voltage between wires $V$, at the same power factor $\cos\phi$, and with the **same loss** in the wires. Compare a single-phase line (2 wires) with a three-phase line (3 wires).
 
@@ -460,6 +461,7 @@ $$Z_Y = \frac{Z_\Delta}{3}, \qquad Z_\Delta = 3Z_Y$$
 5. If you need the current **inside** an original delta, divide the line current by $\sqrt3$.
 ```
 
+<!-- paper: 2022 -->
 ```example A delta load and a star load on the same lines
 :::given
 A $\given{173.2\ \text{V}}$ ($= 100\sqrt3$ V) three-phase supply feeds two balanced loads at once: a delta of $\given{Z_1 = 9 + j12\ \Omega}$ per phase and a star of $\given{Z_2 = 3 + j4\ \Omega}$ per phase.

@@ -24243,6 +24243,7 @@ $\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 690
 ```
 
 ## Reason 2: less copper for the same job
+<!-- gate: skip -->
 
 Suppose we must send a power $P$ over a distance, at the same voltage between wires $V$, at the same power factor $\cos\phi$, and with the **same loss** in the wires. Compare a single-phase line (2 wires) with a three-phase line (3 wires).
 
@@ -24593,6 +24594,7 @@ $$Z_Y = \frac{Z_\Delta}{3}, \qquad Z_\Delta = 3Z_Y$$
 5. If you need the current **inside** an original delta, divide the line current by $\sqrt3$.
 ```
 
+<!-- paper: 2022 -->
 ```example A delta load and a star load on the same lines
 :::given
 A $\given{173.2\ \text{V}}$ ($= 100\sqrt3$ V) three-phase supply feeds two balanced loads at once: a delta of $\given{Z_1 = 9 + j12\ \Omega}$ per phase and a star of $\given{Z_2 = 3 + j4\ \Omega}$ per phase.
@@ -25527,6 +25529,7 @@ $$V_{AN}Y_A + V_{BN}Y_B + V_{CN}Y_C = 0$$
 
 In words: the three currents that would flow if N'' sat at N must already add to zero. A balanced load is one way, but special unequal loads can do it too. Then you could join N to N'' and no current would flow in the wire.
 
+<!-- paper: 2022 -->
 ```example Choosing Z_C for zero neutral shift
 :::given
 Supply phase voltage $V$ (ABC). $\given{Z_A = 20\ \Omega}$, $\given{Z_B = 40\angle60^\circ\ \Omega}$, no neutral.
@@ -25628,6 +25631,7 @@ Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
 For an unbalanced load, the **two-wattmeter method still gives the total power** (Blondel''s proof in topic 1 never assumed balance). But the formula $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$ is meaningless here, because the three phases do not share one angle $\phi$.
 
 ## Phase-sequence indicators
+<!-- gate: skip -->
 
 Before connecting a motor, or before joining two supplies, an electrician must know the sequence. A **phase-sequence indicator** tells it. There are two kinds.
 

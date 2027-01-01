@@ -166,6 +166,7 @@ $300/150 = 2$
 ```
 
 ## Calibration and phantom loading
+<!-- gate: skip -->
 
 To check a 250 V, 100 A wattmeter you need 250 V on one coil and 100 A in the other. With a real load that is 25 kW, wasted as heat for an hour. But look at the meter again: its two coils are separate. Nobody says they must be fed from the **same** source.
 

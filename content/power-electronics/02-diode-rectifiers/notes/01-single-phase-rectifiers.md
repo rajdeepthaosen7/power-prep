@@ -219,6 +219,7 @@ $2\times322/\pi = 205$ V
 :::remember **2V_m/π = 0.9V_rms. Half wave: half of it.**
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 5: power in a bridge rectifier load
 :::given
 Bridge, 200 V, 50 Hz supply, 50 Ω resistive load, ideal diodes.

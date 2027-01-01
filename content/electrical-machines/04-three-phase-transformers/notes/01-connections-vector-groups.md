@@ -560,6 +560,7 @@ An induction motor fed through an open-delta bank still gets **balanced** voltag
 ```
 
 ## Scott (T) connection: three phases to two
+<!-- gate: skip -->
 
 Some loads want **two-phase** power: two voltages of equal size, 90° apart (old two-phase motors, some electric **furnaces** and **traction** supplies). Two single-phase loads fed from just two of the three lines would load the three-phase system unevenly. The **Scott connection** turns three phases into two with only **two** transformers and loads all three lines evenly.
 

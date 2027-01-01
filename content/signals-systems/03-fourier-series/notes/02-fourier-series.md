@@ -369,6 +369,7 @@ $$\frac{x(t^-) + x(t^+)}{2}$$
 ```
 
 ### The Gibbs phenomenon
+<!-- gate: skip -->
 
 Look closely at the partial sums near a jump. They do not just round off the corner: they **overshoot**, then ripple. As you add more harmonics, the ripples squeeze closer to the jump, but the **height of the first overshoot does not shrink**. It settles at about **9 % of the jump**. For a $\pm A$ square wave the jump is $2A$, so the peak reaches about $1.18A$ however many terms you take. This is the **Gibbs phenomenon**.
 

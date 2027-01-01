@@ -336,6 +336,7 @@ The input is 1,1,0,1,0,0,1,1,0,1,0,1,1,0. The detector gives 1 whenever the last
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $n$ flip-flops: up to $2^n$ states. MOD-$N$ divides the frequency by $N$.

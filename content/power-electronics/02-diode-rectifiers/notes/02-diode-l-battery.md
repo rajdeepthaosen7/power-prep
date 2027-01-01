@@ -81,6 +81,7 @@ A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
 :::remember **i = (V_m/ωL)(1 − cos ωt), peak 2V_m/ωL.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 3: an SCR at zero firing angle
 :::given
 $v = 230\sqrt2\sin(2\pi\times50t)$ V feeds an ideal inductor $L = 100$ mH through an ideal SCR fired at $\alpha = 0°$.
@@ -209,6 +210,7 @@ $I_{avg} = 1.06$ A
 :::remember **sin θ₁ = E/V_m.** Peak value of the secondary!
 ```
 
+<!-- paper: 2026 -->
 ```example Worked example 6: battery of 50 V
 :::given
 $v_s = 100\sin(2\pi50t)$ V, ideal diode, $R = 10$ Ω, battery $V_{dc} = 50$ V.
