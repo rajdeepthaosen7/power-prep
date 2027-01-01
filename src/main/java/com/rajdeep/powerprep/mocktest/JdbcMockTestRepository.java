@@ -3,6 +3,7 @@ package com.rajdeep.powerprep.mocktest;
 import com.rajdeep.powerprep.common.jdbc.Rows;
 import com.rajdeep.powerprep.mistakes.RetestRule;
 import com.rajdeep.powerprep.question.OptionRow;
+import com.rajdeep.powerprep.question.SealedPapers;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -116,6 +117,7 @@ class JdbcMockTestRepository implements MockTestRepository {
 
     @Override
     public long createAttempt(long userId, int testId, TestMode mode, TestStyle style) {
+        jdbc.sql(SealedPapers.CLEAN_TEST).param("tid", testId).update();   // a paper can have been sealed since the last release
         return jdbc.sql("INSERT INTO test_attempt(user_id, test_id, mode, style) VALUES (:uid, :tid, :mode, :style) RETURNING id")
             .param("uid", userId).param("tid", testId).param("mode", mode.name()).param("style", style.name())
             .query(Long.class).single();

@@ -44,10 +44,10 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   in order, or none: a picker asks `SameQuestions.partsOf(id)` (empty = leave it out) and counts every part as a question; other sets go through
   `LinkedQuestions`. A new kind of mock needs the same call. A set of mistakes keeps only the parts that went wrong, side by side.
 - **Papers kept unseen** (owner, 28 Dec 2026: GATE 2025 and 2026 "should remain untouched until then"): table `sealed_paper` (`R__sealed_papers.sql`) holds the
-  GATE years (2022 too, from 4 January 2027), from which day each is kept and the day it opens again; view `sealed_question` lists their questions (not those an APSC paper asked too) and empties by
+  GATE years (2022 and 2024 too, from 4 January 2027), from which day each is kept and the day it opens again; view `sealed_question` lists their questions (not those an APSC paper asked too) and empties by
   itself. Everything the portal puts together by itself must leave them out: `q.id NOT IN (SELECT question_id FROM sealed_question)`
   (mocks, Office, subject and chapter sets, mistakes). Whole papers, a year range picked by hand and the chapters keep them. The ready-made
-  chapter and crash mocks are cleaned by `afterMigrateApplied__sealed_papers.sql`. A new kind of mock needs the same line.
+  chapter and crash mocks are cleaned by `afterMigrateApplied__sealed_papers.sql` at a release and by `SealedPapers.CLEAN_TEST` when one is started. A new kind of mock needs the same line.
 - **Growing GATE mocks** (owner, 28 Dec 2026): six whole GATE papers for January, past questions of 2010 to 2021 only (2022 is taken whole on 26 January, 31 Dec 2026). Each takes the next chapters of every subject (29 Dec 2026); the old ones get 0, 10, then 20 marks, wrong questions first, and only those can come twice.
   Inside a chapter the questions are spread over its topics (31 Dec 2026).
   The chapters come base first, by what GATE asks and not by the order of the books, and each of the 26 ideas GATE repeats
