@@ -315,6 +315,7 @@ $$V_{dc} = E + I_dR, \qquad P_R = I_d^2R, \qquad P_E = EI_d$$
 For a dc motor, $E$ is the back emf.
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 8: firing angle from the resistor's power
 :::given
 A 3-phase source feeds a thyristor converter with $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V; load 1 Ω, 100 mH and a 500 V battery. Power in the resistor 64 W.

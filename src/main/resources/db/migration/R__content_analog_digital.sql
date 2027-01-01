@@ -7573,6 +7573,7 @@ Also in the next lesson. Power: $10\log(P_2/P_1)$. Voltage: $20\log(V_2/V_1)$. S
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\alpha$ and $\beta$, and one from the other.
@@ -8121,6 +8122,7 @@ $10\log20 = 13$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - CE, CB, CC: gains, resistances, phase.
@@ -8499,6 +8501,7 @@ Series connection multiplies an impedance by $1 + A\beta$, shunt connection divi
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - MOSFET: voltage controlled, very high input resistance.
@@ -8821,6 +8824,7 @@ An unwanted oscillation is a fault. A wanted one is a signal generator. You will
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $A_f = A/(1 + A\beta)$ with numbers.

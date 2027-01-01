@@ -196,6 +196,7 @@ not true
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Name the law for a given equation, or find the wrong equation.

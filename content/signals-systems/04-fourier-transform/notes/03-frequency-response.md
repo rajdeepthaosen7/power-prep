@@ -183,6 +183,7 @@ A **filter** passes some frequencies (the **passband**) and blocks others (the *
 
 Each one can be built from the ideal low-pass. A high-pass is "everything minus low-pass": $H_{HP} = 1 - H_{LP}$. A band-pass is a low-pass shifted up to $\pm\omega_0$ by modulation (topic 2). A band-stop is $1 - H_{BP}$.
 
+<!-- paper: 2025 -->
 ```example Impulse response of an ideal LPF (GATE 2023)
 :::given
 An ideal low-pass filter with gain 1 for $|\omega| \le 200\pi$ rad/s and 0 outside.
@@ -260,6 +261,7 @@ $y(t) = \sin(36\pi t) + \cos(44\pi t)$. The 5 Hz and 35 Hz tones are blocked com
 ```
 
 ## Why ideal filters cannot be built
+<!-- gate: skip -->
 
 Look at the impulse response of the ideal LPF: $h(t) = \dfrac{\sin\omega_ct}{\pi t}$ (topic 1). It is **not zero for $t < 0$**. It has ripples stretching back to $t = -\infty$.
 
@@ -510,6 +512,7 @@ $y(t) = 4\,x(t - 0.005)$: four times larger, 5 ms later, no distortion. (A signa
 ```
 
 ## Phase delay and group delay
+<!-- gate: skip -->
 
 When the phase is not a straight line, how late does the signal arrive? There are two answers, and they mean different things.
 

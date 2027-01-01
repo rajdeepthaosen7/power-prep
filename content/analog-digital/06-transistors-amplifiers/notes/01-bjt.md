@@ -496,6 +496,7 @@ Also in the next lesson. Power: $10\log(P_2/P_1)$. Voltage: $20\log(V_2/V_1)$. S
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\alpha$ and $\beta$, and one from the other.

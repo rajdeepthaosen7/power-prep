@@ -404,6 +404,7 @@ $10\log20 = 13$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - CE, CB, CC: gains, resistances, phase.

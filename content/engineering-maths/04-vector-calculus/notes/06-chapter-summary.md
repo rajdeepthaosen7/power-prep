@@ -48,5 +48,6 @@
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Vector calculus has carried about 2 marks a paper in GATE EE from 2021 to 2026 (2022 alone had three 2-mark questions), and about 1.5 marks a paper before that. Line integrals and directional derivatives make up most of the questions.

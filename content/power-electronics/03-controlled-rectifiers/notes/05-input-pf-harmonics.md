@@ -20,6 +20,7 @@ $$\text{Power factor} = \underbrace{\frac{I_1}{I}}_{\text{distortion factor}}\ti
 Peak values may be used instead of rms values in the ratio, as long as all of them are peak.
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 1: power factor from a current with harmonics
 :::given
 $v(t) = 230\sqrt2\sin\omega t$; $i(t) = 10\sin(\omega t - \pi/3) + 4\sin(3\omega t - \pi/6) + 3\sin(5\omega t - \pi/3)$.
@@ -54,6 +55,7 @@ $0.894\times0.5 = 0.447$
 :::remember **pf = (I₁/I)·cos φ₁.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 2: a second one, with a 30° shift
 :::given
 $v(t) = 300\sin\omega t$ V; $i(t) = 10\sin(\omega t - \pi/6) + 2\sin(3\omega t + \pi/6) + \sin(5\omega t + \pi/2)$ A.
@@ -87,6 +89,7 @@ $\cos30° = 0.866$
 :::remember **I = √(I₁² + I₃² + I₅²).**
 ```
 
+<!-- paper: 2026 -->
 ```example Worked example 3: fundamental in phase, but pf below 1
 :::given
 $v_s = 325\sin(2\pi50t)$ V; $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A.
@@ -290,6 +293,7 @@ $18.006\times0.9659 = 17.39$ A
 :::remember **0.9I cos(α/2).**
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 8: amplitude of the fundamental
 :::given
 Single-phase semi-converter (two thyristors and two diodes), ripple-free $I_{dc} = 15$ A, delay angle $45°$.
@@ -323,6 +327,7 @@ $\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
 :::remember **4I/π · cos(α/2).**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 9: fundamental rms over total rms
 :::given
 Single-phase half-controlled bridge, ripple-free load current, $\alpha = 60°$.

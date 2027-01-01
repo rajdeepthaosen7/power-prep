@@ -323,6 +323,7 @@ Series connection multiplies an impedance by $1 + A\beta$, shunt connection divi
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - MOSFET: voltage controlled, very high input resistance.

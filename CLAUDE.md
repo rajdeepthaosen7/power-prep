@@ -58,7 +58,7 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   In a note, `<!-- gate: skip -->` under a heading leaves that part out of GATE mode only (no GATE paper since 1992 asked it; never a part that
   a question or the lesson's summary box needs), and `<!-- paper: 2022 -->` above a worked example says it is a question of that paper. Worked examples
   and years of the papers kept unseen are taken out by the page. Marks, repeated ideas and the order of questions: `src/gateChapters.ts` of
-  power-prep-web (done: the chapters of growing mocks 1 to 3). `exam:` markers are for the APSC view and stay as they are.
+  power-prep-web (done: the chapters of growing mocks 1 to 4). `exam:` markers are for the APSC view and stay as they are.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.
