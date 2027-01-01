@@ -20529,6 +20529,7 @@ $1.47$
 ```
 
 ## 4. Stator resistance or reactance starter
+<!-- gate: skip -->
 
 Resistors or reactors (iron-cored coils) are put in series with each stator line. They drop part of the voltage at start, and are shorted out as the motor speeds up.
 
@@ -20666,6 +20667,7 @@ As the motor speeds up, the resistance is cut out **step by step**. Each step mo
 ```
 
 ## 6. Soft starters (and starting with a drive)
+<!-- gate: skip -->
 
 A **soft starter** is a reduced-voltage starter built from power electronics. In each line sit **two thyristors back to back** (a thyristor is a switch that conducts in one direction from the moment it is "fired" until its current falls to zero). One handles the positive half-cycles, the other the negative ones.
 
@@ -21531,6 +21533,7 @@ $29.4$ V
 ```
 
 ## 2. Stator voltage control
+<!-- gate: skip -->
 
 Lower the supply voltage (usually with back-to-back thyristors, as in a soft starter) and the torque at every slip falls as $V^2$. Why $V^2$? At a given slip the motor is a fixed impedance, so the current goes as $V$, and torque goes as $I^2$.
 
@@ -21704,6 +21707,7 @@ $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 ```
 
 ## 5. Pole changing
+<!-- gate: skip -->
 
 $N_s = 120f/P$: double the poles and the field turns at half the speed. Pole changing reconnects the stator winding to give a different number of poles.
 
@@ -21758,6 +21762,7 @@ $1000$ rpm
 ```
 
 ## 6. Cascade (concatenation)
+<!-- gate: skip -->
 
 Two wound-rotor motors on one shaft. The stator of motor 1 is on the supply. The rotor output of motor 1, taken out through its slip rings, feeds the stator of motor 2. Let motor 1 have $P_1$ poles, motor 2 have $P_2$ poles, and $s_1$ be the slip of motor 1.
 
@@ -23609,6 +23614,7 @@ $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 ```
 
 ## Short-circuit ratio
+<!-- gate: skip -->
 
 Machine designers describe the size of $X_s$ with one handy number read straight off the two test curves.
 
@@ -23734,6 +23740,7 @@ $\sqrt{2.4625} = 1.569$ pu
 **Why the EMF method is pessimistic (gives too high a regulation).** Its $Z_s$ was measured on short circuit, where the flux is tiny and the iron is **unsaturated**. There, every ampere of armature mmf costs a lot of emf. On real load near rated voltage, the iron is **saturated**: the same armature mmf costs much less emf (the OCC is flat there). The method uses the big, unsaturated reactance at a saturated working point, so it **overestimates** the drop and the field needed.
 
 ### The MMF (ampere-turn) method
+<!-- gate: skip -->
 
 This method works with **field currents** instead of voltages, and reads the final answer off the OCC, so saturation enters at the end.
 
@@ -23958,6 +23965,7 @@ For a **motor** (next chapter) the drops change sign: $\mathbf E'' = \mathbf V -
 ```
 
 ### The slip test: measuring $X_d$ and $X_q$
+<!-- gate: skip -->
 
 ![Slip-test oscillograms: the terminal voltage swings a little and the armature current swings a lot, slowly, as the poles slide past the stator field. When the d-axis lines up, V is maximum and I is minimum; when the q-axis lines up, V is minimum and I is maximum.](fig:em8-slip-test)
 

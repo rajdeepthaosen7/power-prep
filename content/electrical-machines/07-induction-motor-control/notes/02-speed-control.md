@@ -255,6 +255,7 @@ $29.4$ V
 ```
 
 ## 2. Stator voltage control
+<!-- gate: skip -->
 
 Lower the supply voltage (usually with back-to-back thyristors, as in a soft starter) and the torque at every slip falls as $V^2$. Why $V^2$? At a given slip the motor is a fixed impedance, so the current goes as $V$, and torque goes as $I^2$.
 
@@ -428,6 +429,7 @@ $45$ kW, efficiency $45 \div 45 = 1.0$ (ideal)
 ```
 
 ## 5. Pole changing
+<!-- gate: skip -->
 
 $N_s = 120f/P$: double the poles and the field turns at half the speed. Pole changing reconnects the stator winding to give a different number of poles.
 
@@ -482,6 +484,7 @@ $1000$ rpm
 ```
 
 ## 6. Cascade (concatenation)
+<!-- gate: skip -->
 
 Two wound-rotor motors on one shaft. The stator of motor 1 is on the supply. The rotor output of motor 1, taken out through its slip rings, feeds the stator of motor 2. Let motor 1 have $P_1$ poles, motor 2 have $P_2$ poles, and $s_1$ be the slip of motor 1.
 

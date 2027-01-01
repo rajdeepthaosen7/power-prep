@@ -137,6 +137,7 @@ $5\times1.75 = 8.75$ kA
 ```
 
 ## Current-limiting reactors
+<!-- gate: skip -->
 
 If the fault level of a bus is too high for the available breakers, a **reactor** (an air-cored inductor) is put in series to add reactance. More $X_{th}$ means less $I_f$.
 

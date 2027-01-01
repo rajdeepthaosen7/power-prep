@@ -345,6 +345,7 @@ $+5$ V
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Use of a Schmitt trigger: sine to square, without flicker.

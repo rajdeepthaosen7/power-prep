@@ -376,6 +376,7 @@ $I_p = 20/2$
 :::remember **I_p = V(T/2)/(2L).**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 8: peak-to-peak current of a 20 mH load
 :::given
 A single-phase full-bridge VSI, 100 V dc, square wave in 180° mode at 50 Hz, purely inductive load of 20 mH.
@@ -529,6 +530,7 @@ Power is voltage times current, averaged. A useful fact from Fourier series: **a
 $$P = V_{1,rms}I_{1,rms}\cos\phi_1 = \frac12V_{1,peak}I_{1,peak}\cos\phi_1$$
 where $\phi_1$ is the angle between the fundamental voltage and the current.
 
+<!-- paper: 2022 -->
 ```example Worked example 12: active power with a sinusoidal current
 :::given
 An ideal full-bridge inverter on a 1000 V dc bus makes a square wave ($+1000$ V for the first half period, $-1000$ V for the second) by switching diagonal pairs with 50 % duty. The load current is $i(t) = 10\sin(\omega t - \pi/3)$ A.

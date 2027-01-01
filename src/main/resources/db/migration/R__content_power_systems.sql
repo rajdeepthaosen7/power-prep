@@ -13823,6 +13823,7 @@ $5\times1.75 = 8.75$ kA
 ```
 
 ## Current-limiting reactors
+<!-- gate: skip -->
 
 If the fault level of a bus is too high for the available breakers, a **reactor** (an air-cored inductor) is put in series to add reactance. More $X_{th}$ means less $I_f$.
 
@@ -14026,6 +14027,7 @@ $$V_k = \frac{Z_f}{Z_{kk} + Z_f} \qquad\text{(at the faulted bus itself)}$$
 
 So a fault at bus $k$ needs only **column $k$** of $Z_{bus}$: the diagonal gives the current, and the rest of the column gives every other bus voltage.
 
+<!-- paper: 2025 -->
 ```example Fault through an impedance
 A 3-bus network has $Z_{bus}$ (pu, all $j$) with rows $\given{(0.059,\ 0.061,\ 0.038)}$, $\given{(0.061,\ 0.093,\ 0.066)}$ and $\given{(0.038,\ 0.066,\ 0.110)}$. A fault occurs at bus 2 through $\given{j0.007\ \text{pu}}$. Find the fault current and the voltages at buses 1, 2 and 3.
 :::given column 2 of $Z_{bus}$: $j0.061$, $j0.093$, $j0.066$; $Z_f = j0.007$
@@ -14309,6 +14311,7 @@ $\frac13\angle60^\circ$ pu
 
 Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^\circ = 0.667 + 0.333 = 1$ ✓. A motor fed from such a supply sees a large negative-sequence voltage, which drives a backward-turning field and overheats the rotor. That is why motors have negative-sequence (phase-loss) protection.
 
+<!-- paper: 2026 -->
 ```example Zero sequence of a rotated balanced set
 A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged. Find the zero-sequence component before and after.
 :::given a balanced set, all three turned by the same $\Delta\theta$
@@ -15045,6 +15048,7 @@ The choice is a trade-off. A direct connection keeps voltages lowest (cheaper in
 Why solid at EHV? At 220 kV or 400 kV, insulation is the costliest part of the line. Solid grounding means insulators sized for $V_{ph}$, not $\sqrt3V_{ph}$, and the large fault current is cleared fast by relays and breakers anyway.
 
 ## The Peterson coil
+<!-- gate: skip -->
 
 **The idea.** In an ungrounded system the earth-fault current is purely capacitive, and that is what keeps the arc restriking. Put an inductor in the neutral. On an earth fault, the inductor sees the neutral''s shift of one phase voltage and passes a **lagging** current through the fault. The line capacitance passes a **leading** current through the same fault. Size the inductor so the two are equal and opposite, and the fault current is almost zero: the arc has nothing to feed on and goes out by itself.
 

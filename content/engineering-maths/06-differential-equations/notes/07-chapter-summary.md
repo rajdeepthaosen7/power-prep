@@ -28,10 +28,10 @@
 ### Facts that GATE asks again and again
 
 ```remember
-- Second-order, constant coefficients, two starting values, pick the solution: asked in 2010, 2014, 2015, 2016 (three times) and 2026. Check $y(0)$ and $y'(0)$ against each option.
+- Second-order, constant coefficients, two starting values, pick the solution: check $y(0)$ and $y'(0)$ against each option (2010, 2014, 2015, 2016, 2026).
 - The repeated root $(C_1 + C_2t)e^{mt}$ appears most of all (2016, three questions).
 - First-order linear equation with a starting value, then a number: 2012, 2015, 2020.
-- Linear or nonlinear, time-varying or not: 2024 and 2026.
+- Linear or nonlinear, time-varying or not (2024, 2026).
 - Name the PDE: the wave equation (2019).
 - Interval where a unique solution is sure to exist (2017).
 - An impulse makes $y'$ jump by 1 (2012).
@@ -51,5 +51,6 @@
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Differential equations carried 1 to 3 marks a paper in most GATE EE papers from 2010 to 2026: 3 marks in 2012, in the second 2016 session and in 2026, 2 marks in each 2015 session, and 1 or 2 marks in the other years. No question was tagged to this chapter in 2007 to 2009, 2013, the second 2017 paper, 2018, 2021 or 2022 (equations solved with the Laplace transform are counted in Signals and Control). Second-order equations with constant coefficients make up more than a third of all the questions.
