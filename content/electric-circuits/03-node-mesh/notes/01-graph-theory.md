@@ -241,6 +241,7 @@ $$A\,\mathbf I_b = 0$$
 where $\mathbf I_b$ is the column of the six branch currents.
 
 ### 2. The tie-set matrix B (fundamental loops)
+<!-- gate: skip -->
 
 Each link, with the tree path between its ends, makes one loop called a **fundamental loop** or **tie-set**. Give each loop the direction of its own link. Make one **row per link (loop)** and one **column per branch**:
 
@@ -263,6 +264,7 @@ The tie-set matrix is $(B - N + 1)\times B$ (one row per link). Notice also: in 
 **Branch currents from loop currents.** Imagine a current flowing round each fundamental loop ($I_{L1}$, $I_{L5}$, $I_{L6}$). Every branch current is then a sum of these loop currents, and the same matrix, read column by column, gives it: $\mathbf I_b = B^{T}\mathbf I_L$ ($B^T$ is the matrix turned on its side). For example, column b4 has $-1$ in loops b1 and b6, so $I_4 = -I_{L1} - I_{L6}$. This is the idea behind mesh analysis in lesson 3.
 
 ### 3. The cut-set matrix Q (fundamental cut-sets)
+<!-- gate: skip -->
 
 Remove **one twig** from the tree. The tree falls into two groups of nodes. The branches that run between the two groups form a **cut-set**: cut them all and the graph falls into two pieces. The cut-set made by removing one twig contains that twig and some links, but no other twig. It is called a **fundamental cut-set**, and it takes the direction of its twig.
 
@@ -317,6 +319,7 @@ Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches
 ```
 
 ## How many trees does a graph have?
+<!-- gate: skip -->
 
 Sometimes GATE asks for the number of possible trees. Here are three ways, from simplest to most general.
 

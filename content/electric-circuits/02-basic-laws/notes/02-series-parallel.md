@@ -442,6 +442,7 @@ The load current stays 4 A. Only the source's own current rises (to 6.4 A).
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Kill options with bounds: series result > largest; parallel result < smallest.
 - Use the ratio shortcuts ($R \parallel R$, $R \parallel 2R$, $R \parallel 3R$) and common factors.

@@ -94,6 +94,7 @@ The whole chapter grew out of two laws. KCL (charge is conserved) and KVL (energ
 ```
 
 ## Working without a calculator
+<!-- gate: skip -->
 
 - **Bounds first:** series > largest, parallel < smallest. Two options usually fall at once.
 - **Ratios:** 80 : 20 = 4 : 1, so 4/5 of the voltage. Power ratios need no current at all.

@@ -1710,6 +1710,7 @@ $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the re
 ```
 
 ### Conductor resistance and insulation resistance of a cable
+<!-- gate: skip -->
 
 A cable has two very different resistances, and they behave in **opposite** ways with length.
 
@@ -1810,6 +1811,7 @@ The rise per °C (0.04 Ω for our coil) is fixed. But $\alpha$ divides it by the
 Same coil, same straight line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
 
 ### The no-calculator trick: the "zero point" of the line
+<!-- gate: skip -->
 
 Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ degrees, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$). (Real copper does not truly reach zero there; the straight line is only a handy picture.)
 
@@ -6279,6 +6281,7 @@ $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
 ```
 
 ## Working without a calculator
+<!-- gate: skip -->
 
 APSC does not allow a calculator, and it asks only MCQs. These habits save time in every chapter.
 
@@ -6902,6 +6905,7 @@ Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 
 In every complete circuit, **total power delivered = total power absorbed** (Chapter 1). This is not a new law: multiply each KVL term by the loop current and you get it, as in the 24 V example above. After solving, check it. It catches sign mistakes quickly.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Find a current by KCL on a **big boundary** before writing node equations.
 - For $V_{AB}$, pick the path through **sources and known currents** only.
@@ -7461,6 +7465,7 @@ The load current stays 4 A. Only the source''s own current rises (to 6.4 A).
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Kill options with bounds: series result > largest; parallel result < smallest.
 - Use the ratio shortcuts ($R \parallel R$, $R \parallel 2R$, $R \parallel 3R$) and common factors.
@@ -7916,6 +7921,7 @@ Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; curr
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Divider answers are fractions of the supply: write the ratio first (80 : 20 = 4 : 1, so 4/5 of 25 V).
 - For three or more parallel branches, write conductances over a common denominator (eighths, twelfths) and count.
@@ -8345,6 +8351,7 @@ $\ans{7.5\text{ V}}$
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Look for "$E$/$R$" pairs that give equal or round currents (200/50 = 160/40 = 4 A).
 - Work with conductances in a common unit: for 12 Ω and 8 Ω, use $\tfrac1{24}$ S as the unit.
@@ -8717,6 +8724,7 @@ The same 19.1 Ω, as it must be: both conversions describe the same network.
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Equal resistors: divide or multiply by 3, nothing more.
 - For delta to star, the bottom is the same for all three arms; compute it once.
@@ -9076,6 +9084,7 @@ $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, hal
 ![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
 
 ### The cube of twelve resistors
+<!-- gate: skip -->
 
 Twelve equal resistors $R$ form the edges of a cube. Find the resistance between two **opposite** corners A and B (the ends of the long diagonal through the cube).
 
@@ -9138,6 +9147,7 @@ The farther, the larger ✓. For 6 Ω: 3.5, 4.5 and 5 Ω.
 - **Across a face diagonal**: $\tfrac34R$. Reason: four corners lie on the middle plane half-way between A and B, so all four are at $V/2$, and the two edges joining them carry nothing. Remove those two edges; what is left is two paths of $2R$ (through the face) and one path of $3R$ (round the back face), all in parallel: $2R \parallel 2R \parallel 3R = R \parallel 3R = \tfrac34R$.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Always test $PS = QR$ first. If it holds, the middle branch disappears.
 - Look for mirror symmetry before writing any equation.
@@ -9561,6 +9571,7 @@ $$\frac{R_p \parallel R}{R_s + R_p \parallel R} = \frac{R - R_s}{R}$$
 (the bottom is $R$ itself, from the self-similarity equation). For $R_s = R_p = 1$ Ω this is $0.618/1.618 \approx 0.38$: each node has about 38% of the voltage of the node before it. The voltage dies away in a geometric series, rung by rung.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - For an infinite ladder, **do not solve the quadratic**: use the bounds, then test the options in $R = R_s + R_p \parallel R$. The right option satisfies it.
 - Bounds: $R_s < R_{in} < R_s + R_p$ for a ladder starting with a series element.
@@ -9690,6 +9701,7 @@ The whole chapter grew out of two laws. KCL (charge is conserved) and KVL (energ
 ```
 
 ## Working without a calculator
+<!-- gate: skip -->
 
 - **Bounds first:** series > largest, parallel < smallest. Two options usually fall at once.
 - **Ratios:** 80 : 20 = 4 : 1, so 4/5 of the voltage. Power ratios need no current at all.
@@ -9977,6 +9989,7 @@ $$A\,\mathbf I_b = 0$$
 where $\mathbf I_b$ is the column of the six branch currents.
 
 ### 2. The tie-set matrix B (fundamental loops)
+<!-- gate: skip -->
 
 Each link, with the tree path between its ends, makes one loop called a **fundamental loop** or **tie-set**. Give each loop the direction of its own link. Make one **row per link (loop)** and one **column per branch**:
 
@@ -9999,6 +10012,7 @@ The tie-set matrix is $(B - N + 1)\times B$ (one row per link). Notice also: in 
 **Branch currents from loop currents.** Imagine a current flowing round each fundamental loop ($I_{L1}$, $I_{L5}$, $I_{L6}$). Every branch current is then a sum of these loop currents, and the same matrix, read column by column, gives it: $\mathbf I_b = B^{T}\mathbf I_L$ ($B^T$ is the matrix turned on its side). For example, column b4 has $-1$ in loops b1 and b6, so $I_4 = -I_{L1} - I_{L6}$. This is the idea behind mesh analysis in lesson 3.
 
 ### 3. The cut-set matrix Q (fundamental cut-sets)
+<!-- gate: skip -->
 
 Remove **one twig** from the tree. The tree falls into two groups of nodes. The branches that run between the two groups form a **cut-set**: cut them all and the graph falls into two pieces. The cut-set made by removing one twig contains that twig and some links, but no other twig. It is called a **fundamental cut-set**, and it takes the direction of its twig.
 
@@ -10053,6 +10067,7 @@ Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches
 ```
 
 ## How many trees does a graph have?
+<!-- gate: skip -->
 
 Sometimes GATE asks for the number of possible trees. Here are three ways, from simplest to most general.
 
@@ -11923,6 +11938,7 @@ $1.875\times\dfrac{4}{4+2} = 1.25$ A
 ```
 
 ### Tellegen''s theorem: power always balances
+<!-- gate: skip -->
 
 Superposition fails for power, but power is never lost. In **any** circuit, the power delivered by some branches equals the power absorbed by the others.
 
@@ -12684,6 +12700,7 @@ A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacito
 Look again at the line. An **ideal voltage source** alone has a flat line: $V_{oc} = V_s$ but $I_{sc}$ is infinite, so there is no Norton form. An **ideal current source** alone has a vertical line: $I_{sc} = I_s$ but $V_{oc}$ is infinite, so there is no Thevenin form.
 
 ## Substitution and compensation theorems
+<!-- gate: skip -->
 
 **Substitution theorem.** If we know the voltage $V$ across a branch and the current $I$ in it, we may replace that branch by an ideal voltage source $V$ or an ideal current source $I$, and nothing else in the circuit changes. Reason: the rest of the circuit only "knows" the branch through its $V$ and $I$; KCL and KVL are still satisfied with the same numbers. (We used this in the Thevenin proof.)
 

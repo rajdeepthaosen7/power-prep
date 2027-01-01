@@ -346,6 +346,7 @@ $\ans{7.5\text{ V}}$
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Look for "$E$/$R$" pairs that give equal or round currents (200/50 = 160/40 = 4 A).
 - Work with conductances in a common unit: for 12 Ω and 8 Ω, use $\tfrac1{24}$ S as the unit.

@@ -351,6 +351,7 @@ Now turn it off. Remove the gate voltage.
 During the tail, the voltage across the IGBT is already high. So $v \times i$ is not zero: the tail adds a **turn-off loss** at every switching. That limits the IGBT to about **20 to 50 kHz**, where the MOSFET goes to hundreds of kHz.
 
 ### Latch-up
+<!-- gate: skip -->
 
 Count the layers from the bottom up: **p⁺** (collector), **n⁻** (drift), **p** (body), **n⁺** (emitter well). That is p-n-p-n: a hidden **thyristor**! Lesson 3 showed what a p-n-p-n stack can do: if its two inner transistors start feeding each other, it latches on.
 

@@ -332,6 +332,7 @@ $$\frac{R_p \parallel R}{R_s + R_p \parallel R} = \frac{R - R_s}{R}$$
 (the bottom is $R$ itself, from the self-similarity equation). For $R_s = R_p = 1$ Ω this is $0.618/1.618 \approx 0.38$: each node has about 38% of the voltage of the node before it. The voltage dies away in a geometric series, rung by rung.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - For an infinite ladder, **do not solve the quadratic**: use the bounds, then test the options in $R = R_s + R_p \parallel R$. The right option satisfies it.
 - Bounds: $R_s < R_{in} < R_s + R_p$ for a ladder starting with a series element.

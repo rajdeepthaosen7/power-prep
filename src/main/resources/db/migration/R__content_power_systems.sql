@@ -6536,6 +6536,7 @@ $$\frac{1}{N}\left(\ln d_1 + \ln d_2 + \dots + \ln d_N\right) = \ln\sqrt[N]{d_1 
 
 That is all a GMD is: it lets one distance stand for many, inside the same logarithm.
 
+<!-- paper: 2022 -->
 ```example Worked example 1: GMR of four strands
 Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
 :::given 4 strands, side $2r$, diagonal $2\sqrt2 r$
@@ -7152,6 +7153,7 @@ Then the whole of $IZ$ lies along $V_R$, so the drop is simply $IZ$.
 
 Calculus gives the same answer: differentiate $R\cos\phi + X\sin\phi$ and set it to zero, $-R\sin\phi + X\cos\phi = 0$, so $\tan\phi = X/R$. The shadow picture gets there with no calculation.
 
+<!-- paper: 2025 -->
 ```example Feeder with R/X = 5
 :::given
 A distribution feeder has $R/X = 5$ (mostly resistance, as low-voltage cables are).
@@ -9137,6 +9139,7 @@ $-0.6\times50 = -30$ kV
 ```
 
 ## Many reflections: the Bewley lattice diagram
+<!-- gate: skip -->
 
 On a line of finite length, the reflected wave travels back to the source end and reflects **again**, then again at the far end, and so on. To keep track of all these trips, draw a **lattice diagram** (Bewley diagram): distance along the line goes across, time goes down, and each wave is a slanted line bouncing between the two ends. Every time a wave arrives at an end, multiply it by that end''s $\Gamma$.
 
@@ -9180,6 +9183,7 @@ $150 - 25 = 125$ kV
 ```
 
 ## Protecting equipment from surges
+<!-- gate: skip -->
 
 ```remember
 - A short **cable section** in front of a substation lowers the surge reaching the equipment, because its low $Z_c$ gives a small $\tau$ (as in the 400 Ω to 100 Ω example: only 0.4 of the wave gets in).

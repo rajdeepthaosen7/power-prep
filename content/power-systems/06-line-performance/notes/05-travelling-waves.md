@@ -230,6 +230,7 @@ $-0.6\times50 = -30$ kV
 ```
 
 ## Many reflections: the Bewley lattice diagram
+<!-- gate: skip -->
 
 On a line of finite length, the reflected wave travels back to the source end and reflects **again**, then again at the far end, and so on. To keep track of all these trips, draw a **lattice diagram** (Bewley diagram): distance along the line goes across, time goes down, and each wave is a slanted line bouncing between the two ends. Every time a wave arrives at an end, multiply it by that end's $\Gamma$.
 
@@ -273,6 +274,7 @@ $150 - 25 = 125$ kV
 ```
 
 ## Protecting equipment from surges
+<!-- gate: skip -->
 
 ```remember
 - A short **cable section** in front of a substation lowers the surge reaching the equipment, because its low $Z_c$ gives a small $\tau$ (as in the 400 Ω to 100 Ω example: only 0.4 of the wave gets in).

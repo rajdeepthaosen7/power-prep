@@ -380,6 +380,7 @@ $1.875\times\dfrac{4}{4+2} = 1.25$ A
 ```
 
 ### Tellegen's theorem: power always balances
+<!-- gate: skip -->
 
 Superposition fails for power, but power is never lost. In **any** circuit, the power delivered by some branches equals the power absorbed by the others.
 

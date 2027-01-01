@@ -165,6 +165,7 @@ The laminations run **along** the flux, so the flux goes easily along each sheet
 ```
 
 ## Core-type and shell-type transformers
+<!-- gate: skip -->
 
 | | **Core type** | **Shell type** |
 |---|---|---|
