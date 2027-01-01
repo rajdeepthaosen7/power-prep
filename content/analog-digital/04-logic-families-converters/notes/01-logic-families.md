@@ -350,6 +350,7 @@ $10\times0.436\times1.5$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Fastest: ECL. Lowest power: CMOS. TTL basic gate: NAND.

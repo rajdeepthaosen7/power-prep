@@ -216,6 +216,7 @@ Open the branch that carries the **least current** when the ring is closed. The 
 ```
 
 ## Kelvin's law: the cheapest conductor size
+<!-- gate: skip -->
 
 A thicker conductor costs more to buy, but loses less energy every year. Look at the two yearly costs that depend on the cross-section $a$:
 

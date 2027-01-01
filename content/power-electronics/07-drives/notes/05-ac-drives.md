@@ -407,6 +407,7 @@ $V = 400/3 = 133.3$ V
 :::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 8: voltage and frequency for maximum starting torque (2)
 :::given
 A 3-phase, 400 V, 4-pole, 50 Hz star connected motor has, referred to the stator, $R_r' = 1\ \Omega$ and $X_s = X_r' = 2\ \Omega$. Stator resistance, magnetising reactance and core loss are neglected. It runs on constant V/f control.

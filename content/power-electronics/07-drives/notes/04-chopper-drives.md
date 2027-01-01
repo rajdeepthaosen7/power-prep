@@ -233,6 +233,7 @@ $2314$ W
 ```
 
 ### Dynamic braking with a chopper-controlled resistor
+<!-- gate: skip -->
 
 If the supply cannot accept power (for example a diode rectifier feeds the dc line), the braking energy must be burnt in a resistor. A chopper switch placed **across** the braking resistor $R$ lets us vary its effective value smoothly: when the switch is on, the resistor is shorted; when off, the current goes through $R$. The resistor is in circuit for $(1 - D)$ of the time, so on average
 

@@ -16162,6 +16162,7 @@ one pole at the origin and two zeros: the lag part and the lead part together, a
 ```
 
 ## On-off control: the simplest controller of all
+<!-- gate: skip -->
 
 A home water heater, an electric iron, a fridge and a water-tank pump with a float switch do not have PID. Their controller has only two positions: **full on** or **off**. This is **on-off** (two-position) control. It is cheap, rugged and good enough when small swings do not matter.
 

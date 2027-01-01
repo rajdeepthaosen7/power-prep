@@ -5950,6 +5950,7 @@ Open the branch that carries the **least current** when the ring is closed. The 
 ```
 
 ## Kelvin''s law: the cheapest conductor size
+<!-- gate: skip -->
 
 A thicker conductor costs more to buy, but loses less energy every year. Look at the two yearly costs that depend on the cross-section $a$:
 
@@ -16658,10 +16659,12 @@ The contacts are in a sealed bottle at a very low pressure ($10^{-7}$ to $10^{-5
 Why not above about 33 kV? A vacuum gap''s strength does not grow in proportion to its length, so very high voltages would need several bottles in series.
 
 ## 5. Air-break breakers and MCBs
+<!-- gate: skip -->
 
 Used at low voltage. The arc is lengthened by **arc runners** and split in **arc chutes** (high resistance method). Every short arc needs a certain minimum voltage to keep burning (mostly dropped near its two ends). Split one arc into ten short arcs in series and the voltage needed goes up about ten times. Once the voltage needed is more than the supply can give, the arc dies.
 
 ## Low-voltage protective devices
+<!-- gate: skip -->
 
 | Device | Protects against |
 |---|---|
@@ -16717,6 +16720,7 @@ $1.4$
 ```
 
 ## Isolators and earthing switches
+<!-- gate: skip -->
 
 ```definition
 **Isolator (disconnector):** a switch that opens a circuit **only under no-load** condition. It has no arc-quenching ability. It is used to isolate equipment for maintenance after the breaker has opened.

@@ -13118,6 +13118,7 @@ So for any $\alpha \le \phi$ the output either stays the full sine (no control) 
 - Pure resistor: $\phi = 0$, range $0$ to $\pi$. Pure inductor: $\phi = 90°$, range $90°$ to $180°$.
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 7: the minimum firing angle
 :::given
 A single-phase TRIAC-based ac voltage controller feeds a series R-L load from 230 V, 50 Hz. $R = 10$ Ω and $L = 18.37$ mH.
@@ -15377,6 +15378,7 @@ $2 \times 104.7 \div 60 = 3.49$ s
 
 This gives the rule for the **fastest** speed change: keep the motor torque at the largest value the drive allows (its current limit) all the way, then drop it to the load torque just as the final speed is reached.
 
+<!-- paper: 2025 -->
 ```example Worked example 5: the fastest path on a torque-speed map
 :::given
 An induction motor drive can give any torque inside the rectangle O-Q-R-E (O the origin, Q the maximum torque at zero speed, R the maximum torque at the final speed, E zero torque at the final speed). The load torque line starts at F (a small torque at standstill) and rises to S, at the final speed just below R. P is a lower torque level on the torque axis. The drive must go from O (rest) to S (final speed, carrying the load).
@@ -15424,6 +15426,7 @@ $$W_{motor} = \underbrace{\tfrac12 J(\omega_2^2 - \omega_1^2)}_{\text{stored in 
 For a constant load torque the second part is $T_L \times$ (angle turned) $= T_L \times \omega_{avg} \times t$.
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 6: energy taken during a speed ramp
 :::given
 A 4-pole induction motor with inertia 0.1 kg m² drives a constant load torque of 2 N m. Its speed is raised in a straight line from 1000 rpm to 1500 rpm in 4 s. Losses in the motor are neglected.
@@ -16500,6 +16503,7 @@ $180° - 51.1° = 128.9°$
 :::remember **V_a = −(E − IR), α > 90°.**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 8: braking at half speed
 :::given
 A single-phase full-controlled bridge on 240 V, 50 Hz is used for regenerative braking of a separately excited motor rated 210 V, 10 A, 1200 rpm, $R_a = 1$ Ω, with constant field. The motor runs at 600 rpm and its armature terminals are reversed for regenerative braking. The armature current is to stay at its rated value.
@@ -17213,6 +17217,7 @@ $2314$ W
 ```
 
 ### Dynamic braking with a chopper-controlled resistor
+<!-- gate: skip -->
 
 If the supply cannot accept power (for example a diode rectifier feeds the dc line), the braking energy must be burnt in a resistor. A chopper switch placed **across** the braking resistor $R$ lets us vary its effective value smoothly: when the switch is on, the resistor is shorted; when off, the current goes through $R$. The resistor is in circuit for $(1 - D)$ of the time, so on average
 
@@ -17868,6 +17873,7 @@ $V = 400/3 = 133.3$ V
 :::remember **k = R_r/(X_s + X_r), f = 50k, V = V_r·k.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 8: voltage and frequency for maximum starting torque (2)
 :::given
 A 3-phase, 400 V, 4-pole, 50 Hz star connected motor has, referred to the stator, $R_r'' = 1\ \Omega$ and $X_s = X_r'' = 2\ \Omega$. Stator resistance, magnetising reactance and core loss are neglected. It runs on constant V/f control.

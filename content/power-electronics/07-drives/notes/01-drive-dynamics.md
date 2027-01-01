@@ -211,6 +211,7 @@ $2 \times 104.7 \div 60 = 3.49$ s
 
 This gives the rule for the **fastest** speed change: keep the motor torque at the largest value the drive allows (its current limit) all the way, then drop it to the load torque just as the final speed is reached.
 
+<!-- paper: 2025 -->
 ```example Worked example 5: the fastest path on a torque-speed map
 :::given
 An induction motor drive can give any torque inside the rectangle O-Q-R-E (O the origin, Q the maximum torque at zero speed, R the maximum torque at the final speed, E zero torque at the final speed). The load torque line starts at F (a small torque at standstill) and rises to S, at the final speed just below R. P is a lower torque level on the torque axis. The drive must go from O (rest) to S (final speed, carrying the load).
@@ -258,6 +259,7 @@ $$W_{motor} = \underbrace{\tfrac12 J(\omega_2^2 - \omega_1^2)}_{\text{stored in 
 For a constant load torque the second part is $T_L \times$ (angle turned) $= T_L \times \omega_{avg} \times t$.
 ```
 
+<!-- paper: 2022 -->
 ```example Worked example 6: energy taken during a speed ramp
 :::given
 A 4-pole induction motor with inertia 0.1 kg m² drives a constant load torque of 2 N m. Its speed is raised in a straight line from 1000 rpm to 1500 rpm in 4 s. Losses in the motor are neglected.

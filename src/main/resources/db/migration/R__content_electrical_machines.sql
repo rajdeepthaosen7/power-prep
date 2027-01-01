@@ -24606,6 +24606,7 @@ $3 \times 1905.3 \times 138.7 = 792\,800$ W
 :::remember **IX = V tan δ.**
 ```
 
+<!-- paper: 2025 -->
 ```example Worked example 7: load angle given in mechanical degrees
 A $\given{6.6\ \text{kV}}$, $\given{6\text{-pole}}$, star-connected synchronous motor has $E = V$ and in phase at no load. Under load the $E$ phasor swings back by $\given{1.5°\ \text{mechanical}}$. With $\given{X_s = 4\ \Omega}$ per phase, find the armature current.
 :::given $V_L = 6.6$ kV, $P = 6$, swing 1.5° mech, $X_s = 4\ \Omega$
