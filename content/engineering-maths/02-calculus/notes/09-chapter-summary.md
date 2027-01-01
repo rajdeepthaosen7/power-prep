@@ -44,5 +44,6 @@
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Calculus carries about 2 to 3 marks in a GATE EE paper. Maxima and minima comes almost every year; definite integrals and continuity or differentiability come most years; double integrals, series and roots of polynomials come now and then.

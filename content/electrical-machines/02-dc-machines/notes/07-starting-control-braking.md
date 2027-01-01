@@ -52,6 +52,7 @@ During starting, keep the **field at full strength** (field rheostat fully cut o
 Small motors (below about 1 kW) can be switched on directly: their armature resistance is relatively larger and their inertia small, so the current falls quickly.
 
 ## Designing the starter steps
+<!-- gate: skip -->
 
 How large should each section of the starter be? The idea: let the current swing between a **top limit** $I_1$ (the largest the motor can safely take) and a **bottom limit** $I_2$ (enough torque to keep accelerating).
 
@@ -122,6 +123,7 @@ $0.5 \times 60 = 30$ A
 ```
 
 ## The three-point starter: a guided tour
+<!-- gate: skip -->
 
 ![Three-point starter connected to a shunt motor](fig:em2-starter)
 

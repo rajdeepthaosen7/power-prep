@@ -244,6 +244,7 @@ The cure is a **guard ring**: a metal ring round the measuring plate, connected 
 **Loss of charge** is a neat way to measure a very high resistance. Charge a capacitor $C$ to $V$, let it leak through the unknown for a time $t$, and see what voltage $v$ is left: $R = \dfrac{t}{C\ln(V/v)}$.
 
 ## The megger
+<!-- gate: skip -->
 
 An electrician must check insulation at a pole or in a cellar, with no laboratory and no mains. The **megger** was made for that: a high-voltage source and a megohm meter in one box.
 

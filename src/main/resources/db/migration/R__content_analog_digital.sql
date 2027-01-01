@@ -2103,6 +2103,7 @@ The test "above 9 or carry" is $C + S_3S_2 + S_3S_1$.
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Half adder: $S = A\oplus B$, $C = AB$. Outputs for given inputs.
@@ -2546,6 +2547,7 @@ factor $(B + C)$
 **Bigger decoders.** To make a 4-to-16 from two 3-to-8, give the three low bits to both, and use the highest bit to enable the first one or the second one. For a 6-to-64 from 3-to-8 decoders: 8 at the end and 1 to choose among them, 9 in all.
 
 ### Encoder: from one wire to a number
+<!-- gate: skip -->
 
 ```definition
 - **Encoder** ($2^n$ to $n$): the reverse of a decoder. It gives the number of the input that is active. Example: a keypad, one key down, and its number comes out.
@@ -2568,6 +2570,7 @@ The plain encoder has a limitation. Press keys 1 and 2 together and it gives $01
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Select lines of a $2^n$:1 MUX: $n$. A 16:1 needs 4.
@@ -2883,6 +2886,7 @@ Now how do we get more bits? Ask more questions at once. For 2 bits we must tell
 ```
 
 ## Parity generator and checker
+<!-- gate: skip -->
 
 A message of bits travels along a noisy line. One bit flips. How can the receiver notice? The idea: add one more bit, so that the number of ones is always **even**. If the receiver counts an odd number, something went wrong.
 
@@ -2978,6 +2982,7 @@ $1, 0, 1, 1$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - 1-bit: $A\bar B$, $\bar AB$, XNOR.
@@ -5722,6 +5727,7 @@ $5/13$ mA
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Cut-in voltage: Si 0.7 V, Ge 0.3 V. $V_T$ = 26 mV.
@@ -6359,6 +6365,7 @@ The **full-wave doubler** is simpler: one half wave fills one capacitor, the oth
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $V_{dc}$ and PIV of half wave, centre tap and bridge.
@@ -6868,6 +6875,7 @@ $2.5$ V, below 5: Zener off, right
 ```
 
 ## Other special diodes
+<!-- gate: skip -->
 
 Each of them uses one small piece of what you already know about the junction.
 
@@ -6919,6 +6927,7 @@ $\sqrt{4/16} = 1/2$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - A Zener works in reverse breakdown, as a voltage regulator.

@@ -207,6 +207,7 @@ $5/13$ mA
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Cut-in voltage: Si 0.7 V, Ge 0.3 V. $V_T$ = 26 mV.

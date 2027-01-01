@@ -284,6 +284,7 @@ factor $(B + C)$
 **Bigger decoders.** To make a 4-to-16 from two 3-to-8, give the three low bits to both, and use the highest bit to enable the first one or the second one. For a 6-to-64 from 3-to-8 decoders: 8 at the end and 1 to choose among them, 9 in all.
 
 ### Encoder: from one wire to a number
+<!-- gate: skip -->
 
 ```definition
 - **Encoder** ($2^n$ to $n$): the reverse of a decoder. It gives the number of the input that is active. Example: a keypad, one key down, and its number comes out.
@@ -306,6 +307,7 @@ The plain encoder has a limitation. Press keys 1 and 2 together and it gives $01
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Select lines of a $2^n$:1 MUX: $n$. A 16:1 needs 4.

@@ -552,6 +552,7 @@ The **full-wave doubler** is simpler: one half wave fills one capacitor, the oth
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $V_{dc}$ and PIV of half wave, centre tap and bridge.

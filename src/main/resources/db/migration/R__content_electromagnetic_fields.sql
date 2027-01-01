@@ -2962,6 +2962,7 @@ $\rho_v = -10\times8.85\times10^{-12}$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Inside a conductor at rest $E = 0$; the whole body is at one potential; charge is only on the surface.
@@ -3460,6 +3461,7 @@ $11.5 > 3$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Dielectric strength depends on thickness, temperature, moisture, frequency. Unit: kV/mm.
@@ -4072,6 +4074,7 @@ $V = 10\times5 + 4\times5 = 70$ kV
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $C$ goes with area, with $\varepsilon_r$, and with one over the gap.

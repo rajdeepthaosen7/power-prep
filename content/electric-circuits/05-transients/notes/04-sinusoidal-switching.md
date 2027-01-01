@@ -227,6 +227,7 @@ $\ans{i = 10(1 - \cos314t)\text{ A}}$, swinging between 0 and $\ans{20\text{ A}}
 ```
 
 ## Why breakers have a "making current" rating
+<!-- gate: skip -->
 
 A circuit breaker may have to **close** onto a fault (a short circuit). It cannot choose the angle, so it must survive the worst case: the full DC offset and the doubling effect on the first peak.
 

@@ -183,6 +183,7 @@ $0.129$ s
 
 From topic 3: a pole at angle $\theta$ from the negative real axis has $\zeta = \cos\theta$ and real part $\zeta\omega_n = \omega_n\cos\theta$.
 
+<!-- paper: 2024 -->
 ```example Compare settling times
 :::given System 1: $\given{\omega_n = 3\ \text{rad/s},\ \theta = 60^\circ}$. System 2: $\given{\omega_n = 1\ \text{rad/s},\ \theta = 70^\circ}$
 :::find Which settles slower?

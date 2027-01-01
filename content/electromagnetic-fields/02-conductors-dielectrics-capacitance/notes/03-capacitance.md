@@ -440,6 +440,7 @@ $V = 10\times5 + 4\times5 = 70$ kV
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $C$ goes with area, with $\varepsilon_r$, and with one over the gap.

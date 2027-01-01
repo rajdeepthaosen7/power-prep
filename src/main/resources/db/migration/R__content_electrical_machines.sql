@@ -6599,6 +6599,7 @@ A wave winding needs only **two brushes**, whatever the number of poles (more ca
 ![Lap and wave windings drawn as parallel paths of emfs: same 12 conductors, different grouping](fig:em2-paths)
 
 ### The commutator pitch, and why some wave windings need a dummy coil
+<!-- gate: skip -->
 
 The **commutator pitch** $y_c$ is how many segments the winding moves forward from the start of one coil to the start of the next.
 
@@ -8014,6 +8015,7 @@ Now raise the field resistance. The line gets **steeper**. At one particular val
 ```
 
 ### Critical speed, derived
+<!-- gate: skip -->
 
 At a fixed field current, $E$ is proportional to speed (topic 2, $E$ goes with $\phi N$). So if we run the machine slower, every point of the OCC shrinks in the same ratio, and so does its starting slope.
 
@@ -8090,6 +8092,7 @@ $1.64 \times 150 = 245.5$ V
 ```
 
 ### Why a shunt generator fails to build up
+<!-- gate: skip -->
 
 ```remember
 1. **No residual magnetism** (a new machine, or one that has lost it). Cure: **flash the field**, i.e. connect it to a battery for a moment.
@@ -8183,6 +8186,7 @@ $20 \div 220 = 0.0909$
 ```
 
 ## Generators in parallel (a short note)
+<!-- gate: skip -->
 
 Two DC generators can share a load when connected in parallel. Shunt generators share load well, because their falling curves make them stable: if one takes more load, its voltage drops, so it hands load back to the other.
 
@@ -9355,6 +9359,7 @@ During starting, keep the **field at full strength** (field rheostat fully cut o
 Small motors (below about 1 kW) can be switched on directly: their armature resistance is relatively larger and their inertia small, so the current falls quickly.
 
 ## Designing the starter steps
+<!-- gate: skip -->
 
 How large should each section of the starter be? The idea: let the current swing between a **top limit** $I_1$ (the largest the motor can safely take) and a **bottom limit** $I_2$ (enough torque to keep accelerating).
 
@@ -9425,6 +9430,7 @@ $0.5 \times 60 = 30$ A
 ```
 
 ## The three-point starter: a guided tour
+<!-- gate: skip -->
 
 ![Three-point starter connected to a shunt motor](fig:em2-starter)
 

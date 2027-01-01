@@ -335,6 +335,7 @@ $2.5$ V, below 5: Zener off, right
 ```
 
 ## Other special diodes
+<!-- gate: skip -->
 
 Each of them uses one small piece of what you already know about the junction.
 
@@ -386,6 +387,7 @@ $\sqrt{4/16} = 1/2$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - A Zener works in reverse breakdown, as a voltage regulator.

@@ -256,6 +256,7 @@ The test "above 9 or carry" is $C + S_3S_2 + S_3S_1$.
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Half adder: $S = A\oplus B$, $C = AB$. Outputs for given inputs.

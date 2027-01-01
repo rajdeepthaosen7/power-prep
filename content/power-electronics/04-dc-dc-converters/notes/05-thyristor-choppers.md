@@ -117,6 +117,7 @@ $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter
 :::remember **t_c = CV/I.**
 ```
 
+<!-- paper: 2024 -->
 ```example Worked example 3: a capacitor charged to 50 V
 :::given
 A forced-commutated thyristor step-down chopper from 50 V. The 10 µF capacitor is initially charged to 50 V with the polarity that reverse biases $Th_M$ when $Th_A$ is fired. The load current is constant at 10 A.
