@@ -124,6 +124,7 @@ $800/4 = 200$ A
 ```
 
 ### Turn-off waveform and the snubber
+<!-- gate: skip -->
 
 ![GTO turn-off: anode current, anode voltage and gate current against time. After the negative gate current starts, the anode current stays up for the storage time t_s, then falls fast in t_f, then a small tail dies away in t_t. The anode voltage rises with a spike as the current falls](fig:pe1-gto-turnoff)
 
@@ -237,6 +238,7 @@ TRIAC, each point explained above:
 ```
 
 ## DIAC: the trigger for a TRIAC
+<!-- gate: skip -->
 
 A **DIAC** (diode for alternating current) is a TRIAC with no gate: a symmetric stack of layers with only **two terminals**, T1 and T2. It is a **trigger** device, not a power switch.
 
@@ -266,6 +268,7 @@ DIAC: two terminals, no gate, symmetric; breaks over at about 30 V in either dir
 ```
 
 ## Thyristors with special jobs: LASCR and RCT
+<!-- gate: skip -->
 
 ### Light-activated SCR (LASCR)
 
@@ -285,6 +288,7 @@ In many inverters and choppers, every SCR needs a diode in anti-parallel to carr
 - Because the built-in diode clamps the reverse voltage on the SCR part to about 1 V during commutation, the SCR part recovers more slowly (its turn-off time rises), so RCTs are made as fast thyristors to make up for it.
 
 ## Voltage-controlled newcomers: MCT and SIT
+<!-- gate: skip -->
 
 ### MOS-controlled thyristor (MCT)
 
@@ -314,6 +318,7 @@ Its current is carried by **majority carriers** only, like a MOSFET's, so it is 
 ```
 
 ## UJT: the firing device for SCRs
+<!-- gate: skip -->
 
 The **unijunction transistor** (UJT) is not a power switch at all. It is a small device used to make the **firing pulses** for SCRs, in a circuit called a relaxation oscillator.
 

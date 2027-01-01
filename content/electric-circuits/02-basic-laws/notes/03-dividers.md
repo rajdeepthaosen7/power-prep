@@ -419,6 +419,7 @@ Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; curr
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Divider answers are fractions of the supply: write the ratio first (80 : 20 = 4 : 1, so 4/5 of 25 V).
 - For three or more parallel branches, write conductances over a common denominator (eighths, twelfths) and count.

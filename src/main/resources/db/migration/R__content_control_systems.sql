@@ -327,6 +327,7 @@ That growing swing is **instability**. An open-loop system cannot do this to its
 ```
 
 ## Servomechanisms and regulators
+<!-- gate: skip -->
 
 Closed-loop systems come in two flavours, depending on what the reference does.
 
@@ -3674,6 +3675,7 @@ Force ↔ torque, $x$ ↔ $\theta$, $v$ ↔ $\omega$, $M$ ↔ $J$, $B$ ↔ $B$, 
 A motor driving a load with no spring has $K = 0$: $\dfrac{\Theta}{T} = \dfrac{1}{s(Js + B)}$. The free $s$ is an integrator (topic 2): a steady torque makes the angle keep growing, while the speed settles at $\omega = T/B$.
 
 ## Gear trains: the load as the motor feels it
+<!-- gate: skip -->
 
 ![A small gear with N₁ teeth on the motor shaft drives a big gear with N₂ teeth on the load shaft](fig:ct1-gear-train)
 

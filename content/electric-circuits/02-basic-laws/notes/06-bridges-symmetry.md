@@ -325,6 +325,7 @@ $R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, hal
 ![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
 
 ### The cube of twelve resistors
+<!-- gate: skip -->
 
 Twelve equal resistors $R$ form the edges of a cube. Find the resistance between two **opposite** corners A and B (the ends of the long diagonal through the cube).
 
@@ -387,6 +388,7 @@ The farther, the larger ✓. For 6 Ω: 3.5, 4.5 and 5 Ω.
 - **Across a face diagonal**: $\tfrac34R$. Reason: four corners lie on the middle plane half-way between A and B, so all four are at $V/2$, and the two edges joining them carry nothing. Remove those two edges; what is left is two paths of $2R$ (through the face) and one path of $3R$ (round the back face), all in parallel: $2R \parallel 2R \parallel 3R = R \parallel 3R = \tfrac34R$.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Always test $PS = QR$ first. If it holds, the middle branch disappears.
 - Look for mirror symmetry before writing any equation.

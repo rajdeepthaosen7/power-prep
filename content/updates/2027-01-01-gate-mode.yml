@@ -1,0 +1,11 @@
+title: GATE mode on the 15 chapters of GATE mock 1
+lines:
+  - "Press GATE on a chapter page. It shows how many marks GATE gives the chapter and the ideas it asks again and again. Press an idea to go to its questions."
+  - "Questions: only GATE ones, with the repeated ideas first. Parts that GATE has not asked are left out of the notes, and Full content brings them back. GATE 2022, 2024, 2025 and 2026 stay out of it until you have taken them."
+  - "From 4 January until GATE, chapters open in GATE mode. The APSC view is as before."
+links:
+  - page: /study/electric-circuits/c/theorems
+    label: Network theorems
+  - page: /study/signals-systems/c/signals-basics
+    label: Signals and system properties
+web_prs: [124]

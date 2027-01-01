@@ -448,6 +448,7 @@ Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 
 In every complete circuit, **total power delivered = total power absorbed** (Chapter 1). This is not a new law: multiply each KVL term by the loop current and you get it, as in the 24 V example above. After solving, check it. It catches sign mistakes quickly.
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Find a current by KCL on a **big boundary** before writing node equations.
 - For $V_{AB}$, pick the path through **sources and known currents** only.

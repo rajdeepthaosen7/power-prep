@@ -5,6 +5,7 @@ Before we do anything with a signal we ask a few yes/no questions about it. Is i
 Think of sorting a pile of letters by size, by colour and by stamp. One letter can be "large, white, foreign" at the same time. In the same way one signal can be "even, periodic and non-causal" at the same time ($\cos t$ is all three). The questions are separate, so we take them one at a time.
 
 ## Deterministic and random signals
+<!-- gate: skip -->
 
 ```definition
 A **deterministic** signal is known exactly at every time by a formula or a graph, such as $x(t) = 5\cos(100\pi t)$.

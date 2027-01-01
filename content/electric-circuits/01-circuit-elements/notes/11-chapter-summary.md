@@ -161,6 +161,7 @@ $\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
 ```
 
 ## Working without a calculator
+<!-- gate: skip -->
 
 APSC does not allow a calculator, and it asks only MCQs. These habits save time in every chapter.
 

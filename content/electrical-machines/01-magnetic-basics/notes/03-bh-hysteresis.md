@@ -219,6 +219,7 @@ $P_h = 0.45 \times 50 = 22.5\ \text{W}$
 ![Hysteresis loops of a soft and a hard material](fig:em1-hysteresis)
 
 ## Soft and hard magnetic materials
+<!-- gate: skip -->
 
 The shape of the hysteresis loop decides what a material is good for. A core that is magnetised 50 times a second wants a **thin** loop, because the loop area is lost every cycle. A permanent magnet wants a **fat** loop, because a high $B_r$ means a strong magnet and a high $H_c$ means it is hard to demagnetise by knocks, heat or stray fields.
 
@@ -257,6 +258,7 @@ Ferrite is **not** used for 50 Hz power transformers: its low saturation flux de
 ```
 
 ## Curie temperature
+<!-- gate: skip -->
 
 Heat makes atoms jiggle. Above a certain temperature the jiggling is strong enough to break the "point the same way as your neighbour" rule, the domains fall apart, and the iron stops being strongly magnetic.
 
@@ -269,6 +271,7 @@ Heat makes atoms jiggle. Above a certain temperature the jiggling is strong enou
 When it cools again the domains form again, but pointing every which way: a magnet heated past its Curie temperature comes back as unmagnetised iron. A transformer core works far below its Curie temperature, so this matters mainly for permanent magnets in hot motors.
 
 ## Magnetostriction: why transformers hum
+<!-- gate: skip -->
 
 ```definition
 **Magnetostriction** is the small change in the dimensions of a ferromagnetic material when it is magnetised. A piece of iron stretches or shrinks by a few parts in a million as its domains line up.

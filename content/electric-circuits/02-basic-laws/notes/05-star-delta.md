@@ -321,6 +321,7 @@ The same 19.1 Ω, as it must be: both conversions describe the same network.
 ```
 
 ## Without a calculator
+<!-- gate: skip -->
 
 - Equal resistors: divide or multiply by 3, nothing more.
 - For delta to star, the bottom is the same for all three arms; compute it once.

@@ -235,6 +235,7 @@ That growing swing is **instability**. An open-loop system cannot do this to its
 ```
 
 ## Servomechanisms and regulators
+<!-- gate: skip -->
 
 Closed-loop systems come in two flavours, depending on what the reference does.
 

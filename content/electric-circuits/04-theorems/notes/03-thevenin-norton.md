@@ -300,6 +300,7 @@ A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacito
 Look again at the line. An **ideal voltage source** alone has a flat line: $V_{oc} = V_s$ but $I_{sc}$ is infinite, so there is no Norton form. An **ideal current source** alone has a vertical line: $I_{sc} = I_s$ but $V_{oc}$ is infinite, so there is no Thevenin form.
 
 ## Substitution and compensation theorems
+<!-- gate: skip -->
 
 **Substitution theorem.** If we know the voltage $V$ across a branch and the current $I$ in it, we may replace that branch by an ideal voltage source $V$ or an ideal current source $I$, and nothing else in the circuit changes. Reason: the rest of the circuit only "knows" the branch through its $V$ and $I$; KCL and KVL are still satisfied with the same numbers. (We used this in the Thevenin proof.)
 

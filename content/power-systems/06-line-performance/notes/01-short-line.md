@@ -253,6 +253,7 @@ Then the whole of $IZ$ lies along $V_R$, so the drop is simply $IZ$.
 
 Calculus gives the same answer: differentiate $R\cos\phi + X\sin\phi$ and set it to zero, $-R\sin\phi + X\cos\phi = 0$, so $\tan\phi = X/R$. The shadow picture gets there with no calculation.
 
+<!-- paper: 2025 -->
 ```example Feeder with R/X = 5
 :::given
 A distribution feeder has $R/X = 5$ (mostly resistance, as low-voltage cables are).

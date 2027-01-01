@@ -16,6 +16,7 @@ $$\frac{1}{N}\left(\ln d_1 + \ln d_2 + \dots + \ln d_N\right) = \ln\sqrt[N]{d_1 
 
 That is all a GMD is: it lets one distance stand for many, inside the same logarithm.
 
+<!-- paper: 2022 -->
 ```example Worked example 1: GMR of four strands
 Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
 :::given 4 strands, side $2r$, diagonal $2\sqrt2 r$

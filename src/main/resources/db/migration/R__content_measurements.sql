@@ -203,6 +203,7 @@ Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
 ```
 
 ## Standards of measurement
+<!-- gate: skip -->
 
 You trust the doctor''s scale because someone checked it with better weights. Those weights were checked with still better ones, and so on up to the unit itself. Each link in that chain is a **standard**.
 
@@ -226,6 +227,7 @@ A meter does the same to a circuit. A voltmeter across two points takes a small 
 So a good meter should be hard to notice. A voltmeter needs a **very high** resistance (it takes almost no current). An ammeter, which sits in series, needs a **very low** resistance (it drops almost no voltage). We put numbers on this in the lesson on shunts and multipliers.
 
 ## Parts and family names you will be asked
+<!-- gate: skip -->
 
 Two small facts, with their reasons.
 

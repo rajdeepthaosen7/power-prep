@@ -1828,6 +1828,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```
 
 ### How the marks have come
+<!-- gate: skip -->
 
 Linear algebra carries about 3 to 4 marks in a GATE EE paper. Eigenvalues (with trace and determinant) are the most common, then systems of equations and rank, then Cayley-Hamilton. Since 2022 the paper also asks MSQs (more than one correct option) on properties: orthogonal matrices, unique solutions, common eigenvectors. For those, test each option on its own with a small $2 \times 2$ example.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;

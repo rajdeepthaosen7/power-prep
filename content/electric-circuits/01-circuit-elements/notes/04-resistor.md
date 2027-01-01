@@ -73,6 +73,7 @@ $\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the re
 ```
 
 ### Conductor resistance and insulation resistance of a cable
+<!-- gate: skip -->
 
 A cable has two very different resistances, and they behave in **opposite** ways with length.
 
@@ -173,6 +174,7 @@ The rise per °C (0.04 Ω for our coil) is fixed. But $\alpha$ divides it by the
 Same coil, same straight line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
 
 ### The no-calculator trick: the "zero point" of the line
+<!-- gate: skip -->
 
 Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ degrees, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$). (Real copper does not truly reach zero there; the straight line is only a handy picture.)
 
