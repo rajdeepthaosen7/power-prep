@@ -202,6 +202,7 @@ $2\times10^{-7}\times9\times10^8/0.2 = 900$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; for an electron $-e(\ldots)$.

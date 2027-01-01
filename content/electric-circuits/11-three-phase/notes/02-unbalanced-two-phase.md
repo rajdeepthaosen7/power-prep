@@ -213,6 +213,7 @@ $$V_{AN}Y_A + V_{BN}Y_B + V_{CN}Y_C = 0$$
 
 In words: the three currents that would flow if N' sat at N must already add to zero. A balanced load is one way, but special unequal loads can do it too. Then you could join N to N' and no current would flow in the wire.
 
+<!-- paper: 2022 -->
 ```example Choosing Z_C for zero neutral shift
 :::given
 Supply phase voltage $V$ (ABC). $\given{Z_A = 20\ \Omega}$, $\given{Z_B = 40\angle60^\circ\ \Omega}$, no neutral.
@@ -314,6 +315,7 @@ Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
 For an unbalanced load, the **two-wattmeter method still gives the total power** (Blondel's proof in topic 1 never assumed balance). But the formula $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$ is meaningless here, because the three phases do not share one angle $\phi$.
 
 ## Phase-sequence indicators
+<!-- gate: skip -->
 
 Before connecting a motor, or before joining two supplies, an electrician must know the sequence. A **phase-sequence indicator** tells it. There are two kinds.
 

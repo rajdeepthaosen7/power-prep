@@ -41,5 +41,6 @@
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Probability and statistics carries about 2 marks in a GATE EE paper. A question on a pdf (find the constant or a probability) or on dice, coins and balls comes almost every year; mean and variance of a random signal, and the binomial or geometric distribution, come most years; estimators and regression come now and then.

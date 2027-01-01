@@ -311,6 +311,7 @@ $$T_{min} = t_{pd} + t_{gate} + t_{setup}$$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - The two outputs of a flip-flop are complements.

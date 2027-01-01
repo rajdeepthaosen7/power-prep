@@ -3441,6 +3441,7 @@ $$T_{min} = t_{pd} + t_{gate} + t_{setup}$$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - The two outputs of a flip-flop are complements.
@@ -3852,6 +3853,7 @@ The input is 1,1,0,1,0,0,1,1,0,1,0,1,1,0. The detector gives 1 whenever the last
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $n$ flip-flops: up to $2^n$ states. MOD-$N$ divides the frequency by $N$.
@@ -4147,6 +4149,7 @@ $ABCD = 1000$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Moore: output from the state only. Mealy: from state and input.
@@ -4383,6 +4386,7 @@ duty $= T_1/(T_1 + T_2)$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - Bistable = flip-flop, monostable = one pulse, astable = clock.

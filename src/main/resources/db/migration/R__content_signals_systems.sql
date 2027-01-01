@@ -8575,6 +8575,7 @@ A periodic signal with fundamental $\omega_0$ can contain only the frequencies $
 ```
 
 ### Music and the prism
+<!-- gate: skip -->
 
 Play the note A on a violin, then on a flute. Both notes have the same fundamental, 440 Hz, and a tuner shows the same note. Yet you can tell at once which is which. Why? Because each instrument also sends out the harmonics, 880 Hz, 1320 Hz, 1760 Hz …, and each instrument has its **own mix** of them. The violin is rich in high harmonics and sounds bright. The flute has very few and sounds pure and soft. Musicians call this mix the **timbre** (tone colour).
 
@@ -9203,6 +9204,7 @@ $$\frac{x(t^-) + x(t^+)}{2}$$
 ```
 
 ### The Gibbs phenomenon
+<!-- gate: skip -->
 
 Look closely at the partial sums near a jump. They do not just round off the corner: they **overshoot**, then ripple. As you add more harmonics, the ripples squeeze closer to the jump, but the **height of the first overshoot does not shrink**. It settles at about **9 % of the jump**. For a $\pm A$ square wave the jump is $2A$, so the peak reaches about $1.18A$ however many terms you take. This is the **Gibbs phenomenon**.
 

@@ -23,6 +23,7 @@ A transformer has just three main parts:
 The two windings are **not connected electrically**. The only link between them is the **magnetic flux** in the core. Think of two people on opposite banks of a river who never touch, but pass work across with a rope on a pulley: the rope (the flux) carries the work from one side to the other.
 
 ### Core type and shell type
+<!-- gate: skip -->
 
 Look at the figure.
 
@@ -40,6 +41,7 @@ Look at the figure.
 What limits a transformer is **heat**. The losses that heat it are the **copper loss** (it depends on the **current**, as $I^2R$) and the **iron loss** (it depends on the **voltage**, which fixes the flux). Neither depends on the power factor of the load. A load of 100 A at 0.5 pf heats the windings exactly as much as 100 A at unity pf, even though it gets only half the useful power. So the safe limit is set by **volts × amps**, i.e. **VA**, whatever the power factor. That is why a transformer is rated in **kVA** (or MVA), not in kW. The power factor is decided by the customer's load, not by the transformer.
 
 ### Other parts you may be asked about
+<!-- gate: skip -->
 
 - **Transformer oil:** cools the windings (carries heat to the tank walls and radiators) and insulates them.
 - **Conservator:** a small drum on top of the tank. The oil expands and contracts with temperature; the conservator takes up the change so the main tank stays full.

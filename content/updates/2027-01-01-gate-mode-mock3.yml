@@ -1,0 +1,10 @@
+title: GATE mode on the 13 chapters of GATE mock 3
+lines:
+  - "Press GATE on a chapter page to see its marks in GATE, the ideas that come again and again, and only the GATE questions."
+  - "AC circuits, three phase power, transformers, diode rectifiers and load flow are in this set."
+links:
+  - page: /study/electric-circuits/c/sinusoidal-steady-state
+    label: Sinusoidal steady state
+  - page: /study/power-systems/c/load-flow
+    label: Load flow
+web_prs: [126]

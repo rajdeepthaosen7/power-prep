@@ -4537,6 +4537,7 @@ $6\times10^{-7}$ T
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m. Units: $H$ in A/m, $B$ in tesla.
@@ -4854,6 +4855,7 @@ half
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\oint\mathbf H\cdot d\mathbf l = I_{enc}$; point form $\nabla\times\mathbf H = \mathbf J$.
@@ -5197,6 +5199,7 @@ $B_{2x} = 10/5 = 2$ mT
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\oint\mathbf B\cdot d\mathbf S = 0$, $\nabla\cdot\mathbf B = 0$: no single poles, solenoidal field.
@@ -5466,6 +5469,7 @@ $2\times10^{-7}\times9\times10^8/0.2 = 900$
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\mathbf F = q(\mathbf E + \mathbf v\times\mathbf B)$; for an electron $-e(\ldots)$.
@@ -5743,6 +5747,7 @@ $\Phi = \displaystyle\int_0^5\int_1^2\dfrac\rho2\,d\rho\,dz = 5\times\dfrac{4 - 
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $L = \mu N^2A/l$, energy $\tfrac12LI^2$, energy density $B^2/2\mu$.

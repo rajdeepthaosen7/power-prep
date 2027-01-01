@@ -301,6 +301,7 @@ $P_{cu,FL} = P_i \div 0.64 = 1.5625\,P_i$
 ```
 
 ## All-day (energy) efficiency
+<!-- gate: skip -->
 
 A **distribution transformer** (the one on the pole near your house) is switched on all 24 hours, but it is fully loaded only for a few hours each evening. Its **iron loss runs all day**, even at 3 a.m. when nobody uses power, while its copper loss is large only for those few hours.
 

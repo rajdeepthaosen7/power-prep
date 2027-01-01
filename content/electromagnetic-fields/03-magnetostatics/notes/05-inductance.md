@@ -204,6 +204,7 @@ $\Phi = \displaystyle\int_0^5\int_1^2\dfrac\rho2\,d\rho\,dz = 5\times\dfrac{4 - 
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $L = \mu N^2A/l$, energy $\tfrac12LI^2$, energy density $B^2/2\mu$.

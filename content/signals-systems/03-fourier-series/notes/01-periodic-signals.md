@@ -391,6 +391,7 @@ A periodic signal with fundamental $\omega_0$ can contain only the frequencies $
 ```
 
 ### Music and the prism
+<!-- gate: skip -->
 
 Play the note A on a violin, then on a flute. Both notes have the same fundamental, 440 Hz, and a tuner shows the same note. Yet you can tell at once which is which. Why? Because each instrument also sends out the harmonics, 880 Hz, 1320 Hz, 1760 Hz …, and each instrument has its **own mix** of them. The violin is rich in high harmonics and sounds bright. The flute has very few and sounds pure and soft. Musicians call this mix the **timbre** (tone colour).
 

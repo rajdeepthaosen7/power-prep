@@ -4984,7 +4984,7 @@ $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::remember **Divide by the row''s sum.**
 ```
 
-**Where $\alpha = \frac{E[XY]}{E[Y^2]}$ comes from.** $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$. This is an upward parabola in $\alpha$. Its lowest point is where the slope is 0: $-2E[XY] + 2\alpha E[Y^2] = 0$. (GATE 2026: $E[XY] = 0.9$ and $E[Y^2] = 9$ give $\alpha = 0.1$. The other numbers in the question are not needed.)
+**Where $\alpha = \frac{E[XY]}{E[Y^2]}$ comes from.** $E[(X - \alpha Y)^2] = E[X^2] - 2\alpha E[XY] + \alpha^2E[Y^2]$. This is an upward parabola in $\alpha$. Its lowest point is where the slope is 0: $-2E[XY] + 2\alpha E[Y^2] = 0$. (For example, $E[XY] = 2$ and $E[Y^2] = 8$ give $\alpha = 0.25$. A question may also give $E[X^2]$; it is not needed.)
 
 ```example Worked example 7: minimising a mean square
 $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha Y)^2]$ smallest.
@@ -5988,6 +5988,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```
 
 ### How marks are spread
+<!-- gate: skip -->
 
 Probability and statistics carries about 2 marks in a GATE EE paper. A question on a pdf (find the constant or a probability) or on dice, coins and balls comes almost every year; mean and variance of a random signal, and the binomial or geometric distribution, come most years; estimators and regression come now and then.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;

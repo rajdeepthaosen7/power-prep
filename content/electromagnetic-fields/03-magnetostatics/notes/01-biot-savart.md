@@ -284,6 +284,7 @@ $6\times10^{-7}$ T
 ## How the exam asks it
 
 ### What APSC asks
+<!-- gate: skip -->
 
 ```remember
 - $\mathbf B = \mu\mathbf H$; $\mu_0 = 4\pi\times10^{-7}$ H/m. Units: $H$ in A/m, $B$ in tesla.
