@@ -268,6 +268,7 @@ $\sqrt3\times400\times32.66 = 22.6$ kVA
 | 3-ph half-wave | 3 | 150 Hz |
 | 3-ph full converter | 6 | 300 Hz |
 | 3-ph semi-converter | 6 below $\alpha = 60°$, 3 above | 300 Hz or 150 Hz |
+
 Ripple frequency $= p\times f$. The supply voltage level does not matter.
 ```
 

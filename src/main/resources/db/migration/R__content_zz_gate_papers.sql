@@ -14014,54 +14014,54 @@ Fixed voltage: more ω, less current. Power goes with the **square** of it.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For equilateral spacing of conductors of an untransposed 3-phase line, we have', 'For equilateral spacing of conductors of an untransposed 3-phase line, we have
-', '**Answer: (A) balanced receiving end voltage and no communication interference.**
+', '**Answer: (C) balanced receiving end voltage and communication interference.**
 
 ### The idea
 Why are long lines **transposed**, so that the three wires change their places along the way? If the wires lie side by side, the middle one is nearer to the others. Its inductance differs. Then the three voltage drops differ, and the voltages at the far end are no longer balanced. By changing places each wire has each position for a third of the way, and all becomes equal.
 
-But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. Nothing has to be made equal.
+But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. The voltages need no transposition. But transposition has a second job: it also cancels the hum in a telephone line nearby. Equal spacing cannot do this job.
 
 ### This question, step by step
 1. Equal distances give equal inductances, so equal drops. The receiving end voltage stays **balanced**.
-2. Three balanced currents in symmetric places add up to zero. From far away their fields cancel. So a telephone line nearby is not disturbed.
-3. Option **(A)**.
+2. A telephone line nearby is not equally far from the three wires. So the three fields do not cancel fully there, and a voltage is induced. Without transposition it adds up along the whole way: **interference** stays.
+3. Option **(C)**.
 
 ### Why not the others
-- **(C)** balanced, but with interference, is the main trap. Strictly speaking, close to the line a small field is left, because the three wires are not at the same spot. The textbook, and this paper, neglect it.
+- **(A)** balanced and no interference is the main trap. The three currents add up to zero, but their fields would cancel fully only if all three wires were at the same spot.
 - **(B)** and **(D)** say unbalanced. That is true for a **flat** line without transposition.
 
 ```remember
-Triangle with equal sides: **no transposition needed**. Flat line: transpose.
+Triangle with equal sides: voltages **balanced** without transposition, but **interference** stays. Transposition cures both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For equilateral spacing of conductors of an untransposed 3-phase line, we have'), stem_md = 'For equilateral spacing of conductors of an untransposed 3-phase line, we have
-', solution_md = '**Answer: (A) balanced receiving end voltage and no communication interference.**
+', solution_md = '**Answer: (C) balanced receiving end voltage and communication interference.**
 
 ### The idea
 Why are long lines **transposed**, so that the three wires change their places along the way? If the wires lie side by side, the middle one is nearer to the others. Its inductance differs. Then the three voltage drops differ, and the voltages at the far end are no longer balanced. By changing places each wire has each position for a third of the way, and all becomes equal.
 
-But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. Nothing has to be made equal.
+But if the wires stand at the corners of an **equilateral triangle**, all distances are equal from the beginning. The voltages need no transposition. But transposition has a second job: it also cancels the hum in a telephone line nearby. Equal spacing cannot do this job.
 
 ### This question, step by step
 1. Equal distances give equal inductances, so equal drops. The receiving end voltage stays **balanced**.
-2. Three balanced currents in symmetric places add up to zero. From far away their fields cancel. So a telephone line nearby is not disturbed.
-3. Option **(A)**.
+2. A telephone line nearby is not equally far from the three wires. So the three fields do not cancel fully there, and a voltage is induced. Without transposition it adds up along the whole way: **interference** stays.
+3. Option **(C)**.
 
 ### Why not the others
-- **(C)** balanced, but with interference, is the main trap. Strictly speaking, close to the line a small field is left, because the three wires are not at the same spot. The textbook, and this paper, neglect it.
+- **(A)** balanced and no interference is the main trap. The three currents add up to zero, but their fields would cancel fully only if all three wires were at the same spot.
 - **(B)** and **(D)** say unbalanced. That is true for a **flat** line without transposition.
 
 ```remember
-Triangle with equal sides: **no transposition needed**. Flat line: transpose.
+Triangle with equal sides: voltages **balanced** without transposition, but **interference** stays. Transposition cures both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'balanced receiving end voltage and no communication interference', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'balanced receiving end voltage and no communication interference', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'unbalanced receiving end voltage and no communication interference', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'balanced receiving end voltage and communication interference', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'balanced receiving end voltage and communication interference', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unbalanced receiving end voltage and communication interference', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
@@ -28034,7 +28034,7 @@ If C hangs free, nothing flows in its arm. From A to B one then sees only the tw
 - **(C)**, **(D)** also give 6 at first, then fail.
 
 ```remember
-**Half of the sum, then take one away each time.** Or simply test the options with the second sum.
+**Half of the sum, then take one away each time.** Or simply test the options with the second **and** the third sum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28057,7 +28057,7 @@ If C hangs free, nothing flows in its arm. From A to B one then sees only the tw
 - **(C)**, **(D)** also give 6 at first, then fail.
 
 ```remember
-**Half of the sum, then take one away each time.** Or simply test the options with the second sum.
+**Half of the sum, then take one away each time.** Or simply test the options with the second **and** the third sum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28193,7 +28193,7 @@ The equal star: $\dfrac{33^2}{20} = 54.45$ Ω, and 12% of it is 6.53 Ω. A delta
 
 ### Why not the others
 - The star value 6.5 is not among the options. So the word "each phase of the delta-connected side" decides. In another paper 6.5 could be there, as the main trap.
-- **(C) 18.5** and **(D) 8.7** come from no clear step. (D) is near to 163.35 × 0.12 with a slip.
+- **(C) 18.5** and **(D) 8.7** come from no clear step.
 
 The star side has no such problem: there the winding gets $\dfrac{220}{\sqrt3}$ kV and a third of the MVA. The threes cancel, and $\dfrac{220^2}{20}$ is right directly.
 
@@ -28222,7 +28222,7 @@ The equal star: $\dfrac{33^2}{20} = 54.45$ Ω, and 12% of it is 6.53 Ω. A delta
 
 ### Why not the others
 - The star value 6.5 is not among the options. So the word "each phase of the delta-connected side" decides. In another paper 6.5 could be there, as the main trap.
-- **(C) 18.5** and **(D) 8.7** come from no clear step. (D) is near to 163.35 × 0.12 with a slip.
+- **(C) 18.5** and **(D) 8.7** come from no clear step.
 
 The star side has no such problem: there the winding gets $\dfrac{220}{\sqrt3}$ kV and a third of the MVA. The threes cancel, and $\dfrac{220^2}{20}$ is right directly.
 
@@ -37457,7 +37457,7 @@ The top node is held at 10 V by the source. So P and Q each have only one equati
 3. Difference: $-6$ V. Option **(C)**.
 
 ### Why not the others
-- $+6$ V comes when the 2 A run the other way in the head. The great trap.
+- **(B) 10 V** comes when the 2 A run the other way in the head: $11.2-1.2$. The great trap. ($+6$ V would be $V_Q-V_P$.)
 - 2 V is the difference **without** the current source ($8-6$).
 
 ```remember
@@ -37479,7 +37479,7 @@ The top node is held at 10 V by the source. So P and Q each have only one equati
 3. Difference: $-6$ V. Option **(C)**.
 
 ### Why not the others
-- $+6$ V comes when the 2 A run the other way in the head. The great trap.
+- **(B) 10 V** comes when the 2 A run the other way in the head: $11.2-1.2$. The great trap. ($+6$ V would be $V_Q-V_P$.)
 - 2 V is the difference **without** the current source ($8-6$).
 
 ```remember
@@ -58949,16 +58949,20 @@ Speed zero: only compare **P_e with P_m** at this angle.
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2007-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows: $$\begin{bmatrix} fa \\ fb \\ fc \end{bmatrix} = k...', 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
+    VALUES (subj, tid, 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows: $$ \begin{bmatrix} fa \\ fb \\ fc \end{bmatrix} = k...', 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
 
-$$\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
-\begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}$$
+$$
+\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
+\begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}
+$$
 
 where $\alpha = e^{j\frac{2\pi}{3}}$ and $k$ is a constant. Now, if it is given that:
 
-$$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
+$$
+\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
 \begin{bmatrix} i_p \\ i_n \\ i_o \end{bmatrix} \quad\text{and}\quad
-\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
+\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}
+$$
 
 then,
 ', '**Answer: (B) $Z = \begin{bmatrix} 1.0 & 0.5 & 0.5 \\ 0.5 & 1.0 & 0.5 \\ 0.5 & 0.5 & 1.0 \end{bmatrix}$.**
@@ -58994,16 +58998,20 @@ $Z_p = Z_n$ → even matrix. Row sum = **Z_0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2007-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows: $$\begin{bmatrix} fa \\ fb \\ fc \end{bmatrix} = k...'), stem_md = 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows: $$ \begin{bmatrix} fa \\ fb \\ fc \end{bmatrix} = k...'), stem_md = 'Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
 
-$$\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
-\begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}$$
+$$
+\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
+\begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}
+$$
 
 where $\alpha = e^{j\frac{2\pi}{3}}$ and $k$ is a constant. Now, if it is given that:
 
-$$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
+$$
+\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
 \begin{bmatrix} i_p \\ i_n \\ i_o \end{bmatrix} \quad\text{and}\quad
-\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
+\begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}
+$$
 
 then,
 ', solution_md = '**Answer: (B) $Z = \begin{bmatrix} 1.0 & 0.5 & 0.5 \\ 0.5 & 1.0 & 0.5 \\ 0.5 & 0.5 & 1.0 \end{bmatrix}$.**
@@ -62555,7 +62563,7 @@ Reduce to **one** capacitor and **one** resistor. The current source asleep is a
 3. $6\times\dfrac23 = 4$ s. Option **(C)**.
 
 ### Why not the others
-- 1 s would come with $3\parallel3$: the source taken as a wire. The great trap.
+- 2 s would come with one 3 Ω alone: the source taken as a wire, which shorts the second 3 Ω. The great trap. 1 s would come with $3\parallel3$.
 - **(D) 9** $= 6\times1.5$: capacitors combined wrongly. **(B) ¼** upside down.
 
 ```remember
@@ -62577,7 +62585,7 @@ Reduce to **one** capacitor and **one** resistor. The current source asleep is a
 3. $6\times\dfrac23 = 4$ s. Option **(C)**.
 
 ### Why not the others
-- 1 s would come with $3\parallel3$: the source taken as a wire. The great trap.
+- 2 s would come with one 3 Ω alone: the source taken as a wire, which shorts the second 3 Ω. The great trap. 1 s would come with $3\parallel3$.
 - **(D) 9** $= 6\times1.5$: capacitors combined wrongly. **(B) ¼** upside down.
 
 ```remember
@@ -68842,7 +68850,7 @@ interpolar axis. If the brushes are now shifted, in the direction of rotation, t
 ', '**Answer: (A) Waveform (A): it falls in each interval and jumps up at its end.**
 
 ### The idea
-The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group begins **at** the pole centre (highest) and then only moves away from it, until the commutator hands over to the next one.
+The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group is already **past** the pole centre when it begins (highest) and then only moves further away from it, until the commutator hands over to the next one.
 
 ### This question
 High, falling, jump up, falling: option **(A)**.
@@ -68865,7 +68873,7 @@ interpolar axis. If the brushes are now shifted, in the direction of rotation, t
 ', solution_md = '**Answer: (A) Waveform (A): it falls in each interval and jumps up at its end.**
 
 ### The idea
-The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group begins **at** the pole centre (highest) and then only moves away from it, until the commutator hands over to the next one.
+The brush voltage is the sum of the five conductors between the brushes. Normally this group swings evenly about the pole centre: small ripple. With shifted brushes the group is already **past** the pole centre when it begins (highest) and then only moves further away from it, until the commutator hands over to the next one.
 
 ### This question
 High, falling, jump up, falling: option **(A)**.
@@ -76318,7 +76326,7 @@ If $g$ is just a single 1 at $n = 0$, then $y = h$: 1, ½, ¼, … The given val
 ### Why not the others
 - **(B) 1/2** divides: $y[1]/h[0]$, and forgets the second product. This is the main trap.
 - **(C) 1** takes $y[1]/h[1]$. Convolution is **not** a multiplication place by place.
-- **(D) 3/2** adds instead of subtracting.
+- **(D) 3/2** just adds the two given values, $y[0] + y[1] = 1 + \frac12$.
 
 ```remember
 Unknown sequence: go **step by step** from $n = 0$, each time with one new unknown.
@@ -76347,7 +76355,7 @@ If $g$ is just a single 1 at $n = 0$, then $y = h$: 1, ½, ¼, … The given val
 ### Why not the others
 - **(B) 1/2** divides: $y[1]/h[0]$, and forgets the second product. This is the main trap.
 - **(C) 1** takes $y[1]/h[1]$. Convolution is **not** a multiplication place by place.
-- **(D) 3/2** adds instead of subtracting.
+- **(D) 3/2** just adds the two given values, $y[0] + y[1] = 1 + \frac12$.
 
 ```remember
 Unknown sequence: go **step by step** from $n = 0$, each time with one new unknown.
@@ -79308,7 +79316,7 @@ It looks like a bridge rectifier, but look at the arrows. The four diodes are no
 
 The large voltage of 1000 V should impress you. The symmetry decides: if two points have the same neighbours in the same way, they have the same voltage. Then nothing flows between them.
 
-A real bridge has at each of the points W and X one arrow coming in from Y and one from Z.
+In a real bridge, one of the points W and X has both arrows coming in (from Y and from Z), and the other has both arrows going out.
 
 ```remember
 Look for **symmetry** first. Equal neighbours, equal voltage.
@@ -79335,7 +79343,7 @@ It looks like a bridge rectifier, but look at the arrows. The four diodes are no
 
 The large voltage of 1000 V should impress you. The symmetry decides: if two points have the same neighbours in the same way, they have the same voltage. Then nothing flows between them.
 
-A real bridge has at each of the points W and X one arrow coming in from Y and one from Z.
+In a real bridge, one of the points W and X has both arrows coming in (from Y and from Z), and the other has both arrows going out.
 
 ```remember
 Look for **symmetry** first. Equal neighbours, equal voltage.
@@ -92184,7 +92192,7 @@ Air and glass in a row: $D$ is the same, so the air gets **four times** the fiel
 
 ### Why not the others
 - **(D) 165** both at their limits: the great trap: the air would long be broken.
-- **(A)** forgets the glass. **(C)** only glass.
+- **(A)** forgets the glass. **(C)** is four times the right value: no breakdown limit gives it (the glass alone at its limit would be 150).
 
 ```remember
 **In a row: small ε, large field.** So air bubbles in insulation are deadly.
@@ -92206,7 +92214,7 @@ Air and glass in a row: $D$ is the same, so the air gets **four times** the fiel
 
 ### Why not the others
 - **(D) 165** both at their limits: the great trap: the air would long be broken.
-- **(A)** forgets the glass. **(C)** only glass.
+- **(A)** forgets the glass. **(C)** is four times the right value: no breakdown limit gives it (the glass alone at its limit would be 150).
 
 ```remember
 **In a row: small ε, large field.** So air bubbles in insulation are deadly.
@@ -99151,9 +99159,13 @@ Starts rising: $s$ on top. Goes flat: one pole. Falls with −40: a **double** p
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q31: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Consider the following state-space representation of a linear time-invariant system. $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2...', 'Consider the following state-space representation of a linear time-invariant system.
-$$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
-\mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
+    VALUES (subj, tid, 'Consider the following state-space representation of a linear time-invariant system. $$ \dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2...', 'Consider the following state-space representation of a linear time-invariant system.
+
+$$
+\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
+\mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+$$
+
 The value of $y(t)$ for $t = \log_e 2$ is __________.
 ', '**Answer: (C) 6.**
 
@@ -99184,9 +99196,13 @@ Diagonal: **each state alone**. $e^{k\ln2} = 2^k$.
 ```
 ', 'READY', 'NAT', 5.9, 6.1, 1, 'OFFICIAL_KEY', 'gate2016-s1-q31', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following state-space representation of a linear time-invariant system. $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2...'), stem_md = 'Consider the following state-space representation of a linear time-invariant system.
-$$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
-\mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the following state-space representation of a linear time-invariant system. $$ \dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2...'), stem_md = 'Consider the following state-space representation of a linear time-invariant system.
+
+$$
+\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
+\mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+$$
+
 The value of $y(t)$ for $t = \log_e 2$ is __________.
 ', solution_md = '**Answer: (C) 6.**
 
@@ -100281,7 +100297,7 @@ A shunt generator feeds its own field too. So the armature carries more than the
 
 ### Why not the others
 - **(B) 96.1** forgets the field loss. The great trap: it is the largest.
-- **(C)** forgets the stray losses. **(D)** divides 1500 by the output.
+- **(C)** forgets the stray losses. **(D)** is near 84.8, which you get if you divide 1500 by the output.
 
 ```remember
 **Efficiency = out ÷ (out + losses).** 1500 of 11 400 = 13.2% lost.
@@ -100302,7 +100318,7 @@ A shunt generator feeds its own field too. So the armature carries more than the
 
 ### Why not the others
 - **(B) 96.1** forgets the field loss. The great trap: it is the largest.
-- **(C)** forgets the stray losses. **(D)** divides 1500 by the output.
+- **(C)** forgets the stray losses. **(D)** is near 84.8, which you get if you divide 1500 by the output.
 
 ```remember
 **Efficiency = out ÷ (out + losses).** 1500 of 11 400 = 13.2% lost.
@@ -117536,7 +117552,7 @@ A current source, a diode beside it, a resistor beside and one in series: this i
 - **(C)** is just the opposite, the worst possible cell.
 - **(A)** and **(B)** have only one of the two right. The main trap is a hasty "resistors are bad, so both small". A small resistor in parallel is a short circuit.
 
-$V > 0$ and $I < 0$ only says: the current flows out at the plus side. So the circuit **gives** power.
+$V > 0$ and $I < 0$ is the usual way to say that a solar cell **gives** power: there $I$ is counted **into** the plus terminal. The arrow in the paper''s figure points out, so the sign in the paper does not fit its own arrow. The answer does not change: the question asks for power from the current source to the load.
 
 The rule is general. A good voltage source has a small series resistance, a good current source has a large parallel one. The same thinking fits to a battery, a transformer (large magnetizing branch, small series part) and an amplifier.
 
@@ -117566,7 +117582,7 @@ A current source, a diode beside it, a resistor beside and one in series: this i
 - **(C)** is just the opposite, the worst possible cell.
 - **(A)** and **(B)** have only one of the two right. The main trap is a hasty "resistors are bad, so both small". A small resistor in parallel is a short circuit.
 
-$V > 0$ and $I < 0$ only says: the current flows out at the plus side. So the circuit **gives** power.
+$V > 0$ and $I < 0$ is the usual way to say that a solar cell **gives** power: there $I$ is counted **into** the plus terminal. The arrow in the paper''s figure points out, so the sign in the paper does not fit its own arrow. The answer does not change: the question asks for power from the current source to the load.
 
 The rule is general. A good voltage source has a small series resistance, a good current source has a large parallel one. The same thinking fits to a battery, a transformer (large magnetizing branch, small series part) and an amplifier.
 

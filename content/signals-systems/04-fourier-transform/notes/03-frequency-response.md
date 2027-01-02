@@ -312,6 +312,7 @@ Low-pass: finite at DC, zero at ∞. High-pass: zero at DC, finite at ∞. Band-
 | top $s$ | 0 | 0 | band-pass (peak $K/b$ at $\omega = \sqrt c$) |
 | top $s^2 + \omega_0^2$ | finite | finite, zero at $\omega_0$ | **notch** (band-stop) |
 | top = bottom with $s \to -s$ | 1 | 1 | all-pass |
+
 First order: $\dfrac{K}{s + a}$ low-pass; $\dfrac{Ks}{s + a}$ high-pass; $\dfrac{s - a}{s + a}$ all-pass. A pure $\dfrac{1}{s}$ is an integrator (gain $1/\omega$, falling: low-pass in shape); $s$ is a differentiator (rising: high-pass in shape).
 ```
 

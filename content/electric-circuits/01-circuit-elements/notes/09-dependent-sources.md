@@ -50,7 +50,7 @@ $i = 0.04\times0.2 = 0.008$ A $= 8$ mA
 $i = 100\times3 = 300$ mA
 :::answer
 $\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
-:::more **How to read the names:** the first pair tells **what comes out**, the last pair **what controls**: V-C-**V**-S: a voltage, controlled by a voltage. C-C-**V**-S: current controlled **voltage** source. Read it from the end: "voltage source, current controlled".
+:::more **How to read the names:** the first pair tells **what controls**, the last pair **what comes out**: V-C-**V**-S: controlled by a voltage, gives a voltage. C-C-**V**-S: current controlled **voltage** source. Read it from the end: "voltage source, current controlled".
 
 **Wrong turns**
 - 2 kΩ × 3 mA = 6000: both prefixes must be used, or none: k × m = 1.

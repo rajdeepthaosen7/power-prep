@@ -68,6 +68,7 @@ Now each limit is easy:
 | 0 | $K$ | 0 | 0 | $\dfrac{1}{1+K}$ | $\infty$ | $\infty$ |
 | 1 | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ | $\infty$ |
 | 2 | $\infty$ | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ |
+
 ($K$ = Bode gain: $s^NG(s) \to K$ as $s\to0$.)
 ```
 

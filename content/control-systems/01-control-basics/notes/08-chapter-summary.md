@@ -45,7 +45,7 @@ The chapter tells one story. A physical system obeys a law, which gives a differ
 - Count **parallel branches** of an SFG as separate paths and loops (topic 5).
 - Non-touching means **no common node** (topic 5).
 - The transfer function is not the transform of the step response: divide by $1/s$ (topic 3, "Getting G(s) from a step response").
-- Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$) (topic 2, the worked example where the FVT fails).
+- Final value theorem only when the output settles (all poles of $sF(s)$ in the left half plane: none on the right, none on the $j\omega$ axis) (topic 2, the worked example where the FVT fails).
 - When a summing or take-off point is moved, add a block so that the signal at every output stays the same (topic 4, "Moving summing points and take-off points").
 - Feedback can make a stable system unstable if the gain is too high, and can make an unstable one stable (topic 6, section 5).
 ```

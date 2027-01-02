@@ -1,0 +1,10 @@
+title: A check of the whole portal, with the clear faults repaired
+lines:
+  - "If Submit test cannot reach the internet, the box now says so. Your answers stay on the device."
+  - "GATE scores are exact: three wrong 1-mark answers take away exactly 1 mark."
+  - "Two old GATE questions show their matrices again, 14 lessons show the line under a table in its place, and about 30 pictures have no cut or covered words."
+  - "Two answers were wrong and are corrected: GATE 1996 Q2.5 (transmission line) is (C), and GATE 2009 Q2 (measurement error) is (C). About 50 solutions and notes have a small slip corrected."
+links:
+  - page: /study/measurements/c/measurement-basics
+    label: Measurement basics
+web_prs: [131]

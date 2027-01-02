@@ -27,7 +27,7 @@ This topic is about **Assamese literature**: the poems, plays, stories, history 
 | 7. Jonaki era (romantic age) | 1889–1940 | Magazine **Jonaki**; the 'trimurti' **Bezbarua, Agarwala, Goswami**. |
 | 8. Modern era | 1940 onwards | Novels, short stories, modern poetry; **Jnanpith** and **Sahitya Akademi** winners. |
 
-**Links to other topics:** the **Kamata kings** who supported the first poets are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The **Koch kings** Naranarayan and Chilarai, who supported Sankardeva, are in **the topic *Medieval kingdoms: Chutiya, Kachari and Koch*. The **Buranjis** as a source of history are in **the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The life of **Sankardeva**, his religion, satras, Namghar, Bhaona and Sattriya dance are in the next topic (**the topic *Sankardeva, the Satras and the living culture of Assam*). Here we focus on the **books**.
+**Links to other topics:** the **Kamata kings** who supported the first poets are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The **Koch kings** Naranarayan and Chilarai, who supported Sankardeva, are in the topic *Medieval kingdoms: Chutiya, Kachari and Koch*. The **Buranjis** as a source of history are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The life of **Sankardeva**, his religion, satras, Namghar, Bhaona and Sattriya dance are in the next topic (the topic *Sankardeva, the Satras and the living culture of Assam*). Here we focus on the **books**.
 
 ## Part 1: Where did the Assamese language come from?
 
@@ -70,7 +70,7 @@ These neighbours changed how Assamese sounds. Some coaching notes give three cha
 Result: Assamese became a **softer, vowel-rich** language, different in sound from Hindi or Sanskrit.
 
 ### Official status today
-- Assamese is one of the **official languages of Assam**. The **Assam Official Language Act, 1960** made it the official language; **Bengali** is used in the **Barak Valley** (1961 change), and **Bodo** is an associate official language (we study the 1960 language movement and the Bodo story in **the topic *Assam after 1947: new states, language, the Assam Movement and Bodoland*).
+- Assamese is one of the **official languages of Assam**. The **Assam Official Language Act, 1960** made it the official language; **Bengali** is used in the **Barak Valley** (1961 change), and **Bodo** is an associate official language (we study the 1960 language movement and the Bodo story in the topic *Assam after 1947: new states, language, the Assam Movement and Bodoland*).
 - Assamese is in the **Eighth Schedule** of the Constitution (the list of 22 recognised languages).
 - In **October 2024**, the Government of India gave Assamese the status of a **Classical Language**, along with Marathi, Pali, Prakrit and Bengali. *Classical* means a language with a very old, rich and original literature. The Union **Ministry of Culture** gives this status. Benefits include support for scholars, awards, and **Centres of Excellence** for study of the classical language.
 
@@ -223,7 +223,7 @@ The old man is **Sankardeva**. His idea was simple and powerful: **God's word mu
 ### Background: what is Vaishnavism, and what was new here?
 - **Vaishnavism** is worship of **Vishnu** (often in the form of **Krishna** or **Rama**).
 - In the 15th–16th centuries, a **Bhakti** (devotion) wave was moving through India: **Kabir**, **Chaitanya** in Bengal, **Tulsidas**, **Mirabai**. All said: love and devotion to God matter more than costly rituals, caste and priests.
-- In Assam this movement was led by **Srimanta Sankardeva** (traditionally **1449–1568**). His faith is called **Ek Saran Naam Dharma** ("the religion of surrender to the One, through His Name"). We study his life and faith in **the topic *Sankardeva, the Satras and the living culture of Assam*. Here we study the **literature** he and his followers made.
+- In Assam this movement was led by **Srimanta Sankardeva** (traditionally **1449–1568**). His faith is called **Ek Saran Naam Dharma** ("the religion of surrender to the One, through His Name"). We study his life and faith in the topic *Sankardeva, the Satras and the living culture of Assam*. Here we study the **literature** he and his followers made.
 
 **The purpose of Vaishnava literature** (some coaching notes): to give **knowledge of Bhakti to common people**, to spread the spirit of devotion, and to persuade people to live a peaceful life worshipping **one God, Vishnu/Krishna**.
 
@@ -316,7 +316,7 @@ He wrote about **240**, but the singer **Kamala Gayan**, who took them to learn,
 - These history books are called **Buranjis**. A popular meaning (from the one-liner lists): *bu* = the ignorant, *ran* = to teach, *ji* = a store. So a **Buranji is "a store of knowledge that teaches the ignorant."**
 - At first they were written in the **Tai-Ahom language**. Slowly **Assamese replaced Tai**, and Assamese Buranjis became a huge body of **prose**. They are some of the **best historical prose in any Indian language** of that time: clear, simple, factual.
 - The Koch kings also wrote chronicles, called **Raj Vamshavali** (*vamsha* = family line; "list of the royal family").
-- Details of the Buranjis (who kept them — the **Gandhia Phukan**; the oldest — *Swarga Narayan Maharajar Akhyan*; family Buranjis; *Chakialar Buranji* reports from outposts) are taught in **the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. Learn these well-known ones too:
+- Details of the Buranjis (who kept them — the **Gandhia Phukan**; the oldest — *Swarga Narayan Maharajar Akhyan*; family Buranjis; *Chakialar Buranji* reports from outposts) are taught in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. Learn these well-known ones too:
 
 | Buranji | Writer / note |
 |---|---|

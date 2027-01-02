@@ -13,7 +13,7 @@ $$P_e = k_e\,B_m^2\,f^2\,t^2\times\text{volume}\qquad(t\text{ in metre})$$
 3. × 20 m³ = 6.4 W. Option **(D)**.
 
 ### Why not the others
-- **(C) 1.6 W** forgets to square the 2 T (or takes 1 T). **(B) 64** is a slip of the point.
+- **(C) 1.6 W** takes 1 T in place of 2 T. (Forgetting to square the 2 T would give 3.2 W.) **(B) 64** is a slip of the point.
 - With $t = 4$ (mm) you get millions: a sign that the unit is wrong.
 
 ```remember

@@ -1116,7 +1116,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Bhaskaravarman issued the Nidhanpur grant from"
+  stem: "Bhaskaravarman issued the Nidhanpur grant from"
   options:
     - {label: A, md: "Pragjyotishpur"}
     - {label: B, md: "Karnasuvarna", correct: true}
@@ -1130,7 +1130,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?"
+  stem: "Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?"
   options:
     - {label: A, md: "Ratnapitha"}
     - {label: B, md: "Swarnapitha"}
@@ -1144,7 +1144,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which dynasty is called the 'Mlechchha' dynasty?"
+  stem: "Which dynasty is called the 'Mlechchha' dynasty?"
   options:
     - {label: A, md: "Varman"}
     - {label: B, md: "Khen"}
@@ -1158,7 +1158,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which Kamarupa king built the fortified city of Durjaya?"
+  stem: "Which Kamarupa king built the fortified city of Durjaya?"
   options:
     - {label: A, md: "Ratnapala", correct: true}
     - {label: B, md: "Brahmapala"}
@@ -1677,7 +1677,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The earliest dated inscription of ancient Assam is the"
+  stem: "The earliest dated inscription of ancient Assam is the"
   options:
     - {label: A, md: "Badaganga rock inscription of Bhutivarman", correct: true}
     - {label: B, md: "Umachal rock inscription"}
@@ -1691,7 +1691,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was"
+  stem: "The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was"
   options:
     - {label: A, md: "Ramapala"}
     - {label: B, md: "Vaidyadeva", correct: true}
@@ -1705,7 +1705,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: how Kamarupa was run and how people lived*) Brahmadeya land in ancient Kamarupa was"
+  stem: "Brahmadeya land in ancient Kamarupa was"
   options:
     - {label: A, md: "land given to temples"}
     - {label: B, md: "waste land"}
@@ -2168,7 +2168,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by"
+  stem: "Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by"
   options:
     - {label: A, md: "Durlabhnarayan", correct: true}
     - {label: B, md: "Sandhya"}
@@ -2182,7 +2182,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Alauddin Hussain Shah's invasion of 1498 took place during the reign of"
+  stem: "Alauddin Hussain Shah's invasion of 1498 took place during the reign of"
   options:
     - {label: A, md: "Chakradhvaj"}
     - {label: B, md: "Nilambar", correct: true}
@@ -2196,7 +2196,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Which inscription records the destruction of Bakhtiyar Khilji's army in Kamarupa?"
+  stem: "Which inscription records the destruction of Bakhtiyar Khilji's army in Kamarupa?"
   options:
     - {label: A, md: "Kamauli grant"}
     - {label: B, md: "Tezpur rock inscription"}
@@ -2210,7 +2210,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was"
+  stem: "The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was"
   options:
     - {label: A, md: "Sonitpur"}
     - {label: B, md: "Pragjyotishpur"}
@@ -2911,7 +2911,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)"
+  stem: "The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army?"
   options:
     - {label: A, md: "Turbak's army"}
     - {label: B, md: "The Turkish army of Bakhtiyar Khilji (1205–06)", correct: true}
@@ -2925,7 +2925,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung's reign? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)"
+  stem: "Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung's reign?"
   options:
     - {label: A, md: "Nusrat Shah"}
     - {label: B, md: "Alauddin Hussain Shah", correct: true}
@@ -3598,7 +3598,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)"
+  stem: "Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo?"
   options:
     - {label: A, md: "Treaty of Majuli"}
     - {label: B, md: "Treaty of Asurar Ali"}
@@ -3612,7 +3612,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The first Barbarua was ______ and the office was created by ______. (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)"
+  stem: "The first Barbarua was ______ and the office was created by ______."
   options:
     - {label: A, md: "Langi Panisiya; Suhungmung"}
     - {label: B, md: "Momai Tamuli; Pratap Singha", correct: true}
@@ -4271,7 +4271,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Battle of Saraighat (1671) was fought during the reign of: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)"
+  stem: "The Battle of Saraighat (1671) was fought during the reign of:"
   options:
     - {label: A, md: "Chakradhvaj Singha"}
     - {label: B, md: "Udayaditya Singha", correct: true}
@@ -4285,7 +4285,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)"
+  stem: "The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at:"
   options:
     - {label: A, md: "5%"}
     - {label: B, md: "10%", correct: true}
@@ -4299,7 +4299,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Under the paik system, a Hazarika was in charge of about how many paiks? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)"
+  stem: "Under the paik system, a Hazarika was in charge of about how many paiks?"
   options:
     - {label: A, md: "20"}
     - {label: B, md: "100"}
@@ -5000,7 +5000,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The first Moamoria rebellion broke out in 1769 during the reign of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)"
+  stem: "The first Moamoria rebellion broke out in 1769 during the reign of"
   options:
     - {label: A, md: "Rajeswar Singha"}
     - {label: B, md: "Lakshmi Singha", correct: true}
@@ -5014,7 +5014,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Captain Welsh came to Assam in 1792 at the request of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)"
+  stem: "Captain Welsh came to Assam in 1792 at the request of"
   options:
     - {label: A, md: "Purandar Singha"}
     - {label: B, md: "Gaurinath Singha", correct: true}
@@ -5028,7 +5028,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)"
+  stem: "The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of"
   options:
     - {label: A, md: "Mir Jumla"}
     - {label: B, md: "Ram Singh of Amber", correct: true}
@@ -5042,7 +5042,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)"
+  stem: "Sukapha, the founder of the Ahom kingdom, entered Assam in"
   options:
     - {label: A, md: "1206"}
     - {label: B, md: "1228", correct: true}
@@ -5701,7 +5701,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur? (the topic *Treaty of Yandabo and early British rule (1823–1854)*)"
+  stem: "Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur?"
   options:
     - {label: A, md: "Tikendrajit"}
     - {label: B, md: "Gambhir Singh", correct: true}
@@ -5715,7 +5715,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Treaty of Guwahati (1833) gave Upper Assam to (the topic *Treaty of Yandabo and early British rule (1823–1854)*)"
+  stem: "The Treaty of Guwahati (1833) gave Upper Assam to"
   options:
     - {label: A, md: "Chandrakanta Singha"}
     - {label: B, md: "Purandar Singha", correct: true}
@@ -5729,7 +5729,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "U Tirot Sing was the Syiem of (the topic *Treaty of Yandabo and early British rule (1823–1854)*)"
+  stem: "U Tirot Sing was the Syiem of"
   options:
     - {label: A, md: "Jowai"}
     - {label: B, md: "Nongkhlaw", correct: true}
@@ -6388,7 +6388,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Patharughat firing of 28 January 1894 took place in which district? (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)"
+  stem: "The Patharughat firing of 28 January 1894 took place in which district?"
   options:
     - {label: A, md: "Kamrup"}
     - {label: B, md: "Darrang", correct: true}
@@ -6402,7 +6402,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Assam Association was founded in 1903 by (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)"
+  stem: "The Assam Association was founded in 1903 by"
   options:
     - {label: A, md: "Jagannath Barua"}
     - {label: B, md: "Anandaram Dhekial Phukan"}
@@ -6416,7 +6416,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "Assam became a separate Chief Commissioner's province in (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)"
+  stem: "Assam became a separate Chief Commissioner's province in"
   options:
     - {label: A, md: "1838"}
     - {label: B, md: "1874", correct: true}
@@ -6430,7 +6430,7 @@
   nature: THEORY
   difficulty: 1
   status: REVIEWED
-  stem: "The Treaty of Yandabo was signed on (the topic *Treaty of Yandabo and early British rule (1823–1854)*)"
+  stem: "The Treaty of Yandabo was signed on"
   options:
     - {label: A, md: "5 March 1824"}
     - {label: B, md: "24 February 1826", correct: true}

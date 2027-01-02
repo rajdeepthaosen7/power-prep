@@ -284,6 +284,7 @@ The cut-set matrix is $(N - 1)\times B$ (one row per twig). In the twig columns 
 | Reduced incidence $A$ | node except reference | $(N - 1)\times B$ | KCL: $A\,\mathbf I_b = 0$ | (none in general) |
 | Tie-set $B$ | link (fundamental loop) | $(B - N + 1)\times B$ | KVL: $B\,\mathbf V_b = 0$ | link columns |
 | Cut-set $Q$ | twig (fundamental cut-set) | $(N - 1)\times B$ | KCL: $Q\,\mathbf I_b = 0$ | twig columns |
+
 Rank of $A$ and of $Q$ $= N - 1$; rank of $B$ $= B - N + 1$. All entries are $+1$, $-1$ or $0$.
 ```
 

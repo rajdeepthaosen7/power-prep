@@ -274,6 +274,7 @@ $X_L$ and $X_C$ are called **reactances**. Like resistance they are in ohms, but
 | R | $R$ | in phase |
 | L | $jX_L = j\omega L$ | V **leads** I by 90° |
 | C | $-jX_C = \dfrac{1}{j\omega C}$ | V **lags** I by 90° |
+
 Series: $Z = Z_1 + Z_2 + \ldots$; parallel: $\dfrac1Z = \dfrac1{Z_1} + \dfrac1{Z_2} + \ldots$ (admittance $Y = 1/Z = G + jB$).
 ```
 

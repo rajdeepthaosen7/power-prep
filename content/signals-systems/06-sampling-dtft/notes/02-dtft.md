@@ -270,6 +270,7 @@ $$Y = \sum_k x[k]e^{-j\omega k}\sum_m h[m]e^{-j\omega m} = X(e^{j\omega})H(e^{j\
 | Convolution | $x[n] * h[n]$ | $X(e^{j\omega})H(e^{j\omega})$ |
 | Multiply by $n$ | $nx[n]$ | $j\,dX/d\omega$ |
 | Real $x[n]$ | | $X(e^{-j\omega}) = X^*(e^{j\omega})$ |
+
 **Parseval:** $\displaystyle\sum_n|x[n]|^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}|X(e^{j\omega})|^2d\omega$. **Values:** $X(e^{j0}) = \sum x[n]$; $X(e^{j\pi}) = \sum(-1)^nx[n]$; $x[0] = \frac{1}{2\pi}\int_{-\pi}^{\pi}X\,d\omega$.
 ```
 

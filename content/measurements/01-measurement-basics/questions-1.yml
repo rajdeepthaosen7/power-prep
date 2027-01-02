@@ -196,24 +196,24 @@
   options:
     - {label: A, md: '$\varepsilon_1 + \varepsilon_2 + \dfrac{1}{\varepsilon_3}$'}
     - {label: B, md: '$\dfrac{\varepsilon_1\varepsilon_2}{\varepsilon_3}$'}
-    - {label: C, md: '$\varepsilon_1 + \varepsilon_2 - \varepsilon_3$'}
-    - {label: D, md: '$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$', correct: true}
+    - {label: C, md: '$\varepsilon_1 + \varepsilon_2 - \varepsilon_3$', correct: true}
+    - {label: D, md: '$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$'}
   solution: |
-    **Idea used:** for a product or a quotient, relative (percentage) errors **add** in the worst case (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
+    **Idea used:** the errors are given themselves, with their sign, so follow each one: on top it adds, at the bottom it subtracts.
 
     ```example Working
     :::given output $= G_1G_2/G_3 \times$ input; relative errors $\varepsilon_1, \varepsilon_2, \varepsilon_3$
     :::find relative error of the output
-    :::step Product of $G_1$ and $G_2$: add.
-    $\varepsilon_1 + \varepsilon_2$
-    :::step Division by $G_3$: its error adds too in the worst case (the sign of an error is not known, only its size).
-    $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$
-    :::answer $\ans{\varepsilon_1 + \varepsilon_2 + \varepsilon_3}$
+    :::step Put the errors in.
+    $\dfrac{(1+\varepsilon_1)(1+\varepsilon_2)}{1+\varepsilon_3}$
+    :::step Small errors: keep only the first powers.
+    $1 + \varepsilon_1 + \varepsilon_2 - \varepsilon_3$
+    :::answer $\ans{\varepsilon_1 + \varepsilon_2 - \varepsilon_3}$
     ```
 
-    Option (C) is what you get if each $\varepsilon$ is a **signed** error with a known direction: then dividing by $G_3$ subtracts it. Error limits are always taken as adding, so (D).
+    Option (D) is the **limiting** error, where only the size of each error is known and all of them add. The question does not ask for that, so (C).
 
-    **Answer: (D).** *(Our solution; the GATE 2009 key is not in the dump. Some solution books give (C) by reading the errors as signed values.)*
+    **Answer: (C).** *(Our solution; the official GATE 2009 key is not in the portal. Two public answer pages give (C) too.)*
 
 - key: gate-2011-43
   topic: me1-errors

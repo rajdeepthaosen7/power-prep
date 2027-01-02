@@ -2395,7 +2395,8 @@ The start of $x$ became the **end** of $y$ (4) and the end became the start (1):
 :::more **Turned and pushed:** in convolution exactly this signal appears: $x(t - \tau)$ as a function of τ. So practise it now.
 
 **Wrong turns**
-- $-4$ to $-1$: only turned and shifted the wrong way.
+- $-4$ to $-1$: only shifted, x(t + 3): the turning is forgotten.
+- $-5$ to $-2$: turned, but then shifted the wrong way.
 - Writing 4 < t < 1: after turning, order the ends again.
 
 **In two steps:** turn: −2 to 1. Then shift right by 3: 1 to 4 ✓. (x(−(t − 3)): factor out the minus: the shift is **to the right**.)
@@ -4076,7 +4077,7 @@ Sense check: turning a waveform upside down flips its average but not its heatin
 - Time shift changes nothing; scaling by $k$ scales the average by $k$ and the RMS by $|k|$.
 ```
 
-**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) √25. Answer: (C), because 9 + 16/2 = 17.
+**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) 5.83. Answer: (C), because 9 + 16/2 = 17.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg1-average-rms') AND cs.slug = 'main'), 'sg1-avg-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 250">
 <line x1="60.0" y1="115.0" x2="670.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
@@ -4498,7 +4499,7 @@ $0 \ne -1$
 
 **Other properties:** no memory, causal, time-invariant, stable: only the linearity is missing.
 
-**What follows?** New frequencies appear: a sine in, half waves out: with dc and harmonics: that is just why a diode can rectify. A linear system can never create new frequencies.
+**What follows?** New frequencies appear: a sine in, half waves out: with dc and harmonics: that is just why a diode can rectify. A linear **time-invariant** system can never create new frequencies.
 :::remember **One counter-example is enough.**
 ```
 
@@ -4806,10 +4807,10 @@ The identity system $y = x$ (output equals input) is the simplest LTI system of 
 | $y = t\,x(t)$ | no | yes | yes | no | no |
 | $y = x^2(t)$ | no | yes | no | yes | yes |
 | $y = \int_{-\infty}^{t} x\,d\tau$ | yes | yes | yes | yes | no |
-| $y = dx/dt$ | yes* | yes | yes | yes | no |
-| $y = \sum_k x(kT)\delta(t - kT)$ (sampler) | no | yes | yes | no | no** |
+| $y = dx/dt$ | yes (1) | yes | yes | yes | no |
+| $y = \sum_k x(kT)\delta(t - kT)$ (sampler) | no | yes | yes | no | no (2) |
 
-*A derivative needs values just before $t$, so it counts as having memory. **Its output is made of impulses, which are not bounded.
+(1) A derivative needs values just before $t$, so it counts as having memory. (2) Its output is made of impulses, which are not bounded.
 ```
 
 How to read the sampler''s row: it is **linear** (sampling a sum gives the sum of the samples), but **time-varying**, because the sample instants $kT$ are fixed on the clock: delay the input by half a sample period and the samples land on different input values, not just later.
@@ -12901,6 +12902,7 @@ Low-pass: finite at DC, zero at ∞. High-pass: zero at DC, finite at ∞. Band-
 | top $s$ | 0 | 0 | band-pass (peak $K/b$ at $\omega = \sqrt c$) |
 | top $s^2 + \omega_0^2$ | finite | finite, zero at $\omega_0$ | **notch** (band-stop) |
 | top = bottom with $s \to -s$ | 1 | 1 | all-pass |
+
 First order: $\dfrac{K}{s + a}$ low-pass; $\dfrac{Ks}{s + a}$ high-pass; $\dfrac{s - a}{s + a}$ all-pass. A pure $\dfrac{1}{s}$ is an integrator (gain $1/\omega$, falling: low-pass in shape); $s$ is a differentiator (rising: high-pass in shape).
 ```
 
@@ -18816,6 +18818,7 @@ $$Y = \sum_k x[k]e^{-j\omega k}\sum_m h[m]e^{-j\omega m} = X(e^{j\omega})H(e^{j\
 | Convolution | $x[n] * h[n]$ | $X(e^{j\omega})H(e^{j\omega})$ |
 | Multiply by $n$ | $nx[n]$ | $j\,dX/d\omega$ |
 | Real $x[n]$ | | $X(e^{-j\omega}) = X^*(e^{j\omega})$ |
+
 **Parseval:** $\displaystyle\sum_n|x[n]|^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}|X(e^{j\omega})|^2d\omega$. **Values:** $X(e^{j0}) = \sum x[n]$; $X(e^{j\pi}) = \sum(-1)^nx[n]$; $x[0] = \frac{1}{2\pi}\int_{-\pi}^{\pi}X\,d\omega$.
 ```
 
@@ -24725,7 +24728,7 @@ $$\text{mean square} = \frac{\sum(\text{level})^2\times(\text{time})}{\text{peri
 5. Sum 24, divided by 4: **6**, option **(C)**.
 
 ### Why not the others
-- **(A) 4** counts the −2 as negative: $(16 + 0)/4$, or it forgets that piece. A square is never negative. This is the main trap.
+- **(A) 4** forgets the −2 piece: $(16 + 0)/4$. Its square is $+4$, so it adds heat too. This is the main trap.
 - **(D) 8** divides by 3 s: the time at level 0 was left out. It belongs to the period too.
 - **(B) 5** takes the −2 for only 1 s: $(16 + 4)/4$.
 
@@ -24756,7 +24759,7 @@ $$\text{mean square} = \frac{\sum(\text{level})^2\times(\text{time})}{\text{peri
 5. Sum 24, divided by 4: **6**, option **(C)**.
 
 ### Why not the others
-- **(A) 4** counts the −2 as negative: $(16 + 0)/4$, or it forgets that piece. A square is never negative. This is the main trap.
+- **(A) 4** forgets the −2 piece: $(16 + 0)/4$. Its square is $+4$, so it adds heat too. This is the main trap.
 - **(D) 8** divides by 3 s: the time at level 0 was left out. It belongs to the period too.
 - **(B) 5** takes the −2 for only 1 s: $(16 + 4)/4$.
 
@@ -27341,7 +27344,8 @@ An odd signal: what is above on the right, is below on the left. The areas cance
 3. **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 8**, **(C) 16**, **(D) 24**: values of half the range: $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this 24. (D) is the main trap: treated as if it were even.
+- **(D) 24** is the main trap: treated as if it were even. Half the range gives $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this is 24.
+- **(B) 8** is only the 4t part over half the range, **(C) 16** is twice that.
 
 Two conditions are needed: odd function **and** symmetrical limits. From −1 to 2 it would not be zero.
 
@@ -27373,7 +27377,8 @@ An odd signal: what is above on the right, is below on the left. The areas cance
 3. **0**, option **(A)**.
 
 ### Why not the others
-- **(B) 8**, **(C) 16**, **(D) 24**: values of half the range: $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this 24. (D) is the main trap: treated as if it were even.
+- **(D) 24** is the main trap: treated as if it were even. Half the range gives $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this is 24.
+- **(B) 8** is only the 4t part over half the range, **(C) 16** is twice that.
 
 Two conditions are needed: odd function **and** symmetrical limits. From −1 to 2 it would not be zero.
 

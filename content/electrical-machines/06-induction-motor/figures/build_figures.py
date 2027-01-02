@@ -139,7 +139,7 @@ def fig_rotating_field():
     g = []
     sc = 62
     for k, wt in enumerate([0, 60, 120]):
-        cx, cy = 140 + k * 280, 150
+        cx, cy = 140 + k * 280, 182
         for ang, lab in [(0, "A"), (120, "B"), (240, "C")]:
             ex, ey = pol(cx, cy, 120, ang)
             sx, sy = pol(cx, cy, 120, ang + 180)
@@ -157,11 +157,11 @@ def fig_rotating_field():
             px, py = nx, ny
         rx, ry = pol(cx, cy, 1.5 * sc, wt)
         g.append(vec(cx, cy, rx, ry, color=PURPLE, width=3.4, head=12))
-        g.append(text(cx, 290, f"ωt = {wt}°", size=13, weight="600"))
+        g.append(text(cx, 322, f"ωt = {wt}°", size=13, weight="600"))
     g.append(ctext(450, 20, "A, B, C phase mmfs (each along its own axis)  →  resultant = 1.5 × one phase peak", "currentColor", size=12, italic=False))
-    g.append(ctext(140, 268, "A", BLUE, size=12) + ctext(160, 268, "B", RED, size=12) + ctext(180, 268, "C", GREEN, size=12))
+    g.append(ctext(140, 300, "A", BLUE, size=12) + ctext(160, 300, "B", RED, size=12) + ctext(180, 300, "C", GREEN, size=12))
     g.append(ctext(450, 40, "resultant (purple): always the same length, turned by the same angle as ωt", PURPLE, size=12, italic=False))
-    write("em6-rotating-field", svg(900, 305, *g))
+    write("em6-rotating-field", svg(900, 337, *g))
 
 
 # ---------------- 3. power flow ----------------

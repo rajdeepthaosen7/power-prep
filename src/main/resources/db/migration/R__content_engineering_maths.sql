@@ -11724,7 +11724,7 @@ This is also the quickest **test**. When the options are given, you need not cal
 A still faster look: the last row of $S$ is $[0, 0, 1]$. It simply copies the last row of the inverse. The product must have $[0, 0, 1]$ there, so the last row of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has it.
 
 ### Why not the others
-- **(C)** has the whole numbers of the adjoint, not divided by 2 (and its last row is wrong as well). This is the main trap.
+- **(C)** has the right pattern of signs, but its first two rows are 4 times too large (and its last row is wrong as well). This is the main trap. Even the adjoint, before you divide by 2, has only $[1, 1, -1]$ as its first row.
 - **(A)** has a row of zeros. Such a matrix has no inverse, so it cannot be one.
 - **(B)** has $[1, 0, 1]$ as its last row.
 
@@ -11754,7 +11754,7 @@ This is also the quickest **test**. When the options are given, you need not cal
 A still faster look: the last row of $S$ is $[0, 0, 1]$. It simply copies the last row of the inverse. The product must have $[0, 0, 1]$ there, so the last row of $S^{-1}$ must be $[0, 0, 1]$. Only (D) has it.
 
 ### Why not the others
-- **(C)** has the whole numbers of the adjoint, not divided by 2 (and its last row is wrong as well). This is the main trap.
+- **(C)** has the right pattern of signs, but its first two rows are 4 times too large (and its last row is wrong as well). This is the main trap. Even the adjoint, before you divide by 2, has only $[1, 1, -1]$ as its first row.
 - **(A)** has a row of zeros. Such a matrix has no inverse, so it cannot be one.
 - **(B)** has $[1, 0, 1]$ as its last row.
 
@@ -14869,7 +14869,7 @@ $f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
 5. So **2, 14 with $x_1$, $x_2$**: option **(A)**.
 
 ### Why not the others
-- **(C) 2, 0** makes a sign slip: $4 - 6 + \dots$ instead of $4 + 6 + 4$. Minus times minus is plus. This is the main trap.
+- **(C) 2, 0** has a wrong second value: $4 + 6 + 4$ is 14, not 0. Watch the sign of $-3(-2)$: minus times minus is plus. This is the main trap.
 - **(B)** has the right eigenvalues but new vectors. $x_1 + x_2$ would be stretched partly 2 times and partly 14 times. So it is turned, and is not an eigenvector.
 - **(D)** has both mistakes.
 
@@ -14900,7 +14900,7 @@ $f(A)$ has the eigenvalues $f(\lambda)$ and the **same eigenvectors** as $A$.
 5. So **2, 14 with $x_1$, $x_2$**: option **(A)**.
 
 ### Why not the others
-- **(C) 2, 0** makes a sign slip: $4 - 6 + \dots$ instead of $4 + 6 + 4$. Minus times minus is plus. This is the main trap.
+- **(C) 2, 0** has a wrong second value: $4 + 6 + 4$ is 14, not 0. Watch the sign of $-3(-2)$: minus times minus is plus. This is the main trap.
 - **(B)** has the right eigenvalues but new vectors. $x_1 + x_2$ would be stretched partly 2 times and partly 14 times. So it is turned, and is not an eigenvector.
 - **(D)** has both mistakes.
 

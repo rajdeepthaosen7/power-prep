@@ -323,7 +323,7 @@ $R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ 
 
 **Friendly numbers:** $R_s = 1, R_p = 2$ → 2; $R_s = 1, R_p = 6$ → 3; $R_s = 2, R_p = 4$ → 4; $R_s = 3, R_p = 6$ → 6. Pattern: 1 : 2 gives $R_p$ itself. Examiners choose these so that the root is whole.
 
-**For number-type questions** without options use the three-times-calculator way.
+**For number-type questions** without options use the quadratic, or repeat the calculator way until the digits stop changing. Three times is enough only when $R_p$ is small: here it gives 3, 2.2, 2.05, still not 2.
 :::remember **Between R_s and R_s + R_p.**
 ```
 

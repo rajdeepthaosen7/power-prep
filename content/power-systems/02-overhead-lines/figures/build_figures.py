@@ -190,7 +190,7 @@ g.append(note((xo + B[0]) / 2, 267, "x2", 12, italic=True))
 g.append(note(A[0] - 6, A[1] - 26, "lower support", 11, anchor="start"))
 g.append(note(B[0] + 6, B[1] - 26, "higher support", 11, anchor="end"))
 g.append(note(200, 290, "S2 − S1 = h, and x1 + x2 = l", 12, weight="bold"))
-save("c-ps2-unequal", svg(400, 305, *g))
+save("c-ps2-unequal", svg(400, 340, '<g transform="translate(0 35)">', *g, "</g>"))
 
 # Wind and ice: cross-section with ice ring, and the force triangle
 g = []

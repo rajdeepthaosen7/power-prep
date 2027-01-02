@@ -233,6 +233,7 @@ Put $B_m \propto V/f$ into the eddy law: $P_e \propto f^2\cdot\dfrac{V^2}{f^2} =
 | $f$ lowered, $V$ fixed | **rises** ($\propto 1/f$) | rises sharply (saturation) | rises ($\propto f^{-0.6}$) | **unchanged** ($\propto V^2$) |
 | $f$ raised, $V$ fixed | falls | falls | falls | unchanged |
 | $V$ raised, $f$ fixed | rises ($\propto V$) | rises sharply | $\propto V^{1.6}$ | $\propto V^2$ |
+
 $$P_h \propto f B_m^{1.6}\qquad P_e \propto f^2 B_m^2\qquad B_m \propto V/f$$
 ```
 

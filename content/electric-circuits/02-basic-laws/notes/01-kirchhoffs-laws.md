@@ -194,7 +194,7 @@ Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A i
 **Wrong turns**
 - $V_C - V_D = +5$: current from D to C means **D** is higher.
 - 1 V or −1 V: $3 - 2$ instead of $3 + 2$: the source works against the needed direction, so the resistor must carry more.
-- −6 V: "both paths have the same voltage": A, C are different points.
+- 6 V: "both paths have the same voltage": A, C are different points.
 
 **Formula version:** current from C to D: $\dfrac{V_C - V_D}{1} + 2 = -3$, so $V_C - V_D = -5$ ✓ in one line.
 

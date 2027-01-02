@@ -150,7 +150,7 @@ Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/
 **Wrong turns**
 - Dividing by the sum (8): the other formula.
 - Dividing by an arm that touches the side: gives 10 for a-b.
-- Delta sides smaller than the arms: they must be larger.
+- A delta side smaller than an arm it touches: it must be larger than both.
 
 **In conductances it looks like the other formula:** $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3} = \dfrac{0.5\times0.5}{1.25} = 0.2$ S: 5 Ω ✓. So one formula is enough: Δ → Y with R, Y → Δ with G: "neighbours multiplied over the sum".
 
@@ -164,7 +164,7 @@ Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/
 
 - **All equal.** If every delta side is $R_\Delta$: each star arm is $\dfrac{R_\Delta\times R_\Delta}{3R_\Delta} = \dfrac{R_\Delta}{3}$. If every star arm is $R_Y$: $P = 3R_Y^2$, so each side is $\dfrac{3R_Y^2}{R_Y} = 3R_Y$.
 - **Scaling.** Multiply every delta side by $k$. The top of each star formula is a product of two sides, so it becomes $k^2$ times; the bottom is a sum, so it becomes $k$ times. Each star arm becomes $k^2/k = k$ times. In general, **multiplying every resistance in a network by $k$ multiplies every equivalent resistance by $k$.**
-- **Star arms are always smaller** than the delta sides they replace. Reason: $R_1 = \dfrac{R_bR_c}{R_a + R_b + R_c}$ has a bigger bottom than $\dfrac{R_bR_c}{R_b + R_c} = R_b \parallel R_c$, and $R_b \parallel R_c$ is already smaller than both $R_b$ and $R_c$.
+- **A star arm is always smaller** than the two delta sides touching its node. (It can be larger than the side opposite.) Reason: $R_1 = \dfrac{R_bR_c}{R_a + R_b + R_c}$ has a bigger bottom than $\dfrac{R_bR_c}{R_b + R_c} = R_b \parallel R_c$, and $R_b \parallel R_c$ is already smaller than both $R_b$ and $R_c$.
 
 ```formula
 - Equal: $R_Y = \dfrac{R_\Delta}{3}$, $\quad R_\Delta = 3R_Y$.
@@ -270,7 +270,7 @@ $R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $
 - After the conversion, still using the old three resistors as well.
 - O-C-B: 2.5 + 10.
 
-**Check with 1 A by node voltages:** B = 0: put A = 1 V: C: $\dfrac{1 - C}{10} = \dfrac{C - D}{10} + \dfrac{C}{30}$; D: $\dfrac{1 - D}{20} + \dfrac{C - D}{10} = \dfrac{D}{20}$. From these: 7C − 3D = 3 and 4D − 2C = 1: C = 0.682, D = 0.591. Current: 0.0318 + 0.0205 = 0.0523 A: R = 19.1 ✓.
+**Check with 1 V by node voltages:** B = 0: put A = 1 V: C: $\dfrac{1 - C}{10} = \dfrac{C - D}{10} + \dfrac{C}{30}$; D: $\dfrac{1 - D}{20} + \dfrac{C - D}{10} = \dfrac{D}{20}$. From these: 7C − 3D = 3 and 4D − 2C = 1: C = 0.682, D = 0.591. Current: 0.0318 + 0.0205 = 0.0523 A: R = 19.1 ✓.
 
 **The two limits** (middle open, middle shorted) are a very quick estimate: 18.67 to 20: if the options are far apart, you are finished without any conversion.
 :::remember **Bridge not balanced: one delta → star.**
@@ -335,7 +335,7 @@ The same 19.1 Ω, as it must be: both conversions describe the same network.
 - Δ → Y: arm = (product of the two sides at that node) ÷ (sum of the three sides).
 - Y → Δ: side = (sum of products two at a time) ÷ (the opposite arm).
 - In conductances, Y → Δ: $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3}$.
-- Equal: $R_Y = R_\Delta/3$. Scaling every resistor by $k$ scales the other form by $k$. Star arms are smaller than the delta sides.
+- Equal: $R_Y = R_\Delta/3$. Scaling every resistor by $k$ scales the other form by $k$. A star arm is smaller than the two delta sides at its node.
 ```
 
 ```watchout

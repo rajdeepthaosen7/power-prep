@@ -335,7 +335,7 @@ $\ans{7.5\text{ V}}$
 - 10 V: plain resistor left out (30/3).
 - 9 V: mean of 12 and 6.
 
-**Is the sense check strict?** The value must lie between the lowest (0 V of the plain branch) and the highest (12 V). An answer outside is surely wrong. Closer to the one with the smallest resistance.
+**Is the sense check strict?** The value must lie between the lowest (0 V of the plain branch) and the highest (12 V). An answer outside is surely wrong. The branch with the smallest resistance pulls the strongest, but the result need not be closest to it (here 7.5 V is nearer to 6 V).
 
 **Currents:** $(12 - 7.5)/3 = 1.5$ A, $(6 - 7.5)/6 = -0.25$ A, $7.5/6 = 1.25$ A: 1.5 = 0.25 + 1.25 ✓.
 
