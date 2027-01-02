@@ -221,7 +221,8 @@ The start of $x$ became the **end** of $y$ (4) and the end became the start (1):
 :::more **Turned and pushed:** in convolution exactly this signal appears: $x(t - \tau)$ as a function of τ. So practise it now.
 
 **Wrong turns**
-- $-4$ to $-1$: only turned and shifted the wrong way.
+- $-4$ to $-1$: only shifted, x(t + 3): the turning is forgotten.
+- $-5$ to $-2$: turned, but then shifted the wrong way.
 - Writing 4 < t < 1: after turning, order the ends again.
 
 **In two steps:** turn: −2 to 1. Then shift right by 3: 1 to 4 ✓. (x(−(t − 3)): factor out the minus: the shift is **to the right**.)

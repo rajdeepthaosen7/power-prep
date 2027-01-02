@@ -1291,7 +1291,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="570.0" y1="190.0" x2="360.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <text x="480.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R iron = l/(μ0 μr A)</text>
 <text x="586.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">R gap = g/(μ0 A)</text>
-<line x1="390.0" y1="190.0" x2="441.0" y2="190.0" stroke="#1f9d55" stroke-width="2"/><polygon points="450.0,190.0 441.0,194.1 441.0,185.9" fill="#1f9d55"/>
+<line x1="450.0" y1="190.0" x2="399.0" y2="190.0" stroke="#1f9d55" stroke-width="2"/><polygon points="390.0,190.0 399.0,194.1 399.0,185.9" fill="#1f9d55"/>
 <text x="420.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Φ = NI / (R iron + R gap)</text>
 <text x="470.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">MMF is like voltage, flux like current, reluctance like resistance</text>
 </svg>
@@ -10658,6 +10658,7 @@ Put $B_m \propto V/f$ into the eddy law: $P_e \propto f^2\cdot\dfrac{V^2}{f^2} =
 | $f$ lowered, $V$ fixed | **rises** ($\propto 1/f$) | rises sharply (saturation) | rises ($\propto f^{-0.6}$) | **unchanged** ($\propto V^2$) |
 | $f$ raised, $V$ fixed | falls | falls | falls | unchanged |
 | $V$ raised, $f$ fixed | rises ($\propto V$) | rises sharply | $\propto V^{1.6}$ | $\propto V^2$ |
+
 $$P_h \propto f B_m^{1.6}\qquad P_e \propto f^2 B_m^2\qquad B_m \propto V/f$$
 ```
 
@@ -10824,7 +10825,8 @@ $179 + 100 = 279$ W
 
 **Typical GATE-style question:** *"A 50 Hz transformer is run at 40 Hz with the voltage unchanged. Its eddy-current loss will…"* Eddy loss depends on $V^2$ only, so it stays **the same**, even though the flux density rises by $50/40 = 1.25$ times.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-principle') AND cs.slug = 'main'), 'em3-construction', '<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 335">
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-principle') AND cs.slug = 'main'), 'em3-construction', '<svg xmlns="http://www.w3.org/2000/svg" width="880" viewBox="0 0 880 335">
+<g transform="translate(60 0)">
 <path d="M40,40 h260 v200 h-260 Z M76,76 h188 v128 h-188 Z" fill-rule="evenodd" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
 <rect x="58.0" y="58.0" width="224.0" height="164.0" stroke="currentColor" fill="none" stroke-width="1.3" stroke-dasharray="6 4"/>
 <polygon points="174.0,58.0 166.0,54.0 166.0,62.0" fill="currentColor"/>
@@ -10863,6 +10865,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <rect x="310.0" y="312.0" width="16.0" height="12.0" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/><text x="332.0" y="318.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">LV winding</text>
 <rect x="440.0" y="312.0" width="16.0" height="12.0" fill="#2f6bff" fill-opacity="0.35" stroke="currentColor" stroke-width="1"/><text x="462.0" y="318.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">HV winding</text>
 <rect x="560.0" y="312.0" width="16.0" height="12.0" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/><text x="582.0" y="318.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">laminated iron core</text>
+</g>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em3-principle') AND cs.slug = 'main'), 'em3-working-chain', '<svg xmlns="http://www.w3.org/2000/svg" width="850" viewBox="0 0 850 320">
@@ -18006,42 +18009,42 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="660.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Wound (slip-ring) rotor: resistance can be added</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-rotating-field') AND cs.slug = 'main'), 'em6-rotating-field', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 305">
-<line x1="20.0" y1="150.0" x2="260.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="272.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
-<line x1="200.0" y1="253.9" x2="80.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="74.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
-<line x1="200.0" y1="46.1" x2="80.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="74.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
-<line x1="140.0" y1="150.0" x2="194.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="202.0,150.0 194.0,153.6 194.0,146.4" fill="#2f6bff"/>
-<line x1="202.0" y1="150.0" x2="213.5" y2="169.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="217.5,176.8 210.4,171.7 216.6,168.1" fill="#e5484d"/>
-<line x1="217.5" y1="176.8" x2="229.0" y2="156.9" stroke="#1f9d55" stroke-width="2.2"/><polygon points="233.0,150.0 232.1,158.7 225.9,155.1" fill="#1f9d55"/>
-<line x1="140.0" y1="150.0" x2="221.0" y2="150.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="233.0,150.0 221.0,155.4 221.0,144.6" fill="#8e4ec6"/>
-<text x="140.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 0°</text>
-<line x1="300.0" y1="150.0" x2="540.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="552.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
-<line x1="480.0" y1="253.9" x2="360.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="354.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
-<line x1="480.0" y1="46.1" x2="360.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="354.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
-<line x1="420.0" y1="150.0" x2="443.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="451.0,150.0 443.0,153.6 443.0,146.4" fill="#2f6bff"/>
-<line x1="451.0" y1="150.0" x2="439.5" y2="130.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="435.5,123.2 442.6,128.3 436.4,131.9" fill="#e5484d"/>
-<line x1="435.5" y1="123.2" x2="462.5" y2="76.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="466.5,69.5 465.6,78.2 459.4,74.6" fill="#1f9d55"/>
-<line x1="420.0" y1="150.0" x2="460.5" y2="79.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="466.5,69.5 465.2,82.6 455.8,77.2" fill="#8e4ec6"/>
-<text x="420.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 60°</text>
-<line x1="580.0" y1="150.0" x2="820.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="832.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
-<line x1="760.0" y1="253.9" x2="640.0" y2="46.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="634.0" y="35.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
-<line x1="760.0" y1="46.1" x2="640.0" y2="253.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="634.0" y="264.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
-<line x1="700.0" y1="150.0" x2="677.0" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="669.0,150.0 677.0,146.4 677.0,153.6" fill="#2f6bff"/>
-<line x1="669.0" y1="150.0" x2="642.0" y2="103.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="638.0,96.3 645.1,101.4 638.9,105.0" fill="#e5484d"/>
-<line x1="638.0" y1="96.3" x2="649.5" y2="76.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="653.5,69.5 652.6,78.2 646.4,74.6" fill="#1f9d55"/>
-<line x1="700.0" y1="150.0" x2="659.5" y2="79.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="653.5,69.5 664.2,77.2 654.8,82.6" fill="#8e4ec6"/>
-<text x="700.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 120°</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em6-rotating-field') AND cs.slug = 'main'), 'em6-rotating-field', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 337">
+<line x1="20.0" y1="182.0" x2="260.0" y2="182.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="272.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="200.0" y1="285.9" x2="80.0" y2="78.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="67.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="200.0" y1="78.1" x2="80.0" y2="285.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="296.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="140.0" y1="182.0" x2="194.0" y2="182.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="202.0,182.0 194.0,185.6 194.0,178.4" fill="#2f6bff"/>
+<line x1="202.0" y1="182.0" x2="213.5" y2="201.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="217.5,208.8 210.4,203.7 216.6,200.1" fill="#e5484d"/>
+<line x1="217.5" y1="208.8" x2="229.0" y2="188.9" stroke="#1f9d55" stroke-width="2.2"/><polygon points="233.0,182.0 232.1,190.7 225.9,187.1" fill="#1f9d55"/>
+<line x1="140.0" y1="182.0" x2="221.0" y2="182.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="233.0,182.0 221.0,187.4 221.0,176.6" fill="#8e4ec6"/>
+<text x="140.0" y="322.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 0°</text>
+<line x1="300.0" y1="182.0" x2="540.0" y2="182.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="552.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="480.0" y1="285.9" x2="360.0" y2="78.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="354.0" y="67.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="480.0" y1="78.1" x2="360.0" y2="285.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="354.0" y="296.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="420.0" y1="182.0" x2="443.0" y2="182.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="451.0,182.0 443.0,185.6 443.0,178.4" fill="#2f6bff"/>
+<line x1="451.0" y1="182.0" x2="439.5" y2="162.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="435.5,155.2 442.6,160.3 436.4,163.9" fill="#e5484d"/>
+<line x1="435.5" y1="155.2" x2="462.5" y2="108.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="466.5,101.5 465.6,110.2 459.4,106.6" fill="#1f9d55"/>
+<line x1="420.0" y1="182.0" x2="460.5" y2="111.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="466.5,101.5 465.2,114.6 455.8,109.2" fill="#8e4ec6"/>
+<text x="420.0" y="322.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 60°</text>
+<line x1="580.0" y1="182.0" x2="820.0" y2="182.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="832.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis A</text>
+<line x1="760.0" y1="285.9" x2="640.0" y2="78.1" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="634.0" y="67.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis B</text>
+<line x1="760.0" y1="78.1" x2="640.0" y2="285.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="634.0" y="296.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">axis C</text>
+<line x1="700.0" y1="182.0" x2="677.0" y2="182.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="669.0,182.0 677.0,178.4 677.0,185.6" fill="#2f6bff"/>
+<line x1="669.0" y1="182.0" x2="642.0" y2="135.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="638.0,128.3 645.1,133.4 638.9,137.0" fill="#e5484d"/>
+<line x1="638.0" y1="128.3" x2="649.5" y2="108.4" stroke="#1f9d55" stroke-width="2.2"/><polygon points="653.5,101.5 652.6,110.2 646.4,106.6" fill="#1f9d55"/>
+<line x1="700.0" y1="182.0" x2="659.5" y2="111.9" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="653.5,101.5 664.2,109.2 654.8,114.6" fill="#8e4ec6"/>
+<text x="700.0" y="322.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 120°</text>
 <text x="450.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A, B, C phase mmfs (each along its own axis)  →  resultant = 1.5 × one phase peak</text>
-<text x="140.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">A</text><text x="160.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">B</text><text x="180.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">C</text>
+<text x="140.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">A</text><text x="160.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">B</text><text x="180.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">C</text>
 <text x="450.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">resultant (purple): always the same length, turned by the same angle as ωt</text>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
@@ -27108,7 +27111,7 @@ We do not know the turns $N$. The rated voltage gives them: $E = 4.44fNB_mA$.
 2. Volts per turn: $4.44\times50\times5\times10^{-3} = 1.11$ V.
 3. Turns: $200/1.11 = 180$.
 4. Reluctance: $S = \dfrac{0.5}{4\pi\times10^{-7}\times5000\times5\times10^{-3}} = 15915$.
-5. Core part: $\dfrac{180.1^2}{15915} = 2.0398$ H.
+5. Core part: $\dfrac{180.18^2}{15915} = 2.0398$ H.
 6. The leakage impedance $j100\pi\times0.16$ is $\omega L$ with $L = 0.16$ H.
 7. Sum: $2.0398 + 0.16 = 2.1998$ H = **2199.8 mH**, option **(A)**.
 
@@ -27150,7 +27153,7 @@ We do not know the turns $N$. The rated voltage gives them: $E = 4.44fNB_mA$.
 2. Volts per turn: $4.44\times50\times5\times10^{-3} = 1.11$ V.
 3. Turns: $200/1.11 = 180$.
 4. Reluctance: $S = \dfrac{0.5}{4\pi\times10^{-7}\times5000\times5\times10^{-3}} = 15915$.
-5. Core part: $\dfrac{180.1^2}{15915} = 2.0398$ H.
+5. Core part: $\dfrac{180.18^2}{15915} = 2.0398$ H.
 6. The leakage impedance $j100\pi\times0.16$ is $\omega L$ with $L = 0.16$ H.
 7. Sum: $2.0398 + 0.16 = 2.1998$ H = **2199.8 mH**, option **(A)**.
 
@@ -31730,7 +31733,7 @@ $$P_e = k_e\,B_m^2\,f^2\,t^2\times\text{volume}\qquad(t\text{ in metre})$$
 3. × 20 m³ = 6.4 W. Option **(D)**.
 
 ### Why not the others
-- **(C) 1.6 W** forgets to square the 2 T (or takes 1 T). **(B) 64** is a slip of the point.
+- **(C) 1.6 W** takes 1 T in place of 2 T. (Forgetting to square the 2 T would give 3.2 W.) **(B) 64** is a slip of the point.
 - With $t = 4$ (mm) you get millions: a sign that the unit is wrong.
 
 ```remember
@@ -31756,7 +31759,7 @@ $$P_e = k_e\,B_m^2\,f^2\,t^2\times\text{volume}\qquad(t\text{ in metre})$$
 3. × 20 m³ = 6.4 W. Option **(D)**.
 
 ### Why not the others
-- **(C) 1.6 W** forgets to square the 2 T (or takes 1 T). **(B) 64** is a slip of the point.
+- **(C) 1.6 W** takes 1 T in place of 2 T. (Forgetting to square the 2 T would give 3.2 W.) **(B) 64** is a slip of the point.
 - With $t = 4$ (mm) you get millions: a sign that the unit is wrong.
 
 ```remember
@@ -40806,7 +40809,7 @@ Small regulation = a steady voltage = good. 0% is ideal. An over-compounded gene
 <circle cx="60.0" cy="42.7" r="4.5" fill="#1f9d55"/>
 <circle cx="294.8" cy="88.2" r="4.5" fill="#e5484d"/>
 <polyline points="294.8,145.0 294.8,88.2" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="294.8" y1="585.2" x2="294.8" y2="591.2" stroke="currentColor" stroke-width="1.2"/><text x="294.8" y="603.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full load</text>
+<line x1="294.8" y1="142.0" x2="294.8" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="294.8" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full load</text>
 <text x="51.0" y="42.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">240</text>
 <text x="304.8" y="88.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">220</text>
 <line x1="280.7" y1="45.0" x2="280.7" y2="74.6" stroke="#d9822b" stroke-width="2.2"/><polygon points="280.7,83.6 276.6,74.6 284.7,74.6" fill="#d9822b"/>
@@ -47764,9 +47767,9 @@ Equal efficiency at loads $x_1$ and $x_2$ → the top is at $\sqrt{x_1x_2}$. Her
 <circle cx="288.5" cy="40.8" r="4.5" fill="#e5484d"/>
 <circle cx="218.6" cy="36.1" r="4.5" fill="#1f9d55"/>
 <polyline points="218.6,145.0 218.6,36.1" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<line x1="169.2" y1="4121.2" x2="169.2" y2="4127.2" stroke="currentColor" stroke-width="1.2"/><text x="169.2" y="4139.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50%</text>
-<line x1="218.6" y1="4121.2" x2="218.6" y2="4127.2" stroke="currentColor" stroke-width="1.2"/><text x="218.6" y="4139.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">71%</text>
-<line x1="288.5" y1="4121.2" x2="288.5" y2="4127.2" stroke="currentColor" stroke-width="1.2"/><text x="288.5" y="4139.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100%</text>
+<line x1="169.2" y1="142.0" x2="169.2" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="169.2" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50%</text>
+<line x1="218.6" y1="142.0" x2="218.6" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="218.6" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">71%</text>
+<line x1="288.5" y1="142.0" x2="288.5" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="288.5" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100%</text>
 <text x="218.6" y="22.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">top: losses equal</text>
 <text x="44.0" y="40.8" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">98</text>
 </svg>

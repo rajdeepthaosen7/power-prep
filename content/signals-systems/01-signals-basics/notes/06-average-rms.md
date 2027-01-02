@@ -460,4 +460,4 @@ Sense check: turning a waveform upside down flips its average but not its heatin
 - Time shift changes nothing; scaling by $k$ scales the average by $k$ and the RMS by $|k|$.
 ```
 
-**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) √25. Answer: (C), because 9 + 16/2 = 17.
+**Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) 5.83. Answer: (C), because 9 + 16/2 = 17.

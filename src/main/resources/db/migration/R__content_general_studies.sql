@@ -12623,7 +12623,7 @@ This topic is about **Assamese literature**: the poems, plays, stories, history 
 | 7. Jonaki era (romantic age) | 1889–1940 | Magazine **Jonaki**; the ''trimurti'' **Bezbarua, Agarwala, Goswami**. |
 | 8. Modern era | 1940 onwards | Novels, short stories, modern poetry; **Jnanpith** and **Sahitya Akademi** winners. |
 
-**Links to other topics:** the **Kamata kings** who supported the first poets are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The **Koch kings** Naranarayan and Chilarai, who supported Sankardeva, are in **the topic *Medieval kingdoms: Chutiya, Kachari and Koch*. The **Buranjis** as a source of history are in **the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The life of **Sankardeva**, his religion, satras, Namghar, Bhaona and Sattriya dance are in the next topic (**the topic *Sankardeva, the Satras and the living culture of Assam*). Here we focus on the **books**.
+**Links to other topics:** the **Kamata kings** who supported the first poets are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The **Koch kings** Naranarayan and Chilarai, who supported Sankardeva, are in the topic *Medieval kingdoms: Chutiya, Kachari and Koch*. The **Buranjis** as a source of history are in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. The life of **Sankardeva**, his religion, satras, Namghar, Bhaona and Sattriya dance are in the next topic (the topic *Sankardeva, the Satras and the living culture of Assam*). Here we focus on the **books**.
 
 ## Part 1: Where did the Assamese language come from?
 
@@ -12666,7 +12666,7 @@ These neighbours changed how Assamese sounds. Some coaching notes give three cha
 Result: Assamese became a **softer, vowel-rich** language, different in sound from Hindi or Sanskrit.
 
 ### Official status today
-- Assamese is one of the **official languages of Assam**. The **Assam Official Language Act, 1960** made it the official language; **Bengali** is used in the **Barak Valley** (1961 change), and **Bodo** is an associate official language (we study the 1960 language movement and the Bodo story in **the topic *Assam after 1947: new states, language, the Assam Movement and Bodoland*).
+- Assamese is one of the **official languages of Assam**. The **Assam Official Language Act, 1960** made it the official language; **Bengali** is used in the **Barak Valley** (1961 change), and **Bodo** is an associate official language (we study the 1960 language movement and the Bodo story in the topic *Assam after 1947: new states, language, the Assam Movement and Bodoland*).
 - Assamese is in the **Eighth Schedule** of the Constitution (the list of 22 recognised languages).
 - In **October 2024**, the Government of India gave Assamese the status of a **Classical Language**, along with Marathi, Pali, Prakrit and Bengali. *Classical* means a language with a very old, rich and original literature. The Union **Ministry of Culture** gives this status. Benefits include support for scholars, awards, and **Centres of Excellence** for study of the classical language.
 
@@ -12819,7 +12819,7 @@ The old man is **Sankardeva**. His idea was simple and powerful: **God''s word m
 ### Background: what is Vaishnavism, and what was new here?
 - **Vaishnavism** is worship of **Vishnu** (often in the form of **Krishna** or **Rama**).
 - In the 15th–16th centuries, a **Bhakti** (devotion) wave was moving through India: **Kabir**, **Chaitanya** in Bengal, **Tulsidas**, **Mirabai**. All said: love and devotion to God matter more than costly rituals, caste and priests.
-- In Assam this movement was led by **Srimanta Sankardeva** (traditionally **1449–1568**). His faith is called **Ek Saran Naam Dharma** ("the religion of surrender to the One, through His Name"). We study his life and faith in **the topic *Sankardeva, the Satras and the living culture of Assam*. Here we study the **literature** he and his followers made.
+- In Assam this movement was led by **Srimanta Sankardeva** (traditionally **1449–1568**). His faith is called **Ek Saran Naam Dharma** ("the religion of surrender to the One, through His Name"). We study his life and faith in the topic *Sankardeva, the Satras and the living culture of Assam*. Here we study the **literature** he and his followers made.
 
 **The purpose of Vaishnava literature** (some coaching notes): to give **knowledge of Bhakti to common people**, to spread the spirit of devotion, and to persuade people to live a peaceful life worshipping **one God, Vishnu/Krishna**.
 
@@ -12912,7 +12912,7 @@ He wrote about **240**, but the singer **Kamala Gayan**, who took them to learn,
 - These history books are called **Buranjis**. A popular meaning (from the one-liner lists): *bu* = the ignorant, *ran* = to teach, *ji* = a store. So a **Buranji is "a store of knowledge that teaches the ignorant."**
 - At first they were written in the **Tai-Ahom language**. Slowly **Assamese replaced Tai**, and Assamese Buranjis became a huge body of **prose**. They are some of the **best historical prose in any Indian language** of that time: clear, simple, factual.
 - The Koch kings also wrote chronicles, called **Raj Vamshavali** (*vamsha* = family line; "list of the royal family").
-- Details of the Buranjis (who kept them — the **Gandhia Phukan**; the oldest — *Swarga Narayan Maharajar Akhyan*; family Buranjis; *Chakialar Buranji* reports from outposts) are taught in **the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. Learn these well-known ones too:
+- Details of the Buranjis (who kept them — the **Gandhia Phukan**; the oldest — *Swarga Narayan Maharajar Akhyan*; family Buranjis; *Chakialar Buranji* reports from outposts) are taught in the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*. Learn these well-known ones too:
 
 | Buranji | Writer / note |
 |---|---|
@@ -13416,8 +13416,8 @@ The meeting of these two men is remembered in Assam as the **Mani-Kanchan Sanjog
 
 ## Before we start: where this topic fits
 
-- **the topic *Assamese literature: from the Charyapadas to the Jnanpith* told you the **books** of Sankardeva and Madhavdeva (Kirtan Ghosa, Naam Ghosa, Ankia Nat, Borgeet). **This topic** is about their **lives**, their **religion** (Ek Saran Naam Dharma), the **institutions** they built (**Satra** and **Namghar**), and the **arts** that grew around them: **Bhaona, Sattriya dance, mask-making and painting**. At the end, a short part on **Assam''s festivals, dances and peoples** covers what APSC keeps asking.
-- **Links:** Sankardeva''s ancestor **Chandivar** and the Kamata king Durlabhnarayan (**the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*); the Koch kings **Naranarayan** and **Chilarai** (**the topic *Medieval kingdoms: Chutiya, Kachari and Koch*); Ahom kings and the satras, the **Mayamara Satra** and the **Moamoria rebellion** (**the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*).
+- The topic *Assamese literature: from the Charyapadas to the Jnanpith* told you the **books** of Sankardeva and Madhavdeva (Kirtan Ghosa, Naam Ghosa, Ankia Nat, Borgeet). **This topic** is about their **lives**, their **religion** (Ek Saran Naam Dharma), the **institutions** they built (**Satra** and **Namghar**), and the **arts** that grew around them: **Bhaona, Sattriya dance, mask-making and painting**. At the end, a short part on **Assam''s festivals, dances and peoples** covers what APSC keeps asking.
+- **Links:** Sankardeva''s ancestor **Chandivar** and the Kamata king Durlabhnarayan (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*); the Koch kings **Naranarayan** and **Chilarai** (the topic *Medieval kingdoms: Chutiya, Kachari and Koch*); Ahom kings and the satras, the **Mayamara Satra** and the **Moamoria rebellion** (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*).
 - **Why it matters:** APSC asks about Samhatis, satras and dances almost every year.
 
 **Words first:**
@@ -13510,7 +13510,7 @@ The meeting of **Sankardeva and Madhavdeva** at **Dhuwahat (Majuli)**: after a 4
 - He founded the **Sundaridiya Satra** and the **Barpeta Satra** (**1583**).
 - For the upkeep of satras he introduced **Guru-kar** (a yearly offering by disciples to the guru) and **Sidha-Bhojani** (offering of uncooked food grains).
 - He died in **1596** at **Bheladonga** (Cooch Behar).
-- His works (**Naam Ghosa**, Bhakti Ratnavali, Arjun Bhanjan, Borgeets…) are in **the topic *Assamese literature: from the Charyapadas to the Jnanpith*.
+- His works (**Naam Ghosa**, Bhakti Ratnavali, Arjun Bhanjan, Borgeets…) are in the topic *Assamese literature: from the Charyapadas to the Jnanpith*.
 
 ```watchout
 **How APSC asked it (Parts 1–2)**
@@ -84248,7 +84248,7 @@ Stay, and I''ll build **100 monasteries**: Bhaskara.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) Bhaskaravarman issued the Nidhanpur grant from', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Bhaskaravarman issued the Nidhanpur grant from
+    VALUES (subj, tid, 'THEORY', 'Bhaskaravarman issued the Nidhanpur grant from', 'Bhaskaravarman issued the Nidhanpur grant from
 ', '**Answer: (B) Karnasuvarna.**
 
 ### The idea, as a story
@@ -84283,7 +84283,7 @@ Near **Berhampore**, Murshidabad: *Rajbaridanga*, dug out in the 1960s; close by
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h02-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) Bhaskaravarman issued the Nidhanpur grant from'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Bhaskaravarman issued the Nidhanpur grant from
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bhaskaravarman issued the Nidhanpur grant from'), stem_md = 'Bhaskaravarman issued the Nidhanpur grant from
 ', solution_md = '**Answer: (B) Karnasuvarna.**
 
 ### The idea, as a story
@@ -84340,7 +84340,7 @@ Near **Berhampore**, Murshidabad: *Rajbaridanga*, dug out in the 1960s; close by
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?
+    VALUES (subj, tid, 'THEORY', 'Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?', 'Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?
 ', '**Answer: (C) Kamapitha.**
 
 ### The idea
@@ -84378,7 +84378,7 @@ Heart land with Kamakhya: **Sankosh → Kama → Rupahi**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h02-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?'), stem_md = 'Which pitha of ancient Kamarupa lay between the Sankosh and the Rupahi rivers?
 ', solution_md = '**Answer: (C) Kamapitha.**
 
 ### The idea
@@ -84438,7 +84438,7 @@ Heart land with Kamakhya: **Sankosh → Kama → Rupahi**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which dynasty is called the ''Mlechchha'' dynasty?', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which dynasty is called the ''Mlechchha'' dynasty?
+    VALUES (subj, tid, 'THEORY', 'Which dynasty is called the ''Mlechchha'' dynasty?', 'Which dynasty is called the ''Mlechchha'' dynasty?
 ', '**Answer: (D) Salastambha.**
 
 ### The idea, as a story
@@ -84471,7 +84471,7 @@ Named by those who came after: **Salastambha = Mlechchha** house.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h02-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which dynasty is called the ''Mlechchha'' dynasty?'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which dynasty is called the ''Mlechchha'' dynasty?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which dynasty is called the ''Mlechchha'' dynasty?'), stem_md = 'Which dynasty is called the ''Mlechchha'' dynasty?
 ', solution_md = '**Answer: (D) Salastambha.**
 
 ### The idea, as a story
@@ -84526,7 +84526,7 @@ Named by those who came after: **Salastambha = Mlechchha** house.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which Kamarupa king built the fortified city of Durjaya?', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which Kamarupa king built the fortified city of Durjaya?
+    VALUES (subj, tid, 'THEORY', 'Which Kamarupa king built the fortified city of Durjaya?', 'Which Kamarupa king built the fortified city of Durjaya?
 ', '**Answer: (A) Ratnapala.**
 
 ### The idea, as a story
@@ -84555,7 +84555,7 @@ means hard, bad: *Dur-ga* (hard to reach → fort; and the goddess!), *Dur-yodha
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h02-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) Which Kamarupa king built the fortified city of Durjaya?'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) Which Kamarupa king built the fortified city of Durjaya?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Kamarupa king built the fortified city of Durjaya?'), stem_md = 'Which Kamarupa king built the fortified city of Durjaya?
 ', solution_md = '**Answer: (A) Ratnapala.**
 
 ### The idea, as a story
@@ -88002,7 +88002,7 @@ Three in all:
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) The earliest dated inscription of ancient Assam is the', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The earliest dated inscription of ancient Assam is the
+    VALUES (subj, tid, 'THEORY', 'The earliest dated inscription of ancient Assam is the', 'The earliest dated inscription of ancient Assam is the
 ', '**Answer: (A) Badaganga rock inscription of Bhutivarman.**
 
 ### The idea
@@ -88041,7 +88041,7 @@ Earliest **with date** = **Badaganga 554**, Bhutivarman.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h03-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) The earliest dated inscription of ancient Assam is the'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The earliest dated inscription of ancient Assam is the
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The earliest dated inscription of ancient Assam is the'), stem_md = 'The earliest dated inscription of ancient Assam is the
 ', solution_md = '**Answer: (A) Badaganga rock inscription of Bhutivarman.**
 
 ### The idea
@@ -88102,7 +88102,7 @@ Earliest **with date** = **Badaganga 554**, Bhutivarman.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was
+    VALUES (subj, tid, 'THEORY', 'The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was', 'The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was
 ', '**Answer: (B) Vaidyadeva.**
 
 ### The idea
@@ -88145,7 +88145,7 @@ So he closes the ancient time: after him no strong Kamarupa any more.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h03-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was'), stem_md = 'The first Gauda ruler to conquer Kamarupa, who issued the Kamauli grant, was
 ', solution_md = '**Answer: (B) Vaidyadeva.**
 
 ### The idea
@@ -88210,7 +88210,7 @@ So he closes the ancient time: after him no strong Kamarupa any more.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: how Kamarupa was run and how people lived) Brahmadeya land in ancient Kamarupa was', '(the topic *Ancient Assam: how Kamarupa was run and how people lived*) Brahmadeya land in ancient Kamarupa was
+    VALUES (subj, tid, 'THEORY', 'Brahmadeya land in ancient Kamarupa was', 'Brahmadeya land in ancient Kamarupa was
 ', '**Answer: (C) revenue-free land given to Brahmanas.**
 
 ### The idea
@@ -88247,7 +88247,7 @@ In South India the same: *Brahmadeya* villages with an own council (*sabha*): Ut
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h03-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: how Kamarupa was run and how people lived) Brahmadeya land in ancient Kamarupa was'), stem_md = '(the topic *Ancient Assam: how Kamarupa was run and how people lived*) Brahmadeya land in ancient Kamarupa was
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Brahmadeya land in ancient Kamarupa was'), stem_md = 'Brahmadeya land in ancient Kamarupa was
 ', solution_md = '**Answer: (C) revenue-free land given to Brahmanas.**
 
 ### The idea
@@ -91214,7 +91214,7 @@ No pillow any more: **1613 → war 1615**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Chandivar, great-great-grandfather of Sankardeva, was given land at...', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
+    VALUES (subj, tid, 'THEORY', 'Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by', 'Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
 ', '**Answer: (A) Durlabhnarayan.**
 
 ### The idea, as a story
@@ -91245,7 +91245,7 @@ Forefather: **Durlabh**; the saint: **Nara**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Chandivar, great-great-grandfather of Sankardeva, was given land at...'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by'), stem_md = 'Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
 ', solution_md = '**Answer: (A) Durlabhnarayan.**
 
 ### The idea, as a story
@@ -91298,7 +91298,7 @@ Forefather: **Durlabh**; the saint: **Nara**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
+    VALUES (subj, tid, 'THEORY', 'Alauddin Hussain Shah''s invasion of 1498 took place during the reign of', 'Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
 ', '**Answer: (B) Nilambar.**
 
 ### The idea
@@ -91334,7 +91334,7 @@ Last blue: **Nil-ambar 1498**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Alauddin Hussain Shah''s invasion of 1498 took place during the reign of'), stem_md = 'Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
 ', solution_md = '**Answer: (B) Nilambar.**
 
 ### The idea
@@ -91392,7 +91392,7 @@ Last blue: **Nil-ambar 1498**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Which inscription records the destruction of Bakhtiyar Khilji''s army in...', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
+    VALUES (subj, tid, 'THEORY', 'Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?', 'Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
 ', '**Answer: (C) Kanai-Barasi rock inscription.**
 
 ### The idea, as a story
@@ -91430,7 +91430,7 @@ War report in one line: **Kanai Barasi, 1206**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Which inscription records the destruction of Bakhtiyar Khilji''s army in...'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?'), stem_md = 'Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
 ', solution_md = '**Answer: (C) Kanai-Barasi rock inscription.**
 
 ### The idea, as a story
@@ -91490,7 +91490,7 @@ War report in one line: **Kanai Barasi, 1206**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) The Chutiyas traced their descent from the legendary king Bhishmaka, whose...', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
+    VALUES (subj, tid, 'THEORY', 'The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was', 'The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
 ', '**Answer: (D) Kundina.**
 
 ### The idea
@@ -91528,7 +91528,7 @@ Rukmini''s home: **Kundina**, river Kundil.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) The Chutiyas traced their descent from the legendary king Bhishmaka, whose...'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was'), stem_md = 'The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
 ', solution_md = '**Answer: (D) Kundina.**
 
 ### The idea
@@ -96284,7 +96284,7 @@ Koch, Kachari, and nobles: he had many queens: marriage as foreign policy.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic Medieval Assam begins: Buranjis, Bhuyans and...', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
+    VALUES (subj, tid, 'THEORY', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army?', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army?
 ', '**Answer: (B) The Turkish army of Bakhtiyar Khilji (1205–06).**
 
 ### The idea
@@ -96320,7 +96320,7 @@ Horse-pair-eleven = **1127** Saka = 1206: **Bakhtiyar**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic Medieval Assam begins: Buranjis, Bhuyans and...'), stem_md = 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army?'), stem_md = 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army?
 ', solution_md = '**Answer: (B) The Turkish army of Bakhtiyar Khilji (1205–06).**
 
 ### The idea
@@ -96378,7 +96378,7 @@ Horse-pair-eleven = **1127** Saka = 1206: **Bakhtiyar**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic Medieval Assam begins: Buranjis, Bhuyans...', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
+    VALUES (subj, tid, 'THEORY', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign?', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign?
 ', '**Answer: (B) Alauddin Hussain Shah.**
 
 ### The idea
@@ -96412,7 +96412,7 @@ Father **Hussain 1498**, son **Nusrat 1532**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic Medieval Assam begins: Buranjis, Bhuyans...'), stem_md = 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign?'), stem_md = 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign?
 ', solution_md = '**Answer: (B) Alauddin Hussain Shah.**
 
 ### The idea
@@ -100854,7 +100854,7 @@ wanted to build a stone bridge at Tezpur; the stones still lie at Bhomoraguri; t
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    VALUES (subj, tid, 'THEORY', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo?', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo?
 ', '**Answer: (C) Treaty of Ghilajharighat.**
 
 ### The idea
@@ -100891,7 +100891,7 @@ Shame of **1663** → victory of **1671**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo?'), stem_md = 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo?
 ', solution_md = '**Answer: (C) Treaty of Ghilajharighat.**
 
 ### The idea
@@ -100950,7 +100950,7 @@ Shame of **1663** → victory of **1671**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The first Barbarua was and the office was created by . (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'The first Barbarua was ______ and the office was created by ______. (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    VALUES (subj, tid, 'THEORY', 'The first Barbarua was and the office was created by .', 'The first Barbarua was ______ and the office was created by ______.
 ', '**Answer: (B) Momai Tamuli; Pratap Singha.**
 
 ### The idea
@@ -100989,7 +100989,7 @@ Pratap''s gardener: **first Barbarua**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Barbarua was and the office was created by . (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'The first Barbarua was ______ and the office was created by ______. (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Barbarua was and the office was created by .'), stem_md = 'The first Barbarua was ______ and the office was created by ______.
 ', solution_md = '**Answer: (B) Momai Tamuli; Pratap Singha.**
 
 ### The idea
@@ -105538,7 +105538,7 @@ Stayed longest, **chooses first**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought during the reign of: (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'The Battle of Saraighat (1671) was fought during the reign of: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought during the reign of:', 'The Battle of Saraighat (1671) was fought during the reign of:
 ', '**Answer: (B) Udayaditya Singha.**
 
 ### The idea
@@ -105579,7 +105579,7 @@ Sun**rise** king: **Udayaditya 1671**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought during the reign of: (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'The Battle of Saraighat (1671) was fought during the reign of: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought during the reign of:'), stem_md = 'The Battle of Saraighat (1671) was fought during the reign of:
 ', solution_md = '**Answer: (B) Udayaditya Singha.**
 
 ### The idea
@@ -105642,7 +105642,7 @@ Sun**rise** king: **Udayaditya 1671**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic Saraighat, the golden age and the...', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    VALUES (subj, tid, 'THEORY', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at:', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at:
 ', '**Answer: (B) 10%.**
 
 ### The idea
@@ -105677,7 +105677,7 @@ And in the FTAs of 2026 it goes towards 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic Saraighat, the golden age and the...'), stem_md = 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at:'), stem_md = 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at:
 ', solution_md = '**Answer: (B) 10%.**
 
 ### The idea
@@ -105734,7 +105734,7 @@ And in the FTAs of 2026 it goes towards 0.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    VALUES (subj, tid, 'THEORY', 'Under the paik system, a Hazarika was in charge of about how many paiks?', 'Under the paik system, a Hazarika was in charge of about how many paiks?
 ', '**Answer: (C) 1,000.**
 
 ### The idea
@@ -105773,7 +105773,7 @@ So the great armies in the Buranjis aren''t pure fantasy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the paik system, a Hazarika was in charge of about how many paiks?'), stem_md = 'Under the paik system, a Hazarika was in charge of about how many paiks?
 ', solution_md = '**Answer: (C) 1,000.**
 
 ### The idea
@@ -110536,7 +110536,7 @@ No heir, but **1832**: Bentinck, not Dalhousie.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    VALUES (subj, tid, 'THEORY', 'The first Moamoria rebellion broke out in 1769 during the reign of', 'The first Moamoria rebellion broke out in 1769 during the reign of
 ', '**Answer: (B) Lakshmi Singha.**
 
 ### The idea
@@ -110574,7 +110574,7 @@ Rebels'' coins: *Ramakanta*, *Bharath Singha*, *Sarbananda*.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Moamoria rebellion broke out in 1769 during the reign of'), stem_md = 'The first Moamoria rebellion broke out in 1769 during the reign of
 ', solution_md = '**Answer: (B) Lakshmi Singha.**
 
 ### The idea
@@ -110634,7 +110634,7 @@ Rebels'' coins: *Ramakanta*, *Bharath Singha*, *Sarbananda*.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Captain Welsh came to Assam in 1792 at the request of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'Captain Welsh came to Assam in 1792 at the request of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    VALUES (subj, tid, 'THEORY', 'Captain Welsh came to Assam in 1792 at the request of', 'Captain Welsh came to Assam in 1792 at the request of
 ', '**Answer: (B) Gaurinath Singha.**
 
 ### The idea
@@ -110674,7 +110674,7 @@ Rangpur''s **palace** Welsh described: plays, music, ''savage pomp''.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Captain Welsh came to Assam in 1792 at the request of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'Captain Welsh came to Assam in 1792 at the request of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Captain Welsh came to Assam in 1792 at the request of'), stem_md = 'Captain Welsh came to Assam in 1792 at the request of
 ', solution_md = '**Answer: (B) Gaurinath Singha.**
 
 ### The idea
@@ -110736,7 +110736,7 @@ Rangpur''s **palace** Welsh described: plays, music, ''savage pomp''.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic Saraighat, the golden age and the...', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of
 ', '**Answer: (B) Ram Singh of Amber.**
 
 ### The idea
@@ -110775,7 +110775,7 @@ River, not horses; Lachit; fever; and half a heart: he himself praised the Ahoms
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic Saraighat, the golden age and the...'), stem_md = 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of'), stem_md = 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of
 ', solution_md = '**Answer: (B) Ram Singh of Amber.**
 
 ### The idea
@@ -110836,7 +110836,7 @@ River, not horses; Lachit; fever; and half a heart: he himself praised the Ahoms
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    VALUES (subj, tid, 'THEORY', 'Sukapha, the founder of the Ahom kingdom, entered Assam in', 'Sukapha, the founder of the Ahom kingdom, entered Assam in
 ', '**Answer: (B) 1228.**
 
 ### The idea
@@ -110879,7 +110879,7 @@ rice, paik order, friendly marriage, rain and rivers, history books: they **lear
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sukapha, the founder of the Ahom kingdom, entered Assam in'), stem_md = 'Sukapha, the founder of the Ahom kingdom, entered Assam in
 ', solution_md = '**Answer: (B) 1228.**
 
 ### The idea
@@ -115258,7 +115258,7 @@ State wants tax, peasants want land: **East Bengal**, 1900.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur? (the topic Treaty of Yandabo and early British rule (1823–1854))', 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur? (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    VALUES (subj, tid, 'THEORY', 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur?', 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur?
 ', '**Answer: (B) Gambhir Singh.**
 
 ### The idea
@@ -115292,7 +115292,7 @@ Yandabo''s king: **Gambhir**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h09-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur? (the topic Treaty of Yandabo and early British rule (1823–1854))'), stem_md = 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur? (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur?'), stem_md = 'Under the Treaty of Yandabo (1826), who was recognised as the Raja of Manipur?
 ', solution_md = '**Answer: (B) Gambhir Singh.**
 
 ### The idea
@@ -115348,7 +115348,7 @@ Yandabo''s king: **Gambhir**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Treaty of Guwahati (1833) gave Upper Assam to (the topic Treaty of Yandabo and early British rule (1823–1854))', 'The Treaty of Guwahati (1833) gave Upper Assam to (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    VALUES (subj, tid, 'THEORY', 'The Treaty of Guwahati (1833) gave Upper Assam to', 'The Treaty of Guwahati (1833) gave Upper Assam to
 ', '**Answer: (B) Purandar Singha.**
 
 ### The idea
@@ -115386,7 +115386,7 @@ Lease of five years: **Purandar 1833-38**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h09-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Guwahati (1833) gave Upper Assam to (the topic Treaty of Yandabo and early British rule (1823–1854))'), stem_md = 'The Treaty of Guwahati (1833) gave Upper Assam to (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Guwahati (1833) gave Upper Assam to'), stem_md = 'The Treaty of Guwahati (1833) gave Upper Assam to
 ', solution_md = '**Answer: (B) Purandar Singha.**
 
 ### The idea
@@ -115446,7 +115446,7 @@ Lease of five years: **Purandar 1833-38**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'U Tirot Sing was the Syiem of (the topic Treaty of Yandabo and early British rule (1823–1854))', 'U Tirot Sing was the Syiem of (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    VALUES (subj, tid, 'THEORY', 'U Tirot Sing was the Syiem of', 'U Tirot Sing was the Syiem of
 ', '**Answer: (B) Nongkhlaw.**
 
 ### The idea
@@ -115482,7 +115482,7 @@ Guwahati (Rani) - **Nongkhlaw** - Mairang - Cherra - Sylhet. At Mairang: statue 
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h09-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'U Tirot Sing was the Syiem of (the topic Treaty of Yandabo and early British rule (1823–1854))'), stem_md = 'U Tirot Sing was the Syiem of (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'U Tirot Sing was the Syiem of'), stem_md = 'U Tirot Sing was the Syiem of
 ', solution_md = '**Answer: (B) Nongkhlaw.**
 
 ### The idea
@@ -120004,7 +120004,7 @@ Union of **D-F-C**, three boxes; nobody joins Britain.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Patharughat firing of 28 January 1894 took place in which district? (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))', 'The Patharughat firing of 28 January 1894 took place in which district? (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    VALUES (subj, tid, 'THEORY', 'The Patharughat firing of 28 January 1894 took place in which district?', 'The Patharughat firing of 28 January 1894 took place in which district?
 ', '**Answer: (B) Darrang.**
 
 ### The idea
@@ -120044,7 +120044,7 @@ Stone landing by **Mangaldoi**: Darrang.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h10-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Patharughat firing of 28 January 1894 took place in which district? (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))'), stem_md = 'The Patharughat firing of 28 January 1894 took place in which district? (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Patharughat firing of 28 January 1894 took place in which district?'), stem_md = 'The Patharughat firing of 28 January 1894 took place in which district?
 ', solution_md = '**Answer: (B) Darrang.**
 
 ### The idea
@@ -120106,7 +120106,7 @@ Stone landing by **Mangaldoi**: Darrang.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Assam Association was founded in 1903 by (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))', 'The Assam Association was founded in 1903 by (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    VALUES (subj, tid, 'THEORY', 'The Assam Association was founded in 1903 by', 'The Assam Association was founded in 1903 by
 ', '**Answer: (C) Manik Chandra Barua.**
 
 ### The idea
@@ -120144,7 +120144,7 @@ Manik, Jagannath, Prabhat, Prasanna, Bholanath: learn the **first** names.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h10-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Assam Association was founded in 1903 by (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))'), stem_md = 'The Assam Association was founded in 1903 by (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Assam Association was founded in 1903 by'), stem_md = 'The Assam Association was founded in 1903 by
 ', solution_md = '**Answer: (C) Manik Chandra Barua.**
 
 ### The idea
@@ -120204,7 +120204,7 @@ Manik, Jagannath, Prabhat, Prasanna, Bholanath: learn the **first** names.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Assam became a separate Chief Commissioner''s province in (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))', 'Assam became a separate Chief Commissioner''s province in (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    VALUES (subj, tid, 'THEORY', 'Assam became a separate Chief Commissioner''s province in', 'Assam became a separate Chief Commissioner''s province in
 ', '**Answer: (B) 1874.**
 
 ### The idea
@@ -120244,7 +120244,7 @@ So in 1874 one mother; a hundred years later five.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h10-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assam became a separate Chief Commissioner''s province in (the topic Tea, 1857, peasant risings and the Assamese awakening (1823–1905))'), stem_md = 'Assam became a separate Chief Commissioner''s province in (the topic *Tea, 1857, peasant risings and the Assamese awakening (1823–1905)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assam became a separate Chief Commissioner''s province in'), stem_md = 'Assam became a separate Chief Commissioner''s province in
 ', solution_md = '**Answer: (B) 1874.**
 
 ### The idea
@@ -120306,7 +120306,7 @@ So in 1874 one mother; a hundred years later five.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The Treaty of Yandabo was signed on (the topic Treaty of Yandabo and early British rule (1823–1854))', 'The Treaty of Yandabo was signed on (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    VALUES (subj, tid, 'THEORY', 'The Treaty of Yandabo was signed on', 'The Treaty of Yandabo was signed on
 ', '**Answer: (B) 24 February 1826.**
 
 ### The idea
@@ -120354,7 +120354,7 @@ Declared **24**, signed **26**, both in spring.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h10-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Yandabo was signed on (the topic Treaty of Yandabo and early British rule (1823–1854))'), stem_md = 'The Treaty of Yandabo was signed on (the topic *Treaty of Yandabo and early British rule (1823–1854)*)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Yandabo was signed on'), stem_md = 'The Treaty of Yandabo was signed on
 ', solution_md = '**Answer: (B) 24 February 1826.**
 
 ### The idea

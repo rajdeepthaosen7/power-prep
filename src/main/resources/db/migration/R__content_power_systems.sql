@@ -3137,7 +3137,8 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="195.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">take moments about P:  T · y = (w x) · x/2</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-unequal', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 305">
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-unequal', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 340">
+<g transform="translate(0 35)">
 <polyline points="40.0,150.0 43.0,154.3 46.0,158.5 49.0,162.6 52.0,166.5 55.0,170.3 58.0,174.0 61.0,177.6 64.0,181.1 67.0,184.5 70.0,187.7 73.0,190.8 76.0,193.8 79.0,196.7 82.0,199.4 85.0,202.1 88.0,204.6 91.0,207.0 94.0,209.3 97.0,211.4 100.0,213.5 103.0,215.4 106.0,217.2 109.0,218.9 112.0,220.5 115.0,221.9 118.0,223.2 121.0,224.4 124.0,225.5 127.0,226.5 130.0,227.4 133.0,228.1 136.0,228.7 139.0,229.2 142.0,229.6 145.0,229.8 148.0,230.0 151.0,230.0 154.0,229.9 157.0,229.7 160.0,229.3 163.0,228.9 166.0,228.3 169.0,227.6 172.0,226.8 175.0,225.9 178.0,224.8 181.0,223.6 184.0,222.4 187.0,220.9 190.0,219.4 193.0,217.8 196.0,216.0 199.0,214.1 202.0,212.1 205.0,210.0 208.0,207.8 211.0,205.4 214.0,202.9 217.0,200.3 220.0,197.6 223.0,194.8 226.0,191.8 229.0,188.7 232.0,185.5 235.0,182.2 238.0,178.8 241.0,175.2 244.0,171.6 247.0,167.8 250.0,163.9 253.0,159.9 256.0,155.7 259.0,151.4 262.0,147.1 265.0,142.6 268.0,137.9 271.0,133.2 274.0,128.3 277.0,123.4 280.0,118.3 283.0,113.0 286.0,107.7 289.0,102.3 292.0,96.7 295.0,91.0 298.0,85.2 301.0,79.2 304.0,73.2 307.0,67.0 310.0,60.7 313.0,54.3 316.0,47.8 319.0,41.2 322.0,34.4 325.0,27.5 328.0,20.5 331.0,13.4 334.0,6.2 337.0,-1.2 340.0,-8.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
 <line x1="40.0" y1="130.0" x2="40.0" y2="270.0" stroke="currentColor" stroke-width="1.6"/>
 <line x1="340.0" y1="-28.7" x2="340.0" y2="270.0" stroke="currentColor" stroke-width="1.6"/>
@@ -3159,6 +3160,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="34.0" y="124.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">lower support</text>
 <text x="346.0" y="-34.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">higher support</text>
 <text x="200.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S2 − S1 = h, and x1 + x2 = l</text>
+</g>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-wind-ice', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 225">
@@ -10108,7 +10110,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="228.0" y="119.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 0.5: 35.4 Hz</text>
 <text x="239.2" y="148.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the rotor feels 50 − 35.4 = 14.6 Hz;</text>
 <text x="239.2" y="163.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">if a shaft mode sits there, it grows</text>
-<text x="156.0" y="86.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">f = 50 √k</text>
+<text x="114.4" y="109.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">f = 50 √k</text>
 </svg>
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## The story of this chapter
@@ -44220,7 +44222,7 @@ $$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
 
 In words: the active current loses voltage on R, the reactive current on X.
 
-For which angle is the drop largest? The bracket is largest when the current points in the same direction as the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
+For which angle is the drop largest? The bracket is largest when the current lags the voltage by just the angle of the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
 
 ```formula
 $$\tan\phi = \frac XR$$
@@ -44257,7 +44259,7 @@ $$\Delta V \approx I\,(R\cos\phi + X\sin\phi)$$
 
 In words: the active current loses voltage on R, the reactive current on X.
 
-For which angle is the drop largest? The bracket is largest when the current points in the same direction as the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
+For which angle is the drop largest? The bracket is largest when the current lags the voltage by just the angle of the impedance, so that the drop is exactly in line with the voltage. Then the angle of the load equals the angle of the line:
 
 ```formula
 $$\tan\phi = \frac XR$$

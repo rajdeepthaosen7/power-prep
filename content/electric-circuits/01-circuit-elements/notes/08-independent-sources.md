@@ -94,7 +94,7 @@ $\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push har
 
 **Power:** $2^2\times6 = 24$ W, then 60 W: a larger R takes **more** power here.
 
-**When it does nothing:** a current source is at rest when it is **shorted**: 0 V, no power. A voltage source is at rest when it is open. That is why "set to zero" means: V source → wire, I source → gap.
+**When it does nothing:** a current source is at rest when it is **shorted**: 0 V, no power. A voltage source is at rest when it is open. Do not mix this up with "set to zero": 0 V means a wire in place of the V source, 0 A means a gap in place of the I source.
 :::remember **I source: load decides V.**
 ```
 

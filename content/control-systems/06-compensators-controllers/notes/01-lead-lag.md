@@ -315,6 +315,7 @@ In pole-zero form $\dfrac{s + z}{s + p}$: $\sin\phi_m = \dfrac{p - z}{p + z}$, $
 | $a$ | 2 | 3 | 4 | 5.83 | 10 | 14 | $\infty$ |
 |---|---|---|---|---|---|---|---|
 | $\phi_m$ | 19.5° | 30° | 36.9° | 45° | 54.9° | 60° | 90° |
+
 A single lead stage is kept below about 60°: beyond that $a$ grows very fast, and so do the high-frequency gain and noise. For more lead, use two stages in series.
 ```
 

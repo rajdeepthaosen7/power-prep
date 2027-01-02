@@ -174,6 +174,7 @@ Think of the converter as a load on the ac mains.
 |---|---|---|
 | Rectifier ($\alpha < 90°$) | drawn from the ac side | drawn |
 | Inverter ($\alpha > 90°$) | delivered to the ac side | still drawn |
+
 A line-commutated converter can never deliver reactive power. That is why HVDC stations need large capacitor banks.
 ```
 

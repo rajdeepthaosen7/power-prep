@@ -68,7 +68,7 @@ Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4
 
 **Wrong turns**
 - $3(I_1 + I_2)$: only if one mesh current is drawn anticlockwise.
-- −3(I₁ − I₂) in the second mesh and + in the first with the same sign: "my own current first" in each mesh.
+- $3(I_1 - I_2)$ in both meshes: in the second mesh it is $3(I_2 - I_1)$: "my own current first" in each mesh.
 - Giving $I_1 = 2.5$ as the current of the 3 Ω.
 
 **By inspection:** $\begin{bmatrix}5 & -3 \\ -3 & 9\end{bmatrix}$, right side (10, 0): Δ = 45 − 9 = 36: $I_1 = 90/36 = 2.5$, $I_2 = 30/36 = 0.833$ ✓.
@@ -142,7 +142,7 @@ Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω dro
 
 **Wrong turns**
 - Sign of the 2 V source: −2: then other numbers. Rule: walking clockwise, **leaving** through + means a rise: plus on the right side.
-- $R_{22} = 3$: only the two shared ones counted, or the 1 Ω forgotten: 5.
+- $R_{22} = 4$: only the two shared ones counted, the 1 Ω forgotten: it is 5.
 - All sources plus.
 
 **A shorter way for a chain:** from the right: mesh 3: $I_3 = \dfrac{1 + I_2}{3}$; put into mesh 2, then into mesh 1: always one unknown less: like folding a ladder.

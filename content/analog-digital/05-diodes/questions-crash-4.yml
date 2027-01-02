@@ -156,7 +156,7 @@
     ![Series regulator](fig:q-gate2007-02)
 
     (In words: an npn series-pass transistor with its collector at $V_{in} = +10$ V and its emitter feeding $R_L = 10\ \Omega$.
-    A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V.)
+    A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V. The printed figure joins the 1 kΩ to the emitter side by mistake. Take it from the collector.)
   options:
   - label: A
     md: 0.6 W

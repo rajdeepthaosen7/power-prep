@@ -156,7 +156,7 @@ $0 \ne -1$
 
 **Other properties:** no memory, causal, time-invariant, stable: only the linearity is missing.
 
-**What follows?** New frequencies appear: a sine in, half waves out: with dc and harmonics: that is just why a diode can rectify. A linear system can never create new frequencies.
+**What follows?** New frequencies appear: a sine in, half waves out: with dc and harmonics: that is just why a diode can rectify. A linear **time-invariant** system can never create new frequencies.
 :::remember **One counter-example is enough.**
 ```
 
@@ -464,10 +464,10 @@ The identity system $y = x$ (output equals input) is the simplest LTI system of 
 | $y = t\,x(t)$ | no | yes | yes | no | no |
 | $y = x^2(t)$ | no | yes | no | yes | yes |
 | $y = \int_{-\infty}^{t} x\,d\tau$ | yes | yes | yes | yes | no |
-| $y = dx/dt$ | yes* | yes | yes | yes | no |
-| $y = \sum_k x(kT)\delta(t - kT)$ (sampler) | no | yes | yes | no | no** |
+| $y = dx/dt$ | yes (1) | yes | yes | yes | no |
+| $y = \sum_k x(kT)\delta(t - kT)$ (sampler) | no | yes | yes | no | no (2) |
 
-*A derivative needs values just before $t$, so it counts as having memory. **Its output is made of impulses, which are not bounded.
+(1) A derivative needs values just before $t$, so it counts as having memory. (2) Its output is made of impulses, which are not bounded.
 ```
 
 How to read the sampler's row: it is **linear** (sampling a sum gives the sum of the samples), but **time-varying**, because the sample instants $kT$ are fixed on the clock: delay the input by half a sample period and the samples land on different input values, not just later.

@@ -8024,7 +8024,7 @@ AEGCL 2023 Q88 is this same question, and APSC''s provisional key gives **(B)** 
 - **(C)** has a π on the wrong side.
 
 ```remember
-Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. $1\ \text{Wb} = \mu_0\times1\ \text{A·m}$.
+Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. A pole of $1\ \text{A·m}$ is $\mu_0\times1 = 4\pi\times10^{-7}$ Wb.
 ```
 
 **Asked before (APSC):** AEGCL 2023 Q88.
@@ -8052,7 +8052,7 @@ AEGCL 2023 Q88 is this same question, and APSC''s provisional key gives **(B)** 
 - **(C)** has a π on the wrong side.
 
 ```remember
-Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. $1\ \text{Wb} = \mu_0\times1\ \text{A·m}$.
+Weber → $\mu_0$ **below**. Ampere-metre → $\mu_0$ **above**. A pole of $1\ \text{A·m}$ is $\mu_0\times1 = 4\pi\times10^{-7}$ Wb.
 ```
 
 **Asked before (APSC):** AEGCL 2023 Q88.
@@ -8469,7 +8469,7 @@ The point $P$ is $(0, 0.5, 0)$, on the $y$-axis.
 
 ### Why not the others
 - **(C) +1.6** cannot be. All three would push upward. The third must **pull**, so it is negative. This throws out (C) at once.
-- **(D) −2.8** and other large values come from adding the full fields of the two charges, not only their upward parts. This is the main trap: always split into parts first.
+- **(D) −2.8** is too large. Whoever adds the full fields of the two charges, not only their upward parts, gets even −3.6. This is the main trap: always split into parts first.
 - **(A) −0.7** is minus the number of step 3, before dividing by 0.444.
 
 ```remember
@@ -8501,7 +8501,7 @@ The point $P$ is $(0, 0.5, 0)$, on the $y$-axis.
 
 ### Why not the others
 - **(C) +1.6** cannot be. All three would push upward. The third must **pull**, so it is negative. This throws out (C) at once.
-- **(D) −2.8** and other large values come from adding the full fields of the two charges, not only their upward parts. This is the main trap: always split into parts first.
+- **(D) −2.8** is too large. Whoever adds the full fields of the two charges, not only their upward parts, gets even −3.6. This is the main trap: always split into parts first.
 - **(A) −0.7** is minus the number of step 3, before dividing by 0.444.
 
 ```remember
@@ -11137,7 +11137,7 @@ At right angles it is **zero**.
 3. $k = $ **$\dfrac23$**, option **(B)**.
 
 ### Why not the others
-- **(C)** $-\frac23$ loses the minus of the third part and one of the first. This is the main trap.
+- **(C)** $-\frac23$ has a sign slip at the end: $3k = -2$ instead of $3k = 4 - 2 = 2$. This is the main trap.
 - **(A) −2** takes $2 + 3k + 4 = 0$: the minus of $-\vec a_z$ overlooked.
 - **(D) 2** no base.
 
@@ -11172,7 +11172,7 @@ At right angles it is **zero**.
 3. $k = $ **$\dfrac23$**, option **(B)**.
 
 ### Why not the others
-- **(C)** $-\frac23$ loses the minus of the third part and one of the first. This is the main trap.
+- **(C)** $-\frac23$ has a sign slip at the end: $3k = -2$ instead of $3k = 4 - 2 = 2$. This is the main trap.
 - **(A) −2** takes $2 + 3k + 4 = 0$: the minus of $-\vec a_z$ overlooked.
 - **(D) 2** no base.
 
@@ -13990,7 +13990,7 @@ $$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\par
 
 ### Why not the others
 - **(A) +5** forgets to bring it to the other side. This is the main trap.
-- **(C) −1** adds also the other coefficients ($1 - 1 + 1$).
+- **(C) −1** adds the other coefficients instead ($1 - 1 + 1 + c = 0$).
 - **(D) 0** no.
 
 The other terms (y, −z, x) do not matter: they do not contain their own variable. They would matter for the **curl**: here $(1, -1, -1)$: not zero. So the field is solenoidal but not conservative.
@@ -14023,7 +14023,7 @@ $$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\par
 
 ### Why not the others
 - **(A) +5** forgets to bring it to the other side. This is the main trap.
-- **(C) −1** adds also the other coefficients ($1 - 1 + 1$).
+- **(C) −1** adds the other coefficients instead ($1 - 1 + 1 + c = 0$).
 - **(D) 0** no.
 
 The other terms (y, −z, x) do not matter: they do not contain their own variable. They would matter for the **curl**: here $(1, -1, -1)$: not zero. So the field is solenoidal but not conservative.

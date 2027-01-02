@@ -127,7 +127,8 @@ def fig_construction():
     g.append(rect(310, 312, 16, 12, CU) + text(332, 318, "LV winding", size=12, anchor="start"))
     g.append(rect(440, 312, 16, 12, CU2) + text(462, 318, "HV winding", size=12, anchor="start"))
     g.append(rect(560, 312, 16, 12, IRON) + text(582, 318, "laminated iron core", size=12, anchor="start"))
-    write("em3-construction", svg(820, 335, *g))
+    # 60 px more on the left for "AC supply V₁"
+    write("em3-construction", svg(880, 335, '<g transform="translate(60 0)">', *g, "</g>"))
 
 
 # ---------------- 2. no-load phasor diagram ----------------

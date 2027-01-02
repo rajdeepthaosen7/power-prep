@@ -21,20 +21,21 @@ public record TestScore(int correct, int wrong, int skipped, BigDecimal score, B
 
     public static TestScore gate(List<ScoredAnswer> answers) {
         int correct = 0, wrong = 0, skipped = 0;
-        BigDecimal score = BigDecimal.ZERO, max = BigDecimal.ZERO;
+        // lost: the whole marks of the wrong MCQs. A third of their sum goes, rounded once at the end, so three thirds make exactly one mark.
+        BigDecimal won = BigDecimal.ZERO, lost = BigDecimal.ZERO, max = BigDecimal.ZERO;
         for (ScoredAnswer a : answers) {
             BigDecimal marks = a.marks() == null ? BigDecimal.ONE : a.marks();
             max = max.add(marks);
             switch (a.outcome()) {
-                case CORRECT -> { correct++; score = score.add(marks); }
+                case CORRECT -> { correct++; won = won.add(marks); }
                 case WRONG -> {
                     wrong++;
-                    if (a.askedAs() == AnswerType.MCQ)
-                        score = score.subtract(marks.divide(THREE, 3, RoundingMode.HALF_UP));
+                    if (a.askedAs() == AnswerType.MCQ) lost = lost.add(marks);
                 }
                 case SKIPPED -> skipped++;
             }
         }
+        BigDecimal score = won.multiply(THREE).subtract(lost).divide(THREE, 2, RoundingMode.HALF_UP);
         return new TestScore(correct, wrong, skipped, score, max);
     }
 

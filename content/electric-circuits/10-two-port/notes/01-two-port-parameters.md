@@ -514,6 +514,7 @@ Every parameter is found by the same trick: drive one port, and either **open** 
 | **Y** (short-circuit admittance) | $I_1 = Y_{11}V_1 + Y_{12}V_2$, $I_2 = Y_{21}V_1 + Y_{22}V_2$ | short the other port ($V = 0$) |
 | **h** (hybrid) | $V_1 = h_{11}I_1 + h_{12}V_2$, $I_2 = h_{21}I_1 + h_{22}V_2$ | $h_{11}, h_{21}$: output shorted; $h_{12}, h_{22}$: input open |
 | **ABCD** (transmission) | $V_1 = AV_2 - BI_2$, $I_1 = CV_2 - DI_2$ | $A, C$: output open; $B, D$: output shorted |
+
 $Y = Z^{-1}$ (the matrix inverse, lesson 2).
 ```
 
@@ -634,6 +635,7 @@ $\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC
 |---|---|---|---|---|
 | **Reciprocal** (R, L, C, transformers; no dependent sources) | $Z_{12} = Z_{21}$ | $Y_{12} = Y_{21}$ | $h_{12} = -h_{21}$ | $AD - BC = 1$ |
 | **Symmetrical** (ports can be swapped) | $Z_{11} = Z_{22}$ | $Y_{11} = Y_{22}$ | $h_{11}h_{22} - h_{12}h_{21} = 1$ | $A = D$ |
+
 A reciprocal network needs only **3** numbers (one pair is equal); a reciprocal **and** symmetrical one needs only **2**.
 ```
 

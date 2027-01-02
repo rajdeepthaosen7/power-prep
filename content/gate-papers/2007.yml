@@ -235,14 +235,18 @@ questions:
     stem: |
       Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
 
-      $$\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
-      \begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}$$
+      $$
+      \begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
+      \begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}
+      $$
 
       where $\alpha = e^{j\frac{2\pi}{3}}$ and $k$ is a constant. Now, if it is given that:
 
-      $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
+      $$
+      \begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
       \begin{bmatrix} i_p \\ i_n \\ i_o \end{bmatrix} \quad\text{and}\quad
-      \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
+      \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}
+      $$
 
       then,
     options:

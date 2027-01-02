@@ -198,7 +198,7 @@ $\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives
 
 **Change one thing:** the current starts at 2 mA instead of 0 and ends at 6: average 4 mA: 12 nC (a trapezium: rectangle $2\times3 = 6$ plus triangle $\frac12\times3\times4 = 6$ ✓).
 
-**Where you meet it:** the switching of a transistor: the charge that must be cleared out at turn-off (reverse recovery) is just such a small triangle under the current curve: $Q = \frac12 I_{RM}t_{rr}$. If you can do this example, you can do that GATE question.
+**Where you meet it:** the switching of a diode: the charge that must be cleared out at turn-off (reverse recovery) is just such a small triangle under the current curve: $Q = \frac12 I_{RM}t_{rr}$. If you can do this example, you can do that GATE question.
 :::remember **Straight rise from 0: half of base × height.**
 ```
 

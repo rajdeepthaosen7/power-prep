@@ -38,4 +38,13 @@ class TestScoreTest {
         assertThat(s.wrong()).isEqualTo(4);
         assertThat(s.skipped()).isEqualTo(1);
     }
+
+    @Test
+    void thirdsAreRoundedOnceAtTheEnd() {
+        ScoredAnswer right = new ScoredAnswer(AnswerType.MCQ, BigDecimal.valueOf(20), Outcome.CORRECT);
+        ScoredAnswer wrong = new ScoredAnswer(AnswerType.MCQ, BigDecimal.ONE, Outcome.WRONG);
+        assertThat(TestScore.gate(List.of(right, wrong, wrong, wrong)).score()).isEqualTo(new BigDecimal("19.00"));
+        assertThat(TestScore.gate(List.of(right, wrong)).score()).isEqualTo(new BigDecimal("19.67"));
+        assertThat(TestScore.gate(List.of(wrong)).score()).isEqualTo(new BigDecimal("-0.33"));
+    }
 }

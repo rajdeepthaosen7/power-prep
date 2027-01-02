@@ -110,6 +110,7 @@ $I_{rms} = \sqrt{\tfrac13\times100^2}$
 | 3-ph half-wave | 3 | $3f$ | $0.827V_{mp}$ |
 | 3-ph bridge | 6 | $6f$ | $1.654V_{mp} = 1.35V_L$ |
 | 12-pulse (two bridges, one fed from Y, one from Δ) | 12 | $12f$ | — |
+
 The same pulse numbers apply to **controlled** (thyristor) converters: a 3-phase full converter is 6-pulse, so its ripple is **300 Hz** on 50 Hz.
 ```
 

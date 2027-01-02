@@ -10,8 +10,8 @@ The meeting of these two men is remembered in Assam as the **Mani-Kanchan Sanjog
 
 ## Before we start: where this topic fits
 
-- **the topic *Assamese literature: from the Charyapadas to the Jnanpith* told you the **books** of Sankardeva and Madhavdeva (Kirtan Ghosa, Naam Ghosa, Ankia Nat, Borgeet). **This topic** is about their **lives**, their **religion** (Ek Saran Naam Dharma), the **institutions** they built (**Satra** and **Namghar**), and the **arts** that grew around them: **Bhaona, Sattriya dance, mask-making and painting**. At the end, a short part on **Assam's festivals, dances and peoples** covers what APSC keeps asking.
-- **Links:** Sankardeva's ancestor **Chandivar** and the Kamata king Durlabhnarayan (**the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*); the Koch kings **Naranarayan** and **Chilarai** (**the topic *Medieval kingdoms: Chutiya, Kachari and Koch*); Ahom kings and the satras, the **Mayamara Satra** and the **Moamoria rebellion** (**the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*).
+- The topic *Assamese literature: from the Charyapadas to the Jnanpith* told you the **books** of Sankardeva and Madhavdeva (Kirtan Ghosa, Naam Ghosa, Ankia Nat, Borgeet). **This topic** is about their **lives**, their **religion** (Ek Saran Naam Dharma), the **institutions** they built (**Satra** and **Namghar**), and the **arts** that grew around them: **Bhaona, Sattriya dance, mask-making and painting**. At the end, a short part on **Assam's festivals, dances and peoples** covers what APSC keeps asking.
+- **Links:** Sankardeva's ancestor **Chandivar** and the Kamata king Durlabhnarayan (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*); the Koch kings **Naranarayan** and **Chilarai** (the topic *Medieval kingdoms: Chutiya, Kachari and Koch*); Ahom kings and the satras, the **Mayamara Satra** and the **Moamoria rebellion** (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*).
 - **Why it matters:** APSC asks about Samhatis, satras and dances almost every year.
 
 **Words first:**
@@ -104,7 +104,7 @@ The meeting of **Sankardeva and Madhavdeva** at **Dhuwahat (Majuli)**: after a 4
 - He founded the **Sundaridiya Satra** and the **Barpeta Satra** (**1583**).
 - For the upkeep of satras he introduced **Guru-kar** (a yearly offering by disciples to the guru) and **Sidha-Bhojani** (offering of uncooked food grains).
 - He died in **1596** at **Bheladonga** (Cooch Behar).
-- His works (**Naam Ghosa**, Bhakti Ratnavali, Arjun Bhanjan, Borgeets…) are in **the topic *Assamese literature: from the Charyapadas to the Jnanpith*.
+- His works (**Naam Ghosa**, Bhakti Ratnavali, Arjun Bhanjan, Borgeets…) are in the topic *Assamese literature: from the Charyapadas to the Jnanpith*.
 
 ```watchout
 **How APSC asked it (Parts 1–2)**

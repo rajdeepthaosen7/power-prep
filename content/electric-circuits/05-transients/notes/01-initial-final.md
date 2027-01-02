@@ -63,6 +63,7 @@ So the two elements are mirror images of each other: what is "voltage" for one i
 |---|---|---|---|
 | Capacitor | $\tfrac12Cv_C^2$ | voltage $v_C$ | current $i_C$ |
 | Inductor | $\tfrac12Li_L^2$ | current $i_L$ | voltage $v_L$ |
+
 $$v_C(0^+) = v_C(0^-), \qquad i_L(0^+) = i_L(0^-)$$
 Every other voltage and current in the circuit (resistor currents, $i_C$, $v_L$) **may** jump.
 ```

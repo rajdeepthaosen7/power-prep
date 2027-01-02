@@ -11061,7 +11061,7 @@ The important rule: start grouping at the **point** and go outwards, to the left
 4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(A) 253.314** has a wrong fraction. You land close to it when you group the fraction from its right end, with the missing zero in front: $011\ 001\ 101$ = .315. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
 - **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
 
 ### Check
@@ -11087,7 +11087,7 @@ The important rule: start grouping at the **point** and go outwards, to the left
 4. Result: **253.632**, option **(B)**.
 
 ### Why not the others
-- **(A) 253.314** groups the fraction from its right end, with the missing zero in front. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
+- **(A) 253.314** has a wrong fraction. You land close to it when you group the fraction from its right end, with the missing zero in front: $011\ 001\ 101$ = .315. This is the main trap. After the point a missing zero belongs at the **end**, because $.01$ is $.010$, not $.001$.
 - **(C)** and **(D)** begin with 526: the whole part was grouped from the left.
 
 ### Check
@@ -13885,7 +13885,7 @@ A **don''t care** is an input that never comes, or whose result is of no interes
 4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(A)** gives 0 at number 3 (011), which must be 1. This is the main trap, because it looks very much like the right form without the joker, $\bar A\bar C + BC + AC$: only the bar on B is wrong.
 - **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
 - **(D)** gives 0 at number 0, which must be 1.
 
@@ -13913,7 +13913,7 @@ A **don''t care** is an input that never comes, or whose result is of no interes
 4 (100) and 6 (110) must be 0. $\bar A + C = 0 + 0 = 0$ ✓.
 
 ### Why not the others
-- **(A)** is right without the joker, but longer. This is the main trap, because the question asks for the **simplified** form with the don''t care.
+- **(A)** gives 0 at number 3 (011), which must be 1. This is the main trap, because it looks very much like the right form without the joker, $\bar A\bar C + BC + AC$: only the bar on B is wrong.
 - **(C)** $\bar C + A$ gives 1 at 4, which must be 0.
 - **(D)** gives 0 at number 0, which must be 1.
 
@@ -22830,7 +22830,7 @@ Highest input, 8 V: $\dfrac{3}{6} = 0.5$ A. Without load all goes into the Zener
 
 ### Why not the others
 - **(A) 10** uses the highest input: $\dfrac{5}{0.5}$. This is the main trap. At 6 V such a load would pull the voltage down.
-- **(B) 20** has no clear base; it takes perhaps the middle, 7 V: $\dfrac{5}{0.33} = 15$.
+- **(B) 20** has no clear base. (Even the middle input, 7 V, would give $\dfrac{5}{0.33} = 15$, not 20.)
 - **(D) 60** is twice the right value.
 
 Short form: at 6 V the resistor has 1 V and the load 5 V, with the same current. So the load has 5 times the 6 Ω: 30 ✓.
@@ -22865,7 +22865,7 @@ Highest input, 8 V: $\dfrac{3}{6} = 0.5$ A. Without load all goes into the Zener
 
 ### Why not the others
 - **(A) 10** uses the highest input: $\dfrac{5}{0.5}$. This is the main trap. At 6 V such a load would pull the voltage down.
-- **(B) 20** has no clear base; it takes perhaps the middle, 7 V: $\dfrac{5}{0.33} = 15$.
+- **(B) 20** has no clear base. (Even the middle input, 7 V, would give $\dfrac{5}{0.33} = 15$, not 20.)
 - **(D) 60** is twice the right value.
 
 Short form: at 6 V the resistor has 1 V and the load 5 V, with the same current. So the load has 5 times the 6 Ω: 30 ✓.
@@ -22903,7 +22903,7 @@ Smallest load resistance: at the **lowest** input.
 ![Series regulator](fig:q-gate2007-02)
 
 (In words: an npn series-pass transistor with its collector at $V_{in} = +10$ V and its emitter feeding $R_L = 10\ \Omega$.
-A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V.)
+A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V. The printed figure joins the 1 kΩ to the emitter side by mistake. Take it from the collector.)
 ', '**Answer: (B) 2.4 W.**
 
 ### The idea
@@ -22941,7 +22941,7 @@ Transistor: **(V_in − V_out) × load current**.
 ![Series regulator](fig:q-gate2007-02)
 
 (In words: an npn series-pass transistor with its collector at $V_{in} = +10$ V and its emitter feeding $R_L = 10\ \Omega$.
-A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V.)
+A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base to ground hold the base at 6.6 V. The printed figure joins the 1 kΩ to the emitter side by mistake. Take it from the collector.)
 ', solution_md = '**Answer: (B) 2.4 W.**
 
 ### The idea

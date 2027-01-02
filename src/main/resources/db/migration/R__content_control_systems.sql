@@ -4243,7 +4243,7 @@ The chapter tells one story. A physical system obeys a law, which gives a differ
 - Count **parallel branches** of an SFG as separate paths and loops (topic 5).
 - Non-touching means **no common node** (topic 5).
 - The transfer function is not the transform of the step response: divide by $1/s$ (topic 3, "Getting G(s) from a step response").
-- Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$) (topic 2, the worked example where the FVT fails).
+- Final value theorem only when the output settles (all poles of $sF(s)$ in the left half plane: none on the right, none on the $j\omega$ axis) (topic 2, the worked example where the FVT fails).
 - When a summing or take-off point is moved, add a block so that the signal at every output stays the same (topic 4, "Moving summing points and take-off points").
 - Feedback can make a stable system unstable if the gain is too high, and can make an unstable one stable (topic 6, section 5).
 ```
@@ -4350,6 +4350,7 @@ We need $R(s)$, the Laplace transform of each input. (The Laplace transform, fro
 | Ramp | $A\,t$ | $A/s^2$ | following a constant speed |
 | Parabola | $At^2/2$ | $A/s^3$ | following a constant acceleration |
 | Sinusoid | $A\sin\omega t$ | $A\omega/(s^2+\omega^2)$ | frequency response (Chapter 5) |
+
 $A$ = size of the input.
 ```
 
@@ -6857,6 +6858,7 @@ Now each limit is easy:
 | 0 | $K$ | 0 | 0 | $\dfrac{1}{1+K}$ | $\infty$ | $\infty$ |
 | 1 | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ | $\infty$ |
 | 2 | $\infty$ | $\infty$ | $K$ | 0 | **0** | $\dfrac1K$ |
+
 ($K$ = Bode gain: $s^NG(s) \to K$ as $s\to0$.)
 ```
 
@@ -14914,6 +14916,7 @@ In pole-zero form $\dfrac{s + z}{s + p}$: $\sin\phi_m = \dfrac{p - z}{p + z}$, $
 | $a$ | 2 | 3 | 4 | 5.83 | 10 | 14 | $\infty$ |
 |---|---|---|---|---|---|---|---|
 | $\phi_m$ | 19.5° | 30° | 36.9° | 45° | 54.9° | 60° | 90° |
+
 A single lead stage is kept below about 60°: beyond that $a$ grows very fast, and so do the high-frequency gain and noise. For more lead, use two stages in series.
 ```
 
@@ -24307,7 +24310,7 @@ In words: forward path ÷ (1 + everything once round the loop).
 ### Why not the others
 - **(B)** is the sum: parallel. This is the main trap.
 - **(C)** adds below: $s + 1 + s$: no such rule.
-- **(D)** divides instead of multiplying.
+- **(D)** divides by the 3 instead of multiplying by it.
 
 Why multiply? The first one makes 2 times as much, the second makes 3 times as much of **that**: 6 times.
 
@@ -24339,7 +24342,7 @@ In words: forward path ÷ (1 + everything once round the loop).
 ### Why not the others
 - **(B)** is the sum: parallel. This is the main trap.
 - **(C)** adds below: $s + 1 + s$: no such rule.
-- **(D)** divides instead of multiplying.
+- **(D)** divides by the 3 instead of multiplying by it.
 
 Why multiply? The first one makes 2 times as much, the second makes 3 times as much of **that**: 6 times.
 

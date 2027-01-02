@@ -5599,40 +5599,44 @@ Parallel or series, the extreme total comes from **both at the lowest** and **bo
     VALUES (subj, tid, 'THEORY', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
 ![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
-', '**Answer: (D) $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$.**
+', '**Answer: (C) $\varepsilon_1 + \varepsilon_2 - \varepsilon_3$.**
 
 ### The idea
-When one multiplies **or divides**, relative errors add. Why also when dividing? Because we do not know the sign of an error, only its size. In the worst case $G_3$ is a bit too small, and that makes the result larger.
+The question gives the error of each part itself, not its largest possible size. So follow what each small error does to the output. A gain that is a little too large on top makes the output larger. A gain that is a little too large at the **bottom** makes it smaller.
 
 ### This question
-Option **(D)**.
+1. Output ÷ input $= \dfrac{G_1G_2}{G_3}$.
+2. With the errors: $\dfrac{(1+\varepsilon_1)(1+\varepsilon_2)}{1+\varepsilon_3} \approx 1 + \varepsilon_1 + \varepsilon_2 - \varepsilon_3$.
+3. Test it: all three gains 1% too large give $\dfrac{1.01\times1.01}{1.01} = 1.01$, so 1% too large. That is $1 + 1 - 1$. Option **(C)**.
 
 ### Why not the others
-- **(C)** subtracts the last. The great trap: it would be right if the signs were known.
+- **(D)** adds all three. The great trap: that is the **limiting** (worst-case) error, used when only the size ± of each error is known. This question does not say "limiting" or "maximum".
 - **(A)**, **(B)** nonsense: an error of 0 would give infinity.
 
 ```remember
-**× and ÷: add the percentages. + and −: add the units. Power n: n times.**
+**Errors given with their sign: top adds, bottom subtracts. Limiting errors (±): everything adds.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...'), stem_md = 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
 ![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
-', solution_md = '**Answer: (D) $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$.**
+', solution_md = '**Answer: (C) $\varepsilon_1 + \varepsilon_2 - \varepsilon_3$.**
 
 ### The idea
-When one multiplies **or divides**, relative errors add. Why also when dividing? Because we do not know the sign of an error, only its size. In the worst case $G_3$ is a bit too small, and that makes the result larger.
+The question gives the error of each part itself, not its largest possible size. So follow what each small error does to the output. A gain that is a little too large on top makes the output larger. A gain that is a little too large at the **bottom** makes it smaller.
 
 ### This question
-Option **(D)**.
+1. Output ÷ input $= \dfrac{G_1G_2}{G_3}$.
+2. With the errors: $\dfrac{(1+\varepsilon_1)(1+\varepsilon_2)}{1+\varepsilon_3} \approx 1 + \varepsilon_1 + \varepsilon_2 - \varepsilon_3$.
+3. Test it: all three gains 1% too large give $\dfrac{1.01\times1.01}{1.01} = 1.01$, so 1% too large. That is $1 + 1 - 1$. Option **(C)**.
 
 ### Why not the others
-- **(C)** subtracts the last. The great trap: it would be right if the signs were known.
+- **(D)** adds all three. The great trap: that is the **limiting** (worst-case) error, used when only the size ± of each error is known. This question does not say "limiting" or "maximum".
 - **(A)**, **(B)** nonsense: an error of 0 would give infinity.
 
 ```remember
-**× and ÷: add the percentages. + and −: add the units. Power n: n times.**
+**Errors given with their sign: top adds, bottom subtracts. Limiting errors (±): everything adds.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5641,8 +5645,8 @@ Option **(D)**.
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\varepsilon_1 + \varepsilon_2 + \dfrac{1}{\varepsilon_3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{\varepsilon_1\varepsilon_2}{\varepsilon_3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\varepsilon_1 + \varepsilon_2 - \varepsilon_3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\varepsilon_1 + \varepsilon_2 - \varepsilon_3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-2', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 80">
 <text x="10.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Input</text>
@@ -6534,7 +6538,7 @@ $T_c = mgl\sin\theta$. Option **(D)**.
 - **(C)** no.
 
 ```remember
-**Gravity: sin θ, crowded scale at the upper end, only upright, no temperature effect. Spring: θ, even scale, any position.**
+**Gravity: sin θ, crowded scale at the lower end, only upright, no temperature effect. Spring: θ, even scale, any position.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2022-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6553,7 +6557,7 @@ $T_c = mgl\sin\theta$. Option **(D)**.
 - **(C)** no.
 
 ```remember
-**Gravity: sin θ, crowded scale at the upper end, only upright, no temperature effect. Spring: θ, even scale, any position.**
+**Gravity: sin θ, crowded scale at the lower end, only upright, no temperature effect. Spring: θ, even scale, any position.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'ese-2022-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7337,10 +7341,10 @@ A triangle with the peak $V_m$: its average height (turned up) is **half**, its 
 
 ### Why not the others
 - **(B) $\frac{10}{\sqrt3}$** takes 10 as the peak. The great trap: and it is below the average, impossible.
-- **(C)**, **(D)** above the peak.
+- **(C)** $20\sqrt3 = 34.6$ is above the peak. **(D)** $10\sqrt3 = 17.3$ multiplies the average by √3, instead of dividing the peak by √3.
 
 ```remember
-**R.m.s. always lies between average and peak:** between 10 and 20: only (A). Sine √2, triangle √3, square 1.
+**R.m.s. always lies between average and peak:** here between 10 and 20. That strikes out (B) and (C). Sine √2, triangle √3, square 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -7356,10 +7360,10 @@ A triangle with the peak $V_m$: its average height (turned up) is **half**, its 
 
 ### Why not the others
 - **(B) $\frac{10}{\sqrt3}$** takes 10 as the peak. The great trap: and it is below the average, impossible.
-- **(C)**, **(D)** above the peak.
+- **(C)** $20\sqrt3 = 34.6$ is above the peak. **(D)** $10\sqrt3 = 17.3$ multiplies the average by √3, instead of dividing the peak by √3.
 
 ```remember
-**R.m.s. always lies between average and peak:** between 10 and 20: only (A). Sine √2, triangle √3, square 1.
+**R.m.s. always lies between average and peak:** here between 10 and 20. That strikes out (B) and (C). Sine √2, triangle √3, square 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -7667,7 +7671,7 @@ Moving iron reads r.m.s. Each part heats for itself: squares add, then the root.
 ### Why not the others
 - **(B) 10.00** is what a **PMMC** would show. The great trap.
 - **(A) 8.82** is below the DC part: not possible.
-- **(D)** forgets the halves somewhere.
+- **(D)** is too large: even without the halves one gets only 11.6.
 
 ```remember
 $\sqrt{I_0^2+\dfrac{I_1^2}2+\dfrac{I_2^2}2}$. Without the halves: $\sqrt{134} = 11.6$.
@@ -7687,7 +7691,7 @@ Moving iron reads r.m.s. Each part heats for itself: squares add, then the root.
 ### Why not the others
 - **(B) 10.00** is what a **PMMC** would show. The great trap.
 - **(A) 8.82** is below the DC part: not possible.
-- **(D)** forgets the halves somewhere.
+- **(D)** is too large: even without the halves one gets only 11.6.
 
 ```remember
 $\sqrt{I_0^2+\dfrac{I_1^2}2+\dfrac{I_2^2}2}$. Without the halves: $\sqrt{134} = 11.6$.
@@ -8801,6 +8805,10 @@ $N$ = turns, $A$ = area of the coil, $M$ = mutual inductance of the two coils.
 4. Divide by $I$: $1.6 = 0.5\,I$.
 5. $I = $ **3.2 A**, option **(C)**.
 
+```watchout
+The paper is not strict here. The torque formula needs $\dfrac{dM}{d\theta}$ per **radian**: 0.5 mH/deg = 28.65 mH/rad, which would give only 0.056 A. The GATE key (3.0 to 3.4) uses 0.5 mH directly, so the exam answer is 3.2 A.
+```
+
 ### Why not the others
 - **(B) 1.6** is the constant of step 2, before dividing by 0.5.
 - **(D) 6.4** puts an extra $\frac12$ with the $I^2$. That $\frac12$ belongs to the **moving-iron** meter, $\frac12I^2\frac{dL}{d\theta}$. This is the main trap.
@@ -8831,6 +8839,10 @@ $N$ = turns, $A$ = area of the coil, $M$ = mutual inductance of the two coils.
 3. $1.6\times10^{-3}\,I = 0.5\times10^{-3}\,I^2$.
 4. Divide by $I$: $1.6 = 0.5\,I$.
 5. $I = $ **3.2 A**, option **(C)**.
+
+```watchout
+The paper is not strict here. The torque formula needs $\dfrac{dM}{d\theta}$ per **radian**: 0.5 mH/deg = 28.65 mH/rad, which would give only 0.056 A. The GATE key (3.0 to 3.4) uses 0.5 mH directly, so the exam answer is 3.2 A.
+```
 
 ### Why not the others
 - **(B) 1.6** is the constant of step 2, before dividing by 0.5.
@@ -9294,8 +9306,8 @@ The voltage outside is the same each time. A larger multiplier lets less current
 3. With 40: reading $= 440\times\dfrac{240}{260} = 406$ V. Option **(D)**.
 
 ### Why not the others
-- **(C) 394** and the like come from going straight between 440 and 352: at 40 (a third of the way) one gets $440-\frac{88}{3} = 410.7$. The curve is not a straight line. The trap.
-- **(A)**, **(B)** are too low: 40 is nearer to 20 than to 80.
+- The trap is going straight between 440 and 352: at 40 (a third of the way) one gets $440-\frac{88}{3} = 410.7$. The curve is not a straight line, so the true value is a little lower: 406.
+- **(A)**, **(B)**, **(C)** are too low: 40 is nearer to 20 than to 80.
 
 ```remember
 **Reading × (Rm + Rse) = constant.** Two readings give $R_m$, the third is free.
@@ -9316,8 +9328,8 @@ The voltage outside is the same each time. A larger multiplier lets less current
 3. With 40: reading $= 440\times\dfrac{240}{260} = 406$ V. Option **(D)**.
 
 ### Why not the others
-- **(C) 394** and the like come from going straight between 440 and 352: at 40 (a third of the way) one gets $440-\frac{88}{3} = 410.7$. The curve is not a straight line. The trap.
-- **(A)**, **(B)** are too low: 40 is nearer to 20 than to 80.
+- The trap is going straight between 440 and 352: at 40 (a third of the way) one gets $440-\frac{88}{3} = 410.7$. The curve is not a straight line, so the true value is a little lower: 406.
+- **(A)**, **(B)**, **(C)** are too low: 40 is nearer to 20 than to 80.
 
 ```remember
 **Reading × (Rm + Rse) = constant.** Two readings give $R_m$, the third is free.
@@ -9504,7 +9516,7 @@ With AC the coil''s inductance matters too. If the frequency changes, the partin
 2. Shunt: $\dfrac{50}{10-1} = 5.55$ mΩ. Option **(A)**.
 
 ### Why not the others
-- **(B) 1** no division by 9.
+- **(B) 1 mΩ** is too small: at 50 mV it would carry 50 A, so the range would be 51 A, not 10 A.
 - **(D)** has the numbers exchanged and twisted. The trap when reading fast. **(C)** no.
 
 ```remember
@@ -9523,7 +9535,7 @@ With AC the coil''s inductance matters too. If the frequency changes, the partin
 2. Shunt: $\dfrac{50}{10-1} = 5.55$ mΩ. Option **(A)**.
 
 ### Why not the others
-- **(B) 1** no division by 9.
+- **(B) 1 mΩ** is too small: at 50 mV it would carry 50 A, so the range would be 51 A, not 10 A.
 - **(D)** has the numbers exchanged and twisted. The trap when reading fast. **(C)** no.
 
 ```remember
@@ -14836,7 +14848,7 @@ $$T_c \propto \sin\theta$$
 
 ### Why not the others
 - **(D)** proportional to the deflection: that is the spring ($T_c = k\theta$). With the weight it is sin θ. This is the main trap.
-- **(A)** then I ∝ sin θ: the scale is crowded at the upper end, not even.
+- **(A)** then I ∝ sin θ: the scale is crowded at the lower end, not even.
 - **(C)** portable: no. If it lies on a table, there is no control at all.
 
 What is good about it? A weight never gets tired, does not depend on temperature, costs nothing. So it was used in switchboards, which hang on the wall for ever.
@@ -14868,7 +14880,7 @@ $$T_c \propto \sin\theta$$
 
 ### Why not the others
 - **(D)** proportional to the deflection: that is the spring ($T_c = k\theta$). With the weight it is sin θ. This is the main trap.
-- **(A)** then I ∝ sin θ: the scale is crowded at the upper end, not even.
+- **(A)** then I ∝ sin θ: the scale is crowded at the lower end, not even.
 - **(C)** portable: no. If it lies on a table, there is no control at all.
 
 What is good about it? A weight never gets tired, does not depend on temperature, costs nothing. So it was used in switchboards, which hang on the wall for ever.
@@ -18387,7 +18399,7 @@ What follows for the scale? In the resting position $T_d = T_c$:
 
 - PMMC with spring: $T_d \propto I$: θ ∝ I: an even scale.
 - moving iron with spring: $T_d \propto I^2$: θ ∝ I²: crowded at the beginning.
-- PMMC with a weight: I ∝ sin θ: crowded at the end.
+- PMMC with a weight: I ∝ sin θ: a little crowded at the beginning.
 
 So the scale is a result of **both** torques. Whoever knows these two rules can work out each scale question.
 
@@ -18421,7 +18433,7 @@ What follows for the scale? In the resting position $T_d = T_c$:
 
 - PMMC with spring: $T_d \propto I$: θ ∝ I: an even scale.
 - moving iron with spring: $T_d \propto I^2$: θ ∝ I²: crowded at the beginning.
-- PMMC with a weight: I ∝ sin θ: crowded at the end.
+- PMMC with a weight: I ∝ sin θ: a little crowded at the beginning.
 
 So the scale is a result of **both** torques. Whoever knows these two rules can work out each scale question.
 

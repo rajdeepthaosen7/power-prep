@@ -755,17 +755,17 @@ questions:
     stem: |
       For equilateral spacing of conductors of an untransposed 3-phase line, we have
     options:
-      - {label: A, md: 'balanced receiving end voltage and no communication interference', correct: true}
+      - {label: A, md: 'balanced receiving end voltage and no communication interference'}
       - {label: B, md: 'unbalanced receiving end voltage and no communication interference'}
-      - {label: C, md: 'balanced receiving end voltage and communication interference'}
+      - {label: C, md: 'balanced receiving end voltage and communication interference', correct: true}
       - {label: D, md: 'unbalanced receiving end voltage and communication interference'}
     solution: |
-      **Idea used:** lines are transposed only to make the three phase inductances equal.
+      **Idea used:** transposition does two jobs: it makes the three phase inductances equal, and it cancels the voltage induced in a telephone line nearby.
 
-      1. With equilateral spacing, every pair of conductors is the same distance apart, so the three inductances are already equal: the receiving end voltages stay **balanced**.
-      2. The phases are symmetric, so their balanced currents give no net (residual) field to induce voltage in a nearby telephone line: this is the textbook answer "no interference".
+      1. With equilateral spacing every pair of conductors is the same distance apart, so the three inductances are already equal: the receiving end voltages stay **balanced**.
+      2. A telephone line beside it is at three different distances from the three wires, so their fields do not cancel fully there. Without transposition the **interference** stays.
 
-      **Answer: (A).**
+      **Answer: (C).** *(Our solution; no official GATE 1996 key is public.)*
   - n: "2.6"
     marks: 2
     type: MCQ

@@ -1968,7 +1968,7 @@ def g2014_s3_53():
 
 
 def _axes3(ox, oy, w, h, lab):
-    return [arrowto(ox, oy, ox + w, oy, size=5), arrowto(ox, oy + h, ox, oy - h, size=5), label(ox - 30, oy - h + 6, lab),
+    return [arrowto(ox, oy, ox + w, oy, size=5), arrowto(ox, oy + h, ox, oy - h, size=5), label(ox - 30, oy - h - 6, lab),
             label(ox + w + 6, oy, "ωt", anchor="start", italic=True)]
 
 

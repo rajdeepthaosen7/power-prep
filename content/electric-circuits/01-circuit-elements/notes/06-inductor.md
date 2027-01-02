@@ -423,7 +423,7 @@ If the coils do **not** share flux (no magnetic coupling), they combine **exactl
 ```formula
 - Series: $L_{eq} = L_1 + L_2 + \dots$
 - Parallel: $\dfrac{1}{L_{eq}} = \dfrac{1}{L_1} + \dfrac{1}{L_2} + \dots$; for two, $\dfrac{L_1L_2}{L_1+L_2}$
-If the coils are magnetically coupled, a mutual term $\pm2M$ must be added (next lesson).
+If the coils are magnetically coupled, $\pm2M$ must be added in series (next lesson); the parallel formula changes too: $\dfrac{L_1L_2 - M^2}{L_1+L_2\mp2M}$.
 ```
 
 ```example Series and parallel inductors

@@ -442,8 +442,12 @@ questions:
     topic: state-space-82
     stem: |
       Consider the following state-space representation of a linear time-invariant system.
-      $$\dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
-      \mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$$
+
+      $$
+      \dot{\mathbf{x}}(t) = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}\mathbf{x}(t),\quad y(t) = \mathbf{c}^{\mathrm T}\mathbf{x}(t),\quad
+      \mathbf{c} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\ \text{and}\ \mathbf{x}(0) = \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+      $$
+
       The value of $y(t)$ for $t = \log_e 2$ is __________.
     options:
       - {label: A, md: "3"}

@@ -57,7 +57,7 @@ The **load line** joins the two ends a switch uses: at the OFF end the current i
 
 ### How much base current?
 
-To keep the BJT saturated while it carries $I_C$, the base current must be at least $I_{BS} = I_C/\beta$. In practice the drive gives more than this, so that the transistor stays saturated even if $\beta$ is lower than expected ($\beta$ falls when the current or the temperature rises). The ratio of what is given to what is just needed is the **overdrive factor**.
+To keep the BJT saturated while it carries $I_C$, the base current must be at least $I_{BS} = I_C/\beta$. In practice the drive gives more than this, so that the transistor stays saturated even if $\beta$ is lower than expected ($\beta$ falls when the current is high and when the transistor is cold). The ratio of what is given to what is just needed is the **overdrive factor**.
 
 ```formula
 - **Overdrive factor** ODF $= \dfrac{I_B}{I_{BS}}$ (actual base current ÷ the base current just needed for saturation, $I_{BS} = I_C/\beta$).

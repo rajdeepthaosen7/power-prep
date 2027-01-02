@@ -55,6 +55,7 @@ We need $R(s)$, the Laplace transform of each input. (The Laplace transform, fro
 | Ramp | $A\,t$ | $A/s^2$ | following a constant speed |
 | Parabola | $At^2/2$ | $A/s^3$ | following a constant acceleration |
 | Sinusoid | $A\sin\omega t$ | $A\omega/(s^2+\omega^2)$ | frequency response (Chapter 5) |
+
 $A$ = size of the input.
 ```
 
