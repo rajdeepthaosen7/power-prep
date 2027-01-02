@@ -1464,4 +1464,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2027-01-02-gate-mode-mock6', 1, 'page', 'Synchronous machines on the grid', '', '/study/electrical-machines/c/synchronous-machines-grid'),
   ('2027-01-02-gate-mode-mock6', 2, 'page', 'Power system stability', '', '/study/power-systems/c/stability'),
   ('2027-01-02-gate-mode-mock6', 3, 'pr', 'Site PR #129', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/129'),
-  ('2027-01-02-quality-check', 1, 'page', 'Measurement basics', '', '/study/measurements/c/measurement-basics');
+  ('2027-01-02-quality-check', 1, 'page', 'Measurement basics', '', '/study/measurements/c/measurement-basics'),
+  ('2027-01-02-quality-check', 2, 'pr', 'Site PR #131', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/131');
